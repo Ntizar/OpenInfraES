@@ -63,6 +63,8 @@ datos/ine/.cache/
 datos/store.duckdb
 datos/store/*.geojson
 datos/store/*.parquet
+# dump DuckDB viejo (scripts/convertir-*.py): sustituido por store.py; no versionar
+datos/openinfraes.db
 datos/municipios_mart.csv
 datos/store/*_recibo.json
 
