@@ -711,14 +711,18 @@ def _poda_cache(tope_mb=700):
         pass
 
 
-def _red_completa(cid):
-    """Metadatos de una red del extractor completo: servicios, calendario y nombres de parada."""
+def _red_completa(cid, descargar=True):
+    """Metadatos de una red del extractor completo: servicios, calendario y nombres de parada.
+
+    `descargar=False` se usa para las paradas secundarias de una misma ficha: solo se trae del
+    release la red de la parada principal, no tres seguidas (44 s en la primera consulta).
+    """
     cid = str(cid)
     if cid in _META_RED:
         return _META_RED[cid]
     d = os.path.join(_COMPLETO, cid)
     if not os.path.isdir(d):
-        d = _baja_red(cid)          # producción: se trae del release la red que haga falta
+        d = _baja_red(cid) if descargar else None
         if not d:
             _META_RED[cid] = None
             return None
@@ -747,7 +751,7 @@ def _activos_hoy(serv):
     return act
 
 
-def salidas_parada(cid, sid, n=6):
+def salidas_parada(cid, sid, n=6, descargar=True):
     """Próximas salidas reales de una parada: hora, línea y destino.
 
     Sale del stop_times entero del NAP, no de las frecuencias agregadas: es la hora de paso que
@@ -758,9 +762,9 @@ def salidas_parada(cid, sid, n=6):
     clave = (cid, sid)
     if clave in _SALIDAS:
         return _SALIDAS[clave]
-    red = _red_completa(cid)
+    red = _red_completa(cid, descargar)
     if not red:
-        _SALIDAS[clave] = []
+        # no se cachea el vacío si faltaba bajarla: la siguiente consulta sí la trae
         return []
     st = os.path.join(red["dir"], "st.txt.gz")
     if not os.path.exists(st):
@@ -907,7 +911,7 @@ def parada_cerca(lat, lon, radio=400, tope=3):
                         key=lambda x: (x["modo"] if isinstance(x["modo"], int) else 99, x["linea"]))
         salidas = []
         try:
-            salidas = salidas_parada(g["red"], g["id"], 5)
+            salidas = salidas_parada(g["red"], g["id"], 5, descargar=(len(out) < 2))
         except Exception:
             salidas = []
         out.append({"nombre": g["nombre"], "lat": g["lat"], "lon": g["lon"],
