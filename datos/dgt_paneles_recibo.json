@@ -4,13 +4,13 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 642,
+ "features": 650,
  "paneles_localizados": 2539,
- "descargado": "2026-11-28T21:57:50",
+ "descargado": "2026-11-28T22:14:29",
  "mensajes_top": [
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
-   "paneles": 89
+   "paneles": 91
   },
   {
    "texto": "@H @F",
@@ -26,11 +26,15 @@
   },
   {
    "texto": "LA CARRETERA NO ES UN CIRCUITO",
-   "paneles": 29
+   "paneles": 27
   },
   {
    "texto": "EN MOTO CERO ALCOHOL CERO DROGAS",
-   "paneles": 26
+   "paneles": 25
+  },
+  {
+   "texto": "VELOCIDAD CONTROLADA POR RADAR · VELOCITAT CONTROLADA PER RADAR",
+   "paneles": 11
   },
   {
    "texto": "EN N-232 4 EJES O MAS",
@@ -38,10 +42,6 @@
   },
   {
    "texto": "4 EJES O MAS",
-   "paneles": 6
-  },
-  {
-   "texto": "VELOCIDAD CONTROLADA POR RADAR · VELOCITAT CONTROLADA PER RADAR",
    "paneles": 6
   },
   {
