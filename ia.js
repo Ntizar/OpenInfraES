@@ -466,25 +466,69 @@
     }
   }
 
-  function alternaVoz() {
+  // El dictado falla sin decir por qué: en iOS el permiso del micrófono no se pide solo, y
+  // cualquier error de start() se quedaba en una excepción muda. Ahora se pide permiso primero,
+  // se captura el fallo y se cuenta en el hilo lo que ha pasado.
+  function diVoz(t) { burbuja(t, "el"); }
+
+  async function alternaVoz() {
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     const mic = $("#ia-mic");
-    if (!SR) {
-      burbuja("Este navegador no dicta. Escribe la pregunta.", "el");
+    if (escuchando) { reconocedor && reconocedor.stop(); return; }
+    if (!window.isSecureContext) {
+      diVoz("El micrófono solo va en https. Abre el visor por su dirección segura.");
       return;
     }
-    if (escuchando) { reconocedor && reconocedor.stop(); return; }
+    if (!SR) {
+      diVoz("Este navegador no dicta. En iPhone, abre el visor en Safari (no dentro de otra app).");
+      return;
+    }
+    mic.classList.add("on");
+    // En iOS el micrófono no arranca si antes no se ha concedido el permiso: se pide aquí.
+    try {
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        stream.getTracks().forEach((t) => t.stop());
+      }
+    } catch (e) {
+      mic.classList.remove("on");
+      const n = (e && e.name) || "";
+      diVoz(n === "NotAllowedError" || n === "SecurityError"
+        ? "El navegador tiene bloqueado el micrófono para esta web. Permítelo en los ajustes del sitio y vuelve a darle."
+        : "No puedo abrir el micrófono (" + (n || "error") + "). Escribe la pregunta.");
+      return;
+    }
     reconocedor = new SR();
     reconocedor.lang = "es-ES";
     reconocedor.interimResults = false;
+    reconocedor.maxAlternatives = 1;
     reconocedor.onstart = () => { escuchando = true; mic.classList.add("on"); };
     reconocedor.onend = () => { escuchando = false; mic.classList.remove("on"); };
-    reconocedor.onerror = () => { escuchando = false; mic.classList.remove("on"); };
+    reconocedor.onerror = (ev) => {
+      escuchando = false;
+      mic.classList.remove("on");
+      const e = (ev && ev.error) || "";
+      const dicho = {
+        "not-allowed": "Micrófono bloqueado. Permítelo en los ajustes del sitio.",
+        "service-not-allowed": "El navegador no deja usar su servicio de dictado.",
+        "audio-capture": "No encuentra micrófono. ¿Está ocupado por otra app?",
+        "no-speech": "No te he oído. Prueba otra vez más cerca del micro.",
+        "network": "El dictado necesita conexión y no la tiene.",
+        aborted: "",
+      }[e];
+      if (dicho) diVoz(dicho);
+    };
     reconocedor.onresult = (ev) => {
-      const t = ev.results[0][0].transcript;
+      const t = ((ev.results && ev.results[0] && ev.results[0][0] || {}).transcript || "").trim();
       if (t) envia(t);
     };
-    reconocedor.start();
+    try {
+      reconocedor.start();
+    } catch (e) {
+      escuchando = false;
+      mic.classList.remove("on");
+      diVoz("No puedo empezar a escuchar (" + ((e && e.name) || "error") + "). Escribe la pregunta.");
+    }
   }
 
   window.IA = { envia, ejecuta, alterna, acciones: () => (window.__iaAcciones || []) };
