@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import json
 import math
+import gzip
 import os
 import re
 import sys
@@ -612,6 +613,164 @@ def rutas_tp(o, d, hora=None, dia=None, tope=3):
     return out
 
 
+_COMPLETO = os.environ.get("GTFS_COMPLETO",
+                           os.path.expanduser("~/Projects/gtfs-espana/data/completo"))
+_SALIDAS = {}
+_META_RED = {}
+
+
+def _dir_indices():
+    """Dónde están paradas/, lineas/ y horarios/: al lado del motor o descomprimidos en cache.
+
+    Misma regla que planifica._indices(): en producción el repo trae indices.tar.gz y se
+    descomprime en ~/.cache/openinfraes-gtfs la primera vez.
+    """
+    if os.path.isdir(os.path.join(_GTFS_DIR, "paradas")):
+        return _GTFS_DIR
+    alt = os.environ.get("OPENINFRAES_GTFS",
+                         os.path.join(os.path.expanduser("~"), ".cache", "openinfraes-gtfs"))
+    return alt if os.path.isdir(os.path.join(alt, "paradas")) else _GTFS_DIR
+
+
+def _red_completa(cid):
+    """Metadatos de una red del extractor completo: servicios, calendario y nombres de parada."""
+    cid = str(cid)
+    if cid in _META_RED:
+        return _META_RED[cid]
+    d = os.path.join(_COMPLETO, cid)
+    if not os.path.isdir(d):
+        _META_RED[cid] = None
+        return None
+    try:
+        serv = json.load(open(os.path.join(d, "servicio.json"), encoding="utf-8"))
+        base = _dir_indices()
+        pm = json.load(open(os.path.join(base, "paradas", cid + ".json"), encoding="utf-8"))
+        lin = json.load(open(os.path.join(base, "lineas", cid + ".json"), encoding="utf-8"))
+    except Exception:
+        _META_RED[cid] = None
+        return None
+    _META_RED[cid] = {"dir": d, "serv": serv, "pm": pm, "lin": lin}
+    return _META_RED[cid]
+
+
+def _activos_hoy(serv):
+    """Qué servicios corren hoy según calendar/calendar_dates del propio feed."""
+    _, dia = _hora_ahora()          # 0 lunes … 6 domingo
+    cal = serv.get("calendario") or {}
+    if not cal:
+        return None                      # sin calendario no se puede filtrar: vale todo
+    act = {sid for sid, v in cal.items() if len(v) > 6 and str(v[dia]) in ("1", "true", "True")}
+    for sid, fecha, tipo in (serv.get("excepciones") or []):
+        if tipo == "1":
+            act.add(sid)
+    return act
+
+
+def salidas_parada(cid, sid, n=6):
+    """Próximas salidas reales de una parada: hora, línea y destino.
+
+    Sale del stop_times entero del NAP, no de las frecuencias agregadas: es la hora de paso que
+    el operador publica. Dos pasadas por red (una por consulta, cacheada): la primera recoge los
+    viajes que paran aquí, la segunda busca el terminal de cada uno para decir el destino.
+    """
+    cid, sid = str(cid), str(sid)
+    clave = (cid, sid)
+    if clave in _SALIDAS:
+        return _SALIDAS[clave]
+    red = _red_completa(cid)
+    if not red:
+        _SALIDAS[clave] = []
+        return []
+    st = os.path.join(red["dir"], "st.txt.gz")
+    if not os.path.exists(st):
+        _SALIDAS[clave] = []
+        return []
+    activos = _activos_hoy(red["serv"])
+    trips = red["serv"].get("trips") or {}
+    ahora = _ahora_min()
+
+    # pasada 1: qué viajes paran aquí y a qué hora salen
+    pasan = {}
+    with gzip.open(st, "rt", encoding="utf-8", errors="replace") as f:
+        cab = f.readline().rstrip("\n").split(",")
+        try:
+            i_trip, i_dep, i_arr = cab.index("trip_id"), cab.index("departure_time"), cab.index("arrival_time")
+            i_stop, i_seq = cab.index("stop_id"), cab.index("stop_sequence")
+        except ValueError:
+            _SALIDAS[clave] = []
+            return []
+        for linea in f:
+            c = linea.rstrip("\n").split(",")
+            if len(c) <= i_seq or c[i_stop] != sid:
+                continue
+            hora = c[i_dep] or c[i_arr]
+            m = _hhmm_min(hora)
+            if m is None or m < ahora - 2:
+                continue
+            t = trips.get(c[i_trip])
+            if not t or (activos is not None and t[1] not in activos):
+                continue
+            pasan[c[i_trip]] = (m, t[0], int(c[i_seq] or 0))
+    if not pasan:
+        _SALIDAS[clave] = []
+        return []
+
+    # pasada 2: el terminal de cada viaje, que es el destino que se anuncia
+    terminal = {}
+    with gzip.open(st, "rt", encoding="utf-8", errors="replace") as f:
+        f.readline()
+        for linea in f:
+            c = linea.rstrip("\n").split(",")
+            if len(c) <= i_seq:
+                continue
+            t = pasan.get(c[i_trip])
+            if not t:
+                continue
+            sq = int(c[i_seq] or 0)
+            if t[2] == sq:
+                continue
+            if c[i_trip] not in terminal or sq > terminal[c[i_trip]][0]:
+                terminal[c[i_trip]] = (sq, c[i_stop])
+
+    out, vistos = [], set()
+    for tid, (m, rid, _sq) in sorted(pasan.items(), key=lambda x: x[1][0]):
+        nom_ruta, modo = str(rid), None
+        info = red["lin"].get(rid) or red["lin"].get(str(rid))
+        if isinstance(info, list) and info:
+            nom_ruta, modo = str(info[0]), (info[1] if len(info) > 1 else None)
+        dest = ""
+        if tid in terminal:
+            p = red["pm"].get(terminal[tid][1]) or []
+            dest = p[0] if p else ""
+        # el mismo tren aparece en varios trip_id del feed: se anuncia una vez
+        f = ("%02d:%02d" % (m // 60 % 24, m % 60), nom_ruta, dest)
+        if f in vistos:
+            continue
+        vistos.add(f)
+        out.append({"hora": f[0], "min": m, "linea": nom_ruta, "modo": modo, "destino": dest})
+        if len(out) >= n:
+            break
+    _SALIDAS[clave] = out
+    return out
+
+
+def _hhmm_min(t):
+    """'HH:MM:SS' o 'HH:MM' a minutos desde medianoche. El GTFS usa 25:10 para el búho."""
+    if not t:
+        return None
+    p = str(t).strip().split(":")
+    try:
+        return int(p[0]) * 60 + int(p[1])
+    except (ValueError, IndexError):
+        return None
+
+
+def _ahora_min():
+    # _hora_ahora() devuelve ("HH:MM", día) en hora de Madrid
+    h, _ = _hora_ahora()
+    return _hhmm_min(h) or 0
+
+
 def parada_cerca(lat, lon, radio=400, tope=3):
     """Paradas junto a un punto, con sus líneas y frecuencias.
 
@@ -665,9 +824,14 @@ def parada_cerca(lat, lon, radio=400, tope=3):
     for g in sorted(grupos.values(), key=lambda x: x["metros"])[:tope]:
         lineas = sorted(g["lineas"].values(),
                         key=lambda x: (x["modo"] if isinstance(x["modo"], int) else 99, x["linea"]))
+        salidas = []
+        try:
+            salidas = salidas_parada(g["red"], g["id"], 5)
+        except Exception:
+            salidas = []
         out.append({"nombre": g["nombre"], "lat": g["lat"], "lon": g["lon"],
                     "metros": g["metros"], "red": g["red"], "id": g["id"],
-                    "lineas": lineas[:14], "dias": sorted(g["dias"])})
+                    "lineas": lineas[:14], "salidas": salidas, "dias": sorted(g["dias"])})
     return out
 
 

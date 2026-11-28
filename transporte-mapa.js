@@ -235,6 +235,15 @@
   .tp-pop-l li b{color:#fbbf24;font-variant-numeric:tabular-nums;min-width:38px}
   .tp-pop-l li span{color:#93a4c0;font-size:11px;margin-left:auto}
   .tp-pop-n{font-size:10px;color:#5f6d86;margin-top:9px;line-height:1.35}
+  .tp-pop-sh{font-size:10px;letter-spacing:.4px;text-transform:uppercase;color:#7d8ca8;
+    margin:11px 0 5px;border-top:1px solid #22304d;padding-top:9px}
+  .tp-pop-s{display:flex;flex-direction:column;gap:4px;max-height:170px;overflow:auto}
+  .tp-sal{display:flex;align-items:baseline;gap:8px;font-size:12px;
+    font-variant-numeric:tabular-nums}
+  .tp-sal b{color:#fff;min-width:40px;font-weight:600}
+  .tp-sal span{color:#fbbf24;min-width:34px}
+  .tp-sal em{color:#93a4c0;font-style:normal;font-size:11px;margin-left:auto;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:150px}
   #tp-caja{width:min(340px,100%);max-height:82vh;overflow:auto;border-radius:14px;padding:16px;
     background:var(--panel-solido,#0f1729);border:1px solid var(--borde-fuerte,#2a3a5c);
     box-shadow:0 24px 70px rgba(0,0,0,.6);color:var(--tinta,#e6edf9);font:13px inherit}
@@ -320,10 +329,20 @@
       ? '<div class="tp-pop-n">Horas del GTFS del NAP' + (p.dias && p.dias.indexOf("laborable") >= 0
         ? " · laborable (el índice no trae sábado ni domingo)" : "") + "</div>"
       : '<div class="tp-pop-n">Esta parada no tiene horarios en el índice.</div>';
-    L.popup({ className: "tp-pop", maxWidth: 300 })
+    // las horas de paso reales del stop_times: hora, línea y destino. Si la parada más cercana
+    // no las tiene (algunos feeds del NAP no publican horarios de paso), se usan las de la
+    // siguiente que sí, diciendo cuál es y a qué distancia.
+    const ps = paradas.find((x) => (x.salidas || []).length) || null;
+    const salidas = (ps ? ps.salidas : []).map((x) =>
+      '<div class="tp-sal"><b>' + x.hora + "</b><span>" + x.linea + "</span><em>"
+      + (x.destino || "") + "</em></div>").join("");
+    L.popup({ className: "tp-pop", maxWidth: 310 })
       .setLatLng([p.lat, p.lon])
       .setContent('<div class="tp-pop-h">' + p.nombre + "</div>"
         + '<div class="tp-pop-d">a ' + p.metros + " m</div>"
+        + (salidas ? '<div class="tp-pop-sh">Próximas salidas'
+          + (ps !== p ? " · " + ps.nombre + " (" + ps.metros + " m)" : "") + "</div>"
+          + '<div class="tp-pop-s">' + salidas + "</div>" : "")
         + (filas ? '<ul class="tp-pop-l">' + filas + "</ul>" : "") + nota)
       .openOn(m);
     const el = document.querySelector(".leaflet-popup-content");
