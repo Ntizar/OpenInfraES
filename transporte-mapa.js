@@ -351,8 +351,22 @@
   }
 
   function consultaParada(lat, lon) {
+    const m = mapa();
+    // la primera consulta de una red puede tardar: se dice que se está buscando en vez de dejar
+    // el mapa mudo durante veinte segundos
+    let aviso = null;
+    if (m) {
+      aviso = L.popup({ className: "tp-pop", maxWidth: 220, closeButton: false })
+        .setLatLng([lat, lon])
+        .setContent('<div class="tp-pop-h">Buscando horarios…</div>')
+        .openOn(m);
+    }
     const url = "/api/parada?lat=" + lat.toFixed(6) + "&lon=" + lon.toFixed(6) + "&r=400";
-    fetch(url).then((r) => r.json()).then(popupParada).catch(() => {
+    fetch(url).then((r) => r.json()).then((d) => {
+      if (aviso && m) m.closePopup(aviso);
+      popupParada(d);
+    }).catch(() => {
+      if (aviso && m) m.closePopup(aviso);
       document.documentElement.dataset.tmerror = "parada: fetch";
     });
   }
