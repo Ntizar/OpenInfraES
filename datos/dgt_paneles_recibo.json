@@ -4,40 +4,32 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 700,
+ "features": 632,
  "paneles_localizados": 2539,
- "descargado": "2026-11-28T16:16:12",
+ "descargado": "2026-11-28T17:13:36",
  "mensajes_top": [
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
-   "paneles": 89
+   "paneles": 91
   },
   {
    "texto": "@H @F",
    "paneles": 85
   },
   {
-   "texto": "CON LLUVIA MODERE LA VELOCIDAD · CON CHOIVA MODERE A VELOCIDADE",
-   "paneles": 43
-  },
-  {
-   "texto": "SOL BAJO MODERE VELOCIDAD",
-   "paneles": 33
-  },
-  {
    "texto": "CONTROL MOVIL DE VELOCIDAD",
-   "paneles": 26
+   "paneles": 35
   },
   {
    "texto": "LA CARRETERA NO ES UN CIRCUITO",
-   "paneles": 22
-  },
-  {
-   "texto": "A-3 KM 275->352 14 A 22 H · CONTROL DE PASO VIGILADO",
    "paneles": 21
   },
   {
    "texto": "CONTROL MOVIL DE VELOCIDAD · CONTROL MOBIL DE VELOCIDADE",
+   "paneles": 19
+  },
+  {
+   "texto": "A-3 KM 275->352 14 A 22 H · CONTROL DE PASO VIGILADO",
    "paneles": 18
   },
   {
@@ -46,7 +38,15 @@
   },
   {
    "texto": "PRECAUCION BANCOS DE NIEBLA",
-   "paneles": 13
+   "paneles": 15
+  },
+  {
+   "texto": "CONTROL DE VELOCIDAD POR RADAR · CONTROL DE VELOCIDADE POR RADAR",
+   "paneles": 8
+  },
+  {
+   "texto": "> 7,5 T KM 275->352 14 A 22 H · CONTROL DE PASO VIGILADO",
+   "paneles": 8
   }
  ]
 }
