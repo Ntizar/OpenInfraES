@@ -200,6 +200,7 @@
       return false;
     }
     estado[clave] = !!on;
+    if (on) enganchaClick();
     pintaEstado();
     return true;
   }
@@ -221,6 +222,19 @@
   #tp-velo{position:fixed;inset:0;z-index:1400;display:none;align-items:center;justify-content:center;
     background:rgba(4,8,15,.62);padding:16px}
   #tp-velo.on{display:flex}
+  /* ficha de parada: se abre al tocar el mapa con las paradas encendidas */
+  .tp-pop .leaflet-popup-content-wrapper{background:#0b1220;color:#e6edf9;border-radius:12px;
+    border:1px solid #22304d;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+  .tp-pop .leaflet-popup-tip{background:#0b1220;border:1px solid #22304d}
+  .tp-pop .leaflet-popup-content{margin:12px 14px;min-width:190px}
+  .tp-pop-h{font-size:13.5px;font-weight:600;letter-spacing:.2px;color:#fff}
+  .tp-pop-d{font-size:10.5px;color:#7d8ca8;margin-top:2px}
+  .tp-pop-l{list-style:none;margin:9px 0 0;padding:0;display:flex;flex-direction:column;gap:5px;
+    max-height:190px;overflow:auto}
+  .tp-pop-l li{display:flex;align-items:baseline;gap:8px;font-size:12px}
+  .tp-pop-l li b{color:#fbbf24;font-variant-numeric:tabular-nums;min-width:38px}
+  .tp-pop-l li span{color:#93a4c0;font-size:11px;margin-left:auto}
+  .tp-pop-n{font-size:10px;color:#5f6d86;margin-top:9px;line-height:1.35}
   #tp-caja{width:min(340px,100%);max-height:82vh;overflow:auto;border-radius:14px;padding:16px;
     background:var(--panel-solido,#0f1729);border:1px solid var(--borde-fuerte,#2a3a5c);
     box-shadow:0 24px 70px rgba(0,0,0,.6);color:var(--tinta,#e6edf9);font:13px inherit}
@@ -277,6 +291,62 @@
       });
       panel(true);
     }
+  }
+
+  // --- tocar el mapa: paradas con sus líneas y horas ------------------------
+  // Las paradas son teselas en un canvas: no son elementos que se puedan pulsar. Se resuelve
+  // preguntando al servidor por lo que hay en el punto tocado; el horario solo vive allí.
+  const MODOS = { 0: "Tranvía", 1: "Metro", 2: "Tren", 3: "Bus", 4: "Ferri", 7: "Funicular",
+    200: "Bus", 704: "Bus", 715: "Bus", 900: "Tranvía", "-1": "Avión" };
+
+  function popupParada(json) {
+    const m = mapa();
+    if (!m) return;
+    const paradas = (json.paradas || []);
+    if (!paradas.length) {
+      L.popup({ className: "tp-pop" })
+        .setLatLng([json.lat, json.lon])
+        .setContent('<div class="tp-pop-h">Sin paradas de transporte aquí</div>'
+          + '<div class="tp-pop-n">Nada del GTFS en 400 m. Prueba a acercar el zoom.</div>')
+        .openOn(m);
+      return;
+    }
+    const p = paradas[0];
+    const filas = (p.lineas || []).map((l) => {
+      const modo = MODOS[l.modo] || MODOS[String(l.modo)] || "Línea";
+      return '<li><b>' + l.linea + "</b><span>" + modo + " · " + l.desde + "–" + l.hasta + "</span></li>";
+    }).join("");
+    const nota = filas
+      ? '<div class="tp-pop-n">Horas del GTFS del NAP' + (p.dias && p.dias.indexOf("laborable") >= 0
+        ? " · laborable (el índice no trae sábado ni domingo)" : "") + "</div>"
+      : '<div class="tp-pop-n">Esta parada no tiene horarios en el índice.</div>';
+    L.popup({ className: "tp-pop", maxWidth: 300 })
+      .setLatLng([p.lat, p.lon])
+      .setContent('<div class="tp-pop-h">' + p.nombre + "</div>"
+        + '<div class="tp-pop-d">a ' + p.metros + " m</div>"
+        + (filas ? '<ul class="tp-pop-l">' + filas + "</ul>" : "") + nota)
+      .openOn(m);
+    const el = document.querySelector(".leaflet-popup-content");
+    if (el) el.dataset.parada = p.nombre;
+    window.__tpParada = paradas;
+  }
+
+  function consultaParada(lat, lon) {
+    const url = "/api/parada?lat=" + lat.toFixed(6) + "&lon=" + lon.toFixed(6) + "&r=400";
+    fetch(url).then((r) => r.json()).then(popupParada).catch(() => {
+      document.documentElement.dataset.tmerror = "parada: fetch";
+    });
+  }
+
+  function enganchaClick() {
+    const m = mapa();
+    if (!m || m.__tpClick) return;
+    m.__tpClick = true;
+    m.on("click", (e) => {
+      const algo = estado.paradas || estado.bus || estado.rail || estado.ferry || estado.aereo;
+      if (!algo) return;
+      consultaParada(e.latlng.lat, e.latlng.lng);
+    });
   }
 
   function panel(on) {

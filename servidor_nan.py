@@ -280,7 +280,32 @@ class Handler(BaseHTTPRequestHandler):
             })
         if ruta == "/api/horarios":
             return self.api_horarios()
+        if ruta == "/api/parada":
+            return self.api_parada()
         return self._json({"error": "endpoint desconocido", "ruta": ruta}, 404)
+
+    def api_parada(self):
+        """Paradas junto a un punto con sus líneas y horas. Es lo que se abre al tocar el mapa.
+
+        Sale de los índices del GTFS que ya tiene el planificador: no se inventa nada ni se
+        machaca el NAP a peticiones.
+        """
+        from urllib.parse import parse_qs, urlparse
+        q = parse_qs(urlparse(self.path).query)
+        try:
+            lat = float((q.get("lat") or [""])[0])
+            lon = float((q.get("lon") or [""])[0])
+        except ValueError:
+            return self._json({"error": "lat y lon obligatorios"}, 400)
+        try:
+            radio = max(50, min(3000, int((q.get("r") or ["400"])[0])))
+        except ValueError:
+            radio = 400
+        import chat_openinfra as ia
+        paradas = ia.parada_cerca(lat, lon, radio, 3)
+        if not paradas and not ia._TP.get("motor"):
+            return self._json({"paradas": [], "motivo": ia._TP.get("error") or "motor sin cargar"})
+        return self._json({"lat": lat, "lon": lon, "paradas": paradas})
 
     def api_horarios(self):
         """Consulta los horarios de una red desde /data (se descargan la primera vez)."""

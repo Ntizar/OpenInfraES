@@ -321,6 +321,20 @@ def accion_volar(texto):
                 "acciones": [{"tipo": "capa", "id": "nap-cercanias", "visible": True},
                              {"tipo": "volar", "centro": [e["lon"], e["lat"]], "zoom": 15,
                               "etiqueta": e["nombre"]}]}
+    # «llévame a la central de Aldeadávila»: el nombre propio va al final y por delante hay
+    # palabras genéricas. Se busca por la palabra más larga que sea nombre de municipio.
+    for w in sorted(set(_norm(texto).split()), key=len, reverse=True):
+        if len(w) < 6:
+            continue
+        cand = buscar_municipio(w, limite=1)
+        if cand and w in _norm(cand[0]["nombre"]).split():
+            m = cand[0]
+            return {"verbo": "volar",
+                    "texto": f"{m['nombre']} ({m.get('provincia') or '—'}), {int(m['poblacion'])} hab.",
+                    "acciones": [{"tipo": "volar", "centro": [m["lon"], m["lat"]], "zoom": 12,
+                                  "etiqueta": m["nombre"]}],
+                    "alternativas": []}
+
     obj = _consulta(texto)
     for p in plantas():
         if obj and (obj in p["norm"] or p["norm"] == obj):
@@ -598,6 +612,65 @@ def rutas_tp(o, d, hora=None, dia=None, tope=3):
     return out
 
 
+def parada_cerca(lat, lon, radio=400, tope=3):
+    """Paradas junto a un punto, con sus líneas y frecuencias.
+
+    horarios/<cid>.json es {sid: [[linea, modo, [7 días]]]}, y cada día es
+    [id, "HH:MM", "HH:MM", cada_cuantos_minutos] o null. El índice solo trae los días laborables
+    para muchas redes: si hoy no hay dato se enseña el laborable y se dice.
+
+    Las paradas se agrupan por nombre: «Sol» es una parada con metro y varios buses, no cuatro
+    paradas sueltas de una línea cada una.
+    """
+    p = planificador_tp()
+    if not p:
+        return []
+    try:
+        cerca = p.cerca(lat, lon, max(radio, 900))
+    except Exception:
+        return []
+    _, dia_hoy = _hora_ahora()
+    grupos = {}
+    for d, nodo, nom, la, lo in cerca:
+        red = p.red(nodo[0])
+        if not red or not red.hor.get(nodo[1]):
+            continue
+        clave = (_norm(nom) or nom).strip()
+        g = grupos.get(clave)
+        if not g:
+            g = grupos[clave] = {"nombre": nom, "lat": la, "lon": lo, "metros": round(d),
+                                 "red": nodo[0], "id": nodo[1], "lineas": {}, "dias": set()}
+        elif d < g["metros"]:
+            g.update({"lat": la, "lon": lo, "metros": round(d), "red": nodo[0], "id": nodo[1]})
+        for L in (red.hor.get(nodo[1]) or []):
+            if not isinstance(L, list) or len(L) < 3:
+                continue
+            periodos = L[2] or []
+            dia = dia_hoy if (dia_hoy < len(periodos) and periodos[dia_hoy]) else None
+            if dia is None:
+                dia = next((i for i, x in enumerate(periodos) if x), None)
+                if dia is not None:
+                    g["dias"].add("laborable" if dia < 5 else "finde")
+            per = periodos[dia] if dia is not None else None
+            if not per or len(per) < 4:
+                continue
+            if not str(L[0] or "").strip():   # líneas sin código no dicen nada al usuario
+                continue
+            k = (str(L[0]), L[1])
+            if k in g["lineas"]:
+                continue
+            g["lineas"][k] = {"linea": str(L[0]), "modo": L[1], "desde": per[1],
+                              "hasta": per[2], "dia": dia}
+    out = []
+    for g in sorted(grupos.values(), key=lambda x: x["metros"])[:tope]:
+        lineas = sorted(g["lineas"].values(),
+                        key=lambda x: (x["modo"] if isinstance(x["modo"], int) else 99, x["linea"]))
+        out.append({"nombre": g["nombre"], "lat": g["lat"], "lon": g["lon"],
+                    "metros": g["metros"], "red": g["red"], "id": g["id"],
+                    "lineas": lineas[:14], "dias": sorted(g["dias"])})
+    return out
+
+
 def _hhmm(minutos):
     m = int(round(minutos)) % 1440
     return "%02d:%02d" % (m // 60, m % 60)
@@ -794,6 +867,93 @@ def accion_resumen(texto):
     return None
 
 
+# --- datos por municipio: renta, población, provincia -------------------------
+# El visor TIENE la renta del INE por municipio. Decir «no tengo acceso» con el dato cargado
+# era el peor fallo posible: se responde con la cifra y su fuente, o no se responde.
+RE_RENTA = re.compile(r"renta|sueldo|salario|ingres|cuanto se cobra|cuanto gana|cuanto cobra|"
+                      r"poder adquisitivo|nivel de vida", re.I)
+RE_POBLACION = re.compile(r"poblacion|habitantes|cuanta gente|cuantos viven|cuantos hay viviendo|"
+                          r"tamano del municipio", re.I)
+RE_PROVINCIA = re.compile(r"provincia|en que provincia|donde queda|donde esta", re.I)
+
+
+def accion_dato(texto):
+    """Renta, población o provincia de un municipio, con la cifra del INE que hay cargada."""
+    t = _norm(texto)
+    if re.search(r"potencia|megavat|\bmw\b|instalacion|central|planta|aerogenerador|"
+                 r"camera|estacion|parada|linea", t):
+        return None
+    clase = None
+    if RE_RENTA.search(t):
+        clase = "renta"
+    elif RE_POBLACION.search(t):
+        clase = "poblacion"
+    elif RE_PROVINCIA.search(t):
+        clase = "provincia"
+    if not clase:
+        return None
+    quien = _consulta(re.sub(r"renta media|renta|media|sueldo|salario|poblacion|habitantes|"
+                             r"cuantos|cuanta|cuanto|tiene|hay|de|del|la|el|en|es|provincia|"
+                             r"donde|queda|esta|que|un|una", " ", t))
+    if not quien:
+        return None
+    d = buscar_municipio(quien, limite=1) or lugar_exacto(quien)
+    if d:
+        # la búsqueda difusa es generosa: «gana madrileño» devolvía Cortegana. La entidad tiene
+        # que aparecer de verdad en el nombre del municipio.
+        nombre_d = _norm((d[0] if isinstance(d, list) else d).get("nombre", ""))
+        # palabra completa y de 5 letras o más: «gana» iba dentro de «corteGANA»
+        if not any(w in nombre_d.split() for w in quien.split() if len(w) >= 5):
+            d = None
+    if not d:
+        # «cuánto se cobra en Madrid»: tras quitar verbos queda basura. Se prueban las palabras
+        # una a una, de la más larga a la más corta, y la que resuelva municipio manda.
+        for w in sorted(set(t.split()), key=len, reverse=True):
+            if len(w) < 5:
+                continue
+            cand = buscar_municipio(w, limite=1)
+            # la búsqueda difusa devolvía «Cortegana» para «madrileño»: solo vale si la palabra
+            # aparece literalmente en el nombre del municipio.
+            if cand and w in _norm(cand[0]["nombre"]).split():
+                d = cand
+                break
+    if not d:
+        return None
+    m = d[0] if isinstance(d, list) else d
+    cod = str(m.get("cod_ine") or "")
+    r = renta().get(cod) or {}
+    pob = m.get("poblacion")
+    # el ejecutor del visor espera centro: [lon, lat]
+    volar = ({"tipo": "volar", "centro": [m["lon"], m["lat"]], "zoom": 10,
+              "titulo": m["nombre"]} if m.get("lat") is not None else None)
+
+    if clase == "renta":
+        if not r.get("renta_persona"):
+            return {"verbo": "responder",
+                    "texto": f"No tengo la renta de {m['nombre']}: el INE no publica el dato para "
+                             f"municipios tan pequeños.",
+                    "acciones": [], "dato": {"municipio": m["nombre"], "sin_dato": True}}
+        txt = (f"{m['nombre']}: renta media por persona {r['renta_persona']:,.0f} €/año y por hogar "
+               f"{r.get('renta_hogar', 0):,.0f} €/año. Por unidad de consumo: {r.get('renta_uc_media', 0):,.0f} € "
+               f"(mediana {r.get('renta_uc_mediana', 0):,.0f} €). Fuente: INE.").replace(",", ".")
+        return {"verbo": "responder", "texto": txt,
+                "acciones": [volar] if volar else [],
+                "dato": {"municipio": m["nombre"], "cod_ine": cod, "renta": r, "fuente": "INE"}}
+
+    if clase == "poblacion":
+        if pob is None:
+            return None
+        return {"verbo": "responder",
+                "texto": f"{m['nombre']}: {pob:,.0f} habitantes. Fuente: INE.".replace(",", "."),
+                "acciones": [volar] if volar else [],
+                "dato": {"municipio": m["nombre"], "poblacion": pob, "fuente": "INE"}}
+
+    return {"verbo": "responder",
+            "texto": f"{m['nombre']} está en la provincia de {m.get('provincia') or '—'}.",
+            "acciones": [volar] if volar else [],
+            "dato": {"municipio": m["nombre"], "provincia": m.get("provincia")}}
+
+
 # ------------------------------------------------------------------ enrutado
 RE_IR = re.compile(r"^(?:lle[vw]ame|ir|vamos|ve|ver|ensen|muestr|abre|d[oó]nde est)", re.I)
 
@@ -821,6 +981,11 @@ def intencion_local(frase, lat=None, lon=None):
     if re.search(r"\bcerca\b|alrededor", t):
         return accion_cerca(lat, lon)
 
+    # antes del vuelo: «la renta media de Madrid» no es «llévame a Madrid»
+    r = accion_dato(f)
+    if r:
+        return r
+
     r = accion_resumen(f)
     if r:
         return r
@@ -838,7 +1003,9 @@ def intencion_local(frase, lat=None, lon=None):
     if r:
         return r
 
-    if RE_IR.search(f) or buscar_municipio(f) or buscar_estacion(f):
+    # sobre el texto normalizado: «llévame» con tilde no casaba con ^lle[vw]ame, y la frase
+    # solo funcionaba cuando el LLM la rescataba.
+    if RE_IR.search(t) or buscar_municipio(f) or buscar_estacion(f):
         r = accion_volar(f)
         if r:
             return r

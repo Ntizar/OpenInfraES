@@ -435,7 +435,9 @@
     if (!texto) return;
     $("#ia-q").value = "";
     burbuja(texto, "yo");
-    const esperando = burbuja("…", "el");
+    const esperando = burbuja("calculando…", "el");
+    const env = $("#ia-env");
+    if (env) env.disabled = true;
     const cuerpo = { q: texto };
     if (posicion) { cuerpo.lat = posicion.lat; cuerpo.lon = posicion.lon; }
     try {
@@ -445,6 +447,7 @@
       });
       const d = await r.json();
       esperando.remove();
+      if (env) env.disabled = false;
       if (d.error) { burbuja("El asistente no está disponible: " + d.error, "el"); return; }
       const b = burbuja(d.texto || "(sin texto)", "el");
       const t = tabla(d.top);
@@ -458,6 +461,7 @@
       ejecuta(d);
     } catch (e) {
       esperando.remove();
+      if (env) env.disabled = false;
       burbuja("No hay conexión con el servidor del asistente.", "el");
     }
   }
