@@ -774,8 +774,9 @@ def salidas_parada(cid, sid, n=6, descargar=True):
     trips = red["serv"].get("trips") or {}
     ahora = _ahora_min()
 
-    # pasada 1: qué viajes paran aquí y a qué hora salen
-    pasan = {}
+    # Una sola pasada: se recoge el terminal de cada viaje (última parada) y las apariciones de
+    # esta parada. Dos pasadas sobre un stop_times de 100 MB eran 8 s por la primera consulta.
+    pasan, terminal = {}, {}
     with gzip.open(st, "rt", encoding="utf-8", errors="replace") as f:
         cab = f.readline().rstrip("\n").split(",")
         try:
@@ -786,36 +787,29 @@ def salidas_parada(cid, sid, n=6, descargar=True):
             return []
         for linea in f:
             c = linea.rstrip("\n").split(",")
-            if len(c) <= i_seq or c[i_stop] != sid:
+            if len(c) <= i_seq:
+                continue
+            try:
+                sq = int(c[i_seq] or 0)
+            except ValueError:
+                continue
+            tid = c[i_trip]
+            ult = terminal.get(tid)
+            if ult is None or sq > ult[0]:
+                terminal[tid] = (sq, c[i_stop])
+            if c[i_stop] != sid:
                 continue
             hora = c[i_dep] or c[i_arr]
             m = _hhmm_min(hora)
             if m is None or m < ahora - 2:
                 continue
-            t = trips.get(c[i_trip])
+            t = trips.get(tid)
             if not t or (activos is not None and t[1] not in activos):
                 continue
-            pasan[c[i_trip]] = (m, t[0], int(c[i_seq] or 0))
+            pasan[tid] = (m, t[0], sq)
     if not pasan:
         _SALIDAS[clave] = []
         return []
-
-    # pasada 2: el terminal de cada viaje, que es el destino que se anuncia
-    terminal = {}
-    with gzip.open(st, "rt", encoding="utf-8", errors="replace") as f:
-        f.readline()
-        for linea in f:
-            c = linea.rstrip("\n").split(",")
-            if len(c) <= i_seq:
-                continue
-            t = pasan.get(c[i_trip])
-            if not t:
-                continue
-            sq = int(c[i_seq] or 0)
-            if t[2] == sq:
-                continue
-            if c[i_trip] not in terminal or sq > terminal[c[i_trip]][0]:
-                terminal[c[i_trip]] = (sq, c[i_stop])
 
     out, vistos = [], set()
     for tid, (m, rid, _sq) in sorted(pasan.items(), key=lambda x: x[1][0]):
@@ -825,8 +819,8 @@ def salidas_parada(cid, sid, n=6, descargar=True):
             nom_ruta, modo = str(info[0]), (info[1] if len(info) > 1 else None)
         dest = ""
         if tid in terminal:
-            p = red["pm"].get(terminal[tid][1]) or []
-            dest = p[0] if p else ""
+            pp = red["pm"].get(terminal[tid][1]) or []
+            dest = pp[0] if pp else ""
         # el mismo tren aparece en varios trip_id del feed: se anuncia una vez
         f = ("%02d:%02d" % (m // 60 % 24, m % 60), nom_ruta, dest)
         if f in vistos:
