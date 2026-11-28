@@ -31,6 +31,8 @@ import json
 import math
 import gzip
 import os
+import shutil
+import tarfile
 import re
 import sys
 import unicodedata
@@ -615,8 +617,61 @@ def rutas_tp(o, d, hora=None, dia=None, tope=3):
 
 _COMPLETO = os.environ.get("GTFS_COMPLETO",
                            os.path.expanduser("~/Projects/gtfs-espana/data/completo"))
+# En producción no hay checkout del pipeline: los horarios viajan como assets de un release y
+# se baja solo la red que se consulta (red_<cid>.tar.gz), una vez.
+_COMPLETO_CACHE = os.environ.get("OPENINFRAES_GTFS_COMPLETO",
+                                 os.path.expanduser("~/.cache/openinfraes-gtfs-completo"))
+_RELEASE = os.environ.get("OPENINFRAES_GTFS_RELEASE",
+                          "https://github.com/Ntizar/gtfs-espana/releases/download/gtfs-completo/red_{}.tar.gz")
 _SALIDAS = {}
 _META_RED = {}
+_BAJANDO = {}
+_BAJANDO_LOCK = None
+
+
+def _baja_red(cid):
+    """Trae del release el tar de una red. Devuelve la carpeta o None.
+
+    Descarga atómica (a .par y renombrado) para que un corte no deje media red en cache, y con
+    lock por red para no bajarla dos veces si llegan dos peticiones a la vez.
+    """
+    global _BAJANDO_LOCK
+    import threading
+    if _BAJANDO_LOCK is None:
+        _BAJANDO_LOCK = threading.Lock()
+    cid = str(cid)
+    dst = os.path.join(_COMPLETO_CACHE, cid)
+    if os.path.exists(os.path.join(dst, "st.txt.gz")):
+        return dst
+    with _BAJANDO_LOCK:
+        ya = _BAJANDO.get(cid)
+        if ya is None:
+            ya = _BAJANDO[cid] = threading.Lock()
+    with ya:
+        if os.path.exists(os.path.join(dst, "st.txt.gz")):
+            return dst
+        try:
+            os.makedirs(_COMPLETO_CACHE, exist_ok=True)
+            tmp_tar = os.path.join(_COMPLETO_CACHE, cid + ".par")
+            req = urllib.request.Request(_RELEASE.format(cid),
+                                         headers={"User-Agent": "OpenInfraES"})
+            with urllib.request.urlopen(req, timeout=180) as r, open(tmp_tar, "wb") as f:
+                while True:
+                    trozo = r.read(1 << 20)
+                    if not trozo:
+                        break
+                    f.write(trozo)
+            if os.path.getsize(tmp_tar) < 200:
+                os.remove(tmp_tar)
+                return None
+            with tarfile.open(tmp_tar, "r:gz") as t:
+                t.extractall(_COMPLETO_CACHE)
+            os.remove(tmp_tar)
+            _poda_cache()
+            return dst if os.path.exists(os.path.join(dst, "st.txt.gz")) else None
+        except Exception as e:
+            _TP["baja_error"] = f"{type(e).__name__}: {e}"[:160]
+            return None
 
 
 def _dir_indices():
@@ -632,6 +687,30 @@ def _dir_indices():
     return alt if os.path.isdir(os.path.join(alt, "paradas")) else _GTFS_DIR
 
 
+def _poda_cache(tope_mb=700):
+    """La cache de horarios no puede llenar el disco de producción: se tiran las redes que llevan
+    más tiempo sin consultarse hasta bajar del tope."""
+    try:
+        redes = []
+        for n in os.listdir(_COMPLETO_CACHE):
+            d = os.path.join(_COMPLETO_CACHE, n)
+            if not os.path.isdir(d):
+                continue
+            tam = sum(os.path.getsize(os.path.join(d, f)) for f in os.listdir(d)
+                      if os.path.isfile(os.path.join(d, f)))
+            redes.append((os.path.getmtime(d), tam, d))
+        total = sum(t for _, t, _ in redes) / 1048576
+        if total <= tope_mb:
+            return
+        for _, tam, d in sorted(redes):
+            shutil.rmtree(d, ignore_errors=True)
+            total -= tam / 1048576
+            if total <= tope_mb * 0.8:
+                break
+    except Exception:
+        pass
+
+
 def _red_completa(cid):
     """Metadatos de una red del extractor completo: servicios, calendario y nombres de parada."""
     cid = str(cid)
@@ -639,8 +718,10 @@ def _red_completa(cid):
         return _META_RED[cid]
     d = os.path.join(_COMPLETO, cid)
     if not os.path.isdir(d):
-        _META_RED[cid] = None
-        return None
+        d = _baja_red(cid)          # producción: se trae del release la red que haga falta
+        if not d:
+            _META_RED[cid] = None
+            return None
     try:
         serv = json.load(open(os.path.join(d, "servicio.json"), encoding="utf-8"))
         base = _dir_indices()
