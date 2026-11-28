@@ -10,6 +10,7 @@ La base (`datos/store.duckdb`) no se versiona: se regenera en la VM.
 Uso:
     store.py --init
     store.py --ingest municipios,plantas,desaladoras,edar
+    store.py --geo          # rellena cod_ine_municipio por punto-en-polígono
     store.py --export
     store.py --parquet
     store.py --check
@@ -154,6 +155,7 @@ class Resolutor:
         self.reusadas = 0
         self.por_alias = 0
         self.buf_ent: list[list] = []
+        self.buf_geo: list[list] = []
         self.buf_atr: list[list] = []
         self.buf_ali: list[list] = []
         for fuente, clave, eid in con.execute("select fuente, clave, entidad_id from alias").fetchall():
@@ -168,7 +170,8 @@ class Resolutor:
             "select id, tipo, nombre, lon, lat from entidades where id = ?", [eid]
         ).fetchone()
 
-    def resolver(self, tipo, nombre, lon, lat, claves: dict | None = None, geom=None):
+    def resolver(self, tipo, nombre, lon, lat, claves: dict | None = None, geom=None,
+                 cod_ine=None):
         if (lon is None or lat is None) and geom:
             lon, lat = centroide(geom)
         # 1) clave oficial ya vista (osm_id, codigo, cod_ine, minetur…)
@@ -179,6 +182,7 @@ class Resolutor:
             if fila:
                 self.por_alias += 1
                 self.reusadas += 1
+                self._geo(fila, cod_ine)
                 return fila
 
         # 2) rejilla espacial: mismo tipo y dentro del radio de la familia
@@ -194,6 +198,7 @@ class Resolutor:
                             mejor, mejor_d = qid, d
             if mejor:
                 self.reusadas += 1
+                self._geo(mejor, cod_ine)
                 return mejor
 
         # 3) entidad nueva
@@ -205,6 +210,7 @@ class Resolutor:
         )
         if lon is not None and lat is not None:
             self.rejilla.setdefault((tipo, *celda(lon, lat)), []).append((eid, lon, lat))
+        self._geo(eid, cod_ine)
         self.nuevas += 1
         return eid
 
@@ -221,6 +227,13 @@ class Resolutor:
             )
             n += 1
         return n
+
+    def _geo(self, eid, cod_ine):
+        """Municipio al que pertenece el objeto. Manda la fuente: si la capa ya trae
+        `cod_ine_municipio`, se usa ese y no se recalcula por geometría."""
+        if cod_ine in (None, "", 0, "0"):
+            return
+        self.buf_geo.append([str(cod_ine).strip(), eid])
 
     def enlazar(self, fuente, clave, eid):
         if clave in (None, "", 0, "0"):
@@ -282,9 +295,12 @@ def ing_municipios(res: Resolutor):
         inds = []
         for k, v in (municipios.get(str(clave)) or {}).items():
             inds.append((f"ine.{k}", v, "EUR" if k.startswith("renta") else None, anyo))
+        # El año del padrón lo dice la capa (`anio_poblacion`), no una constante:
+        # sellar 2024 un dato de 2025 hace que la ficha mienta en la fecha.
+        anyo_pob = str(p.get("anio_poblacion") or anyo or "")
         res.atribuir(eid, "INE (padrón/renta)", "CC-BY-4.0", [
-            ("ine.poblacion", p.get("poblacion"), "hab", "2024"),
-            ("ine.densidad", p.get("densidad"), "hab/km2", "2024"),
+            ("ine.poblacion", p.get("poblacion"), "hab", anyo_pob),
+            ("ine.densidad", p.get("densidad"), "hab/km2", anyo_pob),
         ] + inds)
         n += 1
     print(f"  municipios: {n} leídos")
@@ -297,7 +313,8 @@ def ing_plantas(res: Resolutor):
         lon, lat = geom_punto(f)
         eid = res.resolver("planta_generacion", p.get("name"), lon, lat,
                            {"minetur": p.get("minetur")},
-                           geom=f.get("geometry"))
+                           geom=f.get("geometry"),
+                           cod_ine=p.get("cod_ine_municipio"))
         # El nombre NO es clave: «Torrevieja» existe en dos sitios y un alias por
         # nombre fusiona instalaciones distintas. Nombres solo por rejilla. 
         if p.get("minetur"):
@@ -306,6 +323,7 @@ def ing_plantas(res: Resolutor):
             ("potencia_mw", p.get("installed_capacity_mw"), "MW", "2025"),
             ("tecnologia", p.get("technology_normalized") or p.get("technology_ree"), None, "2025"),
             ("estado", p.get("status"), None, "2025"),
+            ("provincia", p.get("province"), None, "2025"),
             ("propietario", p.get("owner"), None, "2025"),
         ])
         res.atribuir(eid, "ELECTRA", "CC-BY-4.0", [
@@ -346,6 +364,7 @@ def ing_edar(res: Resolutor):
             ("capacidad_hab_eq", p.get("capacidad"), "hab-eq", "2024"),
             ("caudal_entrada_m3_d", p.get("caudal_entrada"), "m3/d", "2024"),
             ("impacto", p.get("impacto"), None, "2024"),
+            ("provincia", p.get("provincia"), None, "2024"),
         ])
         n += 1
     print(f"  edar: {n} leídas")
@@ -384,6 +403,15 @@ def ingerir(con, familias):
         update entidades e set cod_ine_municipio = a.clave
         from alias a where a.entidad_id = e.id and a.fuente = 'ine:municipio'
     """)
+    # municipio que la propia capa declara (plantas: `cod_ine_municipio`).
+    # Va después del UPDATE de alias porque la fuente es más precisa que el enlace.
+    if res.buf_geo:
+        con.execute("create or replace temp table geo_fuente(id varchar, cod varchar)")
+        con.executemany("insert into geo_fuente values (?,?)",
+                        [[eid, cod] for cod, eid in res.buf_geo])
+        con.execute("update entidades e set cod_ine_municipio = g.cod "
+                    "from geo_fuente g where g.id = e.id")
+        print(f"  municipio por fuente: {len(res.buf_geo)} entidades")
     con.execute("""
         update entidades e set
             n_atributos = coalesce(s.n, 0),
@@ -457,6 +485,88 @@ def parquet(con):
         print(f"  {tabla}.parquet {os.path.getsize(salida)/1e6:.2f} MB")
 
 
+# ---------------------------------------------------------------- geografía
+
+
+def _dentro(lat, lon, anillo):
+    """Ray casting sobre un anillo [[lon, lat], ...] (sin agujeros)."""
+    dentro = False
+    j = len(anillo) - 1
+    for i in range(len(anillo)):
+        xi, yi = anillo[i][0], anillo[i][1]
+        xj, yj = anillo[j][0], anillo[j][1]
+        if ((yi > lat) != (yj > lat)) and (lon < (xj - xi) * (lat - yi) / (yj - yi) + xi):
+            dentro = not dentro
+        j = i
+    return dentro
+
+
+def _anillos(geom):
+    """Anillos exteriores de un Polygon/MultiPolygon (los agujeros no hacen falta
+    para asignar municipio a un punto: un enclave dentro de otro municipio es raro)."""
+    if not geom:
+        return []
+    if geom.get("type") == "Polygon":
+        return [geom["coordinates"][0]]
+    if geom.get("type") == "MultiPolygon":
+        return [pol[0] for pol in geom["coordinates"]]
+    return []
+
+
+REJILLA_GEO = 0.1      # grados: celda del índice de polígonos (~11 x 8 km en España)
+
+
+def geo(con, tipos=("edar", "desaladora")):
+    """Rellena `cod_ine_municipio` por punto-en-polígono donde la fuente no lo trae.
+
+    Los polígonos son los municipios YA ingeridos —los mismos que sirve el visor—, así
+    que la asignación no introduce una fuente nueva. Solo toca entidades con
+    `cod_ine_municipio` nulo: lo que declara la fuente no se pisa."""
+    idx: dict[tuple, list] = {}
+    anillos: list[tuple] = []
+    filas = con.execute(
+        "select cod_ine_municipio, geom from entidades "
+        "where tipo='municipio' and geom is not null and cod_ine_municipio is not null"
+    ).fetchall()
+    for cod, gtxt in filas:
+        for anillo in _anillos(json.loads(gtxt)):
+            if len(anillo) < 4:
+                continue
+            xs = [p[0] for p in anillo]
+            ys = [p[1] for p in anillo]
+            i = len(anillos)
+            anillos.append((cod, anillo))
+            for cx in range(int(min(xs) / REJILLA_GEO), int(max(xs) / REJILLA_GEO) + 1):
+                for cy in range(int(min(ys) / REJILLA_GEO), int(max(ys) / REJILLA_GEO) + 1):
+                    idx.setdefault((cx, cy), []).append(i)
+    print(f"  geo: {len(anillos)} anillos de {len(filas)} municipios indexados")
+
+    marcas = ",".join("?" * len(tipos))
+    pendientes = con.execute(
+        f"select id, lon, lat from entidades where cod_ine_municipio is null "
+        f"and lon is not null and tipo in ({marcas})", list(tipos)
+    ).fetchall()
+    asignados, sin = [], 0
+    for eid, lon, lat in pendientes:
+        cod = None
+        for i in idx.get((int(lon / REJILLA_GEO), int(lat / REJILLA_GEO)), ()):
+            c, anillo = anillos[i]
+            if _dentro(lat, lon, anillo):
+                cod = c
+                break
+        if cod:
+            asignados.append([eid, cod])
+        else:
+            sin += 1
+    if asignados:
+        con.execute("create or replace temp table geo_calc(id varchar, cod varchar)")
+        con.executemany("insert into geo_calc values (?,?)", asignados)
+        con.execute("update entidades e set cod_ine_municipio = g.cod "
+                    "from geo_calc g where g.id = e.id")
+    print(f"  geo: {len(asignados)} asignadas · {sin} fuera de polígono · {len(pendientes)} pendientes")
+    return len(asignados)
+
+
 # ---------------------------------------------------------------- control
 
 
@@ -478,6 +588,30 @@ def check(con):
     if huerfanos:
         print(f"  HUÉRFANOS: {huerfanos} atributos sin entidad")
         fallos += 1
+    # Un atributo sin fuente o sin licencia es un dato que no se puede citar:
+    # no es calidad, es que no se puede publicar.
+    sin_procedencia = con.execute(
+        "select count(*) from atributos where fuente is null or fuente = '' "
+        "or licencia is null or licencia = ''"
+    ).fetchone()[0]
+    if sin_procedencia:
+        print(f"  SIN PROCEDENCIA: {sin_procedencia} atributos sin fuente o licencia")
+        fallos += 1
+    sin_fecha = con.execute(
+        "select count(*) from atributos where fecha_dato is null or fecha_dato = ''"
+    ).fetchone()[0]
+    if sin_fecha:
+        print(f"  SIN FECHA: {sin_fecha} atributos sin fecha_dato")
+        fallos += 1
+    # Cobertura geográfica: no es un fallo (una planta puede caer en el mar o en
+    # un polígono que no está), pero sin esto no se puede afirmar «provincia X».
+    print("  cobertura de municipio por tipo:")
+    for tipo, tot, con_cod in con.execute(
+        "select tipo, count(*), count(cod_ine_municipio) from entidades "
+        "where tipo <> 'municipio' group by 1 order by 2 desc"
+    ).fetchall():
+        pct = 100.0 * con_cod / tot if tot else 0.0
+        print(f"    {tipo:18s} {con_cod:6d}/{tot:<6d} {pct:5.1f} %")
     print("check:", "OK" if not fallos else f"{fallos} fallos")
     return 0 if not fallos else 1
 
@@ -508,6 +642,8 @@ def main(argv):
         familias = (argv[i + 1] if i + 1 < len(argv) else "municipios,plantas,desaladoras,edar").split(",")
         print("ingesta:", ", ".join(familias))
         ingerir(con, familias)
+    if "--geo" in argv:
+        geo(con)
     if "--export" in argv:
         exportar(con)
     if "--parquet" in argv:

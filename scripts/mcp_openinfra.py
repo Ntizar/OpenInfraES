@@ -43,7 +43,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 SERVIDOR = "mcp-openinfra"
 PROTOCOLOS = {"2024-11-05", "2025-03-26", "2025-06-18"}
 
@@ -96,6 +96,7 @@ def frescura(capa_id: str) -> dict:
         c = capa(capa_id)
     except FaltaFichero:
         return {"capa": capa_id, "organismo": None, "edad_dias": None, "caducado": None}
+    lic = c.get("licencia") or {}
     return {
         "capa": capa_id,
         "organismo": c.get("organismo"),
@@ -105,17 +106,70 @@ def frescura(capa_id: str) -> dict:
         "edad_dias": c.get("edad_dias"),
         "ttl_dias": round((c.get("ttl_segundos") or 0) / 86400, 1),
         "caducado": c.get("caducado"),
-        "licencia": (c.get("licencia") or {}).get("nombre"),
+        "licencia": lic.get("nombre"),
+        "licencia_url": lic.get("url_terminos"),
+        "url": c.get("endpoint"),
         "features": c.get("features"),
     }
 
 
+# Enlace a la fuente de cada flujo en vivo. Un dato en vivo sin enlace no se
+# puede citar: si aparece un flujo nuevo, se declara aquí o la respuesta lo dice.
+# Fuente de último recurso: si una herramienta responde sin capa (catálogo, salud,
+# «¿puedo responder?»), el enlace es el propio visor. Nunca se devuelve un dato sin enlace.
+FUENTE_CATALOGO = {
+    "capa": "catalogo",
+    "organismo": "OpenInfraES",
+    "producto": "Catálogo de la federación (datos/fuentes.json)",
+    "url": "https://ntizar.github.io/OpenInfraES/",
+    "licencia": None,
+    "licencia_url": None,
+}
+
+URLS_VIVAS = {
+    "REE · ESIOS": "https://www.esios.ree.es/es/analisis/2037",
+    "ENTSO-E Transparency · A75": "https://transparency.entsoe.eu/",
+    "OMIE": "https://www.omie.es/es/market-results/daily/daily-market",
+}
+
+
 def frescura_viva(nombre: str, fuente: str, edad_min=None, resolucion=None,
-                  actualizado=None) -> dict:
+                  actualizado=None, url: str | None = None) -> dict:
     """Procedencia de un flujo en vivo: no está en el catálogo, y no debe heredar
     los avisos de una capa estática que no se ha usado."""
     return {"flujo": nombre, "organismo": fuente, "edad_min": edad_min,
-            "resolucion": resolucion, "actualizado": actualizado, "caducado": None}
+            "resolucion": resolucion, "actualizado": actualizado, "caducado": None,
+            "url": url or URLS_VIVAS.get((fuente or "").split(" ·")[0].strip())
+                   or URLS_VIVAS.get(fuente or "")}
+
+
+def linea_fuentes(procedencias: list) -> str:
+    """El bloque de fuentes con ENLACE que cierra toda respuesta con datos.
+
+    Regla dura: si una fuente no declara URL, se dice «enlace sin declarar» en vez
+    de omitirla. Un dato sin enlace es un dato que no se puede verificar.
+    """
+    lineas = []
+    for p in procedencias:
+        if not p:
+            continue
+        titulo = " · ".join(
+            str(x) for x in (p.get("organismo"), p.get("producto") or p.get("flujo")) if x
+        ) or p.get("capa") or "fuente sin nombre"
+        url = p.get("url") or p.get("endpoint")
+        partes = [f"· {titulo} — {url}" if url else f"· {titulo} — (enlace sin declarar)"]
+        if p.get("licencia"):
+            url_lic = p.get("licencia_url")
+            partes.append(f"licencia {p['licencia']}" + (f" ({url_lic})" if url_lic else ""))
+        if p.get("fecha_dato"):
+            edad = p.get("edad_dias")
+            partes.append(f"dato de {p['fecha_dato']}"
+                          + (f", {edad} días" if edad is not None else "")
+                          + (", CADUCADO" if p.get("caducado") else ""))
+        elif p.get("edad_min") is not None:
+            partes.append(f"dato de hace {p['edad_min']} min")
+        lineas.append(" · ".join(partes))
+    return ("\n\nFuentes:\n" + "\n".join(lineas)) if lineas else ""
 
 
 def avisos_de(capas: list[str]) -> list[str]:
@@ -236,17 +290,38 @@ def responder(tool: str, texto: str, datos: dict, fuentes: list[str],
               citados: list[str] | None = None, t0: float | None = None,
               extra: dict | None = None, vivos: list[dict] | None = None) -> dict:
     avisos = avisos_de(fuentes)
+    procedencias = [frescura(f) for f in fuentes if f] + list(vivos or [])
+    if not procedencias:
+        procedencias = [dict(FUENTE_CATALOGO)]
     meta = {
         "toolName": tool,
         "executedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "latencyMs": int((time.time() - t0) * 1000) if t0 else 0,
         "dataSourceIds": fuentes,
         "citedIds": citados or [],
-        "frescura": [frescura(f) for f in fuentes] + (vivos or []),
+        "frescura": procedencias,
+        # Copia con enlaces, para que el cliente pueda pintar la cita sin parsear texto
+        "fuentes": [
+            {
+                "capa": p.get("capa") or p.get("flujo"),
+                "organismo": p.get("organismo"),
+                "titulo": p.get("producto") or p.get("flujo"),
+                "url": p.get("url") or p.get("endpoint"),
+                "licencia": p.get("licencia"),
+                "licencia_url": p.get("licencia_url"),
+                "fecha_dato": p.get("fecha_dato") or p.get("actualizado"),
+                "edad_dias": p.get("edad_dias"),
+                "caducado": p.get("caducado"),
+            }
+            for p in procedencias if p
+        ],
     }
     if avisos:
         meta["aviso"] = avisos
         texto += "  ·  AVISO: " + "; ".join(avisos)
+    # TODO dato sale con su fuente y su enlace pegado en el texto: no se delega
+    # en que el modelo se acuerde de citar.
+    texto += linea_fuentes(procedencias)
     if extra:
         meta.update(extra)
     return {
@@ -295,6 +370,8 @@ def t_datos_catalogo(args: dict) -> dict:
             "id": x["id"],
             "titulo": x.get("titulo"),
             "organismo": x.get("organismo"),
+            "url": x.get("endpoint"),
+            "licencia_url": (x.get("licencia") or {}).get("url_terminos"),
             "jerarquia": x.get("jerarquia_txt"),
             "licencia": (x.get("licencia") or {}).get("estado"),
             "features": x.get("features"),
@@ -529,7 +606,10 @@ def t_energia_precio(args: dict) -> dict:
         f"media {datos['media']} €/MWh, mínimo {barato['es']} a las {datos['min']['hora']}, "
         f"máximo {caro['es']} a las {datos['max']['hora']}."
     )
-    return responder("es.energia.precio_cuarto_hora", texto, datos, ["omie"], ["OMIE-MARGINALPDBC"], t0)
+    return responder(
+        "es.energia.precio_cuarto_hora", texto, datos, [], ["OMIE-MARGINALPDBC"], t0,
+        vivos=[frescura_viva("precio-mercado-diario", "OMIE", None,
+                             q.get("resolucion"), q.get("descargado") or q.get("fecha"))])
 
 
 def t_agua_embalses(args: dict) -> dict:
@@ -985,7 +1065,160 @@ def t_geo_municipio(args: dict) -> dict:
 # Registro de herramientas (lo único que el modelo lee)
 # --------------------------------------------------------------------------
 
+# --------------------------------------------------------------------------
+# Métricas y «¿esto se puede responder?» — la capa semántica en pequeñito
+# --------------------------------------------------------------------------
+
+
+def _metricas_modulo():
+    """Carga metricas.py del mismo directorio (stdlib, sin dependencias)."""
+    ruta = str(Path(__file__).resolve().parent)
+    if ruta not in sys.path:
+        sys.path.insert(0, ruta)
+    import metricas
+    return metricas
+
+
+def t_metricas(args: dict) -> dict:
+    t0 = time.time()
+    try:
+        m = _metricas_modulo()
+    except Exception as exc:            # noqa: BLE001 — el MCP no debe morir por esto
+        return error("es.metricas", f"no se pudo cargar metricas.py: {exc!r}",
+                     "las métricas viven en scripts/metricas.py")
+    clave = (args.get("clave") or "").strip()
+    if clave:
+        try:
+            filas = [m.evaluar(clave)]
+        except KeyError:
+            return error("es.metricas", f"métrica desconocida: {clave}",
+                         "disponibles: " + ", ".join(m.METRICAS))
+    else:
+        filas = m.todas()
+    datos = []
+    lineas = []
+    for x in filas:
+        # Cada métrica viaja con su definición: el modelo tiene que poder citarla,
+        # no solo el número. Sin definición, la cifra no es auditable.
+        datos.append({
+            "clave": x["clave"], "titulo": x["titulo"], "definicion": x["definicion"],
+            "unidad": x["unidad"], "valor": x["valor"], "cobertura": x["cobertura"],
+            "desglose": x["desglose"], "nota": x["nota"], "capa": x["capa"],
+        })
+        lineas.append(
+            f"{x['titulo']}: {x['valor']} {x['unidad']} "
+            f"(cobertura {x['cobertura']['con_dato']}/{x['cobertura']['entidades']}). "
+            f"{x['definicion']} {x['nota']}"
+        )
+    texto = "\n".join(lineas)
+    fuentes = sorted({x["capa"] for x in filas})
+    return responder("es.metricas", texto, {"metricas": datos}, fuentes,
+                     [x["clave"] for x in filas], t0)
+
+
+# concepto -> herramienta que lo responde. Es el «término» de la ontología: lo que
+# el agente NO tiene que adivinar. Si no está aquí, no está en la federación.
+INTENCIONES = [
+    (("precio", "luz", "omie", "pool", "€/mwh", "euros el mwh"),
+     "es.energia.precio_cuarto_hora", "precio del mercado diario OMIE por cuartos de hora"),
+    (("demanda", "generacion", "generación", "mix", "co2", "emisiones", "renovable", "ahora"),
+     "es.energia.estado_ahora", "demanda, mix por tecnología e intercambios del instante"),
+    (("mix", "tecnologia", "tecnología", "mwh del dia", "reparto"),
+     "es.energia.mix_tecnologia", "mix del día por tecnología con energía y factor de carga"),
+    (("potencia", "instalada", "parque", "mw", "eolica", "eólica", "solar", "nuclear", "ccgt"),
+     "es.metricas", "potencia instalada por tecnología y por provincia (métrica definida)"),
+    (("provincia", "provincias", "por provincia"),
+     "es.metricas", "potencia instalada agregada por provincia"),
+    (("embalse", "agua", "reserva", "hm3", "presa", "sequia", "sequía"),
+     "es.agua.embalses", "reserva embalsada por cuenca"),
+    (("depuradora", "edar", "saneamiento", "depuracion", "depuración"),
+     "es.metricas", "capacidad declarada de las EDAR y su cobertura"),
+    (("tren", "renfe", "cercanias", "cercanías", "gtfs", "autobus"),
+     "es.transporte.vivo", "vehículos de transporte público en vivo"),
+    (("trafico", "tráfico", "dgt", "carretera", "incidencia", "corte"),
+     "es.red.cerca", "incidencias y estaciones de la red cerca de un punto"),
+    (("clima", "tiempo", "aviso", "aemet", "lluvia", "viento", "temperatura"),
+     "es.clima.avisos", "avisos meteorológicos y clima observado"),
+    (("sismo", "terremoto", "ign"),
+     "es.red.cerca", "sismos y red de transporte cerca de un punto"),
+    (("municipio", "pueblo", "alcalde", "poblacion", "población"),
+     "es.geo.municipio", "población y datos del municipio"),
+    (("planta", "central", "instalacion", "instalación"),
+     "es.plantas.buscar", "ficha de una planta de generación"),
+    (("fuente", "licencia", "caducad", "procedencia", "de donde sale"),
+     "es.datos.salud", "salud de la federación: caducidad y licencias"),
+]
+
+
+def t_puedo_responder(args: dict) -> dict:
+    """Responde si la federación puede contestar una pregunta y con qué herramienta.
+
+    Es el `check_answerable` del patrón: mejor decir «esto no lo tengo» que
+    devolver una cifra calculada por el modelo con dos capas distintas.
+    """
+    t0 = time.time()
+    pregunta = (args.get("pregunta") or "").strip()
+    if not pregunta:
+        return error("es.puedo_responder", "falta la pregunta",
+                     "pasa el texto de la pregunta en 'pregunta'")
+    q = pregunta.lower()
+    encaja = [(tool, donde) for temas, tool, donde in INTENCIONES
+              if any(t in q for t in temas)]
+    if not encaja:
+        texto = (f"No puedo responder «{pregunta}» con la federación: no hay herramienta ni capa "
+                 f"para ese concepto. Lo que sí hay: "
+                 + "; ".join(sorted({d for _, d in INTENCIONES})) + ".")
+        return responder("es.puedo_responder",
+                         texto,
+                         {"answerable": False, "pregunta": pregunta, "herramientas": []},
+                         [], t0=t0)
+    vistas, lineas = [], []
+    for tool, donde in encaja:
+        if tool in vistas:
+            continue
+        vistas.append(tool)
+        lineas.append(f"{tool} — {donde}")
+    texto = (f"Sí, «{pregunta}» se puede responder con: " + "; ".join(lineas)
+             + ". Si la pregunta pide una cifra agregada, usa la métrica: trae su definición "
+               "para que la cifra no dependa del criterio del modelo.")
+    return responder("es.puedo_responder", texto,
+                     {"answerable": True, "pregunta": pregunta, "herramientas": vistas},
+                     [], vistas, t0)
+
+
 HERRAMIENTAS = [
+    {
+        "name": "es.metricas",
+        "fn": t_metricas,
+        "description": "Cifras AGREGADAS ya definidas y probadas: potencia instalada (excluye "
+                       "desmanteladas), potencia por provincia y capacidad declarada de las EDAR. "
+                       "Cada una viaja con su definición, su unidad y su cobertura. Úsala antes de "
+                       "sumar capas por tu cuenta: dos criterios dan dos cifras y las dos parecen buenas.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "clave": {"type": "string",
+                          "description": "potencia_instalada · potencia_por_provincia · edar_capacidad "
+                                         "(vacío = todas)"},
+            },
+        },
+        "ejemplo": {"clave": "potencia_instalada"},
+    },
+    {
+        "name": "es.puedo_responder",
+        "fn": t_puedo_responder,
+        "description": "Dice si la federación puede contestar una pregunta y con qué herramienta, "
+                       "antes de intentarlo. Úsala cuando la pregunta no encaje claramente en "
+                       "ninguna otra herramienta: evita inventar una respuesta con datos de otra capa.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "pregunta": {"type": "string", "description": "La pregunta del usuario, tal cual"},
+            },
+            "required": ["pregunta"],
+        },
+        "ejemplo": {"pregunta": "¿cuánta potencia eólica hay en Zamora?"},
+    },
     {
         "name": "es.datos.catalogo",
         "fn": t_datos_catalogo,
@@ -1428,8 +1661,21 @@ def autochequeo() -> int:
             continue
         meta = r.get("meta", {})
         # Las herramientas de catálogo no citan capas: su fuente ES el catálogo.
-        if not meta.get("dataSourceIds") and h["name"] not in ("es.datos.catalogo", "es.datos.salud"):
+        if (not meta.get("dataSourceIds") and not meta.get("fuentes")
+                and h["name"] not in ("es.datos.catalogo", "es.datos.salud")):
             print(f"  aviso {h['name']}: sin dataSourceIds")
+        # Regla dura: todo dato sale con su fuente ENLAZADA, en meta y en el texto.
+        fts = meta.get("fuentes") or []
+        sin_url = [f.get("capa") for f in fts if not f.get("url")]
+        if not fts:
+            fallos.append(f"{h['name']}: respuesta sin bloque de fuentes")
+            print(f"  FALLO {h['name']}: sin bloque de fuentes")
+        elif sin_url:
+            fallos.append(f"{h['name']}: fuentes sin enlace: {sin_url}")
+            print(f"  FALLO {h['name']}: fuentes sin enlace {sin_url}")
+        if "Fuentes:" not in texto:
+            fallos.append(f"{h['name']}: el texto no lleva el bloque Fuentes")
+            print(f"  FALLO {h['name']}: el texto no cita la fuente")
         print(f"  ok    {h['name']:<28} {meta.get('latencyMs', 0):>5} ms · {texto[:96]}…")
     if fallos:
         print(f"\nFALLO: {len(fallos)} incidencia(s)")
