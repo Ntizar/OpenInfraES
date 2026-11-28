@@ -288,6 +288,42 @@ En A, el propio `chat_web.py` sirve la página: cero infraestructura extra. En B
 MCP y traducir los esquemas a JS, a cambio de aguantar más visitas sin la VM. Las dos respetan la
 regla: la clave vive en el servidor, y el chat es un consumidor más del mismo vocabulario.
 
+## Citar: todo dato sale con su fuente enlazada
+
+Regla dura del servidor desde la v1.1.0, y no depende de que el modelo se acuerde de citar:
+
+- **`meta.fuentes`** viaja en toda respuesta con datos: `capa`, `organismo`, `titulo`, `url`,
+  `licencia`, `licencia_url`, `fecha_dato`, `edad_dias` y `caducado`.
+- **El texto de la respuesta termina con un bloque `Fuentes:`**, una línea por fuente, con el
+  enlace y la licencia. Si una fuente no declara URL, se escribe «(enlace sin declarar)» en vez
+  de omitirla: un dato sin enlace no se puede verificar, y esconderlo es peor que decirlo.
+- **Las herramientas sin capa** (catálogo, salud, «¿puedo responder?») citan el visor como
+  fuente de último recurso; nunca se devuelve un dato sin enlace.
+- **Un flujo en vivo declara su URL** en `URLS_VIVAS` (`ESIOS`, `ENTSO-E A75`, `OMIE`). Un flujo
+  nuevo sin entrada ahí sale con «enlace sin declarar» y el `--test` se pone rojo.
+- **El `--test` lo comprueba**: respuesta sin `meta.fuentes`, fuente sin `url` o texto sin el
+  bloque `Fuentes:` son fallo, no aviso. Es la única forma de que la regla no se degrade.
+
+## Métricas: la cifra con su definición
+
+`es.metricas` sirve las cifras agregadas que tienen definición escrita y prueba automática, en
+`scripts/metricas.py`:
+
+| métrica | qué responde | por qué no es un `sum()` |
+|---|---|---|
+| `potencia_instalada` | MW del parque eléctrico | descuenta las desmanteladas; el 61 % de las plantas no declara estado, así que filtrar por `in_service` daría 44.524 MW en vez de 125.331 |
+| `potencia_por_provincia` | el reparto geográfico | misma definición que la anterior, y el test exige que cuadren al MW |
+| `edar_capacidad` | mediana declarada de las EDAR | solo el 43 % de las depuradoras declara capacidad: la media no se extrapola |
+
+`python3 scripts/metricas.py --probar` es el recibo: comprueba que el desglose suma el total,
+que el denominador es la capa realmente servida y que el filtro de estado no ha desaparecido.
+
+## ¿Se puede responder?
+
+`es.puedo_responder` es el `check_answerable` de la federación: recibe la pregunta, busca el
+concepto en `INTENCIONES` y contesta con la herramienta que la resuelve o con un «no está».
+Un agente que pregunta antes de calcular no inventa una cifra con la capa de al lado.
+
 ## Fuentes de este documento
 
 - CivicMesh OS · Madrid Live — `https://d2xka41wp2rujl.cloudfront.net/api/state`,
