@@ -4,13 +4,13 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 646,
+ "features": 642,
  "paneles_localizados": 2539,
- "descargado": "2026-11-28T21:14:08",
+ "descargado": "2026-11-28T21:57:50",
  "mensajes_top": [
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
-   "paneles": 91
+   "paneles": 89
   },
   {
    "texto": "@H @F",
@@ -18,11 +18,11 @@
   },
   {
    "texto": "CON LLUVIA MODERE LA VELOCIDAD · CON CHOIVA MODERE A VELOCIDADE",
-   "paneles": 77
+   "paneles": 78
   },
   {
    "texto": "PRECAUCION BANCOS DE NIEBLA",
-   "paneles": 67
+   "paneles": 70
   },
   {
    "texto": "LA CARRETERA NO ES UN CIRCUITO",
@@ -30,7 +30,7 @@
   },
   {
    "texto": "EN MOTO CERO ALCOHOL CERO DROGAS",
-   "paneles": 27
+   "paneles": 26
   },
   {
    "texto": "EN N-232 4 EJES O MAS",
@@ -41,12 +41,12 @@
    "paneles": 6
   },
   {
-   "texto": "CONTROLES MOVILES DE VELOCIDAD",
+   "texto": "VELOCIDAD CONTROLADA POR RADAR · VELOCITAT CONTROLADA PER RADAR",
    "paneles": 6
   },
   {
-   "texto": "VELOCIDAD CONTROLADA POR RADAR · VELOCITAT CONTROLADA PER RADAR",
-   "paneles": 6
+   "texto": "CON VIENTO MODERE LA VELOCIDAD · CON VENTO MODERE A VELOCIDADE",
+   "paneles": 5
   }
  ]
 }
