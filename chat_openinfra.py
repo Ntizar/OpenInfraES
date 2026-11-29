@@ -1692,6 +1692,112 @@ def accion_contar(texto):
                      "poligono": bool(geom_mun)}}
 
 
+_PERFIL = {}
+_INDICADORES = [
+    (r"\bfarmacia", "farmacias", "{v} farmacias"),
+    (r"\bcolegio|educacion primaria|escuela", "colegios_primaria", "{v} colegios de primaria"),
+    (r"\bparo\b|desempleo|parados", "paro_por_mil", "{v} parados por mil habitantes"),
+    (r"\bafiliad", "afiliados_por_mil", "{v} afiliados a la Seguridad Social por mil habitantes"),
+    (r"\bedad media", "edad_media", "{v} años de edad media"),
+    (r"\bdensidad", "densidad_hab_km2", "{v} habitantes por km²"),
+    (r"\bextranjer", "porc_extranjeros", "{v} % de población extranjera"),
+    (r"\bestudios superiores|universitari", "porc_estudios_superiores",
+     "{v} % de la población con estudios superiores"),
+    (r"\bcobertura|fibra|banda ancha|100 ?mb", "cobertura_100mbps",
+     "{v} % con cobertura de 100 Mbps"),
+    (r"\bmayor(?:es)? de 65|\b65\b|tercera edad", "porc_mayores_65",
+     "{v} % de mayores de 65 años"),
+    (r"\bhospital", "hospital_cercano", "el hospital más cercano es {v}"),
+    (r"\baeropuerto", "aeropuerto_cercano", "el aeropuerto más cercano es {v}"),
+    (r"\bexplotacion(?:es)? agr", "explotaciones_agricolas", "{v} explotaciones agrícolas"),
+    (r"\bexplotacion(?:es)? ganad", "explotaciones_ganaderas", "{v} explotaciones ganaderas"),
+    (r"\brenta (?:media|neta)|cuanto se cobra|sueldo medio", "renta_neta_media",
+     "{v} € de renta neta media por persona"),
+]
+
+
+def _miles(n):
+    if isinstance(n, float) and n != int(n):
+        return ("{:,.2f}".format(n)).replace(",", "·").replace(".", ",").replace("·", ".")
+    try:
+        return "{:,}".format(int(n)).replace(",", ".")
+    except (TypeError, ValueError):
+        return str(n)
+
+
+def _perfil_municipal():
+    """cod/índice + nombre normalizado -> propiedades del perfil socioeconómico."""
+    global _PERFIL
+    if _PERFIL:
+        return _PERFIL
+    try:
+        d = json.load(open(os.path.join(DATOS, "perfil_municipal.geojson"), encoding="utf-8"))
+    except Exception:
+        return {}
+    for f in d.get("features") or []:
+        p = f.get("properties") or {}
+        nom = _norm(p.get("municipio") or "")
+        if not nom:
+            continue
+        p["_lonlat"] = (f["geometry"]["coordinates"] if f.get("geometry") else None)
+        _PERFIL[nom] = p
+    return _PERFIL
+
+
+def accion_indicador(texto):
+    """«¿cuántas farmacias hay en Santander?»: el indicador del perfil municipal del MITECO.
+
+    Hasta ahora el chat contestaba «no tengo» a las farmacias, el paro o la cobertura, y esos
+    datos llevan publicados por municipio en el sistema de reto demográfico desde 2023.
+    """
+    t = _norm(texto)
+    campo = plantilla = None
+    for patron, c, pl in _INDICADORES:
+        if re.search(patron, t):
+            campo, plantilla = c, pl
+            break
+    if not campo:
+        return None
+    perfil = _perfil_municipal()
+    if not perfil:
+        return None
+    # el municipio: la palabra (o pareja de palabras) más larga que exista en el perfil. Antes se
+    # quitaban palabras con una lista negra y «colegios de primaria» dejaba «primaria» delante:
+    # buscar en el propio diccionario se equivoca menos que adivinar qué sobra.
+    p = None
+    palabras = t.split()
+    for n in (3, 2, 1):
+        for i in range(max(0, len(palabras) - n + 1)):
+            frase = " ".join(palabras[i:i + n])
+            if len(frase) >= 4 and frase in perfil:
+                p = perfil[frase]
+                break
+        if p:
+            break
+    if not p:
+        d = buscar_municipio(t, limite=1) or lugar_exacto(t)
+        if d:
+            nom_d = _norm((d[0] if isinstance(d, list) else d).get("nombre", ""))
+            p = perfil.get(nom_d)
+    if not p:
+        return None
+    v = p.get(campo)
+    if v in (None, ""):
+        # un cero no es un dato ausente: se dice que no viene, no se pone 0
+        return {"verbo": "responder",
+                "texto": f"{p.get('municipio')}: el MITECO no publica ese dato para este municipio.",
+                "acciones": []}
+    valor = v if isinstance(v, str) else _miles(v)
+    texto = f"{p.get('municipio')} ({p.get('provincia')}): " + plantilla.format(v=valor) + "."
+    acciones = []
+    if p.get("_lonlat"):
+        lon, lat = p["_lonlat"][0], p["_lonlat"][1]
+        acciones.append({"tipo": "volar", "lat": lat, "lon": lon, "zoom": 11,
+                         "nombre": p.get("municipio")})
+    acciones.append({"tipo": "capa", "id": "perfil-municipal", "visible": True})
+    return {"verbo": "responder", "texto": texto, "acciones": acciones}
+
+
 def accion_dato(texto):
     """Renta, población o provincia de un municipio, con la cifra del INE que hay cargada."""
     t = _norm(texto)
@@ -2022,6 +2128,13 @@ def intencion_local(frase, lat=None, lon=None):
 
     if re.search(r"\bcerca\b|alrededor", t):
         return accion_cerca(lat, lon)
+
+    # «cuántas farmacias hay en Santander»: es un indicador del perfil municipal, no una capa que
+    # contar. Va antes de contar porque `accion_contar` no devuelve None cuando no encuentra capa:
+    # contesta «no tengo ninguna capa de…» y se queda con la pregunta.
+    r = accion_indicador(f)
+    if r:
+        return r
 
     # «cuántas paradas de autobús hay en Santander»: contar dentro del término municipal antes
     # de que el patrón de vuelo se quede con el nombre de la ciudad.

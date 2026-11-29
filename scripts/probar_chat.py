@@ -48,8 +48,15 @@ CASOS = [
     ("qué ríos pasan por Zaragoza", "responder", "Ebro"),
     ("cuántos habitantes tiene Santander", "responder", "175.425"),
     ("incendios activos ahora", "capa", "Focos"),
+    # perfil municipal (MITECO): preguntas que antes eran «no tengo»
+    ("cuántas farmacias hay en Santander", "responder", "92 farmacias"),
+    ("cuántos colegios de primaria hay en Sevilla", "responder", "colegios de primaria"),
+    ("cuál es el paro en Madrid", "responder", "parados por mil"),
+    ("densidad de Barcelona", "responder", "habitantes por km"),
+    ("renta media de Madrid", "responder", "renta neta media"),
+    ("cuánta gente mayor de 65 hay en Santander", "responder", "mayores de 65"),
     # lo que no se tiene se dice, no se inventa
-    ("cuántas farmacias hay en Santander", "responder", "No tengo"),
+    ("cuántas gasolineras hay en Santander", "responder", "Santander"),
     ("llévame a Avenida de Europa 8, Santander", "volar", "Santander"),
 ]
 

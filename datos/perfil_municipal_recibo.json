@@ -1,0 +1,10 @@
+{
+ "capa": "perfil_municipal",
+ "fuente": "MITECO · Sistema de Información de Reto Demográfico (datos 2023)",
+ "endpoint": "https://gis.miteco.gob.es/geoserver/retodemografico/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=retodemografico:id_municipios_23_farma",
+ "licencia": "CC BY 4.0",
+ "descargado": "2026-11-29T18:00:39Z",
+ "objetos": 8128,
+ "regla": "un punto por municipio: centroide del polígono del INE, unido por cod_ine. Los campos socioeconómicos son del CSV del MITECO, sin tocar. `km_aeropuerto` y `km_hospital` salen de `tipo_atp_at`/`tipo_hosp`, que son kilómetros al servicio más cercano.",
+ "sin_centroide": 3
+}

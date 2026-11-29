@@ -210,6 +210,9 @@ RE_UNIDAD = re.compile(r"\(([^)]{1,18})\)\s*$")
 # a preguntas que el dato sí responde. Se escribe a mano: un sinónimo inventado es peor
 # que ninguno.
 ALIAS_CAPA: dict[str, list[str]] = {
+    "perfil-municipal": ["farmacia", "farmacias", "colegios", "colegio", "renta media", "renta neta",
+                         "paro", "desempleo", "estudios superiores", "cobertura 100", "fibra",
+                         "poblacion extranjera", "edad media", "hospital", "perfil municipal"],
     "carburantes": ["gasolinera", "gasolineras", "surtidor", "surtidores", "precio combustible",
                     "gasolina", "gasoleo", "diesel", "combustible"],
     "vias-verdes": ["via verde", "vias verdes", "senda", "sendas", "itinerario verde"],
@@ -340,6 +343,7 @@ SEMANTICA: dict[str, tuple] = {
     "osm_id": ("Id en OpenStreetMap", None, None),
     "objectid": ("Id de la fuente (ArcGIS)", None, "interno"),
     "codine": ("Código INE del núcleo", None, None),
+    "cod_ine": ("Código INE del municipio", None, "interno"),
     "cod_rio": ("Código de río (MITERD)", None, None),
     "inactivo": ("Punto de control inactivo", None, "sí/no: ya no se muestrea"),
     "depuradora": ("Depuradora que vierte", None, "código UWWTD"),
