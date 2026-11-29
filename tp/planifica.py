@@ -78,6 +78,21 @@ def hav(a, b, c, d):
     return 2 * R * math.asin(math.sqrt(x))
 
 
+def perfil_de_dia(dia=None):
+    """Día de la semana (0 lunes … 6 domingo) → perfil del índice: 0 laborable, 1 sábado, 2 domingo.
+
+    El índice guarda tres perfiles por línea (`L[2]`), no siete. Antes el planificador pasaba
+    siempre 0, así que un sábado o un domingo se servía con el horario de un martes: frecuencias de
+    laborable en días sin cole, y líneas que no circulan el domingo aparecían como si lo hicieran.
+    """
+    if dia is None:
+        import datetime
+        dia = datetime.date.today().weekday()
+    if not isinstance(dia, int) or not 0 <= dia <= 6:
+        return 0
+    return 0 if dia <= 4 else (1 if dia == 5 else 2)
+
+
 def hmm(t):
     h, m = t.split(":")
     return int(h) * 60 + int(m)
@@ -104,10 +119,15 @@ class Red:
         self._cache_dist = {}
         self._largo = {}
 
-    def lineas_de(self, sid, dia):
+    def lineas_de(self, sid, dia=None):
+        """Líneas que paran en `sid` con servicio ese día. `dia` = 0 lunes … 6 domingo."""
+        perfil = perfil_de_dia(dia)
         out = {}
         for L in self.hor.get(sid, []):
-            per = L[2][dia]
+            perfiles = L[2]
+            if perfil >= len(perfiles):
+                continue
+            per = perfiles[perfil]
             if per:
                 out[L[0]] = (L[1], per[0], hmm(per[1]), hmm(per[2]), per[3])
         return out
@@ -239,7 +259,7 @@ class Planificador:
                 out.append([info[2], info[1]])
         return out
 
-    def plan(self, origen, destino, hora, dia=0):
+    def plan(self, origen, destino, hora, dia=None):
         t0 = hmm(hora)
         O = self.cerca(origen[0], origen[1], 1200)
         D = {n: (nom, la, lo) for _, n, nom, la, lo in self.cerca(destino[0], destino[1], 3000)}
@@ -362,7 +382,8 @@ def main():
     ap.add_argument("--de", required=True)
     ap.add_argument("--a", required=True)
     ap.add_argument("--hora", default="08:00")
-    ap.add_argument("--dia", type=int, default=0)
+    ap.add_argument("--dia", type=int, default=None,
+                    help="0 lunes … 6 domingo; por defecto, hoy")
     a = ap.parse_args()
     p = Planificador()
     print("indice: %d paradas, %d celdas" % (len(p.idx), len(p.celda)))

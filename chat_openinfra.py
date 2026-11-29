@@ -736,6 +736,27 @@ def precalienta_redes(n=12):
     return hechas
 
 
+def _pascua(anio):
+    """Domingo de Pascua (algoritmo de Gauss). Para el Viernes Santo, que es festivo nacional."""
+    a, b, c = anio % 19, anio % 4, anio % 7
+    d = (19 * a + 24) % 30
+    e = (2 * b + 4 * c + 6 * d + 5) % 7
+    dia = 22 + d + e
+    if dia > 31:
+        return __import__("datetime").date(anio, 4, dia - 31)
+    return __import__("datetime").date(anio, 3, dia)
+
+
+def _es_festivo(fecha=None):
+    """Festivos nacionales. En festivo, casi todas las redes usan el horario de domingo."""
+    import datetime
+    f = fecha or datetime.date.today()
+    fijos = {(1, 1), (1, 6), (5, 1), (8, 15), (10, 12), (11, 1), (12, 6), (12, 8), (12, 25)}
+    if (f.month, f.day) in fijos:
+        return True
+    return f == _pascua(f.year) - datetime.timedelta(days=2)   # Viernes Santo
+
+
 def _hora_ahora():
     """Hora de Madrid. El proceso puede ir en UTC y el GTFS va en hora local: sin esto los
     horarios salían una hora antes y no cuadraban con el reloj de nadie."""
@@ -745,6 +766,10 @@ def _hora_ahora():
         ahora = datetime.datetime.now(ZoneInfo("Europe/Madrid"))
     except Exception:
         ahora = datetime.datetime.utcnow() + datetime.timedelta(hours=1)
+    # en festivo se usa el perfil de domingo: es lo que hacen casi todas las redes y sin esto
+    # un 25 de diciembre salía con frecuencias de martes
+    if _es_festivo(ahora.date()):
+        return ahora.strftime("%H:%M"), 6
     return ahora.strftime("%H:%M"), ahora.weekday()
 
 
@@ -758,7 +783,9 @@ def rutas_tp(o, d, hora=None, dia=None, tope=3):
     if not p:
         return []
     h, dd = _hora_ahora()
-    hora, dia = hora or h, (0 if dia is None else dia)
+    # el día importa: el índice trae tres perfiles (laborable, sábado, domingo) y antes esto
+    # pasaba siempre 0, así que sábados y domingos se servían con horario de laborable
+    hora, dia = hora or h, (dd if dia is None else dia)
     try:
         res = p.plan((o["lat"], o["lon"]), (d["lat"], d["lon"]), hora, dia)
     except Exception as e:
@@ -920,16 +947,49 @@ def _red_completa(cid, descargar=True):
     return _META_RED[cid]
 
 
-def _activos_hoy(serv):
-    """Qué servicios corren hoy según calendar/calendar_dates del propio feed."""
+def _fecha_madrid():
+    import datetime
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.datetime.now(ZoneInfo("Europe/Madrid")).date()
+    except Exception:
+        return datetime.date.today()
+
+
+_ACTIVOS = {}   # (cid, fecha) -> set de servicios activos: calcularlo cuesta una pasada por 736k
+                # excepciones en las redes grandes y no cambia en todo el día
+
+
+def _activos_hoy(serv, fecha=None, cid=None):
+    """Qué servicios corren HOY según calendar/calendar_dates del propio feed.
+
+    La versión anterior añadía **todas** las excepciones de tipo 1 sin mirar la fecha: un servicio
+    especial de un festivo de agosto se daba por activo todos los días del año, así que sábados y
+    domingos mostraban viajes que no existen. Y las de tipo 2 (servicio suprimido) no se restaban.
+    """
+    fecha = fecha or _fecha_madrid()
+    chave = (cid, fecha.isoformat())
+    if cid and chave in _ACTIVOS:
+        return _ACTIVOS[chave]
     _, dia = _hora_ahora()          # 0 lunes … 6 domingo
     cal = serv.get("calendario") or {}
-    if not cal:
+    if not cal and not serv.get("excepciones"):
         return None                      # sin calendario no se puede filtrar: vale todo
     act = {sid for sid, v in cal.items() if len(v) > 6 and str(v[dia]) in ("1", "true", "True")}
-    for sid, fecha, tipo in (serv.get("excepciones") or []):
+    f = fecha.strftime("%Y%m%d")
+    for ex in (serv.get("excepciones") or []):
+        try:
+            sid, fx, tipo = ex[0], str(ex[1]), str(ex[2])
+        except (IndexError, TypeError):
+            continue
+        if fx != f:
+            continue
         if tipo == "1":
-            act.add(sid)
+            act.add(sid)          # servicio añadido ese día concreto
+        elif tipo == "2":
+            act.discard(sid)      # servicio suprimido ese día concreto
+    if cid:
+        _ACTIVOS[chave] = act
     return act
 
 
@@ -941,7 +1001,9 @@ def salidas_parada(cid, sid, n=6, descargar=True):
     viajes que paran aquí, la segunda busca el terminal de cada uno para decir el destino.
     """
     cid, sid = str(cid), str(sid)
-    clave = (cid, sid)
+    # la clave lleva la FECHA: antes era (cid, sid) y la primera consulta de un día se servía
+    # también al día siguiente, así que el sábado podía estar viendo el horario del viernes
+    clave = (cid, sid, _fecha_madrid().isoformat())
     if clave in _SALIDAS:
         return _SALIDAS[clave]
     red = _red_completa(cid, descargar)
@@ -952,7 +1014,7 @@ def salidas_parada(cid, sid, n=6, descargar=True):
     if not os.path.exists(st):
         _SALIDAS[clave] = []
         return []
-    activos = _activos_hoy(red["serv"])
+    activos = _activos_hoy(red["serv"], cid=cid)
     trips = red["serv"].get("trips") or {}
     ahora = _ahora_min()
 
@@ -983,7 +1045,7 @@ def salidas_parada(cid, sid, n=6, descargar=True):
                 continue
             hora = c[i_dep] or c[i_arr]
             m = _hhmm_min(hora)
-            if m is None or m < ahora - 2:
+            if m is None:
                 continue
             t = trips.get(tid)
             if not t or (activos is not None and t[1] not in activos):
@@ -1009,10 +1071,13 @@ def salidas_parada(cid, sid, n=6, descargar=True):
             continue
         vistos.add(f)
         out.append({"hora": f[0], "min": m, "linea": nom_ruta, "modo": modo, "destino": dest})
-        if len(out) >= n:
-            break
+    # se cachea el día entero y el «a partir de ahora» se aplica al servir. Antes se cortaba
+    # antes de cachear y la lista se quedaba congelada en la hora de la primera consulta: a las
+    # 18:00 el sábado seguía enseñando las salidas de las 08:00 y nada más.
     _SALIDAS[clave] = out
-    return out
+    ahora = _ahora_min()
+    proximas = [o for o in out if o["min"] >= ahora - 2]
+    return proximas[:n]
 
 
 def _hhmm_min(t):
