@@ -26,14 +26,36 @@ def _indices():
     if os.path.isdir(os.path.join(AQUI, "paradas")):
         return AQUI
     import tarfile
-    destino = os.environ.get("OPENINFRAES_GTFS",
-                             os.path.join(os.path.expanduser("~"), ".cache", "openinfraes-gtfs"))
+    # En el contenedor esto tiene que caer en /data, que es lo único que sobrevive a un
+    # despliegue. En ~/.cache se descomprimía en cada arranque y, si dos peticiones llegaban
+    # a la vez, las dos extraían el mismo tar: de ahí los 84 s de la primera consulta a
+    # Barcelona y el riesgo de dejar los índices a medias.
+    destino = (os.environ.get("OPENINFRAES_GTFS")
+               or os.path.join(os.environ.get("DATOS") or os.path.expanduser("~/.cache"),
+                               "gtfs"))
     listo = os.path.join(destino, ".listo")
     if not os.path.exists(listo):
         os.makedirs(destino, exist_ok=True)
-        with tarfile.open(os.path.join(AQUI, "indices.tar.gz"), "r:gz") as t:
-            t.extractall(destino)
-        open(listo, "w").write("ok")
+        # cerrojo por fichero: el que llegue segundo espera y no vuelve a extraer
+        cerrojo = os.path.join(destino, ".lock")
+        try:
+            fd = os.open(cerrojo, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            os.close(fd)
+            with tarfile.open(os.path.join(AQUI, "indices.tar.gz"), "r:gz") as t:
+                t.extractall(destino)
+            open(listo, "w").write("ok")
+        except FileExistsError:
+            import time as _t
+            for _ in range(600):
+                if os.path.exists(listo):
+                    break
+                _t.sleep(0.2)
+        finally:
+            if os.path.exists(cerrojo):
+                try:
+                    os.unlink(cerrojo)
+                except OSError:
+                    pass
     return destino
 
 

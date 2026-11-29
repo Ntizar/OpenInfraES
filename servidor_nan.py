@@ -433,8 +433,31 @@ def precalienta_transporte():
         print(f"precalentado del transporte falló: {type(e).__name__}: {e}", flush=True)
 
 
+def prepara_indices():
+    """Descomprime los índices del GTFS ANTES de aceptar la primera petición.
+
+    Son 9 MB de tar.gz: si se extraen dentro de una consulta, el usuario que llega primero paga
+    la descompresión (medido: 84 s en Barcelona) y, si llegan dos a la vez, los dos escriben el
+    mismo directorio. Aquí se paga una vez, al arrancar, y el healthcheck tiene 15 s de margen.
+    """
+    import time
+    t0 = time.time()
+    aqui = os.path.dirname(os.path.abspath(__file__))
+    gtfs_dir = os.environ.get("GTFS_DIR", os.path.join(aqui, "tp"))
+    if not os.path.isdir(gtfs_dir):
+        gtfs_dir = os.path.expanduser("~/Projects/gtfs-espana")
+    try:
+        if gtfs_dir not in sys.path:
+            sys.path.insert(0, gtfs_dir)
+        import planifica  # noqa: F401  (importar ya resuelve y extrae los índices)
+        print(f"índices del transporte listos en {time.time() - t0:.1f}s", flush=True)
+    except Exception as e:
+        print(f"no he podido preparar los índices: {type(e).__name__}: {e}", flush=True)
+
+
 def main():
     os.makedirs(DATOS, exist_ok=True)
+    prepara_indices()
     import threading
     threading.Thread(target=precalienta_transporte, daemon=True).start()
     srv = ThreadingHTTPServer(("0.0.0.0", PUERTO), Handler)
