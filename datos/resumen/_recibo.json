@@ -1,6 +1,6 @@
 {
  "paso": 0.05,
- "generado": "2026-11-29T23:42:20Z",
+ "generado": "2026-11-29T23:44:33Z",
  "capas": {
   "gtfsrt": {
    "total": 5,
@@ -12,10 +12,35 @@
    "celdas": 422,
    "bytes": 6353
   },
-  "incendios-activos": {
-   "total": 29,
-   "celdas": 28,
-   "bytes": 471
+  "embalses": {
+   "total": 402,
+   "celdas": 390,
+   "bytes": 5857
+  },
+  "vertidos": {
+   "total": 2453,
+   "celdas": 2210,
+   "bytes": 32903
+  },
+  "trafico-estaciones": {
+   "total": 1074,
+   "celdas": 538,
+   "bytes": 7772
+  },
+  "sct-camaras": {
+   "total": 38,
+   "celdas": 24,
+   "bytes": 391
+  },
+  "dgt-paneles": {
+   "total": 513,
+   "celdas": 343,
+   "bytes": 5200
+  },
+  "dgt-incidencias": {
+   "total": 707,
+   "celdas": 439,
+   "bytes": 6611
   },
   "sismos": {
    "total": 103,
