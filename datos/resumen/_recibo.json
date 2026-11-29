@@ -1,6 +1,6 @@
 {
  "paso": 0.05,
- "generado": "2026-11-29T13:15:55Z",
+ "generado": "2026-11-29T13:47:37Z",
  "capas": {
   "residuos": {
    "total": 14,
@@ -23,14 +23,19 @@
    "bytes": 7772
   },
   "dgt-paneles": {
-   "total": 728,
+   "total": 711,
    "celdas": 432,
-   "bytes": 6528
+   "bytes": 6525
   },
   "dgt-incidencias": {
-   "total": 935,
-   "celdas": 619,
-   "bytes": 9293
+   "total": 923,
+   "celdas": 592,
+   "bytes": 8893
+  },
+  "estaciones-autobus": {
+   "total": 213,
+   "celdas": 175,
+   "bytes": 2664
   },
   "sismos": {
    "total": 98,
