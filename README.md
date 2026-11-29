@@ -22,6 +22,24 @@ Lo que se puede hacer con él:
 
 ---
 
+## En imágenes
+
+**El visor.** España entera con la red de 400 y 220 kV y el parque de generación: 24.575 objetos
+pintados en una sola vista, todos descargados de su fuente y todos contables con un script.
+
+![El visor de OpenInfraES con la red eléctrica y la generación](docs/img/visor.jpg)
+
+**El chat haciendo lo que dice que hace**: contar, avisar de lo que no hay, y volar al sitio.
+
+![El chat del visor: dos preguntas, dos respuestas contadas y el mapa moviéndose](docs/img/chat.gif)
+
+*«¿Cuántas paradas de autobús hay en Santander?»* → **606** en el término municipal y **207.881** en
+toda España, con la capa encendida y el mapa en Santander. *«¿Cuánto ruido hay en Madrid?»* → **65 dB
+de día y 55 de noche** a menos de 150 m, por encima de los umbrales de la OMS, **avisando** de que son
+isófonas oficiales y no el nivel de cada fachada. Ninguna de las dos cifras está escrita a mano: las
+dos salen de contar el fichero.
+
+
 ## Cómo funciona
 
 Cuatro etapas, y una regla que las cruza todas: **lo que no se puede volver a medir, no se sirve**.
@@ -225,6 +243,16 @@ curl -s -X POST https://openinfraes-ntizar-ntizar.apps.nan.builders/api/chat \
   -H 'Content-Type: application/json' -d '{"q":"¿cuántas paradas de autobús hay en Santander?"}'
 # -> "Santander (Cantabria): 606 paradas."
 ```
+
+| Le preguntas | Contesta |
+|---|---|
+| ¿cuántas paradas de autobús hay en Santander? | **606** en el término municipal · **207.881** en toda España |
+| ¿cuánto ruido hay en Madrid? | **65 dB** de día y **55** de noche a <150 m, y avisa de que son isófonas |
+| ¿cuántas farmacias hay en Santander? | **92**, del perfil municipal del MITECO |
+| ¿cuál es la renta media de Madrid? | **43.003 €** |
+| ¿cuántos embalses hay en Galicia? | **34**, contando solo los que declaran comunidad |
+| informe de Cantabria | población, paradas, embalses, humedales, nitratos, vertidos, ríos y carreteras |
+| llévame a la calle Mayor 1 de Madrid | vuela, ficha la dirección y da el código postal |
 
 Lo que entiende hoy: **contar** por municipio, comunidad, provincia o España; **sumar kilómetros**;
 **informes** de un municipio o una región; **aire** (ICA y peor estación); **tráfico** (cámara, IMD,
