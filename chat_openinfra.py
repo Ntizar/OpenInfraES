@@ -1936,9 +1936,14 @@ def accion_trafico(texto):
             dentro.append((cid, etiqueta, f.get("properties") or {}, p[0], p[1]))
 
     if via_pts:
-        caja = ([min(x for x, _ in via_pts), min(y for _, y in via_pts),
-                 max(x for x, _ in via_pts), max(y for _, y in via_pts)])
-        centro = ((caja[1] + caja[3]) / 2, (caja[0] + caja[2]) / 2)
+        # Se vuela a las cámaras, no al centro de la calle: en la Diagonal las dos cámaras están en
+        # la B-23 y la C-31, fuera del Eixample, y a zoom 15 no se veía ninguna.
+        if dentro:
+            centro = (sum(d[4] for d in dentro) / len(dentro), sum(d[3] for d in dentro) / len(dentro))
+        else:
+            caja = [min(x for x, _ in via_pts), min(y for _, y in via_pts),
+                    max(x for x, _ in via_pts), max(y for _, y in via_pts)]
+            centro = ((caja[1] + caja[3]) / 2, (caja[0] + caja[2]) / 2)
 
     if not dentro and via_pts and centro:
         # La calle no tiene cámaras a su vera: se contesta con la ciudad, que es lo que el usuario
@@ -1976,7 +1981,8 @@ def accion_trafico(texto):
         redes.setdefault(cid, (etiqueta, []))[1].append(pr)
     acciones = [{"tipo": "capa", "id": cid, "visible": True} for cid in redes]
     if centro:
-        acciones.append({"tipo": "volar", "centro": [centro[1], centro[0]], "zoom": 15 if via_pts else 11})
+        acciones.append({"tipo": "volar", "centro": [centro[1], centro[0]],
+                         "zoom": 13 if via_pts else 11})
 
     vias = []
     for _, _, pr, _, _ in dentro:
