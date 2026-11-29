@@ -103,8 +103,24 @@ def _carga(nombre):
 
 
 def capas() -> dict[str, dict]:
+    """Las capas del visor, con los alias del diccionario pegados.
+
+    `capas.json` trae el nombre oficial; `esquema.json` trae cómo llama la gente a cada
+    capa («gasolineras» → `carburantes`). El chat busca por los dos: sin esto, la frase
+    que un visitante escribe de verdad no encuentra la capa aunque el dato esté.
+    """
+    if "capas" in _CACHE:
+        return _CACHE["capas"]
     d = _carga("capas.json") or {"capas": []}
-    return {c["id"]: c for c in d["capas"]}
+    esq = {c["id"]: c for c in (_carga("esquema.json") or {}).get("capas", [])}
+    out = {}
+    for c in d["capas"]:
+        extra = (esq.get(c["id"]) or {}).get("alias") or []
+        if extra:
+            c = {**c, "alias": list(dict.fromkeys(list(c.get("alias") or []) + extra))}
+        out[c["id"]] = c
+    _CACHE["capas"] = out
+    return out
 
 
 def municipios() -> list[dict]:
@@ -286,7 +302,8 @@ def buscar_capa(texto):
     palabras = [p for p in obj.split() if len(p) > 2] or obj.split()
     mejor, puntos_mejor = None, 0
     for cid, c in capas().items():
-        alias = _norm(c.get("etiqueta") or "") + " " + _norm(cid.replace("-", " ")) + " " + _norm(c.get("grupo") or "")
+        alias = (_norm(c.get("etiqueta") or "") + " " + _norm(cid.replace("-", " "))
+                 + " " + _norm(c.get("grupo") or "") + " " + _norm(" ".join(c.get("alias") or [])))
         if _norm(c.get("etiqueta") or "") == obj:
             puntos = 200
         elif obj in alias:
