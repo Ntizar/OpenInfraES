@@ -27,6 +27,11 @@ CASOS = [
     ("cámaras de Barcelona", "responder", "Cataluña · SCT"),
     ("atascos en Bilbao", "responder", "País Vasco"),
     ("tráfico en Vitoria", "responder", "País Vasco"),
+    # «tanques» es lo que escribe el dictado del móvil cuando dice «atascos»; y una calle sin ciudad
+    # no se adivina (hay diagonales en media España).
+    ("¿hay tanques en la diagonal?", "responder", "ciudad"),
+    ("atascos en la Diagonal de Barcelona", "responder", "Diagonal"),
+    ("cuántos tanques de agua hay en Madrid", "responder", "Embalses"),
     ("atascos en Madrid", "responder", "cámaras"),
     ("tráfico en Zaragoza", "responder", "cámaras"),
     # El fallo que reportó el usuario en el móvil: «Gasolineras Cataluña más baratas» contestaba

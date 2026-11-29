@@ -1800,7 +1800,12 @@ def sugerir_capas(frase, n=3):
     return sorted(puntos.items(), key=lambda kv: -kv[1])[:n]
 
 
-RE_TRAFICO = re.compile(r"\b(atascos?|circulacion|congestion|retenciones?|trafico|dgt)\b")
+# «tanques» entra porque el dictado del móvil convierte «atascos» en «tanques» más de lo que parece,
+# pero solo cuando la frase no habla de depósitos: «¿cuántos tanques de agua hay?» no es tráfico.
+# «tanques» entra porque el dictado del móvil convierte «atascos» en «tanques» más de lo que parece,
+# pero solo cuando la frase no habla de depósitos: «¿cuántos tanques de agua hay?» no es tráfico.
+RE_TRAFICO = re.compile(r"\b(atascos?|tanques?|circulacion|congestion|retenciones?|trafico|dgt)\b")
+NO_TRAFICO = re.compile(r"\b(agua|combustible|gasolina|gasoleo|aceite|deposito|reserva|gas|lpg)\b")
 
 # Las tres redes de cámaras. La DGT no publica las de Cataluña ni el País Vasco (competencias
 # transferidas): se piden a cada comunidad, con el mismo esquema, y se suman para la zona pedida.
@@ -1826,24 +1831,90 @@ SIN_DGT = {
     "araba": "el tráfico del País Vasco está transferido al Gobierno Vasco",
 }
 
+VIA_URL = "https://www.cartociudad.es/geocoder/api/geocoder/find"
+
+# Palabras que no son una vía aunque estén en la frase.
+_NO_VIA = {"la", "el", "los", "las", "un", "una", "de", "del", "en", "por", "que", "hay", "como",
+           "esta", "estan", "cerca", "junto", "sobre", "aqui", "alli", "donde", "cuanto", "mucha",
+           "mucho", "poco", "hoy", "ahora", "dia", "camara", "camaras", "foto", "fotos", "imagen",
+           "vivo", "estado", "nivel", "punto", "puntos", "ver"}
+
+
+def _posible_via(t, excluir=()):
+    """Palabras de la frase que podrían ser el nombre de una calle.
+
+    Se descarta lo que pregunta u ordena, el tiempo, las preposiciones y el nombre de la ciudad: en
+    «atascos en la diagonal de barcelona» queda «diagonal», y en «hay atascos en Barcelona», nada.
+    """
+    fuera = {_norm(x) for x in excluir} | _NO_VIA | {p for p in _NO_CAPA}
+    out = []
+    for p in t.split():
+        if p in fuera or len(p) < 3 or RE_TRAFICO.search(p):
+            continue
+        out.append(p)
+    return " ".join(out[:3])
+
+
+def _geocodifica_via(via, ciudad):
+    """Vía + ciudad → (nombre, [(lon, lat)...]) con CartoCiudad, sin clave.
+
+    La ciudad no es opcional: «la diagonal» a secas resuelve a un cortijo de Utrera. Si no hay ciudad
+    o el resultado no es una calle, devuelve None y el chat pide la ciudad en vez de inventarla.
+    """
+    if not via or not ciudad:
+        return None
+    q = urllib.parse.quote(" ".join((via + " " + ciudad).split()))
+    try:
+        req = urllib.request.Request(VIA_URL + "?q=" + q + "&limit=1",
+                                     headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            d = json.load(r)
+    except Exception:
+        return None
+    if (d.get("type") or "") != "callejero":
+        return None
+    pts = [(float(a), float(b)) for a, b in
+           re.findall(r"(-?\d+\.\d+)\s+(-?\d+\.\d+)", d.get("geom") or "")]
+    if len(pts) < 2:
+        return None
+    nombre = (d.get("address") or via).title()
+    return nombre, pts
+
 
 def accion_trafico(texto):
-    """«¿Hay atascos en Barcelona?»: no hay dato de congestión, pero sí cámaras de tres redes.
+    """«¿Hay atascos en la Diagonal?»: no hay dato de congestión, pero sí cámaras de tres redes.
 
     Lo útil y lo honesto es lo mismo: no tengo el nivel de atasco en vivo, pero tengo el punto donde
-    mirar y te llevo a él. La DGT cubre 43 provincias; Cataluña y el País Vasco tienen red propia,
-    así que se consultan las tres y se suma lo que caiga dentro de la zona pedida.
+    mirar y te llevo a él. La DGT cubre 43 provincias; Cataluña y el País Vasco tienen red propia, así
+    que se consultan las tres y se suma lo que caiga dentro de la zona o junto a la vía pedida.
     """
     t = _norm(texto)
     if not RE_TRAFICO.search(t):
         return None
     if re.search(r"\b(imd|intensidad|aforo|cuantos km|cuanto trafico|pesados|km de)\b", t):
         return None                      # eso sí es IMD, y lo cuenta accion_contar
+    if "tanque" in t and NO_TRAFICO.search(t):
+        return None                      # habla de depósitos, no de atascos
+
     nombre_zona, geom, centro, tipo_zona = _zona_de(texto)
+    # ¿Pide una calle? «en la diagonal de barcelona»: se geocodifica la vía y se cuenta a su vera.
+    via, via_pts = "", None
+    cand = _posible_via(t, _norm(nombre_zona).split())
+    if cand:
+        g = _geocodifica_via(cand, nombre_zona if tipo_zona else "")
+        if g and _norm(g[0]) != _norm(nombre_zona) and _norm(nombre_zona) not in _norm(g[0]):
+            via, via_pts = g
+        elif not tipo_zona:
+            return {"verbo": "responder",
+                    "texto": f"«{cand.title()}» hay en varias ciudades y no quiero adivinar la "
+                             f"ciudad. Dime cuál —«atascos en la Diagonal de Barcelona»— y te llevo "
+                             f"a las cámaras que la vigilan.",
+                    "acciones": [], "dato": {"via": cand, "falta": "ciudad"}}
+
     # Las cámaras están en las carreteras, no en el casco: para un municipio se mira un entorno de
-    # 45 km. Filtrando por el polígono del término, Barcelona daba cero cámaras.
+    # 45 km, para una calle 2 km a cada lado, y para una comunidad su polígono.
     es_municipio = tipo_zona == "municipio" and bool(centro)
-    dentro = []          # [(red, etiqueta, props)]
+    dentro = []          # [(red, etiqueta, props, lon, lat)]
     for cid, etiqueta in REDES_CAMARAS:
         c = capas().get(cid) or {}
         if not c:
@@ -1852,47 +1923,76 @@ def accion_trafico(texto):
             p = _punto_de(f.get("geometry"))
             if not p:
                 continue
-            if geom and not es_municipio:
+            if via_pts:
+                cerca = min(_dist_km(lat, lon, p[1], p[0]) for lon, lat in via_pts[::max(1, len(via_pts) // 40)])
+                if cerca > 2:
+                    continue
+            elif geom and not es_municipio:
                 if not _en_geometria(p[0], p[1], geom):
                     continue
             elif centro:
                 if _dist_km(centro[0], centro[1], p[1], p[0]) > 45:
                     continue
-            dentro.append((cid, etiqueta, f.get("properties") or {}))
+            dentro.append((cid, etiqueta, f.get("properties") or {}, p[0], p[1]))
+
+    if via_pts:
+        caja = ([min(x for x, _ in via_pts), min(y for _, y in via_pts),
+                 max(x for x, _ in via_pts), max(y for _, y in via_pts)])
+        centro = ((caja[1] + caja[3]) / 2, (caja[0] + caja[2]) / 2)
+
+    if not dentro and via_pts and centro:
+        # La calle no tiene cámaras a su vera: se contesta con la ciudad, que es lo que el usuario
+        # quiere saber de todas formas, en vez de «no tengo» a secas.
+        via, via_pts = "", None
+        geom, centro, tipo_zona = None, centro, ("municipio" if centro else None)
+        for cid, etiqueta in REDES_CAMARAS:
+            c = capas().get(cid) or {}
+            for f in (_carga(_rel(c.get("fichero"))) or {}).get("features") or []:
+                p = _punto_de(f.get("geometry"))
+                if p and _dist_km(centro[0], centro[1], p[1], p[0]) <= 45:
+                    dentro.append((cid, etiqueta, f.get("properties") or {}, p[0], p[1]))
+
     if not dentro:
-        motivo = SIN_DGT.get(_norm(nombre_zona))
+        lugar = f"junto a {via}" if via else f"en {nombre_zona}"
+        motivo = SIN_DGT.get(_norm(nombre_zona)) if not via else None
         if motivo:
             return {"verbo": "responder",
-                    "texto": f"De {nombre_zona} no tengo cámaras: {motivo}, y esa red no está en mi "
-                             f"fuente. Lo que sí tengo de sus carreteras es la intensidad media diaria "
-                             f"(IMD, 2021). Te enciendo la IMD y te llevo.",
+                    "texto": f"No tengo cámaras {lugar}: {motivo}, y esa red no está en mi fuente. "
+                             f"Lo que sí tengo de sus carreteras es la intensidad media diaria (IMD, "
+                             f"2021). Te enciendo la IMD y te llevo.",
                     "acciones": [{"tipo": "capa", "id": "trafico-imd", "visible": True}]
                                 + ([{"tipo": "volar", "centro": [centro[1], centro[0]], "zoom": 9}]
                                    if centro else []),
                     "dato": {"zona": nombre_zona, "camaras": 0, "motivo": "competencia transferida"}}
         return {"verbo": "responder",
-                "texto": f"No tengo cámaras de tráfico en {nombre_zona}. Dime otra provincia o "
-                         f"ciudad, o enciende la IMD para ver la intensidad de sus carreteras.",
+                "texto": f"No tengo cámaras de tráfico {lugar}. Prueba con otra ciudad o enciende la "
+                         f"IMD para ver la intensidad de sus carreteras.",
                 "acciones": [{"tipo": "capa", "id": "trafico-imd", "visible": True}],
-                "dato": {"zona": nombre_zona, "camaras": 0}}
+                "dato": {"zona": nombre_zona, "via": via, "camaras": 0}}
 
     # Se encienden solo las redes que aportan cámaras a esta zona.
     redes = {}
-    for cid, etiqueta, pr in dentro:
+    for cid, etiqueta, pr, lon, lat in dentro:
         redes.setdefault(cid, (etiqueta, []))[1].append(pr)
     acciones = [{"tipo": "capa", "id": cid, "visible": True} for cid in redes]
     if centro:
-        acciones.append({"tipo": "volar", "centro": [centro[1], centro[0]], "zoom": 11})
+        acciones.append({"tipo": "volar", "centro": [centro[1], centro[0]], "zoom": 15 if via_pts else 11})
 
     vias = []
-    for _, _, pr in dentro:
+    for _, _, pr, _, _ in dentro:
         v = (pr.get("carretera") or "").strip()
         if v and len(v) < 12 and v not in vias:
             vias.append(v)
     miles = f"{len(dentro):,}".replace(",", ".")
     una = len(dentro) == 1
-    donde = "" if nombre_zona == "España" else (
-        f" en el entorno de {nombre_zona} (45 km)" if es_municipio else f" de {nombre_zona}")
+    if via_pts:
+        donde = f" a menos de 2 km de {via}"
+    elif nombre_zona == "España":
+        donde = ""
+    elif es_municipio:
+        donde = f" en el entorno de {nombre_zona} (45 km)"
+    else:
+        donde = f" de {nombre_zona}"
     partes = [f"{len(props):,}".replace(",", ".") + " de " + e for e, props in redes.values()]
     texto = (f"El nivel de atasco no lo tengo en vivo: las redes de tráfico publican las cámaras, no la "
              f"congestión. Te enciendo {'la' if una else 'las'} {miles} cámara{'s' if not una else ''}"
@@ -1900,8 +2000,11 @@ def accion_trafico(texto):
              f"mismo.")
     if vias:
         texto += "\nCarreteras: " + ", ".join(vias[:6]) + ("…" if len(vias) > 6 else "") + "."
+    if via_pts and len(dentro) <= 3:
+        texto += ("\nSon pocas porque mis redes son de carretera: el viario urbano lo cubren los "
+                  "ayuntamientos y esas cámaras no están en mi fuente.")
     return {"verbo": "responder", "texto": texto, "acciones": acciones,
-            "dato": {"zona": nombre_zona, "camaras": len(dentro),
+            "dato": {"zona": nombre_zona, "via": via, "camaras": len(dentro),
                      "redes": {e: len(props) for e, props in redes.values()}}}
 
 
