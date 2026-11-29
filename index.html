@@ -1841,6 +1841,16 @@ const CAPAS = [
   { id:"gtfsrt", grupo:"Tiempo real", label:"Vehículos en vivo (GTFS-RT)", tipo:"punto", on:false,
     color:"#facc15", fichero:"datos/gtfsrt_vehiculos.geojson", radio:4.6, zoomMin:6,
     zoomDetalle:8, popupTitulo:"linea" },
+  /* --- aire de la última hora: el visor ya tenía las estaciones (dónde miden), no lo que marcan.
+     Índice 1-6 = peor contaminante de esa hora. `parcial` es una estación que midió menos
+     contaminantes de los que puede: el índice sigue valiendo, pero se dice. --- */
+  { id:"calidad-aire-vivo", grupo:"Tiempo real", label:"Calidad del aire · ahora (ICA)", tipo:"punto", on:false,
+    color:"#22c55e", fichero:"datos/calidad_aire_vivo.geojson", radio:5.5, zoomMin:6,
+    colorCampo:"indice", colores:{1:"#22c55e", 2:"#a3e635", 3:"#facc15", 4:"#fb923c", 5:"#ef4444", 6:"#7f1d1d"},
+    popupTitulo:"estacion",
+    campos:["categoria","contaminante","fecha","tipo_zona","parcial"],
+    etiquetas:{categoria:"Índice", contaminante:"Por", fecha:"Última hora (UTC)",
+      tipo_zona:"Tipo de estación", parcial:"Índice parcial"} },
   /* --- NASA FIRMS: lo que está ardiendo ahora (últimas 24 h). Píxeles de 1 km (MODIS) y 375 m
      (VIIRS) agrupados a 3 km, porque un incendio son varios píxeles y no varios incendios.
      El tamaño es la potencia radiativa (MW). No es el parte oficial: una quema agrícola o una
@@ -1881,6 +1891,21 @@ const CAPAS = [
     color:"#4ade80", fichero:"datos/hermes/estaciones-gas.geojson", radio:5,
     filtro:f => ["Gas_natural_licuado","Gas_natural_comprimido","Hidrogeno"]
                  .some(k => f.properties[k] === "SI") },
+  /* --- Peajes (OpenStreetMap, ODbL). El visor tenía la red y las incidencias, pero no qué es
+     de pago. Los tramos son solo las vías marcadas `toll=yes`: la longitud es la de esos tramos,
+     no la de toda la autopista, y una autopista liberada puede seguir marcada hasta que alguien
+     lo corrija en OSM. --- */
+  { id:"peajes", grupo:"Transporte", label:"Autopistas de peaje (OSM)", tipo:"linea", on:false,
+    color:"#f43f5e", fichero:"datos/peajes_tramos.geojson", peso:2.6, opacidad:.95, zoomMin:7,
+    popupTitulo:"autopista",
+    campos:["autopista","nombre","operador","longitud_km"],
+    etiquetas:{autopista:"Autopista", nombre:"Tramo", operador:"Concesionaria",
+      longitud_km:"Longitud del tramo (km)"} },
+  { id:"peajes-cabinas", grupo:"Transporte", label:"Cabinas de peaje (OSM)", tipo:"punto", on:false,
+    color:"#fb7185", fichero:"datos/peajes_cabinas.geojson", radio:3.6, zoomMin:9,
+    popupTitulo:"nombre",
+    campos:["nombre","operador","autopista"],
+    etiquetas:{nombre:"Cabina", operador:"Concesionaria", autopista:"Autopista"} },
   /* --- aeródromos: infraestructura física (OurAirports, dominio público). No es el tráfico de
      pasajeros, que es del MITMA (capa terminales-aero): aquí no hay ni un dato de movimiento. --- */
   { id:"aeropuertos", grupo:"Transporte", label:"Aeródromos y helipuertos", tipo:"punto", on:false,

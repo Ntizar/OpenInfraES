@@ -130,7 +130,7 @@ partida— está en [`docs/DATOS.md`](docs/DATOS.md).
 
 ## Capas del visor
 
-**105 capas en 17 grupos temáticos**, con carga bajo demanda: nada se descarga hasta que lo enciendes.
+**108 capas en 17 grupos temáticos**, con carga bajo demanda: nada se descarga hasta que lo enciendes.
 
 <!-- CIFRAS-GRUPOS:INICIO (lo reescribe scripts/cifras.py) -->
 | Grupo | Capas | Objetos |
@@ -140,10 +140,10 @@ partida— está en [`docs/DATOS.md`](docs/DATOS.md).
 | **Gas** | 6 | 843 |
 | **Agua** | 15 | 17.753 |
 | **Demografía** | 6 | 45.668 |
-| **Transporte** | 24 | 42.400 |
+| **Transporte** | 26 | 48.050 |
 | **Ciudad** | 8 | 56.752 |
-| **DGT · Tráfico** | 4 | 15.793 |
-| **Tiempo real** | 4 | 12.204 |
+| **DGT · Tráfico** | 4 | 15.792 |
+| **Tiempo real** | 5 | 12.750 |
 | **Riesgo** | 5 | 10.260 |
 | **Medio ambiente** | 4 | 16.130 |
 | **Patrimonio** | 1 | 20.116 |
@@ -152,13 +152,13 @@ partida— está en [`docs/DATOS.md`](docs/DATOS.md).
 | **Equipamientos** | 2 | 3.540 |
 | **Relieve** | 2 | 19.739 |
 | **Clima** | 2 | 104 |
-| **Total** | **105** | **332.416** |
+| **Total** | **108** | **338.611** |
 <!-- CIFRAS-GRUPOS:FIN -->
 
 Los objetos se cuentan de los ficheros que usa cada grupo **sin contar dos veces el mismo fichero**
 (400 y 220 kV son dos capas del mismo GeoJSON, y cuatro capas de generación leen `plantas.geojson`).
 **No coinciden con lo que se ve en pantalla**: una capa apagada no ha descargado nada. El catálogo
-completo —129 entradas, incluidas las que todavía no son capa— va en `datos/fuentes.json`.
+completo —132 entradas, incluidas las que todavía no son capa— va en `datos/fuentes.json`.
 
 Los grupos se encienden de un golpe con las **vistas temáticas** de arriba: **Todo · Eléctrico · Gas ·
 Agua · Transporte · DGT · En vivo · Riesgo**. Al elegir una vista se encienden sus capas **y el panel
@@ -374,6 +374,8 @@ python scripts/esios_prevision.py # previsión de demanda y eólica (token)
 python scripts/carburantes.py     # 11.433 precios (MITECO)
 python scripts/sismos.py          # EMSC-CSEM
 python scripts/incendios_activos.py  # NASA FIRMS: focos de calor 24 h (MODIS + VIIRS, sin clave)
+python scripts/calidad_aire_vivo.py  # MITECO ICA: índice de la última hora por estación
+python scripts/peajes_osm.py         # OSM: 3.271 km de autopista de peaje y sus cabinas
 python scripts/aeropuertos.py     # OurAirports: 553 aeródromos ES (dominio público)
 python scripts/gdacs.py           # GDACS: alertas de desastre, acumulativas 120 días
 python scripts/aemet_geo.py       # avisos con polígono
@@ -443,9 +445,9 @@ hay que atribuir a OpenStreetMap y compartir igual. El **código** (visor, scrip
 
 | | |
 |---|---|
-| Capas en el visor | **105** |
+| Capas en el visor | **108** |
 | Grupos temáticos | **17** |
-| Capas documentadas en `fuentes.json` | **129** |
+| Capas documentadas en `fuentes.json` | **132** |
 | Fusión geoespacial | **4.784 EDAR** únicas desde 8.708 filas de tres fuentes |
 | Organismos citados | **26** — MITECO, MITMA, IGN, REE, DGT, AEMET, CSN, CORES, Enagás, ENRESA, INE, Renfe, Adif, EMSC-CSEM, I-ReWater HUB, OpenStreetMap |
 | Fuentes sin clave | MITECO, IGN, MITMA, Enagás, CORES, CSN, ENRESA, Renfe, Adif, DGT, AEMET, INE, OMIE, ESIOS (19 indicadores) |
@@ -482,6 +484,9 @@ alucinaciones es el reparto: **el modelo elige verbo y entidad; el código resue
 | Pieza | Qué hace |
 |---|---|
 | `scripts/catalogo_ia.py` | Genera `datos/capas.json`: 104 capas con etiqueta, grupo, campos y clave territorial. |
+| `scripts/incendios_activos.py` | Focos de calor de las últimas 24 h de **NASA FIRMS** (MODIS 1 km + VIIRS 375 m, CSV público sin clave). Agrupa píxeles a 3 km y mide el FRP: un incendio son varios píxeles, no varios incendios. |
+| `scripts/calidad_aire_vivo.py` | **Índice de calidad del aire de la última hora** por estación (`ica.miteco.es`, CSV sin clave). Deshace las trampas del origen: filas repetidas con índice vacío, el 0 que significa «sin dato» y el índice multiplicado por 10 cuando la estación midió menos contaminantes. |
+| `scripts/peajes_osm.py` | **Autopistas de peaje y cabinas** de OSM (Overpass): longitud medida por Haversine, traza simplificada a 7 m, cabinas a menos de 150 m agrupadas. |
 | `scripts/esquema_campos.py` | Genera `datos/esquema.json`: **qué significa cada campo** (etiqueta, unidad, tipo medido, cobertura, valores, clave de cruce) y las consultas que cada capa ya puede contestar. Es lo que lee el MCP. |
 | `chat_openinfra.py` | Frase → `{verbo, texto, acciones}`. Reglas deterministas primero; modelo solo si no reconoce. |
 | `ia.js` | Cliente del visor: botón 🗣, dictado, ejecuta `volar/capa/filtrar/mezclar/ficha`. |

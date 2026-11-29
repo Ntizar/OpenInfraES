@@ -182,6 +182,11 @@ TTL = {
     "incendios-effis": (7776000, "trimestral", "foto"),
     # FIRMS publica cada hora escasa; el CSV es de las últimas 24 h y se mueve rápido.
     "incendios-activos": (10800, "3 horas", "vivo"),
+    # El ICA se reescribe cada hora en ica.miteco.es. Una hora de retraso ya es noticia.
+    "calidad-aire-vivo": (3600, "1 hora", "vivo"),
+    # OSM cambia despacio en esto: una autopista no se libera todos los días.
+    "peajes": (2592000, "mensual", "foto"),
+    "peajes-cabinas": (2592000, "mensual", "foto"),
     # QAFI se revisa por versiones (v4), no por meses: una falla no cambia de tasa cada trimestre.
     "fallas-qafi": (31536000, "anual (por versión)", "foto"),
     "rios-mtn": (7776000, "trimestral", "foto"),

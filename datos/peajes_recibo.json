@@ -1,0 +1,98 @@
+{
+ "capa": "peajes",
+ "titulo": "Autopistas de peaje y cabinas (OSM)",
+ "fuente": "OpenStreetMap (red)",
+ "editor": "Colaboradores de OpenStreetMap · Overpass API",
+ "licencia": "ODbL 1.0 · comparte igual en bases derivadas",
+ "url": "https://overpass-api.de/api/interpreter",
+ "crs": "EPSG:4326",
+ "fecha_dato": "2026-11-29",
+ "descargado": "2026-11-29T12:23:06Z",
+ "tramos": 5412,
+ "cabinas": 238,
+ "cabinas_sin_nombre": 186,
+ "duplicados_descartados": 525,
+ "tramos_sin_geometria": 0,
+ "longitud_km": 3271.2,
+ "autopistas": [
+  {
+   "ref": "AP-7",
+   "km": 374.2,
+   "tramos": 430
+  },
+  {
+   "ref": "AP-9",
+   "km": 295.4,
+   "tramos": 316
+  },
+  {
+   "ref": "AP-36",
+   "km": 246.0,
+   "tramos": 101
+  },
+  {
+   "ref": "AP-15",
+   "km": 171.6,
+   "tramos": 138
+  },
+  {
+   "ref": "AP-66",
+   "km": 153.5,
+   "tramos": 136
+  },
+  {
+   "ref": "AP-68",
+   "km": 145.6,
+   "tramos": 202
+  },
+  {
+   "ref": "AP-6",
+   "km": 135.2,
+   "tramos": 160
+  },
+  {
+   "ref": "AP-41",
+   "km": 116.4,
+   "tramos": 140
+  },
+  {
+   "ref": "R-4",
+   "km": 113.7,
+   "tramos": 128
+  },
+  {
+   "ref": "R-2",
+   "km": 113.3,
+   "tramos": 185
+  },
+  {
+   "ref": "AP-1;AP-8",
+   "km": 110.9,
+   "tramos": 159
+  },
+  {
+   "ref": "AP-8",
+   "km": 97.4,
+   "tramos": 205
+  },
+  {
+   "ref": "AP-1",
+   "km": 92.1,
+   "tramos": 176
+  },
+  {
+   "ref": "C-16",
+   "km": 85.4,
+   "tramos": 177
+  },
+  {
+   "ref": "R-5",
+   "km": 81.1,
+   "tramos": 224
+  }
+ ],
+ "metodo": "Overpass: way[toll=yes][highway~motorway|trunk] y barrier=toll_booth en el área ISO3166-1=ES; longitud por Haversine sobre la geometría; cabinas a menos de 150 m agrupadas como la misma",
+ "aviso": "OSM es colaborativo: una vía sin toll=yes no cuenta, y el peaje de una autopista liberada puede seguir marcado hasta que alguien lo cambie. La longitud es la de los tramos con peaje, no la de toda la autopista.",
+ "ttl_horas": 720,
+ "texto": "3271.2 km de autopista de peaje en 44 autopistas y 238 cabinas"
+}

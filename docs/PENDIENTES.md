@@ -67,17 +67,29 @@ Hechos de esta lista: el 1 (relieve) y el 4 (focos activos), ver abajo por qué 
 - Registro del MITECO / plataforma de recarga. Cambia a menudo; TTL corto.
 - Coste medio: hay que ver qué administración publica el listado completo.
 
-### 7. Zonas inundables (ARPSI), por demarcación
+### 7. ✅ HECHO como MAPA (29-nov) — Zonas inundables (SNCZI), no como objetos
 - **No** por el SNCZI completo: sus shapefiles son de 834 MB por periodo de retorno.
 - Vía viable: ARPSI (áreas de riesgo potencial significativo) por cuenca, mucho más ligero.
 - Coste medio; hay que resolver una descarga por demarcación.
+- **Cómo quedó**: el vectorial son 834 MB por periodo de retorno, así que se metieron tres capas
+  WMS del SNCZI servidas por el IDeE (`NZ.Flood.FluvialT100`, `FluvialT500`, `MarinaT100`), con
+  `es.puedo_responder` contestando `solo_mapa: true`. Es la diferencia entre «no lo tengo» y
+  «lo tienes como mapa, no como tabla». Consultar por punto exigiría el vectorial o GetFeatureInfo.
 
-### 8. Vertederos y suelos contaminados
-- MITECO publica inventario de suelos contaminados y vertederos. Coste medio.
+### 8. Vertederos y suelos contaminados — BLOQUEADO por la fuente
+- MITECO publica el inventario, pero **como listado de expedientes, sin coordenadas ni geometría**:
+  no hay una capa vectorial oficial descargable que se pueda pintar. OSM tiene `landuse=landfill`,
+  con calidad desigual y sin expediente. Antes de meterlo hay que decidir si vale un dato
+  colaborativo para esto; hoy no se ha metido, y no por falta de tiempo.
 
-### 9. Peajes y concesiones de autopistas
-- MITMA publica el catálogo de concesiones (titular, tramo, año de reversión).
-- Coste bajo si viene como tabla; la geometría se puede tomar de la red de carreteras.
+### 9. ✅ HECHO (29-nov) — Autopistas de peaje y cabinas (OSM)
+- MITMA publica el catálogo de concesiones (titular, tramo, año de reversión) pero **sin
+  geometría**; emparejar 5.400 tramos por nombre de autopista es un cruce a mano que se puede
+  hacer, pero no era el cuello de botella. Se hizo con OSM (`toll=yes` + `barrier=toll_booth`),
+  que trae geometría y operador: 5.412 tramos, **3.271 km** de autopista de peaje, 763 cabinas
+  agrupadas (688 sin nombre). `scripts/peajes_osm.py`, capas `peajes` y `peajes-cabinas`.
+- **Pendiente fino**: el año de reversión de cada concesión solo está en el catálogo del MITMA.
+  Es una tabla (una fila por concesión) y se puede colgar por `ref` de autopista.
 
 ### 10. Peligrosidad sísmica (no sismos)
 - `sismos` es lo que ha temblado; falta el mapa de peligrosidad del IGME (aceleración esperada).
@@ -87,9 +99,14 @@ Hechos de esta lista: el 1 (relieve) y el 4 (focos activos), ver abajo por qué 
 
 ## Prioridad 3 — enriquecer lo que ya hay
 
-### 11. Calidad del aire: valores en vivo
-- Existe `calidad-aire-estaciones`; falta el dato de la última hora por estación (ICA).
-- Fuente: MITECO / EEA. Coste medio.
+### 11. ✅ HECHO (29-nov) — Calidad del aire: valores en vivo (ICA)
+- Existe `calidad-aire-estaciones`; faltaba el dato de la última hora por estación.
+- **Fuente real**: `https://ica.miteco.es/datos/ica-ultima-hora.csv`, público, sin clave, se
+  reescribe cada hora. No hizo falta EEA ni registro.
+- `scripts/calidad_aire_vivo.py`: 546 estaciones con índice (1-6) y contaminante causante.
+  El CSV repite estación con índice vacío (se descarta), marca 0 = sin dato (se descarta) y
+  **multiplica por 10 el índice cuando la estación midió menos contaminantes** (se divide y se
+  marca `parcial`). Capa `calidad-aire-vivo`, color por categoría.
 
 ### 12. Aforos: caudal en vivo
 - Existe `aforos`; el SAIH publica caudal por estación. Cruzar ambos da «este río lleva X».

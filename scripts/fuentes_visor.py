@@ -486,6 +486,33 @@ def main():
                              "url": url, "metodo": met}
 
 
+    # fuentes del 29-nov: focos de calor (NASA FIRMS), aire de la última hora (MITECO ICA) y
+    # autopistas de peaje (OSM). Los peajes son dos capas de un mismo recibo.
+    for capa, fich, titulo, fuente, editor, lic, url, met in (
+        ("incendios-activos", "incendios_activos_recibo.json", "Focos de calor activos (NASA FIRMS)",
+         "NASA FIRMS", "NASA LANCE / EOSDIS", "Datos abiertos NASA (FIRMS/LANCE) · atribución «NASA FIRMS»",
+         "https://firms.modaps.eosdis.nasa.gov/data/active_fire/",
+         "CSV por región de 24 h (MODIS C6.1 y VIIRS NOAA-20), sin clave; píxeles agrupados a 3 km"),
+        ("calidad-aire-vivo", "calidad_aire_vivo_recibo.json", "Calidad del aire · ICA última hora",
+         "MITECO", "MITECO · Índice Nacional de Calidad del Aire", "Reutilización libre con atribución (© MITECO)",
+         "https://ica.miteco.es/datos/ica-ultima-hora.csv",
+         "CSV nacional de la última hora; índice ≥10 se divide entre 10 y se marca parcial"),
+        ("peajes", "peajes_recibo.json", "Autopistas de peaje (OSM)",
+         "OpenStreetMap (red)", "Colaboradores de OpenStreetMap", "ODbL 1.0 · comparte igual",
+         "https://overpass-api.de/api/interpreter",
+         "Overpass way[toll=yes] motorway/trunk; longitud por Haversine; traza simplificada a 7 m"),
+        ("peajes-cabinas", "peajes_recibo.json", "Cabinas de peaje (OSM)",
+         "OpenStreetMap (red)", "Colaboradores de OpenStreetMap", "ODbL 1.0 · comparte igual",
+         "https://overpass-api.de/api/interpreter",
+         "Overpass barrier=toll_booth; a menos de 150 m se considera la misma cabina"),
+    ):
+        r = leer(fich, {})
+        if r:
+            fuentes[capa] = {"capa": capa, "titulo": titulo, "fuente": fuente, "editor": editor,
+                             "licencia": lic, "actualizado": r.get("fecha_dato") or r.get("descargado"),
+                             "descargado": HOY,
+                             "features": r.get("cabinas") if capa == "peajes-cabinas" else r.get("features"),
+                             "url": url, "metodo": met, "aviso": r.get("aviso")}
     # fuentes nuevas: aeródromos (OurAirports) y alertas de desastre (GDACS)
     for capa, fich, titulo, fuente, editor, lic, url, met in (
         ("aeropuertos", "aeropuertos_recibo.json", "Aeródromos y helipuertos",
