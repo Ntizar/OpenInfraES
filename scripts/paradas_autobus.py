@@ -124,6 +124,38 @@ def indice_municipios() -> list[dict]:
     return out
 
 
+def indice_rejilla(muns, paso=0.05):
+    """Municipios indexados por rejilla de ~5 km.
+
+    Buscar el municipio de un punto recorriendo los 8.128 municipios va a 1.700 millones de
+    comprobaciones con 207.881 paradas: diez minutos de CPU para nada. Con la rejilla se mira la
+    celda del punto y sus ocho vecinas, y cada candidato se resuelve por polígono.
+    """
+    import math
+    rej = {}
+    for m in muns:
+        x0, y0, x1, y1 = m["caja"]
+        ix0, iy0 = int(math.floor(x0 / paso)), int(math.floor(y0 / paso))
+        ix1, iy1 = int(math.floor(x1 / paso)), int(math.floor(y1 / paso))
+        if (ix1 - ix0 + 1) * (iy1 - iy0 + 1) > 40000:      # polígonos enormes: por caja y ya
+            continue
+        for ix in range(ix0, ix1 + 1):
+            for iy in range(iy0, iy1 + 1):
+                rej.setdefault((ix, iy), []).append(m)
+    return {"paso": paso, "celdas": rej}
+
+
+def municipio_rejilla(lon, lat, rej) -> dict | None:
+    import math
+    ix, iy = int(math.floor(lon / rej["paso"])), int(math.floor(lat / rej["paso"]))
+    for dx in (0, -1, 1):
+        for dy in (0, -1, 1):
+            for m in rej["celdas"].get((ix + dx, iy + dy), ()):
+                if dentro(lon, lat, m["geom"]):
+                    return m
+    return None
+
+
 def municipio_de(lon, lat, muns) -> dict | None:
     for m in muns:
         c = m["caja"]

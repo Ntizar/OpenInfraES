@@ -27,6 +27,8 @@ PARTIR = [
     ("dpmt", "dpmt.geojson", "provincia", "provincia"),
     ("dgt-electrolineras", "dgt_electrolineras.geojson", "provincia_municipio",
      "provincia_municipio"),
+    # 207.881 paradas del NAP: 40 MB en un fichero, ~750 kB por provincia
+    ("paradas-autobus", "paradas_autobus.geojson", "provincia", "provincia"),
     # Las gordas de nivel nacional: se ven a zoom 7-12 y no hace falta bajarlas enteras.
     # (Antenas y aparcamientos del IGN no traen provincia: se quedan en un fichero.)
     # Sin esto, mirar Madrid descargaba los 26 MB de incendios de toda España.

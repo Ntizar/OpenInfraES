@@ -140,10 +140,10 @@ partida— está en [`docs/DATOS.md`](docs/DATOS.md).
 | **Gas** | 6 | 843 |
 | **Agua** | 16 | 18.964 |
 | **Demografía** | 6 | 45.668 |
-| **Transporte** | 28 | 135.664 |
+| **Transporte** | 28 | 256.144 |
 | **Ciudad** | 8 | 56.752 |
 | **DGT · Tráfico** | 4 | 15.705 |
-| **Tiempo real** | 5 | 12.748 |
+| **Tiempo real** | 5 | 12.711 |
 | **Riesgo** | 5 | 10.260 |
 | **Medio ambiente** | 4 | 16.130 |
 | **Patrimonio** | 1 | 20.116 |
@@ -152,7 +152,7 @@ partida— está en [`docs/DATOS.md`](docs/DATOS.md).
 | **Equipamientos** | 2 | 3.540 |
 | **Relieve** | 2 | 19.739 |
 | **Clima** | 2 | 104 |
-| **Total** | **111** | **427.347** |
+| **Total** | **111** | **547.790** |
 <!-- CIFRAS-GRUPOS:FIN -->
 
 Los objetos se cuentan de los ficheros que usa cada grupo **sin contar dos veces el mismo fichero**

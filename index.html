@@ -28,12 +28,12 @@
      y deja el mapa en negro sin costas) se desatura y se oscurece: queda una base
      legible en grises oscuros sobre la que los datos neón sí destacan. */
   /* cada base trae su filtro: el IGN no tiene teselas oscuras, así que el look se hace aquí */
-  /* Dos mapas base: el IGN de LÍNEAS (vectorial, sin fondo: en tema oscuro se invierte y queda
-     como una pizarra, que es como se leen mejor las capas encima) y OpenStreetMap (gris invertido).
+  /* Dos mapas base, los dos del IGN: LÍNEAS (sin fondo: en tema oscuro se invierte y queda como
+     una pizarra, que es como se leen mejor las capas encima) y la ortofoto PNOA (oscurecida).
      Las claves de `data-base` son las mismas de `BASES`; antes el CSS hablaba de
      «todo»/«gris»/«orto» y el JS escribía «IGNBaseTodo», así que casi nunca acertaba. */
   html[data-tema="oscuro"][data-base="lineas"] .leaflet-tile-pane { filter:invert(1) brightness(2.15) contrast(1.22) saturate(0); }
-  html[data-tema="oscuro"][data-base="osm"] .leaflet-tile-pane { filter:grayscale(1) invert(1) brightness(.75) contrast(1.2); }
+  html[data-tema="oscuro"][data-base="orto"] .leaflet-tile-pane { filter:brightness(.6) contrast(1.05) saturate(.7); }
   html[data-tema="claro"] .leaflet-tile-pane { filter:none; }
   .leaflet-container { background:var(--fondo); font-family:inherit; }
 
@@ -858,7 +858,6 @@
     <span class="org">MITECO</span><span class="org">IGN</span><span class="org">REE</span>
     <span class="org">MITMA</span><span class="org">Enagás</span><span class="org">CORES</span>
     <span class="org">CSN</span><span class="org">Renfe</span><span class="org">EMSC-CSEM</span>
-    <span class="org">OpenStreetMap</span>
   </div>
 
   <h3>Cómo crece</h3>
@@ -927,11 +926,13 @@ const IGN = (c, f) => "https://www.ign.es/wmts/ign-base?request=GetTile&service=
 const BASES_PNOA = "https://www.ign.es/wmts/pnoa-ma?layer=OI.OrthoimageCoverage&style=default" +
   "&tilematrixset=EPSG:3857&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image/jpeg" +
   "&TileMatrix={z}&TileCol={x}&TileRow={y}";
-/* Sólo dos mapas base: el IGN de LÍNEAS (IGNBaseTodo sin fondo: toponimia, relieve y límites, sin
-   el relleno del ráster, que tapa las capas) y OpenStreetMap. Fuera el gris y la ortofoto. */
+/* Dos mapas base, los dos del IGN: líneas (IGNBaseTodo sin fondo: toponimia, relieve y límites,
+   sin el relleno del ráster, que tapa las capas) y la ortofoto PNOA. Sin teselas de
+   OpenStreetMap: el fondo de OSM no era nuestro, tiene política de uso y no aporta nada que el
+   IGN no dé mejor en España. */
 const BASES = {
   lineas: ["IGN líneas", IGN("IGNBaseTodo-nofondo", "image/png")],
-  osm: ["OpenStreetMap", "https://tile.openstreetmap.org/{z}/{x}/{y}.png"]
+  orto: ["IGN ortofoto (PNOA)", BASES_PNOA]
 };
 
 // Durante la rueda, Canvas dibuja las geometrías visibles. En reposo el SVG
@@ -1360,7 +1361,7 @@ function ponerBase(k) {
   const [nombre, url] = BASES[k] || BASES.lineas;
   if (capaBase) mapa.removeLayer(capaBase);
   capaBase = L.tileLayer(url, {
-    attribution: "© IGN · datos: OSM / REE / MITMA / MITECO / CSN / CORES / Enagás",
+    attribution: "© IGN · CC BY 4.0 · datos: REE / MITMA / MITECO / CSN / CORES / Enagás",
     maxNativeZoom: 18, maxZoom: 19, crossOrigin: true,
     updateWhenZooming: true, keepBuffer: 4
   }).addTo(mapa);
@@ -1815,11 +1816,11 @@ const CAPAS = [
   /* --- Paradas y estaciones de autobús (OSM). Las paradas de una ciudad son cientos: se piden por
      área de municipio en las capitales, no de toda España (serían 200.000). `ciudad` permite
      contar y filtrar por término municipal desde el asistente. --- */
-  { id:"paradas-autobus", grupo:"Transporte", label:"Paradas de autobús (OSM)", tipo:"punto", on:false,
-    color:"#3b82f6", fichero:"datos/paradas_autobus.geojson", radio:3, zoomMin:11,
-    popupTitulo:"nombre",
-    campos:["ciudad","codigo","operador"],
-    etiquetas:{ciudad:"Ciudad", codigo:"Código del poste", operador:"Operador"} },
+  { id:"paradas-autobus", grupo:"Transporte", label:"Paradas de autobús (NAP)", tipo:"punto", on:false,
+    color:"#3b82f6", fichero:"datos/paradas_autobus.geojson", carpeta:"datos/paradas-autobus",
+    campo:"provincia", radio:3, zoomMin:11, popupTitulo:"nombre",
+    campos:["municipio","provincia","red"],
+    etiquetas:{municipio:"Municipio", provincia:"Provincia", red:"Red del NAP"} },
   { id:"estaciones-autobus", grupo:"Transporte", label:"Estaciones de autobús (OSM)", tipo:"punto", on:false,
     color:"#1d4ed8", fichero:"datos/estaciones_autobus.geojson", radio:6, zoomMin:8,
     popupTitulo:"nombre",
