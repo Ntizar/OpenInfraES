@@ -5226,6 +5226,51 @@ fetch("datos/cp_municipios.json?v=" + VER_DATOS).then(r => r.json())
 
 /* ---------------- buscador ---------------- */
 const cajaQ = $("#q"), cajaR = $("#resultados");
+
+/* Direcciones por CartoCiudad (IGN). Sin clave y con CORS abierto, así que se llama desde el
+   navegador: el buscador sabía de capas y de códigos postales, pero «Calle Mayor 1» era
+   «sin resultados». Se pide solo cuando las capas no dan nada, para no gastar consultas. */
+const capaBusqueda = L.layerGroup();
+const RE_DIRECCION = /\b(calle|cl|avenida|avda|av|plaza|pl|paseo|camino|ronda|traves[ií]a|ctra|carretera|gran v[ií]a|v[ií]a|r[uú]a|carrer|kalea|pol[ií]gono|urbanizaci[oó]n)\b|\d/;
+async function buscarDirecciones(t, token) {
+  if (!RE_DIRECCION.test(t)) {
+    cajaR.innerHTML = '<div style="color:var(--tenue)">Sin resultados en las capas cargadas</div>';
+    return;
+  }
+  cajaR.innerHTML = '<div style="color:var(--tenue)">Buscando direcciones…</div>';
+  cajaR.classList.add("on");
+  try {
+    const r = await fetch("https://www.cartociudad.es/geocoder/api/geocoder/candidates?q=" +
+                          encodeURIComponent(t));
+    if (cajaQ.value.trim().toLowerCase() !== token) return;   // respuesta que llega tarde
+    const d = await r.json();
+    const orden = { portal: 0, via: 1, municipio: 2, poblacion: 3 };
+    const hit = (d || []).filter(x => x.lat && x.lng)
+      .sort((a, b) => (orden[a.type] ?? 5) - (orden[b.type] ?? 5)).slice(0, 6);
+    if (!hit.length) {
+      cajaR.innerHTML = '<div style="color:var(--tenue)">Ni en las capas ni en el callejero: «' + esc(t) + '»</div>';
+      return;
+    }
+    cajaR.innerHTML = hit.map((x, i) =>
+      `<div data-dir="${i}">${esc(x.address || x.poblacion || "")}<span>${esc(x.muni || "")}` +
+      `${x.postalCode ? " · CP " + esc(x.postalCode) : ""}${x.type ? " · " + esc(x.type) : ""}</span></div>`).join("")
+      + '<div style="color:var(--tenue);padding:6px 10px;font-size:11px">Callejero: CartoCiudad · IGN</div>';
+    cajaR.classList.add("on");
+    cajaR.querySelectorAll("[data-dir]").forEach(el => el.addEventListener("click", () => {
+      const x = hit[+el.dataset.dir];
+      capaBusqueda.clearLayers().addTo(mapa);
+      L.circleMarker([x.lat, x.lng], { radius: 9, color: "#22d3ee", weight: 2, fillOpacity: .2 })
+        .addTo(capaBusqueda)
+        .bindPopup(esc(x.address || "") + (x.postalCode ? " · CP " + esc(x.postalCode) : "")).openPopup();
+      mapa.setView([x.lat, x.lng], 17);
+      cajaR.classList.remove("on");
+      cajaQ.value = "";
+    }));
+  } catch (e) {
+    cajaR.innerHTML = '<div style="color:var(--tenue)">El callejero del IGN no responde ahora mismo</div>';
+  }
+}
+
 let temporizador = null;
 cajaQ.addEventListener("input", () => {
   clearTimeout(temporizador);
@@ -5263,7 +5308,9 @@ cajaQ.addEventListener("input", () => {
     }
     cajaR.innerHTML = hits.length ? hits.map((h, i) =>
       `<div data-hit="${i}">${esc(h.nombre)}<span>${esc(h.capa)}</span></div>`).join("")
-      : '<div style="color:var(--tenue)">Sin resultados en las capas cargadas</div>';
+      : '<div style="color:var(--tenue)">Sin resultados en las capas cargadas…</div>';
+    // nada en las capas: se prueba el geocodificador del IGN, que sí sabe de calles y portales
+    if (!hits.length) { buscarDirecciones(t, t); return; }
     cajaR.classList.add("on");
     cajaR.querySelectorAll("[data-hit]").forEach(d => {
       d.addEventListener("click", () => {

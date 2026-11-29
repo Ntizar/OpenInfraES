@@ -36,6 +36,7 @@ import tarfile
 import re
 import sys
 import unicodedata
+import urllib.parse
 import urllib.request
 
 RAIZ = os.path.dirname(os.path.abspath(__file__))
@@ -334,7 +335,102 @@ def tecnologia(texto):
 
 
 # ------------------------------------------------------------------ verbos
+def _dir(texto):
+    """Quita el verbo y el artículo: «llévame a Calle Mayor 1» → «Calle Mayor 1»."""
+    limpio = re.sub(r"^.*?\b(llevame|ll[eé]vame|vamos|ir|ve|ver|ens[eé]name|mu[eé]strame|"
+                    r"busca|buscar)\s+(a\s+|al\s+|hacia\s+|para\s+)?", "", texto, flags=re.I)
+    return re.sub(r"^(el|la|los|las)\s+", "", limpio.strip(), flags=re.I).strip()
+
+
+def geocodifica(texto, limite=3):
+    """Direcciones y portales con CartoCiudad (IGN). Sin clave y con CORS abierto.
+
+    Faltaba justo esto: el asistente sabía ir a un municipio pero no a una calle. «Llévame a
+    Calle Mayor 1, Madrid» acababa en «no te he entendido», teniendo el IGN un geocodificador
+    oficial con portales, código postal y coordenadas.
+    """
+    limpio = _dir(texto)
+    q = urllib.parse.urlencode({"q": limpio or texto})
+    url = f"https://www.cartociudad.es/geocoder/api/geocoder/candidates?{q}"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "OpenInfraES/1.0"})
+        with urllib.request.urlopen(req, timeout=8) as r:
+            datos = json.loads(r.read().decode("utf-8"))
+    except Exception:
+        return []
+    # el portal manda sobre la vía, la vía sobre el municipio y el municipio sobre el topónimo:
+    # «plaza del Ayuntamiento» devolvía primero una psicofórma con ese nombre y no la plaza
+    orden = {"portal": 0, "via": 1, "municipio": 2, "poblacion": 3, "toponimo": 9}
+    candidatos = sorted((datos or []), key=lambda x: orden.get(str(x.get("type")), 5))
+    salida = []
+    for x in candidatos[:limite]:
+        if not (x.get("lat") and x.get("lng")):
+            continue
+        salida.append({"nombre": x.get("address") or x.get("poblacion") or texto,
+                       "municipio": x.get("muni"), "provincia": x.get("province"),
+                       "tipo": x.get("type"), "cp": x.get("postalCode"),
+                       "lat": x["lat"], "lon": x["lng"]})
+    return salida
+
+
+VIAS = re.compile(r"\b(calle|cl|avenida|avda|av|plaza|pl|paseo|po|camino|ronda|gran v[ií]a|"
+                  r"v[ií]a|r[uú]a|carrer|kalea|"
+                  r"traves[ií]a|carretera|ctra|glorieta|cuesta|callej[oó]n|"
+                  r"pol[ií]gono|urbanizaci[oó]n)\b", re.I)
+
+
+def _municipio_en_texto(texto):
+    """El municipio que se nombra dentro de una dirección, buscando palabra a palabra.
+
+    `buscar_municipio("Avenida de Europa 8, Santander")` no lo encuentra porque compara el texto
+    entero; con las palabras sueltas sí.
+    """
+    directo = buscar_municipio(texto, limite=1)
+    if directo:
+        return directo
+    for w in sorted(set(_norm(texto).split()), key=len, reverse=True):
+        if len(w) < 5:
+            continue
+        cand = buscar_municipio(w, limite=1)
+        if cand and w in _norm(cand[0]["nombre"]).split():
+            return cand
+    return []
+
+
+def _parece_direccion(texto) -> bool:
+    """«Calle Mayor 1, Madrid» es una dirección aunque lleve dentro un municipio."""
+    return bool(VIAS.search(texto)) and bool(re.search(r"\d", texto))
+
+
 def accion_volar(texto):
+    # la dirección manda sobre el municipio: si no, «Calle Mayor 1, Madrid» volaba a Madrid
+    # entero y daba la sensación de que el buscador no entendía la calle
+    if _parece_direccion(texto):
+        g = geocodifica(texto, limite=8)
+        # si el texto nombra un municipio, manda esa: «Avenida de Europa 8, Santander» devolvía
+        # una Avinguda d'Europa de Sant Feliu de Guíxols porque CartoCiudad ordena por su cuenta
+        mun_dicho = _municipio_en_texto(texto)
+        if g and mun_dicho:
+            objetivo = _norm(mun_dicho[0]["nombre"])
+            g.sort(key=lambda d: 0 if _norm(d.get("municipio") or "") == objetivo else 1)
+            if _norm(g[0].get("municipio") or "") != objetivo:
+                # la dirección no existe donde dice el usuario («Avenida de Europa 8, Santander»
+                # solo aparece en Girona): mejor llevarle al municipio que a 700 km de su casa
+                m = mun_dicho[0]
+                return {"verbo": "volar",
+                        "texto": (f"No encuentro «{_dir(texto)}» en {m['nombre']}. "
+                                  f"Te llevo a {m['nombre']} ({m.get('provincia') or '—'})."),
+                        "acciones": [{"tipo": "volar", "centro": [m["lon"], m["lat"]], "zoom": 13,
+                                      "etiqueta": m["nombre"]}]}
+        g = g[:3]
+        if g:
+            d = g[0]
+            donde = ", ".join(x for x in (d["municipio"], d["provincia"]) if x)
+            cp = f" · {d['cp']}" if d.get("cp") else ""
+            return {"verbo": "volar", "texto": f"{d['nombre']} ({donde}){cp}",
+                    "acciones": [{"tipo": "volar", "centro": [d["lon"], d["lat"]], "zoom": 17,
+                                  "etiqueta": d["nombre"]}],
+                    "alternativas": [x["nombre"] for x in g[1:]]}
     mun = buscar_municipio(texto)
     if mun:
         m = mun[0]
@@ -372,6 +468,16 @@ def accion_volar(texto):
                     "acciones": [{"tipo": "capa", "id": "plantas", "visible": True},
                                  {"tipo": "volar", "centro": [p["lon"], p["lat"]], "zoom": 14,
                                   "etiqueta": p["nombre"]}]}
+    # último recurso: una dirección de verdad («Calle Mayor 1, Madrid», «Avenida de Europa 8»)
+    g = geocodifica(texto)
+    if g:
+        d = g[0]
+        donde = ", ".join(x for x in (d["municipio"], d["provincia"]) if x)
+        cp = f" · {d['cp']}" if d.get("cp") else ""
+        return {"verbo": "volar", "texto": f"{d['nombre']} ({donde}){cp}",
+                "acciones": [{"tipo": "volar", "centro": [d["lon"], d["lat"]], "zoom": 17,
+                              "etiqueta": d["nombre"]}],
+                "alternativas": [x["nombre"] for x in g[1:]]}
     return None
 
 
