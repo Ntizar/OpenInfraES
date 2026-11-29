@@ -1815,12 +1815,12 @@ const CAPAS = [
   /* --- Paradas y estaciones de autobús (OSM). Las paradas de una ciudad son cientos: se piden por
      área de municipio en las capitales, no de toda España (serían 200.000). `ciudad` permite
      contar y filtrar por término municipal desde el asistente. --- */
-  { id:"paradas-autobus", grupo:"Transporte", label:"Paradas de autobús", tipo:"punto", on:false,
+  { id:"paradas-autobus", grupo:"Transporte", label:"Paradas de autobús (OSM)", tipo:"punto", on:false,
     color:"#3b82f6", fichero:"datos/paradas_autobus.geojson", radio:3, zoomMin:11,
     popupTitulo:"nombre",
     campos:["ciudad","codigo","operador"],
     etiquetas:{ciudad:"Ciudad", codigo:"Código del poste", operador:"Operador"} },
-  { id:"estaciones-autobus", grupo:"Transporte", label:"Estaciones de autobús", tipo:"punto", on:false,
+  { id:"estaciones-autobus", grupo:"Transporte", label:"Estaciones de autobús (OSM)", tipo:"punto", on:false,
     color:"#1d4ed8", fichero:"datos/estaciones_autobus.geojson", radio:6, zoomMin:8,
     popupTitulo:"nombre",
     campos:["ciudad","operador"],

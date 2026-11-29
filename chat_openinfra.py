@@ -1295,7 +1295,8 @@ def accion_contar(texto):
             if nombre_f and len(dentro_nombres) < 3:
                 dentro_nombres.append(nombre_f)
 
-    etiqueta = (c.get("etiqueta") or cid).strip().lower()
+    # sin `.lower()`: se comía las siglas («osm» en vez de «OSM»)
+    etiqueta = (c.get("etiqueta") or cid).strip()
     total = len(feats)
 
     def miles(k):
