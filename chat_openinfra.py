@@ -1158,7 +1158,10 @@ def parada_cerca(lat, lon, radio=400, tope=3):
             if k in g["lineas"]:
                 continue
             g["lineas"][k] = {"linea": str(L[0]), "modo": L[1], "desde": per[1],
-                              "hasta": per[2], "dia": dia}
+                              "hasta": per[2], "dia": dia,
+                              # intervalo medio publicado (per[3]): sirve cuando no se pueden
+                              # leer las horas de paso reales del stop_times
+                              "cada": per[3] if len(per) > 3 else None}
     out = []
     for g in sorted(grupos.values(), key=lambda x: x["metros"])[:tope]:
         lineas = sorted(g["lineas"].values(),

@@ -326,7 +326,8 @@
     const p = paradas[0];
     const filas = (p.lineas || []).map((l) => {
       const modo = MODOS[l.modo] || MODOS[String(l.modo)] || "Línea";
-      return '<li><b>' + esc(l.linea) + "</b><span>" + esc(modo) + " · " + esc(l.desde) + "–" + esc(l.hasta) + "</span></li>";
+      return '<li><b>' + esc(l.linea) + "</b><span>" + esc(modo) + " · " + esc(l.desde) + "–" + esc(l.hasta) + "</span>"
+        + (l.cada ? "<em> · cada " + esc(l.cada) + " min</em>" : "") + "</li>";
     }).join("");
     // el día se nombra según el reloj del navegador: el índice ya trae laborable, sábado y domingo
     const diaNum = (new Date().getDay() + 6) % 7;   // 0 lunes … 6 domingo
