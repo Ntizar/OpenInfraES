@@ -16,13 +16,73 @@ import os
 import re
 import sys
 import threading
+import urllib.error
 import urllib.request
+import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 DATOS = os.environ.get("DATOS", "/data")
 PUERTO = int(os.environ.get("PORT", "3000"))
 GTFS = "https://ntizar.github.io/gtfs-espana/"
+
+# --- dictado por voz ---------------------------------------------------------------------------
+# El navegador sólo manda el audio; la transcripción la hace whisper en api.nan.builders. Así el
+# micro funciona también donde la Web Speech API no existe o está bloqueada (Firefox, iOS, redes
+# que cortan el servicio de dictado de Google). La clave NO sale del servidor.
+STT_URL = os.environ.get("NAN_STT_URL", "https://api.nan.builders/v1/audio/transcriptions")
+STT_MODELO = os.environ.get("NAN_STT_MODELO", "whisper")
+MAX_AUDIO = 20 * 1024 * 1024          # 20 MB: un dictado de 30 s son ~300 KB
+EXT_AUDIO = {"audio/webm": "webm", "audio/ogg": "ogg", "audio/mp4": "mp4", "audio/m4a": "m4a",
+             "audio/x-m4a": "m4a", "audio/mpeg": "mp3", "audio/mp3": "mp3", "audio/wav": "wav",
+             "audio/x-wav": "wav", "audio/aac": "aac", "audio/flac": "flac"}
+
+
+def clave_nan():
+    """La misma clave que usa el chat, por entorno o en /data/nan.key (nunca en el repo)."""
+    for nombre in ("NAN_API_KEY", "api_nan", "API_NAN", "OPENAI_API_KEY"):
+        valor = os.environ.get(nombre)
+        if valor:
+            return valor.strip()
+    for ruta in (os.path.join(DATOS, "nan.key"), os.path.expanduser("~/.hermes/nan.key")):
+        try:
+            if os.path.exists(ruta):
+                return open(ruta).read().strip()
+        except OSError:
+            pass
+    return None
+
+
+def transcribe(audio, tipo):
+    """Devuelve (texto, fallo). Multipart a mano: el servidor no tiene dependencias a propósito."""
+    clave = clave_nan()
+    if not clave:
+        return None, "el servidor no tiene clave del modelo"
+    ext = EXT_AUDIO.get(tipo, "webm")
+    b = "----openinfraes" + uuid.uuid4().hex
+    campos = [("model", STT_MODELO), ("language", "es"), ("response_format", "json")]
+    partes = []
+    for nombre, valor in campos:
+        partes.append(("--%s\r\nContent-Disposition: form-data; name=\"%s\"\r\n\r\n%s\r\n"
+                       % (b, nombre, valor)).encode())
+    partes.append(("--%s\r\nContent-Disposition: form-data; name=\"file\"; filename=\"dictado.%s\"\r\n"
+                   "Content-Type: %s\r\n\r\n" % (b, ext, tipo)).encode())
+    partes.append(audio)
+    partes.append(("\r\n--%s--\r\n" % b).encode())
+    req = urllib.request.Request(
+        STT_URL, data=b"".join(partes),
+        headers={"Authorization": "Bearer " + clave,
+                 "Content-Type": "multipart/form-data; boundary=" + b,
+                 "User-Agent": "Mozilla/5.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=90) as r:
+            datos = json.load(r)
+    except urllib.error.HTTPError as e:
+        detalle = e.read()[:300].decode("utf-8", "replace")
+        return None, "el transcriptor respondió %s: %s" % (e.code, detalle)
+    except Exception as e:
+        return None, "no pude hablar con el transcriptor: %s" % e
+    return (datos.get("text") or "").strip(), None
 
 MIME = {
     ".html": "text/html; charset=utf-8",
@@ -180,13 +240,28 @@ class Handler(BaseHTTPRequestHandler):
     def do_HEAD(self):
         self.do_GET()
 
+    def _drena(self, largo):
+        """Tira el cuerpo que no se va a leer. Sin esto, con keep-alive el cuerpo sobrante se pega
+        a la petición siguiente y el servidor contesta 501 «Unsupported method» (visto en vivo:
+        un POST a una ruta inexistente dejaba la conexión de Cloudflare envenenada)."""
+        resto = max(0, int(largo or 0))
+        while resto > 0:
+            trozo = self.rfile.read(min(resto, 65536))
+            if not trozo:
+                break
+            resto -= len(trozo)
+
     def do_POST(self):
         ruta = self.path.split("?")[0]
+        if ruta == "/api/transcribir":
+            return self._transcribir()
         if ruta != "/api/chat":
+            self._drena(self.headers.get("Content-Length") or 0)
             return self._json({"error": "endpoint desconocido", "ruta": ruta}, 404)
         try:
             largo = int(self.headers.get("Content-Length") or 0)
             if largo > 8192:
+                self._drena(largo)
                 return self._json({"error": "petición demasiado grande"}, 413)
             cuerpo = json.loads(self.rfile.read(largo) or b"{}")
         except Exception as e:
@@ -251,6 +326,26 @@ class Handler(BaseHTTPRequestHandler):
 
         intencion["pregunta"] = pregunta
         return self._json(intencion)
+
+    def _transcribir(self):
+        """POST /api/transcribir — el cuerpo es el audio crudo (audio/webm, mp4, ogg, wav…)."""
+        tipo = (self.headers.get("Content-Type") or "").split(";")[0].strip().lower()
+        largo = int(self.headers.get("Content-Length") or 0)
+        if not tipo.startswith("audio/"):
+            self._drena(largo)
+            return self._json({"error": "manda el audio en el cuerpo con Content-Type audio/*"}, 415)
+        if largo > MAX_AUDIO:
+            self._drena(largo)
+            return self._json({"error": "audio demasiado grande (máximo 20 MB)"}, 413)
+        audio = self.rfile.read(largo) if largo else b""
+        if len(audio) < 512:
+            return self._json({"error": "audio vacío o cortado"}, 400)
+        texto, fallo = transcribe(audio, tipo)
+        if fallo:
+            return self._json({"error": fallo}, 502)
+        if not texto:
+            return self._json({"texto": "", "aviso": "no se entendió nada"}, 200)
+        return self._json({"texto": texto})
 
     # --- API ---
     def api(self, ruta):

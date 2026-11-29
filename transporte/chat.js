@@ -234,7 +234,100 @@
   }
 
   // --- voz ---
-  function voz() {
+  // Graba con MediaRecorder y transcribe en el servidor con whisper (POST /api/transcribir). La
+  // Web Speech API del navegador queda como respaldo: no existe en Firefox y en Chrome/iOS
+  // depende de un servicio externo que a veces está bloqueado.
+  let grabador = null, trozos = [], corte = null, transcribiendo = false;
+
+  function tipoAudio() {
+    if (!window.MediaRecorder || !window.MediaRecorder.isTypeSupported) return "";
+    const tipos = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4",
+                   "audio/ogg;codecs=opus", "audio/ogg"];
+    for (let i = 0; i < tipos.length; i++) {
+      try { if (MediaRecorder.isTypeSupported(tipos[i])) return tipos[i]; } catch (e) { /* sigue */ }
+    }
+    return "";
+  }
+
+  function suelta(stream) {
+    try { stream.getTracks().forEach((t) => t.stop()); } catch (e) { /* ya parado */ }
+  }
+
+  function cortaGrabacion() {
+    try { if (grabador && grabador.state === "recording") grabador.stop(); } catch (e) { /* ya */ }
+  }
+
+  async function voz() {
+    const mic = $("#oi-mic");
+    if (transcribiendo) return;
+    if (grabador) { cortaGrabacion(); return; }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+      return vozClasica();
+    }
+    let stream;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    } catch (e) {
+      const n = (e && e.name) || "";
+      add(n === "NotAllowedError" || n === "SecurityError"
+        ? "El navegador tiene bloqueado el micrófono para esta web. Permítelo y vuelve a darle."
+        : "No puedo abrir el micrófono (" + (n || "error") + "). Escribe la pregunta.", "el");
+      return;
+    }
+    const tipo = tipoAudio();
+    if (!tipo) { suelta(stream); return vozClasica(); }
+    try {
+      grabador = new MediaRecorder(stream, { mimeType: tipo });
+    } catch (e) { suelta(stream); grabador = null; return vozClasica(); }
+    trozos = [];
+    grabador.ondataavailable = (ev) => { if (ev.data && ev.data.size) trozos.push(ev.data); };
+    grabador.onstop = () => {
+      if (corte) { clearTimeout(corte); corte = null; }
+      suelta(stream);
+      mic.classList.remove("on");
+      const blob = new Blob(trozos, { type: tipo });
+      trozos = [];
+      grabador = null;
+      enviaAudio(blob, tipo);
+    };
+    grabador.start();
+    mic.classList.add("on");
+    aviso("Te escucho… vuelve a darle al micro para terminar.");
+    corte = setTimeout(cortaGrabacion, 30000);
+  }
+
+  async function enviaAudio(blob, tipo) {
+    const mic = $("#oi-mic");
+    transcribiendo = true;
+    mic.classList.add("espera");
+    aviso("transcribiendo…");
+    const log = $("#oi-log");
+    try {
+      const r = await fetch(BACKEND + "/api/transcribir", {
+        method: "POST",
+        headers: { "Content-Type": tipo.split(";")[0] },
+        body: blob,
+      });
+      let d = {};
+      try { d = await r.json(); } catch (e) { /* sin json */ }
+      if (log.lastChild && log.lastChild.className === "m av") log.removeChild(log.lastChild);
+      if (!r.ok || !d.texto) {
+        add("No he podido transcribir el audio" + (d.error ? ": " + d.error : ".") +
+            " Escribe la pregunta.", "el");
+        return;
+      }
+      preguntar(d.texto);
+    } catch (e) {
+      if (log.lastChild && log.lastChild.className === "m av") log.removeChild(log.lastChild);
+      add("No hay conexión con el servidor para transcribir. Escribe la pregunta.", "el");
+    } finally {
+      transcribiendo = false;
+      mic.classList.remove("espera");
+    }
+  }
+
+  // Respaldo: dictado del propio navegador, sólo si no hay MediaRecorder.
+  function vozClasica() {
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) { add("Este navegador no tiene dictado. Escribe la pregunta.", "el"); return; }
     if (escuchando) { try { reconocedor.stop(); } catch (e) { /* ya parado */ } return; }
@@ -297,7 +390,7 @@
     $("#oi-q").onkeydown = (e) => { if (e.key === "Enter") preguntar($("#oi-q").value); };
     $("#oi-loc").onclick = ubicacion;
     $("#oi-mic").onclick = voz;
-    if (!(window.SpeechRecognition || window.webkitSpeechRecognition)) {
+    if (!window.MediaRecorder && !(window.SpeechRecognition || window.webkitSpeechRecognition)) {
       $("#oi-mic").disabled = true;
       $("#oi-mic").title = "Este navegador no dicta";
     }

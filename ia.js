@@ -76,6 +76,7 @@
     color:var(--tinta,#c9d5ea);font-size:15px;width:38px;cursor:pointer;flex:0 0 auto}
   #ia-pie button:hover{border-color:#f59e0b;color:#f59e0b}
   #ia-pie button.on{background:#f59e0b;color:#0b1020}
+  #ia-pie button.espera{opacity:.5;cursor:progress}
   @media(max-width:720px){
     #ia-caja{right:8px;left:8px;width:auto;bottom:150px;max-height:62vh}
     #ia-btn{right:12px;bottom:150px;width:48px;height:48px}
@@ -474,7 +475,104 @@
   // se captura el fallo y se cuenta en el hilo lo que ha pasado.
   function diVoz(t) { burbuja(t, "el"); }
 
+  // --- dictado -------------------------------------------------------------------------------
+  // Antes sólo se usaba la Web Speech API del navegador: en Firefox no existe y en Chrome/iOS
+  // depende del servicio de dictado de Google/Apple, que falla en redes que lo cortan, dentro de
+  // apps embebidas y a veces sin decir nada. Ahora se graba con MediaRecorder y transcribe el
+  // servidor con whisper (POST /api/transcribir). La Web Speech API queda como respaldo.
+  let grabador = null, trozos = [], corte = null, transcribiendo = false;
+
+  function tipoAudio() {
+    if (!window.MediaRecorder || !window.MediaRecorder.isTypeSupported) return "";
+    const tipos = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4",
+                   "audio/ogg;codecs=opus", "audio/ogg"];
+    for (let i = 0; i < tipos.length; i++) {
+      try { if (MediaRecorder.isTypeSupported(tipos[i])) return tipos[i]; } catch (e) { /* sigue */ }
+    }
+    return "";
+  }
+
+  function suelta(stream) {
+    try { stream.getTracks().forEach((t) => t.stop()); } catch (e) { /* ya parado */ }
+  }
+
+  function cortaGrabacion() {
+    try { if (grabador && grabador.state === "recording") grabador.stop(); } catch (e) { /* ya */ }
+  }
+
   async function alternaVoz() {
+    const mic = $("#ia-mic");
+    if (transcribiendo) return;
+    if (grabador) { cortaGrabacion(); return; }
+    if (!window.isSecureContext) {
+      diVoz("El micrófono solo va en https. Abre el visor por su dirección segura.");
+      return;
+    }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return alternaVozClasica();
+    let stream;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    } catch (e) {
+      const n = (e && e.name) || "";
+      diVoz(n === "NotAllowedError" || n === "SecurityError"
+        ? "El navegador tiene bloqueado el micrófono para esta web. Permítelo en los ajustes del sitio y vuelve a darle."
+        : "No puedo abrir el micrófono (" + (n || "error") + "). Escribe la pregunta.");
+      return;
+    }
+    const tipo = tipoAudio();
+    if (!tipo) { suelta(stream); return alternaVozClasica(); }
+    try {
+      grabador = new MediaRecorder(stream, { mimeType: tipo });
+    } catch (e) { suelta(stream); grabador = null; return alternaVozClasica(); }
+    trozos = [];
+    grabador.ondataavailable = (ev) => { if (ev.data && ev.data.size) trozos.push(ev.data); };
+    grabador.onstop = () => {
+      if (corte) { clearTimeout(corte); corte = null; }
+      suelta(stream);
+      mic.classList.remove("on");
+      const blob = new Blob(trozos, { type: tipo });
+      trozos = [];
+      grabador = null;
+      enviaAudio(blob, tipo);
+    };
+    grabador.start();
+    mic.classList.add("on");
+    diVoz("Te escucho… vuelve a darle al micro para terminar.");
+    // Tope de 30 s: mejor cortar solo que subir un audio enorme.
+    corte = setTimeout(cortaGrabacion, 30000);
+  }
+
+  async function enviaAudio(blob, tipo) {
+    const mic = $("#ia-mic");
+    transcribiendo = true;
+    mic.classList.add("espera");
+    const esperando = burbuja("transcribiendo…", "el");
+    try {
+      const r = await fetch("/api/transcribir", {
+        method: "POST",
+        headers: { "Content-Type": tipo.split(";")[0] },
+        body: blob,
+      });
+      let d = {};
+      try { d = await r.json(); } catch (e) { /* respuesta sin json */ }
+      esperando.remove();
+      if (!r.ok || !d.texto) {
+        diVoz("No he podido transcribir el audio" + (d.error ? ": " + d.error : ".") +
+              " Escribe la pregunta.");
+        return;
+      }
+      envia(d.texto);
+    } catch (e) {
+      esperando.remove();
+      diVoz("No hay conexión con el servidor para transcribir. Escribe la pregunta.");
+    } finally {
+      transcribiendo = false;
+      mic.classList.remove("espera");
+    }
+  }
+
+  // Respaldo: la Web Speech API del navegador, sólo si no hay MediaRecorder.
+  async function alternaVozClasica() {
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     const mic = $("#ia-mic");
     if (escuchando) { reconocedor && reconocedor.stop(); return; }
