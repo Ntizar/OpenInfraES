@@ -1224,12 +1224,28 @@ def accion_contar(texto):
         return None
 
     cid = buscar_capa(entidad, solo_datos=True)
-    if not cid:
-        return None
     mun = buscar_municipio(lugar, limite=1)
-    if not mun:
+    if not (mun and mun[0].get("cod_ine")):
         return None
     mun = mun[0]
+    if not cid:
+        # «¿cuántas farmacias hay en Santander?»: la estructura está clarísima, lo que falta es la
+        # capa. Decirlo y ofrecer lo que se le parece es infinitamente mejor que «no te he
+        # entendido», que es lo que contestaba antes.
+        palabras = [w for w in entidad.split() if len(w) > 3]
+        parecidas = []
+        for k, c in capas().items():
+            if not c.get("fichero"):
+                continue
+            texto_capa = " ".join([(c.get("etiqueta") or "").lower()] +
+                                  [str(a).lower() for a in (c.get("alias") or [])])
+            if any(w in texto_capa for w in palabras):
+                parecidas.append(c.get("etiqueta") or k)
+        texto = f"No tengo ninguna capa de «{entidad}», así que no puedo contar en {mun['nombre']}."
+        if parecidas:
+            texto += " Lo más parecido que tengo: " + ", ".join(sorted(set(parecidas))[:3]) + "."
+        return {"verbo": "responder", "texto": texto, "acciones": [],
+                "dato": {"municipio": mun["nombre"], "capa": None}}
     c = capas().get(cid) or {}
     fichero = os.path.basename(str(c.get("fichero") or ""))
     if not fichero:
@@ -1265,8 +1281,8 @@ def accion_contar(texto):
         return f"{k:,}".replace(",", ".")
 
     if n == 0:
-        texto = (f"Ninguna de las {miles(total)} de «{etiqueta}» que tengo cae en el término "
-                 f"municipal de {mun['nombre']}.")
+        texto = (f"Ninguno de «{etiqueta}» cae en {mun['nombre']}: tengo {miles(total)} "
+                 f"en toda España y ninguno está en su término municipal.")
     elif n == 1:
         texto = (f"1 de «{etiqueta}» en {mun['nombre']} (término municipal); "
                  f"{miles(total)} en toda España.")
