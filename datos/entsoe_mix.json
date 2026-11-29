@@ -9,7 +9,7 @@
  "puntos_enviados": 407,
  "cuartos_cubiertos": 47,
  "hora_ultimo": "12:30",
- "edad_min": 43,
+ "edad_min": 50,
  "series": 21,
  "total_mwh": 291652.0,
  "consumo_total_mwh": 7560.0,
@@ -270,7 +270,7 @@
    "factor_carga": null
   }
  ],
- "descargado": "2026-11-29T12:13:10",
+ "descargado": "2026-11-29T12:20:46",
  "unidad": "MWh (MW del cuarto x 0,25 h; series comprimidas rellenadas hasta el siguiente punto)",
  "capacidad_tecnologia_mw": {
   "cogeneration": 7164.4,
