@@ -1831,6 +1831,23 @@
    "origen_detalle": "Mapa SignA (IGN)",
    "bytes": 31393
   },
+  "incendios-activos": {
+   "capa": "incendios-activos",
+   "titulo": "Focos de calor activos (NASA FIRMS)",
+   "fuente": "NASA FIRMS",
+   "editor": "NASA LANCE / EOSDIS · MODIS C6.1 y VIIRS NOAA-20",
+   "licencia": "Datos abiertos NASA (FIRMS/LANCE), reutilización libre con atribución «NASA FIRMS»",
+   "actualizado": "2026-11-29T12:04:55Z",
+   "descargado": "2026-11-29T12:04:55Z",
+   "features": 26,
+   "fecha_dato": null,
+   "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/csv/MODIS_C6_1_Europe_24h.csv · https://firms.modaps.eosdis.nasa.gov/data/active_fire/noaa-20-viirs-c2/csv/J1_VIIRS_C2_Europe_24h.csv",
+   "metodo": "CSV público por región (sin clave) → recorte por caja → filtro de confianza → agrupación greedy a 3 km → punto por foco con FRP máximo y total",
+   "origen": "fichero",
+   "origen_txt": "Fichero",
+   "origen_detalle": "Fichero descargado del organismo",
+   "bytes": 7395
+  },
   "incendios-effis": {
    "capa": "incendios-effis",
    "titulo": "Incendios forestales · superficie quemada (EFFIS)",
@@ -2206,5 +2223,5 @@
    "kb": 7
   }
  },
- "total_capas": 128
+ "total_capas": 129
 }

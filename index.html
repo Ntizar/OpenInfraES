@@ -1841,6 +1841,17 @@ const CAPAS = [
   { id:"gtfsrt", grupo:"Tiempo real", label:"Vehículos en vivo (GTFS-RT)", tipo:"punto", on:false,
     color:"#facc15", fichero:"datos/gtfsrt_vehiculos.geojson", radio:4.6, zoomMin:6,
     zoomDetalle:8, popupTitulo:"linea" },
+  /* --- NASA FIRMS: lo que está ardiendo ahora (últimas 24 h). Píxeles de 1 km (MODIS) y 375 m
+     (VIIRS) agrupados a 3 km, porque un incendio son varios píxeles y no varios incendios.
+     El tamaño es la potencia radiativa (MW). No es el parte oficial: una quema agrícola o una
+     cementera también salen como píxel caliente, y la caja peninsular roza Portugal y Francia. --- */
+  { id:"incendios-activos", grupo:"Tiempo real", label:"Focos de calor activos (NASA FIRMS)", tipo:"punto", on:false,
+    color:"#dc2626", fichero:"datos/incendios_activos.geojson", radio:5, zoomMin:5, siempreIndividual:true,
+    escala:{ campo:"frp_total_mw", min:1, max:100, unidad:"MW" }, radioPorMagnitud:true, radioMin:3.5, radioMax:12,
+    popupTitulo:"id",
+    campos:["fecha","hora","frp_total_mw","pixeles","sensores"],
+    etiquetas:{fecha:"Detección (satélite)", hora:"Hora UTC", frp_total_mw:"Potencia radiativa (MW)",
+      pixeles:"Píxeles del foco", sensores:"Satélite"} },
   { id:"aemet-zonas", grupo:"Riesgo", label:"Avisos AEMET (zonas)", tipo:"poligono", on:false,
     color:"#ef4444", fichero:"datos/aemet_zonas.geojson", opacidad:.28, peso:1.6, zoomMin:0,
     colorCampo:"nivel", colores:{1:"#facc15", 2:"#fb923c", 3:"#ef4444"},
@@ -2040,6 +2051,18 @@ const CAPAS = [
   { id:"sierras-ign", grupo:"Relieve", label:"Alineaciones montañosas (IGN)", tipo:"linea", on:false,
     color:"#a8a29e", fichero:"datos/sierras_ign.geojson", peso:2.4, opacidad:.8, zoomMin:7,
     popupTitulo:"nombre", leyendaSimple:true },
+  /* --- Relieve en imagen (WMS del IDeE). Sin descarga: el visor pide teselas al IGN en 4326.
+     El sombreado da el volumen que las cimas y las alineaciones no dan; las curvas, el detalle
+     fino cuando hace falta medir una cota a ojo. Ninguna de las dos tiene objetos: no cuentan
+     en el catálogo de capas con datos. --- */
+  { id:"relieve", grupo:"Relieve", label:"Sombreado del terreno (IGN)", tipo:"wms", on:false,
+    url:"https://servicios.idee.es/wms-inspire/mdt", wmsCapa:"EL.ElevationGridCoverage",
+    version:"1.1.1", formato:"image/png", opacidad:.55, zoomMin:0, zoomMax:15,
+    atribucion:"© IGN · IDeE (CC BY 4.0)" },
+  { id:"curvas-nivel", grupo:"Relieve", label:"Curvas de nivel (IGN)", tipo:"wms", on:false,
+    url:"https://servicios.idee.es/wms-inspire/mdt", wmsCapa:"EL.ContourLine",
+    version:"1.1.1", formato:"image/png", opacidad:.9, zoomMin:11,
+    atribucion:"© IGN · IDeE (CC BY 4.0)" },
   { id:"dpmt", grupo:"Medio ambiente", label:"Dominio público marítimo-terrestre", tipo:"linea", on:false,
     color:"#f59e0b", fichero:"datos/dpmt.geojson", carpeta:"datos/dpmt", peso:1.5, opacidad:.85, zoomMin:7,
     popupTitulo:"municipio" },

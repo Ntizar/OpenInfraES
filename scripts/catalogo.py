@@ -60,6 +60,10 @@ LICENCIA = {
     "DGT": ("si", "Reutilización Ley 37/2007", "https://www.dgt.es"),
     "AEMET": ("si", "Reutilización Ley 37/2007", "https://www.aemet.es/es/aviso_legal"),
     "EMSC-CSEM": ("si", "CC BY 4.0", "https://www.emsc-csem.org"),
+    # NASA: política de datos abiertos de EOSDIS. FIRMS publica los CSV por región sin clave y
+    # pide atribución; no hay tasa ni registro para el uso que hacemos (24 h, ámbito nacional).
+    "NASA FIRMS": ("si", "Datos abiertos NASA (FIRMS/LANCE) · atribución «NASA FIRMS»",
+                   "https://www.earthdata.nasa.gov/about/esdis/eosdis/data-information-policy"),
     "OpenStreetMap": ("si", "ODbL 1.0 · comparte igual en bases derivadas",
                       "https://opendatacommons.org/licenses/odbl/1-0/"),
     "I-ReWater HUB": ("si", "CC BY 4.0", "https://i-rewater-hub.com"),
@@ -176,6 +180,8 @@ TTL = {
     # EFFIS revisa el histórico con retraso: lo que caduca no es la fecha del incendio (un incendio
     # de 2019 sigue siendo cierto), es el snapshot. A los 90 días sin volver a pedirlo, se declara.
     "incendios-effis": (7776000, "trimestral", "foto"),
+    # FIRMS publica cada hora escasa; el CSV es de las últimas 24 h y se mueve rápido.
+    "incendios-activos": (10800, "3 horas", "vivo"),
     # QAFI se revisa por versiones (v4), no por meses: una falla no cambia de tasa cada trimestre.
     "fallas-qafi": (31536000, "anual (por versión)", "foto"),
     "rios-mtn": (7776000, "trimestral", "foto"),

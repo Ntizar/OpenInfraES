@@ -3,13 +3,14 @@
 Lista de trabajo, no de deseos. Cada fila dice **de dónde saldría el dato** y **cuánto cuesta**.
 Lo verificado está probado con `curl` desde la VM; lo demás se marca como tal.
 
-Estado a 2026-11-25: **101 capas**, 17 grupos, 126 entradas de catálogo.
+Estado a 2026-11-29: **105 capas con datos** + 3 en imagen, 17 grupos, 129 entradas de catálogo.
+Hechos de esta lista: el 1 (relieve) y el 4 (focos activos), ver abajo por qué el 4 no salió como se pensaba.
 
 ---
 
 ## Prioridad 1 — lo que cierra huecos conceptuales
 
-### 1. Relieve legible (curvas de nivel y MDT)
+### 1. ✅ HECHO (29-nov) — Relieve legible (curvas de nivel y MDT)
 - **Qué aporta**: hoy el grupo «Relieve» son cimas y alineaciones. Sin sombreado ni curvas no se
   entiende un embalse de bombeo (cota superior / inferior) ni por qué una línea cruza un collado.
 - **Fuente verificada**: `https://servicios.idee.es/wms-inspire/mdt` — capas `curvasnivel`,
@@ -17,6 +18,9 @@ Estado a 2026-11-25: **101 capas**, 17 grupos, 126 entradas de catálogo.
 - **Formato**: WMS imagen (el visor ya sabe pintar `tipo:"wms"` con EPSG:4326).
 - **Coste**: bajo. Una capa, sin descarga, sin licencia que evaluar (IGN, CC BY 4.0).
 - **Ojo**: el WMS no soporta 3857; el visor ya pide 4326 para estos servicios.
+- **Hecho**: capas `relieve` (`EL.ElevationGridCoverage`) y `curvas-nivel` (`EL.ContourLine`),
+  con `version:"1.1.1"` y `SRS=EPSG:4326` (probado: 56 teselas con píxeles a zoom 13). Las capas
+  de imagen no cuentan como capas con datos ni entran en catálogo, ámbito ni diccionario.
 
 ### 2. Hidráulica de bombeo, separada de la de gravedad
 - **Qué aporta**: `hidro` ya filtra `["hydro","pumped_hydro"]` pero los pinta **igual**. El bombeo
@@ -35,12 +39,20 @@ Estado a 2026-11-25: **101 capas**, 17 grupos, 126 entradas de catálogo.
 - **Formato**: XML CAP → GeoJSON de zonas (AEMET ya tiene `aemet_zonas`).
 - **Coste**: medio. Requiere parsear CAP y casar zona con polígono.
 
-### 4. Incendios activos (EFFIS *near real time*)
+### 4. ✅ HECHO (29-nov) — Focos de calor activos (NASA FIRMS)
 - **Qué aporta**: la capa actual es el **histórico** de superficie quemada. `ms:effis.nrt.ba.poly`
   da lo que está ardiendo ahora (verificado en el GetCapabilities).
 - **Fuente**: mismo WFS de EFFIS, capa `ms:effis.nrt.ba.poly`.
 - **Coste**: bajo (el parser GML ya existe en `scripts/incendios_effis.py`).
 - **Ojo**: TTL corto (1 h), y es MODIS: manchas de 250 m, no el parte oficial.
+- **Cómo se hizo, y por qué no con EFFIS**: `ms:effis.nrt.ba.poly` (y `nrt.ba.point`) devuelven
+  **geometría sin un solo atributo** — ni país, ni fecha, ni hectáreas —, así que había que
+  recortar por caja y adivinar el país. Se comprobó también que `CQL_FILTER=COUNTRY='ES' AND
+  LASTUPDATE>=…` lo corta el WAF (403) y que el filtro de fecha por sí solo se ignora (devolvió
+  incendios de 2016). Fuente final: los CSV públicos de **NASA FIRMS** (MODIS C6.1 + VIIRS
+  NOAA-20, 24 h, sin clave), que sí traen lat/lon, hora, confianza y FRP. `scripts/incendios_activos.py`
+  agrupa los píxeles a 3 km (`pixeles`, `frp_total_mw`), filtra confianza y descarta lo que cae
+  fuera de las cajas de península, Baleares y Canarias. En el cron vivo, cada hora.
 
 ---
 

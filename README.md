@@ -130,7 +130,7 @@ partida— está en [`docs/DATOS.md`](docs/DATOS.md).
 
 ## Capas del visor
 
-**104 capas en 17 grupos temáticos**, con carga bajo demanda: nada se descarga hasta que lo enciendes.
+**105 capas en 17 grupos temáticos**, con carga bajo demanda: nada se descarga hasta que lo enciendes.
 
 <!-- CIFRAS-GRUPOS:INICIO (lo reescribe scripts/cifras.py) -->
 | Grupo | Capas | Objetos |
@@ -143,7 +143,7 @@ partida— está en [`docs/DATOS.md`](docs/DATOS.md).
 | **Transporte** | 24 | 42.400 |
 | **Ciudad** | 8 | 56.752 |
 | **DGT · Tráfico** | 4 | 15.814 |
-| **Tiempo real** | 3 | 12.178 |
+| **Tiempo real** | 4 | 12.204 |
 | **Riesgo** | 5 | 10.260 |
 | **Medio ambiente** | 4 | 16.130 |
 | **Patrimonio** | 1 | 20.116 |
@@ -152,13 +152,13 @@ partida— está en [`docs/DATOS.md`](docs/DATOS.md).
 | **Equipamientos** | 2 | 3.540 |
 | **Relieve** | 2 | 19.739 |
 | **Clima** | 2 | 104 |
-| **Total** | **104** | **332.411** |
+| **Total** | **105** | **332.437** |
 <!-- CIFRAS-GRUPOS:FIN -->
 
 Los objetos se cuentan de los ficheros que usa cada grupo **sin contar dos veces el mismo fichero**
 (400 y 220 kV son dos capas del mismo GeoJSON, y cuatro capas de generación leen `plantas.geojson`).
 **No coinciden con lo que se ve en pantalla**: una capa apagada no ha descargado nada. El catálogo
-completo —128 entradas, incluidas las que todavía no son capa— va en `datos/fuentes.json`.
+completo —129 entradas, incluidas las que todavía no son capa— va en `datos/fuentes.json`.
 
 Los grupos se encienden de un golpe con las **vistas temáticas** de arriba: **Todo · Eléctrico · Gas ·
 Agua · Transporte · DGT · En vivo · Riesgo**. Al elegir una vista se encienden sus capas **y el panel
@@ -373,6 +373,7 @@ python scripts/entsoe.py --probar # ENTSO-E (requiere token)
 python scripts/esios_prevision.py # previsión de demanda y eólica (token)
 python scripts/carburantes.py     # 11.433 precios (MITECO)
 python scripts/sismos.py          # EMSC-CSEM
+python scripts/incendios_activos.py  # NASA FIRMS: focos de calor 24 h (MODIS + VIIRS, sin clave)
 python scripts/aeropuertos.py     # OurAirports: 553 aeródromos ES (dominio público)
 python scripts/gdacs.py           # GDACS: alertas de desastre, acumulativas 120 días
 python scripts/aemet_geo.py       # avisos con polígono
@@ -442,11 +443,11 @@ hay que atribuir a OpenStreetMap y compartir igual. El **código** (visor, scrip
 
 | | |
 |---|---|
-| Capas en el visor | **104** |
+| Capas en el visor | **105** |
 | Grupos temáticos | **17** |
-| Capas documentadas en `fuentes.json` | **128** |
+| Capas documentadas en `fuentes.json` | **129** |
 | Fusión geoespacial | **4.784 EDAR** únicas desde 8.708 filas de tres fuentes |
-| Organismos citados | **25** — MITECO, MITMA, IGN, REE, DGT, AEMET, CSN, CORES, Enagás, ENRESA, INE, Renfe, Adif, EMSC-CSEM, I-ReWater HUB, OpenStreetMap |
+| Organismos citados | **26** — MITECO, MITMA, IGN, REE, DGT, AEMET, CSN, CORES, Enagás, ENRESA, INE, Renfe, Adif, EMSC-CSEM, I-ReWater HUB, OpenStreetMap |
 | Fuentes sin clave | MITECO, IGN, MITMA, Enagás, CORES, CSN, ENRESA, Renfe, Adif, DGT, AEMET, INE, OMIE, ESIOS (19 indicadores) |
 | Fuentes con clave | NAP de transportes (`ApiKey`), ENTSO-E (token), ESIOS (indicadores cerrados) |
 

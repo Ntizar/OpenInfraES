@@ -128,6 +128,8 @@ def construir() -> dict:
 
     capas = []
     for cid, v in visor.items():
+        if v.get("tipo") == "wms":
+            continue          # imagen servida por otro: no tiene campos ni responde a consultas
         base = cat.get(cid) or {}
         campos = _campos(v.get("fichero"))
         clave = _clave(campos)

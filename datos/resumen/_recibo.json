@@ -1,46 +1,196 @@
 {
  "paso": 0.05,
- "generado": "2026-11-29T11:58:28Z",
+ "generado": "2026-11-29T12:08:42Z",
  "capas": {
+  "interelec": {
+   "total": 5,
+   "celdas": 5,
+   "bytes": 128
+  },
+  "plantas": {
+   "total": 5797,
+   "celdas": 3718,
+   "bytes": 55433
+  },
+  "hidro": {
+   "total": 5797,
+   "celdas": 3718,
+   "bytes": 55431
+  },
   "residuos": {
    "total": 14,
    "celdas": 11,
    "bytes": 211
+  },
+  "nuclear": {
+   "total": 7,
+   "celdas": 5,
+   "bytes": 123
+  },
+  "gasgen": {
+   "total": 5797,
+   "celdas": 3718,
+   "bytes": 55432
+  },
+  "resto": {
+   "total": 5797,
+   "celdas": 3718,
+   "bytes": 55431
   },
   "petrolifero": {
    "total": 133,
    "celdas": 99,
    "bytes": 1539
   },
+  "regas": {
+   "total": 7,
+   "celdas": 7,
+   "bytes": 152
+  },
+  "gasalm": {
+   "total": 5,
+   "celdas": 5,
+   "bytes": 125
+  },
+  "refinerias": {
+   "total": 10,
+   "celdas": 10,
+   "bytes": 202
+  },
   "embalses": {
    "total": 402,
    "celdas": 390,
    "bytes": 5857
+  },
+  "desaladoras": {
+   "total": 28,
+   "celdas": 25,
+   "bytes": 419
+  },
+  "nucleos": {
+   "total": 37469,
+   "celdas": 12203,
+   "bytes": 182563
+  },
+  "etap": {
+   "total": 1552,
+   "celdas": 735,
+   "bytes": 11127
+  },
+  "h2": {
+   "total": 7,
+   "celdas": 7,
+   "bytes": 148
   },
   "trafico-estaciones": {
    "total": 1074,
    "celdas": 538,
    "bytes": 7772
   },
-  "dgt-paneles": {
-   "total": 746,
-   "celdas": 450,
-   "bytes": 6801
+  "puertos": {
+   "total": 44,
+   "celdas": 44,
+   "bytes": 711
   },
-  "dgt-incidencias": {
-   "total": 947,
-   "celdas": 607,
-   "bytes": 9118
+  "intermodales": {
+   "total": 383,
+   "celdas": 307,
+   "bytes": 4643
+  },
+  "dgt-camaras": {
+   "total": 1977,
+   "celdas": 1056,
+   "bytes": 15852
+  },
+  "dgt-electrolineras": {
+   "total": 12144,
+   "celdas": 2793,
+   "bytes": 41705
+  },
+  "carburantes": {
+   "total": 11453,
+   "celdas": 4322,
+   "bytes": 64566
+  },
+  "nap-metro": {
+   "total": 1050,
+   "celdas": 30,
+   "bytes": 528
+  },
+  "nap-cercanias": {
+   "total": 1167,
+   "celdas": 748,
+   "bytes": 11119
+  },
+  "nap-ave": {
+   "total": 1006,
+   "celdas": 825,
+   "bytes": 12330
+  },
+  "estaciones-cercanias": {
+   "total": 405,
+   "celdas": 242,
+   "bytes": 3683
+  },
+  "gtfsrt": {
+   "total": 320,
+   "celdas": 180,
+   "bytes": 2698
+  },
+  "incendios-activos": {
+   "total": 26,
+   "celdas": 26,
+   "bytes": 443
   },
   "sismos": {
    "total": 98,
    "celdas": 86,
    "bytes": 1343
   },
-  "sanidad-ign": {
-   "total": 3531,
-   "celdas": 2171,
-   "bytes": 32517
+  "estaciones-gas": {
+   "total": 11484,
+   "celdas": 4329,
+   "bytes": 64714
+  },
+  "aeropuertos": {
+   "total": 553,
+   "celdas": 531,
+   "bytes": 7942
+  },
+  "aforos": {
+   "total": 2191,
+   "celdas": 1558,
+   "bytes": 23279
+  },
+  "calidad-aire-estaciones": {
+   "total": 783,
+   "celdas": 544,
+   "bytes": 8182
+  },
+  "puentes-rce": {
+   "total": 10946,
+   "celdas": 4148,
+   "bytes": 61969
+  },
+  "patrimonio-ign": {
+   "total": 20116,
+   "celdas": 8157,
+   "bytes": 121286
+  },
+  "ciudad-cementerios": {
+   "total": 19242,
+   "celdas": 10468,
+   "bytes": 155952
+  },
+  "ciudad-docencia": {
+   "total": 33232,
+   "celdas": 5452,
+   "bytes": 81906
+  },
+  "cimas-ign": {
+   "total": 14793,
+   "celdas": 6370,
+   "bytes": 94694
   }
  }
 }

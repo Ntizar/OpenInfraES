@@ -1,0 +1,59 @@
+{
+ "capa": "incendios-activos",
+ "titulo": "Focos de calor activos (NASA FIRMS)",
+ "fuente": "NASA FIRMS",
+ "editor": "NASA LANCE / EOSDIS · MODIS C6.1 y VIIRS NOAA-20",
+ "producto": "Anomalías térmicas de las últimas 24 h (píxel de 1 km MODIS, 375 m VIIRS)",
+ "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/csv/MODIS_C6_1_Europe_24h.csv · https://firms.modaps.eosdis.nasa.gov/data/active_fire/noaa-20-viirs-c2/csv/J1_VIIRS_C2_Europe_24h.csv",
+ "licencia": "Datos abiertos NASA (FIRMS/LANCE), reutilización libre con atribución «NASA FIRMS»",
+ "crs": "EPSG:4326",
+ "features": 26,
+ "pixeles": 61,
+ "descartados": {
+  "fuera_de_la_caja": 267,
+  "confianza_baja": 0,
+  "sin_coordenada": 0
+ },
+ "confianza_minima_modis": 50,
+ "confianza_viirs": [
+  "high",
+  "nominal"
+ ],
+ "agrupacion_km": 3.0,
+ "cajas": [
+  {
+   "nombre": "península",
+   "bbox": [
+    -9.6,
+    35.8,
+    3.5,
+    43.9
+   ]
+  },
+  {
+   "nombre": "Baleares",
+   "bbox": [
+    1.0,
+    38.5,
+    4.5,
+    40.2
+   ]
+  },
+  {
+   "nombre": "Canarias",
+   "bbox": [
+    -18.3,
+    27.5,
+    -13.2,
+    29.6
+   ]
+  }
+ ],
+ "frp_total_mw": 173.4,
+ "sondas_fallidas": [],
+ "descargado": "2026-11-29T12:04:55Z",
+ "ttl_horas": 3,
+ "metodo": "CSV público por región (sin clave) → recorte por caja → filtro de confianza → agrupación greedy a 3 km → punto por foco con FRP máximo y total",
+ "aviso": "Teledetección, no parte oficial: una quema agrícola o una industria también sale como píxel caliente. La caja peninsular puede incluir focos de Portugal o del sur de Francia en la raya.",
+ "fichero": "incendios_activos.geojson"
+}

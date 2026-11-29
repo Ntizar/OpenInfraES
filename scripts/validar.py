@@ -442,6 +442,8 @@ def main():
     capas = _cifras.leer_array_capas(open(os.path.join(RAIZ, "index.html"), encoding="utf-8").read())
     fuentes = json.load(open(os.path.join(DATOS, "fuentes.json"), encoding="utf-8")).get("capas", {})
     ids = [c["id"] for c in capas]
+    # Las `wms` no traen objetos: su contrato es la URL del servicio, no un GeoJSON.
+    imagen = {c["id"] for c in capas if c.get("tipo") == "wms"}
     repes = sorted({i for i in ids if ids.count(i) > 1})
     if repes:
         error("capas repetidas en CAPAS: %s" % ", ".join(repes))
@@ -449,6 +451,8 @@ def main():
     for c in capas:
         if c.get("on"):
             error("la capa %s arranca encendida: el visor abre vacio" % c["id"])
+        if c["id"] in imagen:
+            continue
         ruta = os.path.join(RAIZ, c.get("fichero") or "")
         if not c.get("fichero") or not os.path.exists(ruta):
             sin_fich.append(c["id"])
@@ -475,7 +479,7 @@ def main():
         amb = json.load(open(os.path.join(DATOS, "ambitos.json"), encoding="utf-8")).get("capas", {})
     except Exception:
         amb = {}
-    sin_amb = [i for i in ids if i not in amb]
+    sin_amb = [i for i in ids if i not in amb and i not in imagen]
     if sin_amb:
         error("%d capas sin ámbito medido (lanza scripts/ambitos.py): %s"
               % (len(sin_amb), ", ".join(sin_amb[:8])))
@@ -491,7 +495,7 @@ def main():
         esq_capas = {c["id"]: c for c in esq.get("capas") or []}
     except Exception:
         esq_capas = {}
-    sin_esquema = [i for i in ids if i not in esq_capas]
+    sin_esquema = [i for i in ids if i not in esq_capas and i not in imagen]
     if sin_esquema:
         error("%d capas sin entrada en el diccionario de campos (lanza scripts/esquema_campos.py): %s"
               % (len(sin_esquema), ", ".join(sin_esquema[:8])))

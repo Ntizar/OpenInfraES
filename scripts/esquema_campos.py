@@ -620,6 +620,11 @@ SEMANTICA: dict[str, tuple] = {
     "start_date": ("Fecha de inicio", None, "ISO 8601 de OpenStreetMap"),
     "ref": ("Referencia en la fuente", None, None),
     "biodiesel": ("Biodiésel", "€/L"),
+    "frp_mw": ("Potencia radiativa del fuego · píxel más intenso", "MW"),
+    "frp_total_mw": ("Potencia radiativa del fuego · suma del foco", "MW"),
+    "dia_noche": ("Detectado de día o de noche", None),
+    "pixeles": ("Píxeles del satélite que forman el foco", None),
+    "sensores": ("Satélites que lo han visto", None),
 }
 
 # Indicadores binarios del dataset de Puertos del Estado: el dataset los da 0/1 sin
@@ -850,6 +855,8 @@ def construye(tope: int) -> dict:
     total_campos = deuda = 0
     sin_clave = []
     for cid, v in visor.items():
+        if v.get("tipo") == "wms":
+            continue                      # imagen servida por otro: no hay campos que medir
         base = cat.get(cid) or {}
         fte = fuentes.get(cid) or {}
         capa = dict(v)

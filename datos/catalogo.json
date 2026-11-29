@@ -1,22 +1,22 @@
 {
- "generado": "2026-11-29T11:58:28",
+ "generado": "2026-11-29T12:05:42",
  "esquema": 1,
  "nota": "Contrato machine-readable del catálogo. La licencia va en tres estados: «pendiente» NO se expone en un MCP público hasta evaluarla.",
- "total": 128,
+ "total": 129,
  "resumen": {
-  "licencia_si": 124,
+  "licencia_si": 125,
   "licencia_pendiente": 0,
   "licencia_vetada": 4,
   "caducados": 29,
   "oficiales": 113,
-  "comunitarias": 15,
+  "comunitarias": 16,
   "por_jerarquia": {
    "1": 89,
    "2": 24,
-   "3": 15
+   "3": 16
   },
-  "descargables_ligeros": 68,
-  "kb_total": 170992.0
+  "descargables_ligeros": 69,
+  "kb_total": 170999.2
  },
  "avisos": {
   "pendiente": [],
@@ -2198,6 +2198,37 @@
    "fecha_descarga": "2026-11-29",
    "edad_dias": 115,
    "caducado": true
+  },
+  "incendios-activos": {
+   "id": "incendios-activos",
+   "titulo": "Focos de calor activos (NASA FIRMS)",
+   "organismo": "NASA FIRMS",
+   "oficial": false,
+   "jerarquia": 3,
+   "jerarquia_txt": "fuente comunitaria",
+   "producto": "CSV público por región (sin clave) → recorte por caja → filtro de confianza → agrupación greedy a 3 km → punto por foco con FRP máximo y total",
+   "alias_de": "",
+   "origen": "fichero",
+   "origen_txt": "Fichero",
+   "origen_detalle": "Fichero descargado del organismo",
+   "licencia": {
+    "estado": "si",
+    "nombre": "Datos abiertos NASA (FIRMS/LANCE) · atribución «NASA FIRMS»",
+    "url_terminos": "https://www.earthdata.nasa.gov/about/esdis/eosdis/data-information-policy"
+   },
+   "endpoint": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/csv/MODIS_C6_1_Europe_24h.csv · https://firms.modaps.eosdis.nasa.gov/data/active_fire/noaa-20-viirs-c2/csv/J1_VIIRS_C2_Europe_24h.csv",
+   "modo": "vivo",
+   "frecuencia_fuente": "3 horas",
+   "ttl_segundos": 10800,
+   "ultima_verificacion": "2026-11-29",
+   "crs": "EPSG:4326",
+   "features": 26,
+   "bytes": 7395,
+   "kb": 7.2,
+   "fecha_dato": "2026-11-29T12:04:55Z",
+   "fecha_descarga": "2026-11-29T12:04:55Z",
+   "edad_dias": 0,
+   "caducado": false
   },
   "incendios-effis": {
    "id": "incendios-effis",

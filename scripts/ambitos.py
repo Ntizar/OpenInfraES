@@ -61,10 +61,12 @@ def capas_del_visor():
     for t in trozos[1:]:
         cid = t.split('"')[0]
         fichero = re.search(r'fichero:"([^"]+)"', t[:600])
+        tipo = re.search(r'tipo:"([^"]+)"', t[:600])
         carpeta = re.search(r'carpeta:"([^"]+)"', t[:600])
         grupo = re.search(r'grupo:"([^"]+)"', t[:600])
         salida.append({"id": cid,
                        "grupo": grupo.group(1) if grupo else "",
+                       "tipo": tipo.group(1) if tipo else "",
                        "fichero": fichero.group(1) if fichero else None,
                        "carpeta": carpeta.group(1) if carpeta else None})
     return [c for c in salida if c["id"] not in ("todos",)]
@@ -168,6 +170,8 @@ def main():
                                "motivo": "capa troceada por provincia: cubre el país",
                                "provincias": [], "ccaa": [], "features": None, "bbox": None}
             continue
+        if c.get("tipo") == "wms":
+            continue                      # imagen servida por otro: no hay vértices que medir
         if not c["fichero"]:
             sin_fichero.append(c["id"])
             continue

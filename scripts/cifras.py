@@ -55,6 +55,7 @@ def leer_array_capas(html):
                     "id": (re.search(r'id:"([^"]+)"', buf) or [None, ""])[1],
                     "grupo": (re.search(r'grupo:"([^"]+)"', buf) or [None, ""])[1],
                     "fichero": (re.search(r'fichero:"([^"]+)"', buf) or [None, None])[1],
+                    "tipo": (re.search(r'tipo:"([^"]+)"', buf) or [None, ""])[1],
                     "on": bool(re.search(r"\bon:true", buf)),
                 })
                 buf = ""
@@ -111,7 +112,10 @@ def objetos_por_grupo(capas, fuentes):
 
 def medidas():
     html = open(os.path.join(RAIZ, "index.html"), encoding="utf-8").read()
-    capas = leer_array_capas(html)
+    # Las capas `wms` son imagen servida por otro: se pintan, pero no tienen objetos ni entran
+    # en el recuento de capas con datos (si no, «104 capas» pasaría a 107 y el desglose por
+    # grupo tendría filas con 0 objetos).
+    capas = [c for c in leer_array_capas(html) if c.get("tipo") != "wms"]
 
     fuentes = json.load(open(os.path.join(DATOS, "fuentes.json"), encoding="utf-8"))
     cat = fuentes.get("capas", {})
