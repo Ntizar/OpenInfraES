@@ -130,7 +130,7 @@ partida— está en [`docs/DATOS.md`](docs/DATOS.md).
 
 ## Capas del visor
 
-**111 capas en 17 grupos temáticos**, con carga bajo demanda: nada se descarga hasta que lo enciendes.
+**113 capas en 17 grupos temáticos**, con carga bajo demanda: nada se descarga hasta que lo enciendes.
 
 <!-- CIFRAS-GRUPOS:INICIO (lo reescribe scripts/cifras.py) -->
 | Grupo | Capas | Objetos |
@@ -138,7 +138,7 @@ partida— está en [`docs/DATOS.md`](docs/DATOS.md).
 | **Red eléctrica** | 4 | 5.593 |
 | **Generación** | 9 | 9.952 |
 | **Gas** | 6 | 843 |
-| **Agua** | 16 | 19.063 |
+| **Agua** | 18 | 26.521 |
 | **Demografía** | 6 | 45.668 |
 | **Transporte** | 28 | 256.144 |
 | **Ciudad** | 8 | 56.752 |
@@ -152,7 +152,7 @@ partida— está en [`docs/DATOS.md`](docs/DATOS.md).
 | **Equipamientos** | 2 | 3.540 |
 | **Relieve** | 2 | 19.739 |
 | **Clima** | 2 | 104 |
-| **Total** | **111** | **547.879** |
+| **Total** | **113** | **555.337** |
 <!-- CIFRAS-GRUPOS:FIN -->
 
 Los objetos se cuentan de los ficheros que usa cada grupo **sin contar dos veces el mismo fichero**
@@ -445,7 +445,7 @@ hay que atribuir a OpenStreetMap y compartir igual. El **código** (visor, scrip
 
 | | |
 |---|---|
-| Capas en el visor | **111** |
+| Capas en el visor | **113** |
 | Grupos temáticos | **17** |
 | Capas documentadas en `fuentes.json` | **135** |
 | Fusión geoespacial | **4.784 EDAR** únicas desde 8.708 filas de tres fuentes |
