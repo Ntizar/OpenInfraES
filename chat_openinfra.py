@@ -703,6 +703,12 @@ def accion_encender(texto):
     # «mayor» encontraba «Residencias de mayores» y el buscador dejaba de volar a la calle.
     if _parece_direccion(texto) or (VIAS.search(texto) and re.search(RE_IR, _norm(texto))):
         return None
+    # «enséñame las cámaras de Barcelona» no debe encender la red de la DGT (que no tiene cámaras
+    # allí) ni quedarse sin volar: lo resuelve el verbo de tráfico, que mira las tres redes.
+    if re.search(r"\bcamaras?\b", _norm(texto)) and _zona_de(texto)[3]:
+        r = accion_trafico("trafico " + texto)
+        if r:
+            return r
     if re.search(r"\b(parada|paradas|bus|autobus|autobuses|linea|lineas|tren|trenes|metro|"
                  r"ferry|ferris|barco|barcos|avion|aviones|vuelo|vuelos|aereo|aeropuerto)\b",
                  _norm(texto)):
@@ -1614,6 +1620,18 @@ def _campo_precio(texto):
     return "gasoleo_a"          # el litro que mira todo el mundo
 
 
+def _municipio_casa(muni, cand):
+    """¿El municipio que devuelve el buscador es el que se ha pedido?
+
+    Exacto no basta: «vitoria» tiene que valer para «Vitoria-Gasteiz» y «san sebastian» para
+    «Donostia» (eso ya lo resuelve el buscador). Se acepta que el nombre contenga el candidato como
+    palabra completa, que es lo que hace que el guion de «Vitoria-Gasteiz» no estorbe.
+    """
+    nom = _norm(muni.get("nombre") or "")
+    c = _norm(cand)
+    return nom == c or bool(re.search(r"\b" + re.escape(c) + r"\b", nom))
+
+
 def _zona_de(texto):
     """Dónde se refiere la frase: (nombre, geometría, centro). Compartida por los verbos que
     acotan a un sitio (precio, tráfico). Sin zona devuelve («España», None, None).
@@ -1631,7 +1649,7 @@ def _zona_de(texto):
         if not cand or cand in _NO_CAPA:
             continue
         muni = buscar_municipio(cand, limite=1)
-        if muni and _norm(muni[0].get("nombre") or "") == _norm(cand):
+        if muni and _municipio_casa(muni[0], cand):
             mun = muni
             break
         r = _region(cand)
@@ -1646,7 +1664,7 @@ def _zona_de(texto):
             if p in _NO_CAPA or len(p) < 4 or not _es_zona(p):
                 continue
             muni = buscar_municipio(p, limite=1)
-            if muni and _norm(muni[0].get("nombre") or "") == _norm(p):
+            if muni and _municipio_casa(muni[0], p):
                 mun = muni
                 break
             r = _region(p)
@@ -1668,10 +1686,11 @@ def _zona_de(texto):
         caja = _bbox(geom)
         if caja:
             centro = ((caja[1] + caja[3]) / 2, (caja[0] + caja[2]) / 2)
+    tipo = "municipio" if mun else ("region" if reg else None)
     if not nombre:
         nombre = "España"          # sin zona no se recorta: manda el país entero
         centro = None
-    return nombre, geom, centro
+    return nombre, geom, centro, tipo
 
 
 def accion_precio(texto):
@@ -1697,7 +1716,7 @@ def accion_precio(texto):
     if not feats:
         return None
 
-    nombre_zona, geom, centro = _zona_de(texto)
+    nombre_zona, geom, centro, tipo_zona = _zona_de(texto)
 
     def dentro(punto):
         lon, lat = punto[0], punto[1]
@@ -1782,10 +1801,13 @@ def sugerir_capas(frase, n=3):
 
 RE_TRAFICO = re.compile(r"\b(atascos?|circulacion|congestion|retenciones?|trafico|dgt)\b")
 
-# Comunidades sin cámaras en la fuente de la DGT. No es un fallo del descargador: el fichero DATEX2
-# de la DGT trae 1.977 cámaras en 43 provincias y BARCELONA no aparece, porque el tráfico de
-# Cataluña está transferido al Servei Català de Trànsit (y el del País Vasco a Euskadi). Se dice
-# así, con la causa, en vez de «no tengo cámaras de Barcelona» a secas.
+# Las tres redes de cámaras. La DGT no publica las de Cataluña ni el País Vasco (competencias
+# transferidas): se piden a cada comunidad, con el mismo esquema, y se suman para la zona pedida.
+REDES_CAMARAS = (("sct-camaras", "Cataluña · SCT"),
+                 ("euskadi-camaras", "País Vasco"),
+                 ("dgt-camaras", "DGT"))
+
+# Comunidades sin cámaras en la fuente de la DGT, por si algún día fallan las suyas.
 SIN_DGT = {
     "cataluna": "el tráfico de Cataluña está transferido al Servei Català de Trànsit",
     "catalunya": "el tráfico de Cataluña está transferido al Servei Català de Trànsit",
@@ -1805,44 +1827,40 @@ SIN_DGT = {
 
 
 def accion_trafico(texto):
-    """«¿Hay atascos en Barcelona?»: la DGT no publica congestión, pero sí 1.977 cámaras.
+    """«¿Hay atascos en Barcelona?»: no hay dato de congestión, pero sí cámaras de tres redes.
 
-    Lo honesto y lo útil es lo mismo: no tengo el nivel de atasco en vivo, pero tengo las cámaras de
-    la zona y te llevo a ellas. Antes esta frase no la entendía nadie —`accion_foto` necesita un km
-    de carretera y `accion_contar` pedía «cuántos»— así que acababa en «no te he entendido» o
-    encendiendo IMD, que es la media diaria de hace un año.
+    Lo útil y lo honesto es lo mismo: no tengo el nivel de atasco en vivo, pero tengo el punto donde
+    mirar y te llevo a él. La DGT cubre 43 provincias; Cataluña y el País Vasco tienen red propia,
+    así que se consultan las tres y se suma lo que caiga dentro de la zona pedida.
     """
     t = _norm(texto)
     if not RE_TRAFICO.search(t):
         return None
     if re.search(r"\b(imd|intensidad|aforo|cuantos km|cuanto trafico|pesados|km de)\b", t):
         return None                      # eso sí es IMD, y lo cuenta accion_contar
-    c = capas().get("dgt-camaras") or {}
-    feats = (_carga(_rel(c.get("fichero"))) or {}).get("features") or []
-    if not feats:
-        return None
-    nombre_zona, geom, centro = _zona_de(texto)
-    # Las cámaras de la DGT están en las carreteras, no en el casco: para un municipio se mira un
-    # entorno de 45 km. Filtrando por el polígono del término, Barcelona daba cero cámaras cuando
-    # la provincia tiene decenas.
-    es_municipio = bool(centro) and nombre_zona not in ("España",)
-    dentro = []
-    for f in feats:
-        pr = f.get("properties") or {}
-        p = _punto_de(f.get("geometry"))
-        if not p:
+    nombre_zona, geom, centro, tipo_zona = _zona_de(texto)
+    # Las cámaras están en las carreteras, no en el casco: para un municipio se mira un entorno de
+    # 45 km. Filtrando por el polígono del término, Barcelona daba cero cámaras.
+    es_municipio = tipo_zona == "municipio" and bool(centro)
+    dentro = []          # [(red, etiqueta, props)]
+    for cid, etiqueta in REDES_CAMARAS:
+        c = capas().get(cid) or {}
+        if not c:
             continue
-        if geom and not es_municipio:
-            if not _en_geometria(p[0], p[1], geom):
+        for f in (_carga(_rel(c.get("fichero"))) or {}).get("features") or []:
+            p = _punto_de(f.get("geometry"))
+            if not p:
                 continue
-        elif centro:
-            if _dist_km(centro[0], centro[1], p[1], p[0]) > 45:
-                continue
-        dentro.append(pr)
+            if geom and not es_municipio:
+                if not _en_geometria(p[0], p[1], geom):
+                    continue
+            elif centro:
+                if _dist_km(centro[0], centro[1], p[1], p[0]) > 45:
+                    continue
+            dentro.append((cid, etiqueta, f.get("properties") or {}))
     if not dentro:
         motivo = SIN_DGT.get(_norm(nombre_zona))
         if motivo:
-            # Hay IMD de esas carreteras, que es otro dato: se ofrece en vez de dejarlo en «no hay».
             return {"verbo": "responder",
                     "texto": f"De {nombre_zona} no tengo cámaras: {motivo}, y esa red no está en mi "
                              f"fuente. Lo que sí tengo de sus carreteras es la intensidad media diaria "
@@ -1852,29 +1870,38 @@ def accion_trafico(texto):
                                    if centro else []),
                     "dato": {"zona": nombre_zona, "camaras": 0, "motivo": "competencia transferida"}}
         return {"verbo": "responder",
-                "texto": f"No tengo cámaras de la DGT en {nombre_zona}. Hay "
-                         f"{len(feats):,} en España; dime otra provincia.".replace(",", "."),
-                "acciones": [{"tipo": "capa", "id": "dgt-camaras", "visible": True}],
+                "texto": f"No tengo cámaras de tráfico en {nombre_zona}. Dime otra provincia o "
+                         f"ciudad, o enciende la IMD para ver la intensidad de sus carreteras.",
+                "acciones": [{"tipo": "capa", "id": "trafico-imd", "visible": True}],
                 "dato": {"zona": nombre_zona, "camaras": 0}}
-    vias = []
-    for pr in dentro:
-        v = (pr.get("carretera") or "").strip()
-        if v and v not in vias:
-            vias.append(v)
-    acciones = [{"tipo": "capa", "id": "dgt-camaras", "visible": True}]
+
+    # Se encienden solo las redes que aportan cámaras a esta zona.
+    redes = {}
+    for cid, etiqueta, pr in dentro:
+        redes.setdefault(cid, (etiqueta, []))[1].append(pr)
+    acciones = [{"tipo": "capa", "id": cid, "visible": True} for cid in redes]
     if centro:
         acciones.append({"tipo": "volar", "centro": [centro[1], centro[0]], "zoom": 11})
+
+    vias = []
+    for _, _, pr in dentro:
+        v = (pr.get("carretera") or "").strip()
+        if v and len(v) < 12 and v not in vias:
+            vias.append(v)
     miles = f"{len(dentro):,}".replace(",", ".")
     una = len(dentro) == 1
     donde = "" if nombre_zona == "España" else (
         f" en el entorno de {nombre_zona} (45 km)" if es_municipio else f" de {nombre_zona}")
-    texto = (f"El nivel de atasco no lo tengo en vivo: la DGT publica las cámaras, no la congestión. "
-             f"Te enciendo {'la' if una else 'las'} {miles} cámara{'s' if not una else ''}{donde} "
-             f"y te llevo. Abre una ficha y ves la foto de ese punto ahora mismo.")
+    partes = [f"{len(props):,}".replace(",", ".") + " de " + e for e, props in redes.values()]
+    texto = (f"El nivel de atasco no lo tengo en vivo: las redes de tráfico publican las cámaras, no la "
+             f"congestión. Te enciendo {'la' if una else 'las'} {miles} cámara{'s' if not una else ''}"
+             f"{donde} ({', '.join(partes)}) y te llevo. Abre una ficha y ves la foto de ese punto ahora "
+             f"mismo.")
     if vias:
         texto += "\nCarreteras: " + ", ".join(vias[:6]) + ("…" if len(vias) > 6 else "") + "."
     return {"verbo": "responder", "texto": texto, "acciones": acciones,
-            "dato": {"zona": nombre_zona, "camaras": len(dentro), "carreteras": vias[:8]}}
+            "dato": {"zona": nombre_zona, "camaras": len(dentro),
+                     "redes": {e: len(props) for e, props in redes.values()}}}
 
 
 def accion_contar(texto):

@@ -1397,6 +1397,38 @@
    "origen_detalle": "Servicio web del organismo",
    "bytes": 572257
   },
+  "sct-camaras": {
+   "capa": "sct-camaras",
+   "titulo": "Cámaras de tráfico (Cataluña · SCT)",
+   "fuente": "DGT",
+   "editor": "DGT · NAP de Tráfico",
+   "licencia": "reutilización con atribución",
+   "actualizado": null,
+   "descargado": "2026-11-29",
+   "features": 38,
+   "url": "https://nap.dgt.es",
+   "metodo": "DATEX II v3 (XML) del NAP de Tráfico · Càmeres de trànsit · Generalitat de Catalunya",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 12618
+  },
+  "euskadi-camaras": {
+   "capa": "euskadi-camaras",
+   "titulo": "Cámaras de tráfico (País Vasco)",
+   "fuente": "DGT",
+   "editor": "DGT · NAP de Tráfico",
+   "licencia": "reutilización con atribución",
+   "actualizado": null,
+   "descargado": "2026-11-29",
+   "features": 131,
+   "url": "https://nap.dgt.es",
+   "metodo": "DATEX II v3 (XML) del NAP de Tráfico · Cámaras de tráfico de Euskadi · Open Data Euskadi",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 42627
+  },
   "dgt-paneles": {
    "capa": "dgt-paneles",
    "titulo": "Paneles de mensaje variable",
@@ -2323,5 +2355,5 @@
    "kb": 7
   }
  },
- "total_capas": 135
+ "total_capas": 137
 }

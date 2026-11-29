@@ -22,8 +22,11 @@ CASOS = [
     # contar por municipio, por comunidad y en toda España
     # Tráfico: la DGT no publica cámaras de Cataluña (transferidas al SCT) y hay que decirlo con
     # la causa, no con «no tengo». Donde sí hay, se encienden y se lleva al sitio.
-    ("¿hay atascos en Barcelona?", "responder", "Servei Català"),
-    ("¿hay atascos en Barcelona el día hábil?", "responder", "Servei Català"),
+    ("¿hay atascos en Barcelona?", "responder", "Cataluña · SCT"),
+    ("¿hay atascos en Barcelona el día hábil?", "responder", "Cataluña · SCT"),
+    ("cámaras de Barcelona", "responder", "Cataluña · SCT"),
+    ("atascos en Bilbao", "responder", "País Vasco"),
+    ("tráfico en Vitoria", "responder", "País Vasco"),
     ("atascos en Madrid", "responder", "cámaras"),
     ("tráfico en Zaragoza", "responder", "cámaras"),
     # El fallo que reportó el usuario en el móvil: «Gasolineras Cataluña más baratas» contestaba

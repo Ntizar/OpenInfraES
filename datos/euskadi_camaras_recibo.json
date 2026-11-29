@@ -1,0 +1,18 @@
+{
+ "capa": "euskadi_camaras",
+ "titulo": "Cámaras de tráfico de Euskadi",
+ "fuente": "Open Data Euskadi · Gobierno Vasco (trafikoa.eus)",
+ "editor": "Gobierno Vasco",
+ "licencia": "Reutilización con atribución",
+ "url": "https://opendata.euskadi.eus/contenidos/ds_localizaciones/camaras_trafico/opendata/camaras-trafico.geojson",
+ "crs": "EPSG:4326",
+ "features": 131,
+ "descargado": "2026-11-29",
+ "metodo": "GeoJSON (JSON-P) normalizado",
+ "operadores": [
+  "Gobierno Vasco"
+ ],
+ "carreteras": 19,
+ "aviso": "La posición y la carretera de cada cámara son estables; la imagen se refresca en origen. El listado no dice si hay atasco: solo enseña el punto donde mirar.",
+ "texto": "131 cámaras de Gobierno Vasco en 19 carreteras."
+}

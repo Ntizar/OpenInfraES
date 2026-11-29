@@ -1,0 +1,20 @@
+{
+ "capa": "sct_camaras",
+ "titulo": "Cámaras de tráfico de Cataluña (SCT)",
+ "fuente": "Servei Català de Trànsit · Generalitat de Catalunya",
+ "editor": "Generalitat de Catalunya",
+ "licencia": "Reutilización con atribución (Llicència oberta d'ús)",
+ "url": "https://www.gencat.cat/transit/opendata/cameres.xml",
+ "crs": "EPSG:4326",
+ "features": 38,
+ "descargado": "2026-11-29",
+ "metodo": "WFS/GML parseado a GeoJSON",
+ "operadores": [
+  "Andorra",
+  "SCT",
+  "Terrassa"
+ ],
+ "carreteras": 9,
+ "aviso": "La posición y la carretera de cada cámara son estables; la imagen se refresca en origen. El listado no dice si hay atasco: solo enseña el punto donde mirar.",
+ "texto": "38 cámaras de Generalitat de Catalunya en 9 carreteras."
+}

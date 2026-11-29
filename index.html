@@ -1844,6 +1844,15 @@ const CAPAS = [
     // sin `siempreIndividual`: 1.977 camaras sueltas a zoom nacional son una masa en la
     // que no se puede pinchar ninguna. Agrupadas, la burbuja abre una lista pinchable.
     popupTitulo:"carretera" },
+  // La DGT no publica cámaras de Cataluña ni del País Vasco: su tráfico está transferido. Estas dos
+  // son las redes de sus comunidades (SCT y trafikoa.eus), con el mismo esquema que la DGT, para que
+  // «¿hay atascos en Barcelona?» tenga algo que enseñar.
+  { id:"sct-camaras", grupo:"DGT · Tráfico", label:"Cámaras de tráfico (Cataluña · SCT)", tipo:"punto", on:false,
+    color:"#f43f5e", fichero:"datos/sct_camaras.geojson", radio:4.6, zoomMin:7, zoomDetalle:11,
+    popupTitulo:"carretera" },
+  { id:"euskadi-camaras", grupo:"DGT · Tráfico", label:"Cámaras de tráfico (País Vasco)", tipo:"punto", on:false,
+    color:"#10b981", fichero:"datos/euskadi_camaras.geojson", radio:4.6, zoomMin:7, zoomDetalle:11,
+    popupTitulo:"carretera" },
   { id:"dgt-paneles", grupo:"DGT · Tráfico", label:"Paneles de mensaje variable", tipo:"punto", on:false,
     color:"#22d3ee", fichero:"datos/dgt_paneles.geojson", radio:4.4, zoomMin:6, zoomDetalle:11,
     popupTitulo:"carretera" },

@@ -646,6 +646,10 @@ def main():
     # --- DGT: NAP de Trafico (DATEX II) ---
     for capa, fich, titulo, ds in (
         ("dgt-camaras", "dgt_camaras_recibo.json", "Cámaras de tráfico (DGT)", "Cámaras DGT DATEX2 v3.7"),
+        ("sct-camaras", "sct_camaras_recibo.json", "Cámaras de tráfico (Cataluña · SCT)",
+         "Càmeres de trànsit · Generalitat de Catalunya"),
+        ("euskadi-camaras", "euskadi_camaras_recibo.json", "Cámaras de tráfico (País Vasco)",
+         "Cámaras de tráfico de Euskadi · Open Data Euskadi"),
         ("dgt-paneles", "dgt_paneles_recibo.json", "Paneles de mensaje variable", "Paneles DGT DATEX2 v3.7"),
         ("dgt-incidencias", "dgt_incidencias_recibo.json", "Incidencias en tiempo real", "Incidencias DGT DATEX2 v3.7"),
         ("dgt-electrolineras", "dgt_electrolineras_recibo.json", "Puntos de recarga eléctrica", "Puntos de recarga eléctrica para vehículos"),
