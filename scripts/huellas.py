@@ -423,4 +423,9 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except BrokenPipeError:
+        # `| head` cierra la tuberia y Python escupe un traceback: en un gate eso parece un
+        # fallo del gate cuando solo es que el que lee cerro antes. Se sale limpio.
+        os._exit(0)
