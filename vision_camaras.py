@@ -14,7 +14,7 @@ Reglas de la casa:
 - Caché de 2 minutos por URL: dos preguntas seguidas no pagan dos veces la misma foto.
 """
 import base64
-import io
+import re
 import json
 import os
 import time
@@ -48,32 +48,56 @@ def _clave():
 
 
 def disponible():
-    """¿Se puede mirar aquí? Sirve para /api/salud: sin clave no se miente diciendo que sí."""
-    try:
-        import PIL  # noqa: F401
-    except Exception:
-        return False
+    """¿Se puede mirar aquí? Sirve para /api/salud: sin clave no se miente diciendo que sí.
+
+    No exige Pillow: el SCT sirve la misma cámara en JPEG pidiendo `.jpg` en vez de `.gif`.
+    """
     return bool(_clave())
 
 
-def _jpg(url, timeout=20):
-    """Descarga la imagen y la deja en JPEG. El SCT sirve GIF y la API no los traga."""
-    # El SCT publica las URLs en http:// y el puerto 80 no responde desde la VM: se fuerza https.
-    if url.startswith("http://"):
-        url = "https://" + url[len("http://"):]
+def _pide(url, timeout):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
-        crudo = r.read()
-    if crudo[:4] == b"\xff\xd8\xff":
-        return crudo
-    try:
-        from PIL import Image
-        im = Image.open(io.BytesIO(crudo)).convert("RGB")
-        out = io.BytesIO()
-        im.save(out, "JPEG", quality=85)
-        return out.getvalue()
-    except Exception:
-        return crudo
+        return r.read()
+
+
+def _jpg(url, timeout=20):
+    """Devuelve JPEG. El SCT publica .gif y la API no traga GIF: la misma cámara está en .jpg.
+
+    Sin Pillow (producción no lo tiene) no hay conversión posible, así que se pide el JPEG de origen;
+    si la fuente solo da GIF y no hay Pillow, se devuelve None y el chat no dice que ha mirado.
+    """
+    if url.startswith("http://"):
+        url = "https://" + url[len("http://"):]
+    candidatos = [url]
+    if url.lower().endswith(".gif"):
+        candidatos.insert(0, url[:-4] + ".jpg")
+    for u in candidatos:
+        try:
+            crudo = _pide(u, timeout)
+        except Exception:
+            continue
+        if crudo[:3] == b"\xff\xd8\xff":
+            return crudo
+        try:
+            from PIL import Image
+            import io as _io
+            im = Image.open(_io.BytesIO(crudo)).convert("RGB")
+            out = _io.BytesIO()
+            im.save(out, "JPEG", quality=85)
+            return out.getvalue()
+        except Exception:
+            continue
+    return None
+
+
+def _limpia(txt):
+    """Quita el preámbulo de cortesía y la numeración: el chat habla, no transcribe una lista."""
+    t = " ".join((txt or "").split())
+    t = re.sub(r"^(aqu[ií] tienes[^:]*:|claro[,.]?|por supuesto[,.]?|respuesta:|descripci[oó]n:)\s*",
+               "", t, flags=re.I)
+    t = re.sub(r"\b[12]\.\s+", " ", t)
+    return t.strip(" ·").strip()
 
 
 def mirar(url, pregunta=None, timeout=TIMEOUT):
@@ -84,16 +108,18 @@ def mirar(url, pregunta=None, timeout=TIMEOUT):
     prev = CACHE.get(url)
     if prev and ahora - prev[0] < _TTL:
         return prev[1]
+    # Prompt corto a propósito: el modelo razona antes de contestar y con un texto largo se gastaba
+    # el presupuesto de salida razonando, así que la respuesta llegaba vacía.
     pregunta = pregunta or (
-        "Cámara de tráfico. Responde en dos frases y solo con lo que se ve: cuántos vehículos hay, "
-        "si la calzada está despejada, con retención o con un vehículo parado, si hay algún indicio "
-        "de accidente, y si es de día o de noche. Di también si se distingue algún vehículo que no "
-        "sea un turismo, furgoneta o camión (militar, maquinaria, algo fuera de lo normal); si no se "
-        "distingue, di «no se distingue». Si la imagen está oscura o borrosa, dilo. No supongas lo "
-        "que no se vea.")
+        "Cámara de tráfico. En dos frases, solo lo que se ve: cuántos vehículos, si hay retención, "
+        "vehículo parado o accidente, si es de día o de noche, y si se distingue algo que no sea "
+        "turismo, furgoneta o camión. Si está oscuro, borroso o no se distingue, dilo.")
     try:
-        b = base64.b64encode(_jpg(url)).decode()
-        cuerpo = {"model": MODELO, "max_output_tokens": 140, "input": [{"role": "user", "content": [
+        img = _jpg(url)
+        if not img:
+            return None
+        b = base64.b64encode(img).decode()
+        cuerpo = {"model": MODELO, "max_output_tokens": 1200, "input": [{"role": "user", "content": [
             {"type": "input_text", "text": pregunta},
             {"type": "input_image", "image_url": "data:image/jpeg;base64," + b}]}]}
         req = urllib.request.Request(
@@ -107,7 +133,7 @@ def mirar(url, pregunta=None, timeout=TIMEOUT):
             for c in it.get("content") or []:
                 if c.get("type") in ("output_text", "text"):
                     texto += c.get("text", "")
-        texto = " ".join((texto or "").split())
+        texto = _limpia(texto)
         if not texto:
             return None
         CACHE[url] = (ahora, texto)
