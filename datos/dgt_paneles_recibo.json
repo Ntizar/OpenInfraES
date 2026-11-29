@@ -4,17 +4,17 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 732,
+ "features": 805,
  "paneles_localizados": 2539,
- "descargado": "2026-11-29T07:16:37",
+ "descargado": "2026-11-29T08:18:48",
  "mensajes_top": [
   {
    "texto": "PRECAUCION BANCOS DE NIEBLA",
-   "paneles": 131
+   "paneles": 144
   },
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
-   "paneles": 89
+   "paneles": 88
   },
   {
    "texto": "CON LLUVIA MODERE LA VELOCIDAD · CON CHOIVA MODERE A VELOCIDADE",
@@ -25,28 +25,28 @@
    "paneles": 73
   },
   {
-   "texto": "LA CARRETERA NO ES UN CIRCUITO",
-   "paneles": 30
+   "texto": "SOL BAJO MODERE VELOCIDAD",
+   "paneles": 36
   },
   {
-   "texto": "CON LLUVIA MODERE VELOCIDAD",
-   "paneles": 17
+   "texto": "LA CARRETERA NO ES UN CIRCUITO",
+   "paneles": 30
   },
   {
    "texto": "A-3 KM 352->319 07->18 H · CONTROL DE PASO VIGILADO",
    "paneles": 14
   },
   {
+   "texto": "CON LLUVIA MODERE VELOCIDAD",
+   "paneles": 13
+  },
+  {
    "texto": "VELOCIDAD CONTROLADA POR RADAR · VELOCITAT CONTROLADA PER RADAR",
    "paneles": 11
   },
   {
-   "texto": "CON NIEBLA MODERE LA VELOCIDAD · CON NEBOA MODERE A VELOCIDADE",
-   "paneles": 7
-  },
-  {
-   "texto": "CON LLUVIA MODERE LA VELOCIDAD",
-   "paneles": 7
+   "texto": "CONTROLES MOVILES DE VELOCIDAD",
+   "paneles": 11
   }
  ]
 }
