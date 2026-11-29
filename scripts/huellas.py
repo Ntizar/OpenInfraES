@@ -83,9 +83,23 @@ CLAVES_URL = ("url", "url_geojson", "url_csv", "enlace", "origen", "download_url
 CLAVES_DERIVADO = ("derivado_de", "derivado")
 
 
+RUTAS_CONFIG = ("huellas.json", ".huellas.json", "config/huellas.json", "datos/huellas.json")
+
+
+def ruta_config(raiz):
+    """La config se busca en varios sitios porque hay repos que ignoran /*.json en la raiz
+    (credenciales, pruebas). Si solo se mirara ahi, esos proyectos no podrian configurar el
+    gate y acabarian con los defaults: contando ficheros que no son dato y en rojo perpetuo."""
+    for r in RUTAS_CONFIG:
+        p = os.path.join(raiz, r)
+        if os.path.exists(p):
+            return p
+    return None
+
+
 def cargar_config(raiz):
     cfg = dict(DEFECTOS)
-    ruta = os.path.join(raiz, CONFIG)
+    ruta = ruta_config(raiz) or os.path.join(raiz, CONFIG)
     if os.path.exists(ruta):
         with open(ruta, encoding="utf-8") as fh:
             cfg.update({k: v for k, v in json.load(fh).items() if k in DEFECTOS})

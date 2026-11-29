@@ -1,0 +1,7 @@
+{
+ "datos": ["datos"],
+ "ext": [".geojson", ".csv", ".parquet"],
+ "universo": "git",
+ "grupo": {"agregado_": "datos/agregados.json"},
+ "nota": "Almacen = datos/. Solo geometrias y tablas: los .json de datos/ son indices, catalogos y recibos. Los agregado_*.csv se calculan de los GeoJSON ya recibidos: su procedencia es datos/agregados.json. Universo = lo commiteado, para que CI y VM den el mismo veredicto."
+}
