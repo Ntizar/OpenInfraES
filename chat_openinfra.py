@@ -1975,6 +1975,23 @@ def accion_trafico(texto):
                 "acciones": [{"tipo": "capa", "id": "trafico-imd", "visible": True}],
                 "dato": {"zona": nombre_zona, "via": via, "camaras": 0}}
 
+    # Mirar, no solo encender: David no quiere la capa, quiere saber qué pasa. Se piden las dos
+    # cámaras más cercanas al sitio en paralelo (dos imágenes en serie son 8 s, en paralelo 5).
+    vistas = []
+    if centro and dentro and not os.environ.get("SIN_VISION"):
+        try:
+            import concurrent.futures as _cf
+            import vision_camaras
+            orden = sorted(dentro, key=lambda d: _dist_km(centro[0], centro[1], d[4], d[3]))[:2]
+            with _cf.ThreadPoolExecutor(max_workers=2) as ex:
+                futuros = {ex.submit(vision_camaras.mirar, pr.get("imagen")): (pr,) for _, _, pr, _, _ in orden}
+                for fut in _cf.as_completed(futuros, timeout=30):
+                    txt = fut.result()
+                    if txt:
+                        vistas.append((futuros[fut][0], txt))
+        except Exception:
+            vistas = []
+
     # Se encienden solo las redes que aportan cámaras a esta zona.
     redes = {}
     for cid, etiqueta, pr, lon, lat in dentro:
@@ -2006,6 +2023,14 @@ def accion_trafico(texto):
              f"mismo.")
     if vias:
         texto += "\nCarreteras: " + ", ".join(vias[:6]) + ("…" if len(vias) > 6 else "") + "."
+    if vistas:
+        lineas = ["\n\nMirando las cámaras ahora mismo:"]
+        for pr, txt in vistas:
+            sitio = (pr.get("carretera") or "").strip()
+            mun = (pr.get("municipio") or "").strip().title()
+            etiqueta = " · ".join(x for x in (sitio, mun) if x) or "cámara"
+            lineas.append(f"· {etiqueta}: {txt}")
+        texto += "\n".join(lineas)
     if via_pts and len(dentro) <= 3:
         texto += ("\nSon pocas porque mis redes son de carretera: el viario urbano lo cubren los "
                   "ayuntamientos y esas cámaras no están en mi fuente.")

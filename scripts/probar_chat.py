@@ -9,6 +9,8 @@ que nadie se entere.
     python scripts/probar_chat.py -v        # enseña la respuesta de cada caso
 """
 from __future__ import annotations
+import os
+os.environ.setdefault("SIN_VISION", "1")   # los tests no pagan visión
 
 import json
 import os
