@@ -1481,6 +1481,7 @@ def t_capa_lista(args: dict) -> dict:
                 fila["aviso"] = f"no se pudo leer: {exc}"
         filas.append(fila)
     grupos: dict[str, int] = {}
+    acc: dict[str, dict] = {}
     for c in capas:
         g = c.get("grupo") or "sin grupo"
         grupos[g] = grupos.get(g, 0) + 1
@@ -1682,6 +1683,7 @@ def t_capa_agregado(args: dict) -> dict:
     minimo = None
     maximo = None
     grupos: dict[str, int] = {}
+    acc: dict[str, dict] = {}
     distintos: dict[str, int] = {}
     parcial = False
     caja_tiempo = time.time() + 25
@@ -1703,8 +1705,17 @@ def t_capa_agregado(args: dict) -> dict:
         if agrupar:
             v = props.get(agrupar)
             clave = str(v) if v not in (None, "") else "(sin dato)"
-            if clave in grupos or len(grupos) < 3000:
-                grupos[clave] = grupos.get(clave, 0) + 1
+            if clave in acc or len(acc) < 3000:
+                # El desglose tiene que aplicar la MISMA operación que el total: antes contaba
+                # objetos aunque pidieras «suma de longitud_km» y devolvía 430 ways en vez de
+                # 374 km para la AP-7.
+                a = acc.setdefault(clave, {"suma": 0.0, "n": 0, "min": None, "max": None})
+                a["n"] += 1
+                xg = _as_num(props.get(campo)) if campo else None
+                if xg is not None:
+                    a["suma"] += xg
+                    a["min"] = xg if a["min"] is None else min(a["min"], xg)
+                    a["max"] = xg if a["max"] is None else max(a["max"], xg)
         if campo:
             x = _as_num(props.get(campo))
             if x is not None:
@@ -1727,6 +1738,18 @@ def t_capa_agregado(args: dict) -> dict:
             valor = minimo
         elif op == "max":
             valor = maximo
+    if agrupar:
+        if op == "cuenta":
+            grupos = {k: a["n"] for k, a in acc.items()}
+        elif op == "suma":
+            grupos = {k: round(a["suma"], 2) for k, a in acc.items()}
+        elif op == "media":
+            grupos = {k: (round(a["suma"] / a["n"], 2) if a["n"] else None) for k, a in acc.items()}
+        elif op == "min":
+            grupos = {k: a["min"] for k, a in acc.items()}
+        else:
+            grupos = {k: a["max"] for k, a in acc.items()}
+        grupos = {k: v for k, v in grupos.items() if v is not None}
     orden = sorted(grupos.items(), key=lambda kv: -kv[1])
     datos = {
         "id": c["id"], "etiqueta": c.get("etiqueta"), "fichero": rel,
