@@ -59,11 +59,19 @@ si sale ROJO no se publica.
 6. **TTL en `scripts/catalogo.py`** (vivo, horario, diario, mensual, anual) y **cron con intérprete
    absoluto**: `openinfra-vivo.sh` si cambia en minutos u horas, `openinfra-semanal.sh` (lunes 04:30) si
    es trimestral o anual.
-7. **Pasar la puerta y verificar lo servido**:
+7. **Poner nombre y unidad a los campos nuevos.** `scripts/esquema_campos.py` mide tipo y cobertura de
+   cada campo, pero no adivina qué es `qentrada_he`. Todo campo que no esté en `ETIQUETA`
+   (`index.html`) ni en `SEMANTICA` (`scripts/esquema_campos.py`) sale marcado `sin_etiqueta` y el
+   validador da ROJO. Regla: si el nombre lleva la unidad (`_mw`, `_km`, `_ha`, `_hm3`, `_gwh`), se
+   escribe; si no la lleva, se declara `null` con la nota «unidad sin declarar en el origen» — nunca se
+   supone. Es la diferencia entre que un agente conteste «4.229» y «4.229 ha».
+
+8. **Pasar la puerta y verificar lo servido**:
 
    ```bash
    python scripts/fuentes_visor.py && python scripts/catalogo.py \
-     && python scripts/cifras.py && python scripts/validar.py    # RESULTADO: VERDE
+     && python scripts/esquema_campos.py && python scripts/cifras.py \
+     && python scripts/validar.py    # RESULTADO: VERDE
    git push origin HEAD:main && git ls-remote origin main | head -1
    curl -sI "https://ntizar.github.io/OpenInfraES/datos/<fichero>.geojson?cb=$(date +%s)" | head -1
    ```
@@ -72,7 +80,8 @@ si sale ROJO no se publica.
 
 `validar.py` comprueba ahora, capa a capa: que el GeoJSON existe, que tiene procedencia (recibo junto
 al fichero, recibo de carpeta o entrada en `fuentes.json`), que no arranca encendida y que no hay ids
-repetidos.
+repetidos. Y desde el diccionario: que toda capa tiene su entrada en `datos/esquema.json` y que ningún
+campo se queda sin etiqueta legible.
 
 ### Errores que ya han costado una tarde
 

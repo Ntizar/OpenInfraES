@@ -1391,6 +1391,30 @@ def _capas_visor() -> list[dict]:
     return capas
 
 
+def _esquema() -> dict:
+    """El diccionario de campos (datos/esquema.json) cargado una vez.
+
+    Si falta, el MCP sigue funcionando: el esquema medido en vivo es el de siempre.
+    Un fichero ausente no puede tumbar la consulta.
+    """
+    if "__esquema__" not in _cache:
+        d = {}
+        ruta = DATOS / "esquema.json"
+        try:
+            if ruta.is_file():
+                crudo = json.loads(ruta.read_text(encoding="utf-8"))
+                d = {c["id"]: c for c in crudo.get("capas") or []}
+                d["__meta__"] = crudo.get("_meta") or {}
+        except Exception:            # noqa: BLE001 — sin diccionario se responde lo medido
+            d = {}
+        _cache["__esquema__"] = d
+    return _cache["__esquema__"]
+
+
+def _esquema_de(cid: str) -> dict:
+    return _esquema().get(cid) or {}
+
+
 def _capa_por_id(cid: str) -> dict:
     """Busca la capa por id exacto y, si no, por id/etiqueta/título contenido."""
     capas = _capas_visor()
@@ -1438,10 +1462,13 @@ def t_capa_lista(args: dict) -> dict:
     con_campos = args.get("campos") is not False
     filas = []
     for c in devueltas[:limite]:
+        dic = _esquema_de(c["id"])
         fila = {"id": c["id"], "grupo": c.get("grupo"), "etiqueta": c.get("etiqueta"),
                 "fichero": c.get("rel"), "objetos": c.get("objetos"),
                 "organismo": c.get("organismo"), "caducado": c.get("caducado"),
-                "fecha_dato": c.get("fecha_dato")}
+                "fecha_dato": c.get("fecha_dato"),
+                "descripcion": (dic.get("descripcion") or None),
+                "clave_territorial": dic.get("clave_territorial")}
         if con_campos and c.get("rel"):
             try:
                 fila["campos"] = _campos_de(c["rel"])
@@ -1459,10 +1486,11 @@ def t_capa_lista(args: dict) -> dict:
     lineas = []
     for f in filas:
         campos = ", ".join(sorted((f.get("campos") or {}))[:14])
+        desc = (f.get("descripcion") or "").split(". ")[0][:150]
         lineas.append(
             f"{f['id']} · {f.get('grupo')} · {f.get('etiqueta')} · "
-            f"{f.get('objetos') if f.get('objetos') is not None else '?'} objetos · "
-            f"datos/{f.get('fichero')}"
+            f"{f.get('objetos') if f.get('objetos') is not None else '?'} objetos"
+            + (f" · {desc}" if desc else "") + f" · datos/{f.get('fichero')}"
             + (f" · campos: {campos}" if campos else "")
             + (" · CADUCADA" if f.get("caducado") else "")
         )
@@ -1474,6 +1502,12 @@ def t_capa_lista(args: dict) -> dict:
 
 
 def t_capa_esquema(args: dict) -> dict:
+    """Qué campos tiene la capa y qué significa cada uno.
+
+    Se mide en vivo (tipos y cobertura reales) y se enriquece con `datos/esquema.json`:
+    etiqueta en castellano, unidad, valores posibles y nota. Sin el diccionario, el
+    agente ve `hectareas` y no sabe si son hectáreas; con él, lo sabe.
+    """
     t0 = time.time()
     c = _capa_por_id(args.get("id") or "")
     rel = _rel(c)
@@ -1496,26 +1530,66 @@ def t_capa_esquema(args: dict) -> dict:
         tipos_geom[g] = tipos_geom.get(g, 0) + 1
         if n >= muestra or time.time() > tope_tiempo:
             break
+
+    dic = _esquema_de(c["id"])
+    dic_campos = dic.get("campos") or {}
     campos = []
     for k, d in sorted(cuenta.items()):
         limpio = {x for x in d["tipos"] if x != "nulo"}
-        campos.append({
+        fila = {
             "campo": k,
             "tipo": next(iter(limpio)) if len(limpio) == 1 else ("nulo" if not limpio else "|".join(sorted(limpio))),
             "con_dato": d["con_dato"], "nulos": n - d["con_dato"],
             "cobertura": round(100 * d["con_dato"] / n, 1) if n else None,
             "ejemplo": d["ejemplo"],
-        })
+        }
+        extra = dic_campos.get(k) or {}
+        if extra.get("etiqueta") and extra["etiqueta"] != k:
+            fila["etiqueta"] = extra["etiqueta"]
+        for clave in ("unidad", "nota", "valores", "interno", "min", "max", "cardinalidad"):
+            if extra.get(clave) is not None:
+                fila[clave] = extra[clave]
+        campos.append(fila)
+
     datos = {"id": c["id"], "etiqueta": c.get("etiqueta"), "fichero": rel,
              "objetos_leidos": n, "objetos_catalogo": c.get("objetos"),
              "geometrias": tipos_geom, "campos": campos,
+             "clave_territorial": dic.get("clave_territorial"),
+             "claves": dic.get("claves") or [],
+             "preguntas": dic.get("preguntas") or [],
              "nota": f"tipos y cobertura sobre {n} objetos"
                      + (" (muestra: el fichero sigue)" if c.get("objetos") and n < c["objetos"] else "")}
+    if dic.get("descripcion"):
+        datos["descripcion"] = dic["descripcion"]
+
+    def _describe(x):
+        partes = [x["campo"]]
+        if x.get("etiqueta"):
+            partes.append(f"«{x['etiqueta']}»")
+        if x["tipo"] == "nulo":
+            partes.append("(sin dato en esta capa)")
+            return " ".join(partes)
+        tipo = x["tipo"] + (f" {x['unidad']}" if x.get("unidad") else "")
+        partes.append(f"({tipo}, {x['cobertura']}% con dato)")
+        if x.get("valores") and len(x["valores"]) <= 6:
+            partes.append("valores: " + ", ".join(map(str, x["valores"])))
+        return " ".join(partes)
+
     texto = (f"Capa {c['id']} — {c.get('etiqueta')}: {n} objetos leídos"
              + (f" de {c['objetos']}" if c.get("objetos") else "")
              + f", geometrías {', '.join(f'{k}×{v}' for k, v in tipos_geom.items())}. "
-             f"{len(campos)} campos: "
-             + "; ".join(f"{x['campo']} ({x['tipo']}, {x['cobertura']}% con dato)" for x in campos))
+             f"{len(campos)} campos:\n"
+             + "\n".join(_describe(x) for x in campos if not x.get("interno")))
+    internos = sum(1 for x in campos if x.get("interno"))
+    if internos:
+        texto += (f"\n(+{internos} campos internos —color, ids, procedencia del fusionado— "
+                  f"que están en `campos` pero no se usan para filtrar)")
+    if datos["claves"]:
+        texto += ("\n\nClaves para cruzar con otras capas: "
+                  + ", ".join(f"{k['campo']} ({k['tema']}, {k['nivel']})" for k in datos["claves"][:4]))
+    if datos["preguntas"]:
+        texto += (f"\nConsultas que esta capa ya puede contestar: "
+                  + " | ".join(p["pregunta"] for p in datos["preguntas"][:3]))
     return responder("es.capa.esquema", texto, datos, [c["id"]], [c["id"]], t0)
 
 

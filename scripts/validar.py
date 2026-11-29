@@ -483,6 +483,28 @@ def main():
     print("  Ámbito ............... %d medidos · %d sin medir · %d regionales"
           % (len(amb), len(sin_amb), len(regionales)))
 
+    # 9. diccionario de campos (datos/esquema.json): lo que leen los agentes por el MCP.
+    #    Una capa sin entrada, o un campo sin etiqueta legible, es un agente adivinando
+    #    qué es `hectareas` o `qentrada_he`. Se mide, no se declara: esquema_campos.py.
+    try:
+        esq = json.load(open(os.path.join(DATOS, "esquema.json"), encoding="utf-8"))
+        esq_capas = {c["id"]: c for c in esq.get("capas") or []}
+    except Exception:
+        esq_capas = {}
+    sin_esquema = [i for i in ids if i not in esq_capas]
+    if sin_esquema:
+        error("%d capas sin entrada en el diccionario de campos (lanza scripts/esquema_campos.py): %s"
+              % (len(sin_esquema), ", ".join(sin_esquema[:8])))
+    mudos = [(cid, k) for cid, c in esq_capas.items()
+             for k, x in (c.get("campos") or {}).items() if x.get("sin_etiqueta")]
+    if mudos:
+        error("%d campos sin etiqueta legible (añádelos a SEMANTICA en scripts/esquema_campos.py): %s"
+              % (len(mudos), ", ".join(f"{c}.{k}" for c, k in mudos[:6])))
+    solo_geom = [cid for cid, c in esq_capas.items() if c.get("cruce") == "geometria"]
+    print("  Diccionario .......... %d capas · %d campos · %d sin etiqueta · %d solo por geometría"
+          % (len(esq_capas), sum(len(c.get("campos") or {}) for c in esq_capas.values()),
+             len(mudos), len(solo_geom)))
+
     print("=" * 58)
     print(" OPENINFRAES · VALIDADOR")
     print("=" * 58)

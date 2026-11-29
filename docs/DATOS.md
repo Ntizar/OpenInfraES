@@ -24,6 +24,9 @@ datos/
 ├── <base>_recibo.json        su procedencia (obligatorio: sin recibo, validar.py en ROJO)
 ├── fuentes.json              ficha por id: organismo, licencia, jerarquía, publicaciones
 ├── catalogo.json             contrato machine-readable: TTL, frescura, avisos
+├── esquema.json              diccionario de campos: etiqueta, unidad, tipo medido, cobertura,
+│                             valores y clave de cruce de cada capa (lo lee el MCP)
+├── esquema_recibo.json       procedencia del diccionario (muestreo, fecha, método)
 ├── _procedencia.json         qué se capturó, de qué fuente y con qué ficheros
 ├── agregados.json            cifras de cabecera del visor (no es capa)
 ├── agregado_*.csv            5 tablas planas para consultar sin abrir el mapa

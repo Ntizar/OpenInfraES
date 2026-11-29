@@ -481,6 +481,7 @@ alucinaciones es el reparto: **el modelo elige verbo y entidad; el código resue
 | Pieza | Qué hace |
 |---|---|
 | `scripts/catalogo_ia.py` | Genera `datos/capas.json`: 104 capas con etiqueta, grupo, campos y clave territorial. |
+| `scripts/esquema_campos.py` | Genera `datos/esquema.json`: **qué significa cada campo** (etiqueta, unidad, tipo medido, cobertura, valores, clave de cruce) y las consultas que cada capa ya puede contestar. Es lo que lee el MCP. |
 | `chat_openinfra.py` | Frase → `{verbo, texto, acciones}`. Reglas deterministas primero; modelo solo si no reconoce. |
 | `ia.js` | Cliente del visor: botón 🗣, dictado, ejecuta `volar/capa/filtrar/mezclar/ficha`. |
 | `/api/chat` | Manda los dos formatos: `{verbo,acciones}` (visor) y `{accion,lugar}` (transporte). |
