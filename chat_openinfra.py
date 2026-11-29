@@ -91,6 +91,16 @@ _CACHE: dict[str, object] = {}
 
 
 # ------------------------------------------------------------------ carga
+def _rel(fich) -> str:
+    """«datos/simplificado/agua-embalsada.geojson» → «simplificado/agua-embalsada.geojson».
+
+    `_carga` resuelve contra `datos/`, así que el basename solo vale para los ficheros de la raíz:
+    las capas simplificadas viven en subcarpeta y con el basename no se encontraban.
+    """
+    f = str(fich or "")
+    return f[6:] if f.startswith("datos/") else f
+
+
 def _carga(nombre):
     if nombre in _CACHE:
         return _CACHE[nombre]
@@ -239,6 +249,16 @@ def _centroide(geom):
         anillo = max(g["coordinates"], key=len)
     elif g.get("type") == "MultiPolygon":
         anillo = max((max(p, key=len) for p in g["coordinates"]), key=len)
+    elif g.get("type") == "LineString":
+        # sin esto, contar peajes o ríos por municipio o comunidad daba siempre cero: `_punto_de`
+        # devolvía None para toda geometría lineal
+        linea = g["coordinates"]
+        return list(linea[len(linea) // 2][:2]) if linea else None
+    elif g.get("type") == "MultiLineString":
+        todas = [pt for lin in g["coordinates"] for pt in lin]
+        if not todas:
+            return None
+        return [sum(pt[0] for pt in todas) / len(todas), sum(pt[1] for pt in todas) / len(todas)]
     else:
         return None
     if not anillo:
@@ -492,7 +512,16 @@ def accion_foto(texto):
     km = float(m_km.group(1).replace(",", ".")) if m_km else 0.0
     cands = [c for c in camaras() if c["via"] == via and c["km"] is not None]
     if not cands:
-        return {"verbo": "foto", "texto": f"No tengo cámaras de la DGT en la {via[:1]}-{via[1:]}.", "acciones": []}
+        # la DGT solo cubre la red del Estado: M-30, B-20 o C-58 son municipales o autonómicas y
+        # no aparecerán nunca aquí. Decirlo evita que parezca que el mapa está roto.
+        tipo = "una vía municipal o autonómica" if via[:1] in ("M", "B", "C", "V", "BI", "GI") \
+            else "una vía que no es de la red estatal"
+        return {"verbo": "foto",
+                "texto": (f"No tengo cámaras de la DGT en la {via[:1]}-{via[1:]}: las cámaras de la "
+                          f"DGT son de la red del Estado y esa es {tipo}. Lo que sí tengo son las "
+                          f"{sum(1 for _ in (_carga('dgt_camaras.geojson') or {}).get('features') or [])} "
+                          f"de toda la red estatal."),
+                "acciones": [{"tipo": "capa", "id": "dgt-camaras", "visible": True}]}
     cands.sort(key=lambda c: abs(c["km"] - km))
     c = cands[0]
     d = abs(c["km"] - km)
@@ -1321,6 +1350,114 @@ def _en_geometria(lon, lat, geom) -> bool:
     return False
 
 
+def _cuenta_region(cid, reg) -> int:
+    """Cuántos objetos de la capa caen en la comunidad o provincia (bbox primero)."""
+    c = capas().get(cid) or {}
+    fich = _rel(c.get("fichero"))
+    if not fich or c.get("tipo") == "wms":
+        return 0
+    feats = (_carga(fich) or {}).get("features") or []
+    if not feats:
+        return 0
+    caja = _bbox(reg["geometry"])
+    n = 0
+    for f in feats:
+        p = _punto_de(f.get("geometry"))
+        if not p:
+            continue
+        if caja and not (caja[0] <= p[0] <= caja[2] and caja[1] <= p[1] <= caja[3]):
+            continue
+        if _en_geometria(p[0], p[1], reg["geometry"]):
+            n += 1
+    return n
+
+
+def _region(lugar):
+    """«Galicia» o «Cantabria» por nombre: la comunidad primero, la provincia después."""
+    obj = _norm(lugar)
+    for fich, tipo in (("nuts2_es.geojson", "comunidad autónoma"),
+                       ("nuts3_es.geojson", "provincia")):
+        for f in (_carga(fich) or {}).get("features") or []:
+            pr = f.get("properties") or {}
+            nombre = _norm(pr.get("nombre") or "")
+            if not nombre:
+                continue
+            if obj == nombre or obj == nombre.replace("-", " ") or nombre in obj:
+                return {"nombre": pr.get("nombre"), "tipo": tipo, "geometry": f.get("geometry"),
+                        "poblacion": pr.get("poblacion"), "capa": fich}
+    return None
+
+
+def _bbox(geom):
+    xs, ys = [], []
+
+    def rec(c):
+        if isinstance(c[0], (int, float)):
+            xs.append(c[0])
+            ys.append(c[1])
+        else:
+            for x in c:
+                rec(x)
+
+    rec(geom.get("coordinates") or [])
+    return (min(xs), min(ys), max(xs), max(ys)) if xs else None
+
+
+def _contar_en_region(cid, entidad, reg, lugar, pregunta=""):
+    """Cuenta dentro de una comunidad o provincia. Antes solo existía el municipio, así que
+    «¿cuántos embalses hay en Galicia?» acababa en «no te he entendido»."""
+    cap = capas()
+    if not cid:
+        return None
+    c = cap.get(cid) or {}
+    fich = _rel(c.get("fichero"))
+    if not fich:
+        return None
+    feats = (_carga(fich) or {}).get("features") or []
+    if not feats:
+        return None
+    caja = _bbox(reg["geometry"])
+    n, nombres, km = 0, [], 0.0
+    for f in feats:
+        p = _punto_de(f.get("geometry"))
+        if not p:
+            continue
+        if caja and not (caja[0] <= p[0] <= caja[2] and caja[1] <= p[1] <= caja[3]):
+            continue          # fuera de la caja: no hace falta el ray casting
+        if _en_geometria(p[0], p[1], reg["geometry"]):
+            n += 1
+            prf = f.get("properties") or {}
+            if prf.get("longitud_km") is not None:
+                try:
+                    km += float(prf["longitud_km"])
+                except (TypeError, ValueError):
+                    pass
+            nm = prf.get("nombre")
+            if nm and len(nombres) < 3:
+                nombres.append(nm)
+    etiqueta = (c.get("etiqueta") or cid).strip()
+    total = len(feats)
+
+    def miles(k):
+        return f"{k:,}".replace(",", ".")
+
+    if n == 0:
+        texto = (f"Ninguno de «{etiqueta}» cae en {reg['nombre']} ({reg['tipo']}): tengo "
+                 f"{miles(total)} en toda España.")
+    else:
+        texto = (f"{miles(n)} de «{etiqueta}» en {reg['nombre']} ({reg['tipo']}); "
+                 f"{miles(total)} en toda España.")
+    if km and re.search(r"\bkm\b|kilometro", _norm(pregunta)):
+        # formato español: 2.262,1 km, no 2,262.1
+        km_txt = f"{km:,.1f}".replace(",", "·").replace(".", ",").replace("·", ".")
+        texto = f"{km_txt} km de «{etiqueta}» en {reg['nombre']} ({n} tramos)."
+    if nombres and n <= 3:
+        texto += " " + " · ".join(nombres[:3]) + "."
+    return {"verbo": "responder", "texto": texto,
+            "acciones": [{"tipo": "capa", "id": cid, "visible": True}],
+            "dato": {"capa": cid, "region": reg["nombre"], "n": n, "total": total}}
+
+
 def accion_contar(texto):
     """«¿Cuántas paradas de autobús hay en Santander?»: cuenta objetos de una capa DENTRO del
     término municipal, con el polígono del INE.
@@ -1357,16 +1494,34 @@ def accion_contar(texto):
         if not cid:
             return None
         c = capas().get(cid) or {}
-        gj = _carga(os.path.basename(str(c.get("fichero") or ""))) or {}
-        n = len(gj.get("features") or [])
+        gj = _carga(_rel(c.get("fichero"))) or {}
+        feats = gj.get("features") or []
+        n = len(feats)
         if not n:
             return None
+        cab = ""
+        if re.search(r"\bkm\b|kilometro", t) and "longitud_km" in (feats[0].get("properties") or {}):
+            kms = 0.0
+            for f in feats:
+                try:
+                    kms += float((f.get("properties") or {}).get("longitud_km") or 0)
+                except (TypeError, ValueError):
+                    pass
+            cab = f"{kms:,.1f} km, ".replace(",", "·").replace(".", ",").replace("·", ".")
+        miles = f"{n:,}".replace(",", ".")
         return {"verbo": "responder",
-                "texto": f"{n:,} de «{c.get('etiqueta')}» en toda España.".replace(",", "."),
+                "texto": f"{cab}{miles} de «{c.get('etiqueta')}» en toda España.",
                 "acciones": [{"tipo": "capa", "id": cid, "visible": True}],
                 "dato": {"capa": c.get("etiqueta"), "total": n}}
     mun = buscar_municipio(lugar, limite=1)
+    # «Andalucía» es una comunidad, no «Fuentes de Andalucía»: si el nombre coincide exacto con una
+    # comunidad o provincia, manda esa y no el municipio que contenga esas palabras
+    reg = _region(lugar)
+    if reg and _norm(reg["nombre"]) == _norm(lugar):
+        return _contar_en_region(cid, entidad, reg, lugar, texto)
     if not (mun and mun[0].get("cod_ine")):
+        if reg:
+            return _contar_en_region(cid, entidad, reg, lugar, texto)
         return None
     mun = mun[0]
     if not cid:
@@ -1388,7 +1543,7 @@ def accion_contar(texto):
         return {"verbo": "responder", "texto": texto, "acciones": [],
                 "dato": {"municipio": mun["nombre"], "capa": None}}
     c = capas().get(cid) or {}
-    fichero = os.path.basename(str(c.get("fichero") or ""))
+    fichero = _rel(c.get("fichero"))
     if not fichero:
         return None
     gj = _carga(fichero) or {"features": []}
@@ -1402,7 +1557,7 @@ def accion_contar(texto):
             geom_mun = f.get("geometry")
             break
 
-    n, dentro_nombres = 0, []
+    n, dentro_nombres, km = 0, [], 0.0
     for f in feats:
         p = _punto_de(f.get("geometry"))
         if not p:
@@ -1411,7 +1566,13 @@ def accion_contar(texto):
                 else _dist_km(mun["lat"], mun["lon"], p[1], p[0]) <= 6)
         if esta:
             n += 1
-            nombre_f = (f.get("properties") or {}).get("nombre")
+            prf = f.get("properties") or {}
+            if prf.get("longitud_km") is not None:
+                try:
+                    km += float(prf["longitud_km"])
+                except (TypeError, ValueError):
+                    pass
+            nombre_f = prf.get("nombre")
             if nombre_f and len(dentro_nombres) < 3:
                 dentro_nombres.append(nombre_f)
 
@@ -1431,6 +1592,10 @@ def accion_contar(texto):
     else:
         texto = (f"{miles(n)} de «{etiqueta}» en {mun['nombre']} (término municipal); "
                  f"{miles(total)} en toda España.")
+    if km and re.search(r"\bkm\b|kilometro", t):
+        # «¿cuántos km de peaje?» no se contesta con el número de tramos
+        texto = (f"{km:,.1f} km de «{etiqueta}» en {mun['nombre']} ({n} tramos); "
+                 f"{miles(total)} tramos en toda España.").replace(",", "X").replace(".", ",").replace("X", ".")
     if dentro_nombres and n <= 3:
         texto += " " + " · ".join(dentro_nombres[:3]) + "."
     return {"verbo": "responder", "texto": texto,
@@ -1522,13 +1687,240 @@ def accion_dato(texto):
 RE_IR = re.compile(r"^(?:lle[vw]ame|ir|vamos|ve|ver|ensen|muestr|abre|d[oó]nde est)", re.I)
 
 
+RE_INFORME = re.compile(r"\b(informe|dossier|estudio|analisis|analiza|ficha\w*|resumen|"
+                        r"diagnostico|panorama)\b")
+
+
+def _capa_de_via(texto):
+    """La vía de la frase («A-2», «M-30», «N-634») si la hay."""
+    m = re.search(r"\b((?:A|AP|N|NI|EX|M|CM|CL|BU|SO|AS|CA|CO|SE|H|E|O|P|S)-?\s?\d{1,3})\b",
+                  texto, re.I)
+    return re.sub(r"\s+", "", m.group(1)).upper() if m else None
+
+
+def _slug_dir(texto: str) -> str:
+    """«Santa Cruz de Tenerife» → «santa-cruz-de-tenerife» (como los trozos de partir.py)."""
+    import unicodedata
+    t = unicodedata.normalize("NFKD", str(texto or ""))
+    t = "".join(c for c in t if not unicodedata.combining(c)).lower()
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+
+
+def _feats_capa(c, provincia=None):
+    """Features de una capa, sin cargar 46 MB cuando está partida por provincia.
+
+    El nacional de paradas son 46 MB y abrirlo por cada informe no tiene sentido si el trozo de
+    la provincia (444 kB) ya tiene lo que se va a contar.
+    """
+    fich = str(c.get("fichero") or "")
+    if not fich:
+        return []
+    ruta = os.path.join(os.path.dirname(os.path.abspath(__file__)), fich)
+    carpeta = c.get("carpeta")
+    if provincia and carpeta and os.path.isdir(os.path.join(os.path.dirname(ruta), carpeta)):
+        sl = _slug_dir(provincia)
+        for cand in (sl, sl.replace("-", "_"), sl.replace("-", "")):
+            trozo = os.path.join(os.path.dirname(ruta), carpeta, cand + ".geojson")
+            if os.path.exists(trozo):
+                try:
+                    with open(trozo, encoding="utf-8") as fh:
+                        return json.load(fh).get("features") or []
+                except Exception:
+                    break
+    try:
+        if os.path.getsize(ruta) > 12 * 1024 * 1024:
+            return None   # demasiado grande y sin trozo: no se cuenta, se dice
+    except OSError:
+        return []
+    gj = _carga(os.path.basename(fich)) or {}
+    return gj.get("features") or []
+
+
+def _km(a, b) -> float:
+    """Distancia aproximada en km entre un punto (lon, lat) y otro."""
+    import math
+    lon1, lat1 = a
+    lon2, lat2 = b
+    k = math.cos(math.radians((lat1 + lat2) / 2))
+    return math.hypot((lon2 - lon1) * k, lat2 - lat1) * 111.32
+
+
+def accion_aire(texto):
+    """«¿Cómo está el aire en Madrid?»: la capa del ICA existe desde hace meses y el asistente
+    contestaba «no tengo ninguna capa de como está el aire». Cuenta por categoría y dice el peor."""
+    t = _norm(texto)
+    if not re.search(r"\baire\b|contaminacion|calidad del aire|\bica\b|ozono|no2|pm10|pm2", t):
+        return None
+    gj = _carga("calidad_aire_vivo.geojson") or {}
+    feats = gj.get("features") or []
+    if not feats:
+        return None
+    mun = _municipio_en_texto(texto)
+    capa_id, donde = "calidad-aire-vivo", "España"
+    if mun:
+        m = mun[0]
+        centro = (m["lon"], m["lat"])
+        sel = [f for f in feats
+               if _km((f["geometry"]["coordinates"][0], f["geometry"]["coordinates"][1]), centro) <= 25]
+        donde = m["nombre"]
+        capa_id = "calidad-aire-vivo"
+        if not sel:
+            return {"verbo": "responder",
+                    "texto": (f"No tengo estaciones de calidad del aire a menos de 25 km de "
+                              f"{m['nombre']}. Tengo {len(feats)} en toda España."),
+                    "acciones": [{"tipo": "capa", "id": capa_id, "visible": True}]}
+    else:
+        sel = feats
+    import collections
+    cuenta = collections.Counter((f.get("properties") or {}).get("categoria") or "sin dato" for f in sel)
+    peor = None
+    for f in sel:
+        pr = f.get("properties") or {}
+        try:
+            idx = int(pr.get("indice") or 0)
+        except (TypeError, ValueError):
+            idx = 0
+        if peor is None or idx > peor[0]:
+            peor = (idx, pr)
+    orden = ["Muy buena", "Buena", "Razonablemente buena", "Regular", "Desfavorable",
+             "Muy desfavorable"]
+    trozos = [f"{cuenta[k]} {k.lower()}" for k in orden if cuenta.get(k)]
+    for k, v in cuenta.items():
+        if k not in orden:
+            trozos.append(f"{v} {k.lower()}")
+    texto_out = f"Calidad del aire · ahora · {donde}: {len(sel)} estaciones"
+    texto_out += (": " + ", ".join(trozos) + ".") if trozos else "."
+    if peor and peor[1]:
+        pr = peor[1]
+        texto_out += (f" La peor: {pr.get('estacion')} ({pr.get('categoria')}), "
+                      f"por {pr.get('contaminante')}.")
+    else:
+        texto_out += " Ninguna estación marcada como desfavorable."
+    return {"verbo": "responder", "texto": texto_out,
+            "acciones": [{"tipo": "capa", "id": capa_id, "visible": True}],
+            "dato": {"donde": donde, "estaciones": len(sel), "categorias": dict(cuenta)}}
+
+
+def accion_informe(texto):
+    """«Hazme un informe de Santander» / «de la A-2».
+
+    No inventa: lee el índice por municipio (`datos/indice_municipios.json`, 32 capas) y cuenta lo
+    que hay. Antes recorría los 113 ficheros (221 MB) y tardaba minutos: ese índice es la
+    diferencia entre un informe y un cuelgue. Las capas que no llevan municipio se dicen aparte, en
+    vez de contarlas como cero.
+    """
+    t = _norm(texto)
+    if not RE_INFORME.search(t):
+        return None
+
+    mun = _municipio_en_texto(texto)
+    if mun:
+        m = mun[0]
+        idx = _carga("indice_municipios.json") or {}
+        filas = (idx.get("municipios") or {}).get(_norm(m["nombre"])) or {}
+        if filas:
+            cap = capas()
+            orden = sorted(filas.items(), key=lambda x: -x[1])
+            acciones = [{"tipo": "volar", "centro": [m["lon"], m["lat"]], "zoom": 11,
+                         "etiqueta": m["nombre"]}]
+            for cid, _ in orden[:8]:
+                acciones.append({"tipo": "capa", "id": cid, "visible": True})
+            trozos = []
+            for cid, n in orden[:8]:
+                et = (cap.get(cid) or {}).get("etiqueta") or cid
+                # «Paradas de autobús (NAP)» → «paradas de autobús»: la sigla de la fuente
+                # sobra dentro de una frase
+                et = re.sub(r"\s*\([^)]*\)\s*$", "", et)
+                trozos.append(f"{n:,} {et.lower()}".replace(",", "."))
+            texto_out = (f"Informe de {m['nombre']} ({m.get('provincia') or '—'}). "
+                         f"Lo que tengo con datos municipales: " + "; ".join(trozos) + ".")
+            faltan = len(idx.get("capas") or []) - len([1 for c in (idx.get("capas") or [])
+                                                        if c not in filas])
+            if faltan:
+                texto_out += (f" {faltan} capas más llevan municipio y aquí no suman nada; el resto "
+                              f"(red viaria, cámaras, costas) no lleva municipio asignado.")
+            return {"verbo": "informe", "texto": texto_out, "acciones": acciones,
+                    "dato": {"municipio": m["nombre"], "capas": dict(orden[:12])}}
+
+    reg = _region(texto)
+    if reg:
+        cap = capas()
+        # las capas que la gente espera en un informe territorial; el resto se puede pedir aparte
+        objetivos = ["paradas-autobus", "embalses", "humedales", "nitratos", "vertidos",
+                     "rios", "nucleos", "carreteras", "peajes"]
+        trozos, acciones = [], [{"tipo": "capa", "id": cid, "visible": True}
+                                for cid in ("embalses", "paradas-autobus")]
+        for cid in objetivos:
+            c = cap.get(cid)
+            if not c or c.get("tipo") == "wms":
+                continue
+            try:
+                n = _cuenta_region(cid, reg)
+            except Exception:
+                continue
+            if n:
+                et = re.sub(r"\s*\([^)]*\)\s*$", "", c.get("etiqueta") or cid).lower()
+                trozos.append(f"{n:,} {et}".replace(",", "."))
+        if not trozos:
+            return None
+        cab = f"Informe de {reg['nombre']} ({reg['tipo']})"
+        if reg.get("poblacion"):
+            cab += f" · {int(reg['poblacion']):,} hab.".replace(",", ".")
+        texto_out = cab + ": " + "; ".join(trozos[:8]) + "."
+        texto_out += (" Son recuentos por polígono oficial, no estimaciones; las capas que no "
+                      "llevan municipio o provincia no entran.")
+        return {"verbo": "informe", "texto": texto_out, "acciones": acciones,
+                "dato": {"region": reg["nombre"], "cuenta": trozos[:8]}}
+
+    via = _capa_de_via(texto)
+    if not via:
+        return None
+    foto = accion_foto(texto)
+    camaras, acciones = 0, []
+    gj = _carga("dgt_camaras.geojson") or _carga("dgt-camaras.geojson") or {}
+    for f in gj.get("features") or []:
+        pr = (_norm(str((f.get("properties") or {}).get("carretera") or ""))).replace(" ", "")
+        if pr and pr in _norm(via).replace(" ", ""):
+            camaras += 1
+    if foto:
+        acciones = list(foto.get("acciones") or [])
+    if not camaras and not foto:
+        return None
+    texto_out = f"Informe de la {via}."
+    if camaras:
+        texto_out += f" {camaras} cámaras de la DGT en esa vía."
+    if foto and foto.get("texto"):
+        texto_out += " " + foto["texto"] + "."
+    if not camaras:
+        texto_out += (" Las cámaras de la DGT son de la red estatal: si es una vía urbana o "
+                      "autonómica, no aparecerá aquí.")
+    acciones.append({"tipo": "capa", "id": "dgt-camaras", "visible": True})
+    return {"verbo": "informe", "texto": texto_out, "acciones": acciones,
+            "dato": {"via": via, "camaras": camaras}}
+
+
 def intencion_local(frase, lat=None, lon=None):
     f = frase.strip()
     t = _norm(f)
 
-    if re.search(r"foto|camara|imagen", t):
+    r = accion_informe(f)
+    if r:
+        return r
+
+    r = accion_aire(f)
+    if r:
+        return r
+
+    if re.search(r"foto|camara|imagen|trafico|circulacion|atasco|estado del trafico", t):
         r = accion_foto(f)
         if r:
+            # «¿cómo está el tráfico?» no se contesta con una cámara a secas: la DGT no publica el
+            # estado en abierto, así que se dice lo que hay (imagen + IMD) y lo que no
+            if re.search(r"trafico|circulacion|atasco", t) and r.get("verbo") == "foto":
+                r["texto"] = ("No tengo el estado del tráfico en vivo (la DGT no lo publica en "
+                              "abierto), pero sí la cámara: " + (r.get("texto") or ""))
+                r["acciones"] = list(r.get("acciones") or []) + [
+                    {"tipo": "capa", "id": "trafico-ccaa", "visible": True}]
             return r
 
     if re.search(r"\bmix\b|mezcla|cruza|combina|correlacion", t):

@@ -1,0 +1,85 @@
+# -*- coding: utf-8 -*-
+"""Batería de pruebas del chat: preguntas reales con lo que debe salir.
+
+No comprueba que la respuesta sea «bonita»: comprueba que el asistente **entiende** y que la cifra
+o el verbo son los que toca. Sirve para que un cambio en el chat no rompa lo que ya funcionaba sin
+que nadie se entere.
+
+    python scripts/probar_chat.py
+    python scripts/probar_chat.py -v        # enseña la respuesta de cada caso
+"""
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# (pregunta, verbo esperado, trozo que debe aparecer en el texto)
+CASOS = [
+    # contar por municipio, por comunidad y en toda España
+    ("cuántas paradas de autobús hay en Santander", "responder", "606"),
+    ("cuántas paradas de autobús hay en España", "responder", "207.881"),
+    ("cuántas paradas de autobús hay en Cantabria", "responder", "Cantabria"),
+    ("cuántos puntos de nitratos hay en España", "responder", "5.005"),
+    ("cuántos vertidos hay en Madrid", "responder", "Madrid"),
+    ("cuántos km de autopista de peaje hay en España", "responder", "3.271,2 km"),
+    ("cuántos km de autopista de peaje hay en Cataluña", "responder", "km"),
+    ("cuántos embalses hay en Galicia", "responder", "Galicia"),
+    ("cuántos humedales hay en Andalucía", "responder", "Andalucía"),
+    # el aire: estaba la capa y el asistente decía que no la tenía
+    ("cómo está el aire en Madrid", "responder", "estaciones"),
+    ("cómo está el aire", "responder", "España"),
+    # tráfico y cámaras
+    ("cómo está el tráfico en la A-6", "foto", "cámara"),
+    ("cámaras de la A-2", "foto", "A-2"),
+    ("enséñame las cámaras de la M-30", "foto", "red del Estado"),
+    ("enséñame las cámaras", "capa", "Cámaras"),
+    # informes
+    ("hazme un informe de Santander", "informe", "paradas de autobús"),
+    ("informe de la A-2", "informe", "cámaras"),
+    ("informe de Cantabria", "informe", "paradas"),
+    # navegación y direcciones
+    ("llévame a Santander", "volar", "Santander"),
+    ("llévame a Calle Mayor 1, Madrid", "volar", "CALLE MAYOR"),
+    # datos puntuales
+    ("qué ríos pasan por Zaragoza", "responder", "Ebro"),
+    ("cuántos habitantes tiene Santander", "responder", "175.425"),
+    ("incendios activos ahora", "capa", "Focos"),
+    # lo que no se tiene se dice, no se inventa
+    ("cuántas farmacias hay en Santander", "responder", "No tengo"),
+    ("llévame a Avenida de Europa 8, Santander", "volar", "Santander"),
+]
+
+
+def pregunta(q: str) -> dict:
+    r = subprocess.run([sys.executable, os.path.join(RAIZ, "chat_openinfra.py"), q],
+                       capture_output=True, text=True, timeout=180, cwd=RAIZ)
+    try:
+        return json.loads(r.stdout or "{}")
+    except json.JSONDecodeError:
+        return {"verbo": "error", "texto": (r.stdout or r.stderr or "")[:200]}
+
+
+def main() -> int:
+    verbose = "-v" in sys.argv
+    fallos = []
+    for q, verbo, trozo in CASOS:
+        d = pregunta(q)
+        texto = d.get("texto") or ""
+        ok = d.get("verbo") == verbo and trozo.lower() in texto.lower()
+        if not ok:
+            fallos.append((q, verbo, d.get("verbo"), trozo, texto[:160]))
+        if verbose:
+            print(("  OK  " if ok else "  FALLA ") + q)
+            print("        [" + str(d.get("verbo")) + "] " + texto[:170])
+    print(f"\n{len(CASOS) - len(fallos)}/{len(CASOS)} correctas")
+    for q, verbo, got, trozo, texto in fallos:
+        print(f"  FALLA  {q}\n         esperaba {verbo} con «{trozo}», salió {got}: {texto}")
+    return 0 if not fallos else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
