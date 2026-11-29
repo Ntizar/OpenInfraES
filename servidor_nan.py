@@ -415,8 +415,25 @@ class Handler(BaseHTTPRequestHandler):
         return self._json({"cid": cid, "paradas": len(d)})
 
 
+def precalienta_transporte():
+    """Carga el motor de transporte en cuanto arranca el contenedor, no cuando llega el primer
+    curioso. Medido: la primera consulta en frío tardaba 30,8 s y las siguientes 0,05 s."""
+    import time
+    t0 = time.time()
+    try:
+        import chat_openinfra as ia
+        if ia.planificador_tp():
+            print(f"motor de transporte listo en {time.time() - t0:.1f}s", flush=True)
+        else:
+            print(f"motor de transporte no disponible: {ia._TP.get('error')}", flush=True)
+    except Exception as e:
+        print(f"precalentado del transporte falló: {type(e).__name__}: {e}", flush=True)
+
+
 def main():
     os.makedirs(DATOS, exist_ok=True)
+    import threading
+    threading.Thread(target=precalienta_transporte, daemon=True).start()
     srv = ThreadingHTTPServer(("0.0.0.0", PUERTO), Handler)
     print(f"OpenInfraES en 0.0.0.0:{PUERTO} · datos en {DATOS}", flush=True)
     srv.serve_forever()

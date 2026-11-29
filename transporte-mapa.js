@@ -355,23 +355,54 @@
 
   function consultaParada(lat, lon) {
     const m = mapa();
-    // la primera consulta de una red puede tardar: se dice que se está buscando en vez de dejar
-    // el mapa mudo durante veinte segundos
+    // La primera consulta carga el motor de transporte en el servidor (~30 s la primera vez).
+    // Antes la petición se quedaba colgada y el popup decía «Buscando horarios…» para siempre:
+    // ahora el servidor contesta 202 al instante y aquí se reintenta, contando lo que falta.
     let aviso = null;
-    if (m) {
-      aviso = L.popup({ className: "tp-pop", maxWidth: 220, closeButton: false })
-        .setLatLng([lat, lon])
-        .setContent('<div class="tp-pop-h">Buscando horarios…</div>')
-        .openOn(m);
-    }
+    const pinta = (txt) => {
+      if (!m) return;
+      if (!aviso) {
+        aviso = L.popup({ className: "tp-pop", maxWidth: 240, closeButton: false })
+          .setLatLng([lat, lon]).openOn(m);
+      }
+      aviso.setContent('<div class="tp-pop-h">' + txt + "</div>");
+    };
+    pinta("Buscando horarios…");
     const url = "/api/parada?lat=" + lat.toFixed(6) + "&lon=" + lon.toFixed(6) + "&r=400";
-    fetch(url).then((r) => r.json()).then((d) => {
-      if (aviso && m) m.closePopup(aviso);
-      popupParada(d);
-    }).catch(() => {
-      if (aviso && m) m.closePopup(aviso);
-      document.documentElement.dataset.tmerror = "parada: fetch";
-    });
+    const t0 = Date.now();
+    let intentos = 0;
+
+    const intenta = () => {
+      intentos++;
+      fetch(url, { cache: "no-store" }).then((r) => r.json().then((d) => ({ d: d, st: r.status })))
+        .then(({ d, st }) => {
+          if (d && d.cargando) {
+            const seg = Math.round((Date.now() - t0) / 1000);
+            if (seg > 90) {
+              if (aviso && m) m.closePopup(aviso);
+              document.documentElement.dataset.tmerror = "parada: motor sin cargar";
+              pinta("Los horarios siguen preparándose. Toca otra vez en un minuto.");
+              return;
+            }
+            pinta("Preparando los horarios… " + seg + " s (solo la primera vez)");
+            setTimeout(intenta, 1500);
+            return;
+          }
+          if (aviso && m) m.closePopup(aviso);
+          popupParada(d);
+        })
+        .catch(() => {
+          if (intentos < 3) {
+            pinta("Reintentando…");
+            setTimeout(intenta, 1200);
+            return;
+          }
+          if (aviso && m) m.closePopup(aviso);
+          document.documentElement.dataset.tmerror = "parada: fetch";
+          pinta("No he podido traer los horarios. Prueba otra vez.");
+        });
+    };
+    intenta();
   }
 
   function enganchaClick() {
