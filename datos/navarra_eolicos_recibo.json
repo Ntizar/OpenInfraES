@@ -16,5 +16,9 @@
  "metodo": "WFS paginado con startIndex (el servicio corta en 1000 y no lo dice); coordenadas a 5 decimales",
  "ambito": "Navarra",
  "nota": "Capa regional: se dibuja a partir de zoom 9. Complementa `eolicos` (instalaciones nacionales) con la máquina: potencia unitaria, rotor, buje y alta.",
- "fichero": "navarra_eolicos.geojson"
+ "fichero": "navarra_eolicos.geojson",
+ "sha256": "576fe9a7bb1f24977afc53886bfbcf7da1bcd77ac42f298a0960bc73a08f040a",
+ "bytes": 402775,
+ "huella_de": "navarra_eolicos.geojson",
+ "sellado": "2026-11-29T23:27:33+00:00"
 }

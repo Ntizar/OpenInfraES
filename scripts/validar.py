@@ -524,6 +524,22 @@ def main():
     else:
         error("falta datos/vocabulario_recibo.json (lanza scripts/vocabulario.py)")
 
+    # 10. huellas del dato: que el fichero publicado sea el que dice su recibo.
+    #     Sin esto, un agente puede reescribir un GeoJSON y el recibo sigue dando fe de un
+    #     fichero que ya no existe: el recibo seria cierto sobre algo que no esta. La deuda
+    #     de procedencia (URL/licencia/fecha) esta congelada en datos/_huellas_deuda.json, asi
+    #     que aqui solo bloquea lo NUEVO y lo que cambia sin sellar.
+    rh = subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), "huellas.py")],
+                        capture_output=True, text=True)
+    if rh.returncode != 0:
+        nuevos = [l.strip()[2:] for l in rh.stdout.splitlines() if l.strip().startswith("x ")]
+        error("huellas: %d problema(s) — %s (lanza scripts/huellas.py)"
+              % (len(nuevos), "; ".join(nuevos[:3]) if nuevos else "sin detalle"))
+    else:
+        linea = [l for l in rh.stdout.splitlines() if "con huella" in l]
+        m = re.search(r"con huella\s*\.*\s*(.+)$", linea[0]) if linea else None
+        print("  Huellas .............. %s" % (m.group(1).strip() if m else "ok"))
+
     print("=" * 58)
     print(" OPENINFRAES · VALIDADOR")
     print("=" * 58)

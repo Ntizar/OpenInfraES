@@ -93,5 +93,16 @@
     "Coord1"
    ]
   }
- ]
+ ],
+ "huellas": {
+  "carreteras.geojson": "14544adb49221b43537167aba269ede1a900b9b4bdd22f3448b8c3768d51cd5d",
+  "estaciones-gas.geojson": "81dca3a229e8083e2cbe46689da7e815680048abfba78caed09e609b46b25e1f",
+  "pistas-aeropuerto.geojson": "373e09272d84ed1b5df6bcfac39592a3af9dde2bea9082a9f41eaa31b4fe7d7d",
+  "puertos-interes-general.geojson": "935ebe478f833b6fb025b1e70add258df9d4da2dc490581d1bc3090918f8999e",
+  "terminales-aeropuerto.geojson": "f7d7013f8eff7f3bee802fb089740318e1ea52508d5638c5f9a81522b70a1318",
+  "terminales-mercancias.geojson": "745c167e425b6c7e81293072f8d1c6bff64467de52da2e5b10d42527bfce2f85",
+  "terminales-portuarias.geojson": "93ca7d3e2918f3d92d3aa43957f64f4ac51a4ee3f498e5d7701c1e4b0b5fa463"
+ },
+ "huellas_bytes": 7553845,
+ "sellado": "2026-11-29T23:27:33+00:00"
 }

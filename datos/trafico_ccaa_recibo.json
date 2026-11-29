@@ -189,5 +189,27 @@
    ]
   }
  },
- "nota": "El año va por tramo porque no hay un dato nacional posterior a 2021: cada comunidad se queda con el suyo y el popup lo dice. País Vasco, Navarra, Baleares y Canarias apenas tienen red del Estado (está transferida), así que ahí solo aparecen los pocos tramos estatales que quedan."
+ "nota": "El año va por tramo porque no hay un dato nacional posterior a 2021: cada comunidad se queda con el suyo y el popup lo dice. País Vasco, Navarra, Baleares y Canarias apenas tienen red del Estado (está transferida), así que ahí solo aparecen los pocos tramos estatales que quedan.",
+ "huellas": {
+  "andalucia.geojson": "505d83ad9e6a97b454bcb1ee1cff319fda1592921549d14d128c81d81a20c00e",
+  "aragon.geojson": "e61dd46d01166fdb28e97ab4178807b526bd3efd9f5eaadf99275e27f5ff169c",
+  "cantabria.geojson": "bfde0bda171a488c8c66033cb2e4c60d27f8a0d60ce124c096c57cf4f0ebc5d5",
+  "castilla-la-mancha.geojson": "b2d8744d47e5209618fa0afc3796a7a8d6e6b74845436b545d76b71dfee17bd7",
+  "castilla-y-leon.geojson": "edfac6d284aa29bf9481e61219fc48d082d0c920d80db88d21b7091a7b8625d8",
+  "cataluna.geojson": "61755ca73e2154d5ab6d275126be154bdf8ab0ec278f946dc870ceba941c6012",
+  "ceuta.geojson": "de2162e990731c324cc719bd1f752c1ad6c9ba19b301b629f4b74d18d5dd4191",
+  "comunidad-de-madrid.geojson": "eaa4ed4ad4c57930eb5d586c8db7bdbf212071916f5a27a8e2379f67fed9a794",
+  "comunitat-valenciana.geojson": "678c11929099c54c44ca52329e4390ab689ea40e089302b69c7ae707e5e76d0e",
+  "extremadura.geojson": "8dd4183b65f816418d06333b15e2a5ee3d8cfc6a89b87da1a00622f4b4a53118",
+  "galicia.geojson": "57e22808d7219f26c284ac0c846511cd00bf4bf8c0cd812c1fd599fcc410fcf0",
+  "la-rioja.geojson": "7a3c1b61dbd9dab48b6d7137b04263929ea7115b76dfc2116bf6b4705bd5797e",
+  "melilla.geojson": "4bae4fdf0c9f65e6a559a8cd4d4be3d88932e49b3408af8ed67cecf296cc07e1",
+  "navarra.geojson": "e95f9d34d1783c88aa256e187ee664f5d9c2abdcfba4a8fe2dd5e3804c5b5754",
+  "pais-vasco.geojson": "20b48565aa48b376ce97128932d9a5fd0ea4b3b70eecc96afe629f171e15698a",
+  "principado-de-asturias.geojson": "29e952ff7de9eda827a4773aa557cca92318681a6d68b3e0e3739e8eb1c58807",
+  "region-de-murcia.geojson": "6d06b60c4d34cd960352c4f83404f22d8cd75f96a63c64197dfb2a4d165becce",
+  "trafico_ccaa.geojson": "23c7ce25fb17eabcac298e6f5f8a443a6c135d10901d18b4a1639671f9add0f4"
+ },
+ "huellas_bytes": 14223763,
+ "sellado": "2026-11-29T23:27:33+00:00"
 }

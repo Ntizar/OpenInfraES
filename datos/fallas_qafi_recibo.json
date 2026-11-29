@@ -19,5 +19,9 @@
  "descargado": "2026-11-25T21:52:28Z",
  "metodo": "GeoJSON directo del MapServer (f=geojson). Sin WFS en el IGME: el WFSServer devuelve 400. Códigos numéricos traducidos con QAFI_v4_Guide.pdf",
  "fuera": "MapServer/1 (108 en debate) y MapServer/2 (6 descartadas) no se incluyen",
- "fichero": "fallas_qafi.geojson"
+ "fichero": "fallas_qafi.geojson",
+ "sha256": "a236fb0f309b7dc9604be8130681749455bc85c086a46deaae0900161bb32300",
+ "bytes": 253422,
+ "huella_de": "fallas_qafi.geojson",
+ "sellado": "2026-11-29T23:27:33+00:00"
 }

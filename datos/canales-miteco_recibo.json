@@ -11,9 +11,12 @@
  "features": 792,
  "descartados_sin_geometria": 0,
  "numberMatched": 792,
- "bytes": 1474397,
+ "bytes": 1166492,
  "kb": 1439.8,
  "descargado": "2026-11-23T19:26:17",
  "metodo": "OGC API Features: gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:canales/items, lotes de 1000",
- "simplificado_m": 22
+ "simplificado_m": 22,
+ "sha256": "0e4e788550326a4cf3521e772c2484f93dbf484df4ebd5de10b89f6f9ab50c2b",
+ "huella_de": "canales-miteco.geojson",
+ "sellado": "2026-11-29T23:27:33+00:00"
 }

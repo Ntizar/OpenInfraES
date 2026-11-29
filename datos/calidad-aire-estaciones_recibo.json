@@ -11,8 +11,11 @@
  "features": 783,
  "descartados_sin_geometria": 0,
  "numberMatched": 783,
- "bytes": 156790,
+ "bytes": 153486,
  "kb": 153.1,
  "descargado": "2026-11-23T19:25:35",
- "metodo": "OGC API Features: gis.miteco.gob.es/geoserver/ogc/features/v1/collections/evaluacionambiental:ca_red_estaciones/items, lotes de 1000"
+ "metodo": "OGC API Features: gis.miteco.gob.es/geoserver/ogc/features/v1/collections/evaluacionambiental:ca_red_estaciones/items, lotes de 1000",
+ "sha256": "170e7e338fb91bf0071a8123a07b5d9db48d89601187f3d924170e5ac58527bc",
+ "huella_de": "calidad-aire-estaciones.geojson",
+ "sellado": "2026-11-29T23:27:33+00:00"
 }

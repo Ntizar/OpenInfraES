@@ -4,5 +4,28 @@
  "vertices": 19303,
  "vertices_origen": 604913,
  "descargado": "2026-11-19",
- "tolerancia_grados": 0.0004
+ "tolerancia_grados": 0.0004,
+ "huellas": {
+  "adif_tramos.geojson": "e27c5427aee44aa979b272ecd80b465fd92a3fd88d609a6edbad190766a8261e",
+  "agua-conducciones.geojson": "47af5c825242ceef2edaa3e88706f509b335bdc2d78a980465cf80cc16a53914",
+  "desaladoras.geojson": "ea7542824d6ae25be05edf4636eacfa1442325b81c916eac728b99740abb6866",
+  "edar.geojson": "b6994e794b67bb847be28c4b164554e1b14d826744685819fc4fff2c79d89992",
+  "estaciones_autobus.geojson": "b54e7feac87fcefc87befa87d4ebef274b8a3e3c1b3bed6d0909315b2bcace28",
+  "etap.geojson": "2b3183b31a16b7542c6eb4534ec3a93af99117923d9ccf4c2bf438c67e916ea4",
+  "gasoductos.geojson": "93909be3364587f667651b37088116e15a59fd4cef2b60d0d6ed1fb9d0739d65",
+  "gtfsrt_vehiculos.geojson": "86e04f416cef91126e31d1f6db1589b6620ee19c1dd6cd2b965d78a2a92727f9",
+  "lineas_hv.geojson": "ebf5545dc1e87ed85ce09fd048b9dc01a3e5a4b5c1e173b43d6a3c68e5207647",
+  "nap_paradas_cercanias-renfe.geojson": "a7bbcb344480eeb0a9605c0c0f9b293548cc33963627602911917a0ddd741ccf",
+  "nap_paradas_metro-madrid.geojson": "2bdc05f4cdc8757baeac64737e63953ab3189597538e040872cd476be3597a90",
+  "nap_paradas_renfe-ave.geojson": "76c6317568759266d8392822dcd091924c26f10890c92c3abcb7faf30ec946cf",
+  "nuts2_es.geojson": "4222b56d9b27befc4a9307b40ad234cac52d2dddcfc76708300a8178a6d38984",
+  "nuts3_es.geojson": "6a47002b55a52ffa351843b33f684d1e8900188ecafb601f72454026e8471c83",
+  "peajes_cabinas.geojson": "ecf8c42659ac459fe3fc8c5a4bd9e4774a37c27af7c140eff55e8850051ccc11",
+  "peajes_tramos.geojson": "2e862192a24bedac7235a5d3a4880e961a04a2568e0999337fc2fa526a1d66a5",
+  "plantas.geojson": "c7382d1be21f0c1fed6b2943bb494b9f5335f9a1975a23e7409c2412fe0e6e4d",
+  "trasvases-union.geojson": "dc0f2688478802d15cafbbb07afb53d0b3066370de835609cd5045dec647b28e",
+  "trenes.geojson": "86e04f416cef91126e31d1f6db1589b6620ee19c1dd6cd2b965d78a2a92727f9"
+ },
+ "huellas_bytes": 12995800,
+ "sellado": "2026-11-29T23:27:33+00:00"
 }

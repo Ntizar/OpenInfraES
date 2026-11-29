@@ -29,7 +29,31 @@ CACHE = {}
 
 
 def _clave():
-    return os.environ.get("OPENAI_API_KEY") or os.environ.get("NAN_API_KEY") or ""
+    """La misma cascada que `chat_openinfra.interpreta_llm`: env y luego el fichero.
+
+    En producción la clave no está en una variable de entorno, está en `$DATOS/nan.key`; buscando
+    solo `OPENAI_API_KEY` la visión funcionaba en local y devolvía None desplegada.
+    """
+    for nombre in ("NAN_API_KEY", "api_nan", "API_NAN", "OPENAI_API_KEY"):
+        if os.environ.get(nombre):
+            return os.environ[nombre]
+    for ruta in (os.path.join(os.environ.get("DATOS", "/data"), "nan.key"),
+                 os.path.expanduser("~/.hermes/nan.key")):
+        if os.path.exists(ruta):
+            try:
+                return open(ruta).read().strip()
+            except OSError:
+                pass
+    return ""
+
+
+def disponible():
+    """¿Se puede mirar aquí? Sirve para /api/salud: sin clave no se miente diciendo que sí."""
+    try:
+        import PIL  # noqa: F401
+    except Exception:
+        return False
+    return bool(_clave())
 
 
 def _jpg(url, timeout=20):

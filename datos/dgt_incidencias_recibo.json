@@ -16,5 +16,14 @@
   "abnormalTraffic": 3,
   "vehicleObstruction": 1
  },
+<<<<<<< HEAD
  "descargado": "2026-11-29T23:20:23"
 }
+=======
+ "descargado": "2026-11-29T23:14:57",
+ "sha256": "dc3f8bb687955f5507a53d2e2272b861f81f09f6a6e53afdfea1e3350ac70ce6",
+ "bytes": 306606,
+ "huella_de": "dgt_incidencias.geojson",
+ "sellado": "2026-11-29T23:27:33+00:00"
+}
+>>>>>>> cd1059b (fix(vision): la clave tambien esta en $DATOS/nan.key, y /api/salud dice si hay vision)

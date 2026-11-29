@@ -242,5 +242,23 @@
    "geometria_detalle": "LineString(1)+MultiLineString(2)+Point(7)"
   }
  ],
- "_nota_geometria": "geometria = tipos distintos presentes; geometria_detalle = recuento por tipo. Una capa puede mezclar Point y Polygon (p.ej. gas-almacenamiento)."
+ "_nota_geometria": "geometria = tipos distintos presentes; geometria_detalle = recuento por tipo. Una capa puede mezclar Point y Polygon (p.ej. gas-almacenamiento).",
+ "huellas": {
+  "agua-embalsada.geojson": "b020f7585f33073c153efe8dc268ee1c2cfa1c604325c08b41cc420743cdfc02",
+  "almacenamiento-petrolifero.geojson": "f8b0e666fffdd064ac9dca92d28f9cc1a0175f0eacc39520bc220b0529c210ca",
+  "conducciones-combustible.geojson": "a5b9a1f89e0f4e01bb1f99d7cb0b59c6ad71bb0971bd46cf31accf1a785f63dd",
+  "desaladoras.geojson": "d41c24ce0cd7aaca4be45797d5d932fbf5a52799b2294a3bebfbdb0b060312cb",
+  "electricidad-interconexiones.geojson": "12102e033773cbcce6a4953d6e1aaab35ae9fd7a6ca36e266def187b7efb4fb2",
+  "gas-almacenamiento.geojson": "6c1e53bbb77d777732eaa9d999c1008f101fb7ad8ca31bbf213f4abd81b85c8e",
+  "gas-interconexiones.geojson": "485415951f14786e7fe56d56fc89fe1ed1af39caadd9ce46599b501fbf606062",
+  "gas-regasificacion.geojson": "bfc08468bc9602b14bea887953964b473bbb652ebfda2fa450e7935a83d76b42",
+  "hidrogeno-produccion.geojson": "40a682be4843d0996e29ffc4b97af7ec46691c047c0584d7d422413bd4ff1d68",
+  "hidrogeno-red.geojson": "d1fe6e0acd08142a95a158c866bcfb6573386e1b1af04e8a091d439d88115240",
+  "nuclear.geojson": "f92796cf5d06379c8a2b875dac79405df3cf199971c88677849722c1b2623816",
+  "red-electrica.geojson": "52648b95400f7b43c435c44232ab42a6cacf26e16b1a66514f443e0b104b6e72",
+  "refinerias.geojson": "9903ced80c4e13c698f4e8c7bf65d159b8ba9a679600d5c20ee43d8ed98b8fd2",
+  "residuos-radiactivos.geojson": "9f89421a573c048e0edc3895d24874dfd9a8fa75783ef6e4c20a10c31291b9b0"
+ },
+ "huellas_bytes": 4735289,
+ "sellado": "2026-11-29T23:27:33+00:00"
 }

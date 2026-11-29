@@ -34,5 +34,9 @@
    154
   ]
  ],
- "nota": "Vector tiles MVT decodificados, geometrias reproyectadas de coordenadas de tile a lon/lat y deduplicadas por id (o por primera coordenada si no hay id)."
+ "nota": "Vector tiles MVT decodificados, geometrias reproyectadas de coordenadas de tile a lon/lat y deduplicadas por id (o por primera coordenada si no hay id).",
+ "sha256": "a98b1c96bba2391bfde979e6bfaa9cee71174f60579f6ce7c7cff36377bb2452",
+ "bytes": 1108789,
+ "huella_de": "irewater_hib_edar.geojson",
+ "sellado": "2026-11-29T23:27:33+00:00"
 }

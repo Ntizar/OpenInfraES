@@ -17,5 +17,9 @@
   ]
  ],
  "impacto": [],
- "nota": "Vector tiles MVT decodificados, geometrias reproyectadas de coordenadas de tile a lon/lat y deduplicadas por id (o por primera coordenada si no hay id)."
+ "nota": "Vector tiles MVT decodificados, geometrias reproyectadas de coordenadas de tile a lon/lat y deduplicadas por id (o por primera coordenada si no hay id).",
+ "sha256": "c7d47abdad8a958647938d23fe40c0998b938ec3947034dca52bfa02077bdf49",
+ "bytes": 1327552,
+ "huella_de": "irewater_hib_nuts2.geojson",
+ "sellado": "2026-11-29T23:27:33+00:00"
 }

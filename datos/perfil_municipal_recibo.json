@@ -6,5 +6,9 @@
  "descargado": "2026-11-29T18:00:39Z",
  "objetos": 8128,
  "regla": "un punto por municipio: centroide del polígono del INE, unido por cod_ine. Los campos socioeconómicos son del CSV del MITECO, sin tocar. `km_aeropuerto` y `km_hospital` salen de `tipo_atp_at`/`tipo_hosp`, que son kilómetros al servicio más cercano.",
- "sin_centroide": 3
+ "sin_centroide": 3,
+ "sha256": "f85fe3f233be4f682506c0810c63c040e5fbbe5b96c4e03e25a479ee27ab0f7e",
+ "bytes": 5518975,
+ "huella_de": "perfil_municipal.geojson",
+ "sellado": "2026-11-29T23:27:33+00:00"
 }

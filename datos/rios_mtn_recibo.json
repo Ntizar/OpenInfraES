@@ -7,5 +7,9 @@
  "licencia": "CC BY 4.0 · © Instituto Geográfico Nacional de España",
  "descargado": "2026-11-25T09:28:43Z",
  "metodo": "query f=geojson sobre Hidrografia/3 con where=longitud_km>15",
- "longitud_km": 73683.0
+ "longitud_km": 73683.0,
+ "sha256": "b8b887fac8bae27fcaa8ac0e648db730385e452d1b95e99edaa0889cf7a39252",
+ "bytes": 1013346,
+ "huella_de": "rios_mtn.geojson",
+ "sellado": "2026-11-29T23:27:33+00:00"
 }

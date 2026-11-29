@@ -13,5 +13,9 @@
  "metodo": "WFS 2.0 `hy-p:Wetland` paginado en EPSG:4326, GML 3.2 parseado aquí (Polygon y MultiSurface); el área se mide por fórmula esférica",
  "aviso": "El WFS solo sirve GML: no hay GeoJSON. `tipo_codigo` es un código del inventario sin diccionario publicado y el área es medida, no la oficial.",
  "ttl_horas": 8760,
- "texto": "1211 humedales · 333 con nombre · 57.303 ha"
+ "texto": "1211 humedales · 333 con nombre · 57.303 ha",
+ "sha256": "1f1383f853dd5977136b242fe3fe777185209deaee5f39deae9460c6b7f58dac",
+ "bytes": 6846204,
+ "huella_de": "humedales.geojson",
+ "sellado": "2026-11-29T23:27:33+00:00"
 }

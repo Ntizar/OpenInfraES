@@ -365,10 +365,17 @@ class Handler(BaseHTTPRequestHandler):
                          "total_mb": st.f_blocks * st.f_frsize // (1 << 20)}
             except Exception:
                 pass
+            vision = False
+            try:
+                import vision_camaras
+                vision = vision_camaras.disponible()
+            except Exception:
+                pass
             return self._json({
                 "estado": "ok",
                 "sitio": "OpenInfraES",
                 "datos": os.path.isdir(DATOS),
+                "vision": vision,
                 "ram_mb": ram,
                 "disco": disco,
                 "indices": sorted(os.listdir(DATOS)) if os.path.isdir(DATOS) else [],
