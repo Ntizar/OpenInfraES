@@ -4,9 +4,9 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 645,
+ "features": 636,
  "paneles_localizados": 2539,
- "descargado": "2026-11-29T19:13:10",
+ "descargado": "2026-11-29T19:56:56",
  "mensajes_top": [
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
@@ -22,7 +22,7 @@
   },
   {
    "texto": "CONTROL MOVIL DE VELOCIDAD · CONTROL MOBIL DE VELOCIDADE",
-   "paneles": 34
+   "paneles": 33
   },
   {
    "texto": "PRECAUCION BANCOS DE NIEBLA",
@@ -30,19 +30,19 @@
   },
   {
    "texto": "A-3 KM 275->352 14 A 22 H · CONTROL DE PASO VIGILADO",
-   "paneles": 20
+   "paneles": 21
+  },
+  {
+   "texto": "> 7,5 T KM 275->352 14 A 22 H · CONTROL DE PASO VIGILADO",
+   "paneles": 12
   },
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR · VELOCITAT CONTROLADA PER RADAR",
    "paneles": 10
   },
   {
-   "texto": "> 7,5 T KM 275->352 14 A 22 H · CONTROL DE PASO VIGILADO",
-   "paneles": 10
-  },
-  {
    "texto": "DIAS 30 Y 1 OBRAS ENLACE N601 Y VA-30 · INFORMESE Y PLANIFIQUE SU VIAJE",
-   "paneles": 8
+   "paneles": 7
   },
   {
    "texto": "CONTROL DE VELOCIDAD POR RADAR · CONTROL DE VELOCIDADE POR RADAR",
