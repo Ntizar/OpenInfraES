@@ -1914,6 +1914,14 @@ const CAPAS = [
      Es imagen y no objetos: el SNCZI vectorial son 834 MB por periodo de retorno, así que solo
      tiene sentido como mapa. T=100 es la zona que se inunda con probabilidad 1/100 al año —la
      que mira el urbanismo—; la de 500 es la del seguro. La marina es la del mar, no la del río. --- */
+  { id:"ruido-lden", grupo:"Medio ambiente", label:"Ruido de tráfico · Lden (MITECO)", tipo:"wms", on:false,
+    url:"https://gis.miteco.gob.es/geoserver/evaluacionambiental/wms",
+    wmsCapa:"evaluacionambiental:mer_aglomeracion_lden", version:"1.1.1", formato:"image/png",
+    opacidad:.85, zoomMin:0, atribucion:"© MITECO · Mapas Estratégicos de Ruido (isófonas Lden)" },
+  { id:"ruido-ln", grupo:"Medio ambiente", label:"Ruido de tráfico · noche Ln (MITECO)", tipo:"wms", on:false,
+    url:"https://gis.miteco.gob.es/geoserver/evaluacionambiental/wms",
+    wmsCapa:"evaluacionambiental:mer_aglomeracion_ln", version:"1.1.1", formato:"image/png",
+    opacidad:.85, zoomMin:0, atribucion:"© MITECO · Mapas Estratégicos de Ruido (isófonas Ln)" },
   { id:"inundacion-t100", grupo:"Riesgo", label:"Zona inundable · T=100 años (SNCZI)", tipo:"wms", on:false,
     url:"https://servicios.idee.es/wms-inspire/riesgos-naturales/inundaciones",
     wmsCapa:"NZ.Flood.FluvialT100", version:"1.1.1", formato:"image/png", opacidad:.62, zoomMin:0,

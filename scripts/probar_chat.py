@@ -48,6 +48,8 @@ CASOS = [
     ("qué ríos pasan por Zaragoza", "responder", "Ebro"),
     ("cuántos habitantes tiene Santander", "responder", "175.425"),
     ("incendios activos ahora", "capa", "Focos"),
+    # ruido (isófonas del MITECO)
+    ("cuánto ruido hay en Madrid", "responder", "isófonas"),
     # perfil municipal (MITECO): preguntas que antes eran «no tengo»
     ("cuántas farmacias hay en Santander", "responder", "92 farmacias"),
     ("cuántos colegios de primaria hay en Sevilla", "responder", "colegios de primaria"),

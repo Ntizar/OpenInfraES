@@ -1744,6 +1744,113 @@ def _perfil_municipal():
     return _PERFIL
 
 
+WMS_RUIDO = "https://gis.miteco.gob.es/geoserver/evaluacionambiental/wms"
+
+
+def _ruido_wms(lat, lon, capa="lden", radio_m=150):
+    """Niveles de isófona de ruido que pasan a `radio_m` del punto (GetFeatureInfo del MITECO).
+
+    El mapa estratégico publica curvas isófonas, no el nivel de cada fachada: lo que se puede
+    decir con rigor es qué curvas hay alrededor, y eso es lo que se devuelve.
+    """
+    import math
+    import urllib.request
+    dlat = radio_m / 111320.0
+    dlon = radio_m / (111320.0 * max(0.2, math.cos(math.radians(lat))))
+    bbox = f"{lon - dlon},{lat - dlat},{lon + dlon},{lat + dlat}"
+    u = (f"{WMS_RUIDO}?service=WMS&version=1.1.1&request=GetFeatureInfo"
+         f"&layers=evaluacionambiental:mer_aglomeracion_{capa}"
+         f"&query_layers=evaluacionambiental:mer_aglomeracion_{capa}"
+         f"&srs=EPSG:4326&bbox={bbox}&width=41&height=41&x=20&y=20"
+         f"&info_format=application/json")
+    try:
+        req = urllib.request.Request(u, headers={"User-Agent": "OpenInfraES"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            d = json.loads(r.read())
+    except Exception:
+        return None
+    niveles = set()
+    for f in d.get("features") or []:
+        for k, v in (f.get("properties") or {}).items():
+            if "dB(A)" in k:
+                try:
+                    niveles.add(int(round(float(v))))
+                except (TypeError, ValueError):
+                    pass
+    return sorted(niveles)
+
+
+def accion_ruido(texto):
+    """«¿cuánto ruido hay en la Puerta del Sol?»: isófonas oficiales + umbrales de la OMS."""
+    t = _norm(texto)
+    if not re.search(r"\bruido|acustic|decibel|\bdb\b|contaminacion sonora", t):
+        return None
+    # un punto explícito manda
+    lat = lon = None
+    m = re.search(r"(-?\d{1,2}[.,]\d{3,})\s*[,;]\s*(-?\d{1,3}[.,]\d{3,})", texto)
+    if m:
+        try:
+            lat, lon = float(m.group(1).replace(",", ".")), float(m.group(2).replace(",", "."))
+        except ValueError:
+            lat = lon = None
+    lugar = None
+    if lat is None:
+        perfil = _perfil_municipal()
+        palabras = t.split()
+        for n in (3, 2, 1):
+            for i in range(max(0, len(palabras) - n + 1)):
+                frase = " ".join(palabras[i:i + n])
+                if len(frase) >= 4 and frase in perfil:
+                    p = perfil[frase]
+                    lugar = f"{p.get('municipio')} ({p.get('provincia')})"
+                    if p.get("_lonlat"):
+                        lon, lat = p["_lonlat"][0], p["_lonlat"][1]
+                    break
+            if lugar:
+                break
+    if lat is None:
+        return None
+    # el centroide de un municipio costero cae en el agua y a 150 m no hay ninguna curva:
+    # se abre el radio antes de concluir que no hay datos
+    radio = 150
+    lden = _ruido_wms(lat, lon, "lden", radio)
+    if not lden:
+        radio = 700
+        lden = _ruido_wms(lat, lon, "lden", radio)
+    ln = _ruido_wms(lat, lon, "ln", radio)
+    if lden is None and ln is None:
+        return None
+    donde = lugar or f"{lat:.4f}, {lon:.4f}"
+    trozos = []
+    if lden:
+        trozos.append("isófonas de " + ", ".join(f"{n}" for n in lden) + " dB de día (Lden)")
+    if ln:
+        trozos.append("de " + ", ".join(f"{n}" for n in ln) + " dB de noche (Ln)")
+    if not trozos:
+        return {"verbo": "responder",
+                "texto": (f"{donde}: no encuentro isófonas a 700 m del punto que uso como "
+                          "referencia (el centro del municipio, que en ciudades de costa puede "
+                          "caer en el agua). El mapa del MITECO solo publica curvas a partir de "
+                          "55 dB en las aglomeraciones grandes: la ausencia de curva no significa "
+                          "que no haya ruido. Acércate en el visor con la capa de ruido puesta."),
+                "acciones": [{"tipo": "capa", "id": "ruido-lden", "visible": True}]}
+    peor_dia, peor_noche = (max(lden) if lden else None), (max(ln) if ln else None)
+    texto = (f"Ruido de tráfico en {donde}: " + " y ".join(trozos)
+             + f" a menos de {radio} m.")
+    avisos = []
+    if peor_dia and peor_dia > 53:
+        avisos.append("de día")
+    if peor_noche and peor_noche > 45:
+        avisos.append("de noche")
+    if avisos:
+        texto += (" Pasa el umbral de la OMS (53 dB de día, 45 de noche) " + " y ".join(avisos) + ".")
+    texto += (" El MITECO publica curvas isófonas, no el nivel de cada fachada: el nivel real "
+              "puede ser mayor que la curva más alta que pasa cerca.")
+    return {"verbo": "responder", "texto": texto,
+            "acciones": [{"tipo": "volar", "lat": lat, "lon": lon, "zoom": 14, "nombre": donde},
+                         {"tipo": "capa", "id": "ruido-lden", "visible": True}]}
+
+
 def accion_indicador(texto):
     """«¿cuántas farmacias hay en Santander?»: el indicador del perfil municipal del MITECO.
 
@@ -2128,6 +2235,10 @@ def intencion_local(frase, lat=None, lon=None):
 
     if re.search(r"\bcerca\b|alrededor", t):
         return accion_cerca(lat, lon)
+
+    r = accion_ruido(f)
+    if r:
+        return r
 
     # «cuántas farmacias hay en Santander»: es un indicador del perfil municipal, no una capa que
     # contar. Va antes de contar porque `accion_contar` no devuelve None cuando no encuentra capa:
