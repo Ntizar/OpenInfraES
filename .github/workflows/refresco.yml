@@ -88,6 +88,13 @@ jobs:
           # mientras el GeoJSON completo viaja. Incremental: solo regenera las que cambiaron.
           python scripts/resumen_puntos.py || true
 
+      - name: Sellar huellas
+        # La huella tiene que escribirse DESPUES de generar y ANTES de commitear: es lo que
+        # demuestra que el GeoJSON publicado es el que declara su recibo. Si se sella antes de
+        # generar, firma el fichero de ayer; si no se sella, validar.yml pone rojo main a la
+        # hora siguiente. Idempotente: si nada cambio, no toca ningun recibo.
+        run: python scripts/huellas.py --sellar
+
       - name: Validador
         # El validador NO puede congelar el dato. Pasó: la DGT añadió el código DATEX
         # `heavyTraffic`, el validador salió rojo por «código sin traducir» y el paso de commit
