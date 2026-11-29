@@ -270,7 +270,7 @@ Las puertas que no se saltan:
 | Objetos | **574.831** |
 | Campos distintos documentados | **537** |
 | Entradas en el catálogo | **140** |
-| Organismos citados | **27** |
+| Organismos citados | **26** |
 | Capas servidas por WMS (imagen) | 7 |
 | Tamaño de `datos/` | 421 MB |
 

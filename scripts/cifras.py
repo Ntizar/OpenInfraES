@@ -124,7 +124,7 @@ def medidas():
     ruta_cat = os.path.join(DATOS, "catalogo.json")
     if os.path.exists(ruta_cat):
         c = json.load(open(ruta_cat, encoding="utf-8"))
-        organismos = len({v["organismo"] for v in c.get("capas", {}).values()})
+        organismos = len({v["organismo"] for v in c.get("capas", {}).values() if v.get("organismo")})
 
     return {
         "capas": len(capas),
