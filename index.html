@@ -779,6 +779,7 @@
 
     <button id="btn-volver" title="Volver a la vista anterior del mapa"><b>⟲</b>Volver</button>
     <button id="btn-fuentes" title="Fuentes y fecha de los datos"><b>ⓘ</b>Fuentes</button>
+    <button id="btn-catalogo" title="Catálogo: todas las capas, sus campos y su fuente, sin cargar el mapa"><b>▦</b>Catálogo</button>
     <button id="btn-enlace" title="Copiar enlace a esta vista"><b>⧉</b>Enlace</button>
     <button id="btn-salud" title="Diagnóstico: capas vacías, fuentes sin declarar y errores"><b>⚕</b>Salud</button>
     <button id="btn-proyecto" title="Qué es este proyecto y de dónde sale cada dato"><b>◈</b>Proyecto</button>
@@ -5471,6 +5472,9 @@ function pintarProyecto() {
     if (caja) caja.innerHTML = orgs.map(o => '<span class="org">' + esc(o) + "</span>").join("");
   }).catch(() => {});
 }
+document.getElementById("btn-catalogo").addEventListener("click", () => {
+  location.href = "catalogo.html";          // el catálogo completo, sin cargar geometría
+});
 document.getElementById("btn-proyecto").addEventListener("click", () => {
   const v = document.getElementById("velo3");
   if (!v) { console.warn("no existe #velo3"); return; }

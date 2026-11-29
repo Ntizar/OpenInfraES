@@ -99,7 +99,8 @@ El producto (visor, chat, API, MCP) no inventa nada: lee esos ficheros.
 | Ruta | Qué es |
 |---|---|
 | `index.html` | El visor entero: un solo fichero con Leaflet, el array `CAPAS` y los paneles. Sin build, sin bundler. |
-| `scripts/` | **100 conectores**. Un script por fuente, cada uno con `--probar` (cuenta sin escribir) y `--tope N`. |
+| `catalogo.html` | **El catálogo navegable**: las 121 capas, sus 1.278 campos con su significado, su organismo y su licencia, con buscador. Generado por `scripts/catalogo_html.py`; no carga ni un vértice. |
+| `scripts/` | **101 conectores**. Un script por fuente, cada uno con `--probar` (cuenta sin escribir) y `--tope N`. |
 | `datos/` | 421 MB de GeoJSON, recibos, índices, agregados y series. Es la base de datos. |
 | `tp/` | Motor de transporte público: índice GTFS (paradas, líneas, horarios) y planificador. |
 | `chat_openinfra.py` | Frase en castellano → `{verbo, texto, acciones}`. Reglas deterministas primero; modelo solo si no reconoce. |
@@ -235,6 +236,11 @@ Estas no son estilo: cada una sale de un error que ya se cometió.
 **En el navegador.** Entra, elige capas en el panel, pincha un elemento: ficha con atributos, números,
 procedencia y «qué hay a menos de 30 km». La base cartográfica es del IGN (WMTS), no de Leaflet por
 defecto.
+
+**Sin saber qué hay.** Antes de encender nada, el botón **▦ Catálogo** abre
+[`catalogo.html`](catalogo.html): las 121 capas con su grupo, su organismo, su licencia, cuántos
+objetos tienen y **qué significa cada uno de sus 1.278 campos**, con buscador y filtro `solo fuente
+oficial`. Es la respuesta a «¿esto lo tenéis?» en un segundo y sin descargar 421 MB.
 
 **En el chat** (botón 🗣 del visor, o `POST /api/chat`):
 
