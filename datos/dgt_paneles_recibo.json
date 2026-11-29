@@ -4,9 +4,9 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 596,
+ "features": 507,
  "paneles_localizados": 2539,
- "descargado": "2026-11-29T22:50:18",
+ "descargado": "2026-11-29T23:14:59",
  "mensajes_top": [
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
@@ -17,20 +17,12 @@
    "paneles": 85
   },
   {
-   "texto": "MOTORISTA LO IMPORTANTE ES VOLVER",
-   "paneles": 82
-  },
-  {
    "texto": "PRECAUCION BANCOS DE NIEBLA",
-   "paneles": 43
+   "paneles": 42
   },
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR · VELOCITAT CONTROLADA PER RADAR",
    "paneles": 11
-  },
-  {
-   "texto": "DIAS 30 Y 1 OBRAS ENLACE N601 Y VA-30 · INFORMESE Y PLANIFIQUE SU VIAJE",
-   "paneles": 8
   },
   {
    "texto": "CONTROL DE VELOCIDAD POR RADAR · CONTROL DE VELOCIDADE POR RADAR",
@@ -45,8 +37,16 @@
    "paneles": 6
   },
   {
+   "texto": "CARRIL BUS-VAO CERRADO",
+   "paneles": 6
+  },
+  {
    "texto": "CARRIL IZQUIERDO BUS-VAO · CARRIL ESQUERRE BUS-VAO",
    "paneles": 6
+  },
+  {
+   "texto": "CONTROL DE VELOCIDAD POR RADAR",
+   "paneles": 5
   }
  ]
 }
