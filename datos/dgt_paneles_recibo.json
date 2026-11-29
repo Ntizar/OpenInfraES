@@ -4,37 +4,41 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 694,
+ "features": 693,
  "paneles_localizados": 2539,
- "descargado": "2026-11-29T05:16:15",
+ "descargado": "2026-11-29T06:23:31",
  "mensajes_top": [
   {
-   "texto": "CON LLUVIA MODERE LA VELOCIDAD · CON CHOIVA MODERE A VELOCIDADE",
-   "paneles": 125
+   "texto": "PRECAUCION BANCOS DE NIEBLA",
+   "paneles": 104
   },
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
-   "paneles": 91
+   "paneles": 90
+  },
+  {
+   "texto": "CON LLUVIA MODERE LA VELOCIDAD · CON CHOIVA MODERE A VELOCIDADE",
+   "paneles": 88
   },
   {
    "texto": "@H @F",
-   "paneles": 86
-  },
-  {
-   "texto": "PRECAUCION BANCOS DE NIEBLA",
-   "paneles": 83
+   "paneles": 85
   },
   {
    "texto": "LA CARRETERA NO ES UN CIRCUITO",
-   "paneles": 34
+   "paneles": 31
   },
   {
    "texto": "A-3 KM 352->319 07->18 H · CONTROL DE PASO VIGILADO",
-   "paneles": 26
+   "paneles": 16
   },
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR · VELOCITAT CONTROLADA PER RADAR",
    "paneles": 11
+  },
+  {
+   "texto": "CON LLUVIA MODERE LA VELOCIDAD",
+   "paneles": 7
   },
   {
    "texto": "EN N-232 4 EJES O MAS",
@@ -43,10 +47,6 @@
   {
    "texto": "4 EJES O MAS",
    "paneles": 6
-  },
-  {
-   "texto": "CARRIL BUS-VAO CERRADO",
-   "paneles": 5
   }
  ]
 }
