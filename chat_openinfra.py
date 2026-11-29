@@ -1131,12 +1131,16 @@ def parada_cerca(lat, lon, radio=400, tope=3):
             if not isinstance(L, list) or len(L) < 3:
                 continue
             periodos = L[2] or []
-            dia = dia_hoy if (dia_hoy < len(periodos) and periodos[dia_hoy]) else None
+            # `periodos` tiene TRES entradas (laborable, sábado, domingo), no siete: comparar el
+            # día de la semana (0-6) contra su longitud mandaba sábado y domingo al `else` y
+            # acababan mostrando el primero no nulo, que es el de laborable.
+            perfil = 0 if dia_hoy <= 4 else (1 if dia_hoy == 5 else 2)
+            dia = perfil if (perfil < len(periodos) and periodos[perfil]) else None
             if dia is None:
-                dia = next((i for i, x in enumerate(periodos) if x), None)
-                if dia is not None:
-                    g["dias"].add("laborable" if dia < 5 else "finde")
-            per = periodos[dia] if dia is not None else None
+                # ese día no hay servicio: se dice, no se enseña el horario de un martes
+                g["dias"].add("sin servicio hoy")
+                continue
+            per = periodos[dia]
             if not per or len(per) < 4:
                 continue
             if not str(L[0] or "").strip():   # líneas sin código no dicen nada al usuario

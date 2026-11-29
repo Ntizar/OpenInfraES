@@ -328,9 +328,14 @@
       const modo = MODOS[l.modo] || MODOS[String(l.modo)] || "Línea";
       return '<li><b>' + esc(l.linea) + "</b><span>" + esc(modo) + " · " + esc(l.desde) + "–" + esc(l.hasta) + "</span></li>";
     }).join("");
+    // el día se nombra según el reloj del navegador: el índice ya trae laborable, sábado y domingo
+    const diaNum = (new Date().getDay() + 6) % 7;   // 0 lunes … 6 domingo
+    const NOMBRE_DIA = ["laborable", "laborable", "laborable", "laborable", "laborable",
+                        "sábado", "domingo"][diaNum];
+    const sinHoy = !!(p.dias && p.dias.indexOf("sin servicio hoy") >= 0);
     const nota = filas
-      ? '<div class="tp-pop-n">Horas del GTFS del NAP' + (p.dias && p.dias.indexOf("laborable") >= 0
-        ? " · laborable (el índice no trae sábado ni domingo)" : "") + "</div>"
+      ? '<div class="tp-pop-n">Horas del GTFS del NAP · ' + NOMBRE_DIA
+        + (sinHoy ? " · algunas líneas no circulan hoy" : "") + "</div>"
       : '<div class="tp-pop-n">Esta parada no tiene horarios en el índice.</div>';
     // las horas de paso reales del stop_times: hora, línea y destino. Si la parada más cercana
     // no las tiene (algunos feeds del NAP no publican horarios de paso), se usan las de la

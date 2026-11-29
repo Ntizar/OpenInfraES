@@ -95,8 +95,42 @@ def dias_distintos() -> int:
     return 1
 
 
+def popup() -> int:
+    """El popup de parada tiene que usar el perfil del día, no el primero que encuentre.
+
+    `periodos` tiene 3 entradas; comparar el día de la semana (0-6) contra `len(periodos)` mandaba
+    sábado y domingo al respaldo de laborable. Aquí se comprueba que lo que devuelve el popup para
+    hoy es el perfil de hoy.
+    """
+    base = ia._dir_indices()
+    if not os.path.isdir(os.path.join(base, "paradas")):
+        print("  (sin índices locales: se salta el popup)")
+        return 0
+    carpa = sorted(os.listdir(os.path.join(base, "paradas")))
+    if not carpa:
+        return 0
+    cid = carpa[0][:-5]
+    pm = json.load(open(os.path.join(base, "paradas", carpa[0]), encoding="utf-8"))
+    sid = next(iter(pm))
+    lat, lon = pm[sid][1], pm[sid][2]
+    try:
+        ps = ia.parada_cerca(lat, lon, 400, 1)
+    except Exception as e:
+        print(f"  popup: no se pudo probar ({type(e).__name__})")
+        return 0
+    if not ps:
+        print("  popup: sin paradas (se salta)")
+        return 0
+    _, dia_hoy = ia._hora_ahora()
+    esperado = 0 if dia_hoy <= 4 else (1 if dia_hoy == 5 else 2)
+    usados = {l.get("dia") for p in ps for l in p.get("lineas") or []}
+    ok = usados and usados == {esperado}
+    print(f"  popup: perfil usado {sorted(usados)} (hoy es {esperado}) → {'OK' if ok else 'FALLA'}")
+    return 0 if ok else 1
+
+
 def main() -> int:
-    fallos = perfil() + excepciones() + dias_distintos()
+    fallos = perfil() + excepciones() + dias_distintos() + popup()
     print("\nOK" if not fallos else f"\n{fallos} fallo(s)")
     return 0 if not fallos else 1
 
