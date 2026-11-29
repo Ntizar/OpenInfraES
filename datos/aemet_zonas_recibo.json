@@ -2,36 +2,33 @@
  "fuente": "AEMET",
  "dataset": "Meteoalerta — zonas de aviso",
  "url": "https://www.aemet.es/es/eltiempo/prediccion/avisos",
- "url_geojson": "https://www.aemet.es/es/geojson/download/avisos/geojson_1795942800.tar.gz",
+ "url_geojson": "https://www.aemet.es/es/geojson/download/avisos/geojson_1795946760.tar.gz",
  "licencia": "© AEMET. Reproducción autorizada citando a AEMET como autora.",
- "elaborado": "20261129061931",
- "descargado": "2026-11-29T09:16:08",
+ "elaborado": "20261129100025",
+ "descargado": "2026-11-29T10:14:47",
  "esquema": "av_hh",
  "ventana_horas": 48,
  "ficheros": [
-  "av_hh_20261129061931_penbal_2026113000CET_1795942800.geojson",
-  "av_hh_20261129061931_penbal_2026113001CET_1795942800.geojson",
-  "av_hh_20261129061931_penbal_2026113002CET_1795942800.geojson",
-  "av_hh_20261129061931_penbal_2026113003CET_1795942800.geojson",
-  "av_hh_20261129061931_penbal_2026112907CET_1795942800.geojson",
-  "av_hh_20261129061931_penbal_2026113004CET_1795942800.geojson",
-  "av_hh_20261129061931_penbal_2026112908CET_1795942800.geojson",
-  "av_hh_20261129061931_penbal_2026113005CET_1795942800.geojson",
-  "av_hh_20261129061931_penbal_2026112909CET_1795942800.geojson",
-  "av_hh_20261129061931_penbal_2026113006CET_1795942800.geojson",
-  "av_hh_20261129061931_penbal_2026113007CET_1795942800.geojson",
-  "av_hh_20261129061931_penbal_2026113008CET_1795942800.geojson",
-  "av_hh_20261129061931_penbal_2026113009CET_1795942800.geojson"
+  "av_hh_20261129100025_penbal_2026113007CET_1795946760.geojson",
+  "av_hh_20261129100025_penbal_2026113008CET_1795946760.geojson",
+  "av_hh_20261129100025_penbal_2026113009CET_1795946760.geojson",
+  "av_hh_20261129100025_penbal_2026113000CET_1795946760.geojson",
+  "av_hh_20261129100025_penbal_2026113001CET_1795946760.geojson",
+  "av_hh_20261129100025_penbal_2026113002CET_1795946760.geojson",
+  "av_hh_20261129100025_penbal_2026113003CET_1795946760.geojson",
+  "av_hh_20261129100025_penbal_2026113004CET_1795946760.geojson",
+  "av_hh_20261129100025_penbal_2026113005CET_1795946760.geojson",
+  "av_hh_20261129100025_penbal_2026113006CET_1795946760.geojson"
  ],
- "features": 3,
+ "features": 4,
  "por_nivel": {
-  "amarillo": 3
+  "amarillo": 4
  },
  "por_estado": {
-  "previsto": 3
+  "previsto": 4
  },
  "descartados": {
-  "caducados": 36,
+  "caducados": 0,
   "fuera_de_ventana": 0
  },
  "geometria": true,
