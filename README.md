@@ -142,8 +142,8 @@ partida— está en [`docs/DATOS.md`](docs/DATOS.md).
 | **Demografía** | 7 | 53.796 |
 | **Transporte** | 29 | 270.185 |
 | **Ciudad** | 8 | 56.752 |
-| **DGT · Tráfico** | 4 | 15.597 |
-| **Tiempo real** | 5 | 12.754 |
+| **DGT · Tráfico** | 4 | 15.571 |
+| **Tiempo real** | 5 | 12.749 |
 | **Riesgo** | 5 | 10.263 |
 | **Medio ambiente** | 4 | 16.130 |
 | **Patrimonio** | 1 | 20.116 |
@@ -151,14 +151,14 @@ partida— está en [`docs/DATOS.md`](docs/DATOS.md).
 | **Servicios** | 7 | 51.618 |
 | **Equipamientos** | 2 | 3.540 |
 | **Relieve** | 2 | 19.739 |
-| **Clima** | 2 | 294 |
-| **Total** | **114** | **574.831** |
+| **Clima** | 2 | 104 |
+| **Total** | **114** | **574.610** |
 <!-- CIFRAS-GRUPOS:FIN -->
 
 Los objetos se cuentan de los ficheros que usa cada grupo **sin contar dos veces el mismo fichero**
 (400 y 220 kV son dos capas del mismo GeoJSON, y cuatro capas de generación leen `plantas.geojson`).
 **No coinciden con lo que se ve en pantalla**: una capa apagada no ha descargado nada. El catálogo
-completo —140 entradas, incluidas las que todavía no son capa— va en `datos/fuentes.json`.
+completo —135 entradas, incluidas las que todavía no son capa— va en `datos/fuentes.json`.
 
 Los grupos se encienden de un golpe con las **vistas temáticas** de arriba: **Todo · Eléctrico · Gas ·
 Agua · Transporte · DGT · En vivo · Riesgo**. Al elegir una vista se encienden sus capas **y el panel
@@ -447,9 +447,9 @@ hay que atribuir a OpenStreetMap y compartir igual. El **código** (visor, scrip
 |---|---|
 | Capas en el visor | **114** |
 | Grupos temáticos | **17** |
-| Capas documentadas en `fuentes.json` | **140** |
+| Capas documentadas en `fuentes.json` | **135** |
 | Fusión geoespacial | **4.784 EDAR** únicas desde 8.708 filas de tres fuentes |
-| Organismos citados | **27** — MITECO, MITMA, IGN, REE, DGT, AEMET, CSN, CORES, Enagás, ENRESA, INE, Renfe, Adif, EMSC-CSEM, I-ReWater HUB, OpenStreetMap |
+| Organismos citados | **26** — MITECO, MITMA, IGN, REE, DGT, AEMET, CSN, CORES, Enagás, ENRESA, INE, Renfe, Adif, EMSC-CSEM, I-ReWater HUB, OpenStreetMap |
 | Fuentes sin clave | MITECO, IGN, MITMA, Enagás, CORES, CSN, ENRESA, Renfe, Adif, DGT, AEMET, INE, OMIE, ESIOS (19 indicadores) |
 | Fuentes con clave | NAP de transportes (`ApiKey`), ENTSO-E (token), ESIOS (indicadores cerrados) |
 
