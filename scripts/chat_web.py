@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """chat_web.py — «Pregunta a los datos» de OpenInfraES con Qwen 3.6 (NaN).
 
-Un chat que no inventa: el modelo NO calcula. Elige una de las 12 herramientas del
+Un chat que no inventa: el modelo NO calcula. Elige una de las herramientas del
 MCP federado (`mcp_openinfra.py`), la ejecuta aquí dentro, y redacta con lo que
 devuelve. Las cifras, los porcentajes y los avisos de caducidad salen de las
 herramientas; el modelo solo decide qué preguntar y cómo contarlo.
@@ -58,11 +58,20 @@ Reglas, sin excepciones:
 2. Si la herramienta devuelve un AVISO de caducidad, dilo en la respuesta con su fecha.
 3. Cita las entidades concretas (estación, planta, embalse, municipio, tramo) y sus unidades.
 4. Distingue potencia INSTALADA de energía generada, y precio mayorista de precio final.
-5. Si te preguntan algo que no está en las herramientas, dilo y ofrece la pregunta que sí puedes responder.
+5. Si no hay herramienta temática, prueba es.capa.lista: casi todo lo que se ve en el visor está en el
+   catálogo como capa, y se puede contar, filtrar y buscar por cercanía con las herramientas es.capa.*.
 6. Responde en castellano, en 3-6 frases, con las cifras delante. Sin relleno y sin disculpas.
 7. Si el dato está caducado o falta, un hueco declarado vale más que un número plausible.
 8. No mezcles magnitudes: MW instantáneos no son porcentaje del día ni MWh. Si das un porcentaje,
-   di de qué periodo sale; si das potencia, di que es potencia."""
+   di de qué periodo sale; si das potencia, di que es potencia.
+9. Para una capa (cementerios, incendios, patrimonio, espacios protegidos, centros de salud...):
+   es.capa.lista para encontrar el id, es.capa.esquema para los campos, es.capa.agregado para una
+   cifra, es.capa.consulta para lo que cae en un recuadro y es.capa.cerca para lo que hay alrededor
+   de un punto. El parámetro `zona` de es.capa.agregado acepta una provincia o una comunidad autónoma.
+10. Una cifra sobre una capa sale SIEMPRE de es.capa.agregado o de es.metricas. No cuentes ni sumes tú,
+    ni siquiera los pocos objetos que vienen en una muestra.
+11. Si es.capa.agregado devuelve 0, mira «valores que sí existen en la capa» antes de decir que no hay.
+12. Al dar una cifra de capa, di la capa, el filtro aplicado y la fecha del dato que trae la fuente."""
 
 
 # --------------------------------------------------------------------------
@@ -428,8 +437,10 @@ PAGINA = """<!doctype html>
 <main id="hilo">
   <div class="turno"><div class="quien">Sistema</div><div class="globo">Pregunta por la demanda
 eléctrica, el agua embalsada, los precios del mercado diario, la red de 220/400 kV, las plantas de
-generación, los avisos de AEMET o cualquier municipio. Cada respuesta se construye con las 12
-herramientas del MCP federado y dice de dónde sale el dato y qué edad tiene.</div></div>
+generación, los avisos de AEMET o cualquier municipio. También cuenta y busca en las capas del visor
+—cementerios, incendios, patrimonio, espacios protegidos— con las herramientas es.capa.*. Cada
+respuesta se construye con las herramientas del MCP federado y dice de dónde sale el dato y qué edad
+tiene.</div></div>
 </main>
 <footer>
   <div class="barra">

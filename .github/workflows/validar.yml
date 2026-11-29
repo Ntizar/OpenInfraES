@@ -27,12 +27,10 @@ jobs:
           python scripts/cifras.py --check || echo "::warning title=Cifras desfasadas::README.md no cuadra con los datos de este commit · lo regenera el siguiente refresco"
           python scripts/validar.py
       - name: Sintaxis
-        run: |
-          python -m py_compile scripts/descargar.py
-          python -m py_compile scripts/agregar.py
-          python -m py_compile scripts/validar.py
-          python -m py_compile scripts/mcp_openinfra.py
-          python -m py_compile scripts/chat_web.py
+        # compileall recorre los 82 scripts. Antes se compilaban 5 a mano, y así vivió un
+        # IndentationError en scripts/irewater.py (el script no arrancaba) sin que el CI
+        # dijera nada: solo se notaba el día que tocaba refrescar esa capa.
+        run: python -m compileall -q scripts
       - name: MCP federado
         # Habla con el servidor como cliente MCP real: handshake, tools/list y una
         # llamada por herramienta comprobando el contenido. Si una capa falta o el

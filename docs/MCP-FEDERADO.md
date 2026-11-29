@@ -149,7 +149,7 @@ Cinco reglas, todas nacidas de un error real:
 4. **`citedIds` siempre**: qué estaciones, plantas, embalses o tramos sostienen la frase.
 5. **Los errores son contenido accionable** (`isError: true` con el motivo y la salida), nunca un cuelgue.
 
-## 7. Las 12 herramientas publicadas
+## 7. Las 19 herramientas publicadas
 
 | Herramienta | Pregunta que responde | Fuentes | Análisis dentro |
 |---|---|---|---|
@@ -165,6 +165,19 @@ Cinco reglas, todas nacidas de un error real:
 | `es.clima.avisos` | «¿qué avisos meteorológicos hay?» | AEMET/Meteoalarm | vigentes por nivel y fenómeno |
 | `es.transporte.vivo` | «¿dónde están los trenes?» | GTFS-RT Renfe | por línea, última posición, aviso de licencia |
 | `es.geo.municipio` | «¿qué tiene este municipio?» | INE + 5 capas | point-in-polygon: plantas, MW, embalses, EDAR, ETAP, alta tensión |
+| `es.capa.lista` | «¿qué capas hay y cómo se llaman?» | index.html + catalogo.json | id, grupo, etiqueta, objetos y campos de las 104 capas del visor |
+| `es.capa.esquema` | «¿qué campos tiene esta capa?» | GeoJSON de la capa | tipo, cobertura y ejemplo de cada campo |
+| `es.capa.consulta` | «¿qué hay en este recuadro / de este tipo?» | GeoJSON de la capa | filtros por campo y bbox, recuento + muestra |
+| `es.capa.agregado` | «¿cuántos X hay en Y?» | GeoJSON de la capa | cuenta/suma/media/mín/máx por zona (provincia o CCAA), campo o bbox |
+| `es.capa.cerca` | «¿qué X tengo cerca?» | GeoJSON de la capa | distancia punto-geometría, ordenado |
+
+**Por qué existen las cinco últimas.** Hasta ahora las 14 herramientas eran temáticas y cerradas: la
+pregunta «¿cuántos cementerios hay en la provincia de Burgos?» no tenía herramienta, y el modelo o
+improvisaba una cifra o contestaba que no había datos — con la capa publicada en el visor al lado.
+`es.capa.*` abre el catálogo entero sin cocinar una herramienta por capa, y el cálculo ocurre dentro
+del servidor: el modelo elige el id y la operación, nunca cuenta. Leen el GeoJSON por **streaming**
+(objeto a objeto, 512 KB de buffer): la capa de incendios son 24 MB y la VM no tiene swap, así que
+cargarla entera no es una opción.
 
 **Roadmap inmediato** (cada una es una pregunta, no un fichero): `es.gas.gasoductos_cerca`,
 `es.carburantes.precio_municipio`, `es.carreteras.incidencias`, `es.sismos.recientes`,
@@ -176,7 +189,7 @@ Cinco reglas, todas nacidas de un error real:
 ```bash
 python scripts/mcp_openinfra.py                 # stdio NDJSON — Claude Code, Cursor, VS Code
 python scripts/mcp_openinfra.py --http 8077     # POST /api/mcp + GET /api/state — web y remoto
-python scripts/mcp_openinfra.py --test          # autochequeo: 12 herramientas, framing y contenido
+python scripts/mcp_openinfra.py --test          # autochequeo: 19 herramientas, framing y contenido
 python scripts/mcp_openinfra.py --list-tools    # el catálogo en una pantalla
 python scripts/chat_web.py                      # chat con Qwen 3.6 sobre las mismas herramientas
 ```

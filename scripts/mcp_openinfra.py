@@ -37,13 +37,15 @@ import argparse
 import json
 import math
 import os
+import re
 import subprocess
 import sys
 import time
+import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 SERVIDOR = "mcp-openinfra"
 PROTOCOLOS = {"2024-11-05", "2025-03-26", "2025-06-18"}
 
@@ -1062,6 +1064,728 @@ def t_geo_municipio(args: dict) -> dict:
 
 
 # --------------------------------------------------------------------------
+# Capas genéricas: la pregunta no tiene por qué caer en una de las 14 cocinadas
+# --------------------------------------------------------------------------
+# Todas las herramientas de arriba son temáticas y cerradas: si la pregunta era
+# «¿cuántos cementerios hay en Burgos?» no había forma de pedir la capa, y el
+# agente o improvisaba una cifra o contestaba que no tenía datos. Estas cinco
+# herramientas abren las 104 capas del visor SIN cargarlas en memoria: el GeoJSON
+# se lee por streaming y cada objeto se suelta al pasar, porque el incendio de
+# EFFIS son 24 MB y esta VM no tiene swap.
+
+_TROZO = 1 << 19  # 512 KB por lectura: un objeto grande cabe y no se lee de más
+
+
+def _norm(s) -> str:
+    """Texto comparable: sin acentos, sin mayúsculas y sin puntuación.
+
+    Las capas no se ponen de acuerdo (`TOLEDO`, `Toledo`, `A Coruña`, `Coruña`):
+    comparar en crudo pierde datos sin avisar.
+    """
+    t = unicodedata.normalize("NFD", str(s if s is not None else ""))
+    t = "".join(c for c in t if unicodedata.category(c) != "Mn").lower()
+    return re.sub(r"[^a-z0-9]+", " ", t).strip()
+
+
+def _objetos_de(rel: str, tope: int | None = None):
+    """Genera los objetos de un GeoJSON sin cargarlo entero en memoria.
+
+    `json.load` de incendios_effis.geojson (24 MB) son cientos de MB de objetos y
+    la VM no tiene swap. Aquí se lee a trozos y se suelta lo consumido: la memoria
+    depende del objeto más grande, no del fichero. `tope` corta cuando solo se
+    quiere una muestra.
+    """
+    ruta = DATOS / rel
+    if not ruta.exists():
+        raise FaltaFichero(f"no existe datos/{rel} — esa capa no está descargada")
+    dec = json.JSONDecoder()
+    with ruta.open(encoding="utf-8") as fh:
+        buf = ""
+        while '"features"' not in buf:
+            nuevo = fh.read(_TROZO)
+            if not nuevo:
+                return
+            buf += nuevo
+        buf = buf[buf.index("[", buf.index('"features"')) + 1:]
+        pos = 0
+        n = 0
+        while True:
+            while pos < len(buf) and buf[pos] in " \t\r\n,":
+                pos += 1
+            if pos >= len(buf):
+                nuevo = fh.read(_TROZO)
+                if not nuevo:
+                    return
+                buf = buf[pos:] + nuevo
+                pos = 0
+                continue
+            if buf[pos] == "]":
+                return
+            try:
+                obj, fin = dec.raw_decode(buf, pos)
+            except ValueError:
+                nuevo = fh.read(_TROZO)
+                if not nuevo:
+                    return
+                buf = buf[pos:] + nuevo
+                pos = 0
+                continue
+            if fin > _TROZO:
+                buf = buf[fin:]
+                pos = 0
+            else:
+                pos = fin
+            n += 1
+            yield obj
+            if tope and n >= tope:
+                return
+
+
+def _tipo_valor(v) -> str:
+    if v is None:
+        return "nulo"
+    if isinstance(v, bool):
+        return "booleano"
+    if isinstance(v, (int, float)):
+        return "número"
+    if isinstance(v, (list, tuple)):
+        return "lista"
+    if isinstance(v, dict):
+        return "objeto"
+    s = str(v).strip()
+    try:
+        float(s.replace(".", "").replace(",", "."))
+        return "número (texto)"
+    except ValueError:
+        return "texto"
+
+
+def _bbox_geom(geom) -> list | None:
+    """(oeste, sur, este, norte) de cualquier geometría. None si no hay coordenadas."""
+    caja = [float("inf"), float("inf"), float("-inf"), float("-inf")]
+    visto = [False]
+
+    def recorrer(c):
+        if isinstance(c, (list, tuple)):
+            if c and isinstance(c[0], (int, float)):
+                if len(c) >= 2 and isinstance(c[1], (int, float)):
+                    visto[0] = True
+                    caja[0] = min(caja[0], c[0]); caja[1] = min(caja[1], c[1])
+                    caja[2] = max(caja[2], c[0]); caja[3] = max(caja[3], c[1])
+            else:
+                for x in c:
+                    recorrer(x)
+
+    recorrer((geom or {}).get("coordinates"))
+    return caja if visto[0] else None
+
+
+def _en_recuadro(geom, bbox) -> bool:
+    """¿La geometría toca el recuadro [oeste, sur, este, norte]?"""
+    caja = _bbox_geom(geom)
+    if not caja:
+        return False
+    return not (caja[2] < bbox[0] or caja[0] > bbox[2] or caja[3] < bbox[1] or caja[1] > bbox[3])
+
+
+def _dist_geom_km(lat: float, lon: float, geom) -> float | None:
+    """Distancia en km del punto a la geometría. Aproximación declarada."""
+    if not geom:
+        return None
+    tipo = geom.get("type")
+    coords = geom.get("coordinates")
+    if tipo == "Point" and coords:
+        return haversine(lat, lon, coords[1], coords[0])
+    if tipo == "MultiPoint":
+        return min((haversine(lat, lon, p[1], p[0]) for p in coords or []), default=None)
+    if tipo == "LineString":
+        return distancia_a_linea(lat, lon, coords)
+    if tipo == "MultiLineString":
+        return min((distancia_a_linea(lat, lon, tramo) for tramo in coords or []), default=None)
+    if tipo in ("Polygon", "MultiPolygon"):
+        for anillo in anillos(geom):
+            if punto_en_poligono(lat, lon, anillo):
+                return 0.0
+        # fuera: distancia al vértice más cercano del contorno (no al borde exacto)
+        return min((haversine(lat, lon, p[1], p[0])
+                    for anillo in anillos(geom) for p in anillo), default=None)
+    return None
+
+
+def _as_num(v) -> float | None:
+    if isinstance(v, bool) or v is None:
+        return None
+    if isinstance(v, (int, float)):
+        return float(v)
+    s = str(v).strip().replace(" ", "")
+    if not s:
+        return None
+    for intento in (s, s.replace(".", "").replace(",", "."), s.replace(",", ".")):
+        try:
+            return float(intento)
+        except ValueError:
+            continue
+    return None
+
+
+def _cumple(valor, cond) -> bool:
+    """Compara un valor de la capa con una condición de filtro.
+
+    Acepta `"Burgos"` (texto, sin acentos ni mayúsculas), `1270` (número) y
+    `">500"`, `"<20"`, `"!=null"` para los campos numéricos. Las listas son un OR.
+    """
+    if isinstance(cond, (list, tuple)):
+        return any(_cumple(valor, c) for c in cond)
+    if cond is None:
+        return valor is None
+    if valor is None:
+        return False
+    if isinstance(cond, bool):
+        return bool(valor) is cond
+    if isinstance(cond, (int, float)):
+        n = _as_num(valor)
+        return n is not None and n == float(cond)
+    s = str(cond).strip()
+    m = re.match(r"^(>=|<=|!=|>|<|=)?\s*(-?\d+(?:[.,]\d+)?)$", s)
+    if m:
+        op = m.group(1) or "="
+        objetivo = _as_num(m.group(2))
+        n = _as_num(valor)
+        if n is not None and objetivo is not None:
+            if op == ">":
+                return n > objetivo
+            if op == "<":
+                return n < objetivo
+            if op == ">=":
+                return n >= objetivo
+            if op == "<=":
+                return n <= objetivo
+            if op == "!=":
+                return n != objetivo
+            return n == objetivo
+    return _norm(valor) == _norm(s)
+
+
+def _pasa(props: dict, filtros: dict) -> bool:
+    return all(_cumple(props.get(k), v) for k, v in (filtros or {}).items())
+
+
+def _modulo(nombre: str):
+    """Carga un módulo hermano de scripts/ (stdlib, sin dependencias)."""
+    ruta = str(Path(__file__).resolve().parent)
+    if ruta not in sys.path:
+        sys.path.insert(0, ruta)
+    return __import__(nombre)
+
+
+def _tablas_geo():
+    """Provincias y comunidades del INE, de normaliza.py: no se duplican aquí."""
+    try:
+        m = _modulo("normaliza")
+        return m.PROVINCIAS, m.CCAA
+    except Exception:                       # noqa: BLE001 — el MCP no muere por esto
+        return {}, {}
+
+
+def _alias_de(nombre, codigo=None) -> set:
+    """Formas con las que una capa puede escribir esa provincia: nombre, sin
+    artículo, sin la parte de después de la barra y el código INE."""
+    formas = {nombre, str(nombre or "").split("/")[0]}
+    sin_articulo = re.sub(r"^(a|la|el|las|los)\s+", "", _norm(nombre))
+    formas.add(sin_articulo)
+    if codigo:
+        formas.add(str(codigo))
+        if str(codigo).isdigit():
+            formas.add(str(int(codigo)))
+    return {_norm(f) for f in formas if _norm(f)}
+
+
+def _filtro_zona(zona: str) -> tuple[str, set, str]:
+    """«Galicia» → las cuatro provincias; «Toledo» → Toledo. Devuelve
+    (campo, alias, etiqueta legible). Si no se reconoce, se compara tal cual
+    contra el valor de la capa, que es lo que el usuario ha escrito.
+    """
+    z = _norm(zona)
+    provincias, ccaas = _tablas_geo()
+    for cod, (nombre, _nuts) in provincias.items():
+        alias = _alias_de(nombre, cod)
+        if z in alias:
+            return "provincia", alias, nombre
+    for cod, (nombre, nuts2) in ccaas.items():
+        alias = _alias_de(nombre, cod)
+        if z in alias or (len(z) >= 4 and (z in _norm(nombre) or _norm(nombre) in z)):
+            valores, nombres = set(), []
+            for pcod, (pnom, pn3) in provincias.items():
+                if pn3.startswith(nuts2):
+                    valores |= _alias_de(pnom, pcod)
+                    nombres.append(pnom)
+            if valores:
+                return "provincia", valores, f"{nombre} ({', '.join(nombres)})"
+    return "provincia", {z}, str(zona)
+
+
+_CAMPOS_ZONA = ("provincia", "provincia_nombre", "ccaa", "comunidad", "comunidad_autonoma")
+
+
+def _campo_zona(props: dict) -> str | None:
+    for k in _CAMPOS_ZONA:
+        if k in props:
+            return k
+    return None
+
+
+_CACHE_CAMPOS: dict[str, dict] = {}
+
+
+def _campos_de(rel: str, muestra: int = 30) -> dict:
+    """Campo → tipo, mirando los primeros `muestra` objetos (los ficheros son
+    homogéneos al principio; se declara que es una muestra)."""
+    if rel in _CACHE_CAMPOS:
+        return _CACHE_CAMPOS[rel]
+    tipos: dict[str, set] = {}
+    n = 0
+    for f in _objetos_de(rel, tope=muestra):
+        n += 1
+        for k, v in (f.get("properties") or {}).items():
+            tipos.setdefault(k, set()).add(_tipo_valor(v))
+    campos = {}
+    for k, t in tipos.items():
+        limpio = {x for x in t if x != "nulo"}
+        campos[k] = next(iter(limpio)) if len(limpio) == 1 else ("nulo" if not limpio else "|".join(sorted(limpio)))
+    _CACHE_CAMPOS[rel] = campos
+    return campos
+
+
+def _capas_visor() -> list[dict]:
+    """Las capas que existen de verdad, leídas del propio visor.
+
+    `CAPAS` en index.html es la lista de lo que se pinta y de dónde sale cada
+    fichero; el catálogo pone el recuento de objetos y la procedencia. Se cruzan
+    por id y así no hay dos listas que se puedan desincronizar.
+    """
+    if "__capas__" in _cache:
+        return _cache["__capas__"]
+    html = (RAIZ / "index.html").read_text(encoding="utf-8")
+    ini = html.index("const CAPAS = [")
+    bloque = html[ini:html.index("\n];", ini)]
+    marcas = [(m.start(), m.group(1))
+              for m in re.finditer(r'\{ id:\s*"([a-z0-9\-_]+)"', bloque)]
+    cat = catalogo()["capas"]
+    capas = []
+    for i, (pos, cid) in enumerate(marcas):
+        trozo = bloque[pos: marcas[i + 1][0] if i + 1 < len(marcas) else len(bloque)]
+        c = {"id": cid, "grupo": None, "etiqueta": None, "fichero": None, "tipo": None}
+        for campo in ("grupo", "label", "fichero", "tipo"):
+            m = re.search(campo + r':\s*"([^"]+)"', trozo[:900])
+            if m:
+                c["etiqueta" if campo == "label" else campo] = m.group(1)
+        fichero = c.get("fichero") or ""
+        c["rel"] = fichero[len("datos/"):] if fichero.startswith("datos/") else None
+        meta = cat.get(cid) or {}
+        for clave, campo_cat in (("objetos", "features"), ("organismo", "organismo"),
+                                 ("caducado", "caducado"), ("fecha_dato", "fecha_dato"),
+                                 ("titulo", "titulo")):
+            c[clave] = meta.get(campo_cat)
+        capas.append(c)
+    _cache["__capas__"] = capas
+    return capas
+
+
+def _capa_por_id(cid: str) -> dict:
+    """Busca la capa por id exacto y, si no, por id/etiqueta/título contenido."""
+    capas = _capas_visor()
+    cid = (cid or "").strip()
+    for c in capas:
+        if c["id"] == cid:
+            return c
+    q = _norm(cid)
+    if not q:
+        raise FaltaFichero("falta el id de la capa — pide es.capa.lista para ver los ids")
+    exactas = [c for c in capas if _norm(c["id"]) == q]
+    if len(exactas) == 1:
+        return exactas[0]
+    cand = [c for c in capas
+            if q in _norm(c["id"]) or q in _norm(c["etiqueta"]) or q in _norm(c.get("titulo") or "")]
+    if len(cand) == 1:
+        return cand[0]
+    if not cand:
+        raise FaltaFichero(f"capa desconocida: {cid} — usa es.capa.lista para ver los ids")
+    nombres = ", ".join(f"{c['id']} ({c['etiqueta']})" for c in cand[:8])
+    raise FaltaFichero(f"«{cid}» encaja en {len(cand)} capas: {nombres} — elige una")
+
+
+def _rel(c: dict) -> str:
+    if not c.get("rel"):
+        raise FaltaFichero(f"la capa {c['id']} no declara fichero en el visor")
+    return c["rel"]
+
+
+def t_capa_lista(args: dict) -> dict:
+    t0 = time.time()
+    capas = _capas_visor()
+    filtro = _norm(args.get("filtro") or "")
+    grupo = _norm(args.get("grupo") or "")
+    devueltas = []
+    for c in capas:
+        texto = _norm(" ".join(str(c.get(k) or "") for k in
+                               ("id", "etiqueta", "titulo", "grupo", "organismo")))
+        if filtro and filtro not in texto:
+            continue
+        if grupo and grupo != _norm(c.get("grupo")):
+            continue
+        devueltas.append(c)
+    limite = max(1, min(int(args.get("limit") or 25), len(capas)))
+    con_campos = args.get("campos") is not False
+    filas = []
+    for c in devueltas[:limite]:
+        fila = {"id": c["id"], "grupo": c.get("grupo"), "etiqueta": c.get("etiqueta"),
+                "fichero": c.get("rel"), "objetos": c.get("objetos"),
+                "organismo": c.get("organismo"), "caducado": c.get("caducado"),
+                "fecha_dato": c.get("fecha_dato")}
+        if con_campos and c.get("rel"):
+            try:
+                fila["campos"] = _campos_de(c["rel"])
+            except Exception as exc:        # noqa: BLE001 — una capa rota no tumba el listado
+                fila["campos"] = None
+                fila["aviso"] = f"no se pudo leer: {exc}"
+        filas.append(fila)
+    grupos: dict[str, int] = {}
+    for c in capas:
+        g = c.get("grupo") or "sin grupo"
+        grupos[g] = grupos.get(g, 0) + 1
+    datos = {"totalCapas": len(capas), "coincidencias": len(devueltas),
+             "devueltas": len(filas), "grupos": grupos, "capas": filas,
+             "nota": "campos = los del primer objeto leído; el tipo es el del JSON, no el del dato"}
+    lineas = []
+    for f in filas:
+        campos = ", ".join(sorted((f.get("campos") or {}))[:14])
+        lineas.append(
+            f"{f['id']} · {f.get('grupo')} · {f.get('etiqueta')} · "
+            f"{f.get('objetos') if f.get('objetos') is not None else '?'} objetos · "
+            f"datos/{f.get('fichero')}"
+            + (f" · campos: {campos}" if campos else "")
+            + (" · CADUCADA" if f.get("caducado") else "")
+        )
+    texto = (f"{len(capas)} capas en el visor ({len(grupos)} grupos). "
+             + (f"Con «{args.get('filtro')}»: {len(devueltas)}. " if args.get("filtro") else "")
+             + f"Se listan {len(filas)}:\n" + "\n".join(lineas))
+    fuentes = [f["id"] for f in filas[:4]]
+    return responder("es.capa.lista", texto, datos, fuentes, [f["id"] for f in filas[:12]], t0)
+
+
+def t_capa_esquema(args: dict) -> dict:
+    t0 = time.time()
+    c = _capa_por_id(args.get("id") or "")
+    rel = _rel(c)
+    muestra = max(1, min(int(args.get("muestra") or 5000), 200000))
+    cuenta: dict[str, dict] = {}
+    n = 0
+    tope_tiempo = time.time() + 20
+    tipos_geom: dict[str, int] = {}
+    for f in _objetos_de(rel):
+        n += 1
+        props = f.get("properties") or {}
+        for k, v in props.items():
+            d = cuenta.setdefault(k, {"con_dato": 0, "tipos": set(), "ejemplo": None})
+            if v not in (None, ""):
+                d["con_dato"] += 1
+                if d["ejemplo"] is None and not isinstance(v, (dict, list)):
+                    d["ejemplo"] = str(v)[:60]
+            d["tipos"].add(_tipo_valor(v))
+        g = (f.get("geometry") or {}).get("type")
+        tipos_geom[g] = tipos_geom.get(g, 0) + 1
+        if n >= muestra or time.time() > tope_tiempo:
+            break
+    campos = []
+    for k, d in sorted(cuenta.items()):
+        limpio = {x for x in d["tipos"] if x != "nulo"}
+        campos.append({
+            "campo": k,
+            "tipo": next(iter(limpio)) if len(limpio) == 1 else ("nulo" if not limpio else "|".join(sorted(limpio))),
+            "con_dato": d["con_dato"], "nulos": n - d["con_dato"],
+            "cobertura": round(100 * d["con_dato"] / n, 1) if n else None,
+            "ejemplo": d["ejemplo"],
+        })
+    datos = {"id": c["id"], "etiqueta": c.get("etiqueta"), "fichero": rel,
+             "objetos_leidos": n, "objetos_catalogo": c.get("objetos"),
+             "geometrias": tipos_geom, "campos": campos,
+             "nota": f"tipos y cobertura sobre {n} objetos"
+                     + (" (muestra: el fichero sigue)" if c.get("objetos") and n < c["objetos"] else "")}
+    texto = (f"Capa {c['id']} — {c.get('etiqueta')}: {n} objetos leídos"
+             + (f" de {c['objetos']}" if c.get("objetos") else "")
+             + f", geometrías {', '.join(f'{k}×{v}' for k, v in tipos_geom.items())}. "
+             f"{len(campos)} campos: "
+             + "; ".join(f"{x['campo']} ({x['tipo']}, {x['cobertura']}% con dato)" for x in campos))
+    return responder("es.capa.esquema", texto, datos, [c["id"]], [c["id"]], t0)
+
+
+def t_capa_consulta(args: dict) -> dict:
+    t0 = time.time()
+    c = _capa_por_id(args.get("id") or "")
+    rel = _rel(c)
+    bbox = args.get("bbox")
+    if bbox is not None and (not isinstance(bbox, (list, tuple)) or len(bbox) != 4):
+        return error("es.capa.consulta",
+                     "bbox debe ser [oeste, sur, este, norte] en grados",
+                     "ejemplo: [-3.9, 41.5, -3.5, 41.8]")
+    filtros = args.get("filtros") or {}
+    limite = max(1, min(int(args.get("limite") or 20), 500))
+    propiedades = args.get("propiedades") is not False
+    campos_pedidos = args.get("campos") or []
+    n_total = n = 0
+    parcial = False
+    objetos = []
+    caja_tiempo = time.time() + 25
+    for f in _objetos_de(rel):
+        n_total += 1
+        props = f.get("properties") or {}
+        if not _pasa(props, filtros):
+            continue
+        if bbox and not _en_recuadro(f.get("geometry"), bbox):
+            continue
+        n += 1
+        if len(objetos) < limite:
+            item = {}
+            if propiedades:
+                claves = campos_pedidos or list(props.keys())
+                for k in claves:
+                    if k in props and not isinstance(props[k], (dict, list)):
+                        item[k] = props[k]
+            caja = _bbox_geom(f.get("geometry"))
+            if caja:
+                item["_lon"] = round((caja[0] + caja[2]) / 2, 5)
+                item["_lat"] = round((caja[1] + caja[3]) / 2, 5)
+            objetos.append(item)
+        if time.time() > caja_tiempo:
+            parcial = True
+            break
+    datos = {"id": c["id"], "etiqueta": c.get("etiqueta"), "fichero": rel,
+             "objetos_capa": c.get("objetos"), "leidos": n_total, "coincidencias": n,
+             "devueltos": len(objetos), "filtros": filtros, "bbox": bbox,
+             "objetos": objetos, "parcial": parcial,
+             "nota": "recorrido completo del fichero" if not parcial
+                     else "se cortó a los 25 s: el recuento es parcial",
+             }
+    campos = ", ".join(sorted(_campos_de(rel))) if n == 0 else ""
+    texto = (f"{c['id']} — {c.get('etiqueta')}: {n} objetos cumplen"
+             + (f" {filtros}" if filtros else "")
+             + (f" dentro de {bbox}" if bbox else "")
+             + (f" (de {n_total} leídos)" if not parcial else f" (recuento parcial: {n_total} leídos)")
+             + f". Se devuelven {len(objetos)}."
+             + (f" Campos disponibles: {campos}." if campos else "")
+             + (" ¡Ojo: ninguna coincidencia con esos filtros!" if n == 0 else ""))
+    return responder("es.capa.consulta", texto, datos, [c["id"]], [c["id"]], t0)
+
+
+def t_capa_agregado(args: dict) -> dict:
+    t0 = time.time()
+    c = _capa_por_id(args.get("id") or "")
+    rel = _rel(c)
+    campo = (args.get("campo") or "").strip()
+    agrupar = (args.get("agrupar_por") or "").strip()
+    op = _norm(args.get("operacion") or ("cuenta" if not campo else "suma"))
+    op = {"cuenta": "cuenta", "contar": "cuenta", "numero": "cuenta", "n": "cuenta",
+          "suma": "suma", "sum": "suma", "total": "suma",
+          "media": "media", "promedio": "media", "mean": "media", "avg": "media",
+          "min": "min", "minimo": "min", "max": "max", "maximo": "max"}.get(op, op)
+    if op not in ("cuenta", "suma", "media", "min", "max"):
+        return error("es.capa.agregado", f"operación desconocida: {args.get('operacion')}",
+                     "usa cuenta, suma, media, min o max")
+    zona = (args.get("zona") or "").strip()
+    bbox = args.get("bbox")
+    filtros = args.get("filtros") or {}
+    limite = max(1, min(int(args.get("limite") or 25), 200))
+    alias_zona, etiqueta_zona = None, None
+    if zona:
+        _campo, alias_zona, etiqueta_zona = _filtro_zona(zona)
+    n_total = n = 0
+    cobertura = 0
+    suma = 0.0
+    minimo = None
+    maximo = None
+    grupos: dict[str, int] = {}
+    distintos: dict[str, int] = {}
+    parcial = False
+    caja_tiempo = time.time() + 25
+    for f in _objetos_de(rel):
+        n_total += 1
+        props = f.get("properties") or {}
+        kz = _campo_zona(props) if alias_zona else None
+        if alias_zona:
+            kv = _norm(props.get(kz)) if kz else ""
+            if kv:
+                distintos[kv] = distintos.get(kv, 0) + 1
+            if not kv or kv not in alias_zona:
+                continue
+        if not _pasa(props, filtros):
+            continue
+        if bbox and not _en_recuadro(f.get("geometry"), bbox):
+            continue
+        n += 1
+        if agrupar:
+            v = props.get(agrupar)
+            clave = str(v) if v not in (None, "") else "(sin dato)"
+            if clave in grupos or len(grupos) < 3000:
+                grupos[clave] = grupos.get(clave, 0) + 1
+        if campo:
+            x = _as_num(props.get(campo))
+            if x is not None:
+                cobertura += 1
+                suma += x
+                minimo = x if minimo is None else min(minimo, x)
+                maximo = x if maximo is None else max(maximo, x)
+        if time.time() > caja_tiempo:
+            parcial = True
+            break
+    valor = None
+    if op == "cuenta":
+        valor = n
+    elif cobertura:
+        if op == "suma":
+            valor = round(suma, 2)
+        elif op == "media":
+            valor = round(suma / cobertura, 2)
+        elif op == "min":
+            valor = minimo
+        elif op == "max":
+            valor = maximo
+    orden = sorted(grupos.items(), key=lambda kv: -kv[1])
+    datos = {
+        "id": c["id"], "etiqueta": c.get("etiqueta"), "fichero": rel,
+        "operacion": op, "campo": campo or None, "agrupar_por": agrupar or None,
+        "valor": valor, "objetos_capa": c.get("objetos"), "leidos": n_total,
+        "coincidencias": n, "cobertura": cobertura if campo else None,
+        "grupos": [{"valor": k, "n": v} for k, v in orden[:limite]],
+        "grupos_total": len(grupos),
+        "zona": etiqueta_zona, "filtros": filtros, "bbox": bbox,
+        "parcial": parcial,
+        "nota": None if not parcial else "se cortó a los 25 s: agregado parcial",
+    }
+    if zona and n == 0:
+        comunes = sorted(distintos.items(), key=lambda kv: -kv[1])[:15]
+        datos["valores_disponibles"] = [k for k, _ in comunes]
+    lineas = [f"{c['id']} — {c.get('etiqueta')}: "]
+    if op == "cuenta":
+        lineas.append(f"{n} objetos" + (f" con {etiqueta_zona}" if etiqueta_zona else "")
+                      + (f" y filtros {filtros}" if filtros else "")
+                      + (f" (de {n_total} en la capa)" if not parcial else " (parcial)"))
+    else:
+        if valor is None:
+            lineas.append(f"sin valores numéricos en «{campo}» para {n} objetos"
+                          + (f" con {etiqueta_zona}" if etiqueta_zona else ""))
+        else:
+            lineas.append(f"{op} de «{campo}» = {valor}"
+                          + (f" sobre {n} objetos" if n else "")
+                          + (f" con {etiqueta_zona}" if etiqueta_zona else "")
+                          + f" (con dato en {cobertura} de {n})")
+    if orden:
+        lineas.append("por " + agrupar + ": "
+                      + ", ".join(f"{k} {v}" for k, v in orden[:12])
+                      + (f" … ({len(orden)} valores)" if len(orden) > 12 else ""))
+    if zona and n == 0 and datos.get("valores_disponibles"):
+        lineas.append("Valores que sí existen en la capa: "
+                      + ", ".join(datos["valores_disponibles"]))
+    return responder("es.capa.agregado", " ".join(lineas), datos, [c["id"]], [c["id"]], t0)
+
+
+def t_capa_cerca(args: dict) -> dict:
+    t0 = time.time()
+    c = _capa_por_id(args.get("id") or "")
+    rel = _rel(c)
+    lat = float(args["lat"])
+    lon = float(args["lon"])
+    radio = float(args.get("radio_km") or 25)
+    filtros = args.get("filtros") or {}
+    limite = max(1, min(int(args.get("limite") or 10), 200))
+    nombre_campo = args.get("campo_nombre") or None
+    n = 0
+    cerca = []
+    parcial = False
+    caja_tiempo = time.time() + 25
+    for f in _objetos_de(rel):
+        props = f.get("properties") or {}
+        if not _pasa(props, filtros):
+            continue
+        caja = _bbox_geom(f.get("geometry"))
+        if caja and (caja[1] - lat) * 111 > radio * 1.5 and (caja[3] - lat) * 111 > radio * 1.5:
+            continue
+        if caja and (lat - caja[3]) * 111 > radio * 1.5 and (lat - caja[1]) * 111 > radio * 1.5:
+            continue
+        d = _dist_geom_km(lat, lon, f.get("geometry"))
+        if d is None or d > radio:
+            continue
+        n += 1
+        if len(cerca) < limite:
+            nombre = props.get(nombre_campo) if nombre_campo else None
+            if not nombre:
+                for k in ("nombre", "name", "titulo", "id"):
+                    if props.get(k):
+                        nombre = props[k]
+                        break
+            item = {"nombre": nombre, "distancia_km": round(d, 2)}
+            for k in ("municipio", "provincia", "categoria", "tipo", "fecha", "hectareas"):
+                if props.get(k) not in (None, ""):
+                    item[k] = props[k]
+            cerca.append(item)
+        if time.time() > caja_tiempo:
+            parcial = True
+            break
+    cerca.sort(key=lambda x: x["distancia_km"])
+    datos = {"id": c["id"], "etiqueta": c.get("etiqueta"), "fichero": rel,
+             "punto": {"lat": lat, "lon": lon}, "radio_km": radio,
+             "encontrados": n, "masCercanos": cerca, "parcial": parcial,
+             "nota": "distancias haversine; en polígonos, al vértice más cercano del contorno"}
+    texto = (f"{n} objetos de {c['id']} ({c.get('etiqueta')}) a menos de {radio:g} km de "
+             f"({lat}, {lon})"
+             + (f" con {filtros}" if filtros else "")
+             + (f". El más cercano: {cerca[0]['nombre']} a {cerca[0]['distancia_km']} km"
+                if cerca else ". Ninguno")
+             + (". Recuento parcial (cortado a 25 s)" if parcial else ""))
+    return responder("es.capa.cerca", texto, datos, [c["id"]], [c["id"]], t0)
+
+
+_VACIAS = {"cuantos", "cuantas", "cuanto", "cuanta", "numero", "total", "hay", "donde",
+           "cuales", "cual", "provincia", "provincias", "municipio", "municipios", "puntos",
+           "punto", "datos", "capa", "capas", "espana", "lista", "dime", "sabes", "tienes",
+           "existen", "esta", "estan", "sobre", "entre", "sitios", "sitio", "parque", "parques"}
+
+
+def _capas_que_encajan(pregunta: str) -> list[dict]:
+    """Capas cuyo id/etiqueta/título aparece en la pregunta. Es lo que permite
+    contestar «sí, eso se puede» en vez de «no tengo datos» cuando la capa existe
+    pero no tiene herramienta propia.
+
+    Una palabra que sale en más de cuatro capas («ciudad», «espacios») no
+    identifica nada y se descarta: adivinar ahí es peor que preguntar.
+    """
+    palabras = {p for p in _norm(pregunta).split() if len(p) >= 5} - _VACIAS
+    if not palabras:
+        return []
+    claves_de = {}
+    for c in _capas_visor():
+        claves_de[c["id"]] = (set(_norm(c["id"]).split()) | set(_norm(c["etiqueta"]).split())
+                              | set(_norm(c.get("titulo") or "").split())) - _VACIAS
+    cuenta: dict[str, int] = {}
+    for claves in claves_de.values():
+        for p in claves & palabras:
+            cuenta[p] = cuenta.get(p, 0) + 1
+    buenas = {p for p, n in cuenta.items() if n <= 4}
+    return [c for c in _capas_visor() if claves_de[c["id"]] & buenas]
+
+
+def _herramienta_para_pregunta(pregunta: str) -> str:
+    """Verbo → herramienta. «cuántos» es agregado; «dónde/cerca» es cerca; el
+    resto, consulta. Es la misma decisión que antes se dejaba al modelo y que le
+    hacía inventar: aquí el verbo existe o no existe, sin interpretación."""
+    q = _norm(pregunta)
+    if re.search(r"\b(cuantos|cuantas|cuanto|cuanta|numero|cifra|total|suma|cuenta)\b", q):
+        return "es.capa.agregado"
+    if re.search(r"\b(cerca|cercano|cercana|proximo|proxima|alrededor|radio|km)\b", q):
+        return "es.capa.cerca"
+    return "es.capa.consulta"
+
+
+# --------------------------------------------------------------------------
 # Registro de herramientas (lo único que el modelo lee)
 # --------------------------------------------------------------------------
 
@@ -1141,7 +1865,8 @@ INTENCIONES = [
      "es.clima.avisos", "avisos meteorológicos y clima observado"),
     (("sismo", "terremoto", "ign"),
      "es.red.cerca", "sismos y red de transporte cerca de un punto"),
-    (("municipio", "pueblo", "alcalde", "poblacion", "población"),
+    (("municipio", "pueblo", "alcalde", "poblacion", "población", "habitantes", "habitant",
+      "padron", "padrón", "empadronad"),
      "es.geo.municipio", "población y datos del municipio"),
     (("planta", "central", "instalacion", "instalación"),
      "es.plantas.buscar", "ficha de una planta de generación"),
@@ -1154,7 +1879,9 @@ def t_puedo_responder(args: dict) -> dict:
     """Responde si la federación puede contestar una pregunta y con qué herramienta.
 
     Es el `check_answerable` del patrón: mejor decir «esto no lo tengo» que
-    devolver una cifra calculada por el modelo con dos capas distintas.
+    devolver una cifra calculada por el modelo con dos capas distintas. Desde que
+    existen las herramientas es.capa.*, «no lo tengo» solo puede significar que la
+    capa no está: si la capa existe, aquí se dice con qué herramienta y con qué id.
     """
     t0 = time.time()
     pregunta = (args.get("pregunta") or "").strip()
@@ -1162,12 +1889,43 @@ def t_puedo_responder(args: dict) -> dict:
         return error("es.puedo_responder", "falta la pregunta",
                      "pasa el texto de la pregunta en 'pregunta'")
     q = pregunta.lower()
+    capas = _capas_que_encajan(pregunta)
     encaja = [(tool, donde) for temas, tool, donde in INTENCIONES
               if any(t in q for t in temas)]
+    # «provincia» o «municipio» aparecen en casi cualquier pregunta y no dicen de
+    # qué va: una intención solo manda si la palabra que la dispara es del dominio.
+    GENERICAS = {"provincia", "provincias", "por provincia", "municipio", "pueblo",
+                 "poblacion", "población", "ahora", "ign", "parque"}
+    fuertes = [tool for temas, tool, _ in INTENCIONES
+               if any(t in q and t not in GENERICAS for t in temas)]
+    capas_primero = bool(capas) and not fuertes
+    if capas:
+        tool = _herramienta_para_pregunta(pregunta)
+        donde = {"es.capa.agregado": "cuenta, suma o media sobre esa capa (id + zona: provincia o comunidad)",
+                 "es.capa.cerca": "objetos de esa capa alrededor de un punto (id + lat + lon + radio_km)",
+                 }.get(tool, "objetos de esa capa en un recuadro o con filtros por campo (id + bbox/filtros)")
+        elegidas = ", ".join(f"{c['id']} ({c['etiqueta']})" for c in capas[:4])
+        linea_capa = (f"{tool} — sobre la capa {elegidas}"
+                      + (f" y {len(capas) - 4} más" if len(capas) > 4 else "")
+                      + f": {donde}")
+        if capas_primero:
+            vistas = [tool] + [t for t, _ in encaja if t != tool]
+            lineas = [linea_capa] + [f"{t} — {d}" for t, d in encaja if t != tool]
+        else:
+            vistas = [t for t, _ in encaja] + [tool]
+            lineas = [f"{t} — {d}" for t, d in encaja] + [linea_capa]
+        texto = (f"Sí, «{pregunta}» se puede responder con: " + "; ".join(lineas)
+                 + f". El catálogo tiene {len(_capas_visor())} capas: si el id no está "
+                   f"claro, es.capa.lista lo da con sus campos.")
+        return responder("es.puedo_responder", texto,
+                         {"answerable": True, "pregunta": pregunta, "herramientas": vistas,
+                          "capas": [c["id"] for c in capas[:8]]},
+                         [capas[0]["id"]], vistas, t0)
     if not encaja:
-        texto = (f"No puedo responder «{pregunta}» con la federación: no hay herramienta ni capa "
-                 f"para ese concepto. Lo que sí hay: "
-                 + "; ".join(sorted({d for _, d in INTENCIONES})) + ".")
+        texto = (f"No puedo responder «{pregunta}» con la federación: ni hay herramienta temática "
+                 f"para ese concepto ni la pregunta nombra ninguna capa del catálogo. Lo que hay: "
+                 + "; ".join(sorted({d for _, _, d in INTENCIONES}))
+                 + f"; y las {len(_capas_visor())} capas del visor por es.capa.lista.")
         return responder("es.puedo_responder",
                          texto,
                          {"answerable": False, "pregunta": pregunta, "herramientas": []},
@@ -1395,6 +2153,109 @@ HERRAMIENTAS = [
             },
         },
         "ejemplo": {"nombre": "Zamora"},
+    },
+    # ---- Capas genéricas: cualquier capa del visor, no solo las 14 cocinadas ----
+    {
+        "name": "es.capa.lista",
+        "fn": t_capa_lista,
+        "description": "Lista las capas del visor (104) con su id, grupo, etiqueta, fichero, número de objetos y "
+                       "campos. Es el punto de entrada cuando no se sabe cómo se llama una capa: «cementerios», "
+                       "«incendios», «patrimonio», «centros de salud»... Filtra por texto con `filtro`.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "filtro": {"type": "string", "description": "Texto libre: 'cementerio', 'incendio', 'patrimonio'..."},
+                "grupo": {"type": "string", "description": "Grupo del visor: 'Ciudad', 'Riesgo', 'Agua'..."},
+                "limit": {"type": "number", "description": "Cuántas capas devolver (por defecto 25)"},
+                "campos": {"type": "boolean", "description": "Incluir los campos de cada capa (por defecto sí)"},
+            },
+        },
+        "ejemplo": {"filtro": "cementerios"},
+    },
+    {
+        "name": "es.capa.esquema",
+        "fn": t_capa_esquema,
+        "description": "Esquema de una capa: qué campos tiene, de qué tipo y en qué porcentaje de objetos vienen "
+                       "con dato, con un ejemplo. Se pide antes de filtrar o agrupar, para no inventar el nombre "
+                       "de un campo.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "id": {"type": "string", "description": "Id de la capa (de es.capa.lista), ej. 'incendios-effis'"},
+                "muestra": {"type": "number", "description": "Objetos a inspeccionar (por defecto 5000)"},
+            },
+            "required": ["id"],
+        },
+        "ejemplo": {"id": "ciudad-cementerios"},
+    },
+    {
+        "name": "es.capa.consulta",
+        "fn": t_capa_consulta,
+        "description": "Objetos de una capa que cumplen filtros por campo y/o caen en un recuadro geográfico "
+                       "[oeste, sur, este, norte]. Devuelve el recuento total y una muestra con sus propiedades y "
+                       "coordenadas. Para «qué hay en esta zona» o «enséñame los de tipo X».",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "id": {"type": "string", "description": "Id de la capa"},
+                "bbox": {"type": "array", "items": {"type": "number"},
+                         "description": "[oeste, sur, este, norte] en grados WGS84"},
+                "filtros": {"type": "object",
+                            "description": "Filtros por campo: {\"provincia\":\"Burgos\"} o {\"hectareas\":\">500\"}"},
+                "limite": {"type": "number", "description": "Objetos a devolver (por defecto 20, máx 500)"},
+                "campos": {"type": "array", "items": {"type": "string"},
+                           "description": "Solo estas propiedades (vacío = todas)"},
+                "propiedades": {"type": "boolean", "description": "false = solo coordenadas"},
+            },
+            "required": ["id"],
+        },
+        "ejemplo": {"id": "ciudad-cementerios", "bbox": [-3.9, 41.5, -3.5, 41.8], "limite": 3},
+    },
+    {
+        "name": "es.capa.agregado",
+        "fn": t_capa_agregado,
+        "description": "CUENTA, suma, media, mínimo o máximo sobre una capa entera, con filtro por zona (provincia "
+                       "o comunidad autónoma), por campo o por recuadro, y opcionalmente agrupado por otro campo. "
+                       "Es la herramienta de «¿cuántos X hay en Y?»: la cifra la calcula esto, nunca el modelo.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "id": {"type": "string", "description": "Id de la capa"},
+                "operacion": {"type": "string",
+                              "enum": ["cuenta", "suma", "media", "min", "max"],
+                              "description": "cuenta (por defecto si no hay campo), suma, media, min, max"},
+                "campo": {"type": "string", "description": "Campo numérico para suma/media/min/max"},
+                "zona": {"type": "string",
+                         "description": "Provincia ('Burgos') o comunidad ('Galicia'): se resuelve a sus provincias"},
+                "filtros": {"type": "object", "description": "Filtros extra por campo, admite '>500'"},
+                "bbox": {"type": "array", "items": {"type": "number"},
+                         "description": "[oeste, sur, este, norte] en grados WGS84"},
+                "agrupar_por": {"type": "string", "description": "Campo por el que desglosar el resultado"},
+                "limite": {"type": "number", "description": "Grupos a devolver (por defecto 25)"},
+            },
+            "required": ["id"],
+        },
+        "ejemplo": {"id": "ciudad-cementerios", "zona": "Burgos"},
+    },
+    {
+        "name": "es.capa.cerca",
+        "fn": t_capa_cerca,
+        "description": "Objetos de una capa a menos de X km de un punto, ordenados por distancia, con nombre, "
+                       "municipio y provincia. Es «¿qué Y hay cerca de aquí?» para cualquier capa: cementerios, "
+                       "incendios, patrimonio, espacios protegidos...",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "id": {"type": "string", "description": "Id de la capa"},
+                "lat": {"type": "number", "description": "Latitud WGS84"},
+                "lon": {"type": "number", "description": "Longitud WGS84"},
+                "radio_km": {"type": "number", "description": "Radio en km (por defecto 25)"},
+                "filtros": {"type": "object", "description": "Filtros extra por campo"},
+                "limite": {"type": "number", "description": "Cuántos devolver (por defecto 10)"},
+            },
+            "required": ["id", "lat", "lon"],
+        },
+        "ejemplo": {"id": "ciudad-cementerios", "lat": 42.3439, "lon": -3.6969, "radio_km": 15},
     },
 ]
 
