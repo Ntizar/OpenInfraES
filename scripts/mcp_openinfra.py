@@ -1551,7 +1551,8 @@ def t_capa_esquema(args: dict) -> dict:
         extra = dic_campos.get(k) or {}
         if extra.get("etiqueta") and extra["etiqueta"] != k:
             fila["etiqueta"] = extra["etiqueta"]
-        for clave in ("unidad", "nota", "valores", "interno", "min", "max", "cardinalidad"):
+        for clave in ("unidad", "nota", "valores", "valores_es", "interno", "min", "max",
+                      "cardinalidad"):
             if extra.get(clave) is not None:
                 fila[clave] = extra[clave]
         campos.append(fila)
@@ -1577,7 +1578,9 @@ def t_capa_esquema(args: dict) -> dict:
         tipo = x["tipo"] + (f" {x['unidad']}" if x.get("unidad") else "")
         partes.append(f"({tipo}, {x['cobertura']}% con dato)")
         if x.get("valores") and len(x["valores"]) <= 6:
-            partes.append("valores: " + ", ".join(map(str, x["valores"])))
+            _es = x.get("valores_es") or {}
+            partes.append("valores: " + ", ".join(
+                f"{v} → {_es[str(v)]}" if str(v) in _es else str(v) for v in x["valores"]))
         return " ".join(partes)
 
     texto = (f"Capa {c['id']} — {c.get('etiqueta')}: {n} objetos leídos"

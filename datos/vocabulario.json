@@ -1,0 +1,226 @@
+{
+ "_meta": {
+  "que": "Traducción de los códigos crudos de cada fuente al castellano, por capa y por campo. Es el punto de normalización entre lo que publica la administración y lo que el visor, el MCP y el chat saben contestar.",
+  "regla": "Solo se traduce lo que la fuente documenta o lo que es evidente por el propio código (way/node/relation de OSM). Un código sin diccionario publicado NO se traduce: se declara en 'sin_diccionario' y el agente debe decir que es un código de la fuente. Un sinónimo inventado es peor que ninguno.",
+  "por_que_por_campo": "La traducción va por (capa, campo) y no global: 'D' es «día» en los focos de calor de NASA FIRMS y otra cosa en los tipos de vía de ADIF. Un diccionario global mete la pata en cuanto dos fuentes usan la misma letra.",
+  "orden": "Primero el campo concreto; si no está, 'comunes'; si tampoco, el código queda sin traducir y se cuenta como hueco.",
+  "cuatro_clases": "Un código crudo puede ser (1) traducible —está en otro idioma o en la jerga de la fuente—, (2) una sigla legítima que se conserva pero se explica, (3) un código sin diccionario publicado, que se declara y no se inventa, o (4) texto libre, que no se toca."
+ },
+ "comunes": {
+  "way": "recinto",
+  "node": "punto",
+  "relation": "relación",
+  "water": "agua",
+  "overhead": "aéreo",
+  "underground": "subterráneo",
+  "submarine": "submarino",
+  "yes": "sí",
+  "no": "no"
+ },
+ "campos": {
+  "incendios-activos": {
+   "dia_noche": {
+    "D": "día",
+    "N": "noche"
+   }
+  },
+  "puentes-rce": {
+   "tipo": {
+    "yes": "sin tipo declarado",
+    "viaduct": "viaducto",
+    "viaduct/yes": "viaducto",
+    "low_water_crossing": "vado"
+   }
+  },
+  "plantas": {
+   "category": {
+    "commercial": "comercial"
+   },
+   "status": {
+    "unknown": "desconocido",
+    "in_service": "en servicio",
+    "registered": "registrada",
+    "decommissioned": "clausurada"
+   },
+   "technology_normalized": {
+    "solar_pv": "solar fotovoltaica",
+    "solar_thermal": "solar térmica",
+    "hydro": "hidráulica",
+    "wind": "eólica",
+    "cogeneration": "cogeneración",
+    "ccgt": "ciclo combinado",
+    "nuclear": "nuclear",
+    "biomass": "biomasa",
+    "coal": "carbón",
+    "waste": "residuos",
+    "fuel": "fuelóleo",
+    "fuel_gas": "gas natural",
+    "pumped_hydro": "hidráulica de bombeo",
+    "other": "otra",
+    "waste_heat": "calor residual"
+   }
+  },
+  "dgt-electrolineras": {
+   "tipo_sitio": {
+    "onstreet": "en la calle",
+    "offstreet": "en aparcamiento",
+    "openSpace": "en aparcamiento abierto",
+    "inBuilding": "en edificio",
+    "other": "otro"
+   }
+  },
+  "ciclismo-madrid": {
+   "bicycle": {
+    "yes": "permitido",
+    "designated": "vía ciclista señalizada",
+    "dismount": "hay que bajarse de la bici",
+    "no": "no permitido",
+    "permissive": "permitido sin infraestructura",
+    "destination": "solo para llegar al destino"
+   },
+   "highway": {
+    "motorway": "autopista",
+    "trunk": "vía rápida",
+    "primary": "primaria",
+    "secondary": "secundaria",
+    "tertiary": "terciaria",
+    "residential": "calle residencial",
+    "living_street": "calle de convivencia",
+    "service": "vía de servicio",
+    "track": "pista",
+    "path": "sendero",
+    "footway": "acera",
+    "cycleway": "carril bici",
+    "pedestrian": "zona peatonal",
+    "unclassified": "sin clasificar",
+    "motorway_link": "enlace de autopista",
+    "trunk_link": "enlace de vía rápida",
+    "primary_link": "enlace de primaria",
+    "secondary_link": "enlace de secundaria"
+   }
+  },
+  "carburantes": {
+   "rotulo": {
+    "SI": "sí",
+    "NO": "no"
+   }
+  },
+  "aeropuertos": {
+   "servicio_programado": {
+    "yes": "sí",
+    "no": "no"
+   }
+  },
+  "incendios-effis": {
+   "clase": {
+    "FireSeason": "temporada de incendios",
+    "30DAYS": "últimos 30 días",
+    "7DAYS": "últimos 7 días"
+   }
+  },
+  "aforos": {
+   "situacion": {
+    "EMBALSE": "Embalse",
+    "CONDUCCION": "Conducción",
+    "EVAPORIMETRICA": "Evaporimétrica"
+   }
+  },
+  "dgt-incidencias": {
+   "sentido": {
+    "unspecifiedCarriageway": "sin especificar",
+    "exitSlipRoad": "salida",
+    "entrySlipRoad": "incorporación",
+    "serviceRoad": "vía de servicio",
+    "mainCarriageway": "calzada principal"
+   },
+   "subtipo": {
+    "laneClosures": "carriles cortados",
+    "carriagewayClosures": "calzada cortada",
+    "narrowLanes": "carriles estrechados",
+    "lanesDeviated": "carriles desviados",
+    "newRoadworksLayout": "nuevo trazado de obras",
+    "roadClosed": "vía cerrada",
+    "obstructionOnTheRoad": "obstáculo en la calzada",
+    "slowTraffic": "tráfico lento",
+    "roadworks": "obras",
+    "reducedLanes": "carriles reducidos",
+    "vehicleBreakdown": "avería",
+    "accident": "accidente"
+   },
+   "carril": {
+    "rightLane": "carril derecho",
+    "leftLane": "carril izquierdo",
+    "tidalFlowLane": "carril reversible",
+    "centralReservation": "mediana",
+    "hardShoulder": "arcén",
+    "allLanes": "todos los carriles"
+   },
+   "tipo": {
+    "speedManagement": "gestión de velocidad",
+    "abnormalTraffic": "tráfico anómalo",
+    "poorEnvironment": "ambiente adverso",
+    "vehicleObstruction": "vehículo obstaculizando",
+    "roadworks": "obras",
+    "accident": "accidente"
+   }
+  },
+  "sismos": {
+   "region": {
+    "SPAIN": "España",
+    "PYRENEES": "Pirineos",
+    "PORTUGAL": "Portugal",
+    "MOROCCO": "Marruecos",
+    "ALBORAN SEA": "mar de Alborán",
+    "CANARY ISLANDS": "Canarias",
+    "BALEARIC ISLANDS": "Baleares"
+   }
+  }
+ },
+ "sin_diccionario": {
+  "dpmt.estado": "A y T son códigos del MITECO sin diccionario publicado; no se traducen.",
+  "carburantes.tipo_venta": "P es un código del MITECO; no consta qué significa y no se inventa.",
+  "adif-tramos.cod_tipo_r": "D y A son códigos internos de ADIF; no hay tabla publicada.",
+  "trafico-ccaa.tipo": "A es un código del MITMA sin diccionario en el fichero de origen.",
+  "ciudad-mineria.sustancia": "P aparece dos veces y el origen no lo explica.",
+  "adif-tramos.cod_titula": "AD, AV, OT y PA son códigos de titularidad de ADIF sin tabla publicada."
+ },
+ "siglas": {
+  "BIC": "Bien de Interés Cultural",
+  "LIC": "Lugar de Interés Comunitario (Red Natura 2000)",
+  "ZEPA": "Zona de Especial Protección para las Aves",
+  "ZEC": "Zona Especial de Conservación",
+  "REE": "Red Eléctrica de España",
+  "IGN": "Instituto Geográfico Nacional",
+  "OSM": "OpenStreetMap",
+  "ES": "España",
+  "EMBALSE": "Embalse",
+  "CONDUCCION": "Conducción",
+  "EVAPORIMETRICA": "Evaporimétrica",
+  "FORAL": "Foral",
+  "GVA": "Generalitat Valenciana",
+  "DGA": "Diputación General de Aragón / Confederación Hidrográfica",
+  "MITMA": "Ministerio de Transportes y Movilidad Sostenible",
+  "SI": "sí",
+  "NO": "no",
+  "O3": "ozono",
+  "PM10": "partículas menores de 10 micras",
+  "PM25": "partículas menores de 2,5 micras",
+  "NO2": "dióxido de nitrógeno",
+  "SO2": "dióxido de azufre",
+  "FONDO": "fondo urbano",
+  "INDUSTRIAL": "industrial",
+  "TRAFICO": "tráfico",
+  "CO": "monóxido de carbono",
+  "SAIH": "Sistema Automático de Información Hidrológica",
+  "DATALOGGER": "registrador automático",
+  "RADAR": "radar",
+  "PIEZORRESISTIVO": "piezorresistivo",
+  "SENSOR": "sensor",
+  "ULTRASONIDOS": "ultrasonidos",
+  "VFLAT": "vertedero lateral",
+  "ENCAUZAMIENTO": "encauzamiento",
+  "NATURAL": "natural",
+  "OTRA": "otra",
+  "OTROS": "otros"
+ }
+}

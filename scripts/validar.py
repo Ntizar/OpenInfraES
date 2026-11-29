@@ -509,6 +509,21 @@ def main():
           % (len(esq_capas), sum(len(c.get("campos") or {}) for c in esq_capas.values()),
              len(mudos), len(solo_geom)))
 
+    # 4j. vocabulario: los codigos crudos de las fuentes tienen que estar traducidos.
+    # Es la diferencia entre «10.568 yes» y «10.568 puentes sin tipo declarado».
+    rvoc = os.path.join(DATOS, "vocabulario_recibo.json")
+    if os.path.exists(rvoc):
+        voc = json.load(open(rvoc, encoding="utf-8"))
+        if voc.get("cobertura_pct", 100) < 95:
+            error("vocabulario: solo el %.1f%% de los valores tienen etiqueta; %d campos con "
+                  "códigos sin traducir (completa datos/vocabulario.json)"
+                  % (voc["cobertura_pct"], voc.get("campos_con_huecos", 0)))
+        print("  Vocabulario .......... %d campos · %.1f%% de valores con etiqueta · %d sin diccionario"
+              % (voc.get("campos_enumerados", 0), voc.get("cobertura_pct", 100),
+                 voc.get("sin_diccionario", 0)))
+    else:
+        error("falta datos/vocabulario_recibo.json (lanza scripts/vocabulario.py)")
+
     print("=" * 58)
     print(" OPENINFRAES · VALIDADOR")
     print("=" * 58)

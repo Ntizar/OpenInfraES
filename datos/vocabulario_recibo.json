@@ -1,0 +1,147 @@
+{
+ "capa": "vocabulario",
+ "titulo": "Vocabulario de códigos de las fuentes",
+ "fuente": "datos/vocabulario.json (a mano) medido sobre los GeoJSON publicados",
+ "generado": "2026-11-29T12:34:39Z",
+ "campos_declarados": 17,
+ "codigos_comunes": 9,
+ "sin_diccionario": 6,
+ "campos_enumerados": 60,
+ "campos_con_diccionario": 39,
+ "campos_con_huecos": 24,
+ "valores": 106630,
+ "cobertura_pct": 99.85,
+ "huecos": {
+  "aforos.sensor": {
+   "CAUDALIMETRO": 1,
+   "DOPPLER": 1
+  },
+  "aforos.tipo": {
+   "AZUD": 1
+  },
+  "agua-conducciones.operator": {
+   "EDAR": 11,
+   "ACUAES": 8,
+   "CYII": 1,
+   "EMASA": 1,
+   "EMACSA": 1
+  },
+  "agua-conducciones.wikidata": {
+   "Q5746538": 13,
+   "Q11911907": 1
+  },
+  "aviacion_ligera_ign.iata": {
+   "GIB": 1,
+   "MJV": 1,
+   "OZP": 1,
+   "ROP": 1,
+   "TOJ": 1,
+   "LEU": 1,
+   "ILD": 1,
+   "TEV": 1,
+   "JCU": 1,
+   "AEI": 1
+  },
+  "ciclismo_madrid.highway": {
+   "tertiary_link": 8
+  },
+  "demarcaciones.nom_demar": {
+   "LANZAROTE": 1,
+   "TENERIFE": 1,
+   "CEUTA": 1,
+   "DUERO": 1,
+   "TAJO": 1,
+   "GUADIANA": 1,
+   "GUADALQUIVIR": 1,
+   "SEGURA": 1,
+   "JUCAR": 1,
+   "EBRO": 1,
+   "MELILLA": 1,
+   "FUERTEVENTURA": 1
+  },
+  "dgt_incidencias.subtipo": {
+   "visibilityReduced": 7,
+   "driveCarefully": 4,
+   "noOvertaking": 3,
+   "vehicleWithOverwideLoad": 1
+  },
+  "dgt_incidencias.carril": {
+   "carPoolLane": 2,
+   "middleLane": 1
+  },
+  "dgt_incidencias.carretera": {
+   "RM": 1
+  },
+  "dgt_paneles.carretera": {
+   "DESCONOCIDA": 1
+  },
+  "edar.operator": {
+   "MARE": 3,
+   "EGEVASA": 3,
+   "FACSA": 2,
+   "EMASESA": 2,
+   "AQUAMED": 1,
+   "EPSAR": 1,
+   "EMUASA": 1,
+   "AQUALIA": 1,
+   "ACCIONA": 1,
+   "VIAQUA": 1,
+   "ACA": 1,
+   "SOMACYL": 1,
+   "NILSA": 1
+  },
+  "edar.name": {
+   "EDAR": 13,
+   "SACONSA": 1
+  },
+  "edar.wikidata": {
+   "Q95265680": 1,
+   "Q95266362": 1,
+   "Q131785536": 1,
+   "Q20549541": 1,
+   "Q20549550": 1,
+   "Q5991202": 1
+  },
+  "edar.addr:city": {
+   "CAMPANARIO": 1
+  },
+  "etap.wikidata": {
+   "Q11937263": 1,
+   "Q6113477": 1,
+   "Q22227301": 1
+  },
+  "etap.operator": {
+   "CHE": 3,
+   "ABAQUA": 2,
+   "EMALCSA": 1,
+   "EMAYA": 1,
+   "EMASESA": 1,
+   "IAGUA": 1
+  },
+  "etap.name": {
+   "ETAP": 2,
+   "PPTA": 1
+  },
+  "lineas_hv.operator": {
+   "REN": 6,
+   "RTE": 3,
+   "EDP": 2
+  },
+  "lineas_hv.name": {
+   "MAT": 1
+  },
+  "nap_lineas_metro-madrid.linea": {
+   "R": 2
+  },
+  "sismos.region": {
+   "FRANCE": 1
+  },
+  "trafico_estaciones.tipo": {
+   "CHIO": 1
+  },
+  "trafico_estaciones.carretera": {
+   "VL": 1
+  }
+ },
+ "texto": "60 campos enumerados · 99.8% de los valores con etiqueta · 24 campos con códigos sin traducir"
+}

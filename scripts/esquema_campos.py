@@ -707,8 +707,31 @@ def resuelve(k: str, etiquetas_capa: dict, etiquetas_global: dict):
     return (et or None), unidad_de(et or ""), None, False
 
 
+def _vocabulario() -> dict:
+    """Lee `datos/vocabulario.json`: la traducción a castellano de los códigos de cada fuente.
+    Si el fichero no está, el diccionario sale igual, sin etiquetas de valor."""
+    ruta = os.path.join(RAIZ, "datos", "vocabulario.json")
+    try:
+        with open(ruta, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return {}
+
+
+def _etiqueta_valor(voc: dict, capa: str, campo: str, codigo: str) -> str | None:
+    for c in (capa, capa.replace("_", "-"), capa.replace("-", "_")):
+        d = (voc.get("campos") or {}).get(c, {}).get(campo)
+        if d and codigo in d:
+            return d[codigo]
+    comunes = voc.get("comunes") or {}
+    if codigo in comunes:
+        return comunes[codigo]
+    return (voc.get("siglas") or {}).get(codigo)
+
+
 def mide(capa: dict, etiquetas_global: dict[str, str], tope: int) -> dict:
     ficheros = _ficheros(capa)
+    voc = _vocabulario()
     stats: dict[str, dict] = {}
     n_obj = 0
     with_geom = 0
@@ -784,6 +807,16 @@ def mide(capa: dict, etiquetas_global: dict[str, str], tope: int) -> dict:
                 d["valores"] = {str(k): v for k, v in s["vals"].most_common(MAX_VALORES)}
             else:
                 d["cardinalidad"] = len(s["vals"])
+        if d.get("valores"):
+            # La etiqueta en castellano del código, si el vocabulario la conoce. Es lo que
+            # convierte «10.568 yes» en «10.568 puentes sin tipo declarado».
+            traducidos = {}
+            for v in d["valores"]:
+                e = _etiqueta_valor(voc, capa.get("id") or "", k, str(v))
+                if e:
+                    traducidos[str(v)] = e
+            if traducidos:
+                d["valores_es"] = traducidos
         campos[k] = d
 
     # orden: la clave territorial primero, luego los de más cobertura
