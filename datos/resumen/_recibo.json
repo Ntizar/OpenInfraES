@@ -1,51 +1,26 @@
 {
  "paso": 0.05,
- "generado": "2026-11-29T17:13:39Z",
+ "generado": "2026-11-29T17:42:45Z",
  "capas": {
-  "residuos": {
-   "total": 14,
-   "celdas": 11,
-   "bytes": 211
+  "gtfsrt": {
+   "total": 347,
+   "celdas": 190,
+   "bytes": 2836
   },
-  "petrolifero": {
-   "total": 133,
-   "celdas": 99,
-   "bytes": 1539
+  "calidad-aire-vivo": {
+   "total": 543,
+   "celdas": 420,
+   "bytes": 6323
   },
-  "embalses": {
-   "total": 402,
-   "celdas": 390,
-   "bytes": 5857
-  },
-  "vertidos": {
-   "total": 2453,
-   "celdas": 2210,
-   "bytes": 32903
-  },
-  "trafico-estaciones": {
-   "total": 1074,
-   "celdas": 538,
-   "bytes": 7772
-  },
-  "dgt-paneles": {
-   "total": 649,
-   "celdas": 398,
-   "bytes": 6014
-  },
-  "dgt-incidencias": {
-   "total": 863,
-   "celdas": 561,
-   "bytes": 8430
+  "incendios-activos": {
+   "total": 29,
+   "celdas": 28,
+   "bytes": 471
   },
   "sismos": {
-   "total": 98,
-   "celdas": 86,
-   "bytes": 1343
-  },
-  "sanidad-ign": {
-   "total": 3531,
-   "celdas": 2171,
-   "bytes": 32517
+   "total": 99,
+   "celdas": 87,
+   "bytes": 1360
   }
  }
 }
