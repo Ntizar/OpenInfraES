@@ -324,6 +324,9 @@ def main():
             "jerarquia": nivel,
             "jerarquia_txt": ETIQUETA_JERARQUIA[nivel],
             "producto": f.get("metodo") or "",
+            # Otra vista del mismo dato: la ficha se comparte con la capa base y el auditor de
+            # duplicados la cuenta aparte en vez de denunciarla. Si no viene, cadena vacía.
+            "alias_de": f.get("alias_de") or "",
             # De dónde salió de verdad: API, PDF, otro mapa, fichero, OSM o elaborado aquí.
             "origen": f.get("origen") or "sin",
             "origen_txt": f.get("origen_txt") or "Sin declarar",
