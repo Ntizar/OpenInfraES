@@ -1,0 +1,13 @@
+{
+ "capa": "vertidos",
+ "titulo": "Puntos de vertido de aguas residuales (MITECO)",
+ "texto": "2453 puntos",
+ "fuente": "MITECO · Dirección General del Agua",
+ "editor": "Ministerio para la Transición Ecológica y el Reto Demográfico",
+ "licencia": "Datos abiertos del MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/agua/ows?service=WFS&request=GetFeature&typeNames=agua:puntos_vertido_q2019",
+ "puntos": 2453,
+ "descargado": "2026-11-29T16:20:14Z",
+ "aviso": "Es el censo de 2019 (Directiva 91/271/CEE). Un vertido puede haber cesado desde entonces: la capa dice dónde se declaró, no que siga activo.",
+ "ttl_horas": 8760
+}

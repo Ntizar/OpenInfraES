@@ -1,0 +1,13 @@
+{
+ "capa": "nitratos",
+ "titulo": "Nitratos en aguas subterráneas (MITECO)",
+ "texto": "5005 puntos",
+ "fuente": "MITECO · Dirección General del Agua",
+ "editor": "Ministerio para la Transición Ecológica y el Reto Demográfico",
+ "licencia": "Datos abiertos del MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/agua/ows?service=WFS&request=GetFeature&typeNames=agua:concmedia_no3_aguasub_2023",
+ "puntos": 5005,
+ "descargado": "2026-11-29T16:20:16Z",
+ "aviso": "Son aguas subterráneas de control, no agua de grifo. El límite legal de 50 mg/L es para agua de consumo humano: se marca como referencia, no como incumplimiento.",
+ "ttl_horas": 8760
+}

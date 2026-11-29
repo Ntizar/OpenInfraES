@@ -1340,7 +1340,8 @@ def accion_contar(texto):
     lugar = m.group(1)
     entidad = t[:m.start()]
     entidad = re.sub(r"\b(cuant[oa]s?|numero de|que cantidad de|total de|hay|existen|tiene|"
-                     r"tenemos|se cuentan|se contabilizan|de|del)\b", " ", entidad)
+                     r"tenemos|se cuentan|se contabilizan|puntos|punto)\b", " ", entidad)
+    entidad = re.sub(r"\b(de|del)\b", " ", entidad)
     entidad = re.sub(r"\s+", " ", entidad).strip()
     if len(entidad) < 3:
         return None
@@ -1351,6 +1352,19 @@ def accion_contar(texto):
         return None
 
     cid = buscar_capa(entidad, solo_datos=True)
+    # «¿cuántos hay en España?» no pide contar dentro de nada: pide el total, y antes se rendía
+    if _norm(lugar) in ("espana", "toda espana", "el pais", "pais", "espana entera"):
+        if not cid:
+            return None
+        c = capas().get(cid) or {}
+        gj = _carga(os.path.basename(str(c.get("fichero") or ""))) or {}
+        n = len(gj.get("features") or [])
+        if not n:
+            return None
+        return {"verbo": "responder",
+                "texto": f"{n:,} de «{c.get('etiqueta')}» en toda España.".replace(",", "."),
+                "acciones": [{"tipo": "capa", "id": cid, "visible": True}],
+                "dato": {"capa": c.get("etiqueta"), "total": n}}
     mun = buscar_municipio(lugar, limite=1)
     if not (mun and mun[0].get("cod_ine")):
         return None
