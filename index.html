@@ -1852,6 +1852,22 @@ const CAPAS = [
     campos:["fecha","hora","frp_total_mw","pixeles","sensores"],
     etiquetas:{fecha:"Detección (satélite)", hora:"Hora UTC", frp_total_mw:"Potencia radiativa (MW)",
       pixeles:"Píxeles del foco", sensores:"Satélite"} },
+  /* --- Peligrosidad por inundación (WMS INSPIRE del IDeE, a partir del SNCZI del MITECO).
+     Es imagen y no objetos: el SNCZI vectorial son 834 MB por periodo de retorno, así que solo
+     tiene sentido como mapa. T=100 es la zona que se inunda con probabilidad 1/100 al año —la
+     que mira el urbanismo—; la de 500 es la del seguro. La marina es la del mar, no la del río. --- */
+  { id:"inundacion-t100", grupo:"Riesgo", label:"Zona inundable · T=100 años (SNCZI)", tipo:"wms", on:false,
+    url:"https://servicios.idee.es/wms-inspire/riesgos-naturales/inundaciones",
+    wmsCapa:"NZ.Flood.FluvialT100", version:"1.1.1", formato:"image/png", opacidad:.62, zoomMin:0,
+    atribucion:"© MITECO · SNCZI / IGN·IDeE" },
+  { id:"inundacion-t500", grupo:"Riesgo", label:"Zona inundable · T=500 años (SNCZI)", tipo:"wms", on:false,
+    url:"https://servicios.idee.es/wms-inspire/riesgos-naturales/inundaciones",
+    wmsCapa:"NZ.Flood.FluvialT500", version:"1.1.1", formato:"image/png", opacidad:.62, zoomMin:0,
+    atribucion:"© MITECO · SNCZI / IGN·IDeE" },
+  { id:"inundacion-costera", grupo:"Riesgo", label:"Zona inundable marina · T=100 años (SNCZI)", tipo:"wms", on:false,
+    url:"https://servicios.idee.es/wms-inspire/riesgos-naturales/inundaciones",
+    wmsCapa:"NZ.Flood.MarinaT100", version:"1.1.1", formato:"image/png", opacidad:.62, zoomMin:0,
+    atribucion:"© MITECO · SNCZI / IGN·IDeE" },
   { id:"aemet-zonas", grupo:"Riesgo", label:"Avisos AEMET (zonas)", tipo:"poligono", on:false,
     color:"#ef4444", fichero:"datos/aemet_zonas.geojson", opacidad:.28, peso:1.6, zoomMin:0,
     colorCampo:"nivel", colores:{1:"#facc15", 2:"#fb923c", 3:"#ef4444"},

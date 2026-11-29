@@ -1380,6 +1380,10 @@ def _capas_visor() -> list[dict]:
             if m:
                 c["etiqueta" if campo == "label" else campo] = m.group(1)
         fichero = c.get("fichero") or ""
+        if c.get("tipo") == "wms":
+            # Capa de imagen: se pinta en el visor, pero no hay objetos que consultar. Si entra
+            # aquí, el agente ofrecería «cuenta los objetos de la zona inundable» y mentiría.
+            continue
         c["rel"] = fichero[len("datos/"):] if fichero.startswith("datos/") else None
         meta = cat.get(cid) or {}
         for clave, campo_cat in (("objetos", "features"), ("organismo", "organismo"),
@@ -2022,6 +2026,18 @@ INTENCIONES = [
      "es.datos.salud", "salud de la federación: caducidad y licencias"),
 ]
 
+# Capas que existen SOLO como mapa de imagen (WMS). Se ven en el visor y no se pueden consultar
+# objeto a objeto: el SNCZI vectorial son 834 MB por periodo de retorno. El agente tiene que
+# saber que están —y decirlo— en vez de contestar «no tengo» a algo que el usuario ve en pantalla.
+MAPA_WMS = {
+    "inundacion": {
+        "temas": ("inundacion", "inundación", "inundable", "crecida", "avenida", "arpsi",
+                  "snczi", "riada", "desbord", "zona inundable"),
+        "capas": ["inundacion-t100", "inundacion-t500", "inundacion-costera"],
+        "que": "peligrosidad por inundación del SNCZI (zonas fluviales T=100 y T=500, y marina T=100)",
+    },
+}
+
 
 def t_puedo_responder(args: dict) -> dict:
     """Responde si la federación puede contestar una pregunta y con qué herramienta.
@@ -2038,6 +2054,18 @@ def t_puedo_responder(args: dict) -> dict:
                      "pasa el texto de la pregunta en 'pregunta'")
     q = pregunta.lower()
     capas = _capas_que_encajan(pregunta)
+    mapa = next((v for v in MAPA_WMS.values() if any(t in q for t in v["temas"])), None)
+    # El mapa manda si ninguna capa consultable habla de ese tema: «zonas inundables» hacía
+    # encajar `aemet-zonas` por la palabra «zonas», que no dice de qué va la pregunta.
+    if mapa and not any("inund" in (c["id"] + " " + (c.get("etiqueta") or "")).lower() for c in capas):
+        texto = (f"«{pregunta}» está en el visor como MAPA, no como objetos: {mapa['que']}. "
+                 f"Se enciende en las capas {', '.join(mapa['capas'])}, pero no hay tabla detrás: "
+                 f"no puedo decir si un punto concreto cae dentro ni sumar superficie. Si necesitas "
+                 f"el dato por objeto, hay que traer la fuente vectorial (son cientos de MB).")
+        return responder("es.puedo_responder", texto,
+                         {"answerable": True, "solo_mapa": True, "pregunta": pregunta,
+                          "capas": mapa["capas"], "herramientas": ["visor · capas WMS"]},
+                         [mapa["capas"][0]], [], t0)
     encaja = [(tool, donde) for temas, tool, donde in INTENCIONES
               if any(t in q for t in temas)]
     # «provincia» o «municipio» aparecen en casi cualquier pregunta y no dicen de
@@ -2707,11 +2735,12 @@ def autochequeo() -> int:
             fallos.append(f"control «{pregunta}»: esperaba {capa}, salió {capas[:3]}")
             print(f"  FALLO control «{pregunta}»: esperaba {capa}, salió {capas[:3]}")
     r = t_puedo_responder({"pregunta": "¿qué riesgo de inundación hay en Murcia?"})
-    if (r.get("structuredData") or {}).get("answerable"):
-        fallos.append("control: «riesgo de inundación» no debe darse por respondible (no hay capa)")
-        print("  FALLO control: «riesgo de inundación» se da por respondible y no hay capa")
+    d = r.get("structuredData") or {}
+    if not (d.get("answerable") and d.get("solo_mapa")):
+        fallos.append("control: «inundación» debe contestarse como mapa (WMS), no como dato")
+        print("  FALLO control: «inundación» no se reconoce como capa de mapa")
     print(f"  ok    controles semánticos: {len(CONTROLES)} preguntas encuentran su capa y "
-          f"1 que no la tiene dice que no")
+          f"1 que solo existe como mapa lo dice")
 
     if fallos:
         print(f"\nFALLO: {len(fallos)} incidencia(s)")
