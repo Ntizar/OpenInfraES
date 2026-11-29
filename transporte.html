@@ -70,6 +70,7 @@
 
 <script src="transporte/vendor/maplibre-gl.js"></script>
 <script src="transporte/vendor/pmtiles.js"></script>
+<script src="seguridad.js?v=2026-11-29a"></script>
 <script>
 window.__errs=[];
 // `const map` no existe en window (window.map es el div): se expone con nombre propio
@@ -206,15 +207,16 @@ map.addLayer({ id: "aeropuertos-txt", type: "symbol", source: "aeropuertos",
 
   async function popupParada(e) {
     const p = e.features[0].properties;
-    const cab = p.nombre ? `<b>${p.nombre}</b><br><span style="color:#93a3c4">${p.tipo}${p.op ? " · " + p.op : ""}</span>`
-                         : `<b>${p.n}</b> paradas (${p.tipo})`;
+    // `cab` se reutiliza en tres pintados: los valores del GTFS se escapan AQUÍ, una sola vez
+    const cab = p.nombre ? `<b>${esc(p.nombre)}</b><br><span style="color:#93a3c4">${esc(p.tipo)}${p.op ? " · " + esc(p.op) : ""}</span>`
+                         : `<b>${esc(p.n)}</b> paradas (${esc(p.tipo)})`;
     const pop = new maplibregl.Popup({ closeButton: false, offset: 8, maxWidth: "360px" })
       .setLngLat(e.lngLat).setHTML(cab + '<div style="color:#93a3c4;font-size:11px;margin-top:4px">cargando horarios…</div>').addTo(map);
     if (!p.cid || !p.id) {
       const el0 = document.createElement("div");
       el0.onclick = ev => ev.stopPropagation();
       el0.innerHTML = cab + `<div style="color:#93a3c4;font-size:11.5px;margin-top:6px">
-        ${p.n ? p.n + " paradas agrupadas en esta zona." : "Parada agrupada."} Acerca el zoom para ver líneas y horarios.</div>
+        ${p.n ? esc(p.n) + " paradas agrupadas en esta zona." : "Parada agrupada."} Acerca el zoom para ver líneas y horarios.</div>
         <button style="margin-top:8px;padding:6px 10px;border-radius:7px;border:1px solid #f59e0b;background:#f59e0b;color:#101020;font-size:11.5px;font-weight:600;cursor:pointer">Acercar aquí</button>`;
       el0.querySelector("button").onclick = ev => {
         ev.stopPropagation();
@@ -242,13 +244,13 @@ map.addLayer({ id: "aeropuertos-txt", type: "symbol", source: "aeropuertos",
       const filas = lineas.map(([sh, modo, per]) => {
         const v = per[d];
         const m = MODOS[String(modo)] || { n: "Otros", c: "#94a3b8" };
-        if (!v) return `<tr><td style="padding:2px 8px 2px 0"><span style="color:${m.c}">■</span> <b>${sh || "—"}</b></td>
+        if (!v) return `<tr><td style="padding:2px 8px 2px 0"><span style="color:${m.c}">■</span> <b>${esc(sh || "—")}</b></td>
           <td colspan="2" style="color:#5d6b88;font-size:11px">no circula</td></tr>`;
         const [n, ini, fin, iv] = v;
         const frec = n >= 4 ? (iv > 0 ? (iv < 60 ? `cada ${iv} min` : `cada ${Math.round(iv / 60)} h`) : "muy frecuente") : `${n} servicio${n > 1 ? "s" : ""}`;
-        return `<tr><td style="padding:2px 8px 2px 0"><span style="color:${m.c}">■</span> <b>${sh || "—"}</b></td>
-          <td style="padding:2px 8px 2px 0;color:#c8d5ee">${frec}</td>
-          <td style="color:#93a3c4;font-variant-numeric:tabular-nums">${ini}–${fin}</td></tr>`;
+        return `<tr><td style="padding:2px 8px 2px 0"><span style="color:${m.c}">■</span> <b>${esc(sh || "—")}</b></td>
+          <td style="padding:2px 8px 2px 0;color:#c8d5ee">${esc(frec)}</td>
+          <td style="color:#93a3c4;font-variant-numeric:tabular-nums">${esc(ini)}–${esc(fin)}</td></tr>`;
       }).join("");
       return `<table style="margin-top:4px;font-size:11.5px;border-collapse:collapse">${filas}</table>`;
     };
@@ -321,7 +323,7 @@ async function popupLinea(e) {
     const [sh, , paradas] = info;
     const nom = await paradasDe(pr.cid);
     const lista = paradas.slice(0, 10).map(id =>
-      `<div style="padding:1px 0;color:#c8d5ee">${(nom[id] || [id])[0]}</div>`).join("");
+      `<div style="padding:1px 0;color:#c8d5ee">${esc((nom[id] || [id])[0])}</div>`).join("");
     pop.setHTML(cab + `<div style="margin-top:6px;font-size:11px;color:#93a3c4">${paradas.length} paradas en el recorrido</div>
       <div style="margin-top:3px;font-size:11px;max-height:140px;overflow:auto">${lista}
       ${paradas.length > 10 ? `<div style="color:#6f7f9f">… y ${paradas.length - 10} más</div>` : ""}</div>`);
@@ -351,7 +353,7 @@ function pintarOperadores() {
   const ops = window.__ops || {};
   const lista = Object.entries(ops).sort((a, b) => b[1] - a[1]);
   sel.innerHTML = `<option value="">Todas (${lista.length})</option>` +
-    lista.map(([o, n]) => `<option value="${o.replace(/"/g, "&quot;")}">${o} (${n})</option>`).join("");
+    lista.map(([o, n]) => `<option value="${esc(o)}">${esc(o)} (${n})</option>`).join("");
   sel.onchange = () => { opSel = sel.value; aplicar(); };
 }
 
@@ -404,7 +406,7 @@ qi.addEventListener("input", () => {
   }
   for (const [nom, lat, lon, tipo] of out) {
     const d = document.createElement("div");
-    d.innerHTML = `${nom} <span style="color:#93a3c4;font-size:11px">· ${tipo}</span>`;
+    d.innerHTML = `${esc(nom)} <span style="color:#93a3c4;font-size:11px">· ${esc(tipo)}</span>`;
     d.onclick = () => { map.flyTo({ center: [lon, lat], zoom: 15.5 }); res.innerHTML = ""; qi.value = nom; };
     res.appendChild(d);
   }

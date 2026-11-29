@@ -15,6 +15,9 @@
   if (window.__IA_CARGADA) return;
   window.__IA_CARGADA = true;
 
+  // El escapado de HTML es UNO y vive en index.html; aquí se usa el mismo, sin copia paralela.
+  const esc = (v) => window.esc(v);
+
   let abierto = false;
   let escuchando = false;
   let reconocedor = null;
@@ -170,8 +173,8 @@
     if (!filas || !filas.length) return null;
     const t = document.createElement("table");
     t.innerHTML = "<tr><th>Municipio</th><th>MW</th><th>€/año</th></tr>" +
-      filas.slice(0, 8).map((f) => `<tr><td>${f.municipio || "—"}</td>
-        <td>${Math.round(f.mw)}</td><td>${f.renta ?? "—"}</td></tr>`).join("");
+      filas.slice(0, 8).map((f) => `<tr><td>${esc(f.municipio || "—")}</td>
+        <td>${Math.round(f.mw)}</td><td>${esc(f.renta ?? "—")}</td></tr>`).join("");
     return t;
   }
 
@@ -234,7 +237,7 @@
     }
     if (a.etiqueta && window.L && typeof mapa.openPopup === "function") {
       window.L.popup({ closeButton: false, className: "ia-pin" })
-        .setLatLng([lat, lon]).setContent("<b>" + a.etiqueta + "</b>").openOn(mapa);
+        .setLatLng([lat, lon]).setContent("<b>" + esc(a.etiqueta) + "</b>").openOn(mapa);
     }
     return null;
   }
@@ -291,7 +294,7 @@
         const l = L.polyline(t.geom.map((c) => [c[1], c[0]]), {
           color: t.color || a.color || "#3b82f6", weight: 5, opacity: 0.95,
         }).addTo(g);
-        l.bindTooltip(`${t.linea}: ${t.de} → ${t.a} · ${t.salida}–${t.llega}`, { sticky: true });
+        l.bindTooltip(`${esc(t.linea)}: ${esc(t.de)} → ${esc(t.a)} · ${esc(t.salida)}–${esc(t.llega)}`, { sticky: true });
         lineas.push(l);
       });
       if (!lineas.length && a.geom && a.geom.length > 1) {
@@ -309,10 +312,10 @@
 
   function etiquetaRuta(a) {
     if (a.tipo === "ruta_tp") {
-      return `<b>${a.salida} → ${a.llega}</b><span>${durTxt(a.min)} · ${(a.lineas || []).join(" + ")}</span>`;
+      return `<b>${esc(a.salida)} → ${esc(a.llega)}</b><span>${durTxt(a.min)} · ${esc((a.lineas || []).join(" + "))}</span>`;
     }
     const nombre = { coche: "en coche", bici: "en bici", pie: "andando" };
-    return `<b>${nombre[a.modo] || a.modo}</b><span>${String(a.km).replace(".", ",")} km · ${durTxt(a.min)}</span>`;
+    return `<b>${esc(nombre[a.modo] || a.modo)}</b><span>${esc(String(a.km).replace(".", ","))} km · ${durTxt(a.min)}</span>`;
   }
 
   function pintaRutas() {
@@ -334,7 +337,7 @@
       L.marker([p.lat, p.lon], {
         icon: L.divIcon({ className: "ia-pin-ruta", html: letra, iconSize: [26, 26], iconAnchor: [13, 13] }),
         zIndexOffset: 900,
-      }).bindTooltip(p.nombre, { direction: "top" }).addTo(g);
+      }).bindTooltip(esc(p.nombre), { direction: "top" }).addTo(g);
     });
     g.addTo(mapa);
     window.__iaRuta = g;
@@ -382,7 +385,7 @@
       const radio = 8 + 16 * Math.sqrt(t.mw / max);
       L.circleMarker([t.lat, t.lon], {
         radius: radio, color: "#f59e0b", weight: 2, fillColor: "#f59e0b", fillOpacity: 0.18,
-      }).bindTooltip(`${t.municipio}<br>${Math.round(t.mw)} MW · ${t.renta} €/año`,
+      }).bindTooltip(`${esc(t.municipio)}<br>${Math.round(t.mw)} MW · ${esc(t.renta)} €/año`,
         { permanent: false, direction: "top" }).addTo(g);
     });
     window.__iaMarcas = g;

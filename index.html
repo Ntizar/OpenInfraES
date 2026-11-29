@@ -899,6 +899,7 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="seguridad.js?v=2026-11-29a"></script>
 <script>
 /* ---------------------------------------------------------------------------------------------
    VISOR DE OPENINFRAES · un solo fichero, sin build, sin framework.
@@ -1424,11 +1425,11 @@ let GRUPO_ITEMS = [], GRUPO_CAPA = null;
 function fichaGrupo(items, c) {
   GRUPO_ITEMS = items; GRUPO_CAPA = c;
   const tope = 14;
-  let h = '<div class="ficha"><div class="ft">' + items.length + " " + c.label.toLowerCase() + "</div>";
-  h += '<div class="fs">' + c.label + " — toca uno para ver su ficha</div>";
+  let h = '<div class="ficha"><div class="ft">' + items.length + " " + esc(c.label.toLowerCase()) + "</div>";
+  h += '<div class="fs">' + esc(c.label) + " — toca uno para ver su ficha</div>";
   h += '<ul class="lista-grupo">';
   items.slice(0, tope).forEach((f, i) => {
-    h += '<li><a href="#" data-grupo-i="' + i + '">' + etiquetaCorta(f.properties || {}, c) + "</a></li>";
+    h += '<li><a href="#" data-grupo-i="' + i + '">' + esc(etiquetaCorta(f.properties || {}, c)) + "</a></li>";
   });
   if (items.length > tope) h += '<li class="mas">y ' + (items.length - tope) + " más…</li>";
   h += "</ul></div>";
@@ -1525,7 +1526,7 @@ function bloqueResumen(id) {
     h += `<div class="sub" style="margin-top:12px">${RESUMEN_CAT[k]}</div>`;
     const max = pares[0][1];
     h += '<div class="dist">' + pares.slice(0, 6).map(([v, n]) =>
-      `<div class="dl"><span class="dn">${v}</span>` +
+      `<div class="dl"><span class="dn">${esc(v)}</span>` +
       `<span class="db"><span style="width:${Math.max(3, 100 * n / max)}%"></span></span>` +
       `<span class="dv">${nf(n)}</span></div>`).join("") + '</div>';
     if (pares.length > 6) h += `<div class="nota">y ${pares.length - 6} más</div>`;
@@ -1554,15 +1555,16 @@ function abrirInfoCapa(id) {
   if (!c) return;
   const f = (FUENTES && FUENTES.capas && FUENTES.capas[id]) || {};
   const n = conteo[id] || f.features;
-  let h = `<h4>${c.label}</h4><div class="sub">${c.grupo}</div>`;
+  let h = `<h4>${esc(c.label)}</h4><div class="sub">${esc(c.grupo)}</div>`;
   h += `<span class="cifra-g">${n != null ? nf(n) : "—"}</span>`;
   h += `<div class="dato"><span>objetos</span><span>${n != null ? nf(n) : "aún sin cargar"}</span></div>`;
-  if (f.organismo || f.fuente) h += `<div class="dato"><span>organismo</span><span>${f.organismo || f.fuente}</span></div>`;
-  if (f.actualizado) h += `<div class="dato"><span>dato de</span><span>${String(f.actualizado).slice(0,10)}</span></div>`;
-  if (f.descargado) h += `<div class="dato"><span>descargado</span><span>${String(f.descargado).slice(0,10)}</span></div>`;
-  if (f.licencia) h += `<div class="dato"><span>licencia</span><span>${String(f.licencia).slice(0,34)}</span></div>`;
-  if (f.metodo) h += `<div class="dato"><span>cómo</span><span>${String(f.metodo).slice(0,44)}</span></div>`;
-  if (f.url) h += `<div class="nota"><a href="${f.url}" target="_blank" rel="noopener">fuente oficial ↗</a></div>`;
+  if (f.organismo || f.fuente) h += `<div class="dato"><span>organismo</span><span>${esc(f.organismo || f.fuente)}</span></div>`;
+  if (f.actualizado) h += `<div class="dato"><span>dato de</span><span>${esc(String(f.actualizado).slice(0,10))}</span></div>`;
+  if (f.descargado) h += `<div class="dato"><span>descargado</span><span>${esc(String(f.descargado).slice(0,10))}</span></div>`;
+  if (f.licencia) h += `<div class="dato"><span>licencia</span><span>${esc(String(f.licencia).slice(0,34))}</span></div>`;
+  if (f.metodo) h += `<div class="dato"><span>cómo</span><span>${esc(String(f.metodo).slice(0,44))}</span></div>`;
+  const urlFuente = urlSegura(f.url);
+  if (urlFuente) h += `<div class="nota"><a href="${urlFuente}" target="_blank" rel="noopener">fuente oficial ↗</a></div>`;
   h += bloqueResumen(id);
   h += `<div class="nota">${c.tipo === "punto" ? "Puntos" : c.tipo === "linea" ? "Líneas" : "Polígonos"}` +
        `${c.ocultaHasta ? " · se dibuja a partir de zoom " + c.ocultaHasta
@@ -1581,13 +1583,13 @@ function abrirInfoGrupo(nombre, lista) {
     const f = (FUENTES && FUENTES.capas && FUENTES.capas[c.id]) || {};
     if (f.organismo || f.fuente) orgs.add(f.organismo || f.fuente);
   });
-  let h = `<h4>${nombre}</h4><div class="sub">${lista.length} capas</div>`;
+  let h = `<h4>${esc(nombre)}</h4><div class="sub">${lista.length} capas</div>`;
   h += `<span class="cifra-g">${nf(total)}</span>`;
   h += `<div class="dato"><span>objetos cargados</span><span>${nf(total)}</span></div>`;
   h += `<div class="dato"><span>capas encendidas</span><span>${cargadas.length} de ${lista.length}</span></div>`;
-  if (orgs.size) h += `<div class="dato"><span>organismos</span><span>${[...orgs].join(", ").slice(0,40)}</span></div>`;
+  if (orgs.size) h += `<div class="dato"><span>organismos</span><span>${esc([...orgs].join(", ").slice(0,40))}</span></div>`;
   h += `<ul class="lista-grupo">` + lista.map(c =>
-        `<li><a href="#" data-info-capa="${c.id}">${c.label}` +
+        `<li><a href="#" data-info-capa="${esc(c.id)}">${esc(c.label)}` +
         `<span style="float:right;opacity:.6">${conteo[c.id] ? nf(conteo[c.id]) : "—"}</span></a></li>`).join("") + `</ul>`;
   document.getElementById("info-der-cuerpo").innerHTML = h;
   INFO_DER.classList.add("on");
@@ -1612,9 +1614,9 @@ function pintarAvisos() {
       const col = a.nivel === "naranja" ? "#fb923c" : (a.nivel === "rojo" ? "#ef4444" : "#facc15");
       return '<li style="padding:5px 0"><span style="display:inline-block;width:7px;height:7px;' +
              'border-radius:50%;background:' + col + ';margin-right:6px"></span>' +
-             '<b style="font-size:11.4px">' + a.evento.replace("Aviso de ", "") + '</b>' +
+             '<b style="font-size:11.4px">' + esc(String(a.evento || "").replace("Aviso de ", "")) + '</b>' +
              '<div style="font-size:10.4px;opacity:.65;margin-left:13px">' +
-             (a.zonas[0] || "") + ' · hasta ' + (a.hasta || "").slice(0, 16).replace("T", " ") + '</div></li>';
+             esc(a.zonas[0] || "") + ' · hasta ' + esc(String(a.hasta || "").slice(0, 16).replace("T", " ")) + '</div></li>';
     }).join("") + '</ul>';
     h += '<div class="nota">Fuente: <b>AEMET</b> vía Meteoalarm. El feed no trae polígonos: ' +
          'las zonas son comarcas, así que no se pintan en el mapa.</div>';
@@ -2141,12 +2143,12 @@ Object.entries(grupos).forEach(([nombre, lista]) => {
   // en blanco parece roto.
   const esPrimero = panel.querySelectorAll(".grupo").length === 0;
   if (hayActivas ? !activas : !esPrimero) d.classList.add("cerrado");
-  d.innerHTML = '<div class="grupo-t"><span class="chev">▾</span>' + nombre +
+  d.innerHTML = '<div class="grupo-t"><span class="chev">▾</span>' + esc(nombre) +
     '<span class="cuenta">' + lista.length + '</span></div>' + lista.map(c =>
-    `<label class="fila" data-fila="${c.id}"><input type="checkbox" data-capa="${c.id}" ${c.on ? "checked" : ""}>` +
-    `<span class="muestra ${c.tipo === "poligono" ? "pol" : ""}" style="background:${c.color};` +
-    `${c.tipo === "poligono" ? "border-color:" + c.color : ""}"></span>` +
-    `<span class="txt">${c.label}</span><span class="n" id="n-${c.id}"></span></label>`).join("");
+    `<label class="fila" data-fila="${esc(c.id)}"><input type="checkbox" data-capa="${esc(c.id)}" ${c.on ? "checked" : ""}>` +
+    `<span class="muestra ${c.tipo === "poligono" ? "pol" : ""}" style="background:${colorSeguro(c.color, "#94a3b8")};` +
+    `${c.tipo === "poligono" ? "border-color:" + colorSeguro(c.color, "#94a3b8") : ""}"></span>` +
+    `<span class="txt">${esc(c.label)}</span><span class="n" id="n-${esc(c.id)}"></span></label>`).join("");
   d.querySelector(".chev").addEventListener("click", ev => {
     ev.stopPropagation();                 // que no abra la ficha del grupo
     d.classList.toggle("cerrado");
@@ -2330,8 +2332,9 @@ function bloqueEstimacion(p) {
    que no esté visible y entra otro. Con la pestaña oculta, el ratón encima o un panel abierto no
    rota, porque nadie lo está mirando. */
 function chipKPI(icono, valor, etiqueta, clase, panel, nota) {
-  return `<button type="button" class="kpi ${clase || ""}" data-panel="${panel}"><i>${icono}</i>` +
-         `<div><b>${valor}${nota ? "<u>" + nota + "</u>" : ""}</b><span>${etiqueta}</span></div>` +
+  // valor, etiqueta y nota salen de los JSON de datos (REE, OMIE, agregados): van escapados
+  return `<button type="button" class="kpi ${esc(clase || "")}" data-panel="${esc(panel)}"><i>${esc(icono)}</i>` +
+         `<div><b>${esc(valor)}${nota ? "<u>" + esc(nota) + "</u>" : ""}</b><span>${esc(etiqueta)}</span></div>` +
          `<em>›</em></button>`;
 }
 
@@ -2671,7 +2674,7 @@ function kpiCaja(html) {
   velo.hidden = false;
 }
 function kpiTarjeta(valor, etiqueta, clase) {
-  return `<div class="rc ${clase || ""}"><b>${valor}</b><span>${etiqueta}</span></div>`;
+  return `<div class="rc ${esc(clase || "")}"><b>${esc(valor)}</b><span>${esc(etiqueta)}</span></div>`;
 }
 function fhCorta(iso) {
   const d = new Date(iso);
@@ -2701,7 +2704,7 @@ function chispa(puntos, opciones) {
     `text-anchor="middle" font-family="ui-monospace,Consolas,monospace">${fmt(ys[i])}</text>`;
   const rot = [[0, "start"], [Math.round((puntos.length - 1) / 2), "middle"], [puntos.length - 1, "end"]]
     .map(([i, an]) => `<text x="${X(i).toFixed(1)}" y="${H - 3}" fill="#63788c" font-size="9.6" ` +
-      `text-anchor="${an}">${puntos[i][0]}</text>`).join("");
+      `text-anchor="${an}">${esc(puntos[i][0])}</text>`).join("");
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="serie del día" ` +
     `style="margin:2px 0 10px;display:block">` +
     `<path d="${area}" fill="rgba(34,211,238,.12)"/>` +
@@ -2736,7 +2739,7 @@ function panelDemanda() {
   const turbinado = Number(e.bombeo_turb || 0);
   const neto = turbinado - bombeo;                            // negativo = consume más de lo que turbina
   let h = `<h3>Demanda eléctrica</h3><div class="sb">REE · ESIOS · resolución de 5 minutos · ` +
-    `${v.fecha || ""} · descargado ${textoEdad(edad)}</div>` +
+    `${esc(v.fecha || "")} · descargado ${textoEdad(edad)}</div>` +
     `<div class="resumen">` +
     kpiTarjeta((d.valor ? Math.round(Number(d.valor)).toLocaleString("es-ES") : "—") + " MW", "demanda nacional " + (d.hora || "")) +
     (co2 != null ? kpiTarjeta(Math.round(co2 * 1000) + " g", "CO₂ por kWh") : "") +
@@ -2783,12 +2786,12 @@ function panelMix() {
   const total = Number(m.total_mwh || 0);
   const proy = cuartos ? total * 96 / cuartos : 0;
   const maxp = Math.max.apply(null, techs.map(t => Number(t.pct) || 0).concat([1]));
-  const filas = techs.map(t => `<tr><td>${t.nombre}</td>` +
+  const filas = techs.map(t => `<tr><td>${esc(t.nombre)}</td>` +
     `<td class="barra-celda"><span class="barra-mix" style="width:${(Number(t.pct) / maxp * 100).toFixed(1)}%"></span></td>` +
     `<td class="n">${nf(Number(t.pct))} %</td><td class="n">${nf(Math.round(Number(t.mwh)))}</td>` +
     `<td class="n">${nf(Math.round(Number(t.ultimo_mw)))}</td></tr>`).join("");
   let h = `<h3>Generación del día en curso</h3><div class="sb">ENTSO-E · A75 actual generation per ` +
-    `production type · cuartos de hora · ${m.fecha || ""}</div>` +
+    `production type · cuartos de hora · ${esc(m.fecha || "")}</div>` +
     `<div class="aviso-caja"><b>El día no ha terminado, y no empieza a las 00:00.</b> La ventana que ` +
     `trae ENTSO-E va de las <b>${vent.ini}</b> a las <b>${vent.fin}</b> (${cuartos} de 96 cuartos, ` +
     `${nf(horas)} h): publica por día UTC, así que en invierno falta la primera hora local. Al ritmo de ` +
@@ -2814,10 +2817,10 @@ function panelPrecio() {
   const hs = (o.horas || []).filter(x => x.es != null)
     .map(x => [x.hora + ":" + String(x.minuto || 0).padStart(2, "0"), Number(x.es)]);
   const filas = (o.horas || []).filter(x => x.es != null).map(x =>
-    `<tr><td>${String(x.hora).padStart(2, "0")}:${String(x.minuto || 0).padStart(2, "0")}</td>` +
+    `<tr><td>${esc(String(x.hora).padStart(2, "0"))}:${String(x.minuto || 0).padStart(2, "0")}</td>` +
     `<td class="n">${nf(Number(x.es))} €/MWh</td></tr>`).join("");
   let h = `<h3>Precio del mercado diario</h3><div class="sb">OMIE · subasta marginalista ` +
-    `MARGINALPDBC · 96 cuartos de 15 minutos · ${o.fecha || ""}</div>` +
+    `MARGINALPDBC · 96 cuartos de 15 minutos · ${esc(o.fecha || "")}</div>` +
     `<div class="resumen">` +
     kpiTarjeta(nf1(Number(o.media)) + " €", "media del día") +
     kpiTarjeta(nf1(Number(o.min)) + " €", "mínimo · " + (o.hora_min || "")) +
@@ -2885,14 +2888,14 @@ function panelEstado() {
     } else {
       chip = '<span class="chip info">dato de origen antiguo</span>';
       por = "Se descarga cada ciclo, pero la fuente no publica nada más nuevo desde el " +
-        (v.fecha_dato || "—") + ". No es un fallo del visor: es lo que hay en el origen.";
+        esc(v.fecha_dato || "—") + ". No es un fallo del visor: es lo que hay en el origen.";
     }
-    const extra = c.alias.length ? " · se repite como " + c.alias.join(", ") : "";
-    return `<tr><td><b>${v.titulo || c.id}</b><span class="sub-aviso">${v.organismo || "—"} · ` +
-      `${v.modo || "foto"} · ${nf(v.features || 0)} objetos${extra}</span></td>` +
+    const extra = c.alias.length ? " · se repite como " + esc(c.alias.join(", ")) : "";
+    return `<tr><td><b>${esc(v.titulo || c.id)}</b><span class="sub-aviso">${esc(v.organismo || "—")} · ` +
+      `${esc(v.modo || "foto")} · ${nf(v.features || 0)} objetos${extra}</span></td>` +
       `<td>${chip}<span class="sub-aviso">${por}</span></td>` +
-      `<td class="n" style="font-size:10.6px;color:var(--suave)">${v.fecha_dato || "—"}` +
-      `<span class="sub-aviso">descarga ${String(v.fecha_descarga || "—").slice(0, 10)}</span></td></tr>`;
+      `<td class="n" style="font-size:10.6px;color:var(--suave)">${esc(v.fecha_dato || "—")}` +
+      `<span class="sub-aviso">descarga ${esc(String(v.fecha_descarga || "—").slice(0, 10))}</span></td></tr>`;
   };
   const problemas = pend.concat(viejas).filter((c, i, a) => a.indexOf(c) === i);
   const avisos = [];
@@ -2904,11 +2907,11 @@ function panelEstado() {
     : n === 2 ? '<span class="chip aviso">naranja</span>'
     : '<span class="chip aviso">amarillo</span>';
   const filasAemet = avisos.map(x => `<tr>` +
-    `<td><b>${x.z.zona || "—"}</b><span class="sub-aviso">${x.z.provincia || ""} · ${x.z.codigo || ""}</span></td>` +
-    `<td>${x.a.fenomeno || "—"} ${nivelChip(Number(x.a.nivel))}` +
-    `<span class="sub-aviso">${x.a.descripcion || ""}</span></td>` +
-    `<td class="n" style="font-size:10.6px">${fhCorta(x.a.desde)}<span class="sub-aviso">→ ${fhCorta(x.a.hasta)}</span></td>` +
-    `<td class="n" style="font-size:10.6px">${x.a.probabilidad || "—"}</td></tr>`).join("");
+    `<td><b>${esc(x.z.zona || "—")}</b><span class="sub-aviso">${esc(x.z.provincia || "")} · ${esc(x.z.codigo || "")}</span></td>` +
+    `<td>${esc(x.a.fenomeno || "—")} ${nivelChip(Number(x.a.nivel))}` +
+    `<span class="sub-aviso">${esc(x.a.descripcion || "")}</span></td>` +
+    `<td class="n" style="font-size:10.6px">${esc(fhCorta(x.a.desde))}<span class="sub-aviso">→ ${esc(fhCorta(x.a.hasta))}</span></td>` +
+    `<td class="n" style="font-size:10.6px">${esc(x.a.probabilidad || "—")}</td></tr>`).join("");
 
   let h = `<h3>Estado de los datos</h3><div class="sb">Lo que puede estar mal en el catálogo y los ` +
     `avisos de AEMET, uno por uno.</div>` +
@@ -2963,14 +2966,14 @@ function panelKPI(tipo) {
 function panelIndicador(x) {
   const corto = x.etiqueta.split(" · ")[0];
   const titulo = corto.charAt(0).toUpperCase() + corto.slice(1);
-  let h = `<h3>${x.icono} ${titulo}</h3>` +
-          `<div class="sb">${x.ventana || "sin ventana declarada"}</div>` +
+  let h = `<h3>${esc(x.icono)} ${esc(titulo)}</h3>` +
+          `<div class="sb">${esc(x.ventana || "sin ventana declarada")}</div>` +
           `<div class="resumen">${kpiTarjeta(x.valor, x.etiqueta, x.clase)}</div>`;
   if (x.detalle && x.detalle.length) {
     h += `<table><tbody>` + x.detalle.map(f =>
-      `<tr><th>${f[0]}</th><td class="n">${f[1]}</td></tr>`).join("") + `</tbody></table>`;
+      `<tr><th>${esc(f[0])}</th><td class="n">${esc(f[1])}</td></tr>`).join("") + `</tbody></table>`;
   }
-  h += `<p class="nota-kpi">Fuente: <b>${x.fuente || "—"}</b>. ` +
+  h += `<p class="nota-kpi">Fuente: <b>${esc(x.fuente || "—")}</b>. ` +
        `Esta cifra rota en la barra de arriba: un chip por dominio, para que el visor no parezca ` +
        `solo un tablero eléctrico.</p>`;
   kpiCaja(h);
@@ -2984,6 +2987,14 @@ function panelIndicador(x) {
 /* La leyenda también se cierra a mano: un cuadro que no se puede quitar estorba. */
 const BOTON_LEYENDA = '<button id="leyenda-x" title="Cerrar la leyenda">✕</button>';
 function engancharCierreLeyenda(el) {
+  // chips del conmutador de combustible: el nombre del campo y el de la capa vienen del repo,
+  // pero viajan por data-* y se leen aquí, no en un onclick inline
+  el.querySelectorAll("button.chip[data-comb]").forEach(ch => {
+    ch.onclick = ev => {
+      ev.preventDefault();
+      cambiarCombustible(ch.dataset.capa, ch.dataset.comb);
+    };
+  });
   const b = document.getElementById("leyenda-x");
   if (!b) return;
   b.onclick = () => {
@@ -3004,10 +3015,10 @@ function singleColor(c) {
   const feats = datos[c.id];
   if (!feats || !feats.length) return null;
   const punto = c.tipo === "punto";   // una capa de puntos no se cuenta en «trazos»
-  return "<h5>" + (c.label || c.id) + "</h5>" +
-    '<div class="ly"><i style="background:' + c.color +
+  return "<h5>" + esc(c.label || c.id) + "</h5>" +
+    '<div class="ly"><i style="background:' + colorSeguro(c.color, "#94a3b8") +
     (punto ? ";width:3px;height:3px;border-radius:50%" : ";height:3px;border-radius:2px") +
-    '"></i><span>' + (c.nota || (punto ? "puntos" : "trazos")) + "</span>" +
+    '"></i><span>' + esc(c.nota || (punto ? "puntos" : "trazos")) + "</span>" +
     "<b>" + nf(feats.length) + "</b></div>";
 }
 
@@ -3018,25 +3029,28 @@ function bloqueLeyenda(c) {
     const e = c.escala;
     // Conmutador de carburante: la misma rampa sirve para gasóleo y gasolina; el botón cambia el
     // campo con el que se colorea y se recalcula todo (color, tamaño y extremos de la leyenda).
+    /* Los chips no llevan onclick inline: dentro de un atributo de evento no hay escapado que
+       valga (el navegador decodifica las entidades antes de evaluar la frase). Se enganchan
+       desde engancharCierreLeyenda() con data-capa/data-comb. */
     const chips = c.alterna ? '<div class="ly ly-chips">' + c.alterna.map(o =>
-        '<button class="chip' + (o.campo === e.campo ? " on" : "") + '" data-comb="' + o.campo +
-        '" onclick="cambiarCombustible(\'' + c.id + '\',\'' + o.campo + '\')">' +
-        o.etiqueta + "</button>").join("") + "</div>" : "";
-    return "<h5>" + (c.label || c.id) + "</h5>" + chips +
+        '<button class="chip' + (o.campo === e.campo ? " on" : "") + '" data-comb="' + esc(o.campo) +
+        '" data-capa="' + esc(c.id) + '">' +
+        esc(o.etiqueta) + "</button>").join("") + "</div>" : "";
+    return "<h5>" + esc(c.label || c.id) + "</h5>" + chips +
       '<div class="ly"><i style="width:100%;height:9px;border-radius:2px;' +
       'background:linear-gradient(90deg,#34d399,#facc15,#ef4444)"></i></div>' +
-      '<div class="ly"><span>' + numES(e.min) + " " + e.unidad + "</span>" +
-      '<b>' + numES(e.max) + " " + e.unidad + "</b></div>";
+      '<div class="ly"><span>' + esc(numES(e.min) + " " + e.unidad) + "</span>" +
+      '<b>' + esc(numES(e.max) + " " + e.unidad) + "</b></div>";
   }
   // `rampa`: la leyenda se declara a mano, escalon a escalon. Sin esto una capa cuyo color ES el
   // dato (IMD del trafico) se queda sin leyenda: no hay etiqueta que deducir del propio color.
   if (c.rampa) {
     const feats = datos[c.id] || [];
     const cuenta = col => feats.reduce((a, f) => a + ((f.properties || {}).color === col ? 1 : 0), 0);
-    return "<h5>" + (c.label || c.id) + "</h5>" +
-      (c.nota ? '<div class="ly-nota">' + c.nota + "</div>" : "") +
-      c.rampa.map(x => `<div class="ly"><i style="background:${x.color}"></i>` +
-        `<span>${x.etiqueta}</span><b>${nf(cuenta(x.color))}</b></div>`).join("") +
+    return "<h5>" + esc(c.label || c.id) + "</h5>" +
+      (c.nota ? '<div class="ly-nota">' + esc(c.nota) + "</div>" : "") +
+      c.rampa.map(x => `<div class="ly"><i style="background:${colorSeguro(x.color, c.color)}"></i>` +
+        `<span>${esc(x.etiqueta)}</span><b>${nf(cuenta(x.color))}</b></div>`).join("") +
       `<div class="ly-total">${nf(feats.length)} tramos</div>`;
   }
   if (!c.colorCampo) return c.leyendaSimple ? singleColor(c) : null;
@@ -3052,7 +3066,8 @@ function bloqueLeyenda(c) {
     const p = f.properties || {};
     const v = p[campoColor];
     if (v === undefined || v === null || v === "") return;
-    const col = c.colores ? (c.colores[v] || c.color) : String(v);
+    // el color puede venir del propio dato (municipios traen #hex): se valida, no se escapa
+    const col = c.colores ? (c.colores[v] || c.color) : colorSeguro(v, c.color);
     // etiquetaCampo manda: en las lineas de Cercanias el color no es la etiqueta, la linea si
     let etiqueta = (c.etiquetaCampo && p[c.etiquetaCampo]) ? nombreTecnologia(p[c.etiquetaCampo])
                  : (p[campoTramo] || p.nivel || p.tramo || null);
@@ -3076,8 +3091,8 @@ function bloqueLeyenda(c) {
   const unidad = (c.corteVar || "").indexOf("paro") !== -1 ? " %"
                : (c.corteVar || "").indexOf("densidad") !== -1 ? " hab/km²"
                : (c.corteVar || "").indexOf("poblacion") !== -1 ? " hab" : "";
-  return "<h5>" + (c.label || c.id) + "</h5>" +
-    (c.nota ? '<div class="ly-nota">' + c.nota + "</div>" : "") +
+  return "<h5>" + esc(c.label || c.id) + "</h5>" +
+    (c.nota ? '<div class="ly-nota">' + esc(c.nota) + "</div>" : "") +
     pares.map(x => {
       // `rangos`: el tramo con su intervalo al lado ("frío · 5–10 °C")
       let etiqueta = (c.rangos && c.rangos[x.lab]) ? x.lab + " · " + c.rangos[x.lab] : x.lab;
@@ -3092,8 +3107,8 @@ function bloqueLeyenda(c) {
                                                      : fmt(desde) + " – " + fmt(hasta));
         }
       }
-      return `<div class="ly"><i style="background:${x.col}"></i>` +
-             `<span>${etiqueta}</span><b>${nf(x.n)}</b></div>`;
+      return `<div class="ly"><i style="background:${colorSeguro(x.col, c.color)}"></i>` +
+             `<span>${esc(etiqueta)}</span><b>${nf(x.n)}</b></div>`;
     }).join("") +
     `<div class="ly-total">${nf(pares.reduce((a, x) => a + x.n, 0))} datos</div>`;
 }
@@ -3534,17 +3549,18 @@ function bloqueIne(p) {
   if (!m) return "";
   const ind = INE_MUN.datos.indicadores || {};
   let lineas = Object.keys(ind).filter(k => m[k] != null)
-    .map(k => `<div class="pd-k"><span>${ind[k].etiqueta}</span><span>${numES(m[k])} ${ind[k].unidad}</span></div>`)
+    .map(k => `<div class="pd-k"><span>${esc(ind[k].etiqueta)}</span><span>${esc(numES(m[k]) + " " + (ind[k].unidad || ""))}</span></div>`)
     .join("");
   // Densidad: sale de la población y la superficie que ya trae el propio polígono, sin otra fuente.
   const hab = Number(p.poblacion), km2 = Number(p.area_km2);
   if (hab > 0 && km2 > 0)
     lineas += `<div class="pd-k"><span>Densidad</span><span>${nf(hab / km2)} hab/km²</span></div>`;
   if (!lineas) return "";
-  return `<div class="pd-sec">INE · renta del municipio ${INE_MUN.datos.anyo || ""}</div>` +
+  const urlIne = urlSegura(INE_MUN.datos.url) || "https://www.ine.es/experimental/atlas/experimental_atlas.htm";
+  return `<div class="pd-sec">INE · renta del municipio ${esc(INE_MUN.datos.anyo || "")}</div>` +
     `<div class="pd-grid">${lineas}</div>` +
-    `<div class="pd-nota">Municipio INE ${cod} · Atlas de distribución de renta de los hogares · ` +
-    `<a href="${INE_MUN.datos.url || "https://www.ine.es/experimental/atlas/experimental_atlas.htm"}" ` +
+    `<div class="pd-nota">Municipio INE ${esc(cod)} · Atlas de distribución de renta de los hogares · ` +
+    `<a href="${urlIne}" ` +
     `target="_blank" rel="noopener">ver en el INE ↗</a></div>`;
 }
 
@@ -3586,7 +3602,7 @@ function abrirPanelDato(p, c, latlng) {
     const firma = nombreCampo(k, c) + "=" + v;     // «Kilómetro 45» dos veces no informa de nada
     if (yaVisto[firma]) continue;
     yaVisto[firma] = 1;
-    filas += `<div class="pd-k"><span>${nombreCampo(k, c)}</span><span>${v}</span></div>`;
+    filas += `<div class="pd-k"><span>${esc(nombreCampo(k, c))}</span><span>${esc(v)}</span></div>`;
   }
 
   // métricas destacadas: los números que importan, en grande y con su unidad
@@ -3605,21 +3621,22 @@ function abrirPanelDato(p, c, latlng) {
   const f = (typeof FUENTES !== "undefined" && FUENTES && FUENTES.capas) ? FUENTES.capas[c.id] : null;
   let pie = "";
   if (f) {
-    const enlace = f.url
-      ? `<a href="${f.url}" target="_blank" rel="noopener">${f.fuente} ↗</a>`
-      : `<span class="pd-fuente">${f.fuente}</span>`;
+    const urlF = urlSegura(f.url);
+    const enlace = urlF
+      ? `<a href="${urlF}" target="_blank" rel="noopener">${esc(f.fuente)} ↗</a>`
+      : `<span class="pd-fuente">${esc(f.fuente)}</span>`;
     pie += `<span>${enlace}</span>`;
-    if (f.licencia) pie += `<span class="pd-fuente">${String(f.licencia).slice(0, 46)}</span>`;
+    if (f.licencia) pie += `<span class="pd-fuente">${esc(String(f.licencia).slice(0, 46))}</span>`;
     // De dónde salió el dato: API, PDF, otro mapa, fichero u OSM. Va en la ficha, no enterrado.
-    if (f.origen_txt) pie += `<span class="pd-fuente">origen: ${f.origen_txt}` +
-      (f.origen_detalle ? ` · ${f.origen_detalle}` : "") + `</span>`;
+    if (f.origen_txt) pie += `<span class="pd-fuente">origen: ${esc(f.origen_txt)}` +
+      (f.origen_detalle ? ` · ${esc(f.origen_detalle)}` : "") + `</span>`;
     if (f.actualizado || f.descargado)
-      pie += `<span class="pd-fuente">dato: ${f.actualizado || f.descargado}</span>`;
+      pie += `<span class="pd-fuente">dato: ${esc(f.actualizado || f.descargado)}</span>`;
   }
   if (p.cod_ine_municipio) {
     // el municipio no se hereda "a ojo": se encaja por geometría contra el polígono oficial
-    pie += `<span class="pd-fuente">municipio: INE ${p.cod_ine_municipio}` +
-           (p.anio_poblacion_municipio ? ` · padrón ${p.anio_poblacion_municipio}` : "") + `</span>`;
+    pie += `<span class="pd-fuente">municipio: INE ${esc(p.cod_ine_municipio)}` +
+           (p.anio_poblacion_municipio ? ` · padrón ${esc(p.anio_poblacion_municipio)}` : "") + `</span>`;
   }
   // contrato del catalogo: licencia en tres estados y caducidad declarada, nunca escondida
   const cat = (window.CATALOGO && window.CATALOGO.capas) ? window.CATALOGO.capas[c.id] : null;
@@ -3630,7 +3647,7 @@ function abrirPanelDato(p, c, latlng) {
     else if (est === "no")
       pie += `<span class="pd-lic no">no redistribuible</span>`;
     else
-      pie += `<span class="pd-lic ok">reutilizable · ${(cat.licencia.nombre || "").slice(0, 34)}</span>`;
+      pie += `<span class="pd-lic ok">reutilizable · ${esc((cat.licencia.nombre || "").slice(0, 34))}</span>`;
     if (cat.caducado)
       pie += `<span class="pd-lic cad">dato de hace ${cat.edad_dias} días (TTL ${Math.round(cat.ttl_segundos / 3600)} h)</span>`;
     // jerarquia de la fuente: el dato de un organismo productor manda sobre el de un agregador
@@ -3649,9 +3666,10 @@ function abrirPanelDato(p, c, latlng) {
   const btnJson = `<a href="#" id="pd-json">Descargar este dato (JSON) ↓</a>`;
   const btnCsv = `<a href="#" id="pd-csv">Descargar la capa (CSV) ↓</a>`;
 
-  const foto = p.imagen
-    ? `<a class="pd-foto" href="${p.imagen}" target="_blank" rel="noopener">` +
-      `<img src="${p.imagen}" alt="Imagen de la cámara" referrerpolicy="no-referrer" loading="lazy" ` +
+  const fotoUrl = urlSegura(p.imagen);
+  const foto = fotoUrl
+    ? `<a class="pd-foto" href="${fotoUrl}" target="_blank" rel="noopener">` +
+      `<img src="${fotoUrl}" alt="Imagen de la cámara" referrerpolicy="no-referrer" loading="lazy" ` +
       `onerror="this.parentElement.style.display='none'"></a>`
     : "";
 
@@ -3677,9 +3695,9 @@ function abrirPanelDato(p, c, latlng) {
     ? "Coordenada del núcleo municipal, no de la instalación: la distancia real puede ser mayor."
     : null;
   cuerpo.innerHTML =
-    `<h3>${titulo}</h3>` +
-    `<div class="pd-cap"><b>${c.grupo}</b> · ${c.label}</div>` +
-    (resumen ? `<div class="pd-res">${resumen}</div>` : "") +
+    `<h3>${esc(titulo)}</h3>` +
+    `<div class="pd-cap"><b>${esc(c.grupo)}</b> · ${esc(c.label)}</div>` +
+    (resumen ? `<div class="pd-res">${esc(resumen)}</div>` : "") +
     foto +
     (hl ? `<div class="pd-hl">${hl}</div>` : "") +
     (filas ? `<div class="pd-grid">${filas}</div>` : "") +
@@ -3687,14 +3705,14 @@ function abrirPanelDato(p, c, latlng) {
     (cerca.length
       ? `<div class="pd-sec">A menos de 30 km · capas ya cargadas</div><div class="pd-cerca">` +
         cerca.map(x =>
-          `<a href="#" data-ir="${x.capa}" data-i="${x.i}">` +
-          `<span>${x.etiqueta}${x.etiqueta === x.rotulo ? "" : " <em>· " + x.rotulo + "</em>"}</span>` +
+          `<a href="#" data-ir="${esc(x.capa)}" data-i="${x.i}">` +
+          `<span>${esc(x.etiqueta)}${x.etiqueta === x.rotulo ? "" : " <em>· " + esc(x.rotulo) + "</em>"}</span>` +
           `<b>${x.d < 1 ? Math.round(x.d * 1000) + " m" : x.d.toFixed(1) + " km"}</b></a>`).join("") +
         `</div>`
       : "") +
-    (cpDe ? `<div class="pd-nota">CP ${cpVal} · ${cpDe.nombre}${cpDe.provincia ? " (" + cpDe.provincia + ")" : ""}` +
-            (cpDe.poblacion ? ` · ${nf(cpDe.poblacion)} hab (padrón ${cpDe.anio || "—"})` : "") +
-            (cpDe.otros && cpDe.otros.length ? ` · el CP también toca ${cpDe.otros.join(", ")}` : "") + `</div>` : "") +
+    (cpDe ? `<div class="pd-nota">CP ${esc(cpVal)} · ${esc(cpDe.nombre)}${cpDe.provincia ? " (" + esc(cpDe.provincia) + ")" : ""}` +
+            (cpDe.poblacion ? ` · ${nf(cpDe.poblacion)} hab (padrón ${esc(cpDe.anio || "—")})` : "") +
+            (cpDe.otros && cpDe.otros.length ? ` · el CP también toca ${esc(cpDe.otros.join(", "))}` : "") + `</div>` : "") +
     (precision ? `<div class="pd-nota">${precision}</div>` : "") +
     `<div class="pd-pie">${btnJson}${btnCsv}${pie}</div>`;
 
@@ -3751,7 +3769,7 @@ async function consultarCaudal(p) {
     const iHoy = Math.max(0, dias.indexOf(hoy));
     const max = Math.max(...vals.filter(v => v != null), 0.1);
     const barras = vals.map((v, i) =>
-      `<i style="height:${v == null ? 2 : Math.max(3, (v / max) * 34)}px" class="${dias[i] === hoy ? "hoy" : ""}" title="${dias[i]}: ${v == null ? "—" : v + " m³/s"}"></i>`).join("");
+      `<i style="height:${v == null ? 2 : Math.max(3, (v / max) * 34)}px" class="${dias[i] === hoy ? "hoy" : ""}" title="${esc(dias[i])}: ${esc(v == null ? "—" : v + " m³/s")}"></i>`).join("");
     caja.innerHTML = '<div class="cl">Caudal modelado (GloFAS)</div>' +
       `<div class="cv">${vals[iHoy] == null ? "—" : nf(vals[iHoy])}<small>m³/s hoy</small></div>` +
       `<div class="spark">${barras}</div>` +
@@ -3777,7 +3795,7 @@ function colorRampa(t) {
 const colorDe = (c, p) => {
   if (c.colorCampo && p) {
     const v = p[c.colorCampo];
-    if (v) return c.colores ? (c.colores[v] || c.color) : String(v);
+    if (v) return c.colores ? colorSeguro(c.colores[v] || c.color, c.color) : colorSeguro(v, c.color);
   }
   if (c.colorPorEscala && c.escala && p) {
     const v = Number(p[c.escala.campo]);
@@ -4058,7 +4076,7 @@ function pintarPuntos(c) {
         className: "burbuja",
         iconSize: [lado, lado], iconAnchor: [lado / 2, lado / 2],
         /* A partir de mil la cifra no cabe y no dice nada: «37k» se lee, «37469» no. */
-        html: `<span style="border-color:${tinte};color:${tinte};font-size:${Math.max(8, Math.round(lado * 0.34))}px">${n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(".", ",") + "k" : n}</span>`
+        html: `<span style="border-color:${colorSeguro(tinte, c.color)};color:${colorSeguro(tinte, c.color)};font-size:${Math.max(8, Math.round(lado * 0.34))}px">${n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(".", ",") + "k" : n}</span>`
       });
       const m = L.marker([lat, lng], { icon: icono, keyboard: false, pane: c.__panel });
       m.on("click", e => {
@@ -4066,7 +4084,7 @@ function pintarPuntos(c) {
            de abrir un panel vacío. */
         POPUP.setLatLng(e.latlng).setContent(completo ? fichaGrupo(items, c)
           : `<div class="ficha"><h4>${n} ${n === 1 ? "punto" : "puntos"}</h4>
-             <p class="nota">Los datos completos de «${c.label || c.id}» están llegando: la cifra
+             <p class="nota">Los datos completos de «${esc(c.label || c.id)}» están llegando: la cifra
              ya es la real, la ficha por punto aparece en cuanto termine la descarga.</p></div>`).openOn(mapa);
         if (completo) engancharGrupo();
         L.DomEvent.stopPropagation(e);
@@ -4322,10 +4340,10 @@ function pintarFiltro() {
         .filter(v => v !== null && v !== undefined && v !== "")))
         .sort((a, b) => String(a).localeCompare(String(b), "es"));
   const total = c.__idx ? c.__idx.total : (c.__feats || []).length;
-  caja.innerHTML = `<label for="filtro-sel">${c.filtroCampo.etiqueta || nombreCampo(campo)}</label>` +
+  caja.innerHTML = `<label for="filtro-sel">${esc(c.filtroCampo.etiqueta || nombreCampo(campo))}</label>` +
     `<select id="filtro-sel"><option value="*">Todas (${nf(total)})</option>` +
-    vals.map(v => `<option value="${String(v).replace(/"/g, "&quot;")}"` +
-      `${String(v) === FILTRO.valor ? " selected" : ""}>${v}</option>`).join("") + "</select>";
+    vals.map(v => `<option value="${esc(v)}"` +
+      `${String(v) === FILTRO.valor ? " selected" : ""}>${esc(v)}</option>`).join("") + "</select>";
   caja.hidden = false;
   const sel = document.getElementById("filtro-sel");
   if (sel) sel.addEventListener("change", e => { FILTRO.valor = e.target.value; aplicarFiltro(); });
@@ -5131,10 +5149,10 @@ cajaQ.addEventListener("input", () => {
     if (/^[0-5][0-9]{4}$/.test(t) && CP_TABLA) {
       const m = CP_TABLA[t] || [];
       cajaR.innerHTML = m.length
-        ? m.map((x, i) => `<div data-cp="${i}">${x[1]}${i === 0 ? "" : " <em>(también)</em>"}` +
-            `<span>CP ${t} · ${x[2] || ""}${x[5] ? " · " + nf(x[5]) + " direcciones" : ""}</span></div>`).join("")
-          + (m.length > 1 ? `<div style="color:var(--tenue);padding:6px 10px">Este CP está en ${m.length} municipios: el principal es ${m[0][1]}</div>` : "")
-        : `<div style="color:var(--tenue)">CP ${t} no está en la tabla (cobertura parcial)</div>`;
+        ? m.map((x, i) => `<div data-cp="${i}">${esc(x[1])}${i === 0 ? "" : " <em>(también)</em>"}` +
+            `<span>CP ${esc(t)} · ${esc(x[2] || "")}${x[5] ? " · " + nf(x[5]) + " direcciones" : ""}</span></div>`).join("")
+          + (m.length > 1 ? `<div style="color:var(--tenue);padding:6px 10px">Este CP está en ${m.length} municipios: el principal es ${esc(m[0][1])}</div>` : "")
+        : `<div style="color:var(--tenue)">CP ${esc(t)} no está en la tabla (cobertura parcial)</div>`;
       cajaR.classList.add("on");
       cajaR.querySelectorAll("[data-cp]").forEach(d => d.addEventListener("click", () => {
         const x = m[+d.dataset.cp];
@@ -5157,7 +5175,7 @@ cajaQ.addEventListener("input", () => {
       }
     }
     cajaR.innerHTML = hits.length ? hits.map((h, i) =>
-      `<div data-hit="${i}">${h.nombre}<span>${h.capa}</span></div>`).join("")
+      `<div data-hit="${i}">${esc(h.nombre)}<span>${esc(h.capa)}</span></div>`).join("")
       : '<div style="color:var(--tenue)">Sin resultados en las capas cargadas</div>';
     cajaR.classList.add("on");
     cajaR.querySelectorAll("[data-hit]").forEach(d => {
@@ -5186,13 +5204,13 @@ function pintarFuentes() {
     const f = FUENTES.capas[c.id] || {};
     const n = conteo[c.id] || f.features;
     const act = f.actualizado || "—";
-    return `<tr class="fila-f" data-f="${c.id}"><td><b>${c.label}</b><br><span class="lic">${c.grupo}</span></td>
-      <td><b>${f.organismo || f.fuente || "—"}</b>${
+    return `<tr class="fila-f" data-f="${esc(c.id)}"><td><b>${esc(c.label)}</b><br><span class="lic">${esc(c.grupo)}</span></td>
+      <td><b>${esc(f.organismo || f.fuente || "—")}</b>${
         (f.publica_via && !String(f.organismo || "").includes(String(f.publica_via)))
-          ? `<br><span class="lic">vía ${String(f.publica_via).slice(0, 30)}</span>` : ""}</td>
-      <td><b>${f.origen_txt || "—"}</b><br><span class="lic">${f.origen_detalle || ""}</span></td>
-      <td>${act}</td>
-      <td><span class="lic">${f.licencia || "—"}</span></td>
+          ? `<br><span class="lic">vía ${esc(String(f.publica_via).slice(0, 30))}</span>` : ""}</td>
+      <td><b>${esc(f.origen_txt || "—")}</b><br><span class="lic">${esc(f.origen_detalle || "")}</span></td>
+      <td>${esc(act)}</td>
+      <td><span class="lic">${esc(f.licencia || "—")}</span></td>
       <td class="c">${n ? n.toLocaleString("es-ES") : "—"}</td></tr>`;
   }).join("");
   tabla.innerHTML = filas;
@@ -5207,23 +5225,23 @@ function pintarFuentes() {
       const fila = document.createElement("tr");
       fila.className = "det";
       fila.innerHTML = "<td colspan='6'><div class='cadena'>" +
-        "<b>Produce el dato:</b> " + (cd.productor || "—") + "<br>" +
-        "<b>Lo publica:</b> " + (cd.publica || "—") + "<br>" +
-        "<b>Lo descarga:</b> " + (cd.consume || "—") + "<br>" +
-        "<b>Cómo llega:</b> " + (f.origen_detalle || f.metodo || "—") +
-        (f.metodo && f.origen_detalle ? " · " + f.metodo : "") + "<br>" +
-        "<span class='fl'>Fecha del dato:</span> " + (f.fecha_dato || "no la declara") +
-        " · <span class='fl'>publicación:</span> " + (f.fecha_publicacion || "—") +
-        " · <span class='fl'>descarga:</span> " + (f.fecha_descarga || "—") +
-        (cd.nota ? "<span class='nota'>" + cd.nota + "</span>" : "") +
+        "<b>Produce el dato:</b> " + esc(cd.productor || "—") + "<br>" +
+        "<b>Lo publica:</b> " + esc(cd.publica || "—") + "<br>" +
+        "<b>Lo descarga:</b> " + esc(cd.consume || "—") + "<br>" +
+        "<b>Cómo llega:</b> " + esc(f.origen_detalle || f.metodo || "—") +
+        (f.metodo && f.origen_detalle ? " · " + esc(f.metodo) : "") + "<br>" +
+        "<span class='fl'>Fecha del dato:</span> " + esc(f.fecha_dato || "no la declara") +
+        " · <span class='fl'>publicación:</span> " + esc(f.fecha_publicacion || "—") +
+        " · <span class='fl'>descarga:</span> " + esc(f.fecha_descarga || "—") +
+        (cd.nota ? "<span class='nota'>" + esc(cd.nota) + "</span>" : "") +
         "</div></td>";
       tr.after(fila);
     });
   });
   $("#fuentes-nota").innerHTML =
-    `Generado el <b>${FUENTES.generado}</b> desde los recibos de descarga. ` +
+    `Generado el <b>${esc(FUENTES.generado)}</b> desde los recibos de descarga. ` +
     `La columna «Actualizado» es la fecha que declara el editor del dato (no la de descarga). ` +
-    `Las capas de OpenStreetMap no declaran fecha: se descargaron el ${FUENTES.generado}.` +
+    `Las capas de OpenStreetMap no declaran fecha: se descargaron el ${esc(FUENTES.generado)}.` +
     (FUENTES.simplificacion ? ` Geometrías simplificadas a 0,0008° (~89 m) para el visor.` : "");
 }
 $("#btn-fuentes").addEventListener("click", () => {
@@ -5264,7 +5282,7 @@ function pintarProyecto() {
     const ne = document.getElementById("n-org");
     if (ne) ne.textContent = orgs.length;
     const caja = document.getElementById("organismos");
-    if (caja) caja.innerHTML = orgs.map(o => '<span class="org">' + o + "</span>").join("");
+    if (caja) caja.innerHTML = orgs.map(o => '<span class="org">' + esc(o) + "</span>").join("");
   }).catch(() => {});
 }
 document.getElementById("btn-proyecto").addEventListener("click", () => {
@@ -5389,8 +5407,8 @@ function pintarSis() {
         h += '<div class="sis-sec">Precio del mercado diario · ' + omie.fecha + '</div>';
         h += '<div class="vivo-fila">' +
              '<span><b>' + omie.media.toFixed(1) + '</b><i>media €/MWh</i></span>' +
-             '<span><b>' + omie.min.toFixed(1) + '</b><i>mín · ' + omie.hora_min + '</i></span>' +
-             '<span><b>' + omie.max.toFixed(1) + '</b><i>máx · ' + omie.hora_max + '</i></span>' +
+             '<span><b>' + omie.min.toFixed(1) + '</b><i>mín · ' + esc(omie.hora_min) + '</i></span>' +
+             '<span><b>' + omie.max.toFixed(1) + '</b><i>máx · ' + esc(omie.hora_max) + '</i></span>' +
              '</div>';
         h += '<div class="nota-pie">OMIE, mercado mayorista. No es el precio final del ' +
              'consumidor: faltan peajes, cargos e impuestos.</div>';
@@ -5404,15 +5422,15 @@ function pintarSis() {
       const filas = gen.filter(x => !x.titulo.toLowerCase().startsWith("generación total"))
         .sort((a, b) => b.valor - a.valor);
       h += '<div class="sis-cab"><span class="tot">' + nf(total) + '</span>' +
-           '<span class="uni">MWh generados</span><span class="dia">' + d.fecha + '</span></div>' +
+           '<span class="uni">MWh generados</span><span class="dia">' + esc(d.fecha) + '</span></div>' +
            '<div class="cabecera"><span class="n">Tecnología</span><span class="track"></span>' +
            '<span class="v">MWh</span><span class="p">%</span></div>';
       filas.forEach(x => {
         const pct = total ? (100 * x.valor / total) : 0;
         const neg = x.valor < 0;
-        h += '<div class="barra"><span class="n">' + x.titulo + '</span>' +
+        h += '<div class="barra"><span class="n">' + esc(x.titulo) + '</span>' +
              '<span class="track"><span class="b" style="width:' + Math.max(neg ? 0.4 : 0.6, Math.abs(pct)) +
-             '%;background:' + (neg ? "#4a5c70" : (x.color || "#22d3ee")) + '"></span></span>' +
+             '%;background:' + (neg ? "#4a5c70" : colorSeguro(x.color, "#22d3ee")) + '"></span></span>' +
              '<span class="v">' + nf(Math.round(x.valor)) + '</span>' +
              '<span class="p">' + (neg ? "—" : pct.toFixed(1) + "%") + '</span></div>';
       });
@@ -5453,7 +5471,7 @@ function pintarSis() {
         const pico = vals.reduce((a, v) => ((v.v || 0) > (a.v || 0) ? v : a), vals[0]);
         const barras = vals.map(v =>
           '<i style="height:' + Math.max(2, ((v.v || 0) / max) * 52) + 'px" title="' +
-          (v.t || "").slice(11, 16) + " · " + nf(v.v) + " " + uni + '"></i>').join("");
+          esc((v.t || "").slice(11, 16)) + " · " + nf(v.v) + " " + uni + '"></i>').join("");
         const ultimo = vals[vals.length - 1];
         const ini = (vals[0].t || "").slice(11, 16), fin = (ultimo.t || "").slice(11, 16);
         h += '<div class="caja"><div class="t">' + titulo + ' · ' +
@@ -5534,7 +5552,7 @@ function pintarAvisoVista(p) {
     : CAPAS.filter(c => SOLO[p] ? SOLO[p].has(c.id) : c.grupo === p).length;
   const txt = (p === "todos")
     ? CAPAS.length + " capas en " + Object.keys(grupos).length + " grupos"
-    : n + " capas · vista <b>" + p + "</b>";
+    : n + " capas · vista <b>" + esc(p) + "</b>";
   aviso.innerHTML = "<span>" + txt + "</span>" +
     (p === "todos" ? "" : '<button id="ver-todo">Ver todas</button>');
   const b = document.getElementById("ver-todo");
@@ -5705,7 +5723,7 @@ window.OpenInfraES = {
       const caja = document.getElementById("panel-dato-cuerpo");
       const panel = document.getElementById("panel-dato");
       if (!caja || !panel) return false;
-      caja.innerHTML = html;
+      caja.innerHTML = saneaHtml(html);
       panel.hidden = false;
       const x = document.getElementById("panel-dato-x");
       if (x) x.title = titulo || "Cerrar";
@@ -5766,14 +5784,14 @@ function abrirSalud() {
   if (ERRORES_JS.length) {
     h += '<h4 style="margin:0 0 6px;font-size:13px;color:#f87171">Errores de JavaScript</h4>' +
          '<table><tbody>' + ERRORES_JS.slice(-12).map(e =>
-           `<tr><td class="n" style="width:64px">${e.t}</td><td>${e.m}</td></tr>`).join("") +
+           `<tr><td class="n" style="width:64px">${esc(e.t)}</td><td>${esc(e.m)}</td></tr>`).join("") +
          '</tbody></table><div style="height:16px"></div>';
   }
   if (vacias.length) {
     h += '<h4 style="margin:0 0 6px;font-size:13px;color:#f87171">Encendidas sin datos</h4>' +
          '<table><tbody>' + vacias.map(c =>
-           `<tr><td>${c.etiqueta}</td><td style="color:var(--suave);font-size:10.6px">${c.id}</td>` +
-           `<td class="n" style="font-size:10.4px">${c.fichero || "—"}</td></tr>`).join("") +
+           `<tr><td>${esc(c.etiqueta)}</td><td style="color:var(--suave);font-size:10.6px">${esc(c.id)}</td>` +
+           `<td class="n" style="font-size:10.4px">${esc(c.fichero || "—")}</td></tr>`).join("") +
          '</tbody></table><div style="height:16px"></div>';
   }
   h += '<h4 style="margin:0 0 6px;font-size:13px">Todas las capas</h4>' +
@@ -5781,10 +5799,10 @@ function abrirSalud() {
        '<th>fuente</th></tr></thead><tbody>' +
        est.slice().sort((a, b) => (a.grupo + a.etiqueta).localeCompare(b.grupo + b.etiqueta)).map(c => {
          const f = fuente[c.id];
-         return `<tr><td>${c.etiqueta}</td><td style="color:var(--suave)">${c.grupo}</td>` +
+         return `<tr><td>${esc(c.etiqueta)}</td><td style="color:var(--suave)">${esc(c.grupo)}</td>` +
                 `<td class="n">${chip(c)}</td>` +
                 `<td style="color:${f ? "var(--suave)" : "#fbbf24"};font-size:10.8px">` +
-                `${f ? (f.fuente || "—") : "SIN DECLARAR"}</td></tr>`;
+                `${f ? esc(f.fuente || "—") : "SIN DECLARAR"}</td></tr>`;
        }).join("") + '</tbody></table>';
 
   cuerpo.innerHTML = h;
@@ -5818,9 +5836,9 @@ document.getElementById("salud-cuerpo").addEventListener("click", e => {
 setTimeout(estado, 200);
 
 </script>
-<script src="transporte/vendor/pmtiles.js?v=2026-11-28p"></script>
-<script src="vendor/protomaps-leaflet.js?v=2026-11-28p"></script>
-<script src="ia.js?v=2026-11-28p"></script>
-<script src="transporte-mapa.js?v=2026-11-28p"></script>
+<script src="transporte/vendor/pmtiles.js?v=2026-11-29a"></script>
+<script src="vendor/protomaps-leaflet.js?v=2026-11-29a"></script>
+<script src="ia.js?v=2026-11-29a"></script>
+<script src="transporte-mapa.js?v=2026-11-29a"></script>
 </body>
 </html>

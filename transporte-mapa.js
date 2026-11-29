@@ -156,8 +156,8 @@
         // L.geoJSON no siempre hereda `pane`: se fija capa a capa antes de entrar al mapa.
         if (l.options) l.options.pane = pane(mapa());
         const p = f.properties || {};
-        if (p.de && p.a) l.bindTooltip(p.de + " → " + p.a + (p.op ? " · " + p.op : ""), { sticky: true });
-        else if (p.iata || p.codigo) l.bindTooltip(String(p.nombre || p.iata || p.codigo), { direction: "top" });
+        if (p.de && p.a) l.bindTooltip(esc(p.de) + " → " + esc(p.a) + (p.op ? " · " + esc(p.op) : ""), { sticky: true });
+        else if (p.iata || p.codigo) l.bindTooltip(esc(String(p.nombre || p.iata || p.codigo)), { direction: "top" });
       },
     });
     fetch(BASE + "aereo.geojson")
@@ -263,6 +263,9 @@
   #tp-caja .pie{color:#5f6d86;font-size:10px;margin-top:10px;line-height:1.4}
   `;
 
+  // El escapado es UNO y vive en index.html (esc): aquí se usa el mismo, sin copia paralela.
+  const esc = (v) => window.esc(v);
+
   function monta() {
     const st = document.createElement("style");
     st.textContent = CSS;
@@ -323,7 +326,7 @@
     const p = paradas[0];
     const filas = (p.lineas || []).map((l) => {
       const modo = MODOS[l.modo] || MODOS[String(l.modo)] || "Línea";
-      return '<li><b>' + l.linea + "</b><span>" + modo + " · " + l.desde + "–" + l.hasta + "</span></li>";
+      return '<li><b>' + esc(l.linea) + "</b><span>" + esc(modo) + " · " + esc(l.desde) + "–" + esc(l.hasta) + "</span></li>";
     }).join("");
     const nota = filas
       ? '<div class="tp-pop-n">Horas del GTFS del NAP' + (p.dias && p.dias.indexOf("laborable") >= 0
@@ -334,14 +337,14 @@
     // siguiente que sí, diciendo cuál es y a qué distancia.
     const ps = paradas.find((x) => (x.salidas || []).length) || null;
     const salidas = (ps ? ps.salidas : []).map((x) =>
-      '<div class="tp-sal"><b>' + x.hora + "</b><span>" + x.linea + "</span><em>"
-      + (x.destino || "") + "</em></div>").join("");
+      '<div class="tp-sal"><b>' + esc(x.hora) + "</b><span>" + esc(x.linea) + "</span><em>"
+      + esc(x.destino || "") + "</em></div>").join("");
     L.popup({ className: "tp-pop", maxWidth: 310 })
       .setLatLng([p.lat, p.lon])
-      .setContent('<div class="tp-pop-h">' + p.nombre + "</div>"
-        + '<div class="tp-pop-d">a ' + p.metros + " m</div>"
+      .setContent('<div class="tp-pop-h">' + esc(p.nombre) + "</div>"
+        + '<div class="tp-pop-d">a ' + esc(p.metros) + " m</div>"
         + (salidas ? '<div class="tp-pop-sh">Próximas salidas'
-          + (ps !== p ? " · " + ps.nombre + " (" + ps.metros + " m)" : "") + "</div>"
+          + (ps !== p ? " · " + esc(ps.nombre) + " (" + esc(ps.metros) + " m)" : "") + "</div>"
           + '<div class="tp-pop-s">' + salidas + "</div>" : "")
         + (filas ? '<ul class="tp-pop-l">' + filas + "</ul>" : "") + nota)
       .openOn(m);
