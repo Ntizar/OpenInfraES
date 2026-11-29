@@ -69,7 +69,7 @@ NO_DATO = {"index.json", "catalogo.json", "fuentes.json", "esquema.json", "vocab
            "_huellas_deuda.json", "alias_demarcaciones.json", "cp_municipios.json"}
 CLAVES_FECHA = ("descargado", "capturado", "generado", "actualizado", "elaborado")
 CLAVES_URL = ("url", "url_geojson", "url_csv", "enlace", "origen")
-CLAVES_DERIVADO = ("derivado_de", "fuente")   # un fichero propio cita su fuente sin URL
+CLAVES_DERIVADO = ("derivado_de", "derivado")  # un fichero propio cita de que se calculo
 
 
 def rel(ruta):
@@ -143,12 +143,20 @@ def recibo_de(ruta):
 
 
 def campos(rec):
-    """Normaliza un recibo: unos declaran `fuente`, otros `origen`; la fecha igual."""
+    """Normaliza un recibo: unos declaran `url`, otros `origen`; la fecha igual.
+
+    `fuente` NO cuenta como URL: «MITECO» no permite reconstruir nada. O hay enlace, o hay
+    `derivado_de` que diga de que fichero/capa se calculo este.
+    """
     if not isinstance(rec, dict):
-        return {"url": "", "licencia": "", "fecha": None}
+        return {"url": "", "licencia": "", "fecha": None, "derivado": ""}
     url = next((str(rec[k]) for k in CLAVES_URL if rec.get(k)), "")
-    if not url:
-        url = next((str(rec[k]) for k in CLAVES_DERIVADO if rec.get(k)), "")
+    # Un fichero calculado aqui (simplificado, agregados, perfil municipal) no tiene URL de
+    # origen porque no viene de fuera: pedirle una es pedir la cosa equivocada. Lo que hace
+    # falta es saber DE QUE se deriva. Sin esta salida, el gate marcaria 16 capas propias como
+    # si les faltara la fuente, y el que lo lea perderia el tiempo buscando una URL que no
+    # existe (o peor: se la inventaria para callar el aviso).
+    derivado = next((str(rec[k]) for k in CLAVES_DERIVADO if rec.get(k)), "").strip()
     lic = str(rec.get("licencia") or "")
     fecha = None
     for k in CLAVES_FECHA:
@@ -167,7 +175,7 @@ def campos(rec):
             break
     if fecha and fecha.tzinfo:
         fecha = fecha.astimezone(datetime.timezone.utc).replace(tzinfo=None)
-    return {"url": url, "licencia": lic, "fecha": fecha}
+    return {"url": url, "licencia": lic, "fecha": fecha, "derivado": derivado}
 
 
 def es_url(v):
@@ -288,7 +296,8 @@ def revisar(datos, deuda, estricto, dias_aviso):
             errores.append("%s: recibo ilegible (%s)" % (nombre, e))
             continue
         f = campos(rec)
-        if not es_url(f["url"]):
+        # linaje = de donde viene: un enlace real, o de que se deriva si se calculo aqui
+        if not es_url(f["url"]) and not f["derivado"]:
             marcar(clave, "sin_url")
         if not f["licencia"]:
             marcar(clave, "sin_licencia")
