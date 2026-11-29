@@ -1,0 +1,32 @@
+{
+ "capa": "paradas-autobus",
+ "titulo": "Paradas y estaciones de autobús",
+ "fuente": "OpenStreetMap · Overpass API",
+ "editor": "OpenStreetMap contributors",
+ "licencia": "ODbL 1.0",
+ "url": "https://overpass-api.de/api/interpreter",
+ "paradas": 87401,
+ "paradas_con_nombre": 80410,
+ "estaciones": 213,
+ "municipios_con_paradas": 4345,
+ "santander": 485,
+ "top_municipios": {
+  "Madrid": 5580,
+  "Barcelona": 2539,
+  "Murcia": 1447,
+  "València": 1415,
+  "Málaga": 1220,
+  "Palmas de Gran Canaria, Las": 1208,
+  "Vigo": 1130,
+  "Sevilla": 1079,
+  "Palma": 1016,
+  "Zaragoza": 985,
+  "Granada": 849,
+  "Alicante": 808
+ },
+ "descargado": "2026-11-29T13:43:42Z",
+ "metodo": "Una consulta nacional a Overpass (`highway=bus_stop` y `amenity=bus_station` en el área de España); el municipio se asigna por polígono del INE, no por radio",
+ "aviso": "OSM no es un censo de operadores: es lo que está mapeado. Una parada puede faltar, tener otro nombre o estar en desuso. El municipio se calcula por polígono; una parada en el borde puede caer en el municipio vecino.",
+ "ttl_horas": 8760,
+ "texto": "87401 paradas en 4345 municipios · 213 estaciones"
+}

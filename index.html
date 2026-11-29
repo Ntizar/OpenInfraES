@@ -1812,6 +1812,19 @@ const CAPAS = [
     popupTitulo:"tipo_sitio" },
   // Gasóleo y gasolina, con la misma vara y un conmutador en la leyenda: antes solo se pintaba el
   // gasóleo A y quien repostaba gasolina no tenía nada que ver en el mapa.
+  /* --- Paradas y estaciones de autobús (OSM). Las paradas de una ciudad son cientos: se piden por
+     área de municipio en las capitales, no de toda España (serían 200.000). `ciudad` permite
+     contar y filtrar por término municipal desde el asistente. --- */
+  { id:"paradas-autobus", grupo:"Transporte", label:"Paradas de autobús", tipo:"punto", on:false,
+    color:"#3b82f6", fichero:"datos/paradas_autobus.geojson", radio:3, zoomMin:11,
+    popupTitulo:"nombre",
+    campos:["ciudad","codigo","operador"],
+    etiquetas:{ciudad:"Ciudad", codigo:"Código del poste", operador:"Operador"} },
+  { id:"estaciones-autobus", grupo:"Transporte", label:"Estaciones de autobús", tipo:"punto", on:false,
+    color:"#1d4ed8", fichero:"datos/estaciones_autobus.geojson", radio:6, zoomMin:8,
+    popupTitulo:"nombre",
+    campos:["ciudad","operador"],
+    etiquetas:{ciudad:"Ciudad", operador:"Operador"} },
   { id:"carburantes", grupo:"Tiempo real", label:"Carburantes · precio por surtidor", tipo:"punto", on:false,
     color:"#22c55e", fichero:"datos/carburantes.geojson", carpeta:"datos/carburantes", radio:4, zoomMin:7,
     colorPorEscala:true, radioPorMagnitud:true, radioMin:3, radioMax:9,

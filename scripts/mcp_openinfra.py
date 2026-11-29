@@ -2782,6 +2782,8 @@ def autochequeo() -> int:
         ("¿cuánta potencia eólica hay en Zamora?", "eolicos"),
         ("¿cuántos semáforos hay en Madrid?", "madrid-semaforos"),
         ("¿cuánta gente vive en Valladolid?", "municipios"),
+        ("¿cuántas paradas de autobús hay en Santander?", "paradas-autobus"),
+        ("¿cuántas estaciones de autobús hay en Santander capital?", "estaciones-autobus"),
     ]
     for pregunta, capa in CONTROLES:
         r = t_puedo_responder({"pregunta": pregunta})

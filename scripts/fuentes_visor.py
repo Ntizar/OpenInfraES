@@ -486,6 +486,16 @@ def main():
                              "url": url, "metodo": met}
 
 
+    r = leer("paradas_autobus_recibo.json", {})
+    if r:
+        for cid, titulo in (("paradas-autobus", "Paradas de autobús"),
+                            ("estaciones-autobus", "Estaciones de autobús")):
+            fuentes[cid] = {"capa": cid, "titulo": titulo, "fuente": "OpenStreetMap · Overpass",
+                            "editor": "OpenStreetMap contributors", "licencia": "ODbL 1.0",
+                            "actualizado": r.get("descargado"), "descargado": HOY,
+                            "features": r.get("paradas") if "paradas" in cid else r.get("estaciones"),
+                            "url": r.get("url"), "metodo": r.get("metodo"), "aviso": r.get("aviso")}
+
     r = leer("humedales_recibo.json", {})
     if r:
         fuentes["humedales"] = {"capa": "humedales", "titulo": "Humedales · Inventario Español",

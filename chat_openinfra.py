@@ -47,13 +47,14 @@ MODELO = os.environ.get("NAN_MODELO", "qwen3.6")
 SISTEMA = """Eres el asistente de OpenInfraES, un visor de infraestructura de España.
 
 Responde SIEMPRE con un único objeto JSON, sin texto alrededor:
-{"verbo":"volar|encender|filtrar|mezclar|foto|responder","entidad":"","campo":"","valor":"","texto":""}
+{"verbo":"volar|encender|filtrar|mezclar|foto|contar|responder","entidad":"","campo":"","valor":"","texto":""}
 
 - "volar": ir a un lugar. "entidad" = municipio, estación o instalación, tal cual suena.
 - "encender": activar una capa. "entidad" = nombre de la capa como la diría un humano.
 - "filtrar": subconjunto de una capa. "campo" y "valor".
 - "mezclar": cruzar dos capas por municipio. "campo" = campo numérico de la coropleta.
 - "foto": cámara de tráfico. "entidad" = «A-2 km 10».
+- "contar": cuántos hay de algo en un sitio. "entidad" = «paradas de autobús en Santander».
 - "responder": todo lo demás. "texto" breve, en castellano, sin markdown.
 No inventes coordenadas ni cifras: si no lo sabes, usa "responder" y dilo."""
 
@@ -295,13 +296,21 @@ def buscar_estacion(texto, limite=3):
     return [e for _, e in res[:limite]]
 
 
-def buscar_capa(texto):
+def buscar_capa(texto, solo_datos=False):
+    """Capa que mejor responde a lo que se pide.
+
+    `solo_datos=True` descarta las que se sirven como teselas (NAP, GTFS, vuelos): se pueden
+    encender en el mapa, pero no hay fichero detrás que contar ni sumar. Sin este filtro,
+    «cuántas paradas de autobús en Santander» acababa encendiendo 207.943 teselas en vez de contar.
+    """
     obj = _consulta(texto)
     if not obj:
         return None
     palabras = [p for p in obj.split() if len(p) > 2] or obj.split()
     mejor, puntos_mejor = None, 0
     for cid, c in capas().items():
+        if solo_datos and not c.get("fichero"):
+            continue
         alias = (_norm(c.get("etiqueta") or "") + " " + _norm(cid.replace("-", " "))
                  + " " + _norm(c.get("grupo") or "") + " " + _norm(" ".join(c.get("alias") or [])))
         if _norm(c.get("etiqueta") or "") == obj:
@@ -1137,6 +1146,143 @@ RE_POBLACION = re.compile(r"poblacion|habitantes|cuanta gente|cuantos viven|cuan
 RE_PROVINCIA = re.compile(r"provincia|en que provincia|donde queda|donde esta", re.I)
 
 
+# ------------------------------------------------------------------ contar en un sitio
+RE_CONTAR = re.compile(r"\bcuant[oa]s?\b")
+
+
+def _punto_de(geom):
+    if not geom:
+        return None
+    if geom.get("type") == "Point":
+        c = geom.get("coordinates") or []
+        return (c[0], c[1]) if len(c) >= 2 else None
+    c = _centroide(geom)
+    return (c[0], c[1]) if c else None
+
+
+def _en_anillo(lon, lat, anillo) -> bool:
+    """Ray casting. Sin shapely: es una capa de municipios y no se va a tragar una dependencia."""
+    dentro = False
+    j = len(anillo) - 1
+    for i in range(len(anillo)):
+        xi, yi = anillo[i][0], anillo[i][1]
+        xj, yj = anillo[j][0], anillo[j][1]
+        if (yi > lat) != (yj > lat):
+            xc = (xj - xi) * (lat - yi) / ((yj - yi) or 1e-12) + xi
+            if lon < xc:
+                dentro = not dentro
+        j = i
+    return dentro
+
+
+def _en_geometria(lon, lat, geom) -> bool:
+    """Dentro del polígono; los huecos (un enclave) no cuentan."""
+    if not geom:
+        return False
+    t = geom.get("type")
+    if t == "Polygon":
+        poligonos = [geom.get("coordinates") or []]
+    elif t == "MultiPolygon":
+        poligonos = geom.get("coordinates") or []
+    else:
+        return False
+    for anillos in poligonos:
+        if not anillos:
+            continue
+        if _en_anillo(lon, lat, anillos[0]) and not any(_en_anillo(lon, lat, h) for h in anillos[1:]):
+            return True
+    return False
+
+
+def accion_contar(texto):
+    """«¿Cuántas paradas de autobús hay en Santander?»: cuenta objetos de una capa DENTRO del
+    término municipal, con el polígono del INE.
+
+    Es la pregunta que el asistente contestaba con «no tengo acceso a una lista específica»: no
+    faltaba el dato, faltaba contar. Se resuelve sin modelo y sin red, y si la capa o el municipio
+    no existen devuelve None para que decida otro, en vez de inventar un cero.
+    """
+    t = _norm(texto)
+    # «¿cuántas paradas hay en Santander?» o, sin el «cuántas», «paradas de autobús en Santander»:
+    # las dos quieren el número. Lo que NO entra aquí es una orden de vuelo explícita.
+    if not RE_CONTAR.search(t) and re.search(r"\b(llevame|vamos|ir|ve|ver|ensename|muestrame)\b", t):
+        return None
+    m = re.search(r"\b(?:en|dentro de)\s+([a-z0-9 \-/']+)$", t)
+    if not m:
+        return None
+    lugar = m.group(1)
+    entidad = t[:m.start()]
+    entidad = re.sub(r"\b(cuant[oa]s?|numero de|que cantidad de|total de|hay|existen|tiene|"
+                     r"tenemos|se cuentan|se contabilizan|de|del)\b", " ", entidad)
+    entidad = re.sub(r"\s+", " ", entidad).strip()
+    if len(entidad) < 3:
+        return None
+    # «santander capital», «madrid ciudad», «término municipal de X»
+    lugar = re.sub(r"\b(capital|ciudad|municipio|termino municipal|term municipal)\b", " ", lugar)
+    lugar = re.sub(r"\s+", " ", lugar).strip()
+    if not lugar:
+        return None
+
+    cid = buscar_capa(entidad, solo_datos=True)
+    if not cid:
+        return None
+    mun = buscar_municipio(lugar, limite=1)
+    if not mun:
+        return None
+    mun = mun[0]
+    c = capas().get(cid) or {}
+    fichero = os.path.basename(str(c.get("fichero") or ""))
+    if not fichero:
+        return None
+    gj = _carga(fichero) or {"features": []}
+    feats = gj.get("features") or []
+    if not feats:
+        return None
+
+    geom_mun = None
+    for f in (_carga("municipios.geojson") or {}).get("features") or []:
+        if str((f.get("properties") or {}).get("cod_ine") or "") == str(mun["cod_ine"]):
+            geom_mun = f.get("geometry")
+            break
+
+    n, dentro_nombres = 0, []
+    for f in feats:
+        p = _punto_de(f.get("geometry"))
+        if not p:
+            continue
+        esta = (_en_geometria(p[0], p[1], geom_mun) if geom_mun
+                else _dist_km(mun["lat"], mun["lon"], p[1], p[0]) <= 6)
+        if esta:
+            n += 1
+            nombre_f = (f.get("properties") or {}).get("nombre")
+            if nombre_f and len(dentro_nombres) < 3:
+                dentro_nombres.append(nombre_f)
+
+    etiqueta = (c.get("etiqueta") or cid).strip().lower()
+    total = len(feats)
+
+    def miles(k):
+        return f"{k:,}".replace(",", ".")
+
+    if n == 0:
+        texto = (f"Ninguna de las {miles(total)} de «{etiqueta}» que tengo cae en el término "
+                 f"municipal de {mun['nombre']}.")
+    elif n == 1:
+        texto = (f"1 de «{etiqueta}» en {mun['nombre']} (término municipal); "
+                 f"{miles(total)} en toda España.")
+    else:
+        texto = (f"{miles(n)} de «{etiqueta}» en {mun['nombre']} (término municipal); "
+                 f"{miles(total)} en toda España.")
+    if dentro_nombres and n <= 3:
+        texto += " " + " · ".join(dentro_nombres[:3]) + "."
+    return {"verbo": "responder", "texto": texto,
+            "acciones": [{"tipo": "capa", "id": cid, "visible": True},
+                         {"tipo": "volar", "centro": [mun["lon"], mun["lat"]], "zoom": 13,
+                          "etiqueta": mun["nombre"]}],
+            "dato": {"capa": cid, "municipio": mun["nombre"], "n": n, "total": total,
+                     "poligono": bool(geom_mun)}}
+
+
 def accion_dato(texto):
     """Renta, población o provincia de un municipio, con la cifra del INE que hay cargada."""
     t = _norm(texto)
@@ -1241,6 +1387,12 @@ def intencion_local(frase, lat=None, lon=None):
     if re.search(r"\bcerca\b|alrededor", t):
         return accion_cerca(lat, lon)
 
+    # «cuántas paradas de autobús hay en Santander»: contar dentro del término municipal antes
+    # de que el patrón de vuelo se quede con el nombre de la ciudad.
+    r = accion_contar(f)
+    if r:
+        return r
+
     # antes del vuelo: «la renta media de Madrid» no es «llévame a Madrid»
     r = accion_dato(f)
     if r:
@@ -1316,6 +1468,7 @@ def resolver(frase, lat=None, lon=None):
         verbo, entidad = (it.get("verbo") or "").lower(), it.get("entidad") or ""
         for fn, verbos in ((accion_volar, ("volar",)), (accion_encender, ("encender", "capa")),
                            (accion_foto, ("foto",)), (accion_mezclar, ("mezclar",)),
+                           (accion_contar, ("contar", "cuantos", "cuantas")),
                            (accion_filtrar, ("filtrar",))):
             if verbo in verbos:
                 r = fn(entidad or frase)
@@ -1336,6 +1489,9 @@ def resolver(frase, lat=None, lon=None):
 # ------------------------------------------------------------------ prueba
 PRUEBAS = [
     ("llévame a Bilbao", "volar"),
+    ("cuántas paradas de autobús hay en Santander", "responder"),
+    ("cuántas estaciones de autobús hay en Santander capital", "responder"),
+    ("cuántos humedales hay en Santander", "responder"),
     ("llévame a Madrid", "volar"),
     ("enséñame las cámaras", "capa"),
     ("km 10 de la A-2 enséñame la foto en tiempo real", "foto"),
