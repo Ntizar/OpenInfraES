@@ -1,5 +1,5 @@
 {
-"generado": "2026-11-29T12:22:32Z",
+"generado": "2026-11-29T12:57:32Z",
 "regla": "nacional si >= 20 provincias o bbox > 45% de España; ccaa si una sola comunidad; provincia si una sola; el resto, parcial",
 "capas": {
 "l400": {
@@ -2504,7 +2504,7 @@
 "Principado de Asturias",
 "Región de Murcia"
 ],
-"features": 751,
+"features": 723,
 "bbox": [
 -8.7568,
 36.4427,
@@ -2523,6 +2523,7 @@
 "05",
 "06",
 "07",
+"08",
 "09",
 "10",
 "11",
@@ -2531,6 +2532,7 @@
 "14",
 "15",
 "16",
+"17",
 "18",
 "19",
 "21",
@@ -2555,7 +2557,6 @@
 "40",
 "41",
 "42",
-"43",
 "44",
 "45",
 "46",
@@ -2581,10 +2582,10 @@
 "Principado de Asturias",
 "Región de Murcia"
 ],
-"features": 920,
+"features": 958,
 "bbox": [
 -16.8874,
-28.2901,
+27.9963,
 3.2924,
 43.6881
 ]
@@ -2948,16 +2949,17 @@
 "08",
 "11",
 "12",
+"15",
 "17",
 "19",
 "20",
 "24",
+"25",
 "28",
 "29",
 "30",
 "33",
 "39",
-"40",
 "41",
 "43",
 "45",
@@ -2974,16 +2976,17 @@
 "Cataluña",
 "Comunidad Valenciana",
 "Comunidad de Madrid",
+"Galicia",
 "País Vasco",
 "Principado de Asturias",
 "Región de Murcia"
 ],
-"features": 320,
+"features": 328,
 "bbox": [
--6.2881,
+-8.231,
 36.4087,
 3.1579,
-43.5365
+43.6863
 ]
 },
 "calidad-aire-vivo": {
@@ -3981,6 +3984,66 @@
 27.817,
 2.53,
 43.616
+]
+},
+"humedales": {
+"ambito": "nacional",
+"etiqueta": "España",
+"provincias": [
+"02",
+"03",
+"04",
+"05",
+"06",
+"07",
+"08",
+"10",
+"11",
+"12",
+"13",
+"14",
+"15",
+"16",
+"17",
+"18",
+"19",
+"21",
+"22",
+"27",
+"29",
+"30",
+"33",
+"36",
+"37",
+"39",
+"41",
+"43",
+"44",
+"45",
+"46",
+"47",
+"50"
+],
+"ccaa": [
+"Andalucía",
+"Aragón",
+"Cantabria",
+"Castilla y León",
+"Castilla-La Mancha",
+"Cataluña",
+"Comunidad Valenciana",
+"Extremadura",
+"Galicia",
+"Illes Balears",
+"Principado de Asturias",
+"Región de Murcia"
+],
+"features": 1211,
+"bbox": [
+-9.0388,
+36.1922,
+4.2058,
+43.7075
 ]
 },
 "tuneles-rce": {

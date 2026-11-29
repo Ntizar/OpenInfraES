@@ -992,13 +992,30 @@
    "origen_detalle": "Servicio web del organismo",
    "bytes": 32616
   },
+  "humedales": {
+   "capa": "humedales",
+   "titulo": "Humedales · Inventario Español",
+   "fuente": "IGDE / IGN",
+   "editor": "Instituto Geográfico Nacional · IDeE",
+   "licencia": "© IGN · IDeE · CC BY 4.0",
+   "actualizado": "2026-11-29T12:57:10Z",
+   "descargado": "2026-11-29",
+   "features": 1211,
+   "url": "https://servicios.idee.es/wfs-inspire/hidrografia",
+   "metodo": "WFS 2.0 `hy-p:Wetland` paginado en EPSG:4326, GML 3.2 parseado aquí (Polygon y MultiSurface); el área se mide por fórmula esférica",
+   "aviso": "El WFS solo sirve GML: no hay GeoJSON. `tipo_codigo` es un código del inventario sin diccionario publicado y el área es medida, no la oficial.",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 6846204
+  },
   "incendios-activos": {
    "capa": "incendios-activos",
    "titulo": "Focos de calor activos (NASA FIRMS)",
    "fuente": "NASA FIRMS",
    "editor": "NASA LANCE / EOSDIS",
    "licencia": "Datos abiertos NASA (FIRMS/LANCE) · atribución «NASA FIRMS»",
-   "actualizado": "2026-11-29T12:04:55Z",
+   "actualizado": "2026-11-29T12:42:40Z",
    "descargado": "2026-11-29",
    "features": 26,
    "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/",
@@ -1402,15 +1419,15 @@
    "fuente": "Operadores (Renfe)",
    "editor": "GTFS-Realtime",
    "licencia": "condiciones del editor",
-   "actualizado": "2026-11-29T11:42:25",
-   "descargado": "2026-11-29T11:42:39",
-   "features": 320,
+   "actualizado": "2026-11-29T12:42:25",
+   "descargado": "2026-11-29T12:42:41",
+   "features": 328,
    "url": "https://gtfsrt.renfe.com/vehicle_positions.pb",
    "metodo": "protobuf GTFS-RT, refresco continuo",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 91263
+   "bytes": 93722
   },
   "aemet-zonas": {
    "capa": "aemet-zonas",
@@ -1451,14 +1468,14 @@
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
    "actualizado": "2026-11-29T13:30",
-   "descargado": "2026-11-29T12:39:04Z",
+   "descargado": "2026-11-29T12:42:42Z",
    "features": 52,
    "url": "https://open-meteo.com/",
    "metodo": "modelo ICON/GFS por provincia sobre el shape de nuts3_es.geojson (consulta en el centroide, pintado en el poligono), paso 15 min",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Interpolación IDW sobre Open-Meteo",
-   "bytes": 48817
+   "bytes": 48819
   },
   "clima-viento": {
    "capa": "clima-viento",
@@ -1467,14 +1484,14 @@
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
    "actualizado": "2026-11-29T13:30",
-   "descargado": "2026-11-29T12:39:04Z",
+   "descargado": "2026-11-29T12:42:42Z",
    "features": 52,
    "url": "https://open-meteo.com/",
    "metodo": "interpolacion IDW vectorial sobre rejilla propia, barbas de 2 vertices; rejilla aparte para Canarias",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes",
-   "bytes": 54027
+   "bytes": 54026
   },
   "alojamiento-ign": {
    "capa": "alojamiento-ign",
@@ -1806,7 +1823,7 @@
    "editor": "Open-Meteo",
    "licencia": "CC BY 4.0",
    "actualizado": "2026-11-29T13:30",
-   "descargado": "2026-11-29T12:39:04Z",
+   "descargado": "2026-11-29T12:42:42Z",
    "features": 52,
    "fecha_dato": null,
    "url": "https://open-meteo.com/",
@@ -1822,7 +1839,7 @@
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
    "actualizado": "2026-11-29T13:30",
-   "descargado": "2026-11-29T12:39:04Z",
+   "descargado": "2026-11-29T12:42:42Z",
    "features": 52,
    "fecha_dato": null,
    "url": "https://open-meteo.com/",
@@ -2274,5 +2291,5 @@
    "kb": 7
   }
  },
- "total_capas": 132
+ "total_capas": 133
 }

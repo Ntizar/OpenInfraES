@@ -2,14 +2,14 @@
  "capa": "vocabulario",
  "titulo": "Vocabulario de códigos de las fuentes",
  "fuente": "datos/vocabulario.json (a mano) medido sobre los GeoJSON publicados",
- "generado": "2026-11-29T12:34:39Z",
+ "generado": "2026-11-29T12:57:25Z",
  "campos_declarados": 17,
  "codigos_comunes": 9,
- "sin_diccionario": 6,
- "campos_enumerados": 60,
+ "sin_diccionario": 7,
+ "campos_enumerados": 61,
  "campos_con_diccionario": 39,
  "campos_con_huecos": 24,
- "valores": 106630,
+ "valores": 107851,
  "cobertura_pct": 99.85,
  "huecos": {
   "aforos.sensor": {
@@ -143,5 +143,5 @@
    "VL": 1
   }
  },
- "texto": "60 campos enumerados · 99.8% de los valores con etiqueta · 24 campos con códigos sin traducir"
+ "texto": "61 campos enumerados · 99.9% de los valores con etiqueta · 24 campos con códigos sin traducir"
 }

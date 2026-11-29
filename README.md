@@ -130,7 +130,7 @@ partida— está en [`docs/DATOS.md`](docs/DATOS.md).
 
 ## Capas del visor
 
-**108 capas en 17 grupos temáticos**, con carga bajo demanda: nada se descarga hasta que lo enciendes.
+**109 capas en 17 grupos temáticos**, con carga bajo demanda: nada se descarga hasta que lo enciendes.
 
 <!-- CIFRAS-GRUPOS:INICIO (lo reescribe scripts/cifras.py) -->
 | Grupo | Capas | Objetos |
@@ -138,12 +138,12 @@ partida— está en [`docs/DATOS.md`](docs/DATOS.md).
 | **Red eléctrica** | 4 | 5.593 |
 | **Generación** | 9 | 9.952 |
 | **Gas** | 6 | 843 |
-| **Agua** | 15 | 17.753 |
+| **Agua** | 16 | 18.964 |
 | **Demografía** | 6 | 45.668 |
 | **Transporte** | 26 | 48.050 |
 | **Ciudad** | 8 | 56.752 |
 | **DGT · Tráfico** | 4 | 15.802 |
-| **Tiempo real** | 5 | 12.750 |
+| **Tiempo real** | 5 | 12.758 |
 | **Riesgo** | 5 | 10.260 |
 | **Medio ambiente** | 4 | 16.130 |
 | **Patrimonio** | 1 | 20.116 |
@@ -152,13 +152,13 @@ partida— está en [`docs/DATOS.md`](docs/DATOS.md).
 | **Equipamientos** | 2 | 3.540 |
 | **Relieve** | 2 | 19.739 |
 | **Clima** | 2 | 104 |
-| **Total** | **108** | **338.621** |
+| **Total** | **109** | **339.840** |
 <!-- CIFRAS-GRUPOS:FIN -->
 
 Los objetos se cuentan de los ficheros que usa cada grupo **sin contar dos veces el mismo fichero**
 (400 y 220 kV son dos capas del mismo GeoJSON, y cuatro capas de generación leen `plantas.geojson`).
 **No coinciden con lo que se ve en pantalla**: una capa apagada no ha descargado nada. El catálogo
-completo —132 entradas, incluidas las que todavía no son capa— va en `datos/fuentes.json`.
+completo —133 entradas, incluidas las que todavía no son capa— va en `datos/fuentes.json`.
 
 Los grupos se encienden de un golpe con las **vistas temáticas** de arriba: **Todo · Eléctrico · Gas ·
 Agua · Transporte · DGT · En vivo · Riesgo**. Al elegir una vista se encienden sus capas **y el panel
@@ -445,9 +445,9 @@ hay que atribuir a OpenStreetMap y compartir igual. El **código** (visor, scrip
 
 | | |
 |---|---|
-| Capas en el visor | **108** |
+| Capas en el visor | **109** |
 | Grupos temáticos | **17** |
-| Capas documentadas en `fuentes.json` | **132** |
+| Capas documentadas en `fuentes.json` | **133** |
 | Fusión geoespacial | **4.784 EDAR** únicas desde 8.708 filas de tres fuentes |
 | Organismos citados | **26** — MITECO, MITMA, IGN, REE, DGT, AEMET, CSN, CORES, Enagás, ENRESA, INE, Renfe, Adif, EMSC-CSEM, I-ReWater HUB, OpenStreetMap |
 | Fuentes sin clave | MITECO, IGN, MITMA, Enagás, CORES, CSN, ENRESA, Renfe, Adif, DGT, AEMET, INE, OMIE, ESIOS (19 indicadores) |
@@ -487,6 +487,7 @@ alucinaciones es el reparto: **el modelo elige verbo y entidad; el código resue
 | `scripts/incendios_activos.py` | Focos de calor de las últimas 24 h de **NASA FIRMS** (MODIS 1 km + VIIRS 375 m, CSV público sin clave). Agrupa píxeles a 3 km y mide el FRP: un incendio son varios píxeles, no varios incendios. |
 | `scripts/calidad_aire_vivo.py` | **Índice de calidad del aire de la última hora** por estación (`ica.miteco.es`, CSV sin clave). Deshace las trampas del origen: filas repetidas con índice vacío, el 0 que significa «sin dato» y el índice multiplicado por 10 cuando la estación midió menos contaminantes. |
 | `scripts/peajes_osm.py` | **Autopistas de peaje y cabinas** de OSM (Overpass): longitud medida por Haversine, traza simplificada a 7 m, cabinas a menos de 150 m agrupadas. |
+| `scripts/humedales.py` | Baja los **1.211 humedales** del Inventario Español por WFS del IDeE. El servicio solo sirve GML 3.2 (no acepta GeoJSON), así que se pide paginado en EPSG:4326 y se parsea aquí, incluido el `MultiSurface`. El área se mide por fórmula esférica porque la fuente no la trae. |
 | `scripts/vocabulario.py` | Mide la **traducción de los códigos de cada fuente** a partir de `datos/vocabulario.json` (a mano). Un código crudo puede ser traducible (`yes`, `dismount`, `in_service`), una sigla que se conserva y se explica (BIC, LIC, REE), un código sin diccionario publicado (se declara, no se inventa) o texto libre. Sin esto, la respuesta a «¿cuántos puentes son viaductos?» es «10.568 yes». |
 | `scripts/esquema_campos.py` | Genera `datos/esquema.json`: **qué significa cada campo** (etiqueta, unidad, tipo medido, cobertura, valores, clave de cruce) y las consultas que cada capa ya puede contestar. Es lo que lee el MCP. |
 | `chat_openinfra.py` | Frase → `{verbo, texto, acciones}`. Reglas deterministas primero; modelo solo si no reconoce. |

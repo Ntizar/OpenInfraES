@@ -1960,6 +1960,15 @@ const CAPAS = [
   { id:"presas", grupo:"Agua", label:"Presas (IGN)", tipo:"linea", on:false,
     color:"#64748b", fichero:"datos/presas.geojson", peso:1.1, opacidad:.6, zoomMin:8,
     tituloFijo:"Presa (IGN)", leyendaSimple:true, nota:"el muro, sin nombre" },
+  /* --- Zonas húmedas del Inventario Español (WFS del IDeE). Llegan en GML, no en GeoJSON: el
+     WFS del IDeE solo sirve GML. `tipo_codigo` es un código del inventario sin diccionario
+     publicado; se enseña tal cual antes que inventarle un nombre. --- */
+  { id:"humedales", grupo:"Agua", label:"Humedales (Inventario Español)", tipo:"poligono", on:false,
+    color:"#14b8a6", fichero:"datos/humedales.geojson", relleno:.28, peso:1, zoomMin:9,
+    popupTitulo:"nombre",
+    campos:["tipo_codigo","codigo","mareal","area_ha"],
+    etiquetas:{tipo_codigo:"Tipo (código del inventario)", codigo:"Código hidrográfico",
+      mareal:"Mareal", area_ha:"Área medida"} },
   { id:"tuneles-rce", grupo:"Transporte", label:"Túneles de la RCE (MITMA)", tipo:"linea", on:false,
     color:"#a78bfa", fichero:"datos/tuneles_rce.geojson", peso:3, opacidad:.95, zoomMin:7,
     popupTitulo:"nombre", leyendaSimple:true, nota:"un túnel = un elemento, con sus tubos dentro" },

@@ -486,6 +486,15 @@ def main():
                              "url": url, "metodo": met}
 
 
+    r = leer("humedales_recibo.json", {})
+    if r:
+        fuentes["humedales"] = {"capa": "humedales", "titulo": "Humedales · Inventario Español",
+                                "fuente": "IGDE / IGN", "editor": "Instituto Geográfico Nacional · IDeE",
+                                "licencia": "© IGN · IDeE · CC BY 4.0",
+                                "actualizado": r.get("descargado"), "descargado": HOY,
+                                "features": r.get("features"), "url": r.get("url"),
+                                "metodo": r.get("metodo"), "aviso": r.get("aviso")}
+
     # fuentes del 29-nov: focos de calor (NASA FIRMS), aire de la última hora (MITECO ICA) y
     # autopistas de peaje (OSM). Los peajes son dos capas de un mismo recibo.
     for capa, fich, titulo, fuente, editor, lic, url, met in (

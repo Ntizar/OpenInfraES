@@ -1,0 +1,17 @@
+{
+ "capa": "humedales",
+ "titulo": "Humedales · Inventario Español de Zonas Húmedas",
+ "fuente": "IGDE / IGN · WFS INSPIRE de hidrografía",
+ "editor": "Instituto Geográfico Nacional · IDeE",
+ "licencia": "© IGN · IDeE · CC BY 4.0",
+ "url": "https://servicios.idee.es/wfs-inspire/hidrografia",
+ "crs": "EPSG:4326",
+ "features": 1211,
+ "con_nombre": 333,
+ "area_total_ha": 57302.8,
+ "descargado": "2026-11-29T12:57:10Z",
+ "metodo": "WFS 2.0 `hy-p:Wetland` paginado en EPSG:4326, GML 3.2 parseado aquí (Polygon y MultiSurface); el área se mide por fórmula esférica",
+ "aviso": "El WFS solo sirve GML: no hay GeoJSON. `tipo_codigo` es un código del inventario sin diccionario publicado y el área es medida, no la oficial.",
+ "ttl_horas": 8760,
+ "texto": "1211 humedales · 333 con nombre · 57.303 ha"
+}

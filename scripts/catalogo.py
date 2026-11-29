@@ -184,6 +184,8 @@ TTL = {
     "incendios-activos": (10800, "3 horas", "vivo"),
     # El ICA se reescribe cada hora en ica.miteco.es. Una hora de retraso ya es noticia.
     "calidad-aire-vivo": (3600, "1 hora", "vivo"),
+    # El Inventario de Zonas Húmedas se revisa por lustros: caducidad larga y sin prisa.
+    "humedales": (31536000, "anual", "foto"),
     # OSM cambia despacio en esto: una autopista no se libera todos los días.
     "peajes": (2592000, "mensual", "foto"),
     "peajes-cabinas": (2592000, "mensual", "foto"),
