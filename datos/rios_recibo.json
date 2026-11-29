@@ -1,6 +1,15 @@
 {
- "features": 260,
- "tramos_osm": 14263,
- "min_km": 12,
- "fichero": "rios.geojson"
+ "capa": "rios",
+ "titulo": "Ríos principales de España (DMA)",
+ "fuente": "MITECO · Ríos principales del artículo 3 de la DMA",
+ "editor": "Ministerio para la Transición Ecológica y el Reto Demográfico",
+ "licencia": "Datos abiertos del MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/agua/ows",
+ "rios": 359,
+ "km": 28539.0,
+ "descargado": "2026-11-29T16:08:10Z",
+ "metodo": "WFS GeoJSON de agua:rios_princ · simplificado Douglas-Peucker 0.0008°",
+ "aviso": "Son los ríos del artículo 3 de la DMA (los principales a efectos de planificación), no todos los cursos de agua: los arroyos no están.",
+ "ttl_horas": 8760,
+ "texto": "359 ríos principales · 28.539 km"
 }

@@ -138,7 +138,7 @@ partida— está en [`docs/DATOS.md`](docs/DATOS.md).
 | **Red eléctrica** | 4 | 5.593 |
 | **Generación** | 9 | 9.952 |
 | **Gas** | 6 | 843 |
-| **Agua** | 16 | 18.964 |
+| **Agua** | 16 | 19.063 |
 | **Demografía** | 6 | 45.668 |
 | **Transporte** | 28 | 256.144 |
 | **Ciudad** | 8 | 56.752 |
@@ -152,7 +152,7 @@ partida— está en [`docs/DATOS.md`](docs/DATOS.md).
 | **Equipamientos** | 2 | 3.540 |
 | **Relieve** | 2 | 19.739 |
 | **Clima** | 2 | 104 |
-| **Total** | **111** | **547.773** |
+| **Total** | **111** | **547.872** |
 <!-- CIFRAS-GRUPOS:FIN -->
 
 Los objetos se cuentan de los ficheros que usa cada grupo **sin contar dos veces el mismo fichero**

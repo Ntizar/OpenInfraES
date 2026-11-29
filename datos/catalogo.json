@@ -1,5 +1,5 @@
 {
- "generado": "2026-11-29T15:56:43",
+ "generado": "2026-11-29T16:08:14",
  "esquema": 1,
  "nota": "Contrato machine-readable del catálogo. La licencia va en tres estados: «pendiente» NO se expone en un MCP público hasta evaluarla.",
  "total": 135,
@@ -15,8 +15,8 @@
    "2": 24,
    "3": 20
   },
-  "descargables_ligeros": 72,
-  "kb_total": 225216.0
+  "descargables_ligeros": 71,
+  "kb_total": 225370.8
  },
  "avisos": {
   "pendiente": [],
@@ -3725,7 +3725,7 @@
    "oficial": false,
    "jerarquia": 3,
    "jerarquia_txt": "fuente comunitaria",
-   "producto": "Overpass API (man_made=*) · 14263 tramos agrupados, mínimo 12 km; caudal por Open-Meteo Flood (GloFAS)",
+   "producto": "Overpass API (man_made=*) · 0 tramos agrupados, mínimo  km; caudal por Open-Meteo Flood (GloFAS)",
    "alias_de": "",
    "origen": "osm",
    "origen_txt": "OSM",
@@ -3741,9 +3741,9 @@
    "ttl_segundos": 2592000,
    "ultima_verificacion": "2026-11-29",
    "crs": "EPSG:4326",
-   "features": 260,
-   "bytes": 952947,
-   "kb": 930.6,
+   "features": null,
+   "bytes": 1111499,
+   "kb": 1085.4,
    "fecha_dato": "2026-11-29",
    "fecha_descarga": "2026-11-29",
    "edad_dias": 0,
