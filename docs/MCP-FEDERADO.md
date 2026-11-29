@@ -337,6 +337,31 @@ que el denominador es la capa realmente servida y que el filtro de estado no ha 
 concepto en `INTENCIONES` y contesta con la herramienta que la resuelve o con un «no está».
 Un agente que pregunta antes de calcular no inventa una cifra con la capa de al lado.
 
+La búsqueda de capa no es por palabra exacta. Antes lo era, y fallaba en lo obvio: «gasolineras»
+no encontraba `carburantes`, «vía verde» no encontraba `vias-verdes` y «líneas de 400 kV» no
+encontraba `l400`, así que el asistente decía «no tengo» a tres datos que sí tiene. Ahora:
+
+- **Alias por capa** (`alias` en `datos/esquema.json`): cómo llama la gente a cada capa. Se
+  escriben a mano; un sinónimo inventado es peor que ninguno.
+- **Raíz de seis letras**: el plural y el género dejan de romper la búsqueda (`verde`/`verdes`).
+- **Peso por rareza**: «madrid» o «superficie» salen en media docena de capas y pesan uno;
+  «gasolinera» o «400 kv» solo están en la suya y pesan tres.
+- **Los topónimos no eligen capa**: los resuelve el geocodificador. Sin esto, una etiqueta del
+  tipo «Aforos por estación · Cataluña 2022» ganaba a «Espacios naturales protegidos» en una
+  pregunta sobre superficie protegida en Cataluña.
+- **Solo la descripción no basta**: si la pregunta no toca el nombre ni un alias, se contesta que
+  no. «¿Qué riesgo de inundación hay en Murcia?» da NO porque no hay capa de inundación — y eso
+  es correcto: inventarla sería peor.
+
+`mcp_openinfra.py --test` incluye ocho frases de control y una que debe seguir diciendo que no.
+Si se rompe el diccionario o los alias, el autochequeo se pone rojo antes que el asistente.
+
+Lo mismo vale para los campos: `es.capa.esquema` devuelve, por campo, su etiqueta en castellano,
+su **unidad**, el tipo medido, la cobertura y los valores que toma cuando son pocos. `hectareas`
+son ha; `capacidad_hm3` son hm³; `Mg` es una sigla del dataset de Puertos y así se dice, sin
+traducirla a ciegas. El diccionario se regenera con `scripts/esquema_campos.py` y el validador da
+ROJO si una capa no está o un campo se queda sin etiqueta.
+
 ## Fuentes de este documento
 
 - CivicMesh OS · Madrid Live — `https://d2xka41wp2rujl.cloudfront.net/api/state`,

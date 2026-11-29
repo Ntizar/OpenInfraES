@@ -1818,33 +1818,107 @@ def t_capa_cerca(args: dict) -> dict:
     return responder("es.capa.cerca", texto, datos, [c["id"]], [c["id"]], t0)
 
 
-_VACIAS = {"cuantos", "cuantas", "cuanto", "cuanta", "numero", "total", "hay", "donde",
+# Palabras que no identifican nada. Sin esta lista corta («en», «de»), un alias como
+# «trenes EN vivo» metía «en» en el vocabulario y hacía que media docena de capas
+# «encajaran» con cualquier pregunta.
+_STOP = {"de", "del", "la", "el", "los", "las", "un", "una", "unos", "unas", "en", "por",
+         "con", "sin", "al", "y", "o", "u", "que", "su", "sus", "mas", "muy", "para",
+         "como", "cual", "cuales", "es", "son", "ha", "han", "ser"}
+# Topónimos: los resuelve el geocodificador, no eligen capa. Sin esto, la etiqueta
+# «Aforos por estación · Cataluña 2022» ganaba a «Espacios naturales protegidos» en una
+# pregunta sobre superficie protegida en Cataluña.
+_GEO = {"cataluna", "catalunya", "madrid", "murcia", "valladolid", "barcelona", "sevilla",
+        "valencia", "zamora", "galicia", "andalucia", "asturias", "merida", "duero", "ebro",
+        "tajo", "guadalquivir", "segura", "jucar", "guadiana", "cantabrico", "bilbao", "malaga",
+        "zaragoza", "granada", "toledo", "cuenca", "badajoz", "caceres", "ourense", "lugo",
+        "pontevedra", "coruna", "girona", "lleida", "tarragona", "castellon", "alicante",
+        "almeria", "cadiz", "cordoba", "huelva", "jaen", "granada", "salamanca", "leon",
+        "burgos", "palencia", "soria", "segovia", "avila", "guadalajara", "teruel", "huesca",
+        "logrono", "pamplona", "vitoria", "santander", "oviedo", "murcia", "albacete",
+        "ciudad real", "toledo", "caceres", "aragon", "navarra", "extremadura", "cantabria",
+        "asturias", "rioja", "euskadi", "pais vasco", "canarias", "baleares", "ceuta", "melilla"}
+_VACIAS = _STOP | _GEO | {"cuantos", "cuantas", "cuanto", "cuanta", "numero", "total", "hay", "donde",
            "cuales", "cual", "provincia", "provincias", "municipio", "municipios", "puntos",
            "punto", "datos", "capa", "capas", "espana", "lista", "dime", "sabes", "tienes",
            "existen", "esta", "estan", "sobre", "entre", "sitios", "sitio", "parque", "parques"}
 
 
-def _capas_que_encajan(pregunta: str) -> list[dict]:
-    """Capas cuyo id/etiqueta/título aparece en la pregunta. Es lo que permite
-    contestar «sí, eso se puede» en vez de «no tengo datos» cuando la capa existe
-    pero no tiene herramienta propia.
+def _raiz(p: str) -> str:
+    """Raíz tosca de seis letras: «verde»/«verdes», «eolica»/«eolicas», «gasolinera»/«gasolineras».
 
-    Una palabra que sale en más de cuatro capas («ciudad», «espacios») no
-    identifica nada y se descarta: adivinar ahí es peor que preguntar.
+    No es un stemmer: es lo mínimo para que el plural no rompa una búsqueda. Un stemmer de
+    verdad (o un modelo) decidiría cosas que aquí no toca decidir.
     """
-    palabras = {p for p in _norm(pregunta).split() if len(p) >= 5} - _VACIAS
+    return p[:6]
+
+
+def _vocabulario_alias() -> set[str]:
+    """Todas las palabras que aparecen en algún alias. Una palabra corta («kv», «400», «ave»)
+    solo cuenta si el catálogo la usa como alias; si no, «de» y «o» entrarían de todo."""
+    if "__vocalias__" not in _cache:
+        v: set[str] = set()
+        for cid, c in _esquema().items():
+            if cid.startswith("__"):
+                continue
+            for a in c.get("alias") or []:
+                v |= {p for p in _norm(a).split() if p not in _STOP and len(p) >= 3}
+        _cache["__vocalias__"] = v
+    return _cache["__vocalias__"]
+
+
+def _capas_que_encajan(pregunta: str) -> list[dict]:
+    """Capas que pueden contestar la pregunta, ordenadas por cuánto encajan.
+
+    Tres fuentes, en este orden de fuerza: id/etiqueta/título (el nombre oficial), los
+    `alias` del diccionario («gasolineras» → `carburantes`) y la descripción del catálogo
+    (solo desempata). Antes se exigía coincidencia exacta de palabra y se descartaban las
+    que salían en más de cuatro capas: «líneas de 400 kV» no encontraba `l400` y «vía verde»
+    no encontraba `vias-verdes`, así que el asistente decía «no tengo» a datos que tiene.
+    """
+    q = _norm(pregunta)
+    vocab = _vocabulario_alias()
+    palabras = {_raiz(p) for p in q.split()
+                if p not in _VACIAS and (len(p) >= 5 or p in vocab)}
     if not palabras:
         return []
-    claves_de = {}
+    # Una palabra que sale en media España no identifica nada: «madrid» o «superficie»
+    # suman uno; «gasolinera» o «400 kv», que solo están en su capa, suman tres.
+    fuertes: dict[str, set] = {}
     for c in _capas_visor():
-        claves_de[c["id"]] = (set(_norm(c["id"]).split()) | set(_norm(c["etiqueta"]).split())
-                              | set(_norm(c.get("titulo") or "").split())) - _VACIAS
-    cuenta: dict[str, int] = {}
-    for claves in claves_de.values():
+        dic = _esquema_de(c["id"])
+        # El `titulo` de una capa puede ser largo y llevar sitios («… Tenerife 2025 · Cataluña
+        # 2022»): buscarlo hace que una pregunta sobre Cataluña encuentre una capa de aforos.
+        # Manda el id, la etiqueta y los alias.
+        texto = " ".join([c["id"], c.get("etiqueta") or "", " ".join(dic.get("alias") or [])])
+        fuertes[c["id"]] = {_raiz(p) for p in _norm(texto).split() if p not in _VACIAS}
+    freq: dict[str, int] = {}
+    for claves in fuertes.values():
         for p in claves & palabras:
-            cuenta[p] = cuenta.get(p, 0) + 1
-    buenas = {p for p, n in cuenta.items() if n <= 4}
-    return [c for c in _capas_visor() if claves_de[c["id"]] & buenas]
+            freq[p] = freq.get(p, 0) + 1
+
+    def _peso(p: str) -> int:
+        return 3 if freq.get(p, 0) <= 4 else (2 if freq.get(p, 0) <= 8 else 1)
+
+    puntuadas = []
+    for c in _capas_visor():
+        dic = _esquema_de(c["id"])
+        alias = dic.get("alias") or []
+        f = fuertes[c["id"]]
+        debil = {_raiz(p) for p in _norm(dic.get("descripcion") or "").split()}
+        fuerte = sum(_peso(p) for p in palabras & f)
+        # el alias literal dentro de la frase vale más que tres palabras sueltas
+        if any(len(_norm(a)) >= 4 and _norm(a) in q for a in alias):
+            fuerte += 5
+        # Solo la descripción NO basta: «Murcia» sale en diez descripciones y no dice de
+        # qué va la pregunta. Sin una palabra del nombre o del alias, se contesta «no».
+        if fuerte < 2:
+            continue
+        puntuadas.append((fuerte + len(palabras & debil), c))
+    if not puntuadas:
+        return []
+    puntuadas.sort(key=lambda x: (-x[0], x[1]["id"]))
+    corte = max(3, puntuadas[0][0] * 0.5)
+    return [c for p, c in puntuadas if p >= corte]
 
 
 def _herramienta_para_pregunta(pregunta: str) -> str:
@@ -2612,6 +2686,33 @@ def autochequeo() -> int:
             fallos.append(f"{h['name']}: el texto no lleva el bloque Fuentes")
             print(f"  FALLO {h['name']}: el texto no cita la fuente")
         print(f"  ok    {h['name']:<28} {meta.get('latencyMs', 0):>5} ms · {texto[:96]}…")
+    # Controles semánticos: estas frases existen para que el asistente no diga «no tengo»
+    # a datos que sí tiene. Si una deja de encontrar su capa, se ha roto el diccionario o los
+    # alias, no el dato. Y una que NO debe poder responderse (no hay capa) tiene que seguir
+    # diciendo que no: inventar ahí es peor que no tener el dato.
+    CONTROLES = [
+        ("¿cuántas gasolineras hay en Madrid?", "carburantes"),
+        ("¿cuántos km de vía verde hay en Andalucía?", "vias-verdes"),
+        ("¿qué líneas de 400 kV pasan por Cuenca?", "l400"),
+        ("¿qué depuradoras vierten al Tajo?", "edar"),
+        ("¿cuánta superficie protegida hay en Cataluña?", "espacios-protegidos"),
+        ("¿cuánta potencia eólica hay en Zamora?", "eolicos"),
+        ("¿cuántos semáforos hay en Madrid?", "madrid-semaforos"),
+        ("¿cuánta gente vive en Valladolid?", "municipios"),
+    ]
+    for pregunta, capa in CONTROLES:
+        r = t_puedo_responder({"pregunta": pregunta})
+        capas = (r.get("structuredData") or {}).get("capas") or []
+        if capa not in capas[:3]:
+            fallos.append(f"control «{pregunta}»: esperaba {capa}, salió {capas[:3]}")
+            print(f"  FALLO control «{pregunta}»: esperaba {capa}, salió {capas[:3]}")
+    r = t_puedo_responder({"pregunta": "¿qué riesgo de inundación hay en Murcia?"})
+    if (r.get("structuredData") or {}).get("answerable"):
+        fallos.append("control: «riesgo de inundación» no debe darse por respondible (no hay capa)")
+        print("  FALLO control: «riesgo de inundación» se da por respondible y no hay capa")
+    print(f"  ok    controles semánticos: {len(CONTROLES)} preguntas encuentran su capa y "
+          f"1 que no la tiene dice que no")
+
     if fallos:
         print(f"\nFALLO: {len(fallos)} incidencia(s)")
         return 1
