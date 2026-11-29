@@ -424,6 +424,9 @@ def precalienta_transporte():
         import chat_openinfra as ia
         if ia.planificador_tp():
             print(f"motor de transporte listo en {time.time() - t0:.1f}s", flush=True)
+            redes = ia.precalienta_redes(12)
+            print(f"redes precargadas: {len(redes)} en {time.time() - t0:.1f}s · "
+                  f"{', '.join(f'{c}:{s}s' for c, s in redes[:6])}", flush=True)
         else:
             print(f"motor de transporte no disponible: {ia._TP.get('error')}", flush=True)
     except Exception as e:

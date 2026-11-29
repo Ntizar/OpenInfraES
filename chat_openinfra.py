@@ -580,6 +580,27 @@ def planificador_tp():
     return _TP["motor"]
 
 
+def precalienta_redes(n=12):
+    """Carga en memoria las redes con más paradas.
+
+    La primera consulta de una red que no está en memoria paga tres `json.load` (horarios, líneas
+    y paradas). Medido en producción con Madrid: 20,8 s la primera y 0,05 s las siguientes. Como
+    el mapa se abre casi siempre por Madrid, Barcelona o Sevilla, se dejan cargadas al arrancar.
+    """
+    import time as _t
+    p = planificador_tp()
+    if not p:
+        return []
+    from collections import Counter
+    cuenta = Counter(nodo[0] for nodo, *_ in p.idx)
+    hechas = []
+    for cid, _cuantas in cuenta.most_common(n):
+        t0 = _t.time()
+        if p.red(cid):
+            hechas.append((cid, round(_t.time() - t0, 1)))
+    return hechas
+
+
 def _hora_ahora():
     """Hora de Madrid. El proceso puede ir en UTC y el GTFS va en hora local: sin esto los
     horarios salían una hora antes y no cuadraban con el reloj de nadie."""
