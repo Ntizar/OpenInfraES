@@ -4,9 +4,9 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 649,
+ "features": 661,
  "paneles_localizados": 2539,
- "descargado": "2026-11-29T17:13:36",
+ "descargado": "2026-11-29T18:06:24",
  "mensajes_top": [
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
@@ -14,27 +14,23 @@
   },
   {
    "texto": "@H @F",
-   "paneles": 87
+   "paneles": 86
   },
   {
    "texto": "MOTORISTA LO IMPORTANTE ES VOLVER",
-   "paneles": 56
+   "paneles": 73
   },
   {
    "texto": "CONTROL MOVIL DE VELOCIDAD · CONTROL MOBIL DE VELOCIDADE",
-   "paneles": 34
-  },
-  {
-   "texto": "A-3 KM 275->352 14 A 22 H · CONTROL DE PASO VIGILADO",
-   "paneles": 20
+   "paneles": 33
   },
   {
    "texto": "PRECAUCION BANCOS DE NIEBLA",
-   "paneles": 19
+   "paneles": 25
   },
   {
-   "texto": "CONTROLES MOVILES DE VELOCIDAD · CONTROLS MOBILS DE VELOCITAT",
-   "paneles": 16
+   "texto": "A-3 KM 275->352 14 A 22 H · CONTROL DE PASO VIGILADO",
+   "paneles": 21
   },
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR · VELOCITAT CONTROLADA PER RADAR",
@@ -47,6 +43,10 @@
   {
    "texto": "> 7,5 T KM 275->352 14 A 22 H · CONTROL DE PASO VIGILADO",
    "paneles": 8
+  },
+  {
+   "texto": "CONTROL DE VELOCIDAD POR RADAR · CONTROL DE VELOCIDADE POR RADAR",
+   "paneles": 7
   }
  ]
 }
