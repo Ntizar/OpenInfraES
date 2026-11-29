@@ -20,6 +20,12 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # (pregunta, verbo esperado, trozo que debe aparecer en el texto)
 CASOS = [
     # contar por municipio, por comunidad y en toda España
+    # Tráfico: la DGT no publica cámaras de Cataluña (transferidas al SCT) y hay que decirlo con
+    # la causa, no con «no tengo». Donde sí hay, se encienden y se lleva al sitio.
+    ("¿hay atascos en Barcelona?", "responder", "Servei Català"),
+    ("¿hay atascos en Barcelona el día hábil?", "responder", "Servei Català"),
+    ("atascos en Madrid", "responder", "cámaras"),
+    ("tráfico en Zaragoza", "responder", "cámaras"),
     # El fallo que reportó el usuario en el móvil: «Gasolineras Cataluña más baratas» contestaba
     # «no te he entendido». Es un ranking por precio dentro de una zona, no un recuento.
     ("Gasolineras Cataluña más baratas", "responder", "Cataluña"),
