@@ -20,6 +20,12 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # (pregunta, verbo esperado, trozo que debe aparecer en el texto)
 CASOS = [
     # contar por municipio, por comunidad y en toda España
+    # El fallo que reportó el usuario en el móvil: «Gasolineras Cataluña más baratas» contestaba
+    # «no te he entendido». Es un ranking por precio dentro de una zona, no un recuento.
+    ("Gasolineras Cataluña más baratas", "responder", "Cataluña"),
+    ("gasolina más barata en Madrid", "responder", "Madrid"),
+    ("precio de la gasolina en Santander", "responder", "Santander"),
+    ("gasolineras de Santander", "capa", "Carburantes"),
     ("cuántas paradas de autobús hay en Santander", "responder", "606"),
     ("cuántas paradas de autobús hay en España", "responder", "207.881"),
     ("cuántas paradas de autobús hay en Cantabria", "responder", "Cantabria"),

@@ -317,17 +317,58 @@ def buscar_estacion(texto, limite=3):
     return [e for _, e in res[:limite]]
 
 
+# Palabras que preguntan, ordenan o piden: no identifican una capa. Sin esta lista, «¿cuántas
+# gasolineras hay en Cataluña?» exigía que «cuantas», «hay» y «cataluna» estuvieran en el alias.
+_NO_CAPA = {
+    "cuantas", "cuantos", "cuanta", "cuanto", "hay", "existen", "existe", "tiene", "tienen",
+    "total", "numero", "cantidad", "ensename", "muestrame", "dame", "ver", "lista", "listado",
+    "sabes", "tienes", "quiero", "necesito", "busca", "buscar", "donde", "cual", "cuales",
+    "mas", "menos", "mejor", "mejores", "peor", "peores", "barata", "baratas", "barato",
+    "baratos", "cara", "caras", "caro", "caros", "precio", "precios", "cuesta", "cuestan",
+    "espana", "toda", "todo", "pais", "nacional", "capital", "ciudad", "municipio", "zona",
+}
+_ZONAS = {"nombres": None}
+
+
+def _es_zona(palabra):
+    """«cataluna», «madrid» o «santander» dicen DÓNDE, no qué: no identifican la capa.
+
+    Se construye una vez con las comunidades, las provincias y los municipios que ya están en el
+    repo. Sin esto, la frase más natural de un visitante («gasolineras cataluña más baratas») no
+    encontraba ninguna capa y acababa en «no te he entendido».
+    """
+    if _ZONAS["nombres"] is None:
+        nombres = set()
+        for fich in ("nuts2_es.geojson", "nuts3_es.geojson"):
+            for f in (_carga(fich) or {}).get("features") or []:
+                n = _norm((f.get("properties") or {}).get("nombre") or "")
+                if n:
+                    nombres.add(n)
+        for m in municipios():
+            n = _norm(m.get("nombre") or "")
+            if n:
+                nombres.add(n)
+        _ZONAS["nombres"] = nombres
+    return palabra in _ZONAS["nombres"]
+
+
 def buscar_capa(texto, solo_datos=False):
     """Capa que mejor responde a lo que se pide.
 
     `solo_datos=True` descarta las que se sirven como teselas (NAP, GTFS, vuelos): se pueden
     encender en el mapa, pero no hay fichero detrás que contar ni sumar. Sin este filtro,
     «cuántas paradas de autobús en Santander» acababa encendiendo 207.943 teselas en vez de contar.
+
+    La frase trae tres cosas mezcladas: qué se pide, dónde y cómo ordenarlo. Solo la primera
+    identifica la capa; pedir que todas las palabras estén en el alias era demasiado estricto.
     """
     obj = _consulta(texto)
     if not obj:
         return None
-    palabras = [p for p in obj.split() if len(p) > 2] or obj.split()
+    palabras = [p for p in obj.split()
+                if len(p) > 2 and p not in _NO_CAPA and not _es_zona(p)]
+    if not palabras:
+        return None
     mejor, puntos_mejor = None, 0
     for cid, c in capas().items():
         if solo_datos and not c.get("fichero"):
@@ -338,10 +379,12 @@ def buscar_capa(texto, solo_datos=False):
             puntos = 200
         elif obj in alias:
             puntos = 100
-        elif all(p in alias for p in palabras):
-            puntos = 60 + 10 * len(palabras)
         else:
-            continue
+            dentro = sum(1 for p in palabras if p in alias)
+            if not dentro:
+                continue
+            # una palabra que casa vale 10; que casen todas las que importan, 10 más
+            puntos = 10 * dentro + (10 if dentro == len(palabras) else 0)
         if puntos > puntos_mejor:
             mejor, puntos_mejor = cid, puntos
     return mejor
@@ -651,6 +694,10 @@ def accion_encender(texto):
     # «llévame a Madrid» no enciende la capa «Madrid»: si el texto es un lugar de verdad y la
     # frase no pide explícitamente encender, esto no es una orden de capa.
     if not re.search(r"\b(enciende|activa|apaga|quita)\b", _norm(texto)) and lugar_exacto(texto):
+        return None
+    # «llévame a Calle Mayor 1, Madrid» es una dirección, no una petición de capa: sin esto,
+    # «mayor» encontraba «Residencias de mayores» y el buscador dejaba de volar a la calle.
+    if _parece_direccion(texto) or (VIAS.search(texto) and re.search(RE_IR, _norm(texto))):
         return None
     if re.search(r"\b(parada|paradas|bus|autobus|autobuses|linea|lineas|tren|trenes|metro|"
                  r"ferry|ferris|barco|barcos|avion|aviones|vuelo|vuelos|aereo|aeropuerto)\b",
@@ -1544,6 +1591,166 @@ def _contar_en_region(cid, entidad, reg, lugar, pregunta=""):
             "dato": {"capa": cid, "region": reg["nombre"], "n": n, "total": total}}
 
 
+# (lo que se dice, campo con el precio). Solo hay dos precios en la fuente: gasóleo A y gasolina 95.
+PRECIOS = [
+    ("gasolina 98", "gasolina95"),   # no hay 98: se contesta con la 95 y se dice
+    ("gasolina 95", "gasolina95"),
+    ("gasolina", "gasolina95"),
+    ("gasoleo a", "gasoleo_a"),
+    ("gasoleo", "gasoleo_a"),
+    ("diesel", "gasoleo_a"),
+]
+
+
+def _campo_precio(texto):
+    t = _norm(texto)
+    for dicho, campo in PRECIOS:
+        if re.search(r"\b" + dicho.replace(" ", r"\s+") + r"\b", t):
+            return campo
+    return "gasoleo_a"          # el litro que mira todo el mundo
+
+
+def accion_precio(texto):
+    """«Gasolineras de Cataluña más baratas»: ranking de precio dentro de una zona.
+
+    La frase que escribe la gente no dice «cuántas» ni pide encender nada: pide el ranking. Antes
+    caía en «no te he entendido» aunque el dato —11.453 surtidores con precio, del Ministerio—
+    estuviera en el repo. La zona puede ser municipio, provincia o comunidad, y el combustible se
+    resuelve por lo que se diga; si no se dice, gasóleo A.
+    """
+    t = _norm(texto)
+    if not re.search(r"barat|\bcar[oa]s?\b|\bprecio|cuesta|cuanto esta|a como esta", t):
+        return None
+    cid = buscar_capa(texto, solo_datos=True)
+    c = capas().get(cid) or {}
+    campos = [str(k) for k in (c.get("campos") or [])]
+    if not any(k.startswith("gasol") for k in campos):
+        return None             # habla de precio, pero esa capa no tiene precios: que decida otro
+    campo = _campo_precio(texto)
+    if campo not in campos:
+        return None
+    feats = (_carga(_rel(c.get("fichero"))) or {}).get("features") or []
+    if not feats:
+        return None
+
+    # La zona se busca por el final de la frase, de la ventana más larga a la más corta:
+    # «precio de la gasolina en Santander» acaba en «santander», pero «cornellà de llobregat» son
+    # tres palabras y hay que probarlas juntas antes de quedarse con «llobregat».
+    tokens = t.split()
+    mun = reg = None
+    for k in (3, 2, 1):
+        cand = " ".join(tokens[-k:]).strip()
+        cand = re.sub(r"^(?:en|de|del|la|el|los|las)\s+", "", cand).strip()
+        if not cand or cand in _NO_CAPA:
+            continue
+        muni = buscar_municipio(cand, limite=1)
+        if muni and _norm(muni[0].get("nombre") or "") == _norm(cand):
+            mun = muni
+            break
+        r = _region(cand)
+        if r:
+            reg = r
+            break
+
+    geom, nombre_zona, centro = None, "", None
+    if mun and mun[0].get("cod_ine"):
+        centro = (mun[0]["lat"], mun[0]["lon"])
+        nombre_zona = mun[0]["nombre"]
+        for f in (_carga("municipios.geojson") or {}).get("features") or []:
+            if str((f.get("properties") or {}).get("cod_ine") or "") == str(mun[0].get("cod_ine")):
+                geom = f.get("geometry")
+                break
+    elif reg:
+        geom = reg["geometry"]
+        nombre_zona = reg["nombre"]
+        caja = _bbox(geom)
+        if caja:
+            centro = ((caja[1] + caja[3]) / 2, (caja[0] + caja[2]) / 2)
+    if not nombre_zona:
+        nombre_zona = "España"          # sin zona no se recorta: manda el país entero
+        centro = None
+
+    def dentro(punto):
+        lon, lat = punto[0], punto[1]
+        if geom:
+            return _en_geometria(lon, lat, geom)
+        if centro:
+            return _dist_km(centro[0], centro[1], lat, lon) <= 15
+        return True
+
+    caro = bool(re.search(r"\bcar[oa]s?\b|mas caro", t))
+    filas = []
+    for f in feats:
+        pr = f.get("properties") or {}
+        try:
+            v = float(pr.get(campo))
+        except (TypeError, ValueError):
+            continue
+        if not (0.3 < v < 3.0):        # €/l: fuera de ese rango hay ceros y erratas
+            continue
+        p = _punto_de(f.get("geometry"))
+        if not p or not dentro(p):
+            continue
+        filas.append((v, pr.get("rotulo") or "—", pr.get("municipio") or "", pr.get("direccion") or ""))
+    if not filas:
+        return {"verbo": "responder",
+                "texto": f"No tengo surtidores con precio de {campo.replace('_', ' ')} en {nombre_zona}.",
+                "acciones": [{"tipo": "capa", "id": cid, "visible": True}],
+                "dato": {"capa": c.get("etiqueta"), "zona": nombre_zona, "n": 0}}
+    filas.sort(key=lambda x: x[0], reverse=caro)
+    # Un mismo precio repetido en cinco surtidores del mismo municipio no informa: se deja uno por
+    # (rótulo, municipio, precio) para que el top enseñe sitios distintos.
+    vistos, top = set(), []
+    for r in filas:
+        clave = (_norm(r[1]), _norm(r[2]), round(r[0], 3))
+        if clave in vistos:
+            continue
+        vistos.add(clave)
+        top.append(r)
+        if len(top) == 5:
+            break
+    cual = "caros" if caro else "baratos"
+    nombre_campo = {"gasoleo_a": "gasóleo A", "gasolina95": "gasolina 95"}.get(campo, campo)
+    miles = f"{len(filas):,}".replace(",", ".")
+    lineas = ["· " + r[1] + " (" + (r[2] or "s/m") + ") — " + f"{r[0]:.3f}".replace(".", ",") + " €/l"
+              for r in top]
+    texto = (f"De {miles} surtidores con precio en {nombre_zona}, los 5 más {cual} "
+             f"({nombre_campo}):\n") + "\n".join(lineas)
+    if campo == "gasolina95" and re.search(r"gasolina 98", t):
+        texto += "\n(La fuente no publica 98: doy la 95, que es el otro precio que trae.)"
+    acciones = [{"tipo": "capa", "id": cid, "visible": True}]
+    if centro:
+        acciones.append({"tipo": "volar", "centro": [centro[1], centro[0]], "zoom": 9})
+    return {"verbo": "responder", "texto": texto, "acciones": acciones,
+            "dato": {"capa": c.get("etiqueta"), "zona": nombre_zona, "campo": campo,
+                     "n": len(filas), "top": [[r[1], r[2], round(r[0], 3)] for r in top]}}
+
+
+def sugerir_capas(frase, n=3):
+    """Capas que se parecen a lo pedido. Existe para no contestar «no te he entendido».
+
+    Puntúa las palabras de la frase contra la etiqueta, el id, el grupo, los alias y **las
+    etiquetas de los campos** del esquema: así «paro» o «renta» encuentran el perfil municipal por
+    lo que mide la capa, no por cómo se llama. Devuelve [(id, puntos)] de mayor a menor.
+    """
+    t = _norm(frase)
+    palabras = [p for p in t.split() if len(p) > 3 and p not in _NO_CAPA]
+    if not palabras:
+        return []
+    esq = {c["id"]: c for c in (_carga("esquema.json") or {}).get("capas", [])}
+    puntos = {}
+    for cid, c in capas().items():
+        pajar = " ".join([_norm(c.get("etiqueta") or ""), _norm(cid.replace("-", " ")),
+                          _norm(c.get("grupo") or "")]
+                         + [_norm(a) for a in (c.get("alias") or [])])
+        campos = (esq.get(cid) or {}).get("campos") or {}
+        pajar += " " + _norm(" ".join(str(v.get("etiqueta") or "") for v in campos.values()))
+        s = sum(1 for p in palabras if p in pajar)
+        if s:
+            puntos[cid] = s * 10 + (5 if c.get("fichero") else 0)
+    return sorted(puntos.items(), key=lambda kv: -kv[1])[:n]
+
+
 def accion_contar(texto):
     """«¿Cuántas paradas de autobús hay en Santander?»: cuenta objetos de una capa DENTRO del
     término municipal, con el polígono del INE.
@@ -2198,11 +2405,108 @@ def accion_informe(texto):
             "dato": {"via": via, "camaras": camaras}}
 
 
+# Capas que se pintan como imagen (WMS) y por eso NO están en capas.json: no tienen objetos que
+# contar. Existen, se encienden y hay que poder encontrarlas preguntando: «¿qué tienes de ruido?»
+# se contestaba con el inventario entero porque el ruido no estaba en el catálogo de datos.
+IMAGEN = {
+    "ruido": (["ruido-lden", "ruido-ln"],
+              "curvas isófonas Lden (día) y Ln (noche) del MITECO, de 55 a 75 dB"),
+    "ruido de trafico": (["ruido-lden", "ruido-ln"], "curvas isófonas del MITECO"),
+    "isofonas": (["ruido-lden", "ruido-ln"], "curvas isófonas del MITECO"),
+    "relieve": (["relieve"], "sombreado del terreno del IGN"),
+    "curvas de nivel": (["curvas-nivel"], "curvas de nivel del IGN"),
+    "inundacion": (["inundacion-t100", "inundacion-t500", "inundacion-costera"],
+                   "zonas inundables T100, T500 y costera del SNCZI"),
+}
+
+
+def _imagen_de(tema):
+    """Capa de imagen (WMS) que corresponde al tema, si la hay. Devuelve (ids, descripción)."""
+    if tema in IMAGEN:
+        return IMAGEN[tema]
+    for clave, valor in IMAGEN.items():
+        if clave in tema or tema in clave:
+            return valor
+    return None
+
+
+def accion_inventario(texto):
+    """«¿Qué tienes de agua?», «¿qué datos hay de transporte?»: el catálogo, no una capa.
+
+    Es el otro fallo que reportó el usuario: el asistente contestaba de lo que le preguntabas pero
+    no sabía qué había. Si la frase pide el inventario de un tema, se listan las capas de ese tema
+    —nombre, organismo y objetos— y se dice cuántas más hay; sin encender nada y sin cargar nada.
+    """
+    t = re.sub(r"[¿?¡!.,;:()\"']", " ", _norm(texto))
+    t = re.sub(r"\s+", " ", t).strip()
+    if not re.search(r"\b(?:que|qué)\s+(?:tienes|hay|datos|capas|sabes|ofreces)\b|\b(?:tienes|hay)\s+"
+                     r"(?:algo\s+)?(?:de|sobre)\b|\bque\s+puedo\s+(?:ver|consultar)\b", t):
+        return None
+    m = re.search(r"\b(?:de|sobre|acerca de)\s+([a-z0-9 \-/']+)$", t)
+    tema = (m.group(1) if m else "").strip(" ?.!,")
+    tema = re.sub(r"\b(?:el|la|los|las|un|una|algo|datos|capas|informacion)\b", " ", tema)
+    tema = re.sub(r"\s+", " ", tema).strip()
+
+    cap = capas()
+    if not tema:
+        por_grupo = {}
+        for c in cap.values():
+            por_grupo[c.get("grupo") or "otros"] = por_grupo.get(c.get("grupo") or "otros", 0) + 1
+        orden = sorted(por_grupo.items(), key=lambda kv: -kv[1])
+        return {"verbo": "responder",
+                "texto": f"{len(cap)} capas con datos y 7 de imagen (WMS), en {len(por_grupo)} grupos: "
+                         + ", ".join(f"{g} ({n})" for g, n in orden[:8])
+                         + ". Pregúntame «qué tienes de agua» y te las detallo.",
+                "acciones": [], "dato": {"capas": len(cap), "grupos": len(por_grupo)}}
+
+    esq = {c["id"]: c for c in (_carga("esquema.json") or {}).get("capas", [])}
+    dentro = []
+    for cid, c in cap.items():
+        pajar = " ".join([_norm(c.get("etiqueta") or ""), _norm(cid.replace("-", " ")),
+                          _norm(c.get("grupo") or "")]
+                         + [_norm(a) for a in (c.get("alias") or [])])
+        campos = (esq.get(cid) or {}).get("campos") or {}
+        pajar += " " + _norm(" ".join(str(v.get("etiqueta") or "") for v in campos.values()))
+        if tema in pajar:
+            dentro.append(c)
+    if not dentro:
+        img = _imagen_de(tema) if tema else None
+        if img:
+            return {"verbo": "capa",
+                    "texto": f"«{tema}» lo tengo como imagen, no como objetos: {img[1]}. "
+                             f"Se pinta en el mapa y no entra en los recuentos. Te la enciendo.",
+                    "acciones": [{"tipo": "capa", "id": i, "visible": True} for i in img[0]],
+                    "dato": {"tema": tema, "capas": img[0], "tipo": "wms"}}
+        sug = sugerir_capas(tema, n=3)
+        if sug:
+            return {"verbo": "responder",
+                    "texto": f"No tengo nada de «{tema}». Lo más parecido: "
+                             + ", ".join(cap[k].get("etiqueta") or k for k, _ in sug) + ".",
+                    "acciones": [], "dato": {"tema": tema, "n": 0}}
+        return None
+    dentro.sort(key=lambda c: -(c.get("features") or 0))
+    total = sum(c.get("features") or 0 for c in dentro)
+    lineas = [f"· {c.get('etiqueta')} — {(c.get('features') or 0):,} ({c.get('organismo') or 's/o'})"
+              .replace(",", ".") for c in dentro[:8]]
+    texto = f"De «{tema}» tengo {len(dentro)} capas y {total:,} objetos:\n".replace(",", ".") + "\n".join(lineas)
+    if len(dentro) > 8:
+        texto += f"\n… y {len(dentro) - 8} más. El catálogo completo está en ▦ Catálogo."
+    return {"verbo": "responder", "texto": texto, "acciones": [],
+            "dato": {"tema": tema, "n": len(dentro), "objetos": total,
+                     "capas": [c.get("id") for c in dentro]}}
+
+
 def intencion_local(frase, lat=None, lon=None):
     f = frase.strip()
     t = _norm(f)
 
     r = accion_informe(f)
+    if r:
+        return r
+
+    # «¿qué tienes de agua?»: el inventario va antes que cualquier verbo, porque la frase pide el
+    # catálogo y no un dato.
+    r = accion_inventario(f)
     if r:
         return r
 
@@ -2237,6 +2541,11 @@ def intencion_local(frase, lat=None, lon=None):
         return accion_cerca(lat, lon)
 
     r = accion_ruido(f)
+    if r:
+        return r
+
+    # «gasolineras de Cataluña más baratas»: pide un ranking, no un recuento ni encender la capa.
+    r = accion_precio(f)
     if r:
         return r
 
@@ -2340,14 +2649,36 @@ def resolver(frase, lat=None, lon=None):
             return {"verbo": "responder", "texto": it["texto"], "acciones": [],
                     "pregunta": frase, "via_llm": True}
 
+    # Antes de rendirse, mirar el catálogo: casi siempre hay algo que se parece a lo pedido, y
+    # ofrecerlo (o encender la única que encaja) es mejor que cuatro ejemplos fijos.
+    sug = sugerir_capas(frase)
+    if sug:
+        cap = capas()
+        nombres = [cap[k].get("etiqueta") or k for k, _ in sug]
+        if len(sug) == 1:
+            return {"verbo": "capa",
+                    "texto": f"No tengo «{frase.strip()[:70]}» como tal, pero lo más parecido es "
+                             f"«{nombres[0]}»: te la enciendo.",
+                    "acciones": [{"tipo": "capa", "id": sug[0][0], "visible": True}],
+                    "pregunta": frase}
+        return {"verbo": "responder",
+                "texto": f"No tengo «{frase.strip()[:70]}» como tal. Lo más parecido que hay: "
+                         + ", ".join(nombres) + ". Dime cuál y te la enciendo.",
+                "acciones": [], "pregunta": frase}
     return {"verbo": "responder",
             "texto": "No te he entendido. Prueba con «llévame a Bilbao», «km 10 de la A-2, foto», "
-                     "«mezcla renta con hidráulicas» o «enséñame las cámaras».",
+                     "«gasolineras de Cataluña más baratas» o «enséñame las cámaras».",
             "acciones": [], "pregunta": frase}
 
 
 # ------------------------------------------------------------------ prueba
 PRUEBAS = [
+    # La frase que reportó el usuario y que contestaba «no te he entendido»: pide un ranking, no un
+    # recuento. Se comprueba con el verbo y con que la capa de carburantes entre en las acciones.
+    ("Gasolineras Cataluña más baratas", "responder"),
+    ("gasolina más barata en Madrid", "responder"),
+    ("precio de la gasolina en Santander", "responder"),
+    ("gasolineras de Santander", "capa"),
     ("llévame a Bilbao", "volar"),
     ("cuántas paradas de autobús hay en Santander", "responder"),
     ("cuántas estaciones de autobús hay en Santander capital", "responder"),
