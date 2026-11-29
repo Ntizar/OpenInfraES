@@ -1356,6 +1356,32 @@ def _campos_de(rel: str, muestra: int = 30) -> dict:
     return campos
 
 
+_VOCAB: dict | None = None
+
+
+def _vocab() -> dict:
+    """Vocabulario de códigos de las fuentes (`datos/vocabulario.json`). Si falta, se sigue
+    sin traducir: el agente enseñará el código crudo, que es feo pero no es mentira."""
+    global _VOCAB
+    if _VOCAB is None:
+        try:
+            with open(os.path.join(RAIZ, "datos", "vocabulario.json"), encoding="utf-8") as f:
+                _VOCAB = json.load(f)
+        except Exception:
+            _VOCAB = {}
+    return _VOCAB
+
+
+def _traduce(capa_id: str, campo: str, codigo: str) -> str:
+    voc = _vocab()
+    for c in (capa_id, capa_id.replace("_", "-"), capa_id.replace("-", "_")):
+        d = (voc.get("campos") or {}).get(c, {}).get(campo)
+        if d and codigo in d:
+            return d[codigo]
+    return ((voc.get("comunes") or {}).get(codigo)
+            or (voc.get("siglas") or {}).get(codigo) or codigo)
+
+
 def _capas_visor() -> list[dict]:
     """Las capas que existen de verdad, leídas del propio visor.
 
@@ -1707,7 +1733,10 @@ def t_capa_agregado(args: dict) -> dict:
         n += 1
         if agrupar:
             v = props.get(agrupar)
-            clave = str(v) if v not in (None, "") else "(sin dato)"
+            # Se agrupa por SIGNIFICADO, no por código: `viaduct` y `viaduct/yes` son lo mismo y
+            # suman juntos. Si el vocabulario no conoce el código, sale crudo.
+            clave = (_traduce(c.get("id") or "", agrupar, str(v))
+                     if v not in (None, "") else "(sin dato)")
             if clave in acc or len(acc) < 3000:
                 # El desglose tiene que aplicar la MISMA operación que el total: antes contaba
                 # objetos aunque pidieras «suma de longitud_km» y devolvía 430 ways en vez de
