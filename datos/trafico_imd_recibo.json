@@ -1,0 +1,9 @@
+{
+ "capa": "trafico_imd",
+ "fuente": "MITMA · Dirección General de Carreteras, Mapa de Tráfico 2021 (FeatureServer ArcGIS)",
+ "endpoint": "https://services1.arcgis.com/nCKYwcSONQTkPA4K/arcgis/rest/services/",
+ "licencia": "CC BY 4.0",
+ "descargado": "2026-11-29T20:03:22Z",
+ "objetos": 4921,
+ "regla": "intensidad media diaria por tramo tal como la publica la DGC (2021, el último año con datos: 2020 y 2021 del servicio de mapas.fomento están vacíos). La DGT no publica IMD."
+}
