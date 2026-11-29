@@ -1652,10 +1652,11 @@ def _zona_de(texto):
         if muni and _municipio_casa(muni[0], cand):
             mun = muni
             break
-        r = _region(cand)
-        if r:
-            reg = r
-            break
+        # La región se guarda pero NO corta el bucle: con la frase entera, «atascos en barcelona»
+        # encontraba la provincia por parecido y ya no se probaba «barcelona» a secas, que es la
+        # ciudad. El municipio siempre gana; para las cámaras manda el radio, no el término.
+        if not reg:
+            reg = _region(cand)
 
     # «¿hay atascos en Barcelona el día hábil?»: la zona no está al final. Si la cola no resuelve,
     # se buscan las palabras de la frase que SÍ son nombre de sitio, de la última a la primera.
