@@ -350,7 +350,9 @@
         + '<div class="tp-pop-d">a ' + esc(p.metros) + " m</div>"
         + (salidas ? '<div class="tp-pop-sh">Próximas salidas'
           + (ps !== p ? " · " + esc(ps.nombre) + " (" + esc(ps.metros) + " m)" : "") + "</div>"
-          + '<div class="tp-pop-s">' + salidas + "</div>" : "")
+          + '<div class="tp-pop-s">' + salidas + "</div>"
+          : (p.salidas_motivo ? '<div class="tp-pop-n">Sin horas de paso: '
+            + esc(p.salidas_motivo) + "</div>" : ""))
         + (filas ? '<ul class="tp-pop-l">' + filas + "</ul>" : "") + nota)
       .openOn(m);
     const el = document.querySelector(".leaflet-popup-content");

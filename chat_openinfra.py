@@ -833,6 +833,7 @@ _COMPLETO_CACHE = os.environ.get("OPENINFRAES_GTFS_COMPLETO",
 _RELEASE = os.environ.get("OPENINFRAES_GTFS_RELEASE",
                           "https://github.com/Ntizar/gtfs-espana/releases/download/gtfs-completo/red_{}.tar.gz")
 _SALIDAS = {}
+_SALIDAS_MOTIVO = {}   # (cid, sid, fecha) -> por qué no hay salidas (vacío = sí las hay)
 _META_RED = {}
 _BAJANDO = {}
 _BAJANDO_LOCK = None
@@ -973,8 +974,11 @@ def _activos_hoy(serv, fecha=None, cid=None):
         return _ACTIVOS[chave]
     _, dia = _hora_ahora()          # 0 lunes … 6 domingo
     cal = serv.get("calendario") or {}
-    if not cal and not serv.get("excepciones"):
-        return None                      # sin calendario no se puede filtrar: vale todo
+    if not cal:
+        # sin calendario base no hay con qué contrastar las excepciones: filtrar por ellas dejaría
+        # la parada sin ninguna salida (el feed 1391 tiene 3.890 viajes y 0 servicios en calendar).
+        # En ese caso vale todo, que es lo que el feed permite saber.
+        return None
     act = {sid for sid, v in cal.items() if len(v) > 6 and str(v[dia]) in ("1", "true", "True")}
     f = fecha.strftime("%Y%m%d")
     for ex in (serv.get("excepciones") or []):
@@ -1009,10 +1013,12 @@ def salidas_parada(cid, sid, n=6, descargar=True):
     red = _red_completa(cid, descargar)
     if not red:
         # no se cachea el vacío si faltaba bajarla: la siguiente consulta sí la trae
+        _SALIDAS_MOTIVO[clave] = "esta red no está descargada (falló al bajar el release)"
         return []
     st = os.path.join(red["dir"], "st.txt.gz")
     if not os.path.exists(st):
         _SALIDAS[clave] = []
+        _SALIDAS_MOTIVO[clave] = "la red no trae stop_times (solo frecuencias)"
         return []
     activos = _activos_hoy(red["serv"], cid=cid)
     trips = red["serv"].get("trips") or {}
@@ -1077,6 +1083,9 @@ def salidas_parada(cid, sid, n=6, descargar=True):
     _SALIDAS[clave] = out
     ahora = _ahora_min()
     proximas = [o for o in out if o["min"] >= ahora - 2]
+    if not proximas:
+        _SALIDAS_MOTIVO[clave] = ("hoy no quedan salidas a partir de esta hora" if out
+                                  else "sin viajes para hoy en el stop_times")
     return proximas[:n]
 
 
@@ -1155,13 +1164,18 @@ def parada_cerca(lat, lon, radio=400, tope=3):
         lineas = sorted(g["lineas"].values(),
                         key=lambda x: (x["modo"] if isinstance(x["modo"], int) else 99, x["linea"]))
         salidas = []
+        clave_sal = (str(g["red"]), str(g["id"]), _fecha_madrid().isoformat())
         try:
             salidas = salidas_parada(g["red"], g["id"], 5, descargar=(len(out) < 2))
-        except Exception:
+        except Exception as e:
             salidas = []
+            _SALIDAS_MOTIVO[clave_sal] = f"error leyendo stop_times: {type(e).__name__}"
+        # el motivo viaja al visor: una parada sin salidas no puede quedarse en blanco sin decir
+        # si es que no hay, si la red no trae stop_times o si no se pudo bajar
         out.append({"nombre": g["nombre"], "lat": g["lat"], "lon": g["lon"],
                     "metros": g["metros"], "red": g["red"], "id": g["id"],
-                    "lineas": lineas[:14], "salidas": salidas, "dias": sorted(g["dias"])})
+                    "lineas": lineas[:14], "salidas": salidas, "dias": sorted(g["dias"]),
+                    "salidas_motivo": _SALIDAS_MOTIVO.get(clave_sal) if not salidas else None})
     return out
 
 
