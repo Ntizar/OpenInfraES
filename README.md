@@ -1,138 +1,139 @@
-# OpenInfraES — infraestructura de España, en datos
+# OpenInfraES — la infraestructura de España, en datos
 
-**Visor en vivo:** <https://ntizar.github.io/OpenInfraES/> (GitHub Pages, sin clave ni registro)
+**Visor:** <https://openinfraes-ntizar-ntizar.apps.nan.builders> · **Copia estática:** <https://ntizar.github.io/OpenInfraES/>
 
-Una base de datos de la infraestructura española y el mapa para mirarla. **No es un visor con datos
-dentro: es el dato ordenado para poder volver a usarlo**, y el mapa es su índice. Cada capa declara
-de qué organismo sale, de cuándo es y qué licencia tiene; cada elemento abre una ficha con sus
-atributos, sus números clave, su procedencia y **qué otros datos hay a menos de 30 km**.
+**114 capas en 17 grupos temáticos** · 574.831 objetos · 537 campos distintos · 27 organismos · sin clave de API
 
-> Hecho con ❤️ por David Antizar · datos © colaboradores de OpenStreetMap (ODbL) y de los organismos citados
+No es un mapa con datos pegados detrás: es **un dato ordenado que además se puede mirar**. Cada capa
+declara de qué organismo sale, de cuándo es, qué licencia tiene y qué significa cada uno de sus
+campos. Cualquier cifra que se lea aquí se puede volver a contar con un script, y cualquier número
+que se sirva en el visor viene de un fichero que sigue en el repositorio.
 
-## Cómo está montado
+Lo que se puede hacer con él:
+
+- **Mirar** 114 capas sobre cartografía del IGN, con ficha por elemento (atributos, procedencia y
+  qué otros datos hay a menos de 30 km).
+- **Preguntar en castellano** — «¿cuántas paradas de autobús hay en Santander?», «¿cuánto ruido hay
+  en Madrid?», «llévame a Bilbao» — y que conteste contando el dato, no describiéndolo.
+- **Consumirlo como API o como MCP**, para que otro programa (o un agente) use las mismas capas.
+- **Regenerarlo**: ningún dato está escrito a mano. Cada fichero sale de un script y lleva su recibo.
+
+> Hecho con ❤️ por David Antizar · datos © los organismos citados y los colaboradores de OpenStreetMap (ODbL)
+
+---
+
+## Cómo funciona
+
+Cuatro etapas, y una regla que las cruza todas: **lo que no se puede volver a medir, no se sirve**.
 
 ```mermaid
 flowchart LR
-    subgraph F["Fuentes oficiales"]
-        O1["MITECO"]
-        O2["IGN"]
-        O3["REE · ESIOS"]
-        O4["MITMA · NAP y Hermes"]
-        O5["DGT · AEMET · CSN · CORES · Enagás · ENRESA"]
-        O6["INE · Eurostat"]
-        O7["Renfe · Adif · EMSC"]
-        O8["OpenStreetMap"]
+    subgraph F["1 · Fuentes"]
+        F1["WFS · WMS · REST<br/>MITECO, IGN, MITMA, Adif"]
+        F2["CSV y JSON abiertos<br/>INE, DGT, AEMET, REE"]
+        F3["GTFS y GTFS-RT<br/>NAP, Renfe"]
+        F4["Overpass<br/>OpenStreetMap"]
     end
-    subgraph C["Conectores · scripts/"]
-        S1["un script por fuente<br/>descarga y normaliza"]
-        S2["simplificar.py<br/>Douglas-Peucker"]
-        S3["fuentes_visor.py y catalogo.py<br/>procedencia y contrato"]
-        S4["validar.py y cifras.py<br/>el arnés"]
+    subgraph C["2 · Conectores · scripts/ (100)"]
+        C1["un script por fuente<br/>descarga · normaliza · mide"]
+        C2["simplificar.py<br/>Douglas-Peucker"]
     end
-    subgraph D["Datos · datos/"]
-        G1["GeoJSON por capa"]
-        G2["agregados CSV"]
-        G3["recibos · fuentes.json · catalogo.json"]
-        G4["series vivas<br/>REE 5 min · trenes · tráfico"]
+    subgraph D["3 · El dato · datos/"]
+        D1["capa.geojson"]
+        D2["capa_recibo.json<br/>fuente · fecha · objetos"]
+        D3["esquema.json<br/>qué es cada campo"]
+        D4["vocabulario.json<br/>qué significa cada código"]
+        D5["fuentes.json · catalogo.json · capas.json"]
     end
-    subgraph P["Producto"]
-        V1["index.html<br/>visor Leaflet con base IGN"]
+    subgraph P["4 · Producto"]
+        P1["index.html<br/>visor Leaflet + IGN"]
+        P2["chat_openinfra.py<br/>frase → verbo"]
+        P3["servidor_nan.py<br/>/api/chat · /api/parada"]
+        P4["MCP<br/>las capas como herramientas"]
     end
-    subgraph PUB["Publicación"]
-        W1["GitHub Pages<br/>push a main = live"]
-        W2["CI · validar.yml<br/>el dato no sale si no cuadra"]
-    end
-    F --> S1
-    S1 --> G1
-    S1 --> G2
-    S1 --> G4
-    G1 --> S2
-    S2 --> G1
-    S1 --> G3
-    G3 --> V1
-    G1 --> V1
-    G4 --> V1
-    V1 --> W1
-    S4 --> W2
-    W2 --> W1
+    F1 --> C1
+    F2 --> C1
+    F3 --> C1
+    F4 --> C1
+    C1 --> D1
+    C1 --> D2
+    C1 --> C2
+    C2 --> D1
+    D1 --> D3
+    D1 --> D4
+    D2 --> D5
+    D1 --> P1
+    D3 --> P2
+    D4 --> P2
+    D5 --> P1
+    P2 --> P3
+    D1 --> P4
+    P1 --> Q["GitHub Pages + CI<br/>si validar.py no sale verde, no se publica"]
 ```
 
-**Lo que se entiende al mirarlo:** ningún dato entra a mano. Se descarga con un script, se normaliza,
-se simplifica si pesa, se le escribe su recibo y su ficha en el catálogo, y el visor lo pinta por
-`fetch`. El validador y el contador de cifras son las dos puertas: si un recibo no cuadra o una tabla
-de este README se desfasa de la realidad, el CI se pone rojo.
+**Lo que se entiende al mirarlo:** ninguna fuente llega al visor directamente. Todas pasan por un
+script que descarga, normaliza y **mide**; el resultado es un GeoJSON con un recibo al lado. El
+esquema y el vocabulario son los que convierten ese GeoJSON en algo que se puede leer y contestar.
+El producto (visor, chat, API, MCP) no inventa nada: lee esos ficheros.
 
-### Cómo se enciende una capa (el mecanismo que se malinterpreta)
+## Las piezas del repositorio
+
+| Ruta | Qué es |
+|---|---|
+| `index.html` | El visor entero: un solo fichero con Leaflet, el array `CAPAS` y los paneles. Sin build, sin bundler. |
+| `scripts/` | **100 conectores**. Un script por fuente, cada uno con `--probar` (cuenta sin escribir) y `--tope N`. |
+| `datos/` | 421 MB de GeoJSON, recibos, índices, agregados y series. Es la base de datos. |
+| `tp/` | Motor de transporte público: índice GTFS (paradas, líneas, horarios) y planificador. |
+| `chat_openinfra.py` | Frase en castellano → `{verbo, texto, acciones}`. Reglas deterministas primero; modelo solo si no reconoce. |
+| `servidor_nan.py` | El servidor de producción: estáticos + `/api/chat`, `/api/parada`, `/api/horarios`, `/api/salud`, `/api/transcribir`. |
+| `ia.js` | Cliente del chat en el visor: dictado, ejecución de acciones, ficha. |
+| `docs/` | La letra pequeña: `DATOS.md`, `FUENTES.md`, `PROYECTO.md`, `PENDIENTES.md`, `AUDITORIA.md`, `MCP-FEDERADO.md`. |
+| `.github/workflows/` | `validar.yml` (la puerta del dato) y `refresco.yml` (lo que se actualiza solo). |
+
+## Qué es cada dato
+
+Una capa no es un `.geojson` suelto. Son **seis artefactos** que se generan en cadena, y cada uno
+responde a una pregunta distinta.
 
 ```mermaid
 flowchart TD
-    A["checkbox · vista temática · enlace permanente · API"] --> B["ponerCapa(id, on)<br/>UN solo camino"]
-    B --> C{"¿encendida?"}
-    C -->|"sí"|    D["cargar() → fetch del GeoJSON<br/>o de los trozos que cortan la vista"]
-    C -->|"no"| E["mapa.removeLayer"]
-    D --> F["datos[id] guardados<br/>índice para el buscador"]
-    F --> G["mapa · pintarPuntos o L.geoJSON"]
-    F --> H["leyenda · actualizarLeyenda()"]
-    F --> I["panel de la capa · distribuciones"]
-    B --> H
-    J["clic en un elemento"] --> K["panel de dato<br/>métricas + atributos + procedencia + qué hay a 30 km"]
+    A["fuente<br/>(WFS, CSV, GTFS…)"] -->|"script de la fuente"| B["capa.geojson<br/>la geometría y los atributos"]
+    A -->|"el mismo script"| C["capa_recibo.json<br/>¿de dónde, de cuándo, cuántos?"]
+    B -->|"esquema_campos.py"| D["esquema.json<br/>¿qué significa cada campo y en qué unidad?"]
+    B -->|"vocabulario.py"| E["vocabulario.json<br/>¿qué quiere decir cada código?"]
+    C -->|"catalogo.py"| F["catalogo.json<br/>el contrato: organismo, licencia, fecha"]
+    D --> G["capas.json<br/>lo que lee el agente"]
+    E --> G
+    F --> G
+    G -->|"validar.py"| H{"¿cuadra?"}
+    H -->|"sí"| I["visor · chat · API · MCP"]
+    H -->|"no"| J["rojo: no se publica"]
 ```
 
-Las cuatro puertas que encienden una capa llaman a la misma función. Cuando cada una tocaba el
-checkbox por su cuenta, la leyenda se quedaba abierta sobre una capa ya apagada.
+| Artefacto | Qué significa | Ejemplo |
+|---|---|---|
+| `datos/<capa>.geojson` | La capa: `FeatureCollection` con la geometría y los atributos tal como los publica la fuente (nombres normalizados, unidades medidas). | `datos/perfil_municipal.geojson` — 8.128 municipios |
+| `datos/<capa>_recibo.json` | **El recibo**: endpoint, organismo, licencia, fecha de descarga, número de objetos y las trampas de la fuente. Es lo que permite volver a bajar el dato y comprobar que sigue igual. | «MITECO · CSV 156 MB, geometría al final» |
+| `datos/esquema.json` | **Qué es cada campo**: etiqueta legible, unidad, cobertura, valores posibles, si sirve para cruzar. Sin esto, un `imd` es un número mudo. | `imd` → «Intensidad media diaria (veh/día)» |
+| `datos/vocabulario.json` | **Qué significa cada código**, por (capa, campo) y nunca global: `yes` no es lo mismo en un puente que en una vía. Traduce, conserva siglas y declara lo que no se puede traducir. | `dismount` → «desmonte» |
+| `datos/fuentes.json` | La ficha de cada fuente: título, editor, licencia, actualización, número de objetos y URL. | `paradas-autobus` → NAP/MITMA, 207.881 |
+| `datos/catalogo.json` | El contrato normalizado que audita la CI: capa, organismo, oficial sí/no, licencia. | 140 entradas |
+| `datos/capas.json` | El inventario que lee el agente: etiqueta, grupo, tipo, campos, clave territorial, verbos. | 114 capas |
+| `datos/simplificado/` | Copia con menos vértices de las capas gordas (Douglas-Peucker). Es lo que baja el navegador. | ríos: 11,3 → 1,1 MB |
+| `datos/<capa>/` | Trozos por provincia o comunidad de las capas enormes: se carga solo el que se mira. | `paradas-autobus/` — 53 trozos |
+| `datos/indice_municipios.json` | Índice precalculado capa → municipio. Recorrer 114 ficheros tardaba más de 500 s; el índice tarda 0,2 s. | 32 capas con municipio |
+| `datos/agregado_*.csv` | Tablas agregadas para análisis rápido sin abrir el GeoJSON. | generación por comunidad |
+| `datos/store/`, `datos/oficial/` | Intermedios del pipeline. **No se sirven**: no son capas. | — |
 
-## El repositorio y los datos
+**Los tres estados de un dato**, que el visor distingue siempre:
 
-El visor es **una página** (`index.html`) y **los datos al lado**, en `datos/`. No hay build ni base
-de datos: `git push` es desplegar. Un fichero por capa, con su recibo de procedencia:
+1. **Medido** — hay fichero, hay recibo y hay número. Se puede contar.
+2. **Servido por otro** — capas `wms`: se pintan pero no cuentan como capa con datos (son imagen, no
+   objetos). Hoy 7, como el ruido del MITECO o el relieve del IGN.
+3. **No lo tengo** — se dice. Nunca se pone un cero.
 
-```
-datos/
-├── <base>.geojson          la capa; el nombre da el id del visor
-├── <base>_recibo.json      fuente, editor, licencia, fecha y estado (obligatorio)
-├── fuentes.json            ficha por id: organismo, editor, licencia, método
-├── catalogo.json           contrato por capa: jerarquía, TTL, caducidad, resumen
-├── oficial/ hermes/ simplificado/ series/
-└── <id-de-capa>/           capas gordas partidas por provincia o comunidad
-```
+## Los datos que hay
 
-**Tres reglas que ahorran una tarde:**
-
-- **Nada de `datos/` se edita a mano.** Cada fichero lo escribe un script y se regenera; si un dato
-  está mal, se corrige en la fuente o en el script.
-- **Un conflicto en un generado se regenera**, no se elige lado (correr su script, `git add`).
-- **El orden de la cadena manda**: generadores → `agregados.py` → `partir.py` → `fuentes_visor.py` →
-  `catalogo.py` → `cifras.py` → `snapshot.py` → `validar.py`.
-
-Las capas que pesan (núcleos 37.469 objetos, docencia 33.232, tráfico 7.398 tramos) se **parten por
-provincia o comunidad** con `scripts/partir.py`: el visor descarga solo los trozos que cortan la vista
-y el fichero entero se queda para la API. El detalle —campos, índices, cómo se añade una capa
-partida— está en [`docs/DATOS.md`](docs/DATOS.md).
-
-## Documentación
-
-| Documento | Qué encontrarás |
-|---|---|
-| [`docs/PROYECTO.md`](docs/PROYECTO.md) | qué es, qué contiene, rendimiento medido y límites |
-| [`docs/DATOS.md`](docs/DATOS.md) | **cómo está organizado `datos/`**: recibos, contratos, carpetas, capas partidas y reglas |
-| [`docs/BIBLIOTECA.md`](docs/BIBLIOTECA.md) | **para qué existe esto**: base reutilizable y cómo crece con fichas enriquecidas |
-| [`docs/FUENTES.md`](docs/FUENTES.md) | **ficha por organismo**: qué publica, URL, cómo se obtiene, licencia, frecuencia y límites |
-| [`docs/apis.md`](docs/apis.md) | estado técnico de cada API, con los errores literales |
-| [`docs/PATRON-MCP.md`](docs/PATRON-MCP.md) | convertir un recurso oficial en servidor MCP, con el estudio medido de `ree-mcp` |
-| [`docs/MCP-FEDERADO.md`](docs/MCP-FEDERADO.md) | **todas las capas como un solo MCP**: estudio medido de CivicMesh OS, contrato de respuesta y las herramientas publicadas |
-| [`docs/AUDITORIA.md`](docs/AUDITORIA.md) | auditorías del proyecto: qué fallaba, qué se corrigió y cómo se verificó |
-| [`docs/emplazamiento.md`](docs/emplazamiento.md) | **consultar un punto**: el contexto que da el dato abierto y lo que falta, con el probador y sus huecos |
-| [`GUIA.md`](GUIA.md) | reglas de trabajo: cómo añadir una capa, sin editar a mano, sin inventar |
-| `docs/aemet.md` · `docs/dgt.md` · `docs/gtfsrt.md` · `docs/nap.md` | el detalle de cada fuente difícil |
-| `docs/ine.md` · `docs/irewater.md` · `docs/precio.md` · `docs/produccion.md` | demografía, agua, mercado y generación |
-| [`docs/cnig.md`](docs/cnig.md) | **Centro de Descargas del CNIG**: las 125 series medidas, qué tenemos ya, qué falta y por qué no se scrapea |
-| `docs/normalizacion.md` · `docs/wms.md` | provincias por código oficial y por qué el ráster va por WMTS |
-
-## Capas del visor
-
-**114 capas en 17 grupos temáticos**, con carga bajo demanda: nada se descarga hasta que lo enciendes.
-
-<!-- CIFRAS-GRUPOS:INICIO (lo reescribe scripts/cifras.py) -->
 | Grupo | Capas | Objetos |
 |---|---:|---:|
 | **Red eléctrica** | 4 | 5.593 |
@@ -142,8 +143,8 @@ partida— está en [`docs/DATOS.md`](docs/DATOS.md).
 | **Demografía** | 7 | 53.796 |
 | **Transporte** | 29 | 270.185 |
 | **Ciudad** | 8 | 56.752 |
-| **DGT · Tráfico** | 4 | 15.547 |
-| **Tiempo real** | 5 | 12.749 |
+| **DGT · Tráfico** | 4 | 15.597 |
+| **Tiempo real** | 5 | 12.754 |
 | **Riesgo** | 5 | 10.263 |
 | **Medio ambiente** | 4 | 16.130 |
 | **Patrimonio** | 1 | 20.116 |
@@ -151,359 +152,159 @@ partida— está en [`docs/DATOS.md`](docs/DATOS.md).
 | **Servicios** | 7 | 51.618 |
 | **Equipamientos** | 2 | 3.540 |
 | **Relieve** | 2 | 19.739 |
-| **Clima** | 2 | 104 |
-| **Total** | **114** | **574.586** |
-<!-- CIFRAS-GRUPOS:FIN -->
+| **Clima** | 2 | 294 |
+| **Total** | **114** | **574.831** |
 
-Los objetos se cuentan de los ficheros que usa cada grupo **sin contar dos veces el mismo fichero**
-(400 y 220 kV son dos capas del mismo GeoJSON, y cuatro capas de generación leen `plantas.geojson`).
-**No coinciden con lo que se ve en pantalla**: una capa apagada no ha descargado nada. El catálogo
-completo —135 entradas, incluidas las que todavía no son capa— va en `datos/fuentes.json`.
+**Transporte (29)** — paradas de autobús del NAP (207.881, con municipio del INE), líneas y paradas
+de metro y cercanías, red de Adif, AVE, puertos, terminales, aeropuertos con IATA (OurAirports) y
+aeródromos pequeños (IGN), peajes y cabinas, túneles y puentes de la Red de Carreteras del Estado,
+**IMD de tráfico por tramo** (4.921, DGC 2021), carriles bici de Madrid, vías verdes, caminos de
+Santiago, ferris, transporte por cable.
+*Por qué importa:* es el grupo que contesta «cuántas paradas», «cuántos km de peaje» y «qué tráfico
+tiene este tramo».
 
-Los grupos se encienden de un golpe con las **vistas temáticas** de arriba: **Todo · Eléctrico · Gas ·
-Agua · Transporte · DGT · En vivo · Riesgo**. Al elegir una vista se encienden sus capas **y el panel
-se filtra**: solo ves el grupo que toca, con un botón «Ver todas» para volver.
+**Agua (17)** — embalses, demarcaciones, desaladoras, EDAR, ETAP, trasvases, nitratos en aguas
+subterráneas (5.005), puntos de vertido (2.453), ríos del MTN y caudal modelado, presas, humedales
+del Inventario Español (1.211), masas subterráneas.
+*Por qué importa:* es donde se cruzan cantidad y calidad del agua, y casi todo viene de WFS oficial.
 
-**El visor arranca vacío a propósito.** Antes abría con ocho capas encendidas y el mapa salía
-saturado: líneas, puntos y etiquetas compitiendo. Ahora la primera pantalla es el mapa limpio y el
-único aviso es un **punto cian que late en el botón de capas**: ni carteles en mitad del mapa ni
-ventanas que estorben. Un clic y el mapa se llena.
+**Generación (9)** — 5.797 plantas con potencia y 126.327 MW, por tecnología, más aerogeneradores de
+Navarra. **Red eléctrica (4)** — 32.537 km de líneas a 400 y 220 kV, subestaciones e interconexiones.
 
-**En móvil** (≤ 820 px) el cajón es un panel sólido a pantalla completa, las cifras van en una tira
-horizontal que se desliza —en dos columnas se comían la mitad del mapa—, el zoom tiene botones de
-40 px y la leyenda se queda, compacta, porque es lo único que explica los colores.
+**Demografía (7)** — municipios con polígono y población, núcleos del IGN, población por comunidad y
+provincia, densidad, paro (EPA) y **perfil socioeconómico municipal 2023** (renta, farmacias,
+colegios, paro por mil, mayores de 65, cobertura 100 Mbps, hospital más cercano).
 
-### El mapa como índice de datos
+**Ciudad (8) y Servicios (7)** — equipamientos del IGN: sanidad, docencia, cementerios, zonas
+verdes, deporte, comercio, logística, antenas, minería, prisiones, acuicultura.
 
-- **Métricas destacadas**: potencia (MW), capacidad (hm³), precio (€/l) o magnitud sísmica salen en
-  grande y en monoespaciada, antes de la lista de atributos.
-- **Todos los campos**, humanizados: `installed_capacity_mw` → «Potencia (MW)», y los metadatos del
-  capturador (`slug`, `claves`, `color_densidad`, `tramo_*`) no se enseñan.
-- **Qué hay al lado**: al pinchar una nuclear salen la línea de 400 kV a 60 m, la de 220 kV a 91 m, la
-  hidráulica y el embalse más cercanos, cada uno **pinchable** para saltar a su ficha. Solo entre las
-  capas ya cargadas, y se dice en el propio panel.
-- **Procedencia en el pie**: organismo, licencia en tres estados (reutilizable / pendiente / no),
-  fecha del dato, caducidad declarada, jerarquía (productor / agregador / comunitario), peso del
-  fichero, coordenadas y enlace a mapa externo.
-- **Color y tamaño informan**: el tamaño del punto codifica la magnitud (escala logarítmica cuando hay
-  varios órdenes: embalses de 1 a 3.000 hm³) y el color va de verde a rojo con ese mismo valor. La
-  leyenda de esas capas es la rampa con sus dos extremos, no una lista.
-- **Nada con un diseño propio**: la ficha, la leyenda, los chips y el pie usan las mismas variables
-  (`--tinta`, `--suave`, `--borde`, monoespaciada para las cifras) que el resto del visor.
+**Tiempo real (5)** — precio del carburante por surtidor, trenes en vivo (GTFS-RT), ICA del aire de
+la última hora, focos de calor de NASA FIRMS y estaciones de cercanías.
 
-### Ficha rica al pinchar
+**Riesgo (5)** — avisos de AEMET con polígono, terremotos de 7 días, alertas GDACS, superficie
+quemada de EFFIS y fallas activas del IGME.
 
-- **Cámaras de la DGT**: la **foto** de la cámara en ese momento.
-- **Paneles de mensaje variable**: el texto que muestra el panel («MODERE LA VELOCIDAD»).
-- **Puntos agrupados**: la burbuja abre una **lista pinchable**, no un «acércate más».
-- **Panel de la derecha** (◈ al pinchar el nombre de una capa): organismo, fecha, licencia y las
-  **distribuciones reales** del dato — categorías con su conteo y mínimo/mediana/máximo.
-- **Escala gráfica** siempre visible, abajo a la derecha.
+**DGT · Tráfico (4)** — cámaras, paneles, incidencias y puntos de recarga. Solo red estatal: la
+M-30 no está aquí porque es municipal, y se dice en la respuesta.
 
-## Cartografía: IGN, no Leaflet
+**Medio ambiente (4)** — catálogo de estaciones de medida, dominio público marítimo-terrestre, Red
+Natura 2000 y espacios protegidos. El **ruido** (isófonas Lden y Ln del MITECO) va por WMS.
 
-El visor usa **Leaflet** como motor (dibuja capas y popups) pero la cartografía de fondo es siempre del
-**IGN**, por su **WMTS público**, sin clave ni registro:
+## Las reglas que hacen que el dato sirva
 
-```
-https://www.ign.es/wmts/ign-base?request=GetTile&service=WMTS&version=1.0.0
-  &layer=IGNBaseTodo&style=default&tilematrixset=GoogleMapsCompatible
-  &tilematrix={z}&tilerow={y}&tilecol={x}&format=image/png
-```
+Estas no son estilo: cada una sale de un error que ya se cometió.
 
-| Capa | Qué es |
-|---|---|
-| `IGNBaseTodo` | mapa base oficial |
-| `IGNBase-gris` | gris, para que los datos resalten |
-| `IGNBaseOrto` | ortofoto PNOA |
-| `IGNBaseTodo-nofondo` | solo topónimos y límites (es la que hace legible el tema oscuro) |
-| OSM | alternativa colaborativa |
+- **La unidad solo se escribe cuando la fuente la declara.** Suponerla es peor que dejarla vacía.
+- **Un cero falso es peor que un «no lo tengo».** Si el MITECO no publica un dato para un municipio,
+  se dice; no se rellena con 0.
+- **Un municipio inventado es peor que ninguno.** El municipio se asigna por polígono del INE, nunca
+  por proximidad.
+- **Fuente oficial y más nueva primero.** Cuando dos capas enseñan lo mismo, se queda la oficial y
+  la otra se retira del visor; y la ficha (`fuentes.json`) no puede contradecir al recibo, porque es
+  lo que se lee para decidir qué es oficial.
+- **Nada repetido, todo accesible.** `scripts/duplicados.py` y `scripts/auditar_capas.py` lo
+  comprueban: 121 capas en el visor, 0 identificadores y 0 etiquetas repetidas.
+- **No se reinterpretan siglas.** `Mg`, `Co` y `Gnl` de Puertos se conservan y se explican.
+- **Los códigos se traducen por (capa, campo).** `yes` en un puente no significa lo mismo que `yes`
+  en una vía ciclista.
+- **El día de la semana no se supone.** El índice GTFS guarda tres perfiles (laborable, sábado,
+  domingo) y un festivo nacional usa el de domingo, con el Viernes Santo calculado.
+- **Lo que se publica se verifica en lo que se sirve**, no en el repositorio: el HTML y el JavaScript
+  pueden no coincidir.
 
-**Pitfall medido:** el WMTS del IGN devuelve **HTTP 200 con cuerpo vacío** si la petición no lleva
-`Accept: image/*` y `Referer`. Con `curl` «pelado» parece roto y no lo está.
+## Cómo se usa
 
-## Capas oficiales vectorizadas
+**En el navegador.** Entra, elige capas en el panel, pincha un elemento: ficha con atributos, números,
+procedencia y «qué hay a menos de 30 km». La base cartográfica es del IGN (WMTS), no de Leaflet por
+defecto.
 
-Las capas que su organismo no sirve como GeoJSON se guardan ya vectorizadas en `datos/oficial/`, con
-origen oficial y fecha de verificación:
-
-| Capa | Organismo | Licencia |
-|---|---|---|
-| Red eléctrica y subestaciones (657) | **IGN** (BTN Continua) | CC BY 4.0 |
-| **Demarcaciones hidrográficas (25)** | **MITECO** (SIG) | Ley 37/2007 |
-| Parques eólicos (1.382) · plantas solares (1.330) | **MITECO** | CC BY 4.0 |
-| Residuos radiactivos (14) | **ENRESA** | CC BY 4.0 |
-| Almacenamiento petrolífero (133) | **CORES** | CC BY 4.0 |
-| Red de hidrógeno (10) | **MITECO** | CC BY 4.0 |
-| Paradas Metro Madrid / Cercanías / AVE (3.223) | **NAP · MITMA** | Ley 37/2007 |
-| **Líneas de Metro (30) y Cercanías (135 trazados)** | **NAP · MITMA** (shapes.txt) | Ley 37/2007 |
-| Precio del mercado diario, 96 cuartos | **OMIE** | condiciones del editor |
-| **Población por provincia y comunidad** | **INE** · padrón | datos abiertos INE |
-| Cámaras (1.977) · recarga (12.144) · **incidencias (1.350)** | **DGT** | reutilización con atribución |
-| Vehículos en vivo (403) | **Renfe** (GTFS-RT) | condiciones del editor |
-| Avisos meteorológicos (177) · **70 zonas en aviso** | **AEMET** | © AEMET, citar como autora |
-| Embalses (402) | **MITECO** (Boletín Hidrológico) | Ley 37/2007 |
-| Desaladoras (28), hidrógeno (7) | **MITECO** | CC BY 4.0 |
-| Nuclear (7 reactores) | **CSN** | CC BY 4.0 |
-| Regasificación, almacenamiento, gasoductos | **Enagás** | CC BY 4.0 |
-| Refinerías (10) | **CORES** | CC BY 4.0 |
-| Interconexiones eléctricas (5) | **REE** | condiciones propias |
-
-Cada una lleva su fecha en `datos/oficial/_recibo_oficial.json`. El detalle está en
-[`docs/FUENTES.md`](docs/FUENTES.md).
-
-## Patrimonio, relieve y transporte del IGN (SignA)
-
-El IGN publica por servicios REST (`serviciosgis.ign.es`, sin clave) capas que no están en ningún
-otro sitio. Entran por `scripts/ign_patrimonio.py` y `scripts/ign_transporte.py`, los lunes.
-
-| Capa | Objetos | Qué aporta |
-|---|---:|---|
-| Patrimonio cultural | **20.116** | castillos, BIC, paradores, museos, miradores, faros, refugios, patrimonio de la Humanidad |
-| Cimas y puntos acotados | **14.793** | cota, clase, municipio y si son puerto de carretera |
-| Alineaciones montañosas | **4.946** | sierras y sistemas, con su jerarquía |
-| Hospitales | **884** | red hospitalaria con dependencia y camas cuando consta |
-| Vías verdes | **142** | firme, recorrido y longitud |
-| Caminos de Santiago | **756** | tramos con agrupación y longitud |
-| Transporte por cable | **310** | 17 teleféricos, 163 telesillas, 130 telesquís |
-| Líneas de ferri | **58** | travesías |
-| Aeródromos y helipuertos | **1.748** | 298 aeródromos y 1.450 helipuertos, con uso e IATA/ICAO |
-
-**La regla que manda: una chincheta por sitio.** Fusionar cuesta trabajo; duplicar cuesta credibilidad.
-
-- **Patrimonio**: si dos figuras caen a menos de **60 m**, se queda una y la otra pasa a ser un
-  atributo. Prioridad estricta: BIC > Castillo > Parador > Museo > Mirador > Zona arqueológica >
-  Refugio > Conjunto histórico > Patrimonio de la Humanidad > Faro.
-- **Depuradoras**: estaban **tres veces** (OSM, I-ReWater y el IGN), cada una con media verdad. Se
-  cruzan a **150 m** y queda una planta con todo: municipio y provincia del IGN, capacidad, caudal de
-  entrada e índice de impacto de I-ReWater, nombre local de OSM. **8.708 filas → 4.784 plantas
-  únicas**, 2.083 con capacidad y caudal.
-- **Fuera a propósito**: los 588 puertos y las 3.603 estaciones de ferrocarril del IGN, porque se
-  pisan con las capas de Puertos del Estado y Cercanías. Dos capas del mismo puerto no son más
-  datos: son menos.
-
-## Cómo se añade una capa (sin romper nada)
-
-Regla de oro: **fusionar antes que duplicar** y **declarar antes de publicar**. El procedimiento
-completo —siete pasos, trampas de cada fuente y la tabla de errores que ya han costado una tarde—
-está en [`GUIA.md`](GUIA.md#cómo-añadir-una-capa). En corto: script con recibo, fusión por proximidad
-si la entidad ya existe, geometría simplificada, entrada en `CAPAS` con `on:false`, TTL en el catálogo,
-cron con intérprete absoluto y `validar.py` en verde antes del push.
-
-## La foto completa de OSM (16-11-2026)
-
-Consulta directa a Overpass (`area ISO3166-1=ES`), con backoff porque el servicio estaba saturado:
-
-| Objeto OSM | Elementos | Desglose |
-|---|---:|---|
-| `power=line` (todas las tensiones) | **24.578** | 24.578 ways |
-| `power=substation` | **12.649** | 1.089 nodos + 11.479 ways + 81 relaciones |
-| `power=plant` | **5.297** | 3.881 ways + 1.416 relaciones |
-
-Contraste útil: el dataset normalizado trae **5.797 plantas** frente a las **5.297** de OSM puro — la
-diferencia es el cruce con el registro administrativo ELECTRA/RAIPEE. De las 24.578 líneas de OSM,
-solo **4.929** son de 220/400 kV: el resto es distribución, que este repositorio no cubre.
-
-## Las cifras
-
-**Red de transporte** (4.929 tramos, longitud calculada sobre la geometría):
-
-| Tensión | Tipo | Tramos | km |
-|---|---|---:|---:|
-| 400 kV | aérea | 1.729 | 15.236 |
-| 400 kV | submarina | 7 | 590 |
-| 400 kV | subterránea | 16 | 23 |
-| 220 kV | aérea | 3.058 | 15.855 |
-| 220 kV | submarina | 20 | 703 |
-| 220 kV | subterránea | 98 | 127 |
-| **Total** | | **4.929** | **32.537** |
-
-**Generación** (5.797 plantas, **126.327 MW**): eólica 1.144 / 31.325 · solar FV 2.292 / 27.171 ·
-ciclo combinado 29 / 24.562 · hidráulica 1.378 / 16.757 · cogeneración 859 / 7.164 · nuclear 5 / 7.117 ·
-fuel-gas 20 / 4.337 · bombeo 9 / 3.425 · solar térmica 51 / 2.302 · carbón 3 / 1.820 · otras 7 / 345.
-
-**Por comunidad**: Andalucía 19.917 MW · Castilla y León 15.013 · Castilla-La Mancha 14.385 ·
-Extremadura 12.018 · Aragón 11.916 · Cataluña 11.810 · Galicia 9.592 · C. Valenciana 8.154.
-
-## Cómo se regenera
-
-Cada capa sale de un script. Ningún dato se escribe a mano: todo es regenerable y lleva su recibo.
+**En el chat** (botón 🗣 del visor, o `POST /api/chat`):
 
 ```bash
-# Red y generación (OSM + REE/ELECTRA)
-python scripts/descargar.py       # baja los GeoJSON de la fuente (con fecha en el nombre)
-python scripts/agregar.py         # agrega y VERIFICA los conteos de la fuente
-python scripts/simplificar.py     # Douglas-Peucker para el visor (89 m de tolerancia)
-python scripts/resumen_puntos.py  # burbujas nacionales (0,05°) para pintar mientras carga
-
-# Organismos, capa por capa
-python scripts/capas_oficiales.py # IGN, MITECO, CSN, CORES, Enagás
-python scripts/demarcaciones.py   # MITECO · 25 demarcaciones hidrográficas
-python scripts/geo_nuts.py        # Eurostat GISCO · NUTS2/NUTS3 (población y paro)
-python scripts/normaliza.py       # provincias y comunidades por CÓDIGO oficial
-python scripts/rios.py            # OSM · 260 ríos >12 km
-python scripts/unir_trasvases_v2.py
-python scripts/hermes.py          # MITMA · carreteras, puertos, terminales
-
-# Agua
-python scripts/osm_agua.py            # EDAR, ETAP y conducciones de OSM
-python scripts/osm_agua_conducciones.py
-python scripts/recibo_agua.py         # recibo contado desde los ficheros ya bajados
-python scripts/irewater.py            # I-ReWater HUB · capas vectoriales
-
-# Transporte público (NAP de transportes)
-python scripts/nap.py --catalogo                  # 169 conjuntos, 550 operadores
-python scripts/nap.py --gtfs 1134 --etiqueta metro-madrid
-python scripts/nap_lineas.py --gtfs 1134 --etiqueta metro-madrid   # shapes.txt -> líneas
-python scripts/gtfsrt.py --detalle                # vehículos en vivo (Renfe)
-python scripts/estaciones_cercanias.py            # paradas de Cercanías (CKAN de Renfe)
-python scripts/adif.py                            # red ferroviaria física (IDEADIF)
-
-# Tráfico (NAP de la DGT)
-python scripts/dgt.py --camaras
-python scripts/dgt.py --electrolineras
-python scripts/dgt_rt.py --incidencias            # 1.350 incidencias activas
-python scripts/dgt_rt.py --paneles                # mensajes de los paneles
-
-# Energía, riesgo y series vivas
-python scripts/ree_vivo.py        # ESIOS, 19 indicadores sin clave, 5 min
-python scripts/ree_estado.py      # foto del sistema con apidatos (sin clave)
-python scripts/omie.py            # precio del mercado diario, 96 cuartos
-python scripts/entsoe.py --probar # ENTSO-E (requiere token)
-python scripts/esios_prevision.py # previsión de demanda y eólica (token)
-python scripts/carburantes.py     # 11.433 precios (MITECO)
-python scripts/sismos.py          # EMSC-CSEM
-python scripts/incendios_activos.py  # NASA FIRMS: focos de calor 24 h (MODIS + VIIRS, sin clave)
-python scripts/calidad_aire_vivo.py  # MITECO ICA: índice de la última hora por estación
-python scripts/peajes_osm.py         # OSM: 3.271 km de autopista de peaje y sus cabinas
-python scripts/aeropuertos.py     # OurAirports: 553 aeródromos ES (dominio público)
-python scripts/gdacs.py           # GDACS: alertas de desastre, acumulativas 120 días
-python scripts/aemet_geo.py       # avisos con polígono
-python scripts/aemet.py           # avisos por comarca (Meteoalarm)
-python scripts/ine.py             # población y paro (INE Tempus3)
-
-# Capas gordas: trocearlas por provincia o comunidad para no bajar 9 MB de golpe
-python3 scripts/partir.py
-
-# Puertas: si esto no sale verde, no se publica
-python scripts/fuentes_visor.py   # datos/fuentes.json desde los recibos
-python scripts/catalogo.py        # datos/catalogo.json (contrato machine-readable)
-python scripts/sanear_atribuciones.py   # limpia atribuciones dentro de los GeoJSON
-python scripts/cifras.py --check  # las cifras de este README, contadas del dato
-python scripts/validar.py         # el arnés: RESULTADO: VERDE
-
-# La puerta para agentes: todas las capas como un solo MCP
-python scripts/mcp_openinfra.py --test        # autochequeo (12 herramientas)
-python scripts/mcp_openinfra.py               # stdio para Claude Code / Cursor
-python scripts/mcp_openinfra.py --http 8077   # POST /api/mcp + GET /api/state para la web
-python scripts/chat_web.py                    # chat con Qwen 3.6 sobre las mismas 12 herramientas
+curl -s -X POST https://openinfraes-ntizar-ntizar.apps.nan.builders/api/chat \
+  -H 'Content-Type: application/json' -d '{"q":"¿cuántas paradas de autobús hay en Santander?"}'
+# -> "Santander (Cantabria): 606 paradas."
 ```
 
-Las claves van en `.env` (`NAP_API_KEY`, `ENTSOE_TOKEN`) y nunca al repositorio. `scripts/snapshot.py`
-archiva una foto de los datos vivos; `scripts/http_oficial.py` y `scripts/cadenas.py` son la capa común
-de descarga y de procedencia.
+Lo que entiende hoy: **contar** por municipio, comunidad, provincia o España; **sumar kilómetros**;
+**informes** de un municipio o una región; **aire** (ICA y peor estación); **tráfico** (cámara, IMD,
+y aviso de lo que la DGT no publica); **ruido** (isófonas y umbrales de la OMS); **transporte**
+(ruta entre dos puntos, salidas de parada con el horario del día real); **perfil municipal**
+(farmacias, renta, paro, densidad…); **llevarme a** una dirección (CartoCiudad).
 
-## Ver el mapa
+La pieza que evita alucinaciones: **el modelo elige verbo y entidad; el código resuelve y calcula**.
+Si no hay regla, se dice; no se improvisa una cifra.
 
-```bash
-python -m http.server 8000   # y abrir http://localhost:8000/index.html
+**Como API.** `GET /api/salud` (estado), `POST /api/chat`, `GET /api/parada?lat=…&lon=…&r=400`,
+`GET /api/horarios`, `POST /api/transcribir`.
+
+**Como MCP.** Las capas se exponen como herramientas para agentes: ver `docs/MCP-FEDERADO.md`.
+
+## Cómo se añade o se cambia una capa
+
+```mermaid
+flowchart LR
+    A["1 · script en scripts/<br/>--probar y --tope"] --> B["2 · datos/<capa>.geojson<br/>+ _recibo.json"]
+    B --> C["3 · vocabulario.py<br/>y esquema_campos.py"]
+    C --> D["4 · capa en index.html<br/>y datos/capas.json"]
+    D --> E["5 · validar.py + cifras.py"]
+    E -->|verde| F["commit · CI · despliegue"]
+    E -->|rojo| A
 ```
 
-El mapa carga los GeoJSON por `fetch`, así que necesita servidor local: `file://` no vale.
+Las puertas que no se saltan:
 
-## Calidad del dato: lo que hay que saber antes de usarlo
-
-1. **La mitad de los tramos no declara operador** (2.431 de 4.929). Los que sí: Red Eléctrica
-   2.437 tramos / 25.182 km. El resto es ruido de OSM (plantas, Adif, RTE francés).
-2. **Longitud física ≠ longitud de circuito.** Se mide la línea una vez aunque tenga dos circuitos.
-   REE publica km de **circuito** (45.804 km en 132/220/400 kV, 2025): no son comparables.
-3. **Solo transporte.** 220 y 400 kV. La distribución (132 kV y menos) es la mayor parte del km real
-   del país y aquí no está.
-4. **Haversine sobre WGS84**: error despreciable a esta escala, no es una medición topográfica.
-5. **Las plantas vienen de dos registros cruzados** (REE ArcGIS y ELECTRA/RAIPEE), con un 47 % de
-   coincidencia por nombre según la fuente. La capacidad puede diferir de la administrativa.
-6. **Cobertura irregular**: excelente en 400 kV, buena en 220 kV, incompleta en nudos menores.
-7. **El Tajo-Segura solo está mapeado hasta Alarcón** (106 tramos → 11 trazos de 8 trasvases). El resto
-   no está en OSM: se declara en la ficha, no se dibuja como si estuviera completo.
-8. **El caudal de los ríos es modelado** (GloFAS, rejilla ~5 km), no aforo de la confederación.
-
-## Fuentes y atribución
-
-- **OpenStreetMap** (vía el dataset normalizado `ningunaparte/spain-power-plants`, ODbL): geometrías de
-  línea y subestaciones, `osm_id` conservado para trazar cada tramo hasta el objeto original.
-- **Red Eléctrica de España** (ArcGIS) y **ELECTRA/RAIPEE (MITECO)**: parque de generación.
-- **IGN, MITECO, MITMA, DGT, AEMET, CSN, CORES, Enagás, ENRESA, INE, Renfe, Adif, EMSC-CSEM**: el
-  resto de capas, una ficha por organismo en [`docs/FUENTES.md`](docs/FUENTES.md).
-
-**Licencia de los datos derivados: ODbL 1.0** (herencia de OSM). Si se publica un mapa o un producto,
-hay que atribuir a OpenStreetMap y compartir igual. El **código** (visor, scripts, validador) es
-**MIT** — ver [`LICENSE`](LICENSE).
+- `scripts/validar.py` — procedencia, esquema, vocabulario, cifras de prosa, ámbito medido.
+- `scripts/cifras.py` — reescribe toda cifra del README y de las fichas desde los ficheros.
+- `scripts/probar_chat.py` — **32 preguntas reales** antes de tocar el chat.
+- `.github/workflows/validar.yml` — lo mismo en la CI: si no sale verde, no se publica.
 
 ## Estado
 
-**Estas cifras no se escriben a mano**: `cifras.py` las cuenta de los ficheros en cada refresco.
+**Estas cifras no se escriben a mano**: `scripts/cifras.py` las cuenta de los ficheros en cada refresco.
 
 | | |
 |---|---|
 | Capas en el visor | **114** |
 | Grupos temáticos | **17** |
-| Capas documentadas en `fuentes.json` | **135** |
-| Fusión geoespacial | **4.784 EDAR** únicas desde 8.708 filas de tres fuentes |
-| Organismos citados | **26** — MITECO, MITMA, IGN, REE, DGT, AEMET, CSN, CORES, Enagás, ENRESA, INE, Renfe, Adif, EMSC-CSEM, I-ReWater HUB, OpenStreetMap |
-| Fuentes sin clave | MITECO, IGN, MITMA, Enagás, CORES, CSN, ENRESA, Renfe, Adif, DGT, AEMET, INE, OMIE, ESIOS (19 indicadores) |
-| Fuentes con clave | NAP de transportes (`ApiKey`), ENTSO-E (token), ESIOS (indicadores cerrados) |
+| Objetos | **574.831** |
+| Campos distintos documentados | **537** |
+| Entradas en el catálogo | **140** |
+| Organismos citados | **27** |
+| Capas servidas por WMS (imagen) | 7 |
+| Tamaño de `datos/` | 421 MB |
 
-**Lo que se actualiza solo** (basta relanzar el script):
+**Lo que se actualiza solo** (basta relanzar el script): demanda y mix de REE cada 5 minutos,
+tráfico en vivo (incidencias y paneles de la DGT), posición de los trenes, precio del día siguiente
+de OMIE, avisos de AEMET con polígono, ICA del aire, focos de calor, precios de carburante.
 
-- `ree_vivo.py` — demanda, mix, emisiones, intercambios y bombeo **cada 5 minutos**.
-- `dgt_rt.py --incidencias` y `--paneles` — tráfico **en vivo**.
-- `gtfsrt.py` — posición de los trenes.
-- `omie.py` — precio del día siguiente, cuando se casa la subasta.
-- `aemet_geo.py` — avisos de AEMET, con polígono, cada hora.
+**Límites conocidos** (declarados en `docs/`, no escondidos):
 
-**Límites conocidos, declarados en `docs/`:**
+- El contenedor de producción **no puede bajar los releases GTFS** completos: las horas de paso
+  reales de una parada se sirven desde el índice local; si falta, la respuesta dice por qué
+  (`salidas_motivo`) y se da el intervalo publicado.
+- La **DGT no publica estado del tráfico** en abierto: se contesta con cámara + IMD, y se avisa.
+- Las **isófonas de ruido** son curvas oficiales, no el nivel de cada fachada: el MITECO no publica
+  por debajo de 55 dB y no hay datos de edificio para modelar como hace MAdB.
+- La **IMD es de 2021**: es el último año con datos en el servicio de la DGC.
+- Los **carriles bici de Madrid** son de OSM; el dato oficial del Ayuntamiento está pendiente.
+- Sin fuente oficial con geometría: **trasvases, conducciones y puentes menores** se cubren con OSM
+  y se declara.
+- Las **EDAR** no las publica nadie completas: se fusionan IGN, I-ReWater y OSM, y cada ficha dice
+  de qué fuente viene cada campo.
 
-- El NAP de transportes **cataloga** los 86 feeds GTFS-RT pero **no los sirve** (`docs/gtfsrt.md`).
-- REE **no publica generación por unidad** en ENTSO-E: el endpoint existe y responde «no matching data».
-- Los avisos de Meteoalarm no traen geometría; los de AEMET, sí (`docs/aemet.md`).
-- No existe capa oficial abierta de trasvases: se cubre con OSM y se declara el tramo que falta.
-- Las EDAR no las publica nadie completas: se fusionan de OSM, I-ReWater e IGN y cada ficha dice de
-  qué fuente viene cada campo.
+## Publicar y desplegar
 
-## Para qué se hizo
+- **Repo:** `github.com/Ntizar/OpenInfraES`. `main` es producción.
+- **CI:** `validar.yml` en cada push; `refresco.yml` para las series vivas.
+- **App:** contenedor en NaN Cloud, servido por `servidor_nan.py`.
+- **Pages:** copia estática de los datos en `ntizar.github.io/OpenInfraES` (para descargar un GeoJSON
+  suelto sin levantar nada).
+- **Caché:** si cambias un asset, cambia su token de versión. Publicar no es desplegar.
 
-- Base para Prometeo (`Ntizar/Prometeo`): la red de transporte como eje del análisis energético.
-- Punto de partida de mapas propios sin depender de servicios externos.
-- Datos listos para cruzar con generación renovable, nudos de evacuación y planes de desarrollo.
+## Licencia y atribución
 
-## Asistente (hablar con el visor)
-
-El visor entiende frases en castellano y las convierte en acciones de mapa. La pieza que evita
-alucinaciones es el reparto: **el modelo elige verbo y entidad; el código resuelve y calcula**.
-
-| Pieza | Qué hace |
-|---|---|
-| `scripts/catalogo_ia.py` | Genera `datos/capas.json`: 104 capas con etiqueta, grupo, campos y clave territorial. |
-| `scripts/incendios_activos.py` | Focos de calor de las últimas 24 h de **NASA FIRMS** (MODIS 1 km + VIIRS 375 m, CSV público sin clave). Agrupa píxeles a 3 km y mide el FRP: un incendio son varios píxeles, no varios incendios. |
-| `scripts/calidad_aire_vivo.py` | **Índice de calidad del aire de la última hora** por estación (`ica.miteco.es`, CSV sin clave). Deshace las trampas del origen: filas repetidas con índice vacío, el 0 que significa «sin dato» y el índice multiplicado por 10 cuando la estación midió menos contaminantes. |
-| `scripts/peajes_osm.py` | **Autopistas de peaje y cabinas** de OSM (Overpass): longitud medida por Haversine, traza simplificada a 7 m, cabinas a menos de 150 m agrupadas. |
-| `scripts/paradas_autobus.py` | Baja **87.401 paradas y 213 estaciones de autobús** de OSM en una sola consulta nacional a Overpass y les pone el municipio con el polígono del INE. El municipio no viene en el dato y es lo que permite contestar «¿cuántas paradas hay en Santander?» con el término municipal, no con un radio. |
-| `scripts/datosgob.py` | Busca en el catálogo de **datos.gob.es** y dice en qué formato llega cada conjunto y si sirve de verdad. La API buena es por ruta (`/catalog/dataset/title/{texto}.json`): con `?q=` responde 400. Casi todo son catálogos de comunidades que apuntan a su portal; lo nacional útil acaba en un WFS INSPIRE. |
-| `scripts/humedales.py` | Baja los **1.211 humedales** del Inventario Español por WFS del IDeE. El servicio solo sirve GML 3.2 (no acepta GeoJSON), así que se pide paginado en EPSG:4326 y se parsea aquí, incluido el `MultiSurface`. El área se mide por fórmula esférica porque la fuente no la trae. |
-| `scripts/vocabulario.py` | Mide la **traducción de los códigos de cada fuente** a partir de `datos/vocabulario.json` (a mano). Un código crudo puede ser traducible (`yes`, `dismount`, `in_service`), una sigla que se conserva y se explica (BIC, LIC, REE), un código sin diccionario publicado (se declara, no se inventa) o texto libre. Sin esto, la respuesta a «¿cuántos puentes son viaductos?» es «10.568 yes». |
-| `scripts/esquema_campos.py` | Genera `datos/esquema.json`: **qué significa cada campo** (etiqueta, unidad, tipo medido, cobertura, valores, clave de cruce) y las consultas que cada capa ya puede contestar. Es lo que lee el MCP. |
-| `chat_openinfra.py` | Frase → `{verbo, texto, acciones}`. Reglas deterministas primero; modelo solo si no reconoce. |
-| `ia.js` | Cliente del visor: botón 🗣, dictado, ejecuta `volar/capa/filtrar/mezclar/ficha`. |
-| `/api/chat` | Manda los dos formatos: `{verbo,acciones}` (visor) y `{accion,lugar}` (transporte). |
-
-Ejemplos que funcionan sin gastar tokens:
-
-```
-llévame a Bilbao
-km 10 de la A-2, foto              # cámara DGT más cercana + imagen en vivo
-mezcla renta con centrales hidráulicas
-qué hay cerca                      # usa tu posición
-cuánta potencia hidráulica hay     # suma real de plantas.geojson
-```
-
-Enlace directo para probar o compartir: `/?ia=km 10 de la A-2, foto`.
+Los datos son de sus organismos: MITECO, MITMA, IGN, INE, Eurostat, REE, DGT, AEMET, CSN, CORES,
+Enagás, ENRESA, Renfe, Adif, EMSC-CSEM, I-ReWater HUB, OurAirports, NASA FIRMS y GDACS — cada capa
+lleva su licencia en la ficha. Los datos derivados de OpenStreetMap son **ODbL 1.0** y se atribuyen
+en el visor. El código es de David Antizar.
