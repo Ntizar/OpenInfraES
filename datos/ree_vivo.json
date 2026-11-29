@@ -1,39 +1,39 @@
 {
  "fecha": "2026-11-29",
- "actualizado": "2026-11-29T23:30:42",
+ "actualizado": "2026-11-29T23:32:25",
  "edad_min": 0,
- "hora_comun": "00:15",
+ "hora_comun": "00:20",
  "con_clave": true,
  "fuente": "REE · ESIOS (token)",
  "resolucion": "5 minutos",
  "estado": {
-  "demanda": 27035.0,
-  "demanda_gen": 27819.0,
-  "eolica": 5815.0,
-  "nuclear": 6107.0,
+  "demanda": 26807.0,
+  "demanda_gen": 27545.0,
+  "eolica": 5781.0,
+  "nuclear": 6101.0,
   "carbon": 0.0,
-  "ciclo": 9599.0,
-  "hidro": 4509.0,
-  "solar_fv": 24.0,
+  "ciclo": 9454.0,
+  "hidro": 4519.0,
+  "solar_fv": 25.0,
   "solar_ter": 0.0,
-  "termica_renovable": 499.0,
+  "termica_renovable": 506.0,
   "diesel": 248.0,
-  "turbina_gas": 34.0,
+  "turbina_gas": 36.0,
   "turbina_vapor": 344.0,
   "auxiliar": 0.0,
-  "cogen_residuos": 1952.0,
-  "intercambios": -2109.0,
+  "cogen_residuos": 1960.0,
+  "intercambios": -2244.0,
   "co2": 0.15,
   "exp_andorra": 0.0,
-  "imp_andorra": 34.0,
-  "exp_marruecos": -310.0,
+  "imp_andorra": 33.0,
+  "exp_marruecos": -386.0,
   "imp_marruecos": 0.0,
-  "exp_portugal": -3382.0,
+  "exp_portugal": -3379.0,
   "imp_portugal": 0.0,
   "exp_francia": 0.0,
-  "imp_francia": 1606.0,
-  "bombeo_cons": -800.0,
-  "bombeo_turb": 256.0
+  "imp_francia": 1544.0,
+  "bombeo_cons": -837.0,
+  "bombeo_turb": 255.0
  },
  "series": {
   "demanda": {
@@ -41,8 +41,8 @@
    "grupo": "demanda",
    "id": 2037,
    "unidad": "MW",
-   "hora": "00:15",
-   "valor": 27035.0,
+   "hora": "00:20",
+   "valor": 26807.0,
    "edad_min": 0,
    "serie": [
     [
@@ -72,8 +72,8 @@
    "grupo": "demanda",
    "id": 10004,
    "unidad": "MW",
-   "hora": "00:15",
-   "valor": 27819.0,
+   "hora": "00:20",
+   "valor": 27545.0,
    "edad_min": 0,
    "serie": [
     [
@@ -91,6 +91,10 @@
     [
      "00:15",
      27819.0
+    ],
+    [
+     "00:20",
+     27545.0
     ]
    ]
   },
@@ -99,8 +103,8 @@
    "grupo": "generacion",
    "id": 2038,
    "unidad": "MW",
-   "hora": "00:15",
-   "valor": 5815.0,
+   "hora": "00:20",
+   "valor": 5781.0,
    "edad_min": 0,
    "serie": [
     [
@@ -130,8 +134,8 @@
    "grupo": "generacion",
    "id": 2039,
    "unidad": "MW",
-   "hora": "00:15",
-   "valor": 6107.0,
+   "hora": "00:20",
+   "valor": 6101.0,
    "edad_min": 0,
    "serie": [
     [
@@ -161,7 +165,7 @@
    "grupo": "generacion",
    "id": 2040,
    "unidad": "MW",
-   "hora": "00:15",
+   "hora": "00:20",
    "valor": 0.0,
    "edad_min": 0,
    "serie": [
@@ -192,8 +196,8 @@
    "grupo": "generacion",
    "id": 2041,
    "unidad": "MW",
-   "hora": "00:15",
-   "valor": 9599.0,
+   "hora": "00:20",
+   "valor": 9454.0,
    "edad_min": 0,
    "serie": [
     [
@@ -223,8 +227,8 @@
    "grupo": "generacion",
    "id": 2042,
    "unidad": "MW",
-   "hora": "00:15",
-   "valor": 4509.0,
+   "hora": "00:20",
+   "valor": 4519.0,
    "edad_min": 0,
    "serie": [
     [
@@ -254,8 +258,8 @@
    "grupo": "generacion",
    "id": 2044,
    "unidad": "MW",
-   "hora": "00:15",
-   "valor": 24.0,
+   "hora": "00:20",
+   "valor": 25.0,
    "edad_min": 0,
    "serie": [
     [
@@ -285,7 +289,7 @@
    "grupo": "generacion",
    "id": 2045,
    "unidad": "MW",
-   "hora": "00:15",
+   "hora": "00:20",
    "valor": 0.0,
    "edad_min": 0,
    "serie": [
@@ -316,8 +320,8 @@
    "grupo": "generacion",
    "id": 2046,
    "unidad": "MW",
-   "hora": "00:15",
-   "valor": 499.0,
+   "hora": "00:20",
+   "valor": 506.0,
    "edad_min": 0,
    "serie": [
     [
@@ -347,7 +351,7 @@
    "grupo": "generacion",
    "id": 2047,
    "unidad": "MW",
-   "hora": "00:15",
+   "hora": "00:20",
    "valor": 248.0,
    "edad_min": 0,
    "serie": [
@@ -378,8 +382,8 @@
    "grupo": "generacion",
    "id": 2048,
    "unidad": "MW",
-   "hora": "00:15",
-   "valor": 34.0,
+   "hora": "00:20",
+   "valor": 36.0,
    "edad_min": 0,
    "serie": [
     [
@@ -409,7 +413,7 @@
    "grupo": "generacion",
    "id": 2049,
    "unidad": "MW",
-   "hora": "00:15",
+   "hora": "00:20",
    "valor": 344.0,
    "edad_min": 0,
    "serie": [
@@ -440,7 +444,7 @@
    "grupo": "generacion",
    "id": 2050,
    "unidad": "MW",
-   "hora": "00:15",
+   "hora": "00:20",
    "valor": 0.0,
    "edad_min": 0,
    "serie": [
@@ -471,8 +475,8 @@
    "grupo": "generacion",
    "id": 2051,
    "unidad": "MW",
-   "hora": "00:15",
-   "valor": 1952.0,
+   "hora": "00:20",
+   "valor": 1960.0,
    "edad_min": 0,
    "serie": [
     [
@@ -502,8 +506,8 @@
    "grupo": "intercambios",
    "id": 2043,
    "unidad": "MW",
-   "hora": "00:15",
-   "valor": -2109.0,
+   "hora": "00:20",
+   "valor": -2244.0,
    "edad_min": 0,
    "serie": [
     [
@@ -533,7 +537,7 @@
    "grupo": "emisiones",
    "id": 10355,
    "unidad": "tCO₂/MW",
-   "hora": "00:15",
+   "hora": "00:20",
    "valor": 0.15,
    "edad_min": 0,
    "serie": [
@@ -552,6 +556,10 @@
     [
      "00:15",
      0.15
+    ],
+    [
+     "00:20",
+     0.15
     ]
    ]
   },
@@ -560,7 +568,7 @@
    "grupo": "intercambios",
    "id": 2068,
    "unidad": "MW",
-   "hora": "00:15",
+   "hora": "00:20",
    "valor": 0.0,
    "edad_min": 0,
    "serie": [
@@ -591,8 +599,8 @@
    "grupo": "intercambios",
    "id": 2073,
    "unidad": "MW",
-   "hora": "00:15",
-   "valor": 34.0,
+   "hora": "00:20",
+   "valor": 33.0,
    "edad_min": 0,
    "serie": [
     [
@@ -622,8 +630,8 @@
    "grupo": "intercambios",
    "id": 2069,
    "unidad": "MW",
-   "hora": "00:15",
-   "valor": -310.0,
+   "hora": "00:20",
+   "valor": -386.0,
    "edad_min": 0,
    "serie": [
     [
@@ -653,7 +661,7 @@
    "grupo": "intercambios",
    "id": 2074,
    "unidad": "MW",
-   "hora": "00:15",
+   "hora": "00:20",
    "valor": 0.0,
    "edad_min": 0,
    "serie": [
@@ -684,8 +692,8 @@
    "grupo": "intercambios",
    "id": 2070,
    "unidad": "MW",
-   "hora": "00:15",
-   "valor": -3382.0,
+   "hora": "00:20",
+   "valor": -3379.0,
    "edad_min": 0,
    "serie": [
     [
@@ -715,7 +723,7 @@
    "grupo": "intercambios",
    "id": 2075,
    "unidad": "MW",
-   "hora": "00:15",
+   "hora": "00:20",
    "valor": 0.0,
    "edad_min": 0,
    "serie": [
@@ -746,7 +754,7 @@
    "grupo": "intercambios",
    "id": 2071,
    "unidad": "MW",
-   "hora": "00:15",
+   "hora": "00:20",
    "valor": 0.0,
    "edad_min": 0,
    "serie": [
@@ -777,8 +785,8 @@
    "grupo": "intercambios",
    "id": 2076,
    "unidad": "MW",
-   "hora": "00:15",
-   "valor": 1606.0,
+   "hora": "00:20",
+   "valor": 1544.0,
    "edad_min": 0,
    "serie": [
     [
@@ -808,8 +816,8 @@
    "grupo": "almacenamiento",
    "id": 2078,
    "unidad": "MW",
-   "hora": "00:15",
-   "valor": -800.0,
+   "hora": "00:20",
+   "valor": -837.0,
    "edad_min": 0,
    "serie": [
     [
@@ -839,8 +847,8 @@
    "grupo": "almacenamiento",
    "id": 2079,
    "unidad": "MW",
-   "hora": "00:15",
-   "valor": 256.0,
+   "hora": "00:20",
+   "valor": 255.0,
    "edad_min": 0,
    "serie": [
     [
