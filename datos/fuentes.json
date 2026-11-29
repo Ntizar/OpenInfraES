@@ -992,6 +992,40 @@
    "origen_detalle": "Servicio web del organismo",
    "bytes": 32616
   },
+  "paradas-autobus": {
+   "capa": "paradas-autobus",
+   "titulo": "Paradas de autobús",
+   "fuente": "OpenStreetMap · Overpass",
+   "editor": "OpenStreetMap contributors",
+   "licencia": "ODbL 1.0",
+   "actualizado": "2026-11-29T13:43:42Z",
+   "descargado": "2026-11-29",
+   "features": 87401,
+   "url": "https://overpass-api.de/api/interpreter",
+   "metodo": "Una consulta nacional a Overpass (`highway=bus_stop` y `amenity=bus_station` en el área de España); el municipio se asigna por polígono del INE, no por radio",
+   "aviso": "OSM no es un censo de operadores: es lo que está mapeado. Una parada puede faltar, tener otro nombre o estar en desuso. El municipio se calcula por polígono; una parada en el borde puede caer en el municipio vecino.",
+   "origen": "osm",
+   "origen_txt": "OSM",
+   "origen_detalle": "OpenStreetMap (Overpass API)",
+   "bytes": 18860267
+  },
+  "estaciones-autobus": {
+   "capa": "estaciones-autobus",
+   "titulo": "Estaciones de autobús",
+   "fuente": "OpenStreetMap · Overpass",
+   "editor": "OpenStreetMap contributors",
+   "licencia": "ODbL 1.0",
+   "actualizado": "2026-11-29T13:43:42Z",
+   "descargado": "2026-11-29",
+   "features": 213,
+   "url": "https://overpass-api.de/api/interpreter",
+   "metodo": "Una consulta nacional a Overpass (`highway=bus_stop` y `amenity=bus_station` en el área de España); el municipio se asigna por polígono del INE, no por radio",
+   "aviso": "OSM no es un censo de operadores: es lo que está mapeado. Una parada puede faltar, tener otro nombre o estar en desuso. El municipio se calcula por polígono; una parada en el borde puede caer en el municipio vecino.",
+   "origen": "osm",
+   "origen_txt": "OSM",
+   "origen_detalle": "OpenStreetMap (Overpass API)",
+   "bytes": 39961
+  },
   "humedales": {
    "capa": "humedales",
    "titulo": "Humedales · Inventario Español",
@@ -1015,7 +1049,7 @@
    "fuente": "NASA FIRMS",
    "editor": "NASA LANCE / EOSDIS",
    "licencia": "Datos abiertos NASA (FIRMS/LANCE) · atribución «NASA FIRMS»",
-   "actualizado": "2026-11-29T12:42:40Z",
+   "actualizado": "2026-11-29T13:42:40Z",
    "descargado": "2026-11-29",
    "features": 26,
    "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/",
@@ -1032,7 +1066,7 @@
    "fuente": "MITECO",
    "editor": "MITECO · Índice Nacional de Calidad del Aire",
    "licencia": "Reutilización libre con atribución (© MITECO)",
-   "actualizado": "2026-11-29T11:00:00",
+   "actualizado": "2026-11-29T12:00:00",
    "descargado": "2026-11-29",
    "features": 546,
    "url": "https://ica.miteco.es/datos/ica-ultima-hora.csv",
@@ -1041,7 +1075,7 @@
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "Fichero descargado del organismo",
-   "bytes": 172371
+   "bytes": 172396
   },
   "peajes": {
    "capa": "peajes",
@@ -1419,15 +1453,15 @@
    "fuente": "Operadores (Renfe)",
    "editor": "GTFS-Realtime",
    "licencia": "condiciones del editor",
-   "actualizado": "2026-11-29T12:42:25",
-   "descargado": "2026-11-29T12:42:41",
-   "features": 328,
+   "actualizado": "2026-11-29T13:42:24",
+   "descargado": "2026-11-29T13:42:41",
+   "features": 330,
    "url": "https://gtfsrt.renfe.com/vehicle_positions.pb",
    "metodo": "protobuf GTFS-RT, refresco continuo",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 93722
+   "bytes": 94144
   },
   "aemet-zonas": {
    "capa": "aemet-zonas",
@@ -2291,5 +2325,5 @@
    "kb": 7
   }
  },
- "total_capas": 133
+ "total_capas": 135
 }

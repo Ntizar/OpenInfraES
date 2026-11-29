@@ -1,22 +1,22 @@
 {
- "generado": "2026-11-29T13:15:55",
+ "generado": "2026-11-29T13:46:11",
  "esquema": 1,
  "nota": "Contrato machine-readable del catálogo. La licencia va en tres estados: «pendiente» NO se expone en un MCP público hasta evaluarla.",
- "total": 133,
+ "total": 135,
  "resumen": {
-  "licencia_si": 129,
+  "licencia_si": 131,
   "licencia_pendiente": 0,
   "licencia_vetada": 4,
   "caducados": 29,
   "oficiales": 115,
-  "comunitarias": 18,
+  "comunitarias": 20,
   "por_jerarquia": {
    "1": 91,
    "2": 24,
-   "3": 18
+   "3": 20
   },
-  "descargables_ligeros": 71,
-  "kb_total": 179820.2
+  "descargables_ligeros": 72,
+  "kb_total": 198277.9
  },
  "avisos": {
   "pendiente": [],
@@ -456,9 +456,9 @@
    "ultima_verificacion": "2026-11-29",
    "crs": "EPSG:4326",
    "features": 546,
-   "bytes": 172371,
-   "kb": 168.3,
-   "fecha_dato": "2026-11-29T11:00:00",
+   "bytes": 172396,
+   "kb": 168.4,
+   "fecha_dato": "2026-11-29T12:00:00",
    "fecha_descarga": "2026-11-29",
    "edad_dias": 0,
    "caducado": false
@@ -1641,6 +1641,37 @@
    "edad_dias": 4,
    "caducado": false
   },
+  "estaciones-autobus": {
+   "id": "estaciones-autobus",
+   "titulo": "Estaciones de autobús",
+   "organismo": "OpenStreetMap",
+   "oficial": false,
+   "jerarquia": 3,
+   "jerarquia_txt": "fuente comunitaria",
+   "producto": "Una consulta nacional a Overpass (`highway=bus_stop` y `amenity=bus_station` en el área de España); el municipio se asigna por polígono del INE, no por radio",
+   "alias_de": "",
+   "origen": "osm",
+   "origen_txt": "OSM",
+   "origen_detalle": "OpenStreetMap (Overpass API)",
+   "licencia": {
+    "estado": "si",
+    "nombre": "ODbL 1.0 · comparte igual en bases derivadas",
+    "url_terminos": "https://opendatacommons.org/licenses/odbl/1-0/"
+   },
+   "endpoint": "https://overpass-api.de/api/interpreter",
+   "modo": "foto",
+   "frecuencia_fuente": "trimestral",
+   "ttl_segundos": 7776000,
+   "ultima_verificacion": "2026-11-29",
+   "crs": "EPSG:4326",
+   "features": 213,
+   "bytes": 39961,
+   "kb": 39.0,
+   "fecha_dato": "2026-11-29T13:43:42Z",
+   "fecha_descarga": "2026-11-29",
+   "edad_dias": 0,
+   "caducado": false
+  },
   "estaciones-cercanias": {
    "id": "estaciones-cercanias",
    "titulo": "Estaciones de Cercanías",
@@ -2067,11 +2098,11 @@
    "ttl_segundos": 120,
    "ultima_verificacion": "2026-11-29",
    "crs": "EPSG:4326",
-   "features": 328,
-   "bytes": 93722,
-   "kb": 91.5,
-   "fecha_dato": "2026-11-29T12:42:25",
-   "fecha_descarga": "2026-11-29T12:42:41",
+   "features": 330,
+   "bytes": 94144,
+   "kb": 91.9,
+   "fecha_dato": "2026-11-29T13:42:24",
+   "fecha_descarga": "2026-11-29T13:42:41",
    "edad_dias": 0,
    "caducado": false
   },
@@ -2287,7 +2318,7 @@
    "features": 26,
    "bytes": 7395,
    "kb": 7.2,
-   "fecha_dato": "2026-11-29T12:42:40Z",
+   "fecha_dato": "2026-11-29T13:42:40Z",
    "fecha_descarga": "2026-11-29",
    "edad_dias": 0,
    "caducado": false
@@ -3003,6 +3034,37 @@
    "fecha_dato": "2026-11-24",
    "fecha_descarga": "2026-11-24",
    "edad_dias": 5,
+   "caducado": false
+  },
+  "paradas-autobus": {
+   "id": "paradas-autobus",
+   "titulo": "Paradas de autobús",
+   "organismo": "OpenStreetMap",
+   "oficial": false,
+   "jerarquia": 3,
+   "jerarquia_txt": "fuente comunitaria",
+   "producto": "Una consulta nacional a Overpass (`highway=bus_stop` y `amenity=bus_station` en el área de España); el municipio se asigna por polígono del INE, no por radio",
+   "alias_de": "",
+   "origen": "osm",
+   "origen_txt": "OSM",
+   "origen_detalle": "OpenStreetMap (Overpass API)",
+   "licencia": {
+    "estado": "si",
+    "nombre": "ODbL 1.0 · comparte igual en bases derivadas",
+    "url_terminos": "https://opendatacommons.org/licenses/odbl/1-0/"
+   },
+   "endpoint": "https://overpass-api.de/api/interpreter",
+   "modo": "foto",
+   "frecuencia_fuente": "trimestral",
+   "ttl_segundos": 7776000,
+   "ultima_verificacion": "2026-11-29",
+   "crs": "EPSG:4326",
+   "features": 87401,
+   "bytes": 18860267,
+   "kb": 18418.2,
+   "fecha_dato": "2026-11-29T13:43:42Z",
+   "fecha_descarga": "2026-11-29",
+   "edad_dias": 0,
    "caducado": false
   },
   "parques-eolicos": {

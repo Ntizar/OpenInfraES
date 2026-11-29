@@ -1,5 +1,5 @@
 {
-"generado": "2026-11-29T13:43:53Z",
+"generado": "2026-11-29T13:46:19Z",
 "regla": "nacional si >= 20 provincias o bbox > 45% de España; ccaa si una sola comunidad; provincia si una sola; el resto, parcial",
 "capas": {
 "l400": {
@@ -2504,7 +2504,7 @@
 "Principado de Asturias",
 "Región de Murcia"
 ],
-"features": 730,
+"features": 728,
 "bbox": [
 -8.7568,
 36.4427,
@@ -2520,9 +2520,9 @@
 "02",
 "03",
 "04",
-"05",
 "06",
 "07",
+"08",
 "09",
 "10",
 "11",
@@ -2531,6 +2531,7 @@
 "14",
 "15",
 "16",
+"17",
 "18",
 "21",
 "22",
@@ -2579,11 +2580,11 @@
 "Principado de Asturias",
 "Región de Murcia"
 ],
-"features": 950,
+"features": 935,
 "bbox": [
 -16.8874,
 27.9963,
-3.2924,
+3.2984,
 43.6881
 ]
 },
@@ -6379,9 +6380,9 @@
 "features": 242,
 "bbox": [
 -18.33,
-27.36,
-3.87,
-43.66
+27.35,
+3.86,
+43.67
 ]
 }
 }
