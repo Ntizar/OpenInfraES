@@ -5,6 +5,9 @@ fecha: 2026-11-25
 
 # Los datos: qué hay en `datos/` y por qué
 
+> Capa por capa, con fuente, licencia y fecha: [`INDICE-DATOS.md`](INDICE-DATOS.md) (generado por
+> `scripts/indice_datos.py`).
+
 Esto es el mapa del almacén. El **procedimiento** (cómo se añade una capa, paso a paso) está en
 [`GUIA.md`](../GUIA.md); el **porqué de cada fuente**, en [`FUENTES.md`](FUENTES.md). Aquí solo se
 explica cómo está ordenado el directorio para que cualquiera —persona o agente— sepa qué puede

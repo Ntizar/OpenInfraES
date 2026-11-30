@@ -164,8 +164,11 @@ def llamar_modelo(mensajes: list, con_herramientas: bool = True,
         #   enable_thinking=false ......... 2/3 aciertos (~0,8 s)
         #   enable_thinking=false+required  3/3 (~0,7 s)  ← esta
         #   low + off + required .......... 1/3 (se estorban)
-        "extra_body": {"enable_thinking": False},
     }
+    # El interruptor de razonamiento es de qwen: a deepseek/glm se les manda tal cual y lo
+    # ignoran o protestan. Se activa solo cuando el modelo es qwen.
+    if "qwen" in MODELO.lower():
+        cuerpo["extra_body"] = {"enable_thinking": False}
     if con_herramientas:
         cuerpo["tools"] = HERRAMIENTAS_API
         cuerpo["tool_choice"] = "required" if forzar_herramienta else "auto"
@@ -182,6 +185,15 @@ def llamar_modelo(mensajes: list, con_herramientas: bool = True,
         try:
             with urllib.request.urlopen(pet, timeout=TIMEOUT_LLM) as resp:
                 return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            # 400 con tool_choice/extra_body: el modelo no acepta ese parámetro. Se reintenta una
+            # vez sin los aderezos antes de dar la pregunta por perdida.
+            if exc.code == 400 and ("tool_choice" in cuerpo or "extra_body" in cuerpo):
+                cuerpo.pop("tool_choice", None)
+                cuerpo.pop("extra_body", None)
+                datos = json.dumps(cuerpo, ensure_ascii=False).encode("utf-8")
+                continue
+            ultimo = exc
         except Exception as exc:  # noqa: BLE001
             ultimo = exc
     raise ultimo if ultimo else RuntimeError("sin host de modelo")

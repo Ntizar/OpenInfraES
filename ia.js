@@ -22,6 +22,53 @@
   let escuchando = false;
   let reconocedor = null;
   let posicion = null;
+  let geoError = null;          // «denegado», «sin señal»… para poder decírselo al usuario
+  let geoPendiente = null;      // promesa en curso, para no lanzar dos permisos a la vez
+
+  // Devuelve una promesa con {lat, lon} o null. `silencioso` evita el aviso cuando solo se
+  // intenta calentar la posición al abrir el chat.
+  function pideUbicacion(silencioso) {
+    if (posicion) return Promise.resolve(posicion);
+    if (!navigator.geolocation) { geoError = "este navegador no da ubicación"; return Promise.resolve(null); }
+    if (geoPendiente) return geoPendiente;
+    geoPendiente = new Promise((res) => {
+      navigator.geolocation.getCurrentPosition(
+        (q) => {
+          posicion = { lat: q.coords.latitude, lon: q.coords.longitude };
+          geoError = null;
+          geoPendiente = null;
+          document.documentElement.dataset.iaUbicacion = posicion.lat.toFixed(4) + "," + posicion.lon.toFixed(4);
+          res(posicion);
+        },
+        (e) => {
+          geoError = e && e.code === 1 ? "permiso denegado"
+                   : e && e.code === 3 ? "tarda demasiado"
+                   : "sin señal";
+          geoPendiente = null;
+          document.documentElement.dataset.iaUbicacion = "error:" + geoError;
+          if (!silencioso) avisoUbicacion();
+          res(null);
+        },
+        { enableHighAccuracy: true, timeout: 12000, maximumAge: 120000 });
+    });
+    return geoPendiente;
+  }
+
+  // Un renglón en el hilo del chat, con botón para reintentar el permiso.
+  function avisoUbicacion() {
+    const log = $("#ia-log");
+    if (!log || log.querySelector(".av-ubi")) return;
+    const d = document.createElement("div");
+    d.className = "av av-ubi";
+    d.textContent = "No puedo usar tu ubicación (" + (geoError || "sin permiso") + "). ";
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = "Probar otra vez";
+    b.onclick = () => { geoError = null; d.remove(); pideUbicacion(false); };
+    d.appendChild(b);
+    log.appendChild(d);
+    log.scrollTop = log.scrollHeight;
+  }
   // Últimos turnos de la conversación: el modelo necesita el hilo para entender «y en Asturias?».
   // Se manda al servidor, que lo pasa como historial. Se recorta para no engordar la petición.
   const hilo = [];
@@ -112,6 +159,7 @@
       <div id="ia-log"></div>
       <div id="ia-pie">
         <input id="ia-q" type="text" placeholder="Pregunta o pide algo…" autocomplete="off">
+        <button id="ia-ubi" type="button" title="Usar mi ubicación">📍</button>
         <button id="ia-mic" type="button" title="Hablar">🎙</button>
         <button id="ia-env" type="button" title="Enviar">➤</button>
       </div>`;
@@ -122,14 +170,20 @@
       if (e.key === "Enter") { e.preventDefault(); envia(e.target.value); }
     });
     $("#ia-mic").onclick = alternaVoz;
+    $("#ia-ubi").onclick = () => {
+      geoError = null;
+      $("#ia-ubi").disabled = true;
+      pideUbicacion(false).then((q) => {
+        $("#ia-ubi").disabled = false;
+        burbuja(q ? "Ubicación lista: puedo buscar a tu alrededor." : "Sigue sin ubicación.", "el");
+      });
+    };
     $("#ia-x").onclick = () => alterna(false);
 
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(
-        (p) => { posicion = { lat: p.coords.latitude, lon: p.coords.longitude }; },
-        () => {},
-        { timeout: 6000, maximumAge: 600000 });
-    }
+    // En móvil el permiso de ubicación casi nunca llega en el arranque: Safari/iOS lo pide con
+    // un gesto del usuario y, si se descartó una vez, falla en silencio. Por eso se pide al abrir
+    // (gratis) y, si no hay posición, se vuelve a pedir EN EL CLIC de enviar, que sí es gesto.
+    pideUbicacion(true);
     salud();
 
     // Sondeo y enlace directo: `?ia=frase` abre el visor y hace la pregunta.
@@ -447,6 +501,13 @@
     if (env) env.disabled = true;
     const cuerpo = { q: texto };
     if (hilo.length) cuerpo.historial = hilo.slice(-6);
+    // «cerca», «aquí», «dónde» no se pueden contestar sin posición: se pide AQUÍ, en el gesto del
+    // envío, que es cuando el móvil deja enseñar el diálogo de permiso.
+    if (!posicion && /\b(cerca|cercan|aqu[ií]|al lado|alrededor|mi ubicaci[oó]n|d[oó]nde estoy|d[oó]nde hay)\b/i.test(texto)) {
+      esperando.textContent = "pidiendo tu ubicación…";
+      await pideUbicacion(false);
+      esperando.textContent = "calculando…";
+    }
     if (posicion) { cuerpo.lat = posicion.lat; cuerpo.lon = posicion.lon; }
     try {
       const r = await fetch("/api/chat", {

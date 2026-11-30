@@ -2384,8 +2384,9 @@ def t_transporte_cerca(args: dict) -> dict:
     t0 = time.time()
     lat, lon = args.get("lat"), args.get("lon")
     if lat is None or lon is None:
-        return error("es.transporte.cerca", "falta la ubicación del usuario",
-                     "Pasa lat y lon; el navegador las manda cuando hay permiso.")
+        return error("es.transporte.cerca", "no sé dónde estás",
+                     "Activa la ubicación en el navegador (el botón 📍 del chat) o dime un sitio: "
+                     "«paradas de metro cerca de Sol». Sin ubicación no puedo buscar alrededor.")
     ci = _visor()
     if ci is None:
         return error("es.transporte.cerca", "el motor de transporte no está disponible")
@@ -2601,8 +2602,8 @@ def t_visor_cerca(args: dict) -> dict:
     objetivo = (args.get("capa") or "").strip()
     lat, lon = args.get("lat"), args.get("lon")
     if lat is None or lon is None:
-        return error("es.visor.cerca", "falta la ubicación del usuario",
-                     "Pasa lat y lon; el chat las recibe del navegador cuando hay permiso.")
+        return error("es.visor.cerca", "no sé dónde estás",
+                     "Activa la ubicación en el navegador (el botón 📍 del chat) o dime un sitio.")
     if not objetivo:
         return error("es.visor.cerca", "falta la capa", "Por ejemplo: «paradas de metro».")
     ci = _visor()

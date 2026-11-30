@@ -153,26 +153,34 @@ flowchart TD
 
 ## Los datos que hay
 
+> **Índice completo, capa por capa: [`docs/INDICE-DATOS.md`](docs/INDICE-DATOS.md)** — qué es cada capa, cuántos
+> objetos tiene, **quién publica el dato**, con qué licencia, de cuándo es el dato y de cuándo la
+> descarga, la URL exacta de la fuente y el método (WFS, CSV, GTFS, API). Se genera con
+> `python3 scripts/indice_datos.py`; no se escribe a mano.
+
+<!-- INDICE:INICIO (lo reescribe scripts/indice_datos.py) -->
 | Grupo | Capas | Objetos |
 |---|---:|---:|
-| **Red eléctrica** | 4 | 5.593 |
+| **Transporte** | 28 | 250.732 |
+| **Intermedios y agregados** | 25 | 12.888 |
+| **Agua** | 15 | 15.891 |
 | **Generación** | 9 | 9.952 |
-| **Gas** | 6 | 843 |
-| **Agua** | 17 | 23.708 |
-| **Demografía** | 7 | 53.796 |
-| **Transporte** | 29 | 270.185 |
 | **Ciudad** | 8 | 56.752 |
-| **DGT · Tráfico** | 4 | 15.597 |
-| **Tiempo real** | 5 | 12.754 |
-| **Riesgo** | 5 | 10.263 |
-| **Medio ambiente** | 4 | 16.130 |
-| **Patrimonio** | 1 | 20.116 |
-| **Sanidad** | 2 | 3.951 |
 | **Servicios** | 7 | 51.618 |
+| **Gas** | 6 | 165 |
+| **Demografía** | 6 | 45.739 |
+| **DGT · Tráfico** | 6 | 16.283 |
+| **Tiempo real** | 5 | 12.814 |
+| **Riesgo** | 5 | 10.281 |
+| **Red eléctrica** | 4 | 664 |
+| **Medio ambiente** | 4 | 16.130 |
+| **Clima** | 2 | 104 |
 | **Equipamientos** | 2 | 3.540 |
 | **Relieve** | 2 | 19.739 |
-| **Clima** | 2 | 294 |
-| **Total** | **114** | **574.831** |
+| **Sanidad** | 2 | 3.951 |
+| **Patrimonio** | 1 | 20.116 |
+| **Total** | **137** | **547.359** |
+<!-- INDICE:FIN -->
 
 **Transporte (29)** — paradas de autobús del NAP (207.881, con municipio del INE), líneas y paradas
 de metro y cercanías, red de Adif, AVE, puertos, terminales, aeropuertos con IATA (OurAirports) y
