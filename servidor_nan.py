@@ -553,6 +553,7 @@ class Handler(BaseHTTPRequestHandler):
                 "salidas_motivo": _salidas_motivo(),
                 "meta_error": _tp("meta_error"),
                 "t_plan": _tp("t_plan"),
+                "vuelos": self._vuelos(),
                 "indices": sorted(os.listdir(DATOS)) if os.path.isdir(DATOS) else [],
             })
         if ruta == "/api/horarios":
@@ -560,6 +561,17 @@ class Handler(BaseHTTPRequestHandler):
         if ruta == "/api/parada":
             return self.api_parada()
         return self._json({"error": "endpoint desconocido", "ruta": ruta}, 404)
+
+    def _vuelos(self):
+        """Cuántos vuelos reales tiene cargados el planificador. Sin esto, «no hay combinación»
+        para ir a Mallorca es indistinguible de «no se ha encontrado el snapshot de vuelos»."""
+        try:
+            import chat_openinfra as CI
+            p = CI.planificador_tp()
+            n = len((p.vuelos or {}).get("vuelos") or []) if getattr(p, "vuelos", None) else 0
+            return {"n": n, "red": bool(p and p.red("AENA"))}
+        except Exception as e:  # noqa: BLE001
+            return {"error": f"{type(e).__name__}: {e}"}
 
     def api_parada(self):
         """Paradas junto a un punto con sus líneas y horas. Es lo que se abre al tocar el mapa.
