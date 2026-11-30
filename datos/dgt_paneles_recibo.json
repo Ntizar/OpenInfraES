@@ -4,25 +4,25 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 572,
+ "features": 562,
  "paneles_localizados": 2539,
- "descargado": "2026-11-30T03:21:12",
+ "descargado": "2026-11-30T04:20:42",
  "mensajes_top": [
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
-   "paneles": 85
+   "paneles": 87
   },
   {
    "texto": "@H @F",
-   "paneles": 85
+   "paneles": 84
   },
   {
    "texto": "PRECAUCION BANCOS DE NIEBLA",
-   "paneles": 61
+   "paneles": 70
   },
   {
    "texto": "CON NIEBLA MODERE VELOCIDAD",
-   "paneles": 22
+   "paneles": 27
   },
   {
    "texto": "CON NIEBLA MODERE LA VELOCIDAD · CON NEBOA MODERE A VELOCIDADE",
@@ -37,20 +37,20 @@
    "paneles": 7
   },
   {
-   "texto": "HASTA KM 41 OBRA MOVIL",
-   "paneles": 7
-  },
-  {
    "texto": "EN N-232 4 EJES O MAS",
    "paneles": 6
   },
   {
    "texto": "4 EJES O MAS",
    "paneles": 6
+  },
+  {
+   "texto": "CARRIL BUS-VAO CERRADO",
+   "paneles": 6
   }
  ],
- "sha256": "ffcd1d6da70cb2ce6a1f1a2262798cb8b0117248d782b174227308595f92a065",
- "bytes": 121909,
+ "sha256": "c04c47355738e1623aeb27e3565eb4ebfb40459c64f2c089b390ebf32a7b6355",
+ "bytes": 119856,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-11-30T03:21:15+00:00"
+ "sellado": "2026-11-30T04:22:17+00:00"
 }
