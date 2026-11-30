@@ -4,21 +4,25 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 690,
+ "features": 714,
  "paneles_localizados": 2539,
- "descargado": "2026-11-30T14:18:16",
+ "descargado": "2026-11-30T15:17:44",
  "mensajes_top": [
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
-   "paneles": 87
+   "paneles": 86
   },
   {
    "texto": "@H @F",
    "paneles": 78
   },
   {
+   "texto": "SOL BAJO MODERE VELOCIDAD",
+   "paneles": 33
+  },
+  {
    "texto": "CONTROL MOVIL DE VELOCIDAD · CONTROL MOBIL DE VELOCIDADE",
-   "paneles": 28
+   "paneles": 26
   },
   {
    "texto": "PRECAUCION BANCOS DE NIEBLA",
@@ -26,11 +30,7 @@
   },
   {
    "texto": "CONTROL MOVIL DE VELOCIDAD",
-   "paneles": 11
-  },
-  {
-   "texto": "MODERE VELOCIDAD",
-   "paneles": 10
+   "paneles": 18
   },
   {
    "texto": "ENTRADA PROHIBIDA · CARRIL CERRADO",
@@ -41,16 +41,16 @@
    "paneles": 9
   },
   {
-   "texto": "CONTROL DE VELOCIDAD POR RADAR · CONTROL DE VELOCIDADE POR RADAR",
-   "paneles": 7
+   "texto": "MODERE VELOCIDAD",
+   "paneles": 8
   },
   {
-   "texto": "EN N-232 4 EJES O MAS",
-   "paneles": 6
+   "texto": "CONTROL DE VELOCIDAD POR RADAR · CONTROL DE VELOCIDADE POR RADAR",
+   "paneles": 7
   }
  ],
- "sha256": "8ef4c8038fa376f129ebb4267916c648fe6206c4b326ec7c5025373582c59608",
- "bytes": 148667,
+ "sha256": "630e9590687e334ac9efc1c0afc9038acceab4738474f1298da8126e206e6d39",
+ "bytes": 153539,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-11-30T14:18:22+00:00"
+ "sellado": "2026-11-30T15:17:49+00:00"
 }
