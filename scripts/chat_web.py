@@ -45,7 +45,9 @@ import mcp_openinfra as mcp  # noqa: E402  (el MCP federado, en el mismo directo
 VERSION = "1.0.0"
 MODELO = os.environ.get("OPENINFRA_MODEL", "qwen3.6")
 URL_LLM = os.environ.get("OPENINFRA_LLM_URL", "http://127.0.0.1:4000/v1").rstrip("/")
-MAX_SALTOS = 4          # llamadas al modelo por pregunta como máximo
+URL_LLM_ALT = os.environ.get("OPENINFRA_LLM_URL_ALT", "https://api.nan.builders/v1").rstrip("/")
+URLES_LLM = [u for u in (URL_LLM, URL_LLM_ALT) if u]
+MAX_SALTOS = 5          # llamadas al modelo por pregunta como máximo (4 con herramientas + cierre)
 MAX_ENTRADA = 1200      # caracteres de la pregunta
 MAX_TOOL_CHARS = 6000   # recorte del structuredData que se le devuelve al modelo
 TIMEOUT_LLM = 50
@@ -71,7 +73,14 @@ Reglas, sin excepciones:
 10. Una cifra sobre una capa sale SIEMPRE de es.capa.agregado o de es.metricas. No cuentes ni sumes tú,
     ni siquiera los pocos objetos que vienen en una muestra.
 11. Si es.capa.agregado devuelve 0, mira «valores que sí existen en la capa» antes de decir que no hay.
-12. Al dar una cifra de capa, di la capa, el filtro aplicado y la fecha del dato que trae la fuente."""
+12. Al dar una cifra de capa, di la capa, el filtro aplicado y la fecha del dato que trae la fuente.
+13. PUEDES MOVER EL VISOR. Si el usuario dice «llévame», «ve a», «enséñame», «pon», «quita», «cómo llego»,
+    usa es.visor.volar, es.visor.capa, es.visor.ruta o es.visor.camara: devuelven la acción y el mapa la
+    ejecuta solo. Nunca contestes que no puedes mover el mapa ni describas lo que se vería: muévelo, y
+    luego cuenta en una frase lo que has hecho. Si además pide un dato, pide el dato con su herramienta.
+14. Antes de decir que una capa o un dato NO existe, prueba es.capa.lista con UNA palabra corta
+    («recarga», «incendio», «terremoto») y, si sale 0, con otra sinónima. Decir «no hay capa de X»
+    cuando hay 12.144 objetos de X es el peor error posible: el usuario lo comprueba en dos segundos."""
 
 
 # --------------------------------------------------------------------------
@@ -148,12 +157,21 @@ def llamar_modelo(mensajes: list, con_herramientas: bool = True,
         cuerpo["tools"] = HERRAMIENTAS_API
         cuerpo["tool_choice"] = "required" if forzar_herramienta else "auto"
     datos = json.dumps(cuerpo, ensure_ascii=False).encode("utf-8")
-    pet = urllib.request.Request(
-        URL_LLM + "/chat/completions", data=datos,
-        headers={"Content-Type": "application/json", "Authorization": f"Bearer {CLAVE}"},
-    )
-    with urllib.request.urlopen(pet, timeout=TIMEOUT_LLM) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+    # Dentro del contenedor, 127.0.0.1:4000 (el gateway de la VM) no existe: si el primer host
+    # no contesta, se prueba la API pública con la misma clave. Sin esto, en producción el chat
+    # se quedaría siempre en las reglas y parecería que el modelo «no está».
+    ultimo: Exception | None = None
+    for url in URLES_LLM:
+        pet = urllib.request.Request(
+            url + "/chat/completions", data=datos,
+            headers={"Content-Type": "application/json", "Authorization": f"Bearer {CLAVE}"},
+        )
+        try:
+            with urllib.request.urlopen(pet, timeout=TIMEOUT_LLM) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except Exception as exc:  # noqa: BLE001
+            ultimo = exc
+    raise ultimo if ultimo else RuntimeError("sin host de modelo")
 
 
 def ejecutar_herramienta(nombre_api: str, argumentos: dict) -> tuple[dict, int, str]:
@@ -174,6 +192,12 @@ def texto_para_el_modelo(res: dict) -> str:
     """Lo que se le devuelve al modelo: el texto y el dato, recortado y marcado."""
     partes = [(res.get("content") or [{}])[0].get("text", "")]
     sd = res.get("structuredData")
+    if isinstance(sd, dict) and sd.get("acciones"):
+        # La geometría de una ruta son miles de puntos: al modelo solo le sirve saber que la
+        # acción se ha ejecutado. El array completo viaja al visor, no al prompt.
+        sd = {"acciones": [{k: v for k, v in a.items()
+                            if k in ("tipo", "id", "etiqueta", "titulo", "visible")}
+                           for a in sd["acciones"]]}
     if sd is not None:
         crudo = json.dumps(sd, ensure_ascii=False)
         if len(crudo) > MAX_TOOL_CHARS:
@@ -192,8 +216,10 @@ def texto_para_el_modelo(res: dict) -> str:
 # --------------------------------------------------------------------------
 
 
-_SALUDOS = re.compile(r"^\s*(hola|buenas|hey|qué tal|que tal|gracias|adiós|adios|"
-                      r"quién eres|quien eres|qué puedes hacer|que puedes hacer)\b", re.I)
+_SALUDOS = re.compile(r"^\s*(hola|buenas|hey|qué tal|que tal|gracias|adiós|adios|\bquién eres\b|"
+                      r"quien eres|qué puedes hacer|que puedes hacer|qué es openinfraes|"
+                      r"que es openinfraes|qué es esto|que es esto|en qué consiste|en que consiste|"
+                      r"para qué sirve|para que sirve|qué capas hay|que capas hay)\b", re.I)
 
 
 def _es_saludo(texto: str) -> bool:
@@ -207,6 +233,7 @@ def responder(mensajes_usuario: list) -> dict:
     trazas: list[dict] = []
     citados: list[str] = []
     avisos: list[str] = []
+    acciones: list[dict] = []
     uso = {"prompt_tokens": 0, "completion_tokens": 0}
     respuesta_texto = ""
 
@@ -230,7 +257,7 @@ def responder(mensajes_usuario: list) -> dict:
             respuesta_texto = (msg.get("content") or "").strip()
             # qwen razona antes de contestar: con presupuesto corto gasta los tokens en el
             # razonamiento y devuelve contenido vacío con finish_reason = length.
-            if not respuesta_texto and fin == "length":
+            if not respuesta_texto:
                 mensajes.append({"role": "user",
                                  "content": "Resume en tres frases, con las cifras, lo que "
                                             "devolvieron las herramientas. No vuelvas a llamarlas."})
@@ -256,6 +283,9 @@ def responder(mensajes_usuario: list) -> dict:
             res, ms, real = ejecutar_herramienta(fn.get("name"), args)
             citados += (res.get("meta") or {}).get("citedIds") or []
             avisos += (res.get("meta") or {}).get("aviso") or []
+            # Las herramientas es.visor.* devuelven la orden que ejecuta ia.js. Se acumulan y
+            # salen en la respuesta: el modelo decide, el mapa obedece.
+            acciones += ((res.get("structuredData") or {}).get("acciones") or [])
             trazas.append({
                 "herramienta": real,
                 "argumentos": args,
@@ -273,6 +303,7 @@ def responder(mensajes_usuario: list) -> dict:
     return {
         "answer": respuesta_texto or "No he obtenido respuesta del modelo.",
         "traza": trazas,
+        "acciones": acciones,
         "citados": list(dict.fromkeys(citados))[:12],
         "avisos": list(dict.fromkeys(avisos))[:5],
         "uso": uso,

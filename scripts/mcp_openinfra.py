@@ -654,6 +654,9 @@ def t_agua_embalses(args: dict) -> dict:
         "pctNacional": round(100 * agua_total / cap_total, 1),
         "masVacios": registros[:limite],
         "masLlenos": list(reversed(registros))[:limite],
+        # Por capacidad, no por llenado: «el embalse más grande» se contesta con esto y no con
+        # el primero de la lista (que va ordenada por % de llenado).
+        "masGrandes": sorted(registros, key=lambda r: -r["capacidad_hm3"])[:limite],
         "fecha_dato": registros[0]["fecha_dato"],
     }
     texto = (
@@ -1474,20 +1477,54 @@ def _rel(c: dict) -> str:
     return c["rel"]
 
 
+# La palabra de la calle no es la del catálogo: «gasolinera» no aparece en ninguna etiqueta
+# (son «carburantes»), y el modelo concluía que la capa no existía. Se traduce antes de rendirse.
+_SINONIMOS = {
+    "gasolinera": ("carburante", "surtidor"), "gasolineras": ("carburante", "surtidor"),
+    "gasolina": ("carburante",), "diesel": ("carburante", "gasoleo"),
+    "recarga": ("electrolinera", "recarga"), "cargador": ("recarga", "electrolinera"),
+    "pantano": ("embalse",), "pantanos": ("embalse",), "presa": ("embalse",),
+    "terremoto": ("sismo", "terremoto"), "terremotos": ("sismo",), "seismo": ("sismo",),
+    "incendios": ("incendio", "focos"), "fuego": ("incendio",),
+    "colegio": ("educacion", "enseñanza"), "cole": ("educacion",),
+    "medico": ("sanitari", "centro de salud"), "hospitales": ("hospital",),
+    "basura": ("residuo",), "vertedero": ("residuo", "vertido"),
+    "aeropuertos": ("aeropuerto",), "estacion": ("estacion",),
+}
+
+
 def t_capa_lista(args: dict) -> dict:
     t0 = time.time()
     capas = _capas_visor()
     filtro = _norm(args.get("filtro") or "")
     grupo = _norm(args.get("grupo") or "")
     devueltas = []
+    textos = {c["id"]: _norm(" ".join(str(c.get(k) or "") for k in
+                                      ("id", "etiqueta", "titulo", "grupo", "organismo")))
+              for c in capas}
     for c in capas:
-        texto = _norm(" ".join(str(c.get(k) or "") for k in
-                               ("id", "etiqueta", "titulo", "grupo", "organismo")))
-        if filtro and filtro not in texto:
+        if filtro and filtro not in textos[c["id"]]:
             continue
         if grupo and grupo != _norm(c.get("grupo")):
             continue
         devueltas.append(c)
+    if not devueltas and filtro:
+        # «carga vehiculos electricos» no aparece literal en ningún nombre, pero «carga» sí.
+        # Antes de decir que la capa no existe se prueba palabra a palabra: el modelo pedía
+        # «recarga de coche» y concluía que no había capa, habiendo 12.144 electrolineras.
+        for palabra in sorted({p for p in filtro.split() if len(p) >= 4}, key=len, reverse=True):
+            devueltas = [c for c in capas if palabra in textos[c["id"]]]
+            if devueltas:
+                break
+    if not devueltas and filtro:
+        # Y si la palabra de la calle no es la del catálogo («gasolinera» → «carburantes»).
+        for palabra in filtro.split():
+            for sino in _SINONIMOS.get(palabra, ()):
+                devueltas = [c for c in capas if sino in textos[c["id"]]]
+                if devueltas:
+                    break
+            if devueltas:
+                break
     limite = max(1, min(int(args.get("limit") or 25), len(capas)))
     con_campos = args.get("campos") is not False
     filas = []
@@ -2175,7 +2212,223 @@ def t_puedo_responder(args: dict) -> dict:
                      [], vistas, t0)
 
 
+# --------------------------------------------------------------------------
+# Herramientas del VISOR: el modelo deja de ser ciego y puede mover el mapa
+# --------------------------------------------------------------------------
+# El chat de las reglas sabía volar, encender capas y abrir cámaras porque esas acciones
+# estaban dentro del código. Un modelo con herramientas no puede adivinarlas: si no están
+# en el catálogo del MCP, contesta «no puedo mover el visor» o, peor, da un resumen que no
+# se ha pedido. Estas cuatro devuelven `structuredData.acciones`, el mismo contrato que ya
+# ejecuta ia.js, así que el modelo responde Y actúa.
+
+_VISOR = {"mod": None, "fallo": False}
+
+
+def _visor():
+    """chat_openinfra tiene las acciones del visor ya resueltas (geocodificación, capas,
+    cámaras, rutas). Se importa perezoso: si falla, estas herramientas devuelven error y
+    el resto del MCP sigue funcionando."""
+    if _VISOR["mod"] is None and not _VISOR["fallo"]:
+        try:
+            if str(RAIZ) not in sys.path:
+                sys.path.insert(0, str(RAIZ))
+            import chat_openinfra as ci  # noqa: PLC0415
+            _VISOR["mod"] = ci
+        except Exception:  # noqa: BLE001
+            _VISOR["fallo"] = True
+    return _VISOR["mod"]
+
+
+def _accion(tool: str, r: dict | None, t0: float, vacio: str) -> dict:
+    if not r or not r.get("acciones"):
+        return error(tool, vacio)
+    return responder(tool, r.get("texto") or "", 
+                     {"verbo": r.get("verbo"), "acciones": r["acciones"]}, [], t0=t0)
+
+
+def t_visor_volar(args: dict) -> dict:
+    t0 = time.time()
+    lugar = (args.get("lugar") or "").strip()
+    if not lugar:
+        return error("es.visor.volar", "falta el lugar", "Pasa un municipio, una provincia o un sitio.")
+    ci = _visor()
+    if ci is None:
+        return error("es.visor.volar", "el visor no está disponible en este servidor")
+    r = ci.accion_volar(lugar)
+    return _accion("es.visor.volar", r, t0,
+                   f"No reconozco «{lugar}» como un sitio del visor. Prueba con el municipio exacto.")
+
+
+def t_visor_capa(args: dict) -> dict:
+    t0 = time.time()
+    nombre = (args.get("nombre") or "").strip()
+    if not nombre:
+        return error("es.visor.capa", "falta el nombre de la capa")
+    ci = _visor()
+    if ci is None:
+        return error("es.visor.capa", "el visor no está disponible en este servidor")
+    texto = nombre if args.get("visible", True) else f"quita {nombre}"
+    r = ci.accion_encender(texto)
+    if not r or not r.get("acciones"):
+        capas = ci.buscar_capa(nombre, limite=5) if hasattr(ci, "buscar_capa") else []
+        pista = ", ".join(c.get("etiqueta") or c.get("id") for c in capas[:5]) if capas else ""
+        return error("es.visor.capa", f"No encuentro la capa «{nombre}».",
+                     f"Parecidas: {pista}" if pista else "Usa es.capa.lista para ver los ids.")
+    return _accion("es.visor.capa", r, t0, f"No encuentro la capa «{nombre}».")
+
+
+def t_visor_camara(args: dict) -> dict:
+    t0 = time.time()
+    via = (args.get("carretera") or "").strip()
+    if not via:
+        return error("es.visor.camara", "falta la carretera", "Por ejemplo: M-40, A-2, AP-7.")
+    km = args.get("km")
+    texto = f"km {km} de la {via}, foto" if km not in (None, "") else f"foto de la {via}"
+    ci = _visor()
+    if ci is None:
+        return error("es.visor.camara", "el visor no está disponible en este servidor")
+    r = ci.accion_foto(texto)
+    return _accion("es.visor.camara", r, t0,
+                   f"No tengo cámaras de la DGT en «{via}».")
+
+
+def t_visor_ruta(args: dict) -> dict:
+    t0 = time.time()
+    o = (args.get("origen") or "").strip()
+    d = (args.get("destino") or "").strip()
+    if not o or not d:
+        return error("es.visor.ruta", "faltan el origen o el destino")
+    modo = (args.get("modo") or "coche").lower()
+    ci = _visor()
+    if ci is None:
+        return error("es.visor.ruta", "el visor no está disponible en este servidor")
+    r = ci.accion_ruta(f"cómo llego de {o} a {d} en {modo}")
+    return _accion("es.visor.ruta", r, t0, f"No he podido trazar la ruta de {o} a {d}.")
+
+
+def t_geo_renta(args: dict) -> dict:
+    """Ranking de renta por municipio (INE ADRH). Sin esto, el modelo contestaba «no hay capa de
+    renta» y el dato llevaba dos años en datos/ine/municipios.json."""
+    t0 = time.time()
+    ci = _visor()
+    if ci is None:
+        return error("es.geo.renta", "el visor no está disponible en este servidor")
+    provincia = _norm(args.get("provincia") or "")
+    limite = max(3, min(int(args.get("limite") or 10), 50))
+    pob_min = max(0, int(args.get("poblacion_min") if args.get("poblacion_min") is not None else 1000))
+    tabla = ci.renta()
+    filas = []
+    for m in ci.municipios():
+        d = tabla.get(str(m.get("cod_ine") or ""))
+        if not d or d.get("renta_persona") is None:
+            continue
+        if provincia and provincia not in _norm(m.get("provincia") or ""):
+            continue
+        if (m.get("poblacion") or 0) < pob_min:
+            continue
+        filas.append({"municipio": m.get("nombre"), "provincia": m.get("provincia"),
+                      "poblacion": m.get("poblacion"),
+                      "renta_persona": d["renta_persona"],
+                      "renta_hogar": d.get("renta_hogar")})
+    if not filas:
+        return error("es.geo.renta", f"No hay datos de renta para esa zona",
+                     "Prueba sin provincia o baja poblacion_min.")
+    filas.sort(key=lambda f: -f["renta_persona"])
+    top = filas[:limite]
+
+    def mil(v):
+        return f"{v:,}".replace(",", ".")
+
+    cabeza = top[0]
+    texto = (f"Renta media neta por persona (INE, ADRH) — {mil(len(filas))} municipios"
+             + (f" de {args.get('provincia')}" if provincia else "")
+             + (f" con más de {mil(pob_min)} habitantes" if pob_min else "") + ". "
+             f"El más alto: {cabeza['municipio']} ({cabeza['provincia']}), "
+             f"{mil(cabeza['renta_persona'])} €/persona y {mil(cabeza['renta_hogar'])} €/hogar. "
+             f"Siguen: " + "; ".join(f"{f['municipio']} {mil(f['renta_persona'])} €"
+                                     for f in top[1:6]) + ". "
+             "Ojo: son municipios pequeños con rentas altas, no una muestra representativa.")
+    filas_meta = [{k: (mil(v) if isinstance(v, int) else v) for k, v in f.items()} for f in top]
+    return responder("es.geo.renta", texto,
+                     {"orden": "renta_persona", "poblacion_min": pob_min, "filas": filas_meta},
+                     ["ine/municipios"], t0=t0)
+
+
 HERRAMIENTAS = [
+    {
+        "name": "es.geo.renta",
+        "fn": t_geo_renta,
+        "description": "RENTA por municipio del INE (renta media neta por persona y por hogar) y su "
+                       "ranking. Para «el municipio con más renta», «la renta de X», «dónde se cobra "
+                       "más». Ordena de mayor a menor y permite filtrar por provincia y población mínima.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "provincia": {"type": "string", "description": "Filtra por provincia"},
+                "limite": {"type": "integer", "description": "Cuántos municipios devolver (por defecto 10)"},
+                "poblacion_min": {"type": "integer", "description": "Población mínima, por defecto 1000"},
+            },
+        },
+    },
+    {
+        "name": "es.visor.volar",
+        "fn": t_visor_volar,
+        "description": "MUEVE EL MAPA a un municipio, provincia o lugar. Devuelve la acción que el "
+                       "visor ejecuta. Úsala siempre que el usuario diga «llévame», «ve a», «enséñame» "
+                       "o pregunte dónde está un sitio: no describas el mapa, muévelo.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "lugar": {"type": "string", "description": "Municipio, provincia o topónimo"},
+                "zoom": {"type": "number", "description": "Zoom opcional (10 ciudad, 13 municipio)"},
+            },
+            "required": ["lugar"],
+        },
+    },
+    {
+        "name": "es.visor.capa",
+        "fn": t_visor_capa,
+        "description": "ENCIENDE o APAGA una capa del catálogo en el mapa. Para «enséñame los "
+                       "embalses», «pon las gasolineras», «quita los terremotos». Devuelve la acción.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "nombre": {"type": "string", "description": "Nombre o id de la capa, como sale en es.capa.lista"},
+                "visible": {"type": "boolean", "description": "true para encender, false para apagar"},
+            },
+            "required": ["nombre"],
+        },
+    },
+    {
+        "name": "es.visor.camara",
+        "fn": t_visor_camara,
+        "description": "Abre la CÁMARA de la DGT de una carretera en el punto (km) pedido. Es lo único "
+                       "que hay de tráfico: la DGT no publica atascos en abierto. Si no hay km, da la de "
+                       "referencia y dilo.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "carretera": {"type": "string", "description": "M-40, A-2, AP-7…"},
+                "km": {"type": "number", "description": "Kilómetro pedido, si lo hay"},
+            },
+            "required": ["carretera"],
+        },
+    },
+    {
+        "name": "es.visor.ruta",
+        "fn": t_visor_ruta,
+        "description": "TRAZA UNA RUTA en el mapa entre dos sitios y devuelve distancia, tiempo y "
+                       "acciones. Para «cómo llego de A a B», en coche, a pie o en bici.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "origen": {"type": "string"},
+                "destino": {"type": "string"},
+                "modo": {"type": "string", "enum": ["coche", "a pie", "bici", "transporte público"]},
+            },
+            "required": ["origen", "destino"],
+        },
+    },
     {
         "name": "es.metricas",
         "fn": t_metricas,

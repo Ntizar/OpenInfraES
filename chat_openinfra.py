@@ -280,7 +280,13 @@ def buscar_municipio(texto, limite=3):
     obj = ALIAS.get(obj, obj)
     if not obj:
         return []
-    palabras = [p for p in obj.split() if len(p) > 2] or obj.split()
+    palabras = [p for p in obj.split() if len(p) > 2]
+    if not [p for p in palabras if p not in GENERICAS]:
+        # «mas grande», «el pantano»: ninguna palabra identifica un municipio. Sin esta guarda,
+        # «cual es el embalse mas grande» devolvía Alhaurín el Grande. Ojo: las genéricas NO se
+        # quitan cuando hay una que sí identifica, o «Alhaurín el Grande» pierde contra
+        # «Alhaurín de la Torre» por población.
+        return []
     res = []
     for m in municipios():
         n = m["norm"]
@@ -332,6 +338,41 @@ _NO_CAPA = {
     "ahora", "manana", "ayer", "noche", "tarde", "verano", "invierno", "anual", "mensual",
 }
 _ZONAS = {"nombres": None}
+
+# Palabras que aparecen DENTRO de nombres de municipio pero no identifican ninguno:
+# «el embalse más grande» no es Alhaurín el Grande, «el pantano más grande» tampoco, y
+# «la cuenca del Ebro» no es la provincia de Cuenca. Solo se descartan en la búsqueda por
+# palabra suelta y en las ventanas de zona; el nombre completo («Cuenca», «Alto Campoo»)
+# sigue valiendo porque se compara contra el nombre entero antes de llegar aquí.
+GENERICAS = {
+    "grande", "mayor", "menor", "alto", "bajo", "nuevo", "viejo", "real", "campo", "villa",
+    "pueblo", "sierra", "valle", "fuente", "puente", "monte", "prado", "casa", "torre", "molino",
+    "cortijo", "lugar", "norte", "sur", "este", "oeste", "centro", "nueva", "vieja", "agua",
+    "aguas", "rio", "rios", "embalse", "embalses", "pantano", "presa", "capacidad", "grandes",
+    "mas", "menos", "mejor", "peor", "largo", "larga", "ancho", "profundo", "hondo",
+}
+
+# «cuánta agua», «cuánta potencia»: piden una MAGNITUD, no el número de objetos. Contar
+# embalses (402) cuando se pregunta por hm³ es la respuesta que hace parecer tonto al chat.
+RE_MAGNITUD = re.compile(r"\bcuant[ao]s? (?:agua|potencia|energia|electricidad|capacidad|"
+                         r"superficie|longitud|produccion|generacion|gwh|mwh|dinero|inversion)\b")
+# «la cuenca del Ebro» es una demarcación hidrográfica, no la provincia de Cuenca.
+RE_CUENCA = re.compile(r"\bcuenca (?:del|de|hidrografica)|\bhidrografic")
+# Dominios que SÍ están en el visor: si el LLM contesta «no tengo acceso» sobre uno de ellos,
+# no es una limitación, es que le falta la herramienta. Ese es el fallo que más veces han visto.
+DOMINIOS = re.compile(
+    r"luz|precio|mercado|agua|embals|pantano|caudal|rio |rios|tiempo|clima|temperatura|lluvia|"
+    r"viento|trafico|atasco|congestion|camara|recarga|cargador|terremoto|sismo|incendio|fuego|"
+    r"renta|poblacion|habitantes|potencia|megavat|\bmw\b|energia|generacion|gasolina|carburante|"
+    r"gasoleo|aeropuerto|vuelo|ferry|contaminacion|ruido|residuo|nuclear|eolica|solar|hidraulica")
+# El inventario del catálogo no es una respuesta: es un menú. Se relega al cerebro con herramientas.
+RE_CATALOGO = re.compile(r"^\d+ capas (?:en|con datos)")
+# «la más cara», «con más capacidad»: el ranking es una operación que las reglas no hacen
+# (cuentan y encienden capas). Lo resuelve `es.capa.agregado` con orden.
+RE_SUPERLATIVO = re.compile(r"\b(?:mas|mayor|menor|mejor|peor) (?:grande|grandes|capacidad|alto|alta|"
+                            r"lleno|llena|caudaloso|profundo|potente|extenso|largo|renta|poblacion|"
+                            r"habitantes|potencia|agua|produccion|paro|energia|superficie)\b")
+RE_SIN_RESPUESTA = re.compile(r"^No tengo «|^De «.*» tengo \d+ capas?")
 
 
 def _es_zona(palabra):
@@ -577,9 +618,17 @@ def accion_foto(texto):
                 "texto": f"La cámara más cercana al km {km:g} de la {via[:1]}-{via[1:]} está en el "
                          f"km {c['km']:g} ({d:.0f} km de distancia).", "acciones": []}
     nombre_via = f"{via[:1]}-{via[1:]}"
+    sentido = f" · sentido {c['destino']}" if c["destino"] else ""
+    if m_km:
+        texto = (f"{nombre_via} km {c['km']:g} · {c['provincia']}{sentido} "
+                 f"({d:.1f} km del punto pedido)")
+    else:
+        # Sin km en la pregunta no se finge una distancia: «(0.0 km del punto pedido)» con la
+        # cámara del km 0 es ruido, no información.
+        texto = (f"{nombre_via}: {len(cands)} cámaras de la DGT. La de referencia, km {c['km']:g} "
+                 f"· {c['provincia']}{sentido}. Concreto el punto con «km 12 de la {nombre_via}, foto».")
     return {"verbo": "foto",
-            "texto": f"{nombre_via} km {c['km']:g} · {c['provincia']} · sentido {c['destino'] or '—'} "
-                     f"({d:.1f} km del punto pedido)",
+            "texto": texto,
             "acciones": [
                 {"tipo": "capa", "id": "dgt-camaras", "visible": True},
                 {"tipo": "volar", "centro": [c["lon"], c["lat"]], "zoom": 13.5},
@@ -1525,7 +1574,7 @@ def _region(lugar):
             nombre = _norm(pr.get("nombre") or "")
             if not nombre:
                 continue
-            if obj == nombre or obj == nombre.replace("-", " ") or nombre in obj:
+            if obj == nombre or obj == nombre.replace("-", " ") or (" %s " % nombre) in (" %s " % obj):
                 return {"nombre": pr.get("nombre"), "tipo": tipo, "geometry": f.get("geometry"),
                         "poblacion": pr.get("poblacion"), "capa": fich}
     return None
@@ -1642,11 +1691,13 @@ def _zona_de(texto):
     """
     t = _norm(texto)
     tokens = t.split()
+    # En «la cuenca del Ebro» la palabra «cuenca» no es la provincia: es un nombre común.
+    gen = GENERICAS | ({"cuenca"} if RE_CUENCA.search(t) else set())
     mun = reg = None
     for k in (3, 2, 1):
         cand = " ".join(tokens[-k:]).strip()
         cand = re.sub(r"^(?:en|de|del|la|el|los|las)\s+", "", cand).strip()
-        if not cand or cand in _NO_CAPA:
+        if not cand or cand in _NO_CAPA or all(p in gen for p in cand.split()):
             continue
         muni = buscar_municipio(cand, limite=1)
         if muni and _municipio_casa(muni[0], cand):
@@ -1662,7 +1713,7 @@ def _zona_de(texto):
     # se buscan las palabras de la frase que SÍ son nombre de sitio, de la última a la primera.
     if not mun and not reg:
         for p in reversed(tokens):
-            if p in _NO_CAPA or len(p) < 4 or not _es_zona(p):
+            if p in _NO_CAPA or p in gen or len(p) < 4 or not _es_zona(p):
                 continue
             muni = buscar_municipio(p, limite=1)
             if muni and _municipio_casa(muni[0], p):
@@ -2432,7 +2483,7 @@ def accion_dato(texto):
         # «cuánto se cobra en Madrid»: tras quitar verbos queda basura. Se prueban las palabras
         # una a una, de la más larga a la más corta, y la que resuelva municipio manda.
         for w in sorted(set(t.split()), key=len, reverse=True):
-            if len(w) < 5:
+            if len(w) < 5 or w in GENERICAS:
                 continue
             cand = buscar_municipio(w, limite=1)
             # la búsqueda difusa devolvía «Cortegana» para «madrileño»: solo vale si la palabra
@@ -2920,7 +2971,33 @@ def interpreta_llm(frase, ctx=""):
         return None
 
 
+def _confianza(frase, r):
+    """¿La respuesta se sostiene sola o es relleno que hay que relevar?
+
+    El chat de producción son reglas deterministas + un LLM que solo extrae verbo y entidad,
+    sin herramientas. Cuando ese LLM improvisa («no tengo acceso a datos en tiempo real» sobre
+    la luz, que está en el visor) o cuando las reglas devuelven el inventario del catálogo, la
+    respuesta se marca `baja` y el servidor la releva con el cerebro con herramientas
+    (scripts/chat_web.py). No se borra la respuesta de reglas: solo se usa si el otro falla.
+    """
+    t = _norm(frase)
+    txt = (r.get("texto") or "")
+    if r.get("via_llm"):
+        return "baja" if DOMINIOS.search(t) else "alta"
+    if txt.startswith("No te he entendido") or RE_CATALOGO.match(txt) or RE_SIN_RESPUESTA.match(txt):
+        return "baja"
+    if RE_MAGNITUD.search(t) or RE_CUENCA.search(t) or RE_SUPERLATIVO.search(t):
+        return "baja"
+    return "alta"
+
+
 def resolver(frase, lat=None, lon=None):
+    r = _resolver(frase, lat, lon)
+    r["confianza"] = _confianza(frase, r)
+    return r
+
+
+def _resolver(frase, lat=None, lon=None):
     r = intencion_local(frase, lat, lon)
     if r:
         r["pregunta"] = frase

@@ -22,6 +22,9 @@
   let escuchando = false;
   let reconocedor = null;
   let posicion = null;
+  // Últimos turnos de la conversación: el modelo necesita el hilo para entender «y en Asturias?».
+  // Se manda al servidor, que lo pasa como historial. Se recorta para no engordar la petición.
+  const hilo = [];
 
   const CSS = `
   #ia-btn{position:fixed;right:16px;bottom:96px;z-index:1200;width:52px;height:52px;border-radius:50%;
@@ -443,6 +446,7 @@
     const env = $("#ia-env");
     if (env) env.disabled = true;
     const cuerpo = { q: texto };
+    if (hilo.length) cuerpo.historial = hilo.slice(-6);
     if (posicion) { cuerpo.lat = posicion.lat; cuerpo.lon = posicion.lon; }
     try {
       const r = await fetch("/api/chat", {
@@ -454,6 +458,9 @@
       if (env) env.disabled = false;
       if (d.error) { burbuja("El asistente no está disponible: " + d.error, "el"); return; }
       const b = burbuja(d.texto || "(sin texto)", "el");
+      hilo.push({ role: "user", content: texto },
+                { role: "assistant", content: d.texto || "" });
+      while (hilo.length > 12) hilo.shift();
       const t = tabla(d.top);
       if (t) b.appendChild(t);
       if (d.alternativas && d.alternativas.length) {

@@ -53,6 +53,109 @@ def clave_nan():
     return None
 
 
+# --- cerebro con herramientas (dos velocidades) -----------------------------------------------
+# Las reglas de `chat_openinfra` son rápidas y saben mover el mapa, pero contestan contando
+# objetos y, cuando no entienden, sueltan el inventario del catálogo o dejan que un LLM sin
+# herramientas improvise («no tengo acceso a datos en tiempo real» sobre la luz, que está en el
+# visor). Cuando una respuesta se marca `confianza: baja`, se releva con `scripts/chat_web.py`:
+# qwen3.6 con las herramientas del MCP federado, que sí suma, ordena y cita la frescura.
+# El mapa lo sigue moviendo la regla: las acciones se conservan.
+_CEREBRO = {"mod": None, "fallo": False}
+_CACHE: dict[str, dict] = {}
+_CACHE_MAX = 200
+# Una pregunta con herramientas puede leer una capa de 12.000 objetos y quedarse 25 s. Dos a la
+# vez en la VM (3,9 GB sin swap) es una invitación al OOM: el modelo va de uno en uno.
+_LOCK = threading.Lock()
+
+def cerebro():
+    """Carga perezosa de chat_web. Si falta o falla, se devuelve None y manda la regla."""
+    if _CEREBRO["mod"] is not None or _CEREBRO["fallo"]:
+        return _CEREBRO["mod"]
+    try:
+        ruta = os.path.join(RAIZ, "scripts")
+        if ruta not in sys.path:
+            sys.path.insert(0, ruta)
+        import chat_web  # noqa: E402
+        # La clave del contenedor puede estar solo en /data/nan.key: se comparte con el cerebro
+        # para no tener dos lecturas distintas de la misma clave.
+        chat_web.CLAVE = clave_nan() or chat_web.CLAVE
+        _CEREBRO["mod"] = chat_web
+    except Exception:
+        _CEREBRO["fallo"] = True
+    return _CEREBRO["mod"]
+
+
+def relevar(pregunta: str, intencion: dict, historial: list | None = None) -> dict:
+    """El modelo es el cerebro; las reglas son el atajo.
+
+    1. Orden pura de visor («llévame a Bilbao», «km 12 de la A-2, foto»): la regla la resuelve en
+       milisegundos y ya trae la acción. No se gasta el turno de un modelo.
+    2. Todo lo demás: qwen3.6 con las herramientas del MCP (datos + es.visor.*), con el hilo de la
+       conversación. Entiende la pregunta, elige herramienta y mueve el mapa.
+    3. Si el modelo no está o falla, se devuelve la respuesta de reglas tal cual: nunca un error.
+    """
+    historial = historial or []
+    if RE_ORDEN.match(pregunta) and intencion.get("confianza") == "alta" and intencion.get("acciones"):
+        intencion["via"] = "reglas"
+        return intencion
+    r = pensar(pregunta, historial)
+    if r is not None:
+        # NO se reaprovechan las acciones de la regla cuando contesta el modelo: la regla había
+        # encendido «Líneas 400 kV» para una pregunta de recarga de coche y el usuario acababa
+        # con la capa equivocada en pantalla. Si el modelo quería una capa, la pide él.
+        return r
+    return intencion
+
+
+def pensar(pregunta: str, historial: list) -> dict | None:
+    """Un turno del modelo con herramientas. None si no hay modelo o no contesta nada útil."""
+    mod = cerebro()
+    if mod is None:
+        return None
+    clave = re.sub(r"\s+", " ", pregunta.strip().lower())
+    if historial:
+        clave += " | " + re.sub(r"\s+", " ", str(historial[-1].get("content", ""))[:80].lower())
+    if clave in _CACHE:
+        return dict(_CACHE[clave])
+    mensajes = [{"role": m["role"], "content": m["content"]} for m in historial][-6:]
+    mensajes.append({"role": "user", "content": pregunta})
+    try:
+        with _LOCK:
+            d = mod.responder(mensajes)
+    except Exception:
+        return None
+    texto = (d.get("answer") or "").strip()
+    if len(texto) < 15:
+        return None
+    r = {"verbo": "responder", "texto": texto, "confianza": "alta", "via": "llm",
+         "acciones": d.get("acciones") or [], "traza": (d.get("traza") or [])[:6],
+         "avisos": d.get("avisos") or [], "uso": d.get("uso") or {}}
+    if len(_CACHE) >= _CACHE_MAX:
+        _CACHE.pop(next(iter(_CACHE)))
+    _CACHE[clave] = r
+    return r
+
+
+def normaliza_historial(crudo) -> list:
+    """El hilo que manda el navegador: solo user/assistant, texto corto y como mucho 6 turnos."""
+    if not isinstance(crudo, list):
+        return []
+    limpio = []
+    for m in crudo[-6:]:
+        if not isinstance(m, dict):
+            continue
+        rol = m.get("role")
+        texto = m.get("content")
+        if rol in ("user", "assistant") and isinstance(texto, str) and texto.strip():
+            limpio.append({"role": rol, "content": texto.strip()[:500]})
+    return limpio
+
+
+# Orden pura de visor: aquí la regla gana al modelo por precio y por precisión.
+RE_ORDEN = re.compile(r"^\s*(?:ll[eé]vame|lleva|ve a|ir a|vamos a|ens[ée][ñn]ame|mu[eé]strame|"
+                      r"muestra|abre|enciende|apaga|quita|a[ñn]ade|pon|km \d|foto)\b", re.I)
+
+
 def transcribe(audio, tipo):
     """Devuelve (texto, fallo). Multipart a mano: el servidor no tiene dependencias a propósito."""
     clave = clave_nan()
@@ -276,6 +379,9 @@ class Handler(BaseHTTPRequestHandler):
         lat = float(lat) if lat is not None else None
         lon = float(lon) if lon is not None else None
 
+        # El hilo de la conversación: sin esto, «y en Asturias?» no significa nada.
+        historial = normaliza_historial(cuerpo.get("historial"))
+
         ctx = ""
         if lat is not None and lon is not None:
             ctx = "El usuario está en %.5f, %.5f." % (lat, lon)
@@ -293,6 +399,9 @@ class Handler(BaseHTTPRequestHandler):
             except Exception as e:
                 return self._json({"error": "el asistente falló: %s" % e}, 500)
             intencion["pregunta"] = pregunta
+            # Si la regla contesta de relleno (inventario, «no tengo acceso», un recuento donde
+            # se pedía una magnitud), la releva el cerebro con herramientas antes de salir.
+            intencion = relevar(pregunta, intencion, historial)
             # Compatibilidad: transporte/chat.js sigue leyendo {accion, lugar, lugares}. El visor
             # nuevo lee {verbo, texto, acciones}. Se mandan los dos, no se rompe ninguno.
             mapa_accion = {"volar": "ir", "cerca": "cerca", "capa": "capas", "filtrar": "capas",
@@ -376,6 +485,10 @@ class Handler(BaseHTTPRequestHandler):
                 "sitio": "OpenInfraES",
                 "datos": os.path.isdir(DATOS),
                 "vision": vision,
+                # Sin forzar la carga: dice si el cerebro con herramientas ya está dentro.
+                "cerebro": "llm" if _CEREBRO["mod"] is not None else (
+                    "reglas (sin modelo)" if _CEREBRO["fallo"] else "sin cargar"),
+                "herramientas": len(getattr(_CEREBRO["mod"], "HERRAMIENTAS_API", []) or []),
                 "ram_mb": ram,
                 "disco": disco,
                 "indices": sorted(os.listdir(DATOS)) if os.path.isdir(DATOS) else [],
