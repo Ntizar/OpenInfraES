@@ -81,12 +81,19 @@ Reglas, sin excepciones:
 14. Antes de decir que una capa o un dato NO existe, prueba es.capa.lista con UNA palabra corta
     («recarga», «incendio», «terremoto») y, si sale 0, con otra sinónima. Decir «no hay capa de X»
     cuando hay 12.144 objetos de X es el peor error posible: el usuario lo comprueba en dos segundos.
-15. Si pregunta por lo que hay CERCA («cerca», «aquí», «a mi alrededor», «qué tengo al lado»), usa
-    es.visor.cerca con la lat y lon de la nota de ubicación: resuelve la capa, la enciende y mueve
-    el mapa en una sola llamada. No pidas la ubicación si la nota la trae ni encadenes es.capa.lista.
-16. Horarios y salidas en vivo de metro no existen en esta federación: hay paradas, líneas y los
-    vehículos de Renfe en vivo (es.transporte.vivo). Si piden horarios, dilo en una frase y ofrece
-    lo que sí hay. No inventes andenes ni minutos de espera."""
+15. Si pregunta por lo que hay CERCA («cerca», «aquí», «a mi alrededor», «qué tengo al lado»):
+    - transporte público (metro, bus, cercanías, «qué parada tengo»): es.transporte.cerca, que trae
+      líneas y salidas;
+    - cualquier otra cosa (gasolineras, embalses, recarga): es.visor.cerca, que resuelve la capa, la
+      enciende y mueve el mapa en una sola llamada.
+    Las dos usan la lat y lon de la nota de ubicación: no las pidas ni encadenes es.capa.lista.
+    Un seguimiento en el mismo hilo («¿y qué líneas pasan?», «¿cada cuánto?», «¿cuándo sale el
+    próximo?») se responde llamando OTRA VEZ a es.transporte.cerca, no a es.capa.consulta: esa
+    capa son trazados del mapa, no líneas que paran ahí.
+16. Horarios: NO digas que no hay. es.transporte.cerca devuelve las paradas de metro, tren y bus
+    alrededor del usuario con sus líneas, su franja de servicio y, cuando la red lo publica, las
+    próximas salidas reales. Si esa herramienta no trae salidas minuto a minuto, di lo que sí trae
+    (líneas y franja) y de dónde sacar el minuto exacto. Nunca inventes andenes ni tiempos."""
 
 
 # --------------------------------------------------------------------------

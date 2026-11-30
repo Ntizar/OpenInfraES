@@ -2355,6 +2355,108 @@ def t_geo_renta(args: dict) -> dict:
                      ["ine/municipios"], t0=t0)
 
 
+_MODO_TP = {1: "metro", 2: "tren", 3: "bus"}
+_QUIERE_MODO = {"metro": 1, "subte": 1, "tren": 2, "cercanias": 2, "bus": 3,
+                "autobus": 3, "guagua": 3}
+
+
+def t_transporte_cerca(args: dict) -> dict:
+    """Paradas de transporte público alrededor del usuario, con sus líneas, su franja de servicio y
+    las próximas salidas reales si la red trae `stop_times`.
+
+    Esto es lo que hay DETRÁS de «qué paradas de metro tengo cerca»: no la capa del mapa, los datos
+    del NAP con horarios. La capa se enciende igual, con las acciones de siempre.
+    """
+    t0 = time.time()
+    lat, lon = args.get("lat"), args.get("lon")
+    if lat is None or lon is None:
+        return error("es.transporte.cerca", "falta la ubicación del usuario",
+                     "Pasa lat y lon; el navegador las manda cuando hay permiso.")
+    ci = _visor()
+    if ci is None:
+        return error("es.transporte.cerca", "el motor de transporte no está disponible")
+    radio = int(args.get("radio_m") or 600)
+    limite = max(1, min(int(args.get("limite") or 4), 10))
+    modo = _QUIERE_MODO.get(_norm(args.get("modo") or "").strip())
+    try:
+        paradas = ci.parada_cerca(float(lat), float(lon), radio=radio, tope=limite * 2)
+    except Exception as e:  # noqa: BLE001
+        return error("es.transporte.cerca", f"el motor de transporte falló: {type(e).__name__}: {e}")
+    if modo:
+        paradas = [p for p in paradas
+                   if any((l.get("modo") == modo) for l in (p.get("lineas") or []))]
+    paradas = paradas[:limite]
+    if not paradas:
+        return error("es.transporte.cerca",
+                     f"Ninguna parada de {_MODO_TP.get(modo, 'transporte')} en {radio} m a la "
+                     f"redonda de ({lat}, {lon}).", "Amplía radio_m antes de decir que no hay nada.")
+
+    # Próximas salidas reales: solo si la red trae `stop_times` ya descargados (una red que solo
+    # publica frecuencias tarda segundos en decir que no, y aquí se paga dos veces).
+    import os
+    salidas_ok = False
+    for p in paradas[:1]:
+        if time.time() - t0 > 10:
+            break
+        try:
+            red = ci._red_completa(p["red"], False)
+        except Exception:
+            red = None
+        if not red or not os.path.exists(os.path.join(red.get("dir") or "", "st.txt.gz")):
+            continue
+        try:
+            s = ci.salidas_parada(p["red"], p["id"], n=4, descargar=False)
+        except Exception:
+            s = []
+        if s:
+            p["salidas"] = s
+            salidas_ok = True
+
+    def lineas(p: dict) -> str:
+        vistos, out = set(), []
+        for l in p.get("lineas") or []:
+            if modo and l.get("modo") != modo:
+                continue
+            nom = str(l.get("linea"))
+            if nom in vistos:
+                continue
+            vistos.add(nom)
+            out.append(nom)
+        return ", ".join(out[:8])
+
+    if salidas_ok:
+        texto = f"{len(paradas)} paradas a menos de {radio} m de ({lat}, {lon})."
+    else:
+        texto = (f"{len(paradas)} paradas a menos de {radio} m de ({lat}, {lon}). "
+                 "Sin horarios minuto a minuto para esta red; sí líneas y franja de servicio.")
+    for p in paradas:
+        frag = f" {p['nombre']} a {p['metros']} m: líneas {lineas(p) or 'sin línea declarada'}"
+        if p.get("salidas"):
+            modos = {str(l.get("linea")): _MODO_TP.get(l.get("modo"), "transporte")
+                     for l in p.get("lineas") or []}
+            frag += ". Próximas: " + "; ".join(
+                f"{modos.get(str(x.get('linea')), 'transporte')} {x.get('linea')} "
+                f"a las {x.get('hora')} hacia {x.get('destino')}"
+                for x in p["salidas"][:3])
+        elif p.get("lineas"):
+            ventanas = [(l.get("desde"), l.get("hasta")) for l in p["lineas"] if l.get("desde")]
+            if ventanas:
+                # GTFS cuenta las horas del servicio: «25:00» son las 01:00 del día siguiente.
+                def hh(x: str) -> str:
+                    h, _, m = str(x).partition(":")
+                    h = int(h or 0)
+                    return f"{h % 24:02d}:{m or '00'}" + (" (+1 día)" if h >= 24 else "")
+                frag += (f", servicio de {hh(min(v[0] for v in ventanas))} "
+                         f"a {hh(max(v[1] for v in ventanas))}")
+        texto += frag + "."
+    acciones = [{"tipo": "volar", "centro": [float(lon), float(lat)], "zoom": 16,
+                 "etiqueta": "Tu ubicación"}]
+    return responder("es.transporte.cerca", texto,
+                     {"punto": {"lat": lat, "lon": lon}, "radio_m": radio,
+                      "paradas": paradas, "conSalidas": salidas_ok, "acciones": acciones},
+                     ["gtfs", "horarios"], t0=t0)
+
+
 def _variante_puntos(cid: str, objetivo: str) -> str:
     """La capa de PUNTOS del mismo tema: «paradas de metro» son paradas, no líneas.
 
@@ -2441,6 +2543,26 @@ def t_visor_cerca(args: dict) -> dict:
 
 
 HERRAMIENTAS = [
+    {
+        "name": "es.transporte.cerca",
+        "fn": t_transporte_cerca,
+        "description": "PARADAS DE TRANSPORTE PÚBLICO ALREDEDOR DEL USUARIO con sus líneas, su franja "
+                       "de servicio y, si la red lo publica, las próximas salidas reales (hora, línea y "
+                       "destino). Es la herramienta de «qué paradas de metro tengo cerca», «qué bus pasa "
+                       "por aquí», «cuándo sale el próximo cercanías». Úsala antes de decir que no hay "
+                       "horarios. No hace falta encender ninguna capa antes.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "modo": {"type": "string", "description": "«metro», «tren»/«cercanías» o «bus» (opcional)"},
+                "lat": {"type": "number", "description": "Latitud del usuario (viene en el contexto)"},
+                "lon": {"type": "number", "description": "Longitud del usuario (viene en el contexto)"},
+                "radio_m": {"type": "number", "description": "Radio en metros (por defecto 600)"},
+                "limite": {"type": "number", "description": "Cuántas paradas devolver (por defecto 4)"},
+            },
+            "required": [],
+        },
+    },
     {
         "name": "es.visor.cerca",
         "fn": t_visor_cerca,
