@@ -4,36 +4,36 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 651,
+ "features": 696,
  "paneles_localizados": 2539,
- "descargado": "2026-11-30T22:17:43",
+ "descargado": "2026-11-30T23:15:54",
  "mensajes_top": [
+  {
+   "texto": "CON NIEBLA MODERE VELOCIDAD",
+   "paneles": 84
+  },
   {
    "texto": "@H @F",
    "paneles": 82
   },
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
-   "paneles": 80
-  },
-  {
-   "texto": "CON NIEBLA MODERE VELOCIDAD",
-   "paneles": 73
+   "paneles": 76
   },
   {
    "texto": "PRECAUCION BANCOS DE NIEBLA",
-   "paneles": 41
+   "paneles": 53
   },
   {
    "texto": "MAQUINAS EN TRATAMIENTO INVERNAL",
-   "paneles": 37
-  },
-  {
-   "texto": "CONTROL DE VELOCIDAD POR RADAR · CONTROL DE VELOCIDADE POR RADAR",
-   "paneles": 7
+   "paneles": 39
   },
   {
    "texto": "CON NIEBLA MODERE LA VELOCIDAD · CON NEBOA MODERE A VELOCIDADE",
+   "paneles": 13
+  },
+  {
+   "texto": "MAQUINAS TRATAMIENTO INVERNAL",
    "paneles": 7
   },
   {
@@ -45,12 +45,12 @@
    "paneles": 6
   },
   {
-   "texto": "ENTRADA PROHIBIDA · CARRIL CERRADO",
+   "texto": "CONTROL DE VELOCIDAD POR RADAR · CONTROL DE VELOCIDADE POR RADAR",
    "paneles": 6
   }
  ],
- "sha256": "662ecf780509eb485728ee2c87ffe56c903805c7b3ff12faca105e87aa4168f2",
- "bytes": 138265,
+ "sha256": "376f8154ff07cb8fe1291c87f957a1599c3b3b1ebe4b2c1de60127a73f083da4",
+ "bytes": 147984,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-11-30T22:17:48+00:00"
+ "sellado": "2026-11-30T23:16:00+00:00"
 }
