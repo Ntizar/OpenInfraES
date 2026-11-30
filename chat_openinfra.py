@@ -33,6 +33,7 @@ import gzip
 import os
 import shutil
 import tarfile
+import time
 import re
 import sys
 import unicodedata
