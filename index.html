@@ -103,6 +103,15 @@
   .fila .n { margin-left:auto; font-family:var(--mono); font-size:10.8px; color:var(--tenue);
     font-variant-numeric:tabular-nums; }
   .fila.activa .n { color:var(--cian); }
+  /* La fila entera es el interruptor. Antes el clic en el nombre abría la ficha y para encender
+     había que acertar en el cuadradito de 12 px; la ficha vive ahora en este botón. */
+  .fila .inf { margin-left:6px; width:15px; height:15px; flex:0 0 auto; padding:0;
+    border:1px solid var(--borde); border-radius:50%; background:transparent; color:var(--tenue);
+    font:600 9.5px/1 var(--mono); cursor:pointer; opacity:0;
+    transition:opacity .12s, color .12s, border-color .12s; }
+  .fila:hover .inf, .fila .inf:focus-visible { opacity:1; }
+  .fila .inf:hover, .fila .inf:focus-visible { color:var(--cian); border-color:var(--cian); }
+  @media (hover:none) { .fila .inf { opacity:.7; } }
   @keyframes girar { to { transform: rotate(360deg); } }
   .spin { display:inline-block; width:10px; height:10px; border:1.5px solid var(--borde-fuerte);
     border-top-color:var(--cian); border-radius:50%; animation:girar .7s linear infinite; vertical-align:-1px; }
@@ -1087,7 +1096,7 @@ const mapa = L.map("mapa", {
   /* 0,25 y no 0: con `zoomSnap: 0` el zoom cae en fracciones arbitrarias (6,87), las teselas se
      escalan a un factor que no es potencia de dos y el mapa se ve borroso; a cuartos sigue
      habiendo zoom fino y las teselas quedan nítidas. La rueda redondea a ese mismo paso. */
-  zoomSnap: 0.25, zoomDelta: 0.75, scrollWheelZoom: false,
+  zoomSnap: 0.25, zoomDelta: 0.5, scrollWheelZoom: false,
   zoomAnimation: true, fadeAnimation: false, inertia: true, inertiaDeceleration: 2500,
   renderer: trazos
 }).setView([40.1, -3.7], 6.5);
@@ -1246,7 +1255,7 @@ function activarZoomRueda(map) {
        saltaba medio nivel y con trackpad (deltas de 4-8) casi todos redondeaban a cero, así que
        el zoom parecía muerto a ratos. */
     const ahora = performance.now();
-    if (ahora - ultimoPaso < 70) return;
+    if (ahora - ultimoPaso < 80) return;
     ultimoPaso = ahora;
     const actual = map.getZoom();
     const cursor = gesto && e.clientX === gesto.x && e.clientY === gesto.y
@@ -1257,7 +1266,15 @@ function activarZoomRueda(map) {
        la rueda hacia arriba alejaba y con trackpad parecía que el mapa hacía lo contrario que el dedo. */
     const haciaDentro = delta > 0;
     const base = gesto && (gesto.destino - actual) * delta >= 0 ? gesto.destino : actual;
-    const crudo = base + (haciaDentro ? 1 : -1) * (map.options.zoomDelta || 0.75);
+    /* Medio nivel por muesca (la pinza del trackpad, que llega como ctrl+rueda, va a cuartos).
+       Antes eran 0,75 y sin tope de adelanto: girando rápido durante un segundo la rueda se
+       llevaba el mapa de 7,5 a 18 sin parar en ningún sitio intermedio. */
+    const paso = e.ctrlKey ? 0.25 : 0.5;
+    const crudo = base + (haciaDentro ? 1 : -1) * paso;
+    /* Tope de adelanto: como mucho 1,5 niveles por delante de lo que se ve en pantalla. La
+       animación alcanza y el siguiente giro sigue avanzando: se puede bajar de 7,5 a 9 sin
+       aterrizar en 15. */
+    if (Math.abs(crudo - actual) > 1.5) return;
     const destino = Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(),
       Math.round(crudo * 4) / 4));
     if (!gesto) {
@@ -1882,25 +1899,25 @@ const CAPAS = [
     escala:{ campo:"gasoleo_a", min:1.40, max:2.20, unidad:"€/l" },
     alterna:[{ campo:"gasoleo_a", etiqueta:"Gasóleo A", min:1.40, max:2.20 },
              { campo:"gasolina95", etiqueta:"Gasolina 95", min:1.30, max:2.10 }] },
-  { id:"nap-lineas-metro", grupo:"Transporte", label:"Líneas de Metro Madrid", tipo:"linea", on:false,
+  { id:"nap-lineas-metro", grupo:"Transporte", label:"Líneas de Metro de Madrid", tipo:"linea", on:false,
     color:"#38bdf8", fichero:"datos/nap_lineas_metro-madrid.geojson", peso:2.6, opacidad:.92,
     zoomMin:9, popupTitulo:"linea", colorCampo:"color", etiquetaCampo:"linea" },
-  { id:"nap-lineas-cercanias", grupo:"Transporte", label:"Líneas de Cercanías", tipo:"linea", on:false,
+  { id:"nap-lineas-cercanias", grupo:"Transporte", label:"Líneas de Cercanías Renfe", tipo:"linea", on:false,
     color:"#c084fc", fichero:"datos/nap_lineas_cercanias-renfe.geojson", peso:2.6, opacidad:.92,
     zoomMin:7, popupTitulo:"linea", colorCampo:"color", etiquetaCampo:"linea" },
   { id:"adif-tramos", grupo:"Transporte", label:"Red ferroviaria (Adif)", tipo:"linea", on:false,
     color:"#38bdf8", fichero:"datos/adif_tramos.geojson", peso:2.2, opacidad:.9,
     colorCampo:"color_uso", etiquetaCampo:"uso", popupTitulo:"cod_linea" },
-  { id:"nap-metro", grupo:"Transporte", label:"Metro de Madrid (NAP)", tipo:"punto", on:false,
+  { id:"nap-metro", grupo:"Transporte", label:"Paradas de Metro de Madrid", tipo:"punto", on:false,
     color:"#38bdf8", fichero:"datos/nap_paradas_metro-madrid.geojson", radio:3.4,
     zoomMin:9, popupTitulo:"nombre" },
-  { id:"nap-cercanias", grupo:"Transporte", label:"Cercanías Renfe (NAP)", tipo:"punto", on:false,
+  { id:"nap-cercanias", grupo:"Transporte", label:"Paradas de Cercanías Renfe", tipo:"punto", on:false,
     color:"#c084fc", fichero:"datos/nap_paradas_cercanias-renfe.geojson", radio:3.4,
     zoomMin:8, popupTitulo:"nombre" },
   { id:"nap-ave", grupo:"Transporte", label:"Renfe AVE y largo recorrido (NAP)", tipo:"punto", on:false,
     color:"#f472b6", fichero:"datos/nap_paradas_renfe-ave.geojson", radio:4.2,
     zoomMin:6, popupTitulo:"nombre" },
-  { id:"estaciones-cercanias", grupo:"Tiempo real", label:"Estaciones Cercanías", tipo:"punto", on:false,
+  { id:"estaciones-cercanias", grupo:"Tiempo real", label:"Estaciones de Cercanías (salidas en vivo)", tipo:"punto", on:false,
     color:"#a78bfa", fichero:"datos/estaciones-cercanias.geojson", radio:4.5, zoomMin:8 },
   { id:"gtfsrt", grupo:"Tiempo real", label:"Vehículos en vivo (GTFS-RT)", tipo:"punto", on:false,
     color:"#facc15", fichero:"datos/gtfsrt_vehiculos.geojson", radio:4.6, zoomMin:6,
@@ -2293,7 +2310,8 @@ Object.entries(grupos).forEach(([nombre, lista]) => {
     `<label class="fila" data-fila="${esc(c.id)}"><input type="checkbox" data-capa="${esc(c.id)}" ${c.on ? "checked" : ""}>` +
     `<span class="muestra ${c.tipo === "poligono" ? "pol" : ""}" style="background:${colorSeguro(c.color, "#94a3b8")};` +
     `${c.tipo === "poligono" ? "border-color:" + colorSeguro(c.color, "#94a3b8") : ""}"></span>` +
-    `<span class="txt">${esc(c.label)}</span><span class="n" id="n-${esc(c.id)}"></span></label>`).join("");
+    `<span class="txt">${esc(c.label)}</span><span class="n" id="n-${esc(c.id)}"></span>` +
+    `<button class="inf" data-info="${esc(c.id)}" title="Qué es esta capa" aria-label="Qué es esta capa">i</button></label>`).join("");
   d.querySelector(".chev").addEventListener("click", ev => {
     ev.stopPropagation();                 // que no abra la ficha del grupo
     d.classList.toggle("cerrado");
@@ -2317,14 +2335,19 @@ const btAmb = $("#qc-amb");
 /* Estado que se calcula UNA vez: texto de cada fila y si está a la vista. Así el filtro no toca
    el DOM para leer. Leer `textContent` de 104 filas intercalado con escrituras de `display`
    obliga al navegador a recalcular el layout fila a fila: eso es lo que se nota como tirón. */
+/* El filtro ignoraba las tildes: escribir «cercanias» (como se escribe en el móvil) no
+   encontraba «Paradas de Cercanías Renfe». Se compara sin tildes por los dos lados. */
+const sinTildes = s => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 const TEXTO = new Map(), A_LA_VISTA = new Map(), GRUPOS = [];
 panel.querySelectorAll(".grupo").forEach(g => {
   GRUPOS.push({ nodo: g, filas: [...g.querySelectorAll(".fila")] });
-  g.querySelectorAll(".fila").forEach(f => TEXTO.set(f.dataset.fila, f.textContent.toLowerCase().trim()));
+  g.querySelectorAll(".fila").forEach(f => TEXTO.set(f.dataset.fila, sinTildes(f.querySelector(".txt")?.textContent)));
 });
 
+/* El filtro ignoraba las tildes: escribir «cercanias» (como se escribe en el móvil) no
+   encontraba «Paradas de Cercanías Renfe». Se compara sin tildes por los dos lados. */
 function aplicaAmbito() {
-  const t = (qc && qc.value || "").trim().toLowerCase();
+  const t = sinTildes((qc && qc.value || "").trim());
   const solo = SOLO_AQUI();
   const z = mapa.getZoom();
   const b = solo ? mapa.getBounds() : null;
@@ -2338,8 +2361,10 @@ function aplicaAmbito() {
       const casaTexto = !t || (TEXTO.get(id) || "").includes(t);
       let casaSitio = true;
       // mundo, nacional y sin dato: siempre. Regional: solo si su caja toca la vista y ya
-      // estás lo bastante cerca como para que la capa pinte algo (zoom 8).
-      if (solo && a && a.bbox && a.ambito !== "nacional" && a.ambito !== "mundo") {
+      // estás lo bastante cerca como para que la capa pinte algo (zoom 8). Pero si el usuario
+      // escribe en el buscador, manda el texto: buscar «metro» desde zoom 6 devolvía cero filas
+      // y parecía que la capa no existía.
+      if (!t && solo && a && a.bbox && a.ambito !== "nacional" && a.ambito !== "mundo") {
         const [w, s, e, n] = a.bbox;
         casaSitio = z >= 8 && b.intersects(L.latLngBounds([[s, w], [n, e]]));
       }
@@ -5938,8 +5963,12 @@ document.querySelectorAll("#capas .grupo").forEach(g => {
   const capasGrupo = CAPAS.filter(c => lista.includes(c.id));
   if (titulo) titulo.addEventListener("click", () => abrirInfoGrupo(g.dataset.grupo, capasGrupo));
   g.querySelectorAll(".fila").forEach(fila => {
-    const txt = fila.querySelector(".txt");
-    if (txt) txt.addEventListener("click", ev => { ev.preventDefault(); abrirInfoCapa(fila.dataset.fila); });
+    const boton = fila.querySelector(".inf");
+    if (boton) boton.addEventListener("click", ev => {
+      ev.preventDefault();          // el botón informa; no enciende ni apaga la capa
+      ev.stopPropagation();
+      abrirInfoCapa(fila.dataset.fila);
+    });
   });
 });
 
