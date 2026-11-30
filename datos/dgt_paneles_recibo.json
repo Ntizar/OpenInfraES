@@ -4,25 +4,29 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 562,
+ "features": 668,
  "paneles_localizados": 2539,
- "descargado": "2026-11-30T04:20:42",
+ "descargado": "2026-11-30T05:19:01",
  "mensajes_top": [
   {
+   "texto": "PRECAUCION BANCOS DE NIEBLA",
+   "paneles": 122
+  },
+  {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
-   "paneles": 87
+   "paneles": 80
   },
   {
    "texto": "@H @F",
-   "paneles": 84
+   "paneles": 79
   },
   {
-   "texto": "PRECAUCION BANCOS DE NIEBLA",
-   "paneles": 70
+   "texto": "CONTROL MOVIL DE VELOCIDAD",
+   "paneles": 35
   },
   {
    "texto": "CON NIEBLA MODERE VELOCIDAD",
-   "paneles": 27
+   "paneles": 33
   },
   {
    "texto": "CON NIEBLA MODERE LA VELOCIDAD · CON NEBOA MODERE A VELOCIDADE",
@@ -30,7 +34,7 @@
   },
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR · VELOCITAT CONTROLADA PER RADAR",
-   "paneles": 9
+   "paneles": 11
   },
   {
    "texto": "CONTROL DE VELOCIDAD POR RADAR · CONTROL DE VELOCIDADE POR RADAR",
@@ -43,14 +47,10 @@
   {
    "texto": "4 EJES O MAS",
    "paneles": 6
-  },
-  {
-   "texto": "CARRIL BUS-VAO CERRADO",
-   "paneles": 6
   }
  ],
- "sha256": "c04c47355738e1623aeb27e3565eb4ebfb40459c64f2c089b390ebf32a7b6355",
- "bytes": 119856,
+ "sha256": "42ade51b89e69c16c3be2bb81b4782f2c7198d795c73462fc7fc5e71aa907859",
+ "bytes": 143027,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-11-30T04:22:17+00:00"
+ "sellado": "2026-11-30T05:19:05+00:00"
 }
