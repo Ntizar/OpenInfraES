@@ -885,6 +885,16 @@ def rutas_tp(o, d, hora=None, dia=None, tope=3):
     Devuelve [] si el motor no está o no hay combinación. Nunca inventa: si no hay,
     se dice que no hay.
     """
+    # Caché de planes: en la máquina de producción un plan tarda 18 s y «dibújame las opciones»,
+    # «y si salgo a las 20:00» o repetir la misma pregunta lo volvían a calcular entero. Cinco
+    # minutos de vigencia y la clave lleva la hora redondeada: dentro de ese tramo el plan es el mismo.
+    global _PLANES
+    _h, _ = _hora_ahora()
+    clave_p = (round(o["lat"], 4), round(o["lon"], 4), round(d["lat"], 4), round(d["lon"], 4),
+               hora or (_h // 5 * 5), dia)
+    guardado = _PLANES.get(clave_p)
+    if guardado and time.time() - guardado[0] < 300:
+        return [dict(x) for x in guardado[1]]
     p = planificador_tp()
     if not p:
         return []
@@ -927,6 +937,10 @@ def rutas_tp(o, d, hora=None, dia=None, tope=3):
             "llega": _hhmm(r["llega"]), "min": round(r["total"]),
             "caminata": round(r["caminata"]),
         })
+    _PLANES[clave_p] = (time.time(), [dict(x) for x in out])
+    if len(_PLANES) > 300:
+        for k in list(_PLANES)[:100]:
+            _PLANES.pop(k, None)
     return out
 
 
@@ -938,6 +952,7 @@ _COMPLETO_CACHE = os.environ.get("OPENINFRAES_GTFS_COMPLETO",
                                  os.path.expanduser("~/.cache/openinfraes-gtfs-completo"))
 _RELEASE = os.environ.get("OPENINFRAES_GTFS_RELEASE",
                           "https://github.com/Ntizar/gtfs-espana/releases/download/gtfs-completo/red_{}.tar.gz")
+_PLANES = {}
 _SALIDAS = {}
 _SALIDAS_MOTIVO = {}   # (cid, sid, fecha) -> por qué no hay salidas (vacío = sí las hay)
 _META_RED = {}

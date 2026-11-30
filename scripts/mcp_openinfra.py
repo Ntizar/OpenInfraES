@@ -2750,7 +2750,9 @@ def t_transporte_ruta(args: dict) -> dict:
             "principal": i == 0,
         })
     texto = (f"{o['nombre']} → {d['nombre']}. " + ". ".join(partes)
-             + f". A pie son {andando} min ({km:.1f} km) y en bici {bici} min.")
+             + f". A pie son {andando} min ({km:.1f} km) y en bici {bici} min, estimados sobre la "
+               "distancia en línea recta y SIN dibujar: en el mapa solo van las opciones de "
+               "transporte público.")
     return responder("es.transporte.ruta", texto,
                      {"verbo": "ruta", "acciones": acciones,
                       "origen": o["nombre"], "destino": d["nombre"],
