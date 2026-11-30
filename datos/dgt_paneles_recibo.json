@@ -4,9 +4,9 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 643,
+ "features": 651,
  "paneles_localizados": 2539,
- "descargado": "2026-11-30T22:07:12",
+ "descargado": "2026-11-30T22:17:43",
  "mensajes_top": [
   {
    "texto": "@H @F",
@@ -26,11 +26,7 @@
   },
   {
    "texto": "MAQUINAS EN TRATAMIENTO INVERNAL",
-   "paneles": 21
-  },
-  {
-   "texto": "ENTRADA PROHIBIDA · CARRIL CERRADO",
-   "paneles": 9
+   "paneles": 37
   },
   {
    "texto": "CONTROL DE VELOCIDAD POR RADAR · CONTROL DE VELOCIDADE POR RADAR",
@@ -47,10 +43,14 @@
   {
    "texto": "4 EJES O MAS",
    "paneles": 6
+  },
+  {
+   "texto": "ENTRADA PROHIBIDA · CARRIL CERRADO",
+   "paneles": 6
   }
  ],
- "sha256": "ca78dff1ba2dfceeab6910191cda665b3f98322ad0b9879cd60572096e19f3cf",
- "bytes": 136850,
+ "sha256": "662ecf780509eb485728ee2c87ffe56c903805c7b3ff12faca105e87aa4168f2",
+ "bytes": 138265,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-11-30T22:07:16+00:00"
+ "sellado": "2026-11-30T22:17:48+00:00"
 }
