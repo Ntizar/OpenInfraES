@@ -999,11 +999,24 @@ def _dir_indices():
     Misma regla que planifica._indices(): en producción el repo trae indices.tar.gz y se
     descomprime en ~/.cache/openinfraes-gtfs la primera vez.
     """
-    if os.path.isdir(os.path.join(_GTFS_DIR, "paradas")):
-        return _GTFS_DIR
-    alt = os.environ.get("OPENINFRAES_GTFS",
-                         os.path.join(os.path.expanduser("~"), ".cache", "openinfraes-gtfs"))
-    return alt if os.path.isdir(os.path.join(alt, "paradas")) else _GTFS_DIR
+    # Manda el planificador: él descomprime indices.tar.gz en DATOS/gtfs y sabe dónde quedó.
+    # Antes había dos respuestas distintas para «dónde están los índices» y en el contenedor
+    # una apuntaba a /app/tp, donde no había paradas/1066.json.
+    try:
+        if _GTFS_DIR not in sys.path:
+            sys.path.insert(0, _GTFS_DIR)
+        import planifica
+        if os.path.isdir(os.path.join(planifica.AQUI, "paradas")):
+            return planifica.AQUI
+    except Exception:
+        pass
+    for c in (os.path.join(os.environ.get("DATOS") or "/nonexistent", "gtfs"),
+              _GTFS_DIR,
+              os.environ.get("OPENINFRAES_GTFS")
+              or os.path.join(os.path.expanduser("~"), ".cache", "openinfraes-gtfs")):
+        if c and os.path.isdir(os.path.join(c, "paradas")):
+            return c
+    return _GTFS_DIR
 
 
 def _poda_cache(tope_mb=700):

@@ -34,16 +34,30 @@ def _indices():
                or os.path.join(os.environ.get("DATOS") or os.path.expanduser("~/.cache"),
                                "gtfs"))
     listo = os.path.join(destino, ".listo")
-    if not os.path.exists(listo):
+    # El marcador guarda la firma del tar (mtime:tamaño). Antes solo guardaba «ok», así que un
+    # contenedor con /data persistente se quedaba con los índices viejos para siempre: había
+    # redes en el tar nuevo que no existían en disco y el chat decía «no hay horarios».
+    tar = os.path.join(AQUI, "indices.tar.gz")
+    try:
+        firma = f"{os.path.getmtime(tar):.0f}:{os.path.getsize(tar)}"
+    except OSError:
+        firma = "sin-tar"
+    al_dia = False
+    if os.path.exists(listo):
+        try:
+            al_dia = open(listo, encoding="utf-8").read().strip() == firma
+        except OSError:
+            al_dia = False
+    if not al_dia:
         os.makedirs(destino, exist_ok=True)
         # cerrojo por fichero: el que llegue segundo espera y no vuelve a extraer
         cerrojo = os.path.join(destino, ".lock")
         try:
             fd = os.open(cerrojo, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
             os.close(fd)
-            with tarfile.open(os.path.join(AQUI, "indices.tar.gz"), "r:gz") as t:
+            with tarfile.open(tar, "r:gz") as t:
                 t.extractall(destino)
-            open(listo, "w").write("ok")
+            open(listo, "w").write(firma)
         except FileExistsError:
             import time as _t
             for _ in range(600):
