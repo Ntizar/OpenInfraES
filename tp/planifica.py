@@ -23,8 +23,9 @@ def _indices():
     Si están al lado del módulo, se usan. Si no (producción sirve solo el repo), se
     descomprime indices.tar.gz en ~/.cache/openinfraes-gtfs una vez y se tira de ahí.
     """
-    if os.path.isdir(os.path.join(AQUI, "paradas")):
-        return AQUI
+    # Siempre el destino gestionado (DATOS/gtfs), nunca una carpeta paradas/ suelta al lado del
+    # módulo: el contenedor arrastraba un /app/tp/paradas de una extracción vieja y, como existía,
+    # se usaba en vez del tar actual. Había redes sin índice y el chat decía «no hay horarios».
     import tarfile
     # En el contenedor esto tiene que caer en /data, que es lo único que sobrevive a un
     # despliegue. En ~/.cache se descomprimía en cada arranque y, si dos peticiones llegaban
@@ -37,7 +38,7 @@ def _indices():
     # El marcador guarda la firma del tar (mtime:tamaño). Antes solo guardaba «ok», así que un
     # contenedor con /data persistente se quedaba con los índices viejos para siempre: había
     # redes en el tar nuevo que no existían en disco y el chat decía «no hay horarios».
-    tar = os.path.join(AQUI, "indices.tar.gz")
+    tar = os.path.join(os.path.dirname(os.path.abspath(__file__)), "indices.tar.gz")
     try:
         firma = f"{os.path.getmtime(tar):.0f}:{os.path.getsize(tar)}"
     except OSError:
