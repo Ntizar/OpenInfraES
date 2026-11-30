@@ -171,11 +171,11 @@ def pensar(pregunta: str, historial: list, lat: float | None = None,
         # Sin esto, «paradas de metro cerca» no tenía de dónde tirar: el navegador manda la
         # posición, pero el modelo no la veía y pedía la ubicación al usuario.
         contexto = (f"Ubicación del usuario ahora mismo: lat {lat:.5f}, lon {lon:.5f}. "
-                    "Cuando pregunte por lo que hay cerca, «aquí» o «a mi alrededor», usa esas "
-                    "coordenadas con es.visor.cerca. No se las pidas.")
+                    "Cuando pregunte por lo que hay cerca, «aquí», «a mi alrededor» o «cómo llego», "
+                    "usa esas coordenadas con es.visor.cerca o es.transporte.ruta. No se las pidas.")
     try:
         with _LOCK:
-            d = mod.responder(mensajes, contexto=contexto)
+            d = mod.responder(mensajes, contexto=contexto, lat=lat, lon=lon)
     except Exception:
         return None
     texto = (d.get("answer") or "").strip()
@@ -608,6 +608,10 @@ def precalienta_transporte():
             redes = ia.precalienta_redes(12)
             print(f"redes precargadas: {len(redes)} en {time.time() - t0:.1f}s · "
                   f"{', '.join(f'{c}:{s}s' for c, s in redes[:6])}", flush=True)
+            # Los 165.000 nombres de parada se normalizan una vez: si no, la primera pregunta de
+            # «cómo llego a…» paga 2-4 s de índice antes de planificar nada.
+            nombres = ia._nombres_tp()
+            print(f"nombres de parada listos: {len(nombres)} en {time.time() - t0:.1f}s", flush=True)
         else:
             print(f"motor de transporte no disponible: {ia._TP.get('error')}", flush=True)
     except Exception as e:

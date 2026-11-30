@@ -279,7 +279,24 @@ def _es_saludo(texto: str) -> bool:
     return bool(_SALUDOS.match(texto or "")) and len(texto or "") < 90
 
 
-def responder(mensajes_usuario: list, contexto: str = "") -> dict:
+_CON_LAT: set[str] = set()
+
+
+def _herramientas_con_lat() -> set[str]:
+    """Nombres de herramienta cuyo esquema acepta lat/lon (se calcula una vez)."""
+    global _CON_LAT
+    if _CON_LAT:
+        return _CON_LAT
+    for t in HERRAMIENTAS_API:
+        f = t.get("function") or {}
+        props = (f.get("parameters") or {}).get("properties") or {}
+        if "lat" in props and "lon" in props:
+            _CON_LAT.add(f.get("name") or "")
+    return _CON_LAT
+
+
+def responder(mensajes_usuario: list, contexto: str = "",
+              lat: float | None = None, lon: float | None = None) -> dict:
     t0 = time.time()
     # El contexto va pegado al sistema y NO al hilo: la ubicación de ahora mismo no debe quedar
     # en el historial de la conversación para siempre.
@@ -335,6 +352,13 @@ def responder(mensajes_usuario: list, contexto: str = "") -> dict:
                 args = json.loads(fn.get("arguments") or "{}")
             except json.JSONDecodeError:
                 args = {}
+            # La ubicación que llegó con la pregunta se pone AQUÍ, no se delega en que el modelo se
+            # acuerde de copiarla en cada llamada. «Dibújame las opciones» fallaba justo por eso:
+            # llamaba a la herramienta sin lat/lon y contestaba «dime desde dónde sales».
+            if (lat is not None and lon is not None
+                    and fn.get("name") in _herramientas_con_lat()):
+                args.setdefault("lat", lat)
+                args.setdefault("lon", lon)
             res, ms, real = ejecutar_herramienta(fn.get("name"), args)
             citados += (res.get("meta") or {}).get("citedIds") or []
             avisos += (res.get("meta") or {}).get("aviso") or []
