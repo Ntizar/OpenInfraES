@@ -89,6 +89,16 @@ def _baja_error():
         return ""
 
 
+def _salidas_motivo():
+    """Por qué la última consulta de salidas no devolvió nada (red sin stop_times, sin viajes hoy…)."""
+    try:
+        ia = sys.modules.get("chat_openinfra")
+        m = getattr(ia, "_SALIDAS_MOTIVO", {}) or {}
+        return [f"{k[0]}/{k[1]}: {v}" for k, v in list(m.items())[-4:]]
+    except Exception:
+        return []
+
+
 def cerebro():
     """Carga perezosa de chat_web. Si falta o falla, se devuelve None y manda la regla."""
     if _CEREBRO["mod"] is not None or _CEREBRO["fallo"]:
@@ -528,6 +538,7 @@ class Handler(BaseHTTPRequestHandler):
                 # fuera del contenedor es indistinguible de «no se pudo bajar la red».
                 "redes_gtfs": _redes_gtfs(),
                 "baja_error": _baja_error(),
+                "salidas_motivo": _salidas_motivo(),
                 "indices": sorted(os.listdir(DATOS)) if os.path.isdir(DATOS) else [],
             })
         if ruta == "/api/horarios":
