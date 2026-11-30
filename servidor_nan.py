@@ -63,6 +63,7 @@ def clave_nan():
 _CEREBRO = {"mod": None, "fallo": False}
 _CACHE: dict[str, dict] = {}
 _CACHE_MAX = 200
+_CACHE_TTL = 120          # segundos; el dato de «ahora» no se sirve dos horas después
 # Una pregunta con herramientas puede leer una capa de 12.000 objetos y quedarse 25 s. Dos a la
 # vez en la VM (3,9 GB sin swap) es una invitación al OOM: el modelo va de uno en uno.
 _LOCK = threading.Lock()
@@ -157,8 +158,11 @@ def pensar(pregunta: str, historial: list, lat: float | None = None,
         clave += " | " + re.sub(r"\s+", " ", str(historial[-1].get("content", ""))[:80].lower())
     if lat is not None and lon is not None:
         clave += f" | @{lat:.3f},{lon:.3f}"
-    if clave in _CACHE:
-        return dict(_CACHE[clave])
+    # Con TTL: sin él, «¿cuánto cuesta la luz ahora?» contestaba con el precio de hace horas y las
+    # salidas de metro de la mañana. Dos minutos de gracia bastan para las repeticiones de verdad.
+    guardado = _CACHE.get(clave)
+    if guardado and time.time() - guardado.get("_t", 0) < _CACHE_TTL:
+        return dict(guardado)
     mensajes = [{"role": m["role"], "content": m["content"]} for m in historial][-6:]
     mensajes.append({"role": "user", "content": pregunta})
     contexto = ""
@@ -181,6 +185,7 @@ def pensar(pregunta: str, historial: list, lat: float | None = None,
          "avisos": d.get("avisos") or [], "uso": d.get("uso") or {}}
     if len(_CACHE) >= _CACHE_MAX:
         _CACHE.pop(next(iter(_CACHE)))
+    r["_t"] = time.time()
     _CACHE[clave] = r
     return r
 

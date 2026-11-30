@@ -93,7 +93,13 @@ Reglas, sin excepciones:
 16. Horarios: NO digas que no hay. es.transporte.cerca devuelve las paradas de metro, tren y bus
     alrededor del usuario con sus líneas, su franja de servicio y, cuando la red lo publica, las
     próximas salidas reales. Si esa herramienta no trae salidas minuto a minuto, di lo que sí trae
-    (líneas y franja) y de dónde sacar el minuto exacto. Nunca inventes andenes ni tiempos."""
+    (líneas y franja) y de dónde sacar el minuto exacto. Nunca inventes andenes ni tiempos.
+17. Si la nota de ubicación NO viene y la pregunta es de «cerca»/«aquí», no inventes una posición ni
+    des una parada al azar: pide el permiso en una frase («activa la ubicación con el botón 📍 o
+    dime un sitio, por ejemplo "metro cerca de Sol"») y, si el usuario ya nombró un sitio en la
+    pregunta, resuélvelo por nombre con es.capa.cerca sin pedir nada.
+18. Respuestas cortas: 2-4 frases en móvil. Primero la cifra o la parada, luego el resto. Nada de
+    listas largas si con tres líneas se entiende."""
 
 
 # --------------------------------------------------------------------------
@@ -247,6 +253,20 @@ _SALUDOS = re.compile(r"^\s*(hola|buenas|hey|qué tal|que tal|gracias|adiós|adi
                       r"para qué sirve|para que sirve|qué capas hay|que capas hay)\b", re.I)
 
 
+def limpia_respuesta(texto: str) -> str:
+    """Quita el andamiaje de herramientas que algunos modelos escupen como texto.
+
+    Medido con glm5.3-flash: una respuesta acabó siendo literalmente
+    `<tool_call>es_capa_consulta<arg_key>campos</arg_key>...` en vez de una frase. Al usuario no
+    se le enseña eso: se recorta y, si queda vacío, manda el resumen de la herramienta.
+    """
+    t = texto or ""
+    t = re.sub(r"<tool_call\b.*?</tool_call>", "", t, flags=re.S | re.I)
+    t = re.sub(r"<tool_call\b.*?$", "", t, flags=re.S | re.I)
+    t = re.sub(r"</?(tool_call|arg_key|arg_value|function_calls?|invoke)\b[^>]*>", "", t, flags=re.I)
+    return t.strip()
+
+
 def _es_saludo(texto: str) -> bool:
     """Para un «hola» no se fuerza ninguna herramienta: no hay dato que buscar."""
     return bool(_SALUDOS.match(texto or "")) and len(texto or "") < 90
@@ -328,6 +348,10 @@ def responder(mensajes_usuario: list, contexto: str = "") -> dict:
                            "en el número de pasos permitido. Reformula la pregunta concretando "
                            "el municipio, la demarcación o la tecnología.")
 
+    respuesta_texto = limpia_respuesta(respuesta_texto)
+    if len(respuesta_texto) < 12 and trazas and not trazas[-1].get("error"):
+        # Lo último honesto que se sabe: el texto que ya traía la herramienta.
+        respuesta_texto = trazas[-1]["resumen"]
     return {
         "answer": respuesta_texto or "No he obtenido respuesta del modelo.",
         "traza": trazas,
