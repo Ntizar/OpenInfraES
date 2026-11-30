@@ -983,13 +983,13 @@
    "licencia": "abierta con atribución",
    "actualizado": "2026-11-23",
    "descargado": "2026-11-30",
-   "features": 111,
+   "features": 112,
    "url": "https://www.seismicportal.eu/fdsnws/event/1/query",
    "metodo": "FDSN query con bbox de Espana",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 36596
+   "bytes": 36909
   },
   "paradas-autobus": {
    "capa": "paradas-autobus",
@@ -1048,7 +1048,7 @@
    "fuente": "NASA FIRMS",
    "editor": "NASA LANCE / EOSDIS",
    "licencia": "Datos abiertos NASA (FIRMS/LANCE) · atribución «NASA FIRMS»",
-   "actualizado": "2026-11-30T19:42:44Z",
+   "actualizado": "2026-11-30T21:11:38Z",
    "descargado": "2026-11-30",
    "features": 27,
    "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/",
@@ -1074,7 +1074,7 @@
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "Fichero descargado del organismo",
-   "bytes": 174608
+   "bytes": 174073
   },
   "peajes": {
    "capa": "peajes",
@@ -1438,13 +1438,13 @@
    "licencia": "reutilización con atribución",
    "actualizado": null,
    "descargado": "2026-11-30",
-   "features": 607,
+   "features": 606,
    "url": "https://nap.dgt.es",
    "metodo": "DATEX II v3 (XML) del NAP de Tráfico · Paneles DGT DATEX2 v3.7",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 128947
+   "bytes": 128765
   },
   "dgt-incidencias": {
    "capa": "dgt-incidencias",
@@ -1454,13 +1454,13 @@
    "licencia": "reutilización con atribución",
    "actualizado": null,
    "descargado": "2026-11-30",
-   "features": 877,
+   "features": 866,
    "url": "https://nap.dgt.es",
    "metodo": "DATEX II v3 (XML) del NAP de Tráfico · Incidencias DGT DATEX2 v3.7",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 378619
+   "bytes": 374629
   },
   "dgt-electrolineras": {
    "capa": "dgt-electrolineras",
@@ -1484,15 +1484,15 @@
    "fuente": "Operadores (Renfe)",
    "editor": "GTFS-Realtime",
    "licencia": "condiciones del editor",
-   "actualizado": "2026-11-30T19:42:44",
-   "descargado": "2026-11-30T19:42:45",
-   "features": 418,
+   "actualizado": "2026-11-30T21:11:25",
+   "descargado": "2026-11-30T21:11:39",
+   "features": 302,
    "url": "https://gtfsrt.renfe.com/vehicle_positions.pb",
    "metodo": "protobuf GTFS-RT, refresco continuo",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 119289
+   "bytes": 86288
   },
   "aemet-zonas": {
    "capa": "aemet-zonas",
@@ -1501,7 +1501,7 @@
    "editor": "AEMET · Meteoalerta",
    "licencia": "© AEMET, citar como autora",
    "actualizado": "20261130",
-   "descargado": "2026-11-30T21:15:48",
+   "descargado": "2026-11-30T21:18:27",
    "features": 21,
    "url": "https://www.aemet.es/es/eltiempo/prediccion/avisos",
    "metodo": "tar.gz de GeoJSON de la pagina de avisos (sin clave)",
@@ -1533,7 +1533,7 @@
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
    "actualizado": "2026-11-30T22:15",
-   "descargado": "2026-11-30T21:15:53Z",
+   "descargado": "2026-11-30T21:18:35Z",
    "features": 52,
    "url": "https://open-meteo.com/",
    "metodo": "modelo ICON/GFS por provincia sobre el shape de nuts3_es.geojson (consulta en el centroide, pintado en el poligono), paso 15 min",
@@ -1549,7 +1549,7 @@
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
    "actualizado": "2026-11-30T22:15",
-   "descargado": "2026-11-30T21:15:53Z",
+   "descargado": "2026-11-30T21:18:35Z",
    "features": 52,
    "url": "https://open-meteo.com/",
    "metodo": "interpolacion IDW vectorial sobre rejilla propia, barbas de 2 vertices; rejilla aparte para Canarias",
@@ -1888,7 +1888,7 @@
    "editor": "Open-Meteo",
    "licencia": "CC BY 4.0",
    "actualizado": "2026-11-30T22:15",
-   "descargado": "2026-11-30T21:15:53Z",
+   "descargado": "2026-11-30T21:18:35Z",
    "features": 52,
    "fecha_dato": null,
    "url": "https://open-meteo.com/",
@@ -1904,7 +1904,7 @@
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
    "actualizado": "2026-11-30T22:15",
-   "descargado": "2026-11-30T21:15:53Z",
+   "descargado": "2026-11-30T21:18:35Z",
    "features": 52,
    "fecha_dato": null,
    "url": "https://open-meteo.com/",

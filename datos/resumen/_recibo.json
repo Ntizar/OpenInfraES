@@ -1,6 +1,6 @@
 {
  "paso": 0.05,
- "generado": "2026-11-30T21:15:54Z",
+ "generado": "2026-11-30T21:18:35Z",
  "capas": {
   "residuos": {
    "total": 14,
@@ -33,19 +33,19 @@
    "bytes": 391
   },
   "dgt-paneles": {
-   "total": 607,
+   "total": 606,
    "celdas": 385,
    "bytes": 5830
   },
   "dgt-incidencias": {
-   "total": 877,
-   "celdas": 561,
-   "bytes": 8428
+   "total": 866,
+   "celdas": 550,
+   "bytes": 8266
   },
   "sismos": {
-   "total": 111,
-   "celdas": 92,
-   "bytes": 1432
+   "total": 112,
+   "celdas": 93,
+   "bytes": 1448
   },
   "sanidad-ign": {
    "total": 3531,

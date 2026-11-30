@@ -1,5 +1,5 @@
 {
- "generado": "2026-11-30T21:15:53Z",
+ "generado": "2026-11-30T21:18:35Z",
  "nota": "Agregados calculados de los GeoJSON de datos/. No se edita a mano.",
  "agua": {
   "capacidad_hm3": 56486,
@@ -10,18 +10,18 @@
   "fuente": "MITECO · Boletín Hidrológico"
  },
  "sismos": {
-  "n": 111,
+  "n": 112,
   "max": 3.6,
   "dias": 7,
   "fuente": "EMSC-CSEM (seismicportal.eu)"
  },
  "trafico": {
-  "incidencias": 877,
-  "activas": 877,
+  "incidencias": 866,
+  "activas": 866,
   "fuente": "DGT · NAP de Tráfico (DATEX II)"
  },
  "trenes": {
-  "vehiculos": 418,
+  "vehiculos": 302,
   "operadores": [
    "Renfe"
   ],
@@ -64,5 +64,5 @@
   "agregado_plantas_tecnologia.csv": "a93f148e9c115591fc770e26a6e37ce0cca1126ce9e7ce316928e319bc666382"
  },
  "huellas_bytes": 4874,
- "sellado": "2026-11-30T21:15:54+00:00"
+ "sellado": "2026-11-30T21:18:36+00:00"
 }
