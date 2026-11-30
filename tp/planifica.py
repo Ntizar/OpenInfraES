@@ -390,9 +390,11 @@ class Planificador:
         """El snapshot de vuelos vive en el repo (datos/vuelos/aena.json). En producción el cwd
         cambia, así que se prueban las tres rutas posibles y, si no está, el plan sigue sin vuelos
         en vez de romperse."""
+        # OJO: `AQUI` no es la carpeta del módulo, es la de los índices (se reasigna al importar).
+        modulo = os.path.dirname(os.path.abspath(__file__))
         candidatos = [os.path.join(os.environ.get("DATOS") or "", "vuelos", "aena.json"),
-                      os.path.join(os.path.dirname(AQUI), "datos", "vuelos", "aena.json"),
-                      os.path.join(AQUI, "datos", "vuelos", "aena.json")]
+                      os.path.join(os.path.dirname(modulo), "datos", "vuelos", "aena.json"),
+                      os.path.join(modulo, "datos", "vuelos", "aena.json")]
         for f in candidatos:
             try:
                 with open(f, encoding="utf-8") as fh:
