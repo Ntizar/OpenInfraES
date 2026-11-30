@@ -4,33 +4,25 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 631,
+ "features": 607,
  "paneles_localizados": 2539,
- "descargado": "2026-11-30T20:16:50",
+ "descargado": "2026-11-30T21:15:50",
  "mensajes_top": [
   {
-   "texto": "VELOCIDAD CONTROLADA POR RADAR",
-   "paneles": 84
+   "texto": "@H @F",
+   "paneles": 82
   },
   {
-   "texto": "@H @F",
-   "paneles": 84
+   "texto": "VELOCIDAD CONTROLADA POR RADAR",
+   "paneles": 81
   },
   {
    "texto": "CON NIEBLA MODERE VELOCIDAD",
-   "paneles": 59
+   "paneles": 75
   },
   {
    "texto": "PRECAUCION BANCOS DE NIEBLA",
-   "paneles": 27
-  },
-  {
-   "texto": "CONTROL MOVIL DE VELOCIDAD · CONTROL MOBIL DE VELOCIDADE",
-   "paneles": 27
-  },
-  {
-   "texto": "CONTROL MOVIL DE VELOCIDAD",
-   "paneles": 21
+   "paneles": 39
   },
   {
    "texto": "ENTRADA PROHIBIDA · CARRIL CERRADO",
@@ -38,7 +30,7 @@
   },
   {
    "texto": "CONTROL DE VELOCIDAD POR RADAR · CONTROL DE VELOCIDADE POR RADAR",
-   "paneles": 8
+   "paneles": 7
   },
   {
    "texto": "EN N-232 4 EJES O MAS",
@@ -47,10 +39,18 @@
   {
    "texto": "4 EJES O MAS",
    "paneles": 6
+  },
+  {
+   "texto": "CARRIL IZQUIERDO BUS-VAO · CARRIL ESQUERRE BUS-VAO",
+   "paneles": 6
+  },
+  {
+   "texto": "CONTROL MOVIL DE VELOCIDAD",
+   "paneles": 6
   }
  ],
- "sha256": "16129b6c0d0693eef21db1bec6cc84ef578bdb3df3867a7405096c1e95f2facd",
- "bytes": 134998,
+ "sha256": "459c428f57a38c0f6e8d2f06fa39b08bde361e5255ed92c8ec6723e49e06f3aa",
+ "bytes": 128947,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-11-30T20:16:55+00:00"
+ "sellado": "2026-11-30T21:15:54+00:00"
 }
