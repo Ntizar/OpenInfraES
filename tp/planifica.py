@@ -146,6 +146,10 @@ class Red:
                     firma_vieja, datos = pickle.load(f)
                 if firma_vieja == firma:
                     self.__dict__.update(datos)
+                    # las cachés internas NO se guardan (se llenan solas) pero tienen que existir
+                    self._cache_dist = {}
+                    self._largo = {}
+                    self._lineas = {}
                     return
             except Exception:
                 pass
@@ -161,6 +165,7 @@ class Red:
                 self.pos[v[0]] = {st: i for i, st in enumerate(v[2])}
         self._cache_dist = {}
         self._largo = {}
+        self._lineas = {}
         try:
             import pickle
             os.makedirs(os.path.dirname(copia), exist_ok=True)
@@ -174,6 +179,12 @@ class Red:
 
     def lineas_de(self, sid, dia=None):
         """Líneas que paran en `sid` con servicio ese día. `dia` = 0 lunes … 6 domingo."""
+        # Se llamaba 40.000 veces por plan y cada vez formateaba las horas de todas sus líneas
+        # (596.000 `hmm` por consulta). El resultado solo depende de la parada y del día.
+        clave_l = (sid, dia)
+        hecho = self._lineas.get(clave_l)
+        if hecho is not None:
+            return hecho
         perfil = perfil_de_dia(dia)
         out = {}
         for L in self.hor.get(sid, []):
@@ -183,6 +194,8 @@ class Red:
             per = perfiles[perfil]
             if per:
                 out[L[0]] = (L[1], per[0], hmm(per[1]), hmm(per[2]), per[3])
+        if len(self._lineas) < 200000:
+            self._lineas[clave_l] = out
         return out
 
     def largo(self, sh):
@@ -256,6 +269,8 @@ class Planificador:
                 self.celda[(int(lat / 0.003), int(lon / 0.003))].append((nodo, nom, lat, lon))
         self.aeropuertos = [(la, lo) for nodo, _, la, lo in self.idx if nodo[0] == AEREO]
         self.cache = {}
+        self._vec = {}          # nodo -> [(m, vecino, nombre)] de transbordo andando
+        self._celdas_aer = None
 
     def red(self, cid):
         if cid not in self.cache:
@@ -279,19 +294,40 @@ class Planificador:
         out.sort()
         return out
 
+    def _celdas_aeropuerto(self):
+        """Celdas de la rejilla a menos de 3 km de un aeropuerto, calculadas una vez.
+
+        Antes se recorrían los aeropuertos para CADA parada del plan: 4,4 millones de haversines
+        por consulta solo para decidir si el radio de transbordo era 200 m o 2,5 km.
+        """
+        if self._celdas_aer is None:
+            s = set()
+            for la, lo in self.aeropuertos:
+                cy, cx = int(la / 0.003), int(lo / 0.003)
+                r = 11  # 3 km / 300 m por celda, con margen
+                for dy in range(-r, r + 1):
+                    for dx in range(-r, r + 1):
+                        s.add((cy + dy, cx + dx))
+            self._celdas_aer = s
+        return self._celdas_aer
+
     def vecinos_pie(self, nodo, lat, lon):
         """Transbordo andando. Los aeropuertos del feed aereo quedan lejos de la parada de
         bus, asi que para ellos el radio es de 1,2 km; en ciudad sigue siendo 200 m."""
+        hecho = self._vec.get(nodo)
+        if hecho is not None:
+            return hecho
         aereo = nodo[0] == AEREO
-        # si hay un aeropuerto a menos de 3 km, el radio crece para poder enlazar con el
-        cerca_de_aeropuerto = aereo or any(
-            hav(lat, lon, a, b) < 3000 for a, b in self.aeropuertos)
+        celda = (int(lat / 0.003), int(lon / 0.003))
+        cerca_de_aeropuerto = aereo or (celda in self._celdas_aeropuerto())
         out = []
         for d, n, nom, la, lo in self.cerca(lat, lon, 2500 if cerca_de_aeropuerto else PIE_M):
             if n == nodo:
                 continue
             if aereo or n[0] == AEREO or d <= PIE_M:
                 out.append((d, n, nom))
+        if len(self._vec) < 400000:
+            self._vec[nodo] = out
         return out
 
     def tramo_geom(self, cid, sh, i, j):

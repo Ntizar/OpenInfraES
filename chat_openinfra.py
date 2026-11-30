@@ -1462,6 +1462,9 @@ def lugar_tp(texto, lat=None, lon=None):
         else:
             continue
         d = _dist_km(lat, lon, la, lo) if (lat is not None and lon is not None) else 0.0
+        # «Aeropuerto» devolvía la terminal de carga: penaliza lo que no lleva pasajeros.
+        if any(pal in n for pal in ("carga", "mercanc", "logistic", "deposito")):
+            nota += 2
         cands.append((nota, d, nodo, nom, la, lo))
     if not cands:
         return None
