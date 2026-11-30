@@ -1,0 +1,33 @@
+{
+ "capa": "estaciones-autobus",
+ "titulo": "Estaciones de autobús (NAP)",
+ "fuente": "NAP · MITMA (GTFS de las redes con estación declarada)",
+ "editor": "Ministerio de Transportes y Movilidad Sostenible",
+ "licencia": "Datos abiertos del NAP (MITMA)",
+ "url": "https://nap.transportes.gob.es/",
+ "estaciones": 213,
+ "con_nombre": 169,
+ "municipios_con_estacion": 165,
+ "santander": 1,
+ "top_municipios": {
+  "Torrelavega": 6,
+  "Sevilla": 5,
+  "Palma": 4,
+  "Irun": 4,
+  "Madrid": 3,
+  "": 3,
+  "Almería": 3,
+  "Villanueva de la Fuente": 3
+ },
+ "operadores": {
+  "": 189,
+  "ETS-RFV": 3,
+  "TRAVELSA": 2,
+  "avanza": 2,
+  "TUSSAM": 2,
+  "Alsa": 1,
+  "ALSA": 1,
+  "Soto y Alonso": 1
+ },
+ "fecha": "2026-11-30T18:00:00Z"
+}

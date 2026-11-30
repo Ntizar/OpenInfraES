@@ -92,12 +92,26 @@ def capa(capa_id: str) -> dict:
     return c[capa_id]
 
 
+# Flujos que no son una capa del catálogo pero también se citan: sin url, la respuesta sale sin
+# enlace y el autochequeo la marca como fallo (y con razón: un dato sin fuente no es verificable).
+_FUENTES_SUELTAS = {
+    "gtfs": ("NAP · MITMA (GTFS)", "https://nap.transportes.gob.es/"),
+    "horarios": ("CRTM · GTFS de la red de Metro",
+                 "https://crtm.maps.arcgis.com/sharing/rest/content/items/"
+                 "5c7f2951962540d69ffe8f640d94c246/data"),
+    "ine/municipios": ("INE · padrón municipal (Cifras de población)",
+                       "https://www.ine.es/jaxiT3/Tabla.htm?t=2879"),
+}
+
+
 def frescura(capa_id: str) -> dict:
     """Procedencia + edad de una capa, lista para pegar en la respuesta."""
     try:
         c = capa(capa_id)
     except FaltaFichero:
-        return {"capa": capa_id, "organismo": None, "edad_dias": None, "caducado": None}
+        nombre, url = _FUENTES_SUELTAS.get(capa_id, (None, None))
+        return {"capa": capa_id, "organismo": nombre, "edad_dias": None,
+                "caducado": None, "url": url}
     lic = c.get("licencia") or {}
     return {
         "capa": capa_id,
@@ -2645,6 +2659,7 @@ def t_visor_cerca(args: dict) -> dict:
 HERRAMIENTAS = [
     {
         "name": "es.transporte.cerca",
+        "ejemplo": {"modo": "metro", "lat": 40.4168, "lon": -3.7038, "radio_m": 600, "limite": 3},
         "fn": t_transporte_cerca,
         "description": "PARADAS DE TRANSPORTE PÚBLICO ALREDEDOR DEL USUARIO con sus líneas, su franja "
                        "de servicio y, si la red lo publica, las próximas salidas reales (hora, línea y "
@@ -2665,6 +2680,7 @@ HERRAMIENTAS = [
     },
     {
         "name": "es.visor.cerca",
+        "ejemplo": {"capa": "gasolineras", "lat": 40.4168, "lon": -3.7038, "radio_km": 5},
         "fn": t_visor_cerca,
         "description": "QUÉ HAY ALREDEDOR DEL USUARIO. Resuelve la capa por su nombre, busca lo más "
                        "cercano a su posición y enciende la capa y mueve el mapa. Úsala siempre que "
@@ -2685,6 +2701,7 @@ HERRAMIENTAS = [
     },
     {
         "name": "es.geo.renta",
+        "ejemplo": {"cod_ine": "49275"},
         "fn": t_geo_renta,
         "description": "RENTA por municipio del INE (renta media neta por persona y por hogar) y su "
                        "ranking. Para «el municipio con más renta», «la renta de X», «dónde se cobra "
@@ -2700,6 +2717,7 @@ HERRAMIENTAS = [
     },
     {
         "name": "es.visor.volar",
+        "ejemplo": {"lugar": "Madrid"},
         "fn": t_visor_volar,
         "description": "MUEVE EL MAPA a un municipio, provincia o lugar. Devuelve la acción que el "
                        "visor ejecuta. Úsala siempre que el usuario diga «llévame», «ve a», «enséñame» "
@@ -2715,6 +2733,7 @@ HERRAMIENTAS = [
     },
     {
         "name": "es.visor.capa",
+        "ejemplo": {"nombre": "gasolineras", "visible": True},
         "fn": t_visor_capa,
         "description": "ENCIENDE o APAGA una capa del catálogo en el mapa. Para «enséñame los "
                        "embalses», «pon las gasolineras», «quita los terremotos». Devuelve la acción.",
@@ -2729,6 +2748,7 @@ HERRAMIENTAS = [
     },
     {
         "name": "es.visor.camara",
+        "ejemplo": {"carretera": "M-40"},
         "fn": t_visor_camara,
         "description": "Abre la CÁMARA de la DGT de una carretera en el punto (km) pedido. Es lo único "
                        "que hay de tráfico: la DGT no publica atascos en abierto. Si no hay km, da la de "
@@ -2744,6 +2764,7 @@ HERRAMIENTAS = [
     },
     {
         "name": "es.visor.ruta",
+        "ejemplo": {"origen": "Madrid", "destino": "Toledo"},
         "fn": t_visor_ruta,
         "description": "TRAZA UNA RUTA en el mapa entre dos sitios y devuelve distancia, tiempo y "
                        "acciones. Para «cómo llego de A a B», en coche, a pie o en bici.",

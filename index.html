@@ -1901,6 +1901,14 @@ const CAPAS = [
     campo:"provincia", radio:3, zoomMin:11, popupTitulo:"nombre",
     campos:["municipio","provincia","red"],
     etiquetas:{municipio:"Municipio", provincia:"Provincia", red:"Red del NAP"} },
+  /* Estación de autobuses ≠ parada: es la terminal con dársenas. El geojson estaba en datos/ desde
+     hace meses y no había capa en el visor — el autochequeo del MCP lo cantó («esperaba
+     estaciones-autobus, salió paradas-autobus»). */
+  { id:"estaciones-autobus", grupo:"Transporte", label:"Estaciones de autobús (NAP)", tipo:"punto", on:false,
+    color:"#0ea5e9", fichero:"datos/estaciones_autobus.geojson",
+    campo:"municipio", radio:5, zoomMin:9, popupTitulo:"nombre",
+    campos:["municipio","operador"],
+    etiquetas:{municipio:"Municipio", operador:"Operador"} },
   { id:"carburantes", grupo:"Tiempo real", label:"Carburantes · precio por surtidor", tipo:"punto", on:false,
     color:"#22c55e", fichero:"datos/carburantes.geojson", carpeta:"datos/carburantes", radio:4, zoomMin:7,
     colorPorEscala:true, radioPorMagnitud:true, radioMin:3, radioMax:9,
