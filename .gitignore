@@ -72,3 +72,5 @@ datos/store/*_recibo.json
 
 # informe del auditor de duplicados: se regenera con scripts/duplicados.py
 datos/duplicados.json
+datos/gtfs/cache/
+datos/gtfs/.listo
