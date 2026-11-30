@@ -2,25 +2,25 @@
  "fuente": "AEMET",
  "dataset": "Meteoalerta — zonas de aviso",
  "url": "https://www.aemet.es/es/eltiempo/prediccion/avisos",
- "url_geojson": "https://www.aemet.es/es/geojson/download/avisos/geojson_1796054400.tar.gz",
+ "url_geojson": "https://www.aemet.es/es/geojson/download/avisos/geojson_1796058000.tar.gz",
  "licencia": "© AEMET. Reproducción autorizada citando a AEMET como autora.",
  "elaborado": "20261130101634",
- "descargado": "2026-11-30T16:53:13",
+ "descargado": "2026-11-30T17:05:10",
  "esquema": "av_hh",
  "ventana_horas": 48,
  "ficheros": [
-  "av_hh_20261130101634_penbal_2026120107CET_1796054400.geojson",
-  "av_hh_20261130101634_penbal_2026120108CET_1796054400.geojson",
-  "av_hh_20261130101634_penbal_2026120109CET_1796054400.geojson",
-  "av_hh_20261130101634_penbal_2026120110CET_1796054400.geojson",
-  "av_hh_20261130101634_penbal_2026120100CET_1796054400.geojson",
-  "av_hh_20261130101634_penbal_2026120111CET_1796054400.geojson",
-  "av_hh_20261130101634_penbal_2026120101CET_1796054400.geojson",
-  "av_hh_20261130101634_penbal_2026120102CET_1796054400.geojson",
-  "av_hh_20261130101634_penbal_2026120103CET_1796054400.geojson",
-  "av_hh_20261130101634_penbal_2026120104CET_1796054400.geojson",
-  "av_hh_20261130101634_penbal_2026120105CET_1796054400.geojson",
-  "av_hh_20261130101634_penbal_2026120106CET_1796054400.geojson"
+  "av_hh_20261130101634_penbal_2026120101CET_1796058000.geojson",
+  "av_hh_20261130101634_penbal_2026120102CET_1796058000.geojson",
+  "av_hh_20261130101634_penbal_2026120103CET_1796058000.geojson",
+  "av_hh_20261130101634_penbal_2026120104CET_1796058000.geojson",
+  "av_hh_20261130101634_penbal_2026120105CET_1796058000.geojson",
+  "av_hh_20261130101634_penbal_2026120106CET_1796058000.geojson",
+  "av_hh_20261130101634_penbal_2026120107CET_1796058000.geojson",
+  "av_hh_20261130101634_penbal_2026120108CET_1796058000.geojson",
+  "av_hh_20261130101634_penbal_2026120109CET_1796058000.geojson",
+  "av_hh_20261130101634_penbal_2026120110CET_1796058000.geojson",
+  "av_hh_20261130101634_penbal_2026120100CET_1796058000.geojson",
+  "av_hh_20261130101634_penbal_2026120111CET_1796058000.geojson"
  ],
  "features": 20,
  "por_nivel": {
@@ -38,5 +38,5 @@
  "sha256": "14c39bbeae1c7cb5a10627af02b8e1dd118e1a8751c0f78850eeed3c255b5c85",
  "bytes": 152646,
  "huella_de": "aemet_zonas.geojson",
- "sellado": "2026-11-30T16:54:50+00:00"
+ "sellado": "2026-11-30T17:05:16+00:00"
 }
