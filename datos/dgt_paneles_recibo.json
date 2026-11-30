@@ -4,9 +4,9 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 712,
+ "features": 714,
  "paneles_localizados": 2539,
- "descargado": "2026-11-30T18:06:16",
+ "descargado": "2026-11-30T18:12:33",
  "mensajes_top": [
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
@@ -18,7 +18,7 @@
   },
   {
    "texto": "CONTROL MOVIL DE VELOCIDAD",
-   "paneles": 44
+   "paneles": 55
   },
   {
    "texto": "CONTROL MOVIL DE VELOCIDAD · CONTROL MOBIL DE VELOCIDADE",
@@ -49,8 +49,8 @@
    "paneles": 6
   }
  ],
- "sha256": "95cf85555cb2b332573512e4917834dc290b695ce952d2bb5ad5002c6cb9d840",
- "bytes": 152798,
+ "sha256": "7f2f09293b929761f9eb6c69115d423e7c793e2fbb9b82cdb7844a85b5cbe24f",
+ "bytes": 153105,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-11-30T18:06:21+00:00"
+ "sellado": "2026-11-30T18:12:36+00:00"
 }
