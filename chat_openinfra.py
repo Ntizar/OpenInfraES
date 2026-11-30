@@ -1450,6 +1450,10 @@ def lugar_tp(texto, lat=None, lon=None):
     t = _norm(re.sub(r"^(a|hacia|hasta|para|en|al|hasta el|hasta la)\s+", "", (texto or "").strip()))
     if not t:
         return None
+    # Ojo con los homónimos: primero el municipio o el aeropuerto, después las paradas.
+    lejano = _sitio_lejano(t)
+    if lejano:
+        return lejano
     # «Aeropuerto de Barajas» entero solo casa con la terminal de carga, porque es la única parada
     # con esas tres palabras. Se prueba la frase completa y, si no hay nada, la palabra cabecera.
     intentos = [(t, 0.0)]
@@ -1469,6 +1473,32 @@ def lugar_tp(texto, lat=None, lon=None):
 
 
 _VACIAS = {"de", "del", "la", "el", "los", "las", "en", "al", "a", "y", "con", "por", "para"}
+
+
+def _sitio_lejano(t):
+    """Municipio o aeropuerto que se llama así, aunque esté lejos.
+
+    «Palma de Mallorca» caía en «La Palma - San Andrés», una parada de autobús de Madrid que
+    también se llama así y pilla más cerca de quien pregunta. Lo mismo «Tenerife» o «Ibiza».
+    Cuando el nombre es de un municipio o de un aeropuerto, ese manda: nadie pregunta por una
+    parada de su barrio usando el nombre de una isla.
+    """
+    if not t or len(t) < 4:
+        return None
+
+    def pega(n):
+        return (n == t or n.startswith(t) or (len(t) >= 5 and t.startswith(n + " "))
+                or (len(t) >= 5 and (" " + t) .strip() in (" " + n)) or (len(t) >= 6 and t in n))
+
+    for m in buscar_municipio(t, 3):
+        if pega(m["norm"]):
+            return {"nombre": m["nombre"], "lat": m["lat"], "lon": m["lon"], "tipo": "municipio",
+                    "cod_ine": m["cod_ine"]}
+    for n, nodo, nom, la, lo in _nombres_tp():
+        if nodo[0] == "AENA" and pega(n):
+            return {"nombre": nom, "lat": la, "lon": lo, "tipo": "aeropuerto", "red": "AENA",
+                    "id": nodo[1]}
+    return None
 
 
 def _lugar_tp_una(t, lat, lon, extra=0.0):

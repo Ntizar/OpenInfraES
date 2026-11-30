@@ -11,6 +11,7 @@ La espera al subir se estima como medio intervalo de esa linea en ese perfil de 
 import argparse
 import bisect
 import collections
+import datetime as dt
 import json
 import math
 import os
@@ -286,6 +287,85 @@ class Red:
         return mins
 
 
+class RedVuelos:
+    """Red virtual de vuelos reales, montada desde `datos/vuelos/aena.json`.
+
+    El NAP solo trae los *slots* de AECFA (franjas de coordinación, sin horas ni destino real), y
+    con eso el planificador inventaba cadenas absurdas (Madrid-Sevilla vía Barcelona). Esto sí son
+    vuelos: salida y llegada de cada aeropuerto español, con la aerolínea. Se agrupa por corredor
+    (aerolínea + origen + destino) y se guarda la duración media real de esos vuelos.
+
+    Mismo interfaz que `Red` para que RAPTOR no sepa que esto no es GTFS.
+    """
+
+    cid = "AENA"
+
+    def __init__(self, datos):
+        self.pm, self.lin, self.hor = {}, {}, {}
+        self.por_sh, self.pos, self._dur, self._largo = {}, {}, {}, {}
+        self._c = {k: (a["lat"], a["lon"]) for k, a in (datos.get("aeropuertos") or {}).items()}
+        for k, a in (datos.get("aeropuertos") or {}).items():
+            self.pm[k] = [a.get("nombre") or k, a["lat"], a["lon"]]
+        salidas, durs = collections.defaultdict(list), collections.defaultdict(list)
+        vuelos = []
+        for v in datos.get("vuelos") or []:
+            try:
+                t0 = dt.datetime.strptime(v["salida"], "%d/%m/%Y %H:%M")
+                t1 = dt.datetime.strptime(v["llega"], "%d/%m/%Y %H:%M")
+            except Exception:
+                continue
+            if t1 <= t0 or v["de"] not in self._c or v["a"] not in self._c:
+                continue
+            vuelos.append((t0, t1, v))
+        base = min((t0 for t0, _, _ in vuelos), default=dt.datetime.now()).date()
+        for t0, t1, v in vuelos:
+            clave = (v.get("aerolinea") or v["vuelo"][:2]) + "/" + v["de"] + v["a"]
+            minutos = int((t0 - dt.datetime.combine(base, dt.time())).total_seconds() // 60)
+            salidas[(v["de"], clave)].append(minutos)
+            if not v.get("est"):
+                durs[clave].append((t1 - t0).total_seconds() / 60.0)
+        for (o, clave), mins in salidas.items():
+            d = clave[-3:]
+            self.lin.setdefault(clave, [clave.replace("/", " "), -1, [o, d]])
+            if durs.get(clave):
+                self._dur[clave] = sum(durs[clave]) / len(durs[clave])
+            else:
+                km = hav(self._c[o][0], self._c[o][1], self._c[d][0], self._c[d][1]) / 1000.0
+                self._dur[clave] = 25 + 60 * km / 700.0
+            mins = sorted(set(mins))
+            self.hor.setdefault(o, []).append([clave, -1, [mins, mins, mins]])
+        for rid, v in self.lin.items():
+            self.por_sh[rid] = v[2]
+            self.pos[rid] = {st: i for i, st in enumerate(v[2])}
+        self._cache_dist, self._lineas = {}, {}
+
+    def nombre(self, sh):
+        return sh.replace("/", " ")
+
+    def lineas_de(self, sid, dia=None):
+        perfil = perfil_de_dia(dia)
+        out = {}
+        for L in self.hor.get(sid, []):
+            per = L[2][min(perfil, 2)]
+            if per:
+                out[L[0]] = (L[1], len(per), per[0], per[-1], 0, per)
+        return out
+
+    def tramo_min(self, sh, i, j, modo=None):
+        return self._dur.get(sh, 60)
+
+    def largo(self, sh):
+        if sh not in self._largo:
+            rec = self.por_sh.get(sh) or []
+            self._largo[sh] = (hav(self._c[rec[0]][0], self._c[rec[0]][1],
+                                   self._c[rec[1]][0], self._c[rec[1]][1]) / 1000.0
+                               if len(rec) == 2 and rec[0] in self._c and rec[1] in self._c else 800)
+        return self._largo[sh]
+
+    def vel_de(self, sh, modo=None):
+        return VEL.get(-1, 700)
+
+
 class Planificador:
     def __init__(self, radio=RADIO):
         self.radio = radio
@@ -299,9 +379,48 @@ class Planificador:
                 self.idx.append((nodo, nom, lat, lon))
                 self.celda[(int(lat / 0.003), int(lon / 0.003))].append((nodo, nom, lat, lon))
         self.aeropuertos = [(la, lo) for nodo, _, la, lo in self.idx if nodo[0] == AEREO]
+        self.vuelos = self._carga_vuelos()
         self.cache = {}
+        if self.vuelos is not None:
+            self._añade_vuelos()
         self._vec = {}          # nodo -> [(m, vecino, nombre)] de transbordo andando
         self._celdas_aer = None
+
+    def _carga_vuelos(self):
+        """El snapshot de vuelos vive en el repo (datos/vuelos/aena.json). En producción el cwd
+        cambia, así que se prueban las tres rutas posibles y, si no está, el plan sigue sin vuelos
+        en vez de romperse."""
+        candidatos = [os.path.join(os.environ.get("DATOS") or "", "vuelos", "aena.json"),
+                      os.path.join(os.path.dirname(AQUI), "datos", "vuelos", "aena.json"),
+                      os.path.join(AQUI, "datos", "vuelos", "aena.json")]
+        for f in candidatos:
+            try:
+                with open(f, encoding="utf-8") as fh:
+                    return json.load(fh)
+            except (OSError, ValueError):
+                continue
+        return None
+
+    def _añade_vuelos(self):
+        """Mete los aeropuertos en el índice con las coordenadas del transporte que SÍ llega a la
+        terminal: el nodo del vuelo tiene que caer a menos de 200 m de una parada de metro,
+        cercanías o bus, o el plan nunca encadenaría «llegar al aeropuerto y volar»."""
+        for iata, a in (self.vuelos.get("aeropuertos") or {}).items():
+            nodo = ("AENA", iata)
+            mejor, dist = None, 4.0
+            for fila in self.cerca(a["lat"], a["lon"], 4000):
+                n, nom, la, lo = fila[1], fila[2], fila[3], fila[4]
+                if n[0] in ("AENA", AEREO):
+                    continue
+                d = hav(a["lat"], a["lon"], la, lo) / 1000.0
+                if d < dist:
+                    mejor, dist = (la, lo), d
+            la, lo = mejor or (a["lat"], a["lon"])
+            fila = (nodo, a.get("nombre") or iata, la, lo)
+            self.idx.append(fila)
+            self.celda[(int(la / 0.003), int(lo / 0.003))].append(fila)
+        self.cache["AENA"] = RedVuelos(self.vuelos)
+        self.cache[AEREO] = None          # los slots de AECFA no son vuelos: fuera del plan
 
     def red(self, cid):
         if cid not in self.cache:

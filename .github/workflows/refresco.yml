@@ -88,6 +88,14 @@ jobs:
           # mientras el GeoJSON completo viaja. Incremental: solo regenera las que cambiaron.
           python scripts/resumen_puntos.py || true
 
+      - name: Vuelos reales de Aena (una vez al día)
+        # El planificador de trayectos necesita horarios de vuelo de verdad. Se piden una vez al
+        # día (39 aeropuertos, ~40 llamadas al worker de Aena) y se guarda el snapshot en
+        # datos/vuelos/aena.json: las consultas del chat NO llaman a la red, leen el fichero.
+        # --si-toca 20 evita repetirlo en las 23 ejecuciones horarias del workflow.
+        continue-on-error: true
+        run: python scripts/vuelos_aena.py --si-toca 20
+
       - name: Sellar huellas
         # La huella tiene que escribirse DESPUES de generar y ANTES de commitear: es lo que
         # demuestra que el GeoJSON publicado es el que declara su recibo. Si se sella antes de
