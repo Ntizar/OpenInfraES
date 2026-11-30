@@ -2,40 +2,39 @@
  "fuente": "AEMET",
  "dataset": "Meteoalerta — zonas de aviso",
  "url": "https://www.aemet.es/es/eltiempo/prediccion/avisos",
- "url_geojson": "https://www.aemet.es/es/geojson/download/avisos/geojson_1796029200.tar.gz",
+ "url_geojson": "https://www.aemet.es/es/geojson/download/avisos/geojson_1796033520.tar.gz",
  "licencia": "© AEMET. Reproducción autorizada citando a AEMET como autora.",
- "elaborado": "20261130083253",
- "descargado": "2026-11-30T09:53:12",
+ "elaborado": "20261130100621",
+ "descargado": "2026-11-30T10:18:02",
  "esquema": "av_hh",
  "ventana_horas": 48,
  "ficheros": [
-  "av_hh_20261130083253_penbal_2026120102CET_1796029200.geojson",
-  "av_hh_20261130083253_penbal_2026120103CET_1796029200.geojson",
-  "av_hh_20261130083253_penbal_2026120104CET_1796029200.geojson",
-  "av_hh_20261130083253_penbal_2026120105CET_1796029200.geojson",
-  "av_hh_20261130083253_penbal_2026120106CET_1796029200.geojson",
-  "av_hh_20261130083253_penbal_2026120107CET_1796029200.geojson",
-  "av_hh_20261130083253_penbal_2026120108CET_1796029200.geojson",
-  "av_hh_20261130083253_penbal_2026120109CET_1796029200.geojson",
-  "av_hh_20261130083253_penbal_2026120100CET_1796029200.geojson",
-  "av_hh_20261130083253_penbal_2026113009CET_1796029200.geojson",
-  "av_hh_20261130083253_penbal_2026120101CET_1796029200.geojson"
+  "av_hh_20261130100621_penbal_2026120104CET_1796033520.geojson",
+  "av_hh_20261130100621_penbal_2026120105CET_1796033520.geojson",
+  "av_hh_20261130100621_penbal_2026120106CET_1796033520.geojson",
+  "av_hh_20261130100621_penbal_2026120107CET_1796033520.geojson",
+  "av_hh_20261130100621_penbal_2026120108CET_1796033520.geojson",
+  "av_hh_20261130100621_penbal_2026120109CET_1796033520.geojson",
+  "av_hh_20261130100621_penbal_2026120100CET_1796033520.geojson",
+  "av_hh_20261130100621_penbal_2026120101CET_1796033520.geojson",
+  "av_hh_20261130100621_penbal_2026120102CET_1796033520.geojson",
+  "av_hh_20261130100621_penbal_2026120103CET_1796033520.geojson"
  ],
- "features": 8,
+ "features": 10,
  "por_nivel": {
-  "amarillo": 8
+  "amarillo": 10
  },
  "por_estado": {
-  "previsto": 8
+  "previsto": 10
  },
  "descartados": {
-  "caducados": 8,
+  "caducados": 0,
   "fuera_de_ventana": 0
  },
  "geometria": true,
  "nota": "Zonas con aviso vigente o previsto en las próximas 48 h, como polígonos. El nivel sale del texto Sev_*/Resum_*: Nivel_COCO es un código (3 = amarillo). Ficheros de menos de 300 bytes = sin avisos en esa área y hora.",
- "sha256": "544da99082a1653cdd5f6cf2695c7a5b3cd643e4133f673f2f7f6d72f1699beb",
- "bytes": 56269,
+ "sha256": "bf97fd1664c0cec692cdb50935f0fa700a639d1b97af8ed6fbfd2935c4f335d0",
+ "bytes": 67246,
  "huella_de": "aemet_zonas.geojson",
- "sellado": "2026-11-30T09:53:17+00:00"
+ "sellado": "2026-11-30T10:18:09+00:00"
 }
