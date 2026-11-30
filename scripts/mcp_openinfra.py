@@ -2379,7 +2379,7 @@ def t_transporte_cerca(args: dict) -> dict:
     limite = max(1, min(int(args.get("limite") or 4), 10))
     modo = _QUIERE_MODO.get(_norm(args.get("modo") or "").strip())
     try:
-        paradas = ci.parada_cerca(float(lat), float(lon), radio=radio, tope=limite * 2)
+        paradas = ci.parada_cerca(float(lat), float(lon), radio=radio, tope=limite * 2, modo=modo)
     except Exception as e:  # noqa: BLE001
         return error("es.transporte.cerca", f"el motor de transporte falló: {type(e).__name__}: {e}")
     if modo:
@@ -2395,11 +2395,14 @@ def t_transporte_cerca(args: dict) -> dict:
     # publica frecuencias tarda segundos en decir que no, y aquí se paga dos veces).
     import os
     salidas_ok = False
-    for p in paradas[:1]:
-        if time.time() - t0 > 10:
+    for p in paradas[:2]:
+        if time.time() - t0 > 12:
             break
         try:
-            red = ci._red_completa(p["red"], False)
+            # `descargar=True`: si la red no está en cache, se baja su tar (2-20 MB) en vez de
+            # contestar «no hay horarios». Era el motivo de que Barcelona dijera que no sabía
+            # nada de horarios mientras el stop_times estaba en el release a un clic.
+            red = ci._red_completa(p["red"], True)
         except Exception:
             red = None
         if not red or not os.path.exists(os.path.join(red.get("dir") or "", "st.txt.gz")):
@@ -2421,7 +2424,7 @@ def t_transporte_cerca(args: dict) -> dict:
             if nom in vistos:
                 continue
             vistos.add(nom)
-            out.append(nom)
+            out.append(_nom_linea(nom))
         return ", ".join(out[:8])
 
     # Si la red no trae paso a paso, se calcula desde la frecuencia oficial (Metro de Madrid).
@@ -2445,6 +2448,7 @@ def t_transporte_cerca(args: dict) -> dict:
             trozos = []
             for x in p["salidas"][:3]:
                 quien = modos.get(str(x.get("linea")), "transporte")
+                x = {**x, "linea": _nom_linea(x.get("linea"))}
                 if x.get("origen") == "frecuencia":
                     trozos.append(f"{quien} {x.get('linea')} cada {x.get('cada_min')} min, "
                                   f"próximo {x.get('hora')} hacia {x.get('destino')}")
@@ -2476,6 +2480,17 @@ def t_transporte_cerca(args: dict) -> dict:
 
 
 _FREC: dict = {"datos": None, "mtime": 0.0}
+
+
+def _nom_linea(n) -> str:
+    """«Línea De Metro B» es el nombre corto que publica el feed de Metro Bilbao; en pantalla
+    sobra. Se quita el prefijo y queda «B», que es como lo llama todo el mundo."""
+    s = str(n or "").strip()
+    for pre in ("Línea De Metro ", "Línea de metro ", "Linea de metro ", "Línea ", "Linea "):
+        if s.lower().startswith(pre.lower()):
+            s = s[len(pre):]
+            break
+    return s.strip() or str(n or "")
 
 
 def _sin_tildes(s: str) -> str:

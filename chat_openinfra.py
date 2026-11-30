@@ -1214,7 +1214,7 @@ def _ahora_min():
     return _hhmm_min(h) or 0
 
 
-def parada_cerca(lat, lon, radio=400, tope=3):
+def parada_cerca(lat, lon, radio=400, tope=3, modo=None):
     """Paradas junto a un punto, con sus líneas y frecuencias.
 
     horarios/<cid>.json es {sid: [[linea, modo, [7 días]]]}, y cada día es
@@ -1236,6 +1236,13 @@ def parada_cerca(lat, lon, radio=400, tope=3):
     for d, nodo, nom, la, lo in cerca:
         red = p.red(nodo[0])
         if not red or not red.hor.get(nodo[1]):
+            continue
+        # El filtro de modo va AQUÍ, no después de recortar: en Moyúa (Bilbao) las cuatro paradas
+        # más cercanas son de Bizkaibus y Bilbobus, así que pedir «metro» devolvía «no hay nada»
+        # con la boca del metro a 500 m.
+        if modo is not None and not any(
+                isinstance(L, list) and len(L) > 1 and L[1] == modo
+                for L in (red.hor.get(nodo[1]) or [])):
             continue
         clave = (_norm(nom) or nom).strip()
         g = grupos.get(clave)
