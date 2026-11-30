@@ -1438,13 +1438,13 @@
    "licencia": "reutilización con atribución",
    "actualizado": null,
    "descargado": "2026-11-30",
-   "features": 696,
+   "features": 687,
    "url": "https://nap.dgt.es",
    "metodo": "DATEX II v3 (XML) del NAP de Tráfico · Paneles DGT DATEX2 v3.7",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 149095
+   "bytes": 147198
   },
   "dgt-incidencias": {
    "capa": "dgt-incidencias",
@@ -1454,13 +1454,13 @@
    "licencia": "reutilización con atribución",
    "actualizado": null,
    "descargado": "2026-11-30",
-   "features": 1292,
+   "features": 1288,
    "url": "https://nap.dgt.es",
    "metodo": "DATEX II v3 (XML) del NAP de Tráfico · Incidencias DGT DATEX2 v3.7",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 554664
+   "bytes": 552731
   },
   "dgt-electrolineras": {
    "capa": "dgt-electrolineras",
@@ -1501,7 +1501,7 @@
    "editor": "AEMET · Meteoalerta",
    "licencia": "© AEMET, citar como autora",
    "actualizado": "20261130",
-   "descargado": "2026-11-30T16:46:51",
+   "descargado": "2026-11-30T16:53:13",
    "features": 20,
    "url": "https://www.aemet.es/es/eltiempo/prediccion/avisos",
    "metodo": "tar.gz de GeoJSON de la pagina de avisos (sin clave)",

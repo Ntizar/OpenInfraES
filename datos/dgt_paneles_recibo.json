@@ -4,13 +4,13 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 696,
+ "features": 687,
  "paneles_localizados": 2539,
- "descargado": "2026-11-30T16:46:52",
+ "descargado": "2026-11-30T16:53:15",
  "mensajes_top": [
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
-   "paneles": 87
+   "paneles": 88
   },
   {
    "texto": "@H @F",
@@ -49,8 +49,8 @@
    "paneles": 6
   }
  ],
- "sha256": "b64fe3e8538efc1a8d2d6f9fe9af51db489ee22c5dddc2e754c2f8d7a1b09ba1",
- "bytes": 149095,
+ "sha256": "00ae8c5c3cd5fcc96eec2a795d6a42ab61f996658cdd855de6eef50d60aaedfb",
+ "bytes": 147198,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-11-30T16:46:56+00:00"
+ "sellado": "2026-11-30T16:54:50+00:00"
 }
