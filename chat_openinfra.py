@@ -1115,7 +1115,9 @@ def salidas_parada(cid, sid, n=6, descargar=True):
     # también al día siguiente, así que el sábado podía estar viendo el horario del viernes
     clave = (cid, sid, _fecha_madrid().isoformat())
     if clave in _SALIDAS:
-        return _SALIDAS[clave]
+        # La caché guarda el día entero; el «a partir de ahora» se aplica al servir. Devolver la
+        # lista tal cual hacía que la segunda consulta enseñara las salidas de las 04:24.
+        return [o for o in _SALIDAS[clave] if o["min"] >= _ahora_min() - 2][:n]
     red = _red_completa(cid, descargar)
     if not red:
         # no se cachea el vacío si faltaba bajarla: la siguiente consulta sí la trae
