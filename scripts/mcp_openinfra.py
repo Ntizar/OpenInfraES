@@ -2424,8 +2424,16 @@ def t_transporte_cerca(args: dict) -> dict:
             out.append(nom)
         return ", ".join(out[:8])
 
+    # Si la red no trae paso a paso, se calcula desde la frecuencia oficial (Metro de Madrid).
+    for p in paradas:
+        if not p.get("salidas"):
+            f = _proximas_por_frecuencia(p.get("nombre") or "", n=3, cid=p.get("red") or "")
+            if f:
+                p["salidas"] = f
+                salidas_ok = True
+
     if salidas_ok:
-        texto = f"{len(paradas)} paradas a menos de {radio} m de ({lat}, {lon})."
+        texto = (f"{len(paradas)} paradas a menos de {radio} m de ({lat}, {lon}).")
     else:
         texto = (f"{len(paradas)} paradas a menos de {radio} m de ({lat}, {lon}). "
                  "Sin horarios minuto a minuto para esta red; sí líneas y franja de servicio.")
@@ -2434,10 +2442,18 @@ def t_transporte_cerca(args: dict) -> dict:
         if p.get("salidas"):
             modos = {str(l.get("linea")): _MODO_TP.get(l.get("modo"), "transporte")
                      for l in p.get("lineas") or []}
-            frag += ". Próximas: " + "; ".join(
-                f"{modos.get(str(x.get('linea')), 'transporte')} {x.get('linea')} "
-                f"a las {x.get('hora')} hacia {x.get('destino')}"
-                for x in p["salidas"][:3])
+            trozos = []
+            for x in p["salidas"][:3]:
+                quien = modos.get(str(x.get("linea")), "transporte")
+                if x.get("origen") == "frecuencia":
+                    trozos.append(f"{quien} {x.get('linea')} cada {x.get('cada_min')} min, "
+                                  f"próximo {x.get('hora')} hacia {x.get('destino')}")
+                else:
+                    trozos.append(f"{quien} {x.get('linea')} a las {x.get('hora')} "
+                                  f"hacia {x.get('destino')}")
+            frag += (". Próximas: " + "; ".join(trozos)
+                     + (" (calculadas con la frecuencia oficial, no paso a paso)"
+                        if any(x.get("origen") == "frecuencia" for x in p["salidas"]) else ""))
         elif p.get("lineas"):
             ventanas = [(l.get("desde"), l.get("hasta")) for l in p["lineas"] if l.get("desde")]
             if ventanas:
@@ -2455,6 +2471,73 @@ def t_transporte_cerca(args: dict) -> dict:
                      {"punto": {"lat": lat, "lon": lon}, "radio_m": radio,
                       "paradas": paradas, "conSalidas": salidas_ok, "acciones": acciones},
                      ["gtfs", "horarios"], t0=t0)
+
+
+_FREC: dict = {"datos": None, "mtime": 0.0}
+
+
+def _sin_tildes(s: str) -> str:
+    import unicodedata
+    s = unicodedata.normalize("NFD", (s or "").strip().upper())
+    return "".join(c for c in s if unicodedata.category(c) != "Mn")
+
+
+def _frecuencias_metro():
+    """Franjas de frecuencia del metro (GTFS del CRTM, ver scripts/horarios_frecuencia.py).
+
+    Metro de Madrid no publica paso a paso: publica `frequencies.txt`. Esto es lo que convierte
+    «cada 7 minutos» en «el próximo a las 14:32», que es lo que pregunta la gente.
+    """
+    ruta = os.path.join(DATOS, "horarios", "metro-madrid.json")
+    try:
+        marca = os.path.getmtime(ruta)
+    except OSError:
+        return None
+    if _FREC["datos"] is None or _FREC["mtime"] != marca:
+        try:
+            with open(ruta, encoding="utf-8") as f:
+                _FREC["datos"] = json.load(f)
+            _FREC["mtime"] = marca
+        except Exception:
+            return None
+    return _FREC["datos"]
+
+
+def _proximas_por_frecuencia(nombre: str, n: int = 3, cid: str = "933") -> list[dict]:
+    """Próximas salidas calculadas con la frecuencia oficial de la línea."""
+    if str(cid) != "933":
+        return []
+    d = _frecuencias_metro()
+    if not d:
+        return []
+    import datetime
+    try:
+        from zoneinfo import ZoneInfo
+        ahora = datetime.datetime.now(ZoneInfo("Europe/Madrid"))
+    except Exception:
+        ahora = datetime.datetime.now()
+    hoy = ahora.hour * 3600 + ahora.minute * 60 + ahora.second
+    dia = ahora.weekday()          # 0 = lunes, igual que el patrón del feed
+    estacion = (d.get("paradas") or {}).get(_sin_tildes(nombre)) or {}
+    salidas = []
+    for v in estacion.values():
+        if (v.get("dia") or "0000000")[dia:dia + 1] != "1":
+            continue
+        off = int(v.get("offset") or 0)
+        for des, fin, cada in v.get("franjas") or []:
+            if not cada:
+                continue
+            # Se busca la primera salida de la franja que, sumado el desfase de la parada,
+            # caiga todavía por delante de la hora actual.
+            k = max(0, -(-(hoy - off - des) // cada))
+            t = des + k * cada
+            if des <= t <= fin and t + off >= hoy:
+                salidas.append((t + off, v["linea"], v.get("sentido") or "", cada))
+                break
+    salidas.sort()
+    return [{"linea": l, "destino": s, "cada_min": max(1, round(c / 60)),
+             "hora": f"{h // 3600 % 24:02d}:{(h % 3600) // 60:02d}", "origen": "frecuencia"}
+            for h, l, s, c in salidas[:n]]
 
 
 def _variante_puntos(cid: str, objetivo: str) -> str:

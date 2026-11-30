@@ -162,3 +162,31 @@ jobs:
             git commit -m "datos: renta municipal del INE ($(date -u +%Y-%m-%d))"
             git pull --rebase --autostash origin main && git push origin main
           fi
+
+  # Horarios de Metro de Madrid: el CRTM no publica paso a paso, publica `frequencies.txt`. Este job
+  # lo convierte en próximas salidas por parada (datos/horarios/metro-madrid.json), que es lo que
+  # consulta es.transporte.cerca. Un zip de 1,5 MB al día.
+  horarios-metro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Frecuencias de Metro de Madrid (GTFS del CRTM)
+        run: python3 scripts/horarios_frecuencia.py
+
+      - name: Guardar si cambió
+        run: |
+          git config user.name  "OpenInfraES bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add datos/horarios/metro-madrid.json || true
+          if git diff --cached --quiet; then
+            echo "sin cambios"
+          else
+            git commit -m "datos: frecuencias de metro del CRTM ($(date -u +%Y-%m-%d))"
+            git pull --rebase --autostash origin main && git push origin main
+          fi

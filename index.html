@@ -784,7 +784,6 @@
   </div>
   <div id="acciones">
     <button id="btn-estado" title="Estado del sistema eléctrico: en vivo, del día y previsión"><b>⚡</b>Datos</button>
-    <button id="btn-transporte" title="Transporte público: paradas, líneas, trenes, ferris y vuelos del NAP"><b>🚌</b>Transporte</button>
 
     <button id="btn-volver" title="Volver a la vista anterior del mapa"><b>⟲</b>Volver</button>
     <button id="btn-fuentes" title="Fuentes y fecha de los datos"><b>ⓘ</b>Fuentes</button>
@@ -1822,6 +1821,19 @@ const CAPAS = [
     etiquetas:{ccaa:"Comunidad", provincia:"Isla o provincia", anio:"Año del aforo", red:"Red",
                fuente:"Fuente del dato", estacion:"Estación", tipo:"Tramo",
                imd:"IMD · veh/día", pesados_pct:"% de pesados"} },
+  /* Transporte del NAP en teselas vectoriales (207.943 paradas, 31.970 rutas). Vivían en un panel
+     aparte que se abría con el botón 🚌 —un segundo visor dentro del visor—; ahora son capas del
+     catálogo de siempre, y los agentes las encienden con la misma acción `capa` que las demás. */
+  { id:"tm-paradas", grupo:"Transporte", label:"Paradas de toda España · NAP", tipo:"tm", tm:"paradas",
+    on:false, color:"#94a3b8", objetos:207943, nota:"207.943 paradas de todas las redes" },
+  { id:"tm-bus", grupo:"Transporte", label:"Líneas de autobús · NAP", tipo:"tm", tm:"bus",
+    on:false, color:"#f59e0b", objetos:31970, nota:"rutas de autobús de todas las redes" },
+  { id:"tm-rail", grupo:"Transporte", label:"Tren, metro y tranvía · NAP", tipo:"tm", tm:"rail",
+    on:false, color:"#3b82f6", objetos:31970, nota:"rutas ferroviarias, de metro y tranvía" },
+  { id:"tm-ferry", grupo:"Transporte", label:"Ferris · NAP", tipo:"tm", tm:"ferry",
+    on:false, color:"#06b6d4", objetos:0, nota:"rutas marítimas" },
+  { id:"tm-aereo", grupo:"Transporte", label:"Vuelos · arcos AECFA", tipo:"tm", tm:"aereo",
+    on:false, color:"#ec4899", objetos:0, nota:"arcos entre aeropuertos, generados por el pipeline" },
   { id:"puertos", grupo:"Transporte", label:"Puertos interés general", tipo:"punto", on:false, color:"#38bdf8",
     fichero:"datos/hermes/puertos-interes-general.geojson", radio:8 },
   { id:"puertos-zonas", grupo:"Transporte", label:"Zonas de servicio portuarias (PdE)", tipo:"poligono", on:false,
@@ -5112,6 +5124,18 @@ function ponerCapa(id, on, silencioso) {
   const chk = document.querySelector('[data-capa="' + id + '"]');
   if (!c || !chk) return false;
   if (chk.checked !== on) chk.checked = on;
+  /* Teselas vectoriales del NAP: las pinta transporte-mapa.js en su propio canvas. No pasan por
+     `datos[]` ni por el turno de capas de puntos, así que se delega y se vuelve. */
+  if (c.tipo === "tm") {
+    const t = window.OpenInfraES && window.OpenInfraES.transporte;
+    if (!t) return false;
+    t.poner(c.tm, !!on);
+    c.__encendida = !!on;
+    const el = document.getElementById("n-" + id);
+    if (el) el.textContent = on ? (c.objetos ? nf(c.objetos) : "en vivo") : "";
+    if (!silencioso) estado();
+    return true;
+  }
   c.__encendida = !!on;          // encendida aunque `ocultaHasta` la deje fuera del mapa
   if (on) {
     /* Ni se dibuja ni se descarga aquí: lo decide `aplicarBandaZoom` con la banda de zoom y el
@@ -5156,13 +5180,6 @@ const ASA_HUD = document.getElementById("asa-hud");
 if (ASA_HUD && CAJON_HUD) {
   ASA_HUD.addEventListener("click", () => CAJON_HUD.classList.toggle("alto"));
 }
-const BTN_TRANSPORTE = document.getElementById("btn-transporte");
-if (BTN_TRANSPORTE) BTN_TRANSPORTE.addEventListener("click", () => {
-  const t = window.OpenInfraES && window.OpenInfraES.transporte;
-  if (t) t.panel(true);
-  if (matchMedia("(max-width:820px)").matches) plegarHud(false);
-});
-
 const BTN_VOLVER_MENU = document.getElementById("btn-volver");
 if (BTN_VOLVER_MENU) BTN_VOLVER_MENU.addEventListener("click", () => {
   volverVista();
