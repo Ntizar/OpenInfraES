@@ -2416,7 +2416,7 @@ def t_transporte_cerca(args: dict) -> dict:
             # `descargar=True`: si la red no está en cache, se baja su tar (2-20 MB) en vez de
             # contestar «no hay horarios». Era el motivo de que Barcelona dijera que no sabía
             # nada de horarios mientras el stop_times estaba en el release a un clic.
-            red = ci._red_completa(p["red"], True)
+            red = ci._red_completa(p["red"], True, limite_mb=25)
         except Exception:
             red = None
         if not red or not os.path.exists(os.path.join(red.get("dir") or "", "st.txt.gz")):

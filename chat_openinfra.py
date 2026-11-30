@@ -948,7 +948,7 @@ _BAJANDO_LOCK = None
 _BAJA_ERROR = {}
 
 
-def _baja_red(cid):
+def _baja_red(cid, limite_mb=None):
     """Trae del release el tar de una red. Devuelve la carpeta o None.
 
     Descarga atómica (a .par y renombrado) para que un corte no deje media red en cache, y con
@@ -974,12 +974,20 @@ def _baja_red(cid):
             tmp_tar = os.path.join(_COMPLETO_CACHE, cid + ".par")
             req = urllib.request.Request(_RELEASE.format(cid),
                                          headers={"User-Agent": "OpenInfraES"})
-            with urllib.request.urlopen(req, timeout=180) as r, open(tmp_tar, "wb") as f:
-                while True:
-                    trozo = r.read(1 << 20)
-                    if not trozo:
-                        break
-                    f.write(trozo)
+            with urllib.request.urlopen(req, timeout=180) as r:
+                # Una red de 56 MB (Cataluña) tarda 90 s en bajar y parsear: dentro de una pregunta
+                # eso no es un dato, es una espera. Si supera el límite se contesta con lo que ya
+                # se sabe (líneas + franja) y la red se bajará en otra consulta o en el refresco.
+                tam = int(r.headers.get("Content-Length") or 0)
+                if limite_mb and tam > limite_mb * 1_000_000:
+                    _TP["baja_error"] = f"{cid}: {tam // 1_000_000} MB, por encima del límite de {limite_mb} MB"
+                    return None
+                with open(tmp_tar, "wb") as f:
+                    while True:
+                        trozo = r.read(1 << 20)
+                        if not trozo:
+                            break
+                        f.write(trozo)
             if os.path.getsize(tmp_tar) < 200:
                 os.remove(tmp_tar)
                 return None
@@ -1043,7 +1051,7 @@ def _poda_cache(tope_mb=700):
         pass
 
 
-def _red_completa(cid, descargar=True):
+def _red_completa(cid, descargar=True, limite_mb=None):
     """Metadatos de una red del extractor completo: servicios, calendario y nombres de parada.
 
     `descargar=False` se usa para las paradas secundarias de una misma ficha: solo se trae del
@@ -1054,7 +1062,7 @@ def _red_completa(cid, descargar=True):
         return _META_RED[cid]
     d = os.path.join(_COMPLETO, cid)
     if not os.path.isdir(d):
-        d = _baja_red(cid) if descargar else None
+        d = _baja_red(cid, limite_mb) if descargar else None
         if not d:
             _META_RED[cid] = None
             return None
