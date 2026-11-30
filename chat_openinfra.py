@@ -1050,8 +1050,10 @@ def _red_completa(cid, descargar=True):
         base = _dir_indices()
         pm = json.load(open(os.path.join(base, "paradas", cid + ".json"), encoding="utf-8"))
         lin = json.load(open(os.path.join(base, "lineas", cid + ".json"), encoding="utf-8"))
-    except Exception:
-        _META_RED[cid] = None
+    except Exception as e:
+        # No se cachea el fallo: si la red no se pudo bajar o descomprimir, la siguiente consulta
+        # debe reintentarlo. Cachear None la dejaba muerta hasta reiniciar el contenedor.
+        _TP["meta_error"] = f"{cid}: {type(e).__name__}: {e}"[:160]
         return None
     _META_RED[cid] = {"dir": d, "serv": serv, "pm": pm, "lin": lin}
     return _META_RED[cid]
@@ -1113,7 +1115,7 @@ def salidas_parada(cid, sid, n=6, descargar=True):
     el operador publica. Dos pasadas por red (una por consulta, cacheada): la primera recoge los
     viajes que paran aquí, la segunda busca el terminal de cada uno para decir el destino.
     """
-    cid, sid = str(cid), str(sid)
+    cid, sid = str(cid), _sid(sid)
     # la clave lleva la FECHA: antes era (cid, sid) y la primera consulta de un día se servía
     # también al día siguiente, así que el sábado podía estar viendo el horario del viernes
     clave = (cid, sid, _fecha_madrid().isoformat())
@@ -1158,7 +1160,7 @@ def salidas_parada(cid, sid, n=6, descargar=True):
             ult = terminal.get(tid)
             if ult is None or sq > ult[0]:
                 terminal[tid] = (sq, c[i_stop])
-            if c[i_stop] != sid:
+            if _sid(c[i_stop]) != sid:
                 continue
             hora = c[i_dep] or c[i_arr]
             m = _hhmm_min(hora)
@@ -1217,6 +1219,13 @@ def _ahora_min():
     return _hhmm_min(h) or 0
 
 
+def _sid(x) -> str:
+    """Identificador de parada en texto. En el índice del NAP algunos ids son números y llegan
+    como 8.0 mientras el stop_times dice «8»; comparar str(8.0) con «8» no encuentra nada."""
+    s = str(x)
+    return s[:-2] if s.endswith(".0") else s
+
+
 def parada_cerca(lat, lon, radio=400, tope=3, modo=None):
     """Paradas junto a un punto, con sus líneas y frecuencias.
 
@@ -1251,9 +1260,9 @@ def parada_cerca(lat, lon, radio=400, tope=3, modo=None):
         g = grupos.get(clave)
         if not g:
             g = grupos[clave] = {"nombre": nom, "lat": la, "lon": lo, "metros": round(d),
-                                 "red": nodo[0], "id": nodo[1], "lineas": {}, "dias": set()}
+                                 "red": nodo[0], "id": _sid(nodo[1]), "lineas": {}, "dias": set()}
         elif d < g["metros"]:
-            g.update({"lat": la, "lon": lo, "metros": round(d), "red": nodo[0], "id": nodo[1]})
+            g.update({"lat": la, "lon": lo, "metros": round(d), "red": nodo[0], "id": _sid(nodo[1])})
         for L in (red.hor.get(nodo[1]) or []):
             if not isinstance(L, list) or len(L) < 3:
                 continue

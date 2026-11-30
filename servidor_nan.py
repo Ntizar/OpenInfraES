@@ -89,6 +89,12 @@ def _baja_error():
         return ""
 
 
+def _tp(clave):
+    """Un valor del diagnóstico del motor, sin importarlo si aún no está cargado."""
+    ia = sys.modules.get("chat_openinfra")
+    return (getattr(ia, "_TP", {}) or {}).get(clave) or ""
+
+
 def _salidas_motivo():
     """Por qué la última consulta de salidas no devolvió nada (red sin stop_times, sin viajes hoy…)."""
     try:
@@ -539,6 +545,7 @@ class Handler(BaseHTTPRequestHandler):
                 "redes_gtfs": _redes_gtfs(),
                 "baja_error": _baja_error(),
                 "salidas_motivo": _salidas_motivo(),
+                "meta_error": _tp("meta_error"),
                 "indices": sorted(os.listdir(DATOS)) if os.path.isdir(DATOS) else [],
             })
         if ruta == "/api/horarios":
