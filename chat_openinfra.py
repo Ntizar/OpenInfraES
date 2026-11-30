@@ -1161,6 +1161,7 @@ def salidas_parada(cid, sid, n=6, descargar=True):
     # Una sola pasada: se recoge el terminal de cada viaje (última parada) y las apariciones de
     # esta parada. Dos pasadas sobre un stop_times de 100 MB eran 8 s por la primera consulta.
     pasan, terminal = {}, {}
+    _T0_PASADA = time.time()
     with gzip.open(st, "rt", encoding="utf-8", errors="replace") as f:
         cab = f.readline().rstrip("\n").split(",")
         try:
@@ -1169,7 +1170,15 @@ def salidas_parada(cid, sid, n=6, descargar=True):
         except ValueError:
             _SALIDAS[clave] = []
             return []
+        # Presupuesto de tiempo: el stop_times de la EMT de Madrid son millones de filas y una
+        # pasada en Python se iba a 83 s. Fuera de un presupuesto así no hay dato: hay espera.
+        # A los 4 s se corta, se devuelve lo encontrado y se dice en el motivo.
+        tope_s, n_linea, cortado = 4.0, 0, False
         for linea in f:
+            n_linea += 1
+            if n_linea % 200000 == 0 and time.time() - _T0_PASADA > tope_s:
+                cortado = True
+                break
             c = linea.rstrip("\n").split(",")
             if len(c) <= i_seq:
                 continue
@@ -1191,6 +1200,11 @@ def salidas_parada(cid, sid, n=6, descargar=True):
             if not t or (activos is not None and t[1] not in activos):
                 continue
             pasan[tid] = (m, t[0], sq)
+    if cortado:
+        # No se cachea como si fuera la lista completa: se ha leído solo la cabeza del fichero.
+        _SALIDAS_MOTIVO[clave] = ("stop_times demasiado grande: pasada cortada a los 4 s "
+                                  f"({n_linea // 1000} mil filas)")
+        return []
     if not pasan:
         _SALIDAS[clave] = []
         return []

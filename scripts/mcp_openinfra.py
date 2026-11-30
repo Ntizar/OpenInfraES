@@ -2257,6 +2257,11 @@ def _visor():
 def _accion(tool: str, r: dict | None, t0: float, vacio: str) -> dict:
     if not r or not r.get("acciones"):
         return error(tool, vacio)
+    # Un vuelo con zoom de región o de país (por debajo de 10) es una orden explícita de alejarse;
+    # se marca para que el visor no la frene. El resto de vuelos no alejan nunca.
+    for a in r["acciones"]:
+        if a.get("tipo") == "volar" and (a.get("zoom") or 12) < 10:
+            a["alejar"] = True
     return responder(tool, r.get("texto") or "", 
                      {"verbo": r.get("verbo"), "acciones": r["acciones"]}, [], t0=t0)
 
@@ -2417,7 +2422,9 @@ def t_transporte_cerca(args: dict) -> dict:
             # `descargar=True`: si la red no está en cache, se baja su tar (2-20 MB) en vez de
             # contestar «no hay horarios». Era el motivo de que Barcelona dijera que no sabía
             # nada de horarios mientras el stop_times estaba en el release a un clic.
-            red = ci._red_completa(p["red"], True, limite_mb=25)
+            # 3 MB, no 25: por encima de eso el stop_times no se recorre en segundos y la
+            # pregunta se moría en el proxy (83 s con la EMT de Madrid).
+            red = ci._red_completa(p["red"], True, limite_mb=3)
         except Exception:
             red = None
         if not red or not os.path.exists(os.path.join(red.get("dir") or "", "st.txt.gz")):

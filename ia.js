@@ -54,6 +54,8 @@
     return geoPendiente;
   }
 
+  const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+
   // Un renglón en el hilo del chat, con botón para reintentar el permiso.
   function avisoUbicacion() {
     const log = $("#ia-log");
@@ -280,7 +282,17 @@
     const mapa = v ? v.mapa() : null;
     if (!mapa || !a.centro) return "sin mapa";
     const [lon, lat] = a.centro;
-    const z = a.zoom || 12;
+    // Zoom predecible: si el destino ya se ve (a menos de 20 km), NO se toca el zoom que tenías;
+    // si está lejos, manda el del destino, que para eso es un viaje. Y solo se aleja cuando la
+    // orden lo pide (`alejar`: una vista de provincia o de país). Antes cualquier acción podía
+    // plantarte en la península entera y perdías lo que estabas mirando.
+    let z;
+    if (a.alejar) {
+      z = a.zoom || 12;
+    } else {
+      const hasta = (window.L && mapa.distance) ? mapa.distance(mapa.getCenter(), window.L.latLng(lat, lon)) : 0;
+      z = hasta > 20000 ? (a.zoom || 12) : Math.max(mapa.getZoom(), a.zoom || mapa.getZoom());
+    }
     const quieto = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (quieto || typeof mapa.flyTo !== "function") {
       mapa.setView([lat, lon], z);
@@ -510,11 +522,31 @@
     }
     if (posicion) { cuerpo.lat = posicion.lat; cuerpo.lon = posicion.lon; }
     try {
-      const r = await fetch("/api/chat", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(cuerpo),
-      });
-      const d = await r.json();
+      // Un despliegue, un reinicio o un proxy que corta a los 60 s dejaban al usuario en «no hay
+      // conexión» con la pregunta perdida. Ahora se reintenta dos veces, diciendo qué pasa.
+      let r = null, d = null;
+      for (let intento = 0; intento < 3; intento++) {
+        try {
+          r = await fetch("/api/chat", {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(cuerpo),
+          });
+          if (r.ok) { d = await r.json(); break; }
+          d = null;
+        } catch (e) { d = null; }
+        if (intento < 2) {
+          esperando.textContent = "el servidor no responde, reintento en " + (intento === 0 ? 4 : 10) + " s…";
+          await espera((intento === 0 ? 4 : 10) * 1000);
+          esperando.textContent = "calculando…";
+        }
+      }
+      if (!d) {
+        esperando.remove();
+        if (env) env.disabled = false;
+        burbuja("El servidor no contesta (puede estar desplegando). Espera un minuto y vuelve a enviar.",
+                "el");
+        return;
+      }
       esperando.remove();
       if (env) env.disabled = false;
       if (d.error) { burbuja("El asistente no está disponible: " + d.error, "el"); return; }
