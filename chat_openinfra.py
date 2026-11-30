@@ -1373,6 +1373,64 @@ def _lugar(texto):
     return None
 
 
+_NOMBRES_TP = None
+
+
+def _nombres_tp():
+    """Lista normalizada de paradas de todas las redes, una vez por proceso.
+
+    Sin esto, «cómo llego a Atocha» no tenía dónde caerse: `_lugar()` solo conoce municipios y
+    estaciones del catálogo, así que el destino se quedaba en «no encuentro Atocha» y la respuesta
+    era un «no he podido trazar la ruta». Las paradas del GTFS son 165.000 nombres: se normalizan
+    una vez (≈1,5 s) y luego la búsqueda es una pasada de lista.
+    """
+    global _NOMBRES_TP
+    if _NOMBRES_TP is not None:
+        return _NOMBRES_TP
+    p = planificador_tp()
+    _NOMBRES_TP = []
+    if not p:
+        return _NOMBRES_TP
+    for nodo, nom, la, lo in p.idx:
+        n = _norm(str(nom))
+        if n:
+            _NOMBRES_TP.append((n, nodo, str(nom), la, lo))
+    return _NOMBRES_TP
+
+
+def lugar_tp(texto, lat=None, lon=None):
+    """«Atocha», «Sol», «Aeropuerto» -> una parada real del GTFS, la más cercana al usuario.
+
+    Prefiere coincidencia exacta, luego «empieza por», luego «contiene»; a igualdad, la más cerca
+    de quien pregunta. Devuelve None si no hay nada parecido (y entonces se dice, no se inventa).
+    """
+    t = _norm(re.sub(r"^(a|hacia|hasta|para|en|al|hasta el|hasta la)\s+", "", (texto or "").strip()))
+    if not t:
+        return None
+    cands = []
+    for n, nodo, nom, la, lo in _nombres_tp():
+        if n == t:
+            nota = 0
+        elif n.startswith(t):
+            nota = 1
+        elif (" " + t + " ") in (" " + n + " "):
+            nota = 2
+        elif t in n:
+            nota = 3
+        else:
+            continue
+        d = _dist_km(lat, lon, la, lo) if (lat is not None and lon is not None) else 0.0
+        cands.append((nota, d, nodo, nom, la, lo))
+    if not cands:
+        return None
+    # Peso doble: el nombre manda, pero un «Aeropuerto» exacto a 449 km no le gana a
+    # «Aeropuerto de Barajas» a 12 km. Cada 20 km restan como un escalón de nombre.
+    cands.sort(key=lambda c: c[0] + min(c[1], 80) / 20.0)
+    nota, d, nodo, nom, la, lo = cands[0]
+    return {"nombre": nom, "lat": la, "lon": lo, "tipo": "parada", "red": nodo[0], "id": nodo[1],
+            "dist_km": round(d, 2)}
+
+
 def _dur(minutos):
     minutos = float(minutos)
     if minutos >= 60:
@@ -1435,7 +1493,13 @@ def accion_ruta(texto):
         if r:
             opciones.append(r)
     if not opciones:
-        return {"verbo": "ruta", "texto": "El motor de rutas no responde ahora mismo.", "acciones": []}
+        # Sin OSRM (o caído) no se contesta «no he podido trazar la ruta»: se dan las distancias y
+        # los tiempos estimados con la única información que es nuestra, y se dice que es estimación.
+        km = _dist_km(o["lat"], o["lon"], d["lat"], d["lon"]) * 1.25
+        for m in pedir:
+            v = {"coche": 80, "bici": 15, "pie": 4.5}[m]
+            opciones.append({"modo": m, "km": km, "min": round(km / v * 60),
+                             "geom": [[o["lon"], o["lat"]], [d["lon"], d["lat"]]], "estimado": True})
 
     COLOR_RUTA = {"coche": "#3b82f6", "bici": "#22c55e", "pie": "#a855f7"}
     ETIQ_RUTA = {"coche": "en coche", "bici": "en bici", "pie": "andando"}

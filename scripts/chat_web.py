@@ -99,7 +99,14 @@ Reglas, sin excepciones:
     dime un sitio, por ejemplo "metro cerca de Sol"») y, si el usuario ya nombró un sitio en la
     pregunta, resuélvelo por nombre con es.capa.cerca sin pedir nada.
 18. Respuestas cortas: 2-4 frases en móvil. Primero la cifra o la parada, luego el resto. Nada de
-    listas largas si con tres líneas se entiende."""
+    listas largas si con tres líneas se entiende.
+19. «Cómo llego», «qué me conviene para ir», «tengo que transbordar», «cuánto tardo hasta X»,
+    «dibújame las opciones»: usa es.transporte.ruta con el destino tal cual lo dijo el usuario (y la
+    ubicación que tienes). Devuelve las opciones ya calculadas y dibujadas; NO describas una ruta que
+    no hayas pedido a la herramienta ni digas «no he podido trazar la ruta» sin haberla llamado. Si
+    la herramienta dice que no hay combinación, ofrece andar o bici y di cuánto se tarda.
+20. Si el usuario dice «desde aquí», «a mi alrededor» o no nombra el origen, el origen eres tú (la
+    ubicación del contexto). Si no hay ubicación, pide el origen con un ejemplo: «de Sol a Atocha»."""
 
 
 # --------------------------------------------------------------------------

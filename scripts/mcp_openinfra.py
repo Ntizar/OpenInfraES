@@ -2664,7 +2664,125 @@ def t_visor_cerca(args: dict) -> dict:
     return responder("es.visor.cerca", texto, datos, [cid], [cid], t0)
 
 
+def t_transporte_ruta(args: dict) -> dict:
+    """La mejor forma de ir de donde estás a un sitio, con los horarios del GTFS del repo.
+
+    Es la herramienta de «cómo llego a Atocha», «qué me viene mejor para ir al centro», «¿tengo que
+    transbordar?». Devuelve las opciones ordenadas por tiempo, con líneas, salida, llegada, transbordos
+    y la caminata de cada extremo, más la comparación andando y en bici. Y manda al visor la orden
+    de pintar todas las opciones.
+    """
+    t0 = time.time()
+    destino_txt = (args.get("destino") or "").strip()
+    if not destino_txt:
+        return error("es.transporte.ruta", "no me has dicho a dónde quieres ir",
+                     "Pregunta con destino: «cómo llego a Atocha», «de Sol al aeropuerto».")
+    ci = _visor()
+    if ci is None:
+        return error("es.transporte.ruta", "el motor de transporte no está disponible")
+    lat, lon = args.get("lat"), args.get("lon")
+    origen_txt = (args.get("origen") or "").strip()
+    if origen_txt:
+        o = ci.lugar_tp(origen_txt, lat, lon) or ci._lugar(origen_txt)
+        if not o:
+            return error("es.transporte.ruta", f"no encuentro el origen «{origen_txt}»",
+                         "Prueba con una parada o un municipio: «Sol», «Atocha», «Getafe».")
+    else:
+        if lat is None or lon is None:
+            return error("es.transporte.ruta", "no sé desde dónde sales",
+                         "Activa la ubicación (botón 📍) o dime el origen: «de Sol a Atocha».")
+        o = {"nombre": "aquí, donde estás", "lat": float(lat), "lon": float(lon), "tipo": "aqui"}
+    # «Bilbao» desde Madrid es la ciudad, no la parada de autobús Bilbao que hay al lado: si el
+    # nombre es el de un municipio y está lejos, manda el municipio.
+    mun = ci.buscar_municipio(destino_txt, 1)
+    d = None
+    if mun and ci._norm(mun[0]["nombre"]) == ci._norm(destino_txt) and \
+            ci._dist_km(o["lat"], o["lon"], mun[0]["lat"], mun[0]["lon"]) > 30:
+        m0 = mun[0]
+        d = {"nombre": m0["nombre"], "lat": m0["lat"], "lon": m0["lon"], "tipo": "municipio"}
+    d = d or ci.lugar_tp(destino_txt, o["lat"], o["lon"]) or ci._lugar(destino_txt)
+    if not d:
+        return error("es.transporte.ruta", f"no encuentro «{destino_txt}» como parada ni municipio",
+                     "Usa el nombre de una parada o de un municipio; si es una dirección, el "
+                     "municipio y la parada más cercana.")
+
+    hora = (args.get("hora") or "").strip() or None
+    if hora and not re.match(r"^\d{1,2}:\d{2}$", hora):
+        hora = None
+    try:
+        opciones = ci.rutas_tp(o, d, hora=hora, tope=3)
+    except Exception as e:  # noqa: BLE001
+        return error("es.transporte.ruta", f"el planificador falló: {type(e).__name__}: {e}")
+
+    # Andando y en bici: estimación sobre la distancia real entre los dos puntos (sin red viaria
+    # propia no hay otra), declarada como estimación. Nunca se dice «ruta» de una recta.
+    km = ci._dist_km(o["lat"], o["lon"], d["lat"], d["lon"]) * 1.25
+    andando = round(km / 4.5 * 60)
+    bici = round(km / 15 * 60)
+
+    if not opciones:
+        return responder(
+            "es.transporte.ruta",
+            (f"De {o['nombre']} a {d['nombre']} ({km:.1f} km) no hay combinación de transporte "
+             f"público en este momento con los horarios cargados. A pie son {andando} min y en "
+             f"bici {bici} min (estimación sobre la distancia en línea recta)."),
+            {"verbo": "ruta", "origen": o["nombre"], "destino": d["nombre"], "opciones": [],
+             "a_pie_min": andando, "bici_min": bici},
+            [], t0=t0)
+
+    acciones = []
+    partes = []
+    for i, x in enumerate(opciones):
+        transbordos = max(0, len(x["tramos"]) - 1)
+        cam = x.get("caminata") or 0
+        paseo = f", {cam:.0f} m andando hasta la parada" if cam and cam > 60 else ""
+        partes.append(
+            f"{'Mejor opción' if i == 0 else 'Otra'}: sale {x['salida']}{paseo} con "
+            f"{' + '.join(x['lineas'])} y llega {x['llega']} ({x['min']} min"
+            f"{', sin transbordos' if transbordos == 0 else f', {transbordos} transbordo(s)'})")
+        acciones.append({
+            "tipo": "ruta_tp", "modo": "tp",
+            "titulo": f"{o['nombre']} → {d['nombre']} en transporte público",
+            "lineas": x["lineas"], "tramos": x["tramos"], "geom": x["geom"],
+            "color": ci.COLOR_LINEA[i % len(ci.COLOR_LINEA)],
+            "origen": {**o, "letra": "A"}, "destino": {**d, "letra": "B"},
+            "salida": x["salida"], "llega": x["llega"], "min": x["min"], "km": round(km, 1),
+            "principal": i == 0,
+        })
+    texto = (f"{o['nombre']} → {d['nombre']}. " + ". ".join(partes)
+             + f". A pie son {andando} min ({km:.1f} km) y en bici {bici} min.")
+    return responder("es.transporte.ruta", texto,
+                     {"verbo": "ruta", "acciones": acciones,
+                      "origen": o["nombre"], "destino": d["nombre"],
+                      "opciones": [{"lineas": x["lineas"], "salida": x["salida"],
+                                    "llega": x["llega"], "min": x["min"]} for x in opciones],
+                      "a_pie_min": andando, "bici_min": bici, "km": round(km, 1),
+                      "acciones_debug": [a["tipo"] for a in acciones]},
+                     [], t0=t0)
+
+
 HERRAMIENTAS = [
+    {
+        "name": "es.transporte.ruta",
+        "ejemplo": {"destino": "Atocha", "lat": 40.4168, "lon": -3.7038},
+        "fn": t_transporte_ruta,
+        "description": "LA MEJOR FORMA DE IR DE UN SITIO A OTRO con transporte público real: líneas, "
+                       "salida, llegada, transbordos y caminata de cada extremo, con alternativas y "
+                       "comparación andando y en bici. Es la herramienta de «cómo llego a X», «qué me "
+                       "conviene», «tengo que transbordar». Manda al visor las opciones para pintarlas: "
+                       "no describas la ruta, usa esta herramienta y deja que se dibuje.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "destino": {"type": "string", "description": "Parada, estación o municipio de destino"},
+                "origen": {"type": "string", "description": "Opcional; si falta, se usa tu ubicación"},
+                "hora": {"type": "string", "description": "Hora de salida HH:MM (opcional, por defecto ahora)"},
+                "lat": {"type": "number", "description": "Latitud del usuario (viene en el contexto)"},
+                "lon": {"type": "number", "description": "Longitud del usuario (viene en el contexto)"},
+            },
+            "required": ["destino"],
+        },
+    },
     {
         "name": "es.transporte.cerca",
         "ejemplo": {"modo": "metro", "lat": 40.4168, "lon": -3.7038, "radio_m": 600, "limite": 3},
@@ -2774,8 +2892,10 @@ HERRAMIENTAS = [
         "name": "es.visor.ruta",
         "ejemplo": {"origen": "Madrid", "destino": "Toledo"},
         "fn": t_visor_ruta,
-        "description": "TRAZA UNA RUTA en el mapa entre dos sitios y devuelve distancia, tiempo y "
-                       "acciones. Para «cómo llego de A a B», en coche, a pie o en bici.",
+        "description": "TRAZA UNA RUTA POR CARRETERA en el mapa entre dos sitios y devuelve distancia "
+                       "y tiempo en coche, a pie o en bici. SOLO para esos modos: si el usuario habla "
+                       "de metro, bus, tren, cercanías o de «la mejor forma de ir», usa "
+                       "es.transporte.ruta, que sí tiene horarios reales.",
         "inputSchema": {
             "type": "object",
             "properties": {
