@@ -890,8 +890,9 @@ def rutas_tp(o, d, hora=None, dia=None, tope=3):
     # minutos de vigencia y la clave lleva la hora redondeada: dentro de ese tramo el plan es el mismo.
     global _PLANES
     _h, _ = _hora_ahora()
+    _slot = _hhmm_min(str(_h)) or 0
     clave_p = (round(o["lat"], 4), round(o["lon"], 4), round(d["lat"], 4), round(d["lon"], 4),
-               hora or (_h // 5 * 5), dia)
+               hora or (_slot // 5 * 5), dia)
     guardado = _PLANES.get(clave_p)
     if guardado and time.time() - guardado[0] < 300:
         return [dict(x) for x in guardado[1]]
