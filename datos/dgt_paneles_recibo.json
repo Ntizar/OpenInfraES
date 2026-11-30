@@ -4,13 +4,13 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 513,
+ "features": 523,
  "paneles_localizados": 2539,
- "descargado": "2026-11-29T23:43:00",
+ "descargado": "2026-11-30T00:40:22",
  "mensajes_top": [
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
-   "paneles": 89
+   "paneles": 87
   },
   {
    "texto": "@H @F",
@@ -18,7 +18,7 @@
   },
   {
    "texto": "PRECAUCION BANCOS DE NIEBLA",
-   "paneles": 42
+   "paneles": 44
   },
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR · VELOCITAT CONTROLADA PER RADAR",
@@ -26,6 +26,10 @@
   },
   {
    "texto": "CONTROL DE VELOCIDAD POR RADAR · CONTROL DE VELOCIDADE POR RADAR",
+   "paneles": 7
+  },
+  {
+   "texto": "HASTA KM 41 OBRA MOVIL",
    "paneles": 7
   },
   {
@@ -43,14 +47,10 @@
   {
    "texto": "CONTROL DE VELOCIDAD POR RADAR",
    "paneles": 5
-  },
-  {
-   "texto": "MAQUINA MOVIL TRABAJANDO · MAQUINA MOBIL TREBALLANT",
-   "paneles": 5
   }
  ],
- "sha256": "e30608722a246c26306882eaabf2f5e6cccb253806b0cb7872846a9ac4db1c07",
- "bytes": 108995,
+ "sha256": "98b67162d728b164b429790b8c8c4a4994801d00e2ce2c234cacd4a3ca882c53",
+ "bytes": 110988,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-11-29T23:44:34+00:00"
+ "sellado": "2026-11-30T00:40:43+00:00"
 }
