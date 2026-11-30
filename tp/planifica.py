@@ -118,9 +118,37 @@ def fmt(x):
     return "%02d:%02d" % (x // 60, x % 60)
 
 
+def _firma(cid):
+    """Huella de los tres JSON de una red: si cambia, la copia rápida ya no vale."""
+    trozos = []
+    for carpeta in ("horarios", "lineas", "paradas"):
+        f = os.path.join(AQUI, carpeta, cid + ".json")
+        try:
+            st = os.stat(f)
+            trozos.append(f"{int(st.st_mtime)}:{st.st_size}")
+        except OSError:
+            trozos.append("x")
+    return "|".join(trozos)
+
+
 class Red:
     def __init__(self, cid):
         self.cid = cid
+        # JSON -> estructuras de Python cuesta segundos por red en el contenedor y se repetía en
+        # cada arranque. Se guarda el objeto ya hecho al lado de los índices (que viven en /data y
+        # sobreviven al despliegue), con la huella de los tres ficheros para no servir algo viejo.
+        copia = os.path.join(AQUI, "cache", cid + ".pkl")
+        firma = _firma(cid)
+        if os.path.exists(copia):
+            try:
+                import pickle
+                with open(copia, "rb") as f:
+                    firma_vieja, datos = pickle.load(f)
+                if firma_vieja == firma:
+                    self.__dict__.update(datos)
+                    return
+            except Exception:
+                pass
         self.hor = json.load(open(os.path.join(AQUI, "horarios", cid + ".json"), encoding="utf-8"))
         self.lin = json.load(open(os.path.join(AQUI, "lineas", cid + ".json"), encoding="utf-8"))
         self.pm = json.load(open(os.path.join(AQUI, "paradas", cid + ".json"), encoding="utf-8"))
@@ -133,6 +161,16 @@ class Red:
                 self.pos[v[0]] = {st: i for i, st in enumerate(v[2])}
         self._cache_dist = {}
         self._largo = {}
+        try:
+            import pickle
+            os.makedirs(os.path.dirname(copia), exist_ok=True)
+            tmp = copia + ".tmp"
+            with open(tmp, "wb") as f:
+                pickle.dump((firma, {"cid": cid, "hor": self.hor, "lin": self.lin, "pm": self.pm,
+                                     "por_sh": self.por_sh, "pos": self.pos}), f, protocol=4)
+            os.replace(tmp, copia)
+        except Exception:
+            pass
 
     def lineas_de(self, sid, dia=None):
         """Líneas que paran en `sid` con servicio ese día. `dia` = 0 lunes … 6 domingo."""

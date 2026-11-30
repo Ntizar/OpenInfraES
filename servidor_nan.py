@@ -552,6 +552,7 @@ class Handler(BaseHTTPRequestHandler):
                 "baja_error": _baja_error(),
                 "salidas_motivo": _salidas_motivo(),
                 "meta_error": _tp("meta_error"),
+                "t_plan": _tp("t_plan"),
                 "indices": sorted(os.listdir(DATOS)) if os.path.isdir(DATOS) else [],
             })
         if ruta == "/api/horarios":
@@ -605,7 +606,7 @@ def precalienta_transporte():
         import chat_openinfra as ia
         if ia.planificador_tp():
             print(f"motor de transporte listo en {time.time() - t0:.1f}s", flush=True)
-            redes = ia.precalienta_redes(12)
+            redes = ia.precalienta_redes(region="madrid")
             print(f"redes precargadas: {len(redes)} en {time.time() - t0:.1f}s · "
                   f"{', '.join(f'{c}:{s}s' for c, s in redes[:6])}", flush=True)
             # Los 165.000 nombres de parada se normalizan una vez: si no, la primera pregunta de

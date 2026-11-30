@@ -822,24 +822,47 @@ def planificador_tp():
     return _TP["motor"]
 
 
-def precalienta_redes(n=12):
-    """Carga en memoria las redes con más paradas.
+_MADRID = (39.80, 41.20, -4.65, -3.00)   # Comunidad de Madrid con holgura
+
+
+def redes_de_madrid(p=None):
+    """Las redes cuyas paradas están, al menos al 70 %, dentro de la Comunidad de Madrid.
+
+    Se calcula de los índices, no de una lista a mano: si mañana entra una red nueva de la CRTM,
+    entra sola. Son 14 redes y 21.000 paradas; cargarlas enteras son 0,5 s y 172 MB.
+    """
+    from collections import Counter
+    p = p or planificador_tp()
+    if not p:
+        return []
+    total, dentro = Counter(), Counter()
+    for nodo, _nom, la, lo in p.idx:
+        total[nodo[0]] += 1
+        if _MADRID[0] <= la <= _MADRID[1] and _MADRID[2] <= lo <= _MADRID[3]:
+            dentro[nodo[0]] += 1
+    return [cid for cid, n in total.items() if n >= 20 and dentro[cid] / n >= 0.7]
+
+
+def precalienta_redes(n=12, region="madrid"):
+    """Deja cargadas en memoria las redes de una región (por defecto, Madrid).
 
     La primera consulta de una red que no está en memoria paga tres `json.load` (horarios, líneas
-    y paradas). Medido en producción con Madrid: 20,8 s la primera y 0,05 s las siguientes. Como
-    el mapa se abre casi siempre por Madrid, Barcelona o Sevilla, se dejan cargadas al arrancar.
+    y paradas). Y precargar DOCE redes cualesquiera al arrancar competía con la primera pregunta:
+    medido en producción, la primera ruta tardaba 21 s porque le tocó el precalentado en marcha.
+    Madrid son 0,5 s y es lo que se usa de verdad.
     """
     import time as _t
     p = planificador_tp()
     if not p:
         return []
-    from collections import Counter
-    cuenta = Counter(nodo[0] for nodo, *_ in p.idx)
+    cids = redes_de_madrid(p) if region == "madrid" else [n for n, _ in
+                                                          __import__("collections").Counter(
+                                                              nodo[0] for nodo, *_ in p.idx).most_common(n)]
     hechas = []
-    for cid, _cuantas in cuenta.most_common(n):
+    for cid in cids:
         t0 = _t.time()
         if p.red(cid):
-            hechas.append((cid, round(_t.time() - t0, 1)))
+            hechas.append((cid, round(_t.time() - t0, 2)))
     return hechas
 
 
@@ -900,6 +923,7 @@ def rutas_tp(o, d, hora=None, dia=None, tope=3):
     p = planificador_tp()
     if not p:
         return []
+    _t_plan0 = time.time()
     h, dd = _hora_ahora()
     # el día importa: el índice trae tres perfiles (laborable, sábado, domingo) y antes esto
     # pasaba siempre 0, así que sábados y domingos se servían con horario de laborable
@@ -939,6 +963,7 @@ def rutas_tp(o, d, hora=None, dia=None, tope=3):
             "llega": _hhmm(r["llega"]), "min": round(r["total"]),
             "caminata": round(r["caminata"]),
         })
+    _TP["t_plan"] = round(time.time() - _t_plan0, 2)
     _PLANES[clave_p] = (time.time(), [dict(x) for x in out])
     if len(_PLANES) > 300:
         for k in list(_PLANES)[:100]:
