@@ -1888,12 +1888,13 @@ def t_capa_cerca(args: dict) -> dict:
         if len(cerca) < limite:
             nombre = props.get(nombre_campo) if nombre_campo else None
             if not nombre:
-                for k in ("nombre", "name", "titulo", "id"):
+                for k in ("nombre", "name", "titulo", "rotulo", "estacion", "id"):
                     if props.get(k):
                         nombre = props[k]
                         break
             item = {"nombre": nombre, "distancia_km": round(d, 2)}
-            for k in ("municipio", "provincia", "categoria", "tipo", "fecha", "hectareas"):
+            for k in ("municipio", "provincia", "categoria", "tipo", "fecha", "hectareas",
+                      "direccion", "horario", "linea", "operador"):
                 if props.get(k) not in (None, ""):
                     item[k] = props[k]
             cerca.append(item)
@@ -2354,7 +2355,112 @@ def t_geo_renta(args: dict) -> dict:
                      ["ine/municipios"], t0=t0)
 
 
+def _variante_puntos(cid: str, objetivo: str) -> str:
+    """La capa de PUNTOS del mismo tema: «paradas de metro» son paradas, no líneas.
+
+    El buscador de capas puntúa por palabras y «metro» está en «Líneas de Metro de Madrid», que
+    gana. Para «cerca de mí» lo que sirve es la parada, así que si se ha pedido parada/estación se
+    busca la capa homóloga cuyo nombre lo diga y que comparta tema.
+    """
+    pals = {p for p in _norm(objetivo).split()
+            if len(p) > 3 and p not in _VACIAS
+            and not re.search(r"parad|estacion|apeader", p)}  # «paradas» no es el tema
+    for otro, c in _esquema().items():
+        if otro == cid:
+            continue
+        et = _norm(c.get("etiqueta") or "")
+        if not re.search(r"\bparad|\bestacion|\bapeader", et):
+            continue
+        if pals & {p for p in et.split() if len(p) > 3}:
+            return otro
+    return cid
+
+
+def t_visor_cerca(args: dict) -> dict:
+    """«¿Qué paradas de metro tengo cerca?»: resuelve la capa por su nombre de calle, busca
+    alrededor de la posición del usuario y devuelve además las acciones para encenderla y volar
+    hasta ahí. Una llamada hace el trabajo de tres (listar capas → elegir id → buscar cerca →
+    mover mapa), y con tres llamadas el modelo se queda sin presupuesto y contesta de relleno."""
+    t0 = time.time()
+    objetivo = (args.get("capa") or "").strip()
+    lat, lon = args.get("lat"), args.get("lon")
+    if lat is None or lon is None:
+        return error("es.visor.cerca", "falta la ubicación del usuario",
+                     "Pasa lat y lon; el chat las recibe del navegador cuando hay permiso.")
+    if not objetivo:
+        return error("es.visor.cerca", "falta la capa", "Por ejemplo: «paradas de metro».")
+    ci = _visor()
+    if ci is None:
+        return error("es.visor.cerca", "el visor no está disponible en este servidor")
+    cid = ci.buscar_capa(objetivo)
+    if not cid:
+        return error("es.visor.cerca", f"No encuentro ninguna capa para «{objetivo}».",
+                     "Prueba con es.capa.lista y una palabra corta.")
+    # «Paradas de metro» elegía «Líneas de Metro» porque comparten la palabra «metro» y las líneas
+    # puntúan más. Si se piden paradas o estaciones, se busca la capa de PUNTOS de ese mismo tema.
+    if re.search(r"\bparad|\bestacion|\bapeader|\bmarquesina", _norm(objetivo)):
+        cid = _variante_puntos(cid, objetivo)
+    c = _capa_por_id(cid)
+    radio = float(args.get("radio_km") or 1.5)
+    limite = max(1, min(int(args.get("limite") or 6), 20))
+    r = t_capa_cerca({"id": cid, "lat": float(lat), "lon": float(lon),
+                      "radio_km": radio, "limite": limite})
+    if r.get("isError"):
+        return r
+    sd = r.get("structuredData") or {}
+    cerca = sd.get("masCercanos") or []
+    n = sd.get("encontrados") or 0
+
+    def dist(km: float) -> str:
+        return f"{int(round(km * 1000))} m" if km < 1 else f"{km:.1f} km".replace(".", ",")
+
+    if not cerca:
+        texto = (f"Ninguno de «{c.get('etiqueta')}» en {radio:g} km a la redonda de "
+                 f"({lat}, {lon}). La capa existe (id «{cid}»), así que es cuestión de radio o de "
+                 f"que no haya ninguno en esa zona.")
+    else:
+        def ficha(x: dict) -> str:
+            extra = ""
+            if x.get("direccion"):
+                extra += f", {x['direccion']}"
+            if x.get("horario"):
+                extra += f" (abre {x['horario']})"
+            return f"{x['nombre']} a {dist(x['distancia_km'])}{extra}"
+
+        texto = (f"{n} de «{c.get('etiqueta')}» a menos de {radio:g} km de ({lat}, {lon}). "
+                 + "Los más cercanos: "
+                 + "; ".join(ficha(x) for x in cerca[:limite])
+                 + ". Capa encendida y mapa centrado en tu posición.")
+    # El mapa hace lo que se ha pedido sin que el modelo tenga que encadenar más llamadas.
+    acciones = [{"tipo": "capa", "id": cid, "visible": True},
+                {"tipo": "volar", "centro": [float(lon), float(lat)], "zoom": 15,
+                 "etiqueta": "Tu ubicación"}]
+    datos = dict(sd)
+    datos.update({"acciones": acciones, "capa": cid, "etiqueta": c.get("etiqueta")})
+    return responder("es.visor.cerca", texto, datos, [cid], [cid], t0)
+
+
 HERRAMIENTAS = [
+    {
+        "name": "es.visor.cerca",
+        "fn": t_visor_cerca,
+        "description": "QUÉ HAY ALREDEDOR DEL USUARIO. Resuelve la capa por su nombre, busca lo más "
+                       "cercano a su posición y enciende la capa y mueve el mapa. Úsala siempre que "
+                       "diga «cerca», «cerca de mí», «aquí», «a mi alrededor», «qué tengo al lado»: "
+                       "«paradas de metro cerca», «gasolineras cerca de mí», «qué embalses tengo a "
+                       "menos de 20 km». No hace falta listar capas antes: pasa el nombre tal cual.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "capa": {"type": "string", "description": "Nombre de la capa en palabras normales, p. ej. «paradas de metro»"},
+                "lat": {"type": "number", "description": "Latitud del usuario (viene en el contexto)"},
+                "lon": {"type": "number", "description": "Longitud del usuario (viene en el contexto)"},
+                "radio_km": {"type": "number", "description": "Radio en km (por defecto 1,5)"},
+                "limite": {"type": "number", "description": "Cuántos devolver (por defecto 6)"},
+            },
+            "required": ["capa"],
+        },
+    },
     {
         "name": "es.geo.renta",
         "fn": t_geo_renta,

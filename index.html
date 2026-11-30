@@ -1096,7 +1096,7 @@ const mapa = L.map("mapa", {
   /* 0,25 y no 0: con `zoomSnap: 0` el zoom cae en fracciones arbitrarias (6,87), las teselas se
      escalan a un factor que no es potencia de dos y el mapa se ve borroso; a cuartos sigue
      habiendo zoom fino y las teselas quedan nítidas. La rueda redondea a ese mismo paso. */
-  zoomSnap: 0.25, zoomDelta: 0.5, scrollWheelZoom: false,
+  zoomSnap: 0.5, zoomDelta: 0.5, scrollWheelZoom: false,
   zoomAnimation: true, fadeAnimation: false, inertia: true, inertiaDeceleration: 2500,
   renderer: trazos
 }).setView([40.1, -3.7], 6.5);
@@ -1265,18 +1265,14 @@ function activarZoomRueda(map) {
        scrolling down», dice su propio comentario), o sea que arriba es acercarse. Estaba al revés:
        la rueda hacia arriba alejaba y con trackpad parecía que el mapa hacía lo contrario que el dedo. */
     const haciaDentro = delta > 0;
-    const base = gesto && (gesto.destino - actual) * delta >= 0 ? gesto.destino : actual;
-    /* Medio nivel por muesca (la pinza del trackpad, que llega como ctrl+rueda, va a cuartos).
-       Antes eran 0,75 y sin tope de adelanto: girando rápido durante un segundo la rueda se
-       llevaba el mapa de 7,5 a 18 sin parar en ningún sitio intermedio. */
+    /* Se cuenta SIEMPRE desde el zoom que se ve, no desde el destino pendiente. Sumando sobre el
+       destino, girar rápido acumulaba 1,5 niveles por delante y el mapa se saltaba el 15, que es
+       justo el nivel bueno. Ahora cada muesca es medio nivel desde lo que hay en pantalla y el
+       resultado se pega a la rejilla de medio: 14 → 14,5 → 15 → 15,5, sin saltarse ninguno. */
     const paso = e.ctrlKey ? 0.25 : 0.5;
-    const crudo = base + (haciaDentro ? 1 : -1) * paso;
-    /* Tope de adelanto: como mucho 1,5 niveles por delante de lo que se ve en pantalla. La
-       animación alcanza y el siguiente giro sigue avanzando: se puede bajar de 7,5 a 9 sin
-       aterrizar en 15. */
-    if (Math.abs(crudo - actual) > 1.5) return;
+    const crudo = actual + (haciaDentro ? 1 : -1) * paso;
     const destino = Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(),
-      Math.round(crudo * 4) / 4));
+      Math.round(crudo / paso) * paso));
     if (!gesto) {
       if (destino === actual) return;
       map._stop();

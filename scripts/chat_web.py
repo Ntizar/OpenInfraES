@@ -80,7 +80,13 @@ Reglas, sin excepciones:
     luego cuenta en una frase lo que has hecho. Si además pide un dato, pide el dato con su herramienta.
 14. Antes de decir que una capa o un dato NO existe, prueba es.capa.lista con UNA palabra corta
     («recarga», «incendio», «terremoto») y, si sale 0, con otra sinónima. Decir «no hay capa de X»
-    cuando hay 12.144 objetos de X es el peor error posible: el usuario lo comprueba en dos segundos."""
+    cuando hay 12.144 objetos de X es el peor error posible: el usuario lo comprueba en dos segundos.
+15. Si pregunta por lo que hay CERCA («cerca», «aquí», «a mi alrededor», «qué tengo al lado»), usa
+    es.visor.cerca con la lat y lon de la nota de ubicación: resuelve la capa, la enciende y mueve
+    el mapa en una sola llamada. No pidas la ubicación si la nota la trae ni encadenes es.capa.lista.
+16. Horarios y salidas en vivo de metro no existen en esta federación: hay paradas, líneas y los
+    vehículos de Renfe en vivo (es.transporte.vivo). Si piden horarios, dilo en una frase y ofrece
+    lo que sí hay. No inventes andenes ni minutos de espera."""
 
 
 # --------------------------------------------------------------------------
@@ -227,9 +233,12 @@ def _es_saludo(texto: str) -> bool:
     return bool(_SALUDOS.match(texto or "")) and len(texto or "") < 90
 
 
-def responder(mensajes_usuario: list) -> dict:
+def responder(mensajes_usuario: list, contexto: str = "") -> dict:
     t0 = time.time()
-    mensajes = [{"role": "system", "content": SISTEMA}] + mensajes_usuario
+    # El contexto va pegado al sistema y NO al hilo: la ubicación de ahora mismo no debe quedar
+    # en el historial de la conversación para siempre.
+    sistema = SISTEMA + (("\n\n" + contexto.strip()) if contexto and contexto.strip() else "")
+    mensajes = [{"role": "system", "content": sistema}] + mensajes_usuario
     trazas: list[dict] = []
     citados: list[str] = []
     avisos: list[str] = []

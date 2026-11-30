@@ -85,7 +85,8 @@ def cerebro():
     return _CEREBRO["mod"]
 
 
-def relevar(pregunta: str, intencion: dict, historial: list | None = None) -> dict:
+def relevar(pregunta: str, intencion: dict, historial: list | None = None,
+            lat: float | None = None, lon: float | None = None) -> dict:
     """El modelo es el cerebro; las reglas son el atajo.
 
     1. Orden pura de visor («llévame a Bilbao», «km 12 de la A-2, foto»): la regla la resuelve en
@@ -98,7 +99,7 @@ def relevar(pregunta: str, intencion: dict, historial: list | None = None) -> di
     if RE_ORDEN.match(pregunta) and intencion.get("confianza") == "alta" and intencion.get("acciones"):
         intencion["via"] = "reglas"
         return intencion
-    r = pensar(pregunta, historial)
+    r = pensar(pregunta, historial, lat, lon)
     if r is not None:
         # NO se reaprovechan las acciones de la regla cuando contesta el modelo: la regla había
         # encendido «Líneas 400 kV» para una pregunta de recarga de coche y el usuario acababa
@@ -107,7 +108,8 @@ def relevar(pregunta: str, intencion: dict, historial: list | None = None) -> di
     return intencion
 
 
-def pensar(pregunta: str, historial: list) -> dict | None:
+def pensar(pregunta: str, historial: list, lat: float | None = None,
+           lon: float | None = None) -> dict | None:
     """Un turno del modelo con herramientas. None si no hay modelo o no contesta nada útil."""
     mod = cerebro()
     if mod is None:
@@ -115,13 +117,22 @@ def pensar(pregunta: str, historial: list) -> dict | None:
     clave = re.sub(r"\s+", " ", pregunta.strip().lower())
     if historial:
         clave += " | " + re.sub(r"\s+", " ", str(historial[-1].get("content", ""))[:80].lower())
+    if lat is not None and lon is not None:
+        clave += f" | @{lat:.3f},{lon:.3f}"
     if clave in _CACHE:
         return dict(_CACHE[clave])
     mensajes = [{"role": m["role"], "content": m["content"]} for m in historial][-6:]
     mensajes.append({"role": "user", "content": pregunta})
+    contexto = ""
+    if lat is not None and lon is not None:
+        # Sin esto, «paradas de metro cerca» no tenía de dónde tirar: el navegador manda la
+        # posición, pero el modelo no la veía y pedía la ubicación al usuario.
+        contexto = (f"Ubicación del usuario ahora mismo: lat {lat:.5f}, lon {lon:.5f}. "
+                    "Cuando pregunte por lo que hay cerca, «aquí» o «a mi alrededor», usa esas "
+                    "coordenadas con es.visor.cerca. No se las pidas.")
     try:
         with _LOCK:
-            d = mod.responder(mensajes)
+            d = mod.responder(mensajes, contexto=contexto)
     except Exception:
         return None
     texto = (d.get("answer") or "").strip()
@@ -401,7 +412,7 @@ class Handler(BaseHTTPRequestHandler):
             intencion["pregunta"] = pregunta
             # Si la regla contesta de relleno (inventario, «no tengo acceso», un recuento donde
             # se pedía una magnitud), la releva el cerebro con herramientas antes de salir.
-            intencion = relevar(pregunta, intencion, historial)
+            intencion = relevar(pregunta, intencion, historial, lat, lon)
             # Compatibilidad: transporte/chat.js sigue leyendo {accion, lugar, lugares}. El visor
             # nuevo lee {verbo, texto, acciones}. Se mandan los dos, no se rompe ninguno.
             mapa_accion = {"volar": "ir", "cerca": "cerca", "capa": "capas", "filtrar": "capas",
