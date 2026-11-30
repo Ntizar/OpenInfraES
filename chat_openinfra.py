@@ -946,7 +946,8 @@ def rutas_tp(o, d, hora=None, dia=None, tope=3):
         for k, t in enumerate(r["cadena"]):
             sh, prev, cur, salida, llegada, modo, espera, geom = t
             tramos.append({
-                "linea": sh, "de": (p.red(prev[0]).pm.get(prev[1]) or ["?"])[0],
+                "linea": p.red(prev[0]).nombre(sh),
+                "de": (p.red(prev[0]).pm.get(prev[1]) or ["?"])[0],
                 "a": (p.red(cur[0]).pm.get(cur[1]) or ["?"])[0],
                 "salida": _hhmm(salida), "llega": _hhmm(llegada), "espera": round(espera),
                 "color": COLOR_LINEA[k % len(COLOR_LINEA)], "geom": geom or [],

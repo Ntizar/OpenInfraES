@@ -9,6 +9,7 @@ Algoritmo: RAPTOR de 3 rondas. Cada ronda anade un transbordo. Las aristas son:
 La espera al subir se estima como medio intervalo de esa linea en ese perfil de dia.
 """
 import argparse
+import bisect
 import collections
 import json
 import math
@@ -159,10 +160,15 @@ class Red:
         # linea -> [(stop, idx)] y recorridos por nombre corto
         self.por_sh = {}
         self.pos = {}
-        for _, v in self.lin.items():
+        for rid, v in self.lin.items():
+            if not v:
+                continue
+            # por route_id (horarios nuevos, sin colisiones) y por nombre (horarios viejos)
+            self.por_sh[rid] = v[2]
+            self.pos[rid] = {st: i for i, st in enumerate(v[2])}
             if v[0] not in self.por_sh:
                 self.por_sh[v[0]] = v[2]
-                self.pos[v[0]] = {st: i for i, st in enumerate(v[2])}
+                self.pos[v[0]] = self.pos[rid]
         self._cache_dist = {}
         self._largo = {}
         self._lineas = {}
@@ -192,11 +198,26 @@ class Red:
             if perfil >= len(perfiles):
                 continue
             per = perfiles[perfil]
-            if per:
+            if not per:
+                continue
+            if len(per) > 1 and isinstance(per[1], str):
+                # formato viejo: [n, "HH:MM", "HH:MM", intervalo]
+                if len(per) < 4:
+                    continue
                 out[L[0]] = (L[1], per[0], hmm(per[1]), hmm(per[2]), per[3])
+            else:
+                # Horario por RUTA y con horas exactas (scripts/horarios_rutas.py): Renfe, Ouigo,
+                # buses interurbanos. Sin esto, los 70 recorridos que se llaman «AVE» se pisaban
+                # entre sí y solo se podía usar uno.
+                out[L[0]] = (L[1], len(per), per[0], per[-1], 0, per)
         if len(self._lineas) < 200000:
             self._lineas[clave_l] = out
         return out
+
+    def nombre(self, sh):
+        """Nombre visible de una línea: el route_id («0321617000AV006») no se le enseña a nadie."""
+        v = self.lin.get(sh)
+        return (v[0] if v and v[0] else str(sh))
 
     def largo(self, sh):
         """Longitud total del recorrido, en km. Sirve para saber si una línea es urbana o
@@ -219,7 +240,17 @@ class Red:
         de recorrido y se deja el valor de la tabla para lo corto.
         """
         L = self.largo(sh)
-        if modo in (2, -1):            # tren y avión no se tocan
+        if modo == 2:
+            # El tren no va a la misma velocidad en un cercanías que en un AVE. Con 55 km/h para
+            # todo, Madrid-Valencia salía en 7 h y el plan prefería un bus de siete transbordos.
+            if L > 200:
+                return 190
+            if L > 80:
+                return 120
+            if L > 25:
+                return 70
+            return VEL.get(modo, 55)
+        if modo == -1:                 # avión: velocidad de crucero + tiempos de aeropuerto
             return VEL.get(modo, 55)
         urbano, interurbano = (VEL.get(modo, 18), 20)
         if modo in (0, 900):           # tranvía
@@ -350,8 +381,19 @@ class Planificador:
 
     def plan(self, origen, destino, hora, dia=None):
         t0 = hmm(hora)
-        O = self.cerca(origen[0], origen[1], 1200)
-        D = {n: (nom, la, lo) for _, n, nom, la, lo in self.cerca(destino[0], destino[1], 3000)}
+        # El radio se abre por pasos: en ciudad basta 1,2 km / 3 km, pero si el destino es el
+        # centroide de un municipio (o una pedanía), la estación puede estar a 5 km del punto y
+        # el plan devolvía «no hay combinación» para Madrid-Alicante teniendo el AVE en el índice.
+        O = D = None
+        # A escala de ciudad pequeña (Madrid-Alicante) el destino es un centroide y las estaciones
+        # están a 4-5 km: con 3 km no entraba Joaquín Sorolla y el AVE era invisible.
+        escala = (2500, 10000) if hav(origen[0], origen[1], destino[0], destino[1]) > 50_000 else (1200, 3000)
+        for r_o, r_d in (escala, (2500, 6000), (4000, 12000), (6000, 16000)):
+            O = self.cerca(origen[0], origen[1], r_o)
+            if not D:
+                D = {n: (nom, la, lo) for _, n, nom, la, lo in self.cerca(destino[0], destino[1], r_d)}
+            if O and D:
+                break
         if not O or not D:
             return []
 
@@ -373,20 +415,32 @@ class Planificador:
                 red = self.red(cid)
                 if not red:
                     continue
-                for sh, (modo, n, ini_h, fin_h, iv) in red.lineas_de(sid, dia).items():
+                for sh, info in red.lineas_de(sid, dia).items():
+                    modo, n, ini_h, fin_h, iv = info[:5]
+                    tiempos = info[5] if len(info) > 5 else None
                     i = red.pos.get(sh, {}).get(sid)
                     if i is None:
                         continue
-                    porlinea[(cid, sh)].append((t, i, nodo, modo, iv, fin_h))
+                    porlinea[(cid, sh)].append((t, i, nodo, modo, iv, fin_h, tiempos))
 
             siguiente = {}
             for (cid, sh), v in porlinea.items():
                 v.sort()
-                t_mejor, i_mejor, nodo_mejor, modo, iv, fin_h = v[0]
+                t_mejor, i_mejor, nodo_mejor, modo, iv, fin_h, tiempos = v[0]
                 red = self.red(cid)
                 rec = red.por_sh.get(sh) or []
-                salida = t_mejor + max(2, (iv or 15) / 2) + (ANTES_VUELO if modo == -1 else 0)
-                if salida > fin_h:
+                if tiempos:
+                    # Horas exactas: se sube al primer tren/bus que sale DESPUÉS de estar en la
+                    # parada, no «medio intervalo» de una frecuencia que en un AVE no existe.
+                    k = bisect.bisect_left(tiempos, t_mejor + 0.5)
+                    if k >= len(tiempos):
+                        continue                      # ya no queda servicio hoy en esta ruta
+                    salida = tiempos[k] + (ANTES_VUELO if modo == -1 else 0)
+                    espera = max(0.0, tiempos[k] - t_mejor)
+                else:
+                    salida = t_mejor + max(2, (iv or 15) / 2) + (ANTES_VUELO if modo == -1 else 0)
+                    espera = max(2, (iv or 15) / 2) + (ANTES_VUELO if modo == -1 else 0)
+                if not tiempos and salida > fin_h:
                     continue
                 for j, stop in enumerate(rec):
                     if j == i_mejor:
@@ -396,7 +450,7 @@ class Planificador:
                     if llegada < mejor.get(q, 9e9) - 0.01:
                         mejor[q] = llegada
                         padre[q] = ("linea", sh, (nodo_mejor, salida, modo, i_mejor),
-                                    max(2, (iv or 15) / 2) + (ANTES_VUELO if modo == -1 else 0), None, j)
+                                    espera, None, j)
                         siguiente[q] = llegada
 
             # transbordo andando entre redes distintas
