@@ -2454,7 +2454,9 @@ def t_transporte_cerca(args: dict) -> dict:
             frag += (". Próximas: " + "; ".join(trozos)
                      + (" (calculadas con la frecuencia oficial, no paso a paso)"
                         if any(x.get("origen") == "frecuencia" for x in p["salidas"]) else ""))
-        elif p.get("lineas"):
+        elif p.get("lineas") and str(p.get("red")) != "933":
+            # En metro las franjas del NAP son del viaje representativo, no del servicio: decían
+            # «de 00:00 a 01:00» de una estación abierta todo el día. Mejor callar que confundir.
             ventanas = [(l.get("desde"), l.get("hasta")) for l in p["lineas"] if l.get("desde")]
             if ventanas:
                 # GTFS cuenta las horas del servicio: «25:00» son las 01:00 del día siguiente.
