@@ -1449,6 +1449,28 @@ def lugar_tp(texto, lat=None, lon=None):
     t = _norm(re.sub(r"^(a|hacia|hasta|para|en|al|hasta el|hasta la)\s+", "", (texto or "").strip()))
     if not t:
         return None
+    # «Aeropuerto de Barajas» entero solo casa con la terminal de carga, porque es la única parada
+    # con esas tres palabras. Se prueba la frase completa y, si no hay nada, la palabra cabecera.
+    intentos = [(t, 0.0)]
+    piezas = [w for w in t.split() if len(w) > 2 and w not in _VACIAS]
+    if piezas and piezas[0] != t:
+        intentos.append((piezas[0], 0.6))   # la palabra cabecera puntúa un pelín peor
+    mejor = None
+    for intento, extra in intentos:
+        for cand in _lugar_tp_una(intento, lat, lon, extra):
+            if mejor is None or cand[0] < mejor[0]:
+                mejor = cand
+    if mejor is None:
+        return None
+    nota, d, nodo, nom, la, lo = mejor
+    return {"nombre": nom, "lat": la, "lon": lo, "tipo": "parada", "red": nodo[0], "id": nodo[1],
+            "dist_km": round(d, 2)}
+
+
+_VACIAS = {"de", "del", "la", "el", "los", "las", "en", "al", "a", "y", "con", "por", "para"}
+
+
+def _lugar_tp_una(t, lat, lon, extra=0.0):
     cands = []
     for n, nodo, nom, la, lo in _nombres_tp():
         if n == t:
@@ -1464,16 +1486,15 @@ def lugar_tp(texto, lat=None, lon=None):
         d = _dist_km(lat, lon, la, lo) if (lat is not None and lon is not None) else 0.0
         # «Aeropuerto» devolvía la terminal de carga: penaliza lo que no lleva pasajeros.
         if any(pal in n for pal in ("carga", "mercanc", "logistic", "deposito")):
-            nota += 2
+            nota += 5
         cands.append((nota, d, nodo, nom, la, lo))
     if not cands:
         return None
     # Peso doble: el nombre manda, pero un «Aeropuerto» exacto a 449 km no le gana a
     # «Aeropuerto de Barajas» a 12 km. Cada 20 km restan como un escalón de nombre.
-    cands.sort(key=lambda c: c[0] + min(c[1], 80) / 20.0)
-    nota, d, nodo, nom, la, lo = cands[0]
-    return {"nombre": nom, "lat": la, "lon": lo, "tipo": "parada", "red": nodo[0], "id": nodo[1],
-            "dist_km": round(d, 2)}
+    cands = [(nota + min(d, 80) / 20.0 + extra, d, nodo, nom, la, lo)
+             for nota, d, nodo, nom, la, lo in cands]
+    return cands
 
 
 def _dur(minutos):
