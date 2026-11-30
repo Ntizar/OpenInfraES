@@ -1,5 +1,5 @@
 {
- "generado": "2026-11-30T16:17:47",
+ "generado": "2026-11-30T16:34:06",
  "esquema": 1,
  "nota": "Contrato machine-readable del catálogo. La licencia va en tres estados: «pendiente» NO se expone en un MCP público hasta evaluarla.",
  "total": 137,
@@ -16,7 +16,7 @@
    "3": 20
   },
   "descargables_ligeros": 72,
-  "kb_total": 225064.1
+  "kb_total": 225057.3
  },
  "avisos": {
   "pendiente": [],
@@ -118,7 +118,7 @@
    "bytes": 152646,
    "kb": 149.1,
    "fecha_dato": "20261130",
-   "fecha_descarga": "2026-11-30T16:17:41",
+   "fecha_descarga": "2026-11-30T16:32:28",
    "edad_dias": 0,
    "caducado": false
   },
@@ -1416,9 +1416,9 @@
    "ttl_segundos": 300,
    "ultima_verificacion": "2026-11-30",
    "crs": "EPSG:4326",
-   "features": 1270,
-   "bytes": 546720,
-   "kb": 533.9,
+   "features": 1269,
+   "bytes": 546581,
+   "kb": 533.8,
    "fecha_dato": "2026-11-30",
    "fecha_descarga": "2026-11-30",
    "edad_dias": 0,
@@ -1447,9 +1447,9 @@
    "ttl_segundos": 2592000,
    "ultima_verificacion": "2026-11-30",
    "crs": "EPSG:4326",
-   "features": 723,
-   "bytes": 155248,
-   "kb": 151.6,
+   "features": 694,
+   "bytes": 148349,
+   "kb": 144.9,
    "fecha_dato": "2026-11-30",
    "fecha_descarga": "2026-11-30",
    "edad_dias": 0,
