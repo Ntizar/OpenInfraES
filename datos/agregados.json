@@ -1,5 +1,5 @@
 {
- "generado": "2026-11-30T08:44:57Z",
+ "generado": "2026-11-30T09:22:44Z",
  "nota": "Agregados calculados de los GeoJSON de datos/. No se edita a mano.",
  "agua": {
   "capacidad_hm3": 56486,
@@ -16,8 +16,8 @@
   "fuente": "EMSC-CSEM (seismicportal.eu)"
  },
  "trafico": {
-  "incidencias": 1528,
-  "activas": 1528,
+  "incidencias": 1587,
+  "activas": 1587,
   "fuente": "DGT · NAP de Tráfico (DATEX II)"
  },
  "trenes": {
@@ -42,16 +42,16 @@
   "n_gasolina": 10974
  },
  "clima": {
-  "temperatura_media": 6.4,
+  "temperatura_media": 7.7,
   "mas_caliente": {
    "provincia": "Las Palmas",
-   "temperatura": 17.0
+   "temperatura": 17.8
   },
   "mas_frio": {
    "provincia": "Palencia",
    "temperatura": 1.3
   },
-  "actualizado": "2026-11-30T09:30",
+  "actualizado": "2026-11-30T10:15",
   "provincias": 52,
   "fuente": "Open-Meteo",
   "nota": "Modelo interpolado, no estación oficial. Los avisos oficiales son la capa aemet-zonas."
@@ -64,5 +64,5 @@
   "agregado_plantas_tecnologia.csv": "a93f148e9c115591fc770e26a6e37ce0cca1126ce9e7ce316928e319bc666382"
  },
  "huellas_bytes": 4874,
- "sellado": "2026-11-30T08:44:58+00:00"
+ "sellado": "2026-11-30T09:22:45+00:00"
 }
