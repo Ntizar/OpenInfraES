@@ -943,6 +943,9 @@ _SALIDAS_MOTIVO = {}   # (cid, sid, fecha) -> por qué no hay salidas (vacío = 
 _META_RED = {}
 _BAJANDO = {}
 _BAJANDO_LOCK = None
+# Motivo por el que no se pudo bajar una red: se enseña en /api/salud. Un «no hay salidas» sin
+# causa es un diagnóstico imposible desde fuera del contenedor.
+_BAJA_ERROR = {}
 
 
 def _baja_red(cid):

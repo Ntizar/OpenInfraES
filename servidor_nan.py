@@ -67,6 +67,28 @@ _CACHE_MAX = 200
 # vez en la VM (3,9 GB sin swap) es una invitación al OOM: el modelo va de uno en uno.
 _LOCK = threading.Lock()
 
+def _redes_gtfs():
+    """Cuántas redes GTFS tiene el contenedor en cache (se bajan bajo demanda desde el release)."""
+    try:
+        d = os.path.expanduser(os.environ.get("OPENINFRAES_GTFS_COMPLETO",
+                                              "~/.cache/openinfraes-gtfs-completo"))
+        if not os.path.isdir(d):
+            return 0
+        return sum(1 for x in os.listdir(d) if os.path.exists(os.path.join(d, x, "st.txt.gz")))
+    except Exception:
+        return -1
+
+
+def _baja_error():
+    """Último fallo al bajar una red del release (URL, TLS, 404...)."""
+    try:
+        # Sin importar el motor aquí: /api/salud no debe cargar 160 índices solo por preguntar.
+        ia = sys.modules.get("chat_openinfra")
+        return (getattr(ia, "_TP", {}) or {}).get("baja_error") or ""
+    except Exception:
+        return ""
+
+
 def cerebro():
     """Carga perezosa de chat_web. Si falta o falla, se devuelve None y manda la regla."""
     if _CEREBRO["mod"] is not None or _CEREBRO["fallo"]:
@@ -502,6 +524,10 @@ class Handler(BaseHTTPRequestHandler):
                 "herramientas": len(getattr(_CEREBRO["mod"], "HERRAMIENTAS_API", []) or []),
                 "ram_mb": ram,
                 "disco": disco,
+                # Estado de las redes GTFS bajadas bajo demanda: sin esto, «no hay horarios» desde
+                # fuera del contenedor es indistinguible de «no se pudo bajar la red».
+                "redes_gtfs": _redes_gtfs(),
+                "baja_error": _baja_error(),
                 "indices": sorted(os.listdir(DATOS)) if os.path.isdir(DATOS) else [],
             })
         if ruta == "/api/horarios":
