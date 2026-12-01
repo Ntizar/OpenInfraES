@@ -1474,6 +1474,16 @@ def _traduce(capa_id: str, campo: str, codigo: str) -> str:
             or (voc.get("siglas") or {}).get(codigo) or codigo)
 
 
+def _etiqueta_campo(capa_id: str, campo: str) -> str | None:
+    """La etiqueta legible de un campo según el esquema, o None si no está declarada."""
+    for cap in (_esquema().get("capas") or []):
+        if cap.get("id") == capa_id:
+            d = (cap.get("campos") or {}).get(campo)
+            if isinstance(d, dict):
+                return d.get("etiqueta")
+    return None
+
+
 def _capas_visor() -> list[dict]:
     """Las capas que existen de verdad, leídas del propio visor.
 
@@ -1842,6 +1852,7 @@ def t_capa_agregado(args: dict) -> dict:
     acc: dict[str, dict] = {}
     distintos: dict[str, int] = {}
     parcial = False
+    ultimo = None
     caja_tiempo = time.time() + 25
     for f in _objetos_de(rel):
         n_total += 1
@@ -1862,6 +1873,7 @@ def t_capa_agregado(args: dict) -> dict:
         if bbox and not _en_recuadro(f.get("geometry"), bbox):
             continue
         n += 1
+        ultimo = props
         if agrupar:
             v = props.get(agrupar)
             # Se agrupa por SIGNIFICADO, no por código: `viaduct` y `viaduct/yes` son lo mismo y
@@ -1925,6 +1937,11 @@ def t_capa_agregado(args: dict) -> dict:
         "parcial": parcial,
         "nota": None if not parcial else "se cortó a los 25 s: agregado parcial",
     }
+    if op == "cuenta" and n == 1 and ultimo:
+        # Una capa municipal tiene UN punto por municipio: «1 objeto» es «1 municipio», y el
+        # modelo lo leyó como «1 vivienda turística» (1-dic). Se devuelven con él sus magnitudes.
+        datos["objeto_unico"] = {k: v for k, v in ultimo.items()
+                                 if not str(k).startswith("_") and k not in ("lat", "lon", "x", "y")}
     if zona and n == 0:
         comunes = sorted(distintos.items(), key=lambda kv: -kv[1])[:15]
         datos["valores_disponibles"] = [k for k, _ in comunes]
@@ -1935,7 +1952,10 @@ def t_capa_agregado(args: dict) -> dict:
                           f"usa es.capa.consulta con el filtro municipio o es.geo.municipio")
     lineas = [f"{c['id']} — {c.get('etiqueta')}: "]
     if op == "cuenta":
-        lineas.append(f"{n} objetos" + (f" con {etiqueta_zona}" if etiqueta_zona else "")
+        # «1 objeto» en una capa municipal es «1 municipio»; decirlo con la palabra correcta
+        # evita que se lea como «1 vivienda turística» (pasó el 1-dic).
+        plural = ("municipio" if n == 1 else "municipios") if (ultimo and "municipio" in ultimo) else ("objeto" if n == 1 else "objetos")
+        lineas.append(f"{n} {plural}" + (f" con {etiqueta_zona}" if etiqueta_zona else "")
                       + (f" y filtros {filtros}" if filtros else "")
                       + (f" (de {n_total} en la capa)" if not parcial else " (parcial)"))
     else:
@@ -1956,6 +1976,26 @@ def t_capa_agregado(args: dict) -> dict:
                       + ", ".join(datos["valores_disponibles"]))
     if datos.get("aviso"):
         lineas.append("AVISO: " + datos["aviso"])
+    if datos.get("objeto_unico"):
+        mags = []
+        for k, v in datos["objeto_unico"].items():
+            if isinstance(v, bool) or not isinstance(v, (int, float)):
+                continue
+            if str(k).startswith("anyo"):
+                # un año no lleva separador de miles: «anyo_turismo = 2.026» es ilegible
+                mags.append(f"{_etiqueta_campo(c['id'], k) or k} = {int(v)}")
+                continue
+            etq = _etiqueta_campo(c["id"], k) or k
+            if float(v).is_integer():
+                mags.append(f"{etq} = {_miles(v)}")
+            else:
+                mags.append(f"{etq} = {('%.2f' % v).rstrip('0').rstrip('.').replace('.', ',')}")
+            if len(mags) >= 12:
+                break
+        if mags:
+            lineas.append("el objeto es el municipio de la capa (un punto por municipio), no un "
+                          "recuento del fenómeno; sus valores: " + "; ".join(mags))
+            datos["magnitudes"] = mags
     return responder("es.capa.agregado", " ".join(lineas), datos, [c["id"]], [c["id"]], t0)
 
 
