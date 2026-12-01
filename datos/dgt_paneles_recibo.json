@@ -4,9 +4,9 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 936,
+ "features": 932,
  "paneles_localizados": 2539,
- "descargado": "2026-12-01T07:26:54",
+ "descargado": "2026-12-01T07:28:13",
  "mensajes_top": [
   {
    "texto": "PRECAUCION BANCOS DE NIEBLA",
@@ -18,7 +18,7 @@
   },
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
-   "paneles": 69
+   "paneles": 70
   },
   {
    "texto": "@H @F",
@@ -33,10 +33,6 @@
    "paneles": 17
   },
   {
-   "texto": "PROXIMA APERTURA PTE R. ALBERTI",
-   "paneles": 11
-  },
-  {
    "texto": "AUMENTE DISTANCIA DE SEGURIDAD",
    "paneles": 10
   },
@@ -47,10 +43,14 @@
   {
    "texto": "PRECAUCION BANCOS DE NIEBLA · PRECAUCION BANCOS DE NEBOA",
    "paneles": 8
+  },
+  {
+   "texto": "MODERE VELOCIDAD",
+   "paneles": 7
   }
  ],
- "sha256": "55f401706d4c1a1490e3cdb1f93407ea212d45aa3ccef688aa0d610c00c86d04",
- "bytes": 201193,
+ "sha256": "aa5daca1edcf292d1847db361784a4bcbf58defb5d02f2a5ce1b83e340de286b",
+ "bytes": 200695,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-01T07:27:01+00:00"
+ "sellado": "2026-12-01T07:28:18+00:00"
 }
