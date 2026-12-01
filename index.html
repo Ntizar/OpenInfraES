@@ -4732,7 +4732,7 @@ function fueraDeBanda(c, z) {
 /* ¿Esta capa puede verse con la vista y el zoom de ahora? Sin datos todavía, se responde que sí
    (mejor pedir de más que dejar un hueco en el mapa). */
 function seVe(c, vista, z) {
-  if (fueraDeBanda(c, z)) return false;
+  if (fueraDeBanda(c, z) && !c.__manual) return false;
   const b = c.__bbox;
   if (!b) return true;
   return !(b[1] > vista.getNorth() || b[3] < vista.getSouth() ||
@@ -5194,11 +5194,21 @@ function ponerCapa(id, on, silencioso) {
     return true;
   }
   c.__encendida = !!on;          // encendida aunque `ocultaHasta` la deje fuera del mapa
+  /* Encendida a mano: la banda de zoom NO la esconde. Antes, pulsar «semáforos» con el mapa en
+     España encendía el check y no aparecía nada, y el usuario concluía que la capa está vacía. */
+  c.__manual = !!on;
   if (on) {
     /* Ni se dibuja ni se descarga aquí: lo decide `aplicarBandaZoom` con la banda de zoom y el
        turno de capas de puntos. Encender veinte capas de golpe ya no baja veinte ficheros ni
        monta veinte capas de burbujas. */
     if (!silencioso) aplicarBandaZoom();
+    /* Y si el zoom de ahora está fuera de su banda, se acerca: enseñar el mapa vacío justo después
+       de pulsar es peor que mover la vista. */
+    const fuera = fueraDeBanda(c, mapa.getZoom());
+    if (fuera && !silencioso) {
+      const z = fuera === "baja" ? (c.ocultaHasta || c.zoomMin || 0) : (c.zoomMax || 18);
+      if (Math.abs(z - mapa.getZoom()) > 0.01) mapa.setView(mapa.getCenter(), z);
+    }
     if (c.colorCampo || c.colorPorEscala) { ULTIMA_CON_COLOR = id; window.__leyendaOff = false; }
   } else {
     mapa.removeLayer(capas[id]);
@@ -5316,17 +5326,18 @@ function aplicarBandaZoom() {
   const puntos = [], vectores = [];
   for (const c of CAPAS) {
     if (!c.__encendida || !capas[c.id]) continue;
-    if (fueraDeBanda(c, z)) { c.__fondo = false; continue; }
+    if (!c.__manual && fueraDeBanda(c, z)) { c.__fondo = false; continue; }
     (c.tipo === "punto" ? puntos : vectores).push(c);
   }
   puntos.sort((a, b) =>
+    (b.__manual ? 1 : 0) - (a.__manual ? 1 : 0) ||
     (b.__cargada ? 1 : 0) - (a.__cargada ? 1 : 0) ||
     (ESTIMADO[a.id] || 0) - (ESTIMADO[b.id] || 0) ||
     a.id.localeCompare(b.id));
   const turno = new Set(puntos.slice(0, TOPE_PUNTOS));
   for (const c of CAPAS) {
     if (!c.__encendida || !capas[c.id]) continue;
-    const dentro = !fueraDeBanda(c, z);
+    const dentro = !fueraDeBanda(c, z) || !!c.__manual;
     const debe = dentro && (c.tipo !== "punto" || turno.has(c));
     const esta = mapa.hasLayer(capas[c.id]);
     if (debe && !esta) {
