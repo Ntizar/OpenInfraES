@@ -361,6 +361,14 @@ def _num(v, nd=1):
     return round(v, nd) if isinstance(v, (int, float)) else v
 
 
+def _miles(n):
+    """Entero con separador de miles español: 3797 -> «3.797»."""
+    try:
+        return "{:,}".format(int(n)).replace(",", ".")
+    except (TypeError, ValueError):
+        return str(n)
+
+
 # --------------------------------------------------------------------------
 # Herramientas
 # --------------------------------------------------------------------------
@@ -1053,8 +1061,33 @@ def t_geo_municipio(args: dict) -> dict:
         "densidad_hab_km2": round((p.get("poblacion") or 0) / p["area_km2"], 1) if p.get("area_km2") else None,
         "centroide": [round(centro[1], 4), round(centro[0], 4)] if centro else None,
     }
+    # De qué vive el municipio y cuánta vivienda turística tiene: sin esto el modelo solo ve
+    # habitantes y plantas, y contesta «no tengo ese dato» (o lo inventa) con el censo en casa.
+    actividad = {
+        "ocupados": p.get("ocupados"),
+        "anyo": p.get("anyo_ocupacion"),
+        "pct_agricultura_pesca": p.get("pct_agrario"),
+        "pct_industria": p.get("pct_industria"),
+        "pct_construccion": p.get("pct_construccion"),
+        "pct_servicios": p.get("pct_servicios"),
+        "fuente": "INE · Censo de Población (ocupados de 16+)",
+    }
+    turistica = {
+        "viviendas": p.get("viv_turisticas"),
+        "plazas": p.get("plazas_turisticas"),
+        "plazas_por_vivienda": p.get("plazas_por_vivienda"),
+        "pct_sobre_censadas": p.get("pct_viv_turisticas"),
+        "anyo": p.get("anyo_turismo"),
+        "fuente": "INE · viviendas con fines turísticos",
+    }
+    if all(v is None for k, v in actividad.items() if k != "fuente"):
+        actividad = None
+    if all(v is None for k, v in turistica.items() if k != "fuente"):
+        turistica = None
     datos = {
         "municipio": muni,
+        "actividad": actividad,
+        "vivienda_turistica": turistica,
         "energia": {
             "plantas": len(plantas_sel),
             "potenciaMW": round(sum(q.get("installed_capacity_mw") or 0 for q in plantas_sel), 1),
@@ -1075,8 +1108,26 @@ def t_geo_municipio(args: dict) -> dict:
         f"{lineas} tramos de alta tensión con vértice en el término, embalses: {len(emb)}, "
         f"EDAR: {edar}, ETAP: {etap}."
     )
+    if actividad and actividad.get("ocupados"):
+        ramas = [("pct_servicios", "servicios"), ("pct_industria", "industria"),
+                 ("pct_construccion", "construcción"), ("pct_agricultura_pesca", "agricultura y pesca")]
+        # Formatear nodo a nodo: un `.replace(",", ".")` sobre la frase entera se come las comas
+        # que separan las ramas y deja «servicios. 54,4 % industria».
+        reparto = ", ".join(f"{('%.1f' % actividad[k]).replace('.', ',')} % {etq}"
+                            for k, etq in ramas if actividad.get(k) is not None)
+        texto += (f" De sus {_miles(actividad['ocupados'])} ocupados"
+                  f" (Censo {actividad['anyo']}): {reparto}.")
+    if turistica and turistica.get("viviendas") is not None:
+        texto += f" Vivienda turística: {_miles(turistica['viviendas'])} viviendas"
+        if turistica.get("plazas"):
+            texto += f", {_miles(turistica['plazas'])} plazas"
+        if turistica.get("pct_sobre_censadas") is not None:
+            texto += f" ({('%.2f' % turistica['pct_sobre_censadas']).replace('.', ',')} % del parque censado)"
+        if turistica.get("anyo"):
+            texto += f", dato de {turistica['anyo']}"
     return responder("es.geo.municipio", texto, datos,
-                     ["municipios", "plantas", "embalses", "red-electrica", "edar", "etap"],
+                     ["municipios", "plantas", "embalses", "red-electrica", "edar", "etap",
+                      "tejido-productivo", "vivienda-turistica"],
                      [str(muni["cod_ine"])], t0)
 
 

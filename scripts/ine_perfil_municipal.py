@@ -385,7 +385,8 @@ def main():
         print("aplicando a municipios.geojson…", flush=True)
         campos_ap = ["ocupados", "pct_agrario", "pct_industria", "pct_construccion",
                      "pct_servicios", "viv_turisticas", "plazas_turisticas",
-                     "pct_viv_turisticas"]
+                     "pct_viv_turisticas", "plazas_por_vivienda",
+                     "anyo_ocupacion", "anyo_turismo"]
         ruta_m = os.path.join(DATOS, "municipios.geojson")
         gj = json.load(open(ruta_m, encoding="utf-8"))
         puestos = 0
