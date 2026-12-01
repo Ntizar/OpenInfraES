@@ -2,15 +2,15 @@
  "capa": "vocabulario",
  "titulo": "Vocabulario de códigos de las fuentes",
  "fuente": "datos/vocabulario.json (a mano) medido sobre los GeoJSON publicados",
- "generado": "2026-11-29T16:23:23Z",
- "campos_declarados": 17,
+ "generado": "2026-12-01T06:21:07Z",
+ "campos_declarados": 18,
  "codigos_comunes": 9,
  "sin_diccionario": 7,
- "campos_enumerados": 61,
+ "campos_enumerados": 60,
  "campos_con_diccionario": 39,
- "campos_con_huecos": 24,
- "valores": 107708,
- "cobertura_pct": 99.85,
+ "campos_con_huecos": 23,
+ "valores": 108025,
+ "cobertura_pct": 99.82,
  "huecos": {
   "aforos.sensor": {
    "CAUDALIMETRO": 1,
@@ -60,20 +60,18 @@
    "FUERTEVENTURA": 1
   },
   "dgt_incidencias.subtipo": {
-   "visibilityReduced": 7,
+   "visibilityReduced": 35,
    "driveCarefully": 4,
+   "badWeather": 2,
    "vehicleWithOverwideLoad": 1,
    "noOvertaking": 1
   },
   "dgt_incidencias.carril": {
-   "carPoolLane": 8,
-   "middleLane": 1
+   "carPoolLane": 6,
+   "middleLane": 4
   },
   "dgt_incidencias.carretera": {
    "RM": 1
-  },
-  "dgt_paneles.carretera": {
-   "DESCONOCIDA": 1
   },
   "edar.operator": {
    "MARE": 3,
@@ -143,5 +141,5 @@
    "VL": 1
   }
  },
- "texto": "61 campos enumerados · 99.8% de los valores con etiqueta · 24 campos con códigos sin traducir"
+ "texto": "60 campos enumerados · 99.8% de los valores con etiqueta · 23 campos con códigos sin traducir"
 }
