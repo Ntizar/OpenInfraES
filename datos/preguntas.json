@@ -1,0 +1,186 @@
+{
+ "generado": "2026-12-01",
+ "regla": "Solo entran las frases que el visor resuelve sin modelo, comprobadas una a una con chat_openinfra.intencion_local(). Si una deja de resolverse, datos/preguntas.json no se regenera: un ejemplo que no funciona es peor que no tener ejemplo.",
+ "verificadas": 27,
+ "grupos": [
+  {
+   "titulo": "Moverse y mirar",
+   "preguntas": [
+    {
+     "q": "llévame a Bilbao",
+     "verbo": "volar",
+     "ubicacion": false
+    },
+    {
+     "q": "ir a Zamora",
+     "verbo": "volar",
+     "ubicacion": false
+    },
+    {
+     "q": "qué tengo cerca",
+     "verbo": "cerca",
+     "ubicacion": true
+    },
+    {
+     "q": "cámara más cercana",
+     "verbo": "capa",
+     "ubicacion": true
+    }
+   ]
+  },
+  {
+   "titulo": "Encender y filtrar capas",
+   "preguntas": [
+    {
+     "q": "enséñame los embalses",
+     "verbo": "capa",
+     "ubicacion": false
+    },
+    {
+     "q": "enciende los espacios protegidos",
+     "verbo": "capa",
+     "ubicacion": false
+    },
+    {
+     "q": "enséñame los aeropuertos",
+     "verbo": "capa",
+     "ubicacion": false
+    },
+    {
+     "q": "filtra las gasolineras de Madrid",
+     "verbo": "capa",
+     "ubicacion": false
+    },
+    {
+     "q": "qué capas tienes",
+     "verbo": "responder",
+     "ubicacion": false
+    }
+   ]
+  },
+  {
+   "titulo": "Contar por zona",
+   "preguntas": [
+    {
+     "q": "cuántas gasolineras hay en Madrid",
+     "verbo": "responder",
+     "ubicacion": false
+    },
+    {
+     "q": "cuántos km de vía verde hay en Andalucía",
+     "verbo": "responder",
+     "ubicacion": false
+    },
+    {
+     "q": "cuántas depuradoras hay en la Comunidad de Madrid",
+     "verbo": "responder",
+     "ubicacion": false
+    },
+    {
+     "q": "cuántos habitantes tiene Zamora",
+     "verbo": "responder",
+     "ubicacion": false
+    }
+   ]
+  },
+  {
+   "titulo": "De qué vive y cuánta presión tiene (INE)",
+   "preguntas": [
+    {
+     "q": "de qué vive Guissona",
+     "verbo": "responder",
+     "ubicacion": false
+    },
+    {
+     "q": "cuántos ocupados tiene Madrid",
+     "verbo": "responder",
+     "ubicacion": false
+    },
+    {
+     "q": "cuántas viviendas turísticas hay en Yaiza",
+     "verbo": "responder",
+     "ubicacion": false
+    },
+    {
+     "q": "cuánta presión turística tiene Yaiza",
+     "verbo": "responder",
+     "ubicacion": false
+    },
+    {
+     "q": "cuántas plazas turísticas hay en Calvià",
+     "verbo": "responder",
+     "ubicacion": false
+    },
+    {
+     "q": "cuántas farmacias hay en Santander",
+     "verbo": "responder",
+     "ubicacion": false
+    },
+    {
+     "q": "renta media de Madrid",
+     "verbo": "responder",
+     "ubicacion": false
+    },
+    {
+     "q": "densidad de Barcelona",
+     "verbo": "responder",
+     "ubicacion": false
+    },
+    {
+     "q": "cuánta gente mayor de 65 hay en Santander",
+     "verbo": "responder",
+     "ubicacion": false
+    }
+   ]
+  },
+  {
+   "titulo": "Cruzar dos capas",
+   "preguntas": [
+    {
+     "q": "mezcla renta con hidráulica",
+     "verbo": "mezclar",
+     "ubicacion": false
+    },
+    {
+     "q": "dónde está la eólica más potente de España",
+     "verbo": "responder",
+     "ubicacion": false
+    }
+   ]
+  },
+  {
+   "titulo": "Precios, tráfico, aire y ruido",
+   "preguntas": [
+    {
+     "q": "gasolinera más barata de Madrid",
+     "verbo": "responder",
+     "ubicacion": false
+    },
+    {
+     "q": "atascos en Barcelona",
+     "verbo": "responder",
+     "ubicacion": false
+    },
+    {
+     "q": "calidad del aire en Madrid",
+     "verbo": "responder",
+     "ubicacion": false
+    }
+   ]
+  }
+ ],
+ "con_modelo": [
+  {
+   "q": "¿por qué es mala idea poner una planta solar en ese monte?",
+   "nota": "razonamiento libre con los datos del mapa"
+  },
+  {
+   "q": "compárame Torrejón y Alcalá para un data center",
+   "nota": "pide razonamiento, no un dato"
+  },
+  {
+   "q": "dame un informe del municipio de Toledo",
+   "nota": "informe redactado"
+  }
+ ]
+}

@@ -2921,6 +2921,35 @@ def t_transporte_ruta(args: dict) -> dict:
                      [], t0=t0)
 
 
+def t_ayuda_preguntas(args: dict) -> dict:
+    """El manual de preguntas: qué se le puede pedir al sistema y con qué frase.
+
+    Existe porque un agente nuevo no sabe que «de qué vive» es una pregunta que hay dato, y
+    porque el usuario no debería memorizar sintaxis. Solo contiene frases comprobadas con
+    `chat_openinfra.intencion_local()` (las genera `scripts/preguntas.py`).
+    """
+    t0 = time.time()
+    d = cargar_json("preguntas.json") or {}
+    grupos = d.get("grupos") or []
+    filtro = _norm(args.get("grupo") or "")
+    if filtro:
+        grupos = [g for g in grupos if filtro in _norm(g.get("titulo") or "")]
+        if not grupos:
+            return error("es.ayuda.preguntas", f"no hay grupo que case con «{args.get('grupo')}»",
+                         "grupos: " + "; ".join(g.get("titulo") or "" for g in (d.get("grupos") or [])))
+    lineas = [f"Manual de preguntas del visor: {d.get('verificadas')} frases comprobadas una a una."]
+    for g in grupos:
+        lineas.append("· " + (g.get("titulo") or "") + ": "
+                      + "; ".join(p.get("q") or "" for p in (g.get("preguntas") or [])))
+    if not filtro and d.get("con_modelo"):
+        lineas.append("· Necesitan el modelo (no las resuelven las reglas): "
+                      + "; ".join(c.get("q") or "" for c in d["con_modelo"]))
+    datos = {"verificadas": d.get("verificadas"), "grupos": grupos,
+             "con_modelo": [] if filtro else (d.get("con_modelo") or []),
+             "regla": d.get("regla"), "generado": d.get("generado")}
+    return responder("es.ayuda.preguntas", " ".join(lineas), datos, [], None, t0)
+
+
 HERRAMIENTAS = [
     {
         "name": "es.transporte.ruta",
@@ -3383,6 +3412,23 @@ HERRAMIENTAS = [
             "required": ["id", "lat", "lon"],
         },
         "ejemplo": {"id": "ciudad-cementerios", "lat": 42.3439, "lon": -3.6969, "radio_km": 15},
+    },
+    {
+        "name": "es.ayuda.preguntas",
+        "fn": t_ayuda_preguntas,
+        "description": "QUÉ SE LE PUEDE PREGUNTAR A ESTE SISTEMA, con ejemplos que funcionan. Devuelve los "
+                       "grupos de preguntas del manual (datos/preguntas.json), cada una comprobada contra el "
+                       "propio asistente. Úsala cuando el usuario no sepa qué pedir, cuando pregunte «¿qué "
+                       "puedo preguntarte?» o antes de inventar una forma rara de pedir un dato: aquí está la "
+                       "manera que el sistema entiende. No es un dato del territorio; es la guía de uso.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "grupo": {"type": "string", "description": "Filtra por grupo (opcional)"},
+            },
+            "required": [],
+        },
+        "ejemplo": {},
     },
 ]
 

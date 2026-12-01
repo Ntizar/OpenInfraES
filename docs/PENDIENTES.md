@@ -7,6 +7,20 @@ Estado a 2026-12-01: **107 capas con datos** + 3 en imagen, 19 grupos, 139 entra
 
 ## Prioridad 0 — hechas el 1-dic (pedido: datos limpios para que los agentes hagan proyectos)
 
+### 0.0 ✅ HECHO (1-dic) — El manual de preguntas, verificado contra el propio chat
+- **Qué es**: `datos/preguntas.json`, 27 frases que el sistema resuelve **sin modelo** agrupadas
+  por intención (moverse, encender capas, contar por zona, de qué vive y presión turística, cruzar
+  capas, precios/tráfico/aire), más 3 marcadas como «necesitan el modelo».
+- **Cómo se genera**: `scripts/preguntas.py` pasa cada frase por `chat_openinfra.intencion_local()`
+  y comprueba el verbo y una palabra del texto. Si una deja de resolverse, **el script falla y no
+  regenera el JSON**: un ejemplo que no funciona es peor que no tener ejemplo.
+- **Dónde se ve**: botón «❓ Preguntar» dentro del menú del visor (no flotando) → panel con los
+  chips; al pulsar uno, se rellena `#ia-q` del asistente y se envía.
+- **Para agentes**: herramienta MCP `es.ayuda.preguntas` (28 con ella), que devuelve el manual para
+  que un agente sepa qué pedir antes de inventar sintaxis.
+- **Medido**: 27/27 verificadas; navegador headless con 30 chips en 7 grupos, 0 errores JS y el
+  chip «llévame a Bilbao» llega al asistente.
+
 ### 0.1 ✅ HECHO (1-dic) — Tejido productivo y vivienda turística por municipio (INE)
 - **Qué aporta**: las dos preguntas que un agente se hace al plantear un proyecto y que el visor no
   respondía — «¿de qué vive este municipio?» y «¿cuánta presión turística tiene?» — con dato oficial

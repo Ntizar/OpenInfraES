@@ -561,6 +561,25 @@
     padding:20px 24px 22px; box-shadow:0 24px 70px rgba(0,0,0,.7); font-size:12.6px; }
   #salud-x { position:absolute; top:10px; right:12px; background:transparent; border:0;
     color:var(--suave); font-size:17px; cursor:pointer; }
+  /* «Cómo preguntar»: mismo velo y misma caja que el diagnóstico, para no inventar otro patrón */
+  #velo-preguntas { position:fixed; inset:0; background:rgba(4,7,12,.86); z-index:3000;
+    display:flex; align-items:center; justify-content:center; }
+  #velo-preguntas[hidden] { display:none; }
+  #caja-preguntas { position:relative; width:min(720px, 94vw); max-height:86vh; overflow-y:auto;
+    background:var(--panel-solido); border:1px solid var(--borde-fuerte); border-radius:8px;
+    padding:20px 24px 22px; box-shadow:0 24px 70px rgba(0,0,0,.7); font-size:12.6px; }
+  #preguntas-x { position:absolute; top:10px; right:12px; background:transparent; border:0;
+    color:var(--suave); font-size:17px; cursor:pointer; }
+  #caja-preguntas h3 { margin:0 0 4px; font-size:18px; color:var(--tinta); }
+  #caja-preguntas .pg-grupo { margin-top:16px; }
+  #caja-preguntas h4 { margin:0 0 6px; font-size:12.5px; color:var(--suave);
+    text-transform:uppercase; letter-spacing:.06em; }
+  #caja-preguntas .pg-chips { display:flex; flex-wrap:wrap; gap:6px; }
+  #caja-preguntas .pg-chip { background:var(--panel); border:1px solid var(--borde);
+    border-radius:999px; padding:5px 11px; font-size:12.2px; color:var(--tinta); cursor:pointer;
+    font-family:inherit; text-align:left; }
+  #caja-preguntas .pg-chip:hover { border-color:#f59e0b; color:#f59e0b; }
+  #caja-preguntas .pg-nota { margin:0 0 8px; color:var(--suave); font-size:11.8px; }
   #caja-salud h3 { margin:0 0 4px; font-size:18px; color:var(--tinta); }
   #caja-salud .sb { color:var(--suave); font-size:11.4px; margin-bottom:16px; }
   #caja-salud .resumen { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
@@ -787,6 +806,7 @@
     <button id="btn-catalogo" title="Catálogo: todas las capas, sus campos y su fuente, sin cargar el mapa"><b>▦</b>Catálogo</button>
     <button id="btn-enlace" title="Copiar enlace a esta vista"><b>⧉</b>Enlace</button>
     <button id="btn-salud" title="Diagnóstico: capas vacías, fuentes sin declarar y errores"><b>⚕</b>Salud</button>
+    <button id="btn-preguntas" title="Cómo preguntar: frases que el asistente entiende, comprobadas"><b>❓</b>Preguntar</button>
     <button id="btn-proyecto" title="Qué es este proyecto y de dónde sale cada dato"><b>◈</b>Proyecto</button>
     <button id="btn-tema" title="Cambiar tema"><b>◐</b>Tema</button>
   </div>
@@ -802,6 +822,12 @@
 </div>
 
 <div id="velo-salud" hidden><div id="caja-salud"><button id="salud-x">✕</button><div id="salud-cuerpo"></div></div></div>
+<div id="velo-preguntas" hidden><div id="caja-preguntas">
+  <button id="preguntas-x" title="Cerrar">✕</button>
+  <h3>Cómo preguntar</h3>
+  <div class="pg-nota" id="preguntas-nota">Cargando…</div>
+  <div id="preguntas-cuerpo"></div>
+</div></div>
 <div id="kpis"></div>
 <div id="leyenda" hidden></div>
 <div id="panel-dato" hidden>
@@ -2314,7 +2340,7 @@ for (const c of CAPAS) {
 
 // Version de los datos: se sube al regenerar los geojson. Sin ella el navegador puede seguir
 // sirviendo de cache un fichero viejo y los cambios no aparecen por mucho que recargues.
-const VER_DATOS = "2026-12-01a";
+const VER_DATOS = "2026-12-01b";
 
 const grupos = {}, capas = {}, conteo = {}, elementos = {}, datos = {}, INDICE = [];
 let INFO_CAPA = null;   // la capa cuyo resumen está abierto en el panel derecho (no se suelta)
@@ -6088,6 +6114,62 @@ document.getElementById("salud-x").addEventListener("click", () => {
 });
 document.getElementById("velo-salud").addEventListener("click", e => {
   if (e.target.id === "velo-salud") e.target.hidden = true;
+});
+
+/* «Cómo preguntar»: el manual sale de datos/preguntas.json, que solo guarda frases comprobadas
+   una a una con intencion_local(). Si el fichero no está, se dice: nunca se inventa una lista. */
+let manual = null;
+function pintaPreguntas() {
+  const d = manual;
+  const nota = document.getElementById("preguntas-nota");
+  const cuerpo = document.getElementById("preguntas-cuerpo");
+  nota.textContent = d.verificadas + " frases comprobadas contra el propio asistente. " +
+    "Pulsa una y se pregunta sola. Dilo como hablas: no hay sintaxis que memorizar.";
+  const chips = (lista) => '<div class="pg-chips">' + lista.map(p =>
+    '<button type="button" class="pg-chip" data-q="' + esc(p.q) + '">' + esc(p.q) + '</button>'
+  ).join("") + '</div>';
+  let h = d.grupos.map(g => '<div class="pg-grupo"><h4>' + esc(g.titulo) + '</h4>' +
+    chips(g.preguntas) + '</div>').join("");
+  if ((d.con_modelo || []).length) {
+    h += '<div class="pg-grupo"><h4>Necesitan el modelo</h4>' +
+      '<div class="pg-nota">Estas no las resuelven las reglas: piden razonamiento. Si el modelo ' +
+      'no está disponible, no contestan.</div>' + chips(d.con_modelo) + '</div>';
+  }
+  cuerpo.innerHTML = h;
+}
+async function abrirPreguntas() {
+  document.getElementById("velo-preguntas").hidden = false;
+  if (manual) return;
+  try {
+    const r = await fetch("datos/preguntas.json?v=" + VER_DATOS, { cache: "no-store" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    manual = await r.json();
+    pintaPreguntas();
+  } catch (e) {
+    document.getElementById("preguntas-nota").textContent =
+      "No he podido cargar el manual (" + e.message + "). El asistente sigue funcionando: " +
+      "pregúntale como hablas.";
+  }
+}
+document.getElementById("btn-preguntas").addEventListener("click", abrirPreguntas);
+document.getElementById("preguntas-x").addEventListener("click", () => {
+  document.getElementById("velo-preguntas").hidden = true;
+});
+document.getElementById("velo-preguntas").addEventListener("click", e => {
+  if (e.target.id === "velo-preguntas") e.target.hidden = true;
+});
+document.getElementById("preguntas-cuerpo").addEventListener("click", e => {
+  const b = e.target.closest("[data-q]");
+  if (!b) return;
+  const q = b.dataset.q;
+  document.getElementById("velo-preguntas").hidden = true;
+  const caja = document.getElementById("ia-caja");
+  const btn = document.getElementById("ia-btn");
+  if (btn && caja && !caja.classList.contains("on")) btn.click();
+  const campo = document.getElementById("ia-q");
+  const env = document.getElementById("ia-env");
+  if (campo && env) { campo.value = q; env.click(); }
+  else if (navigator.clipboard) { navigator.clipboard.writeText(q).catch(() => {}); }
 });
 
 /* los cuatro chips abren su panel; dentro del panel, un botón puede encender la capa */
