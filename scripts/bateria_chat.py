@@ -51,6 +51,8 @@ PREGUNTAS = [
     ("qué capas hay de agua", MAD, r"(embalse|agua|EDAR)"),
     ("paradas de metro cerca", None, r"(ubicaci|permiso|sitio|Sol)"),
     ("cuántos habitantes tiene Santander", MAD, r"17[0-9][.,]\d\d\d"),
+    ("cómo voy en avión de Madrid a Palma de Mallorca", MAD, r"(Vuelo|vuelo)\s?[A-Z0-9]{2}\s?\d{3,4}|vuelo"),
+    ("cómo voy en avión de Santander a Sevilla", (43.4617, -3.8100), r"(no hay vuelo directo|sin vuelo directo|tren)"),
     ("y en Torrelavega", MAD, r"5[0-9][.,]\d\d\d"),
 ]
 

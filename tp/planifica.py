@@ -303,6 +303,7 @@ class RedVuelos:
     def __init__(self, datos):
         self.pm, self.lin, self.hor = {}, {}, {}
         self.por_sh, self.pos, self._dur, self._largo = {}, {}, {}, {}
+        self.nums = collections.defaultdict(dict)   # clave -> {minuto de salida: nº de vuelo}
         self._c = {k: (a["lat"], a["lon"]) for k, a in (datos.get("aeropuertos") or {}).items()}
         for k, a in (datos.get("aeropuertos") or {}).items():
             self.pm[k] = [a.get("nombre") or k, a["lat"], a["lon"]]
@@ -317,11 +318,16 @@ class RedVuelos:
             if t1 <= t0 or v["de"] not in self._c or v["a"] not in self._c:
                 continue
             vuelos.append((t0, t1, v))
-        base = min((t0 for t0, _, _ in vuelos), default=dt.datetime.now()).date()
         for t0, t1, v in vuelos:
             clave = (v.get("aerolinea") or v["vuelo"][:2]) + "/" + v["de"] + v["a"]
-            minutos = int((t0 - dt.datetime.combine(base, dt.time())).total_seconds() // 60)
+            # MINUTOS = HORA DEL DÍA, no desde la fecha del snapshot. El snapshot trae hoy y
+            # mañana (y al generarse de noche se queda con vuelos de ayer): restando la fecha
+            # mínima, los vuelos de hoy caían +1.440 min y el plan los leía como «mañana», así
+            # que nunca ganaban a un tren y el avión era invisible (Madrid-Palma: 840 min en
+            # vez de 322). El horario de un corredor se repite a diario: se usa la hora.
+            minutos = t0.hour * 60 + t0.minute
             salidas[(v["de"], clave)].append(minutos)
+            self.nums[clave][minutos] = v["vuelo"]
             if not v.get("est"):
                 durs[clave].append((t1 - t0).total_seconds() / 60.0)
         for (o, clave), mins in salidas.items():
@@ -340,7 +346,19 @@ class RedVuelos:
         self._cache_dist, self._lineas = {}, {}
 
     def nombre(self, sh):
+        """«Vuelo IB SDR→MAD»: la línea se llama por lo que es. Antes decía «IB SDRMAD» y ni el
+        modelo ni el usuario veían un avión ahí: el chat contestaba que no tenía vuelos."""
+        rec = self.por_sh.get(sh) or []
+        if len(rec) == 2:
+            return "Vuelo %s %s→%s" % (sh.split("/")[0], rec[0], rec[1])
         return sh.replace("/", " ")
+
+    def vuelo_de(self, sh, minuto):
+        """Número de vuelo que sale en ese minuto por ese corredor (None si no hay)."""
+        try:
+            return self.nums.get(sh, {}).get(int(minuto))
+        except (TypeError, ValueError):
+            return None
 
     def lineas_de(self, sid, dia=None):
         perfil = perfil_de_dia(dia)
@@ -553,11 +571,15 @@ class Planificador:
                 if tiempos:
                     # Horas exactas: se sube al primer tren/bus que sale DESPUÉS de estar en la
                     # parada, no «medio intervalo» de una frecuencia que en un AVE no existe.
-                    k = bisect.bisect_left(tiempos, t_mejor + 0.5)
+                    # En un vuelo el margen va HACIA ATRÁS: hay que estar en la terminal
+                    # ANTES de que salga. Sumándolo a la salida, el plan decía «sale 10:50» de
+                    # un vuelo que sale a las 10:05 y el viaje entero se leía 45 min tarde.
+                    margen = ANTES_VUELO if modo == -1 else 0.5
+                    k = bisect.bisect_left(tiempos, t_mejor + margen)
                     if k >= len(tiempos):
                         continue                      # ya no queda servicio hoy en esta ruta
-                    salida = tiempos[k] + (ANTES_VUELO if modo == -1 else 0)
-                    espera = max(0.0, tiempos[k] - t_mejor)
+                    salida = tiempos[k]
+                    espera = max(0.0, salida - margen - t_mejor)
                 else:
                     salida = t_mejor + max(2, (iv or 15) / 2) + (ANTES_VUELO if modo == -1 else 0)
                     espera = max(2, (iv or 15) / 2) + (ANTES_VUELO if modo == -1 else 0)

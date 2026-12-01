@@ -945,12 +945,21 @@ def rutas_tp(o, d, hora=None, dia=None, tope=3):
         tramos = []
         for k, t in enumerate(r["cadena"]):
             sh, prev, cur, salida, llegada, modo, espera, geom = t
+            red = p.red(prev[0])
+            nombre_linea = red.nombre(sh)
+            # Un vuelo se nombra con su número: «Vuelo IB1060 SDR→MAD». Con el genérico «IB SDRMAD»
+            # ni el modelo ni el usuario sabían que ahí había un avión.
+            if modo == -1 and hasattr(red, "vuelo_de"):
+                num = red.vuelo_de(sh, salida)
+                if num:
+                    nombre_linea = "Vuelo %s %s→%s" % (num, red.por_sh[sh][0], red.por_sh[sh][1])
             tramos.append({
-                "linea": p.red(prev[0]).nombre(sh),
+                "linea": nombre_linea,
                 "de": (p.red(prev[0]).pm.get(prev[1]) or ["?"])[0],
                 "a": (p.red(cur[0]).pm.get(cur[1]) or ["?"])[0],
                 "salida": _hhmm(salida), "llega": _hhmm(llegada), "espera": round(espera),
                 "color": COLOR_LINEA[k % len(COLOR_LINEA)], "geom": geom or [],
+                "avion": modo == -1,
             })
         linea_completa = []
         for t in tramos:

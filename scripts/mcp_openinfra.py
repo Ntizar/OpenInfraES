@@ -2116,6 +2116,10 @@ INTENCIONES = [
      "es.agua.embalses", "reserva embalsada por cuenca"),
     (("depuradora", "edar", "saneamiento", "depuracion", "depuración"),
      "es.metricas", "capacidad declarada de las EDAR y su cobertura"),
+    (("vuelo", "vuelos", "avión", "avion", "aeropuerto", "volar", "vuela", "billete de avión",
+      "como ir", "cómo ir", "como llego", "cómo llego", "mejor forma de ir"),
+     "es.transporte.ruta", "plan de viaje con horarios reales: tren, bus, metro, cercanías y AVIÓN "
+                           "(vuelos reales de Aena, salidas de hoy y mañana)"),
     (("tren", "renfe", "cercanias", "cercanías", "gtfs", "autobus"),
      "es.transporte.vivo", "vehículos de transporte público en vivo"),
     (("trafico", "tráfico", "dgt", "carretera", "incidencia", "corte"),
@@ -2664,6 +2668,18 @@ def t_visor_cerca(args: dict) -> dict:
     return responder("es.visor.cerca", texto, datos, [cid], [cid], t0)
 
 
+def _antes_vuelo() -> int:
+    """Margen de facturación que usa el planificador, leído de planifica.ANTES_VUELO (45 min).
+
+    No se copia el número: si mañana cambia, el texto del chat cambia con él.
+    """
+    try:
+        import planifica as _pl
+        return int(_pl.ANTES_VUELO)
+    except Exception:  # noqa: BLE001
+        return 45
+
+
 def t_transporte_ruta(args: dict) -> dict:
     """La mejor forma de ir de donde estás a un sitio, con los horarios del GTFS del repo.
 
@@ -2736,10 +2752,25 @@ def t_transporte_ruta(args: dict) -> dict:
         transbordos = max(0, len(x["tramos"]) - 1)
         cam = x.get("caminata") or 0
         paseo = f", {cam:.0f} m andando hasta la parada" if cam and cam > 60 else ""
+        # Los tramos de vuelo se dicen como lo que son: si el plan lleva avión, el texto no puede
+        # dejarlo en «con IB SDRMAD», que el modelo leía luego como un autobús y contestaba «no hay
+        # vuelos». Y el margen de facturación ya va descontado en la espera.
+        aviones = [t for t in x["tramos"] if t.get("avion")]
+        vuelo_txt = ""
+        if aviones:
+            vuelo_txt = (" (en avión: " + ", ".join(t["linea"] for t in aviones)
+                         + f"; hay que estar en la terminal {_antes_vuelo()} min antes de la salida)")
         partes.append(
             f"{'Mejor opción' if i == 0 else 'Otra'}: sale {x['salida']}{paseo} con "
             f"{' + '.join(x['lineas'])} y llega {x['llega']} ({x['min']} min"
-            f"{', sin transbordos' if transbordos == 0 else f', {transbordos} transbordo(s)'})")
+            f"{', sin transbordos' if transbordos == 0 else f', {transbordos} transbordo(s)'})"
+            f"{vuelo_txt}")
+        # El detalle tramo a tramo evita el error más caro: el modelo leía «sale 08:25» (el bus)
+        # y lo contaba como la hora del vuelo. Con las horas de cada tramo delante, las copia.
+        if i == 0:
+            partes.append("Detalle: " + "; ".join(
+                f"{t['linea']} {t['de'].split('(')[0].strip()} → {t['a'].split('(')[0].strip()}"
+                f" {t['salida']}-{t['llega']}" for t in x["tramos"]))
         acciones.append({
             "tipo": "ruta_tp", "modo": "tp",
             "titulo": f"{o['nombre']} → {d['nombre']} en transporte público",
@@ -2771,7 +2802,13 @@ HERRAMIENTAS = [
         "description": "LA MEJOR FORMA DE IR DE UN SITIO A OTRO con transporte público real: líneas, "
                        "salida, llegada, transbordos y caminata de cada extremo, con alternativas y "
                        "comparación andando y en bici. Es la herramienta de «cómo llego a X», «qué me "
-                       "conviene», «tengo que transbordar». Manda al visor las opciones para pintarlas: "
+                       "conviene», «tengo que transbordar». VUELA: el planificador mete los VUELOS "
+                       "REALES de Aena (todos los aeropuertos españoles, salidas de hoy y mañana) "
+                       "como una línea más, con la hora de facturación incluida, así que «cómo ir en "
+                       "avión de A a B» y «avión o tren» se contestan con esta herramienta y con "
+                       "ninguna otra. Devuelve la combinación con el número de vuelo y las horas; "
+                       "di si hay escala o es directo, y que el horario es de hoy y mañana. "
+                       "Manda al visor las opciones para pintarlas: "
                        "no describas la ruta, usa esta herramienta y deja que se dibuje.",
         "inputSchema": {
             "type": "object",
