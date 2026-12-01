@@ -1368,12 +1368,36 @@ def _alias_de(nombre, codigo=None) -> set:
     return {_norm(f) for f in formas if _norm(f)}
 
 
+_CACHE_MUNIS: dict[str, int] = {}
+
+
+def _es_municipio(z: str) -> bool:
+    """¿La zona pedida es un municipio? El índice del proyecto trae 9.815 nombres normalizados.
+
+    Sin esto, «Yaiza» se comparaba contra el campo `provincia` y el agregado devolvía 0 objetos;
+    el modelo leía ese 0 como «no hay datos en Yaiza» con las 2.243 viviendas delante (1-dic).
+    """
+    global _CACHE_MUNIS
+    if not _CACHE_MUNIS:
+        try:
+            d = cargar_json("indice_municipios.json") or {}
+        except Exception:
+            d = {}
+        _CACHE_MUNIS = {k: 1 for k in (d.get("municipios") or {})}
+    return z in _CACHE_MUNIS
+
+
 def _filtro_zona(zona: str) -> tuple[str, set, str]:
     """«Galicia» → las cuatro provincias; «Toledo» → Toledo. Devuelve
     (campo, alias, etiqueta legible). Si no se reconoce, se compara tal cual
     contra el valor de la capa, que es lo que el usuario ha escrito.
+
+    El campo que se devuelve es el que corresponde al TIPO de zona; en el bucle se usa ese si la
+    capa lo tiene y, si no, el campo de zona genérico de la capa.
     """
     z = _norm(zona)
+    if _es_municipio(z):
+        return "municipio", {z}, str(zona)
     provincias, ccaas = _tablas_geo()
     for cod, (nombre, _nuts) in provincias.items():
         alias = _alias_de(nombre, cod)
@@ -1806,8 +1830,9 @@ def t_capa_agregado(args: dict) -> dict:
     filtros = args.get("filtros") or {}
     limite = max(1, min(int(args.get("limite") or 25), 200))
     alias_zona, etiqueta_zona = None, None
+    campo_zona = None
     if zona:
-        _campo, alias_zona, etiqueta_zona = _filtro_zona(zona)
+        campo_zona, alias_zona, etiqueta_zona = _filtro_zona(zona)
     n_total = n = 0
     cobertura = 0
     suma = 0.0
@@ -1821,7 +1846,11 @@ def t_capa_agregado(args: dict) -> dict:
     for f in _objetos_de(rel):
         n_total += 1
         props = f.get("properties") or {}
-        kz = _campo_zona(props) if alias_zona else None
+        kz = None
+        if alias_zona:
+            # El campo del tipo de zona pedido (municipio/provincia) si la capa lo trae; si no,
+            # el genérico. Comparar «Yaiza» contra `provincia` es lo que devolvía 0 objetos.
+            kz = campo_zona if campo_zona in props else _campo_zona(props)
         if alias_zona:
             kv = _norm(props.get(kz)) if kz else ""
             if kv:
@@ -1899,6 +1928,11 @@ def t_capa_agregado(args: dict) -> dict:
     if zona and n == 0:
         comunes = sorted(distintos.items(), key=lambda kv: -kv[1])[:15]
         datos["valores_disponibles"] = [k for k, _ in comunes]
+        # Un 0 por no encontrar la zona NO es «no hay datos»: el modelo llegó a contestar que
+        # Yaiza no tenía viviendas turísticas. Se dice en `aviso` y en el texto.
+        datos["aviso"] = (f"la zona «{etiqueta_zona}» no aparece en el campo «{campo_zona}» de esta "
+                          f"capa; este 0 no significa que el dato no exista. Si la capa es municipal, "
+                          f"usa es.capa.consulta con el filtro municipio o es.geo.municipio")
     lineas = [f"{c['id']} — {c.get('etiqueta')}: "]
     if op == "cuenta":
         lineas.append(f"{n} objetos" + (f" con {etiqueta_zona}" if etiqueta_zona else "")
@@ -1920,6 +1954,8 @@ def t_capa_agregado(args: dict) -> dict:
     if zona and n == 0 and datos.get("valores_disponibles"):
         lineas.append("Valores que sí existen en la capa: "
                       + ", ".join(datos["valores_disponibles"]))
+    if datos.get("aviso"):
+        lineas.append("AVISO: " + datos["aviso"])
     return responder("es.capa.agregado", " ".join(lineas), datos, [c["id"]], [c["id"]], t0)
 
 
@@ -3616,8 +3652,21 @@ def autochequeo() -> int:
     if not (d.get("answerable") and d.get("solo_mapa")):
         fallos.append("control: «inundación» debe contestarse como mapa (WMS), no como dato")
         print("  FALLO control: «inundación» no se reconoce como capa de mapa")
-    print(f"  ok    controles semánticos: {len(CONTROLES)} preguntas encuentran su capa y "
-          f"1 que solo existe como mapa lo dice")
+    # Regresión 1-dic: «zona=Yaiza» se comparaba contra el campo provincia y devolvía 0 objetos;
+    # el modelo lo leía como «no hay viviendas turísticas en Yaiza» con las 2.243 delante.
+    r = t_capa_agregado({"id": "vivienda-turistica", "zona": "Yaiza",
+                         "campo": "viv_turisticas", "operacion": "suma"})
+    d = r.get("structuredData") or {}
+    if d.get("coincidencias") != 1 or d.get("valor") != 2243:
+        fallos.append(f"control zona=municipio: Yaiza dio {d.get('coincidencias')} objetos y "
+                      f"{d.get('valor')} (esperado 1 y 2243)")
+        print("  FALLO control zona=municipio: el agregado no resuelve el municipio")
+    r = t_capa_agregado({"id": "vivienda-turistica", "zona": "Inventada"})
+    if not ((r.get("structuredData") or {}).get("aviso")):
+        fallos.append("control zona inventada: el 0 no lleva aviso y se lee como «no hay datos»")
+        print("  FALLO control zona inventada: falta el aviso")
+    print(f"  ok    controles semánticos: {len(CONTROLES)} preguntas encuentran su capa, 1 que solo "
+          f"existe como mapa lo dice y la zona municipal resuelve por su campo")
 
     if fallos:
         print(f"\nFALLO: {len(fallos)} incidencia(s)")
