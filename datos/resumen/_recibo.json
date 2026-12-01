@@ -1,6 +1,6 @@
 {
  "paso": 0.05,
- "generado": "2026-12-01T20:53:56Z",
+ "generado": "2026-12-01T21:13:39Z",
  "capas": {
   "residuos": {
    "total": 14,
@@ -27,6 +27,11 @@
    "celdas": 3766,
    "bytes": 56026
   },
+  "paro-registrado": {
+   "total": 6540,
+   "celdas": 5836,
+   "bytes": 86847
+  },
   "vertidos": {
    "total": 2453,
    "celdas": 2210,
@@ -43,14 +48,14 @@
    "bytes": 391
   },
   "dgt-paneles": {
-   "total": 781,
-   "celdas": 462,
-   "bytes": 6986
+   "total": 736,
+   "celdas": 439,
+   "bytes": 6635
   },
   "dgt-incidencias": {
-   "total": 860,
-   "celdas": 582,
-   "bytes": 8743
+   "total": 862,
+   "celdas": 563,
+   "bytes": 8464
   },
   "sismos": {
    "total": 117,
