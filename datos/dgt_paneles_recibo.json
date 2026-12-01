@@ -4,13 +4,13 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 786,
+ "features": 781,
  "paneles_localizados": 2539,
- "descargado": "2026-12-01T20:38:56",
+ "descargado": "2026-12-01T20:53:50",
  "mensajes_top": [
   {
    "texto": "PRECAUCION BANCOS DE NIEBLA",
-   "paneles": 161
+   "paneles": 163
   },
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
@@ -30,7 +30,7 @@
   },
   {
    "texto": "CONTROLES MOVILES DE VELOCIDAD",
-   "paneles": 21
+   "paneles": 19
   },
   {
    "texto": "22 A 6 H CORTADO P.CENTENARIO",
@@ -49,8 +49,8 @@
    "paneles": 8
   }
  ],
- "sha256": "a72c126f796c6875394f4be4d992e58fca8a5b5348b8edd09cea08eb6bb95147",
- "bytes": 168338,
+ "sha256": "7cd5ecd0f971b9a8e4db520106e2f326ba24c55099f3efa696329e77ccde5a96",
+ "bytes": 167210,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-01T20:39:03+00:00"
+ "sellado": "2026-12-01T20:53:56+00:00"
 }
