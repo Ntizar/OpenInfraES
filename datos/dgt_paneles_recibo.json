@@ -4,9 +4,9 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 749,
+ "features": 732,
  "paneles_localizados": 2539,
- "descargado": "2026-12-01T01:30:41",
+ "descargado": "2026-12-01T02:29:06",
  "mensajes_top": [
   {
    "texto": "CON NIEBLA MODERE VELOCIDAD",
@@ -14,7 +14,7 @@
   },
   {
    "texto": "@H @F",
-   "paneles": 79
+   "paneles": 81
   },
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
@@ -22,11 +22,11 @@
   },
   {
    "texto": "PRECAUCION BANCOS DE NIEBLA",
-   "paneles": 70
+   "paneles": 68
   },
   {
    "texto": "MAQUINAS EN TRATAMIENTO INVERNAL",
-   "paneles": 41
+   "paneles": 44
   },
   {
    "texto": "PRECAUCION BANCOS DE NIEBLA · PRECAUCION BANCOS DE NEBOA",
@@ -37,11 +37,11 @@
    "paneles": 11
   },
   {
-   "texto": "CONTROL DE VELOCIDAD POR RADAR · CONTROL DE VELOCIDADE POR RADAR",
+   "texto": "MODERE VELOCIDAD",
    "paneles": 7
   },
   {
-   "texto": "MAQUINAS TRATAMIENTO INVERNAL",
+   "texto": "CONTROL DE VELOCIDAD POR RADAR · CONTROL DE VELOCIDADE POR RADAR",
    "paneles": 7
   },
   {
@@ -49,8 +49,8 @@
    "paneles": 6
   }
  ],
- "sha256": "bef66cd83d5f2430927b3fe568a3ecb01f672548de81eb68f4fbb753a20955de",
- "bytes": 159713,
+ "sha256": "96d54584afd4011a3ea69e8f3c838116b6a1c65d1bece3703d695b0f47a98977",
+ "bytes": 156050,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-01T01:30:45+00:00"
+ "sellado": "2026-12-01T02:30:41+00:00"
 }
