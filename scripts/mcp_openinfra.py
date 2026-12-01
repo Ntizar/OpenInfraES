@@ -1093,6 +1093,9 @@ def t_geo_municipio(args: dict) -> dict:
                                                "paro_construccion", "paro_servicios")},
         "mes": p.get("mes_paro"),
         "anyo": p.get("anyo_paro"),
+        # Foto antigua que ya estaba en el visor (MITECO 2023): se ofrece etiquetada para que nadie
+        # la confunda con el dato del SEPE ni tenga que decir «no lo sé» sobre su propio dato.
+        "por_mil_2023_mitECO": p.get("paro_por_mil"),
         "fuente": "SEPE · paro registrado (mensual)",
     }
     if paro["total"] is None:
@@ -2251,6 +2254,12 @@ def t_metricas(args: dict) -> dict:
 # concepto -> herramienta que lo responde. Es el «término» de la ontología: lo que
 # el agente NO tiene que adivinar. Si no está aquí, no está en la federación.
 INTENCIONES = [
+    # Paro registrado: el dato existe (capa `paro-registrado` + bloque en la ficha municipal) pero
+    # sin esta entrada el router decía «no hay herramienta para ese concepto» y la cifra se quedaba
+    # sin usar. Va la primera: «paro» también aparece en textos económicos de otras capas.
+    (("paro registrado", "tasa de paro", "parados", "parado", "desempleo", "desemplead",
+      "paro por mil", "paro juvenil"),
+     "es.geo.municipio", "ficha del municipio con el paro registrado del SEPE (mensual)"),
     (("precio", "luz", "omie", "pool", "€/mwh", "euros el mwh"),
      "es.energia.precio_cuarto_hora", "precio del mercado diario OMIE por cuartos de hora"),
     (("demanda", "generacion", "generación", "mix", "co2", "emisiones", "renovable", "ahora"),
@@ -3769,6 +3778,13 @@ def autochequeo() -> int:
         fallos.append(f"control zona=municipio: Yaiza dio {d.get('coincidencias')} objetos y "
                       f"{d.get('valor')} (esperado 1 y 2243)")
         print("  FALLO control zona=municipio: el agregado no resuelve el municipio")
+    # Regresión 1-dic: el dato del paro existía en la ficha, pero el router decía «no hay
+    # herramienta para ese concepto» y el modelo contestaba que no podía responder.
+    r = t_puedo_responder({"pregunta": "¿cuántos parados hay en Madrid?"})
+    d = r.get("structuredData") or {}
+    if not d.get("answerable") or "es.geo.municipio" not in (d.get("herramientas") or []):
+        fallos.append("control paro: la pregunta de parados no encuentra es.geo.municipio")
+        print("  FALLO control paro: «parados» no llega a la ficha municipal")
     r = t_capa_agregado({"id": "vivienda-turistica", "zona": "Inventada"})
     if not ((r.get("structuredData") or {}).get("aviso")):
         fallos.append("control zona inventada: el 0 no lleva aviso y se lee como «no hay datos»")
