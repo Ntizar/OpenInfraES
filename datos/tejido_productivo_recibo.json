@@ -1,0 +1,14 @@
+{
+ "capa": "tejido-productivo",
+ "titulo": "Ocupados por rama de actividad (Censo 2024)",
+ "fuente": "INE",
+ "editor": "INE",
+ "licencia": "datos abiertos INE · reutilización con atribución",
+ "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/69995.csv",
+ "metodo": "CSV de jaxiT3 (tabla 69995), filtrado a 16+ años y ambos sexos; el municipio sale del código de la primera columna, sin cruce por nombre; punto en el centro del bbox municipal",
+ "origen": "fichero",
+ "actualizado": "2024",
+ "descargado": "2026-12-01",
+ "features": 4143,
+ "bytes": 1175984
+}

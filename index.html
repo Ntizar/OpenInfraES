@@ -1710,9 +1710,13 @@ const CAPAS = [
     color:"#0ea5e9", fichero:"datos/municipios.geojson", carpeta:"datos/municipios", opacidad:.34, peso:1.1, zoomMin:7,
     paleta:"secuencial",
     popupTitulo:"nombre", colorCampo:"color", corteVar:"municipios_poblacion",
-    campos:["cod_ine","poblacion","anio_poblacion","area_km2","provincia"],
+    campos:["cod_ine","poblacion","anio_poblacion","area_km2","provincia","ocupados","pct_servicios",
+            "pct_industria","viv_turisticas","pct_viv_turisticas"],
     etiquetas:{cod_ine:"Código INE", poblacion:"Población", anio_poblacion:"Año del padrón",
-               area_km2:"Superficie (km²)", provincia:"Código de provincia"} },
+               area_km2:"Superficie (km²)", provincia:"Código de provincia",
+               ocupados:"Ocupados (16+, 2024)", pct_servicios:"Ocupados en servicios (%)",
+               pct_industria:"Ocupados en industria (%)", viv_turisticas:"Viviendas turísticas (2026)",
+               pct_viv_turisticas:"Viviendas turísticas sobre censadas (%)"} },
   { id:"nucleos", grupo:"Demografía", label:"Núcleos de población (IGN)", tipo:"punto", on:false,
     color:"#a855f7", fichero:"datos/nucleos.geojson", carpeta:"datos/nucleos", radio:2.2, zoomMin:9, ocultaHasta:9,
     popupTitulo:"nombre", campos:["municipio","provincia","poblacion","hombres","mujeres"],
@@ -1761,6 +1765,26 @@ const CAPAS = [
                explotaciones_agricolas:"Explotaciones agrícolas",
                explotaciones_ganaderas:"Explotaciones ganaderas",
                variacion_pob_14_23:"Variación de población 2014-2023 (%)"} },
+  { id:"vivienda-turistica", grupo:"Vivienda", label:"Viviendas turísticas por municipio (INE)", tipo:"punto", on:false,
+    color:"#f97316", fichero:"datos/vivienda_turistica.geojson", radio:2.6, opacidad:.85, zoomMin:6,
+    escala:{ campo:"pct_viv_turisticas", min:0, max:25, unidad:"%" },
+    radioPorMagnitud:true, radioMin:2, radioMax:11, colorPorEscala:true,
+    popupTitulo:"municipio",
+    campos:["provincia","viv_turisticas","plazas_turisticas","plazas_por_vivienda","pct_viv_turisticas","anyo_turismo"],
+    etiquetas:{provincia:"Provincia", viv_turisticas:"Viviendas turísticas", plazas_turisticas:"Plazas",
+               plazas_por_vivienda:"Plazas por vivienda", pct_viv_turisticas:"% sobre viviendas censadas",
+               anyo_turismo:"Año del dato"},
+    nota:"un punto por municipio, en el centro del término: el dato es del registro del INE, la posición solo sirve para dibujar" },
+  { id:"tejido-productivo", grupo:"Economía", label:"Ocupados por rama de actividad (Censo 2024)", tipo:"punto", on:false,
+    color:"#8b5cf6", fichero:"datos/tejido_productivo.geojson", radio:2.6, opacidad:.85, zoomMin:6,
+    escala:{ campo:"pct_industria", min:0, max:40, unidad:"%" },
+    radioPorMagnitud:true, radioMin:2, radioMax:11, colorPorEscala:true,
+    popupTitulo:"municipio",
+    campos:["provincia","ocupados","pct_agrario","pct_industria","pct_construccion","pct_servicios","anyo_ocupacion"],
+    etiquetas:{provincia:"Provincia", ocupados:"Ocupados (16+)", pct_agrario:"Agricultura y pesca (%)",
+               pct_industria:"Industria (%)", pct_construccion:"Construcción (%)",
+               pct_servicios:"Servicios (%)", anyo_ocupacion:"Año del dato"},
+    nota:"municipios de 500 habitantes o más: de qué vive cada uno según el Censo de Población" },
   { id:"nitratos", grupo:"Agua", label:"Nitratos en aguas subterráneas (MITECO)", tipo:"punto", on:false,
     fichero:"datos/nitratos_aguasubterraneas.geojson", radio:3, opacidad:.8,
     // el límite de 50 mg/L es el de agua de consumo: la escala lo deja ver sin leer el número
@@ -2290,7 +2314,7 @@ for (const c of CAPAS) {
 
 // Version de los datos: se sube al regenerar los geojson. Sin ella el navegador puede seguir
 // sirviendo de cache un fichero viejo y los cambios no aparecen por mucho que recargues.
-const VER_DATOS = "2026-11-23l";
+const VER_DATOS = "2026-12-01a";
 
 const grupos = {}, capas = {}, conteo = {}, elementos = {}, datos = {}, INDICE = [];
 let INFO_CAPA = null;   // la capa cuyo resumen está abierto en el panel derecho (no se suelta)

@@ -33,6 +33,7 @@ ORGANISMO = {
     "OpenStreetMap (red)": "OpenStreetMap", "OpenStreetMap": "OpenStreetMap",
     "I-ReWater HUB (Interreg)": "I-ReWater HUB", "I-ReWater HUB (Interreg) + INE": "I-ReWater HUB",
     "INE · Eurostat GISCO": "INE / Eurostat", "INE · Cifras Oficiales del Padrón": "INE",
+    "INE": "INE",
     "Visor Hermes — MITMA": "MITMA",    "Renfe": "Renfe", "OMIE": "OMIE", "Adif": "Adif", "Adif · IDEADIF": "Adif",     "IGME · QAFI": "IGME · QAFI", "IGME": "IGME", "EMODnet": "EMODnet",
     "Copernicus EMS · EFFIS": "Copernicus EMS", "Copernicus EMS": "Copernicus EMS",
     "Puertos del Estado": "Puertos del Estado",
@@ -165,6 +166,10 @@ TTL = {
     "ine-ccaa": (31536000, "anual (padrón)", "foto"),
     "ine-densidad": (31536000, "anual (padrón)", "foto"),
     "ine-paro": (7776000, "trimestral (EPA)", "foto"),
+    # Censo de Población: la ocupación por rama se publica una vez al año.
+    "tejido-productivo": (31536000, "anual (Censo de Población)", "foto"),
+    # Viviendas turísticas: el INE publica trimestralmente; se refresca con el cron mensual.
+    "vivienda-turistica": (7776000, "trimestral (INE)", "foto"),
     "aeropuertos": (604800, "semanal", "foto"),
     "alertas-gdacs": (10368000, "acumulativa (ventana de 120 días)", "foto"),
     # OGC API Features del MITECO: inventarios que se actualizan con cada planificación

@@ -1,0 +1,14 @@
+{
+ "capa": "vivienda-turistica",
+ "titulo": "Viviendas turísticas por municipio (INE)",
+ "fuente": "INE",
+ "editor": "INE",
+ "licencia": "datos abiertos INE · reutilización con atribución",
+ "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=39363",
+ "metodo": "API Tempus3 (tablas 39363 y 39366) por código de municipio; punto en el centro del bbox municipal, que solo sirve para dibujar",
+ "origen": "api",
+ "actualizado": "2026",
+ "descargado": "2026-12-01",
+ "features": 8111,
+ "bytes": 2211196
+}

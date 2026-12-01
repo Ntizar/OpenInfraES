@@ -2,15 +2,15 @@
  "capa": "vocabulario",
  "titulo": "Vocabulario de códigos de las fuentes",
  "fuente": "datos/vocabulario.json (a mano) medido sobre los GeoJSON publicados",
- "generado": "2026-12-01T06:21:07Z",
+ "generado": "2026-12-01T20:00:51Z",
  "campos_declarados": 18,
  "codigos_comunes": 9,
  "sin_diccionario": 7,
  "campos_enumerados": 60,
  "campos_con_diccionario": 39,
  "campos_con_huecos": 23,
- "valores": 108025,
- "cobertura_pct": 99.82,
+ "valores": 108018,
+ "cobertura_pct": 99.84,
  "huecos": {
   "aforos.sensor": {
    "CAUDALIMETRO": 1,
@@ -60,15 +60,15 @@
    "FUERTEVENTURA": 1
   },
   "dgt_incidencias.subtipo": {
-   "visibilityReduced": 35,
+   "visibilityReduced": 18,
    "driveCarefully": 4,
-   "badWeather": 2,
+   "badWeather": 3,
    "vehicleWithOverwideLoad": 1,
    "noOvertaking": 1
   },
   "dgt_incidencias.carril": {
    "carPoolLane": 6,
-   "middleLane": 4
+   "middleLane": 1
   },
   "dgt_incidencias.carretera": {
    "RM": 1

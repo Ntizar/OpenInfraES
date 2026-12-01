@@ -1048,7 +1048,7 @@
    "fuente": "NASA FIRMS",
    "editor": "NASA LANCE / EOSDIS",
    "licencia": "Datos abiertos NASA (FIRMS/LANCE) · atribución «NASA FIRMS»",
-   "actualizado": "2026-12-01T18:42:28Z",
+   "actualizado": "2026-12-01T19:42:26Z",
    "descargado": "2026-12-01",
    "features": 41,
    "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/",
@@ -1065,16 +1065,16 @@
    "fuente": "MITECO",
    "editor": "MITECO · Índice Nacional de Calidad del Aire",
    "licencia": "Reutilización libre con atribución (© MITECO)",
-   "actualizado": "2026-12-01T17:00:00",
+   "actualizado": "2026-12-01T18:00:00",
    "descargado": "2026-12-01",
-   "features": 547,
+   "features": 546,
    "url": "https://ica.miteco.es/datos/ica-ultima-hora.csv",
    "metodo": "CSV nacional de la última hora; índice ≥10 se divide entre 10 y se marca parcial",
    "aviso": "Datos provisionales y no validados, y el índice es el peor de los contaminantes de esa estación (PM10, PM2,5, O3, NO2, SO2). Una estación «parcial» midió menos contaminantes de los que puede medir.",
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "Fichero descargado del organismo",
-   "bytes": 174394
+   "bytes": 174526
   },
   "peajes": {
    "capa": "peajes",
@@ -1484,15 +1484,15 @@
    "fuente": "Operadores (Renfe)",
    "editor": "GTFS-Realtime",
    "licencia": "condiciones del editor",
-   "actualizado": "2026-12-01T18:42:27",
-   "descargado": "2026-12-01T18:42:29",
-   "features": 427,
+   "actualizado": "2026-12-01T19:42:07",
+   "descargado": "2026-12-01T19:42:27",
+   "features": 424,
    "url": "https://gtfsrt.renfe.com/vehicle_positions.pb",
    "metodo": "protobuf GTFS-RT, refresco continuo",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 121742
+   "bytes": 120964
   },
   "aemet-zonas": {
    "capa": "aemet-zonas",
@@ -1524,7 +1524,7 @@
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes",
-   "bytes": 5699609
+   "bytes": 6690346
   },
   "clima-temperatura": {
    "capa": "clima-temperatura",
@@ -1532,15 +1532,15 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-01T20:15",
-   "descargado": "2026-12-01T19:19:17Z",
+   "actualizado": "2026-12-01T20:30",
+   "descargado": "2026-12-01T19:42:29Z",
    "features": 52,
    "url": "https://open-meteo.com/",
    "metodo": "modelo ICON/GFS por provincia sobre el shape de nuts3_es.geojson (consulta en el centroide, pintado en el poligono), paso 15 min",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Interpolación IDW sobre Open-Meteo",
-   "bytes": 48788
+   "bytes": 48798
   },
   "clima-viento": {
    "capa": "clima-viento",
@@ -1548,15 +1548,15 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-01T20:15",
-   "descargado": "2026-12-01T19:19:17Z",
+   "actualizado": "2026-12-01T20:30",
+   "descargado": "2026-12-01T19:42:29Z",
    "features": 52,
    "url": "https://open-meteo.com/",
    "metodo": "interpolacion IDW vectorial sobre rejilla propia, barbas de 2 vertices; rejilla aparte para Canarias",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes",
-   "bytes": 54054
+   "bytes": 53959
   },
   "alojamiento-ign": {
    "capa": "alojamiento-ign",
@@ -1887,8 +1887,8 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-01T20:15",
-   "descargado": "2026-12-01T19:19:17Z",
+   "actualizado": "2026-12-01T20:30",
+   "descargado": "2026-12-01T19:42:29Z",
    "features": 52,
    "fecha_dato": null,
    "url": "https://open-meteo.com/",
@@ -1903,8 +1903,8 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-01T20:15",
-   "descargado": "2026-12-01T19:19:17Z",
+   "actualizado": "2026-12-01T20:30",
+   "descargado": "2026-12-01T19:42:29Z",
    "features": 52,
    "fecha_dato": null,
    "url": "https://open-meteo.com/",
@@ -2168,6 +2168,23 @@
    "origen_detalle": "Mapa SignA (IGN)",
    "bytes": 2248081
   },
+  "tejido-productivo": {
+   "capa": "tejido-productivo",
+   "titulo": "Ocupados por rama de actividad (Censo 2024)",
+   "fuente": "INE",
+   "editor": "INE",
+   "licencia": "datos abiertos INE · reutilización con atribución",
+   "actualizado": "2024",
+   "descargado": "2026-12-01",
+   "features": 4143,
+   "fecha_dato": null,
+   "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/69995.csv",
+   "metodo": "CSV de jaxiT3 (tabla 69995), filtrado a 16+ años y ambos sexos; el municipio sale del código de la primera columna, sin cruce por nombre; punto en el centro del bbox municipal",
+   "origen": "fichero",
+   "origen_txt": "Fichero",
+   "origen_detalle": "Fichero descargado del organismo",
+   "bytes": 1175984
+  },
   "trafico-ccaa": {
    "capa": "trafico-ccaa",
    "titulo": "IMD de tráfico por comunidades · red estatal y autonómica",
@@ -2235,6 +2252,23 @@
    "origen_txt": "Otro mapa",
    "origen_detalle": "Mapa SignA (IGN)",
    "bytes": 2818161
+  },
+  "vivienda-turistica": {
+   "capa": "vivienda-turistica",
+   "titulo": "Viviendas turísticas por municipio (INE)",
+   "fuente": "INE",
+   "editor": "INE",
+   "licencia": "datos abiertos INE · reutilización con atribución",
+   "actualizado": "2026",
+   "descargado": "2026-12-01",
+   "features": 8111,
+   "fecha_dato": null,
+   "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=39363",
+   "metodo": "API Tempus3 (tablas 39363 y 39366) por código de municipio; punto en el centro del bbox municipal, que solo sirve para dibujar",
+   "origen": "sin",
+   "origen_txt": "Sin declarar",
+   "origen_detalle": "Sin declarar",
+   "bytes": 2211196
   }
  },
  "simplificacion": {
@@ -2356,5 +2390,5 @@
    "kb": 7
   }
  },
- "total_capas": 137
+ "total_capas": 139
 }

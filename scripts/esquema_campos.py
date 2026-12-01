@@ -341,6 +341,19 @@ ALIAS_CAPA: dict[str, list[str]] = {
 # global > el nombre crudo del campo. `unidad` solo se escribe cuando el nombre o la
 # etiqueta la declaran: suponerla es peor que dejarla vacía.
 SEMANTICA: dict[str, tuple] = {
+    # --- perfil municipal: tejido productivo y vivienda turística (INE) ---
+    "ocupados": ("Ocupados de 16 y más años", "personas", "Censo de Población, por municipio"),
+    "pct_agrario": ("Ocupados en agricultura y pesca", "%", "sobre el total de ocupados del municipio"),
+    "pct_industria": ("Ocupados en industria", "%", "sobre el total de ocupados del municipio"),
+    "pct_construccion": ("Ocupados en construcción", "%", "sobre el total de ocupados del municipio"),
+    "pct_servicios": ("Ocupados en servicios", "%", "sobre el total de ocupados del municipio"),
+    "viv_turisticas": ("Viviendas con fines turísticos", "viviendas", "registro del INE por municipio"),
+    "plazas_turisticas": ("Plazas en viviendas turísticas", "plazas", None),
+    "plazas_por_vivienda": ("Plazas por vivienda turística", "plazas/vivienda", None),
+    "pct_viv_turisticas": ("Viviendas turísticas sobre viviendas censadas", "%",
+                           "mide presión turística del parque residencial"),
+    "anyo_ocupacion": ("Año del dato de ocupación", "año", None),
+    "anyo_turismo": ("Año del dato de vivienda turística", "año", None),
     # --- identificadores y marcas internas (no se ofrecen a un agente como dato) ---
     "id": ("Identificador interno", None, "interno"),
     "slug": ("Identificador de URL", None, "interno"),

@@ -6,5 +6,9 @@
  "fuente": "Open-Meteo",
  "url": "https://open-meteo.com/",
  "licencia": "CC BY 4.0",
- "metodo": "modelo ICON/GFS por provincia sobre el shape de nuts3_es.geojson (consulta en el centroide, pintado en el polígono), paso 15 min"
+ "metodo": "modelo ICON/GFS por provincia sobre el shape de nuts3_es.geojson (consulta en el centroide, pintado en el polígono), paso 15 min",
+ "sha256": "d0a430b8b5655646c4ec039ecb40b752e6f7e09409c7e3aee995eab532a3b682",
+ "bytes": 48798,
+ "huella_de": "clima_provincias.geojson",
+ "sellado": "2026-12-01T20:00:05+00:00"
 }

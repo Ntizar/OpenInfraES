@@ -3,7 +3,30 @@
 Lista de trabajo, no de deseos. Cada fila dice **de dónde saldría el dato** y **cuánto cuesta**.
 Lo verificado está probado con `curl` desde la VM; lo demás se marca como tal.
 
-Estado a 2026-11-29: **105 capas con datos** + 3 en imagen, 17 grupos, 129 entradas de catálogo.
+Estado a 2026-12-01: **107 capas con datos** + 3 en imagen, 19 grupos, 139 entradas de catálogo.
+
+## Prioridad 0 — hechas el 1-dic (pedido: datos limpios para que los agentes hagan proyectos)
+
+### 0.1 ✅ HECHO (1-dic) — Tejido productivo y vivienda turística por municipio (INE)
+- **Qué aporta**: las dos preguntas que un agente se hace al plantear un proyecto y que el visor no
+  respondía — «¿de qué vive este municipio?» y «¿cuánta presión turística tiene?» — con dato oficial
+  y código INE, sin estimaciones.
+- **Fuentes verificadas con `curl` desde la VM (1-dic)**:
+  - `https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/69995.csv` (256 MB): ocupados de 16+ por municipio
+    (≥500 hab), sexo, edad y rama CNAE; año 2024. El municipio sale del **código** de la primera
+    columna, no del nombre. La API JSON de la misma tabla contesta «No puede mostrarse por
+    restricciones de volumen»: por eso va por CSV y en streaming.
+  - API Tempus3 `39363` (viviendas turísticas y plazas, 2026) y `39366` (% sobre viviendas censadas).
+- **Hecho**: `scripts/ine_perfil_municipal.py` → capas `tejido-productivo` (4.143 puntos) y
+  `vivienda-turistica` (8.111), grupos nuevos «Economía» y «Vivienda», y **8 campos nuevos en
+  `municipios.geojson`** (ocupados, 4 % por rama y 3 de vivienda turística) para cruzar por código.
+- **Cuadre**: suma municipal de viviendas turísticas 340.857 de 341.001 nacionales (99,96 %) y
+  plazas 1.713.976 de 1.714.702. Ocupados sumados: 20.068.801.
+- **Regla que aplica**: sin dato no se escribe el campo (nunca un 0 que parezca medido); el punto va
+  en el centro del bbox municipal y la ficha lo dice — es posición de dibujo, no una sede.
+- **Aviso**: `municipios.py` regenera la capa base **sin** estos campos; hay que volver a lanzar
+  `ine_perfil_municipal.py` después (ya está en el cron semanal, tras `indice_municipios.py`).
+
 Hechos de esta lista: el 1 (relieve) y el 4 (focos activos), ver abajo por qué el 4 no salió como se pensaba.
 
 ---

@@ -29,8 +29,17 @@ MART = os.path.join(RAIZ, "datos", "municipios_mart.csv")
 COLS = ["cod_ine", "municipio", "provincia", "poblacion", "area_km2", "tramo",
         "renta_persona", "renta_hogar", "renta_uc_media", "renta_uc_mediana",
         "renta_bruta_persona", "renta_bruta_hogar",
+        # tejido productivo (Censo de Población) y presión turística (registro del INE)
+        "ocupados", "pct_agrario", "pct_industria", "pct_construccion", "pct_servicios",
+        "viv_turisticas", "plazas_turisticas", "pct_viv_turisticas",
+        "anyo_ocupacion", "anyo_turismo",
         "plantas_n", "mw_total"] + ["mw_" + t for t in
         ("nuclear", "solar_pv", "wind", "hydro", "pumped_hydro", "ccgt", "cogeneration", "otras")]
+
+# Columnas que no vienen de la renta ni de las plantas: ya están en municipios.geojson.
+DEL_PERFIL = ("ocupados", "pct_agrario", "pct_industria", "pct_construccion", "pct_servicios",
+              "viv_turisticas", "plazas_turisticas", "pct_viv_turisticas",
+              "anyo_ocupacion", "anyo_turismo")
 
 
 def construir_mart():
@@ -49,6 +58,7 @@ def construir_mart():
             "tramo": p.get("tramo_poblacion"),
             **{k: r.get(k) for k in ("renta_persona", "renta_hogar", "renta_uc_media",
                                      "renta_uc_mediana", "renta_bruta_persona", "renta_bruta_hogar")},
+            **{k: p.get(k) for k in DEL_PERFIL},
             "plantas_n": 0, "mw_total": 0.0,
         }
         for t in COLS[COLS.index("mw_nuclear"):]:
@@ -94,8 +104,10 @@ def conectar():
         r = csv.DictReader(fh)
         cur.executemany(
             f"insert into municipios values ({','.join('?' * len(COLS))})",
-            [[row[c] if c in ("cod_ine", "municipio", "provincia", "tramo") or row[c] == ""
-              else float(row[c]) for c in COLS] for row in r])
+            # Sin dato va NULL, no "": en una columna REAL, el texto "" se compara como texto y
+            # `pct_industria > 25` devolvía los municipios sin dato (medido el 2026-12-01).
+            [[row[c] if c in ("cod_ine", "municipio", "provincia", "tramo")
+              else (float(row[c]) if row[c] != "" else None) for c in COLS] for row in r])
     con.commit()
     return con
 
