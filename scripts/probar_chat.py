@@ -79,6 +79,11 @@ CASOS = [
     ("densidad de Barcelona", "responder", "habitantes por km"),
     ("renta media de Madrid", "responder", "renta neta media"),
     ("cuánta gente mayor de 65 hay en Santander", "responder", "mayores de 65"),
+    # tejido productivo y vivienda turística del INE (perfil municipal, Censo 2024)
+    ("de qué vive Guissona", "responder", "54,4"),
+    ("cuántos ocupados en industria hay en Guissona", "responder", "54,4 %"),
+    ("cuántas viviendas turísticas hay en Yaiza", "responder", "2.243"),
+    ("cuánta presión turística tiene Yaiza", "responder", "21,6 %"),
     # lo que no se tiene se dice, no se inventa
     ("cuántas gasolineras hay en Santander", "responder", "Santander"),
     ("llévame a Avenida de Europa 8, Santander", "volar", "Santander"),

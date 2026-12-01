@@ -2485,6 +2485,21 @@ _INDICADORES = [
     (r"\bexplotacion(?:es)? ganad", "explotaciones_ganaderas", "{v} explotaciones ganaderas"),
     (r"\brenta (?:media|neta)|cuanto se cobra|sueldo medio", "renta_neta_media",
      "{v} € de renta neta media por persona"),
+    # --- tejido productivo y vivienda turística (perfil municipal del INE) ---
+    (r"\bvivienda(?:s)? (?:con fines )?turistic", "viv_turisticas",
+     "{v} viviendas con fines turísticos"),
+    (r"\bplazas? turistic", "plazas_turisticas", "{v} plazas en viviendas turísticas"),
+    (r"\bpresion turistica|vivienda turistica sobre|censo de vivienda", "pct_viv_turisticas",
+     "{v} % de las viviendas censadas son turísticas"),
+    (r"\bindustria|\bmanufactur", "pct_industria", "{v} % de los ocupados trabaja en industria"),
+    (r"\bservicios\b|sector servicios|terciario", "pct_servicios",
+     "{v} % de los ocupados trabaja en servicios"),
+    (r"\bagricultur|agrario|sector primario", "pct_agrario",
+     "{v} % de los ocupados trabaja en agricultura y pesca"),
+    (r"\bconstruccion\b", "pct_construccion", "{v} % de los ocupados trabaja en construcción"),
+    # «ocupados» pelado, al final: si la pregunta nombra una rama, manda la rama.
+    (r"\bocupados?\b|puestos de trabajo|empleo registrado", "ocupados",
+     "{v} ocupados de 16 años o más"),
 ]
 
 
@@ -2505,7 +2520,7 @@ def _perfil_municipal():
     try:
         d = json.load(open(os.path.join(DATOS, "perfil_municipal.geojson"), encoding="utf-8"))
     except Exception:
-        return {}
+        d = {}
     for f in d.get("features") or []:
         p = f.get("properties") or {}
         nom = _norm(p.get("municipio") or "")
@@ -2513,6 +2528,32 @@ def _perfil_municipal():
             continue
         p["_lonlat"] = (f["geometry"]["coordinates"] if f.get("geometry") else None)
         _PERFIL[nom] = p
+    # De qué vive el municipio (Censo) y cuánta vivienda turística tiene (registro del INE): dos
+    # capas propias que aquí se funden en el mismo diccionario, o las preguntas de indicador no
+    # las alcanzan y el chat contesta «no tengo» con el dato cargado (que es el peor resultado).
+    for fichero in ("tejido_productivo.geojson", "vivienda_turistica.geojson"):
+        try:
+            capa = json.load(open(os.path.join(DATOS, fichero), encoding="utf-8"))
+        except Exception:
+            continue
+        for f in capa.get("features") or []:
+            p = f.get("properties") or {}
+            nom = _norm(p.get("municipio") or "")
+            if not nom:
+                continue
+            xy = f["geometry"]["coordinates"] if f.get("geometry") else None
+            destino = _PERFIL.get(nom)
+            if destino is None:
+                p["_lonlat"] = xy
+                _PERFIL[nom] = p
+            else:
+                for k, v in p.items():
+                    if k in ("cod_ine", "municipio", "provincia"):
+                        destino.setdefault(k, v)
+                    else:
+                        destino[k] = v
+                if not destino.get("_lonlat"):
+                    destino["_lonlat"] = xy
     return _PERFIL
 
 
@@ -2623,6 +2664,76 @@ def accion_ruido(texto):
                          {"tipo": "capa", "id": "ruido-lden", "visible": True}]}
 
 
+def _pct(v):
+    """Porcentaje con un decimal y coma: 54,4 %. Los `_miles` dejaban «38,90 %»."""
+    try:
+        return ("%.1f" % float(v)).replace(".", ",")
+    except (TypeError, ValueError):
+        return str(v)
+
+
+def _municipio_del_perfil(t, perfil):
+    """El municipio de la pregunta, buscando en el propio diccionario del perfil.
+
+    Se prueba la frase más larga primero («colegios de primaria» dejaba «primaria» delante con una
+    lista negra) y, si no hay, se cae al buscador de municipios del proyecto.
+    """
+    palabras = t.split()
+    for n in (3, 2, 1):
+        for i in range(max(0, len(palabras) - n + 1)):
+            frase = " ".join(palabras[i:i + n])
+            if len(frase) >= 4 and frase in perfil:
+                return perfil[frase]
+    d = None
+    try:
+        d = buscar_municipio(t, limite=1) or lugar_exacto(t)
+    except Exception:
+        d = None
+    if d:
+        nom_d = _norm((d[0] if isinstance(d, list) else d).get("nombre", ""))
+        return perfil.get(nom_d)
+    return None
+
+
+RE_TEJIDO = re.compile(r"de que vive|de que viven|a que se dedica|de que se vive|"
+                       r"actividad economica|tejido productivo|en que trabaja|en que trabajan")
+
+
+def accion_tejido(texto):
+    """«¿De qué vive Guissona?»: el reparto de ocupados por rama, del Censo de Población.
+
+    Guissona tiene un 54 % de sus ocupados en industria y el modelo contestaba «olivos y cereales».
+    Con el dato en casa se da el dato: cuatro ramas, año y fuente, y el punto en el mapa.
+    """
+    t = _norm(texto)
+    if not RE_TEJIDO.search(t):
+        return None
+    perfil = _perfil_municipal()
+    if not perfil:
+        return None
+    p = _municipio_del_perfil(t, perfil)
+    if not p or p.get("pct_servicios") is None:
+        return None
+    ramas = [("servicios", "servicios"), ("industria", "industria"),
+             ("construccion", "construcción"), ("agrario", "agricultura y pesca")]
+    partes = [f"{_pct(p['pct_' + k])} % {nombre}" for k, nombre in ramas
+              if p.get("pct_" + k) is not None]
+    total = f" Total: {_miles(p['ocupados'])} ocupados" if p.get("ocupados") else ""
+    anyo = p.get("anyo_ocupacion")
+    texto_out = (f"{p.get('municipio')} ({p.get('provincia')}): {', '.join(partes)}."
+                 f"{total}" + (f" (Censo {anyo})" if anyo else "") + ".")
+    acciones = []
+    if p.get("_lonlat"):
+        lon, lat = p["_lonlat"][0], p["_lonlat"][1]
+        acciones.append({"tipo": "volar", "lat": lat, "lon": lon, "zoom": 11,
+                         "nombre": p.get("municipio")})
+    acciones.append({"tipo": "capa", "id": "tejido-productivo", "visible": True})
+    return {"verbo": "responder", "texto": texto_out, "acciones": acciones,
+            "dato": {"municipio": p.get("municipio"), "cod_ine": p.get("cod_ine"),
+                     "ocupados": p.get("ocupados"), "anyo": anyo,
+                     "fuente": "INE · Censo de Población"}}
+
+
 def accion_indicador(texto):
     """«¿cuántas farmacias hay en Santander?»: el indicador del perfil municipal del MITECO.
 
@@ -2640,24 +2751,7 @@ def accion_indicador(texto):
     perfil = _perfil_municipal()
     if not perfil:
         return None
-    # el municipio: la palabra (o pareja de palabras) más larga que exista en el perfil. Antes se
-    # quitaban palabras con una lista negra y «colegios de primaria» dejaba «primaria» delante:
-    # buscar en el propio diccionario se equivoca menos que adivinar qué sobra.
-    p = None
-    palabras = t.split()
-    for n in (3, 2, 1):
-        for i in range(max(0, len(palabras) - n + 1)):
-            frase = " ".join(palabras[i:i + n])
-            if len(frase) >= 4 and frase in perfil:
-                p = perfil[frase]
-                break
-        if p:
-            break
-    if not p:
-        d = buscar_municipio(t, limite=1) or lugar_exacto(t)
-        if d:
-            nom_d = _norm((d[0] if isinstance(d, list) else d).get("nombre", ""))
-            p = perfil.get(nom_d)
+    p = _municipio_del_perfil(t, perfil)
     if not p:
         return None
     v = p.get(campo)
@@ -2666,7 +2760,7 @@ def accion_indicador(texto):
         return {"verbo": "responder",
                 "texto": f"{p.get('municipio')}: el MITECO no publica ese dato para este municipio.",
                 "acciones": []}
-    valor = v if isinstance(v, str) else _miles(v)
+    valor = _pct(v) if campo.startswith("pct_") else (v if isinstance(v, str) else _miles(v))
     texto = f"{p.get('municipio')} ({p.get('provincia')}): " + plantilla.format(v=valor) + "."
     acciones = []
     if p.get("_lonlat"):
@@ -3117,6 +3211,11 @@ def intencion_local(frase, lat=None, lon=None):
 
     # «gasolineras de Cataluña más baratas»: pide un ranking, no un recuento ni encender la capa.
     r = accion_precio(f)
+    if r:
+        return r
+
+    # «de qué vive Guissona»: el reparto por ramas del Censo, antes que el modelo lo invente.
+    r = accion_tejido(f)
     if r:
         return r
 
