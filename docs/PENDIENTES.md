@@ -8,7 +8,7 @@ Estado a 2026-12-01: **107 capas con datos** + 3 en imagen, 19 grupos, 139 entra
 ## Prioridad 0 — hechas el 1-dic (pedido: datos limpios para que los agentes hagan proyectos)
 
 ### 0.0 ✅ HECHO (1-dic) — El manual de preguntas, verificado contra el propio chat
-- **Qué es**: `datos/preguntas.json`, 27 frases que el sistema resuelve **sin modelo** agrupadas
+- **Qué es**: `datos/preguntas.json`, 29 frases que el sistema resuelve **sin modelo** agrupadas
   por intención (moverse, encender capas, contar por zona, de qué vive y presión turística, cruzar
   capas, precios/tráfico/aire), más 3 marcadas como «necesitan el modelo».
 - **Cómo se genera**: `scripts/preguntas.py` pasa cada frase por `chat_openinfra.intencion_local()`
@@ -18,8 +18,24 @@ Estado a 2026-12-01: **107 capas con datos** + 3 en imagen, 19 grupos, 139 entra
   chips; al pulsar uno, se rellena `#ia-q` del asistente y se envía.
 - **Para agentes**: herramienta MCP `es.ayuda.preguntas` (28 con ella), que devuelve el manual para
   que un agente sepa qué pedir antes de inventar sintaxis.
-- **Medido**: 27/27 verificadas; navegador headless con 30 chips en 7 grupos, 0 errores JS y el
+- **Medido**: 29/29 verificadas; navegador headless con 30 chips en 7 grupos, 0 errores JS y el
   chip «llévame a Bilbao» llega al asistente.
+
+### 0.1b ✅ HECHO (1-dic) — Paro registrado del SEPE: la primera capa que NO viene del INE
+- **Pedido**: «el MCP del INE ya nos da muchas cosas; hay que tener datos de otras cosas».
+- **Fuente**: SEPE, `Paro_por_municipios_2026_csv.csv` (8,3 MB, sin clave), mensual, con el **código
+  de municipio de 5 dígitos**, así que no hay cruce por nombre.
+- **Capa** `paro-registrado`: 6.540 puntos, octubre 2026. `paro_total`, `paro_por_1000_hab`, paro de
+  hombres y mujeres menores de 25 y paro por último empleo (agricultura, industria, construcción,
+  servicios), más mes y año.
+- **Regla nueva**: los «<5» del SEPE son secreto estadístico → **sin dato, nunca 0**.
+- **Cuadre**: 2.419.035 parados sumando los municipios con dato (Madrid 138.652 · 39,5 ‰).
+- **Conflicto resuelto**: el chat ya contestaba «el paro» con el campo de MITECO 2023
+  (`paro_por_mil`, 61,96 en Madrid). Ahora manda el SEPE y el de 2023 solo sale si se pide por su
+  año, con su fuente: dos cifras de «el paro de Madrid» en el mismo chat es un fallo garantizado.
+- **Dónde está**: capa del visor (grupo Economía), 10 columnas del mart, semántica en
+  `esquema_campos.py`, bloque `paro_registrado` en `es.geo.municipio`, 3 patrones en el chat,
+  2 preguntas del manual y `sepe_paro.py` en el cron semanal.
 
 ### 0.1 ✅ HECHO (1-dic) — Tejido productivo y vivienda turística por municipio (INE)
 - **Qué aporta**: las dos preguntas que un agente se hace al plantear un proyecto y que el visor no

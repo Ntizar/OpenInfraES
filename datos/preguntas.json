@@ -1,7 +1,7 @@
 {
  "generado": "2026-12-01",
  "regla": "Solo entran las frases que el visor resuelve sin modelo, comprobadas una a una con chat_openinfra.intencion_local(). Si una deja de resolverse, datos/preguntas.json no se regenera: un ejemplo que no funciona es peor que no tener ejemplo.",
- "verificadas": 27,
+ "verificadas": 29,
  "grupos": [
   {
    "titulo": "Moverse y mirar",
@@ -128,6 +128,21 @@
     },
     {
      "q": "cuánta gente mayor de 65 hay en Santander",
+     "verbo": "responder",
+     "ubicacion": false
+    }
+   ]
+  },
+  {
+   "titulo": "Paro y empleo (SEPE, mensual)",
+   "preguntas": [
+    {
+     "q": "cuántos parados hay en Madrid",
+     "verbo": "responder",
+     "ubicacion": false
+    },
+    {
+     "q": "paro por mil en Zamora",
      "verbo": "responder",
      "ubicacion": false
     }

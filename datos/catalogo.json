@@ -1,22 +1,22 @@
 {
- "generado": "2026-12-01T20:53:56",
+ "generado": "2026-12-01T21:09:08",
  "esquema": 1,
  "nota": "Contrato machine-readable del catálogo. La licencia va en tres estados: «pendiente» NO se expone en un MCP público hasta evaluarla.",
- "total": 139,
+ "total": 140,
  "resumen": {
-  "licencia_si": 135,
+  "licencia_si": 136,
   "licencia_pendiente": 0,
   "licencia_vetada": 4,
   "caducados": 30,
   "oficiales": 119,
-  "comunitarias": 20,
+  "comunitarias": 21,
   "por_jerarquia": {
    "1": 95,
    "2": 24,
-   "3": 20
+   "3": 21
   },
   "descargables_ligeros": 72,
-  "kb_total": 229541.9
+  "kb_total": 232547.5
  },
  "avisos": {
   "pendiente": [],
@@ -2782,8 +2782,8 @@
    "ultima_verificacion": "2026-12-01",
    "crs": "EPSG:4326",
    "features": 8128,
-   "bytes": 7085010,
-   "kb": 6919.0,
+   "bytes": 8089743,
+   "kb": 7900.1,
    "fecha_dato": "2025",
    "fecha_descarga": "2026-11-20",
    "edad_dias": null,
@@ -3097,6 +3097,37 @@
    "fecha_dato": "2026-11-29T15:49:16Z",
    "fecha_descarga": "2026-12-01",
    "edad_dias": 2,
+   "caducado": false
+  },
+  "paro-registrado": {
+   "id": "paro-registrado",
+   "titulo": "Paro registrado por municipio (10/2026)",
+   "organismo": "SEPE",
+   "oficial": false,
+   "jerarquia": 3,
+   "jerarquia_txt": "fuente comunitaria",
+   "producto": "CSV mensual del SEPE (Paro_por_municipios) leído por código de municipio de 5 dígitos; los valores «<5» son secreto estadístico y se dejan sin dato; punto en el centro del bbox municipal, que solo sirve para dibujar",
+   "alias_de": "",
+   "origen": "fichero",
+   "origen_txt": "Fichero",
+   "origen_detalle": "Fichero descargado del organismo",
+   "licencia": {
+    "estado": "si",
+    "nombre": "Datos abiertos SEPE con cita (Ley 37/2007)",
+    "url_terminos": "https://sede.sepe.gob.es/portalSede/es/datos-abiertos/aviso-legal"
+   },
+   "endpoint": "https://sede.sepe.gob.es/es/portaltrabaja/resources/sede/datos_abiertos/datos/Paro_por_municipios_2026_csv.csv",
+   "modo": "foto",
+   "frecuencia_fuente": "mensual (SEPE)",
+   "ttl_segundos": 3024000,
+   "ultima_verificacion": "2026-12-01",
+   "crs": "EPSG:4326",
+   "features": 6540,
+   "bytes": 2073094,
+   "kb": 2024.5,
+   "fecha_dato": "2026-10",
+   "fecha_descarga": "2026-12-01",
+   "edad_dias": null,
    "caducado": false
   },
   "parques-eolicos": {

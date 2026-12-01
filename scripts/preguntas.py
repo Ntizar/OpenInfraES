@@ -52,6 +52,10 @@ CUESTIONARIO = [
         ("densidad de Barcelona", "responder", "habitantes", False),
         ("cuánta gente mayor de 65 hay en Santander", "responder", "65", False),
     ]),
+    ("Paro y empleo (SEPE, mensual)", [
+        ("cuántos parados hay en Madrid", "responder", "parados", False),
+        ("paro por mil en Zamora", "responder", "1.000", False),
+    ]),
     ("Cruzar dos capas", [
         ("mezcla renta con hidráulica", "mezclar", None, False),
         ("dónde está la eólica más potente de España", "responder", None, False),

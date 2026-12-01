@@ -1084,10 +1084,24 @@ def t_geo_municipio(args: dict) -> dict:
         actividad = None
     if all(v is None for k, v in turistica.items() if k != "fuente"):
         turistica = None
+    paro = {
+        "total": p.get("paro_total"),
+        "por_1000_hab": p.get("paro_por_1000_hab"),
+        "jovenes_menores_25": ((p.get("paro_h_joven") or 0) + (p.get("paro_m_joven") or 0))
+        if (p.get("paro_h_joven") is not None or p.get("paro_m_joven") is not None) else None,
+        "ultimo_empleo": {k: p.get(k) for k in ("paro_agricultura", "paro_industria",
+                                               "paro_construccion", "paro_servicios")},
+        "mes": p.get("mes_paro"),
+        "anyo": p.get("anyo_paro"),
+        "fuente": "SEPE · paro registrado (mensual)",
+    }
+    if paro["total"] is None:
+        paro = None
     datos = {
         "municipio": muni,
         "actividad": actividad,
         "vivienda_turistica": turistica,
+        "paro_registrado": paro,
         "energia": {
             "plantas": len(plantas_sel),
             "potenciaMW": round(sum(q.get("installed_capacity_mw") or 0 for q in plantas_sel), 1),
@@ -1124,10 +1138,18 @@ def t_geo_municipio(args: dict) -> dict:
         if turistica.get("pct_sobre_censadas") is not None:
             texto += f" ({('%.2f' % turistica['pct_sobre_censadas']).replace('.', ',')} % del parque censado)"
         if turistica.get("anyo"):
-            texto += f", dato de {turistica['anyo']}"
+            texto += f", dato de {turistica['anyo']}."
+    if paro and paro.get("total") is not None:
+        texto += f" Paro registrado: {_miles(paro['total'])} parados"
+        if paro.get("por_1000_hab") is not None:
+            texto += f" ({('%.1f' % paro['por_1000_hab']).replace('.', ',')} por 1.000 hab.)"
+        if paro.get("jovenes_menores_25"):
+            texto += f", {_miles(paro['jovenes_menores_25'])} menores de 25 años"
+        if paro.get("mes") and paro.get("anyo"):
+            texto += f" — SEPE, {int(paro['mes']):02d}/{paro['anyo']}."
     return responder("es.geo.municipio", texto, datos,
                      ["municipios", "plantas", "embalses", "red-electrica", "edar", "etap",
-                      "tejido-productivo", "vivienda-turistica"],
+                      "tejido-productivo", "vivienda-turistica", "paro-registrado"],
                      [str(muni["cod_ine"])], t0)
 
 

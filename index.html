@@ -1811,6 +1811,18 @@ const CAPAS = [
                pct_industria:"Industria (%)", pct_construccion:"Construcción (%)",
                pct_servicios:"Servicios (%)", anyo_ocupacion:"Año del dato"},
     nota:"municipios de 500 habitantes o más: de qué vive cada uno según el Censo de Población" },
+  { id:"paro-registrado", grupo:"Economía", label:"Paro registrado por municipio (SEPE)", tipo:"punto", on:false,
+    color:"#e11d48", fichero:"datos/paro_registrado.geojson", radio:2.6, opacidad:.85, zoomMin:6,
+    escala:{ campo:"paro_por_1000_hab", min:0, max:120, unidad:"‰" },
+    radioPorMagnitud:true, radioMin:2, radioMax:11, colorPorEscala:true,
+    popupTitulo:"municipio",
+    campos:["provincia","paro_total","paro_por_1000_hab","paro_h_joven","paro_m_joven","paro_agricultura","paro_industria","paro_construccion","paro_servicios","mes_paro","anyo_paro"],
+    etiquetas:{provincia:"Provincia", paro_total:"Parados registrados", paro_por_1000_hab:"Parados por 1.000 hab.",
+               paro_h_joven:"Hombres <25", paro_m_joven:"Mujeres <25",
+               paro_agricultura:"Último empleo: agricultura", paro_industria:"Último empleo: industria",
+               paro_construccion:"Último empleo: construcción", paro_servicios:"Último empleo: servicios",
+               mes_paro:"Mes", anyo_paro:"Año"},
+    nota:"dato mensual del SEPE, no del INE: paro registrado del último mes publicado; los municipios con menos de 5 parados en una categoría van sin dato (secreto estadístico), nunca con un 0" },
   { id:"nitratos", grupo:"Agua", label:"Nitratos en aguas subterráneas (MITECO)", tipo:"punto", on:false,
     fichero:"datos/nitratos_aguasubterraneas.geojson", radio:3, opacidad:.8,
     // el límite de 50 mg/L es el de agua de consumo: la escala lo deja ver sin leer el número
@@ -2340,7 +2352,7 @@ for (const c of CAPAS) {
 
 // Version de los datos: se sube al regenerar los geojson. Sin ella el navegador puede seguir
 // sirviendo de cache un fichero viejo y los cambios no aparecen por mucho que recargues.
-const VER_DATOS = "2026-12-01b";
+const VER_DATOS = "2026-12-01c";
 
 const grupos = {}, capas = {}, conteo = {}, elementos = {}, datos = {}, INDICE = [];
 let INFO_CAPA = null;   // la capa cuyo resumen está abierto en el panel derecho (no se suelta)

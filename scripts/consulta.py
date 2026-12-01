@@ -33,12 +33,18 @@ COLS = ["cod_ine", "municipio", "provincia", "poblacion", "area_km2", "tramo",
         "ocupados", "pct_agrario", "pct_industria", "pct_construccion", "pct_servicios",
         "viv_turisticas", "plazas_turisticas", "pct_viv_turisticas",
         "anyo_ocupacion", "anyo_turismo",
+        "paro_total", "paro_por_1000_hab", "paro_h_joven", "paro_m_joven",
+        "paro_agricultura", "paro_industria", "paro_construccion", "paro_servicios",
+        "mes_paro", "anyo_paro",
         "plantas_n", "mw_total"] + ["mw_" + t for t in
         ("nuclear", "solar_pv", "wind", "hydro", "pumped_hydro", "ccgt", "cogeneration", "otras")]
 
 # Columnas que no vienen de la renta ni de las plantas: ya están en municipios.geojson.
 DEL_PERFIL = ("ocupados", "pct_agrario", "pct_industria", "pct_construccion", "pct_servicios",
               "viv_turisticas", "plazas_turisticas", "pct_viv_turisticas",
+              "paro_total", "paro_por_1000_hab", "paro_h_joven", "paro_m_joven",
+              "paro_agricultura", "paro_industria", "paro_construccion", "paro_servicios",
+              "mes_paro", "anyo_paro",
               "anyo_ocupacion", "anyo_turismo")
 
 

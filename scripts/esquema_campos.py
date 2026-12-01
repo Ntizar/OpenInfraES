@@ -354,6 +354,18 @@ SEMANTICA: dict[str, tuple] = {
                            "mide presión turística del parque residencial"),
     "anyo_ocupacion": ("Año del dato de ocupación", "año", None),
     "anyo_turismo": ("Año del dato de vivienda turística", "año", None),
+    # --- paro registrado del SEPE (mensual, fuente distinta del INE) ---
+    "paro_total": ("Parados registrados", "personas", "SEPE, último día del mes"),
+    "paro_por_1000_hab": ("Parados registrados por 1.000 habitantes", "‰",
+                          "sobre población del padrón; permite comparar pueblos de distinto tamaño"),
+    "paro_h_joven": ("Hombres parados menores de 25", "personas", None),
+    "paro_m_joven": ("Mujeres paradas menores de 25", "personas", None),
+    "paro_agricultura": ("Parados con último empleo en agricultura", "personas", None),
+    "paro_industria": ("Parados con último empleo en industria", "personas", None),
+    "paro_construccion": ("Parados con último empleo en construcción", "personas", None),
+    "paro_servicios": ("Parados con último empleo en servicios", "personas", None),
+    "mes_paro": ("Mes del dato de paro", "mes (1-12)", "publicación mensual del SEPE"),
+    "anyo_paro": ("Año del dato de paro", "año", None),
     # --- identificadores y marcas internas (no se ofrecen a un agente como dato) ---
     "id": ("Identificador interno", None, "interno"),
     "slug": ("Identificador de URL", None, "interno"),

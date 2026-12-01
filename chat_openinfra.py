@@ -2468,7 +2468,11 @@ _PERFIL = {}
 _INDICADORES = [
     (r"\bfarmacia", "farmacias", "{v} farmacias"),
     (r"\bcolegio|educacion primaria|escuela", "colegios_primaria", "{v} colegios de primaria"),
-    (r"\bparo\b|desempleo|parados", "paro_por_mil", "{v} parados por mil habitantes"),
+    # Paro: el dato vivo es el del SEPE (mensual, abajo). Este de MITECO es la foto de 2023 y solo
+    # se ofrece si se pide por su año; si no, dos cifras de «el paro de Madrid» conviven en el
+    # mismo chat y ninguna se puede defender.
+    (r"\bparo (?:de|del) 2023|paro por mil 2023", "paro_por_mil",
+     "{v} demandantes por mil habitantes (MITECO, 2023)"),
     (r"\bafiliad", "afiliados_por_mil", "{v} afiliados a la Seguridad Social por mil habitantes"),
     (r"\bedad media", "edad_media", "{v} años de edad media"),
     (r"\bdensidad", "densidad_hab_km2", "{v} habitantes por km²"),
@@ -2485,6 +2489,13 @@ _INDICADORES = [
     (r"\bexplotacion(?:es)? ganad", "explotaciones_ganaderas", "{v} explotaciones ganaderas"),
     (r"\brenta (?:media|neta)|cuanto se cobra|sueldo medio", "renta_neta_media",
      "{v} € de renta neta media por persona"),
+    # --- paro registrado del SEPE (mensual) ---
+    # «paro» va antes que «ocupados»: son cosas distintas y el Censo solo da la foto de 2024.
+    (r"\bparo por mil|paro por 1000|tasa de paro", "paro_por_1000_hab",
+     "{v} parados por cada 1.000 habitantes"),
+    (r"\bparo juvenil|paro joven|jovenes? parados?|menores de 25 parados?", "paro_h_joven",
+     "{v} parados menores de 25 años (hombres; el dato de mujeres va en la ficha)"),
+    (r"\bparo(?: registrado)?|parados?|desemplead", "paro_total", "{v} parados registrados"),
     # --- tejido productivo y vivienda turística (perfil municipal del INE) ---
     (r"\bvivienda(?:s)? (?:con fines )?turistic", "viv_turisticas",
      "{v} viviendas con fines turísticos"),
@@ -2531,7 +2542,8 @@ def _perfil_municipal():
     # De qué vive el municipio (Censo) y cuánta vivienda turística tiene (registro del INE): dos
     # capas propias que aquí se funden en el mismo diccionario, o las preguntas de indicador no
     # las alcanzan y el chat contesta «no tengo» con el dato cargado (que es el peor resultado).
-    for fichero in ("tejido_productivo.geojson", "vivienda_turistica.geojson"):
+    for fichero in ("tejido_productivo.geojson", "vivienda_turistica.geojson",
+                    "paro_registrado.geojson"):
         try:
             capa = json.load(open(os.path.join(DATOS, fichero), encoding="utf-8"))
         except Exception:

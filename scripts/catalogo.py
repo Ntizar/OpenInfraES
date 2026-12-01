@@ -33,7 +33,7 @@ ORGANISMO = {
     "OpenStreetMap (red)": "OpenStreetMap", "OpenStreetMap": "OpenStreetMap",
     "I-ReWater HUB (Interreg)": "I-ReWater HUB", "I-ReWater HUB (Interreg) + INE": "I-ReWater HUB",
     "INE · Eurostat GISCO": "INE / Eurostat", "INE · Cifras Oficiales del Padrón": "INE",
-    "INE": "INE",
+    "INE": "INE", "SEPE": "SEPE",
     "Visor Hermes — MITMA": "MITMA",    "Renfe": "Renfe", "OMIE": "OMIE", "Adif": "Adif", "Adif · IDEADIF": "Adif",     "IGME · QAFI": "IGME · QAFI", "IGME": "IGME", "EMODnet": "EMODnet",
     "Copernicus EMS · EFFIS": "Copernicus EMS", "Copernicus EMS": "Copernicus EMS",
     "Puertos del Estado": "Puertos del Estado",
@@ -72,6 +72,10 @@ LICENCIA = {
     "GDACS — Comisión Europea (JRC)": ("si", "Servicio público de la Comisión Europea · atribución",
                                        "https://www.gdacs.org/About/legal.aspx"),
     "INE": ("si", "Datos abiertos INE con cita", "https://www.ine.es/aviso_legal"),
+    # SEPE: portal de datos abiertos propio y aviso legal con la reutilización de la Ley 37/2007.
+    # Verificado el 2026-12-01 (200): https://sede.sepe.gob.es/portalSede/es/datos-abiertos/aviso-legal
+    "SEPE": ("si", "Datos abiertos SEPE con cita (Ley 37/2007)",
+             "https://sede.sepe.gob.es/portalSede/es/datos-abiertos/aviso-legal"),
     "INE / Eurostat": ("si", "INE con cita · Eurostat CC BY 4.0",
                        "https://ec.europa.eu/eurostat/web/main/legal-notice"),
     # REE: el aviso legal §5 tolera publicar en web propia «con fines informativos y no
@@ -170,6 +174,9 @@ TTL = {
     "tejido-productivo": (31536000, "anual (Censo de Población)", "foto"),
     # Viviendas turísticas: el INE publica trimestralmente; se refresca con el cron mensual.
     "vivienda-turistica": (7776000, "trimestral (INE)", "foto"),
+    # Paro registrado: el SEPE publica un fichero al mes. Un dato de hace dos meses ya no vale
+    # para decidir, así que caduca a los 35 días y el cron mensual lo renueva.
+    "paro-registrado": (3024000, "mensual (SEPE)", "foto"),
     "aeropuertos": (604800, "semanal", "foto"),
     "alertas-gdacs": (10368000, "acumulativa (ventana de 120 días)", "foto"),
     # OGC API Features del MITECO: inventarios que se actualizan con cada planificación
