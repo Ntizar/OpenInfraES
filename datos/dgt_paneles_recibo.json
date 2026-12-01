@@ -4,24 +4,28 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 740,
+ "features": 809,
  "paneles_localizados": 2539,
- "descargado": "2026-12-01T21:25:10",
+ "descargado": "2026-12-01T22:21:08",
  "mensajes_top": [
   {
    "texto": "PRECAUCION BANCOS DE NIEBLA",
-   "paneles": 169
+   "paneles": 181
   },
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
-   "paneles": 84
+   "paneles": 79
   },
   {
    "texto": "@H @F",
-   "paneles": 75
+   "paneles": 71
   },
   {
    "texto": "CON NIEBLA MODERE VELOCIDAD",
+   "paneles": 40
+  },
+  {
+   "texto": "MAQUINAS EN TRATAMIENTO INVERNAL",
    "paneles": 40
   },
   {
@@ -29,11 +33,11 @@
    "paneles": 19
   },
   {
-   "texto": "22 A 6 H CORTADO P.CENTENARIO",
-   "paneles": 11
+   "texto": "MAQUINAS TRATAMIENTO INVERNAL",
+   "paneles": 9
   },
   {
-   "texto": "ENTRADA PROHIBIDA · CARRIL CERRADO",
+   "texto": "AP-6 TRATAMIENTO INVERNAL",
    "paneles": 8
   },
   {
@@ -43,14 +47,10 @@
   {
    "texto": "CONTROL DE VELOCIDAD POR RADAR · CONTROL DE VELOCIDADE POR RADAR",
    "paneles": 7
-  },
-  {
-   "texto": "CONTROL DE VELOCIDAD POR RADAR",
-   "paneles": 6
   }
  ],
- "sha256": "7b15a35f7cfe3293395af6f7b69fa1ee3a947276050b06d0accd67e7cb6f50bc",
- "bytes": 157515,
+ "sha256": "b37919d32eab9920e795186b9d88a22068683902f0e87f5374892d2f743de0a7",
+ "bytes": 172414,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-01T21:25:15+00:00"
+ "sellado": "2026-12-01T22:21:12+00:00"
 }
