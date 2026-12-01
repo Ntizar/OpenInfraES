@@ -21,6 +21,22 @@ Estado a 2026-12-01: **107 capas con datos** + 3 en imagen, 19 grupos, 139 entra
 - **Medido**: 29/29 verificadas; navegador headless con 30 chips en 7 grupos, 0 errores JS y el
   chip «llévame a Bilbao» llega al asistente.
 
+### 0.1c ✅ HECHO (1-dic) — La vigencia del dato es una regla del sistema, no un caso a mano
+- **Pedido**: «el dato siempre debe ser el más nuevo en caso de histórico».
+- **Lo que había**: el mismo hecho medido dos veces y servido sin criterio — población del padrón
+  2025 junto a población 2023 del MITECO; paro del SEPE (oct-2026) junto a paro por mil de 2023.
+- **Mecanismo**: `scripts/vigencia.py` declara **la fecha de cada medición** (fecha del dato, no de
+  descarga) y resuelve: en un concepto con varias fuentes **manda siempre la más reciente**. Si dos
+  fuentes empatan en fecha, **falla**: un empate es una decisión de una persona, no el orden de un
+  diccionario. Salida `datos/vigencia.json`, 7 conceptos.
+- **Dónde se aplica**: `es.geo.municipio` sirve el vigente y lista el histórico aparte y fechado;
+  `es.capa.agregado` **avisa** si le piden un campo desfasado y dice cuál es el bueno («paro_por_mil
+  es de 2023: el vigente es el del SEPE, oct-2026»); el chat responde con el vigente y solo da el
+  histórico si se pide por su año.
+- **Gate**: `validar.py` recalcula la vigencia en cada pasada (no se fía del JSON) y el cron la
+  ejecuta tras los datos. Medido: 7 conceptos, validar VERDE, `mcp --test` VERDE con dos controles
+  nuevos (el campo viejo lleva aviso, el vigente no).
+
 ### 0.1b ✅ HECHO (1-dic) — Paro registrado del SEPE: la primera capa que NO viene del INE
 - **Pedido**: «el MCP del INE ya nos da muchas cosas; hay que tener datos de otras cosas».
 - **Fuente**: SEPE, `Paro_por_municipios_2026_csv.csv` (8,3 MB, sin clave), mensual, con el **código

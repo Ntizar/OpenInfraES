@@ -1,0 +1,123 @@
+{
+ "generado": "2026-12-01T21:23:49Z",
+ "regla": "En un concepto medido por varias fuentes, la vigente es SIEMPRE la de fecha de dato más reciente. El histórico no se sirve por defecto: solo si se pide por su año, y entonces se dice de qué fuente es. Un dato viejo servido como actual es peor que no tener dato.",
+ "conceptos": {
+  "poblacion": {
+   "etiqueta": "Población del municipio",
+   "vigente": {
+    "fuente": "INE · cifras oficiales del padrón",
+    "fecha": "2025-12-31",
+    "campos": [
+     "poblacion"
+    ],
+    "nota": "población del padrón municipal continuo"
+   },
+   "historico": [
+    {
+     "fuente": "MITECO · retodemográfico",
+     "fecha": "2023-12-31",
+     "campos": [
+      "poblacion_2023"
+     ],
+     "nota": ""
+    }
+   ]
+  },
+  "paro": {
+   "etiqueta": "Paro registrado",
+   "vigente": {
+    "fuente": "SEPE · paro registrado",
+    "fecha": "2026-10-31",
+    "campos": [
+     "paro_total",
+     "paro_por_1000_hab",
+     "paro_h_joven",
+     "paro_m_joven",
+     "paro_agricultura",
+     "paro_industria",
+     "paro_construccion",
+     "paro_servicios"
+    ],
+    "nota": ""
+   },
+   "historico": [
+    {
+     "fuente": "MITECO · retodemográfico",
+     "fecha": "2023-12-31",
+     "campos": [
+      "paro_por_mil"
+     ],
+     "nota": ""
+    }
+   ]
+  },
+  "afiliados": {
+   "etiqueta": "Afiliados a la Seguridad Social",
+   "vigente": {
+    "fuente": "MITECO · retodemográfico",
+    "fecha": "2023-12-31",
+    "campos": [
+     "afiliados_por_mil"
+    ],
+    "nota": ""
+   },
+   "historico": []
+  },
+  "renta": {
+   "etiqueta": "Renta neta media",
+   "vigente": {
+    "fuente": "MITECO · retodemográfico (ADRH)",
+    "fecha": "2023-12-31",
+    "campos": [
+     "renta_neta_media"
+    ],
+    "nota": ""
+   },
+   "historico": []
+  },
+  "edad": {
+   "etiqueta": "Edad media",
+   "vigente": {
+    "fuente": "MITECO · retodemográfico",
+    "fecha": "2023-12-31",
+    "campos": [
+     "edad_media",
+     "porc_mayores_65"
+    ],
+    "nota": ""
+   },
+   "historico": []
+  },
+  "ocupados": {
+   "etiqueta": "Ocupados por rama de actividad",
+   "vigente": {
+    "fuente": "INE · Censo de Población",
+    "fecha": "2024-12-31",
+    "campos": [
+     "ocupados",
+     "pct_agrario",
+     "pct_industria",
+     "pct_construccion",
+     "pct_servicios"
+    ],
+    "nota": ""
+   },
+   "historico": []
+  },
+  "vivienda_turistica": {
+   "etiqueta": "Viviendas con fines turísticos",
+   "vigente": {
+    "fuente": "INE · viviendas turísticas",
+    "fecha": "2026-12-31",
+    "campos": [
+     "viv_turisticas",
+     "plazas_turisticas",
+     "pct_viv_turisticas",
+     "plazas_por_vivienda"
+    ],
+    "nota": ""
+   },
+   "historico": []
+  }
+ }
+}

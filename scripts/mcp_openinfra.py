@@ -1093,9 +1093,9 @@ def t_geo_municipio(args: dict) -> dict:
                                                "paro_construccion", "paro_servicios")},
         "mes": p.get("mes_paro"),
         "anyo": p.get("anyo_paro"),
-        # Foto antigua que ya estaba en el visor (MITECO 2023): se ofrece etiquetada para que nadie
-        # la confunda con el dato del SEPE ni tenga que decir «no lo sé» sobre su propio dato.
-        "por_mil_2023_mitECO": p.get("paro_por_mil"),
+        # Mediciones desfasadas del mismo concepto, aparte y fechadas: se pueden citar («en 2023
+        # era X») sin que se confundan con el vigente. La regla es del sistema, no de este bloque.
+        "historico": _historico_municipio(p),
         "fuente": "SEPE · paro registrado (mensual)",
     }
     if paro["total"] is None:
@@ -1846,6 +1846,66 @@ def t_capa_consulta(args: dict) -> dict:
     return responder("es.capa.consulta", texto, datos, [c["id"]], [c["id"]], t0)
 
 
+_VIGENCIA = None
+
+
+def _vigencia() -> dict:
+    """Índice campo → si está vigente. Sale de datos/vigencia.json (scripts/vigencia.py).
+
+    La regla vive en un solo sitio: en un concepto medido por varias fuentes manda la de fecha de
+    dato más reciente. Aquí solo se consulta, para que una herramienta que recibe un campo viejo lo
+    diga en vez de servirlo como si fuera el actual.
+    """
+    global _VIGENCIA
+    if _VIGENCIA is None:
+        d = cargar_json("vigencia.json") or {}
+        idx = {}
+        for concepto, info in (d.get("conceptos") or {}).items():
+            vig = info.get("vigente") or {}
+            campos_vig = list(vig.get("campos") or [])
+            for campo in campos_vig:
+                idx[campo] = {"concepto": concepto, "vigente": True, "fecha": vig.get("fecha"),
+                              "fuente": vig.get("fuente"), "campos_vigentes": campos_vig}
+            for h in info.get("historico") or []:
+                for campo in (h.get("campos") or []):
+                    idx[campo] = {"concepto": concepto, "vigente": False, "fecha": h.get("fecha"),
+                                  "fuente": h.get("fuente"), "campos_vigentes": campos_vig,
+                                  "vigente_fecha": vig.get("fecha"),
+                                  "vigente_fuente": vig.get("fuente")}
+        _VIGENCIA = idx
+    return _VIGENCIA
+
+
+def _historico_municipio(p: dict) -> dict:
+    """Mediciones desfasadas que hay en el municipio, por concepto, con su fecha y fuente.
+
+    No se sirven como dato: se listan aparte para que el modelo pueda contestar «en 2023 era X»
+    sin confundirlo con el vigente.
+    """
+    fuera = {}
+    for campo, v in _vigencia().items():
+        if v.get("vigente"):
+            continue
+        valor = p.get(campo)
+        if valor is None:
+            continue
+        fuera.setdefault(v["concepto"], []).append({
+            "campo": campo, "valor": valor, "fecha": v.get("fecha"), "fuente": v.get("fuente"),
+            "vigente_desde": v.get("vigente_fecha"),
+        })
+    return fuera
+
+
+def _aviso_vigencia(campo: str):
+    """Si el campo pedido está desfasado, el texto que lo dice y señala el vigente."""
+    v = _vigencia().get((campo or "").strip())
+    if not v or v.get("vigente"):
+        return None
+    return (f"«{campo}» es de {v.get('fecha')} ({v.get('fuente')}): no es el dato actual. "
+            f"El vigente de {v.get('concepto')} es de {v.get('vigente_fecha')} "
+            f"({v.get('vigente_fuente')}): " + ", ".join(v.get("campos_vigentes") or []))
+
+
 def t_capa_agregado(args: dict) -> dict:
     t0 = time.time()
     c = _capa_por_id(args.get("id") or "")
@@ -1860,6 +1920,8 @@ def t_capa_agregado(args: dict) -> dict:
     if op not in ("cuenta", "suma", "media", "min", "max"):
         return error("es.capa.agregado", f"operación desconocida: {args.get('operacion')}",
                      "usa cuenta, suma, media, min o max")
+    # Si el campo que piden es una medición vieja del mismo concepto, se dice antes de dar el número.
+    aviso_vig = _aviso_vigencia(campo) if campo else None
     zona = (args.get("zona") or "").strip()
     bbox = args.get("bbox")
     filtros = args.get("filtros") or {}
@@ -2001,6 +2063,9 @@ def t_capa_agregado(args: dict) -> dict:
                       + ", ".join(datos["valores_disponibles"]))
     if datos.get("aviso"):
         lineas.append("AVISO: " + datos["aviso"])
+    if aviso_vig:
+        datos["aviso_vigencia"] = aviso_vig
+        lineas.append("VIGENCIA: " + aviso_vig)
     if datos.get("objeto_unico"):
         mags = []
         for k, v in datos["objeto_unico"].items():
@@ -3778,6 +3843,14 @@ def autochequeo() -> int:
         fallos.append(f"control zona=municipio: Yaiza dio {d.get('coincidencias')} objetos y "
                       f"{d.get('valor')} (esperado 1 y 2243)")
         print("  FALLO control zona=municipio: el agregado no resuelve el municipio")
+    # Regla de vigencia (1-dic): un campo histórico se reconoce y señala el vigente; uno vigente
+    # no se marca. Si alguien añade una fuente nueva sin fecha, vigencia.py falla antes de llegar.
+    if not _aviso_vigencia("paro_por_mil"):
+        fallos.append("vigencia: «paro_por_mil» (2023) no se reconoce como histórico")
+        print("  FALLO vigencia: el campo viejo del paro no lleva aviso")
+    if _aviso_vigencia("paro_total"):
+        fallos.append("vigencia: «paro_total» (SEPE) se marca como histórico y es el vigente")
+        print("  FALLO vigencia: el dato vigente del paro se marca como viejo")
     # Regresión 1-dic: el dato del paro existía en la ficha, pero el router decía «no hay
     # herramienta para ese concepto» y el modelo contestaba que no podía responder.
     r = t_puedo_responder({"pregunta": "¿cuántos parados hay en Madrid?"})

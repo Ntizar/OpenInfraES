@@ -546,6 +546,19 @@ def main():
         m = re.search(r"con huella\s*\.*\s*(.+)$", linea[0]) if linea else None
         print("  Huellas .............. %s" % (m.group(1).strip() if m else "ok"))
 
+    # 11. vigencia del dato: si un concepto se mide con varias fuentes, la que se sirve tiene que
+    #     ser la de fecha más reciente. Se recalcula aquí (no se lee el JSON y se da por bueno):
+    #     un vigencia.json viejo con datos nuevos es exactamente el fallo que esto evita.
+    rv = subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), "vigencia.py")],
+                        capture_output=True, text=True)
+    if rv.returncode != 0:
+        detalle = [l.strip() for l in (rv.stdout + rv.stderr).splitlines() if l.strip().startswith("-")]
+        error("vigencia: %s" % ("; ".join(detalle[:3]) if detalle else "falla scripts/vigencia.py"))
+    else:
+        mv = re.search(r"(\d+) conceptos", rv.stdout)
+        print("  Vigencia del dato .... %s conceptos (manda la fecha mas nueva)"
+              % (mv.group(1) if mv else "ok"))
+
     print("=" * 58)
     print(" OPENINFRAES · VALIDADOR")
     print("=" * 58)
