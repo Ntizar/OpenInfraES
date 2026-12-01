@@ -4,25 +4,29 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 886,
+ "features": 936,
  "paneles_localizados": 2539,
- "descargado": "2026-12-01T06:35:39",
+ "descargado": "2026-12-01T07:26:54",
  "mensajes_top": [
   {
    "texto": "PRECAUCION BANCOS DE NIEBLA",
-   "paneles": 111
+   "paneles": 104
   },
   {
    "texto": "CON NIEBLA MODERE VELOCIDAD",
-   "paneles": 102
+   "paneles": 95
   },
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
-   "paneles": 71
+   "paneles": 69
   },
   {
    "texto": "@H @F",
-   "paneles": 59
+   "paneles": 47
+  },
+  {
+   "texto": "SOL BAJO MODERE VELOCIDAD",
+   "paneles": 36
   },
   {
    "texto": "CON NIEBLA MODERE LA VELOCIDAD · CON NEBOA MODERE A VELOCIDADE",
@@ -37,20 +41,16 @@
    "paneles": 10
   },
   {
-   "texto": "BANCOS DE NIEBLA",
-   "paneles": 8
+   "texto": "MODERE VELOCIDAD · MODERE VELOCITAT",
+   "paneles": 9
   },
   {
    "texto": "PRECAUCION BANCOS DE NIEBLA · PRECAUCION BANCOS DE NEBOA",
    "paneles": 8
-  },
-  {
-   "texto": "AUMENTE DISTANCIA SEGURIDAD",
-   "paneles": 8
   }
  ],
- "sha256": "4f6946b3581c06e7db23221b19d6e93b17d8605b261330389948e159e8698781",
- "bytes": 190568,
+ "sha256": "55f401706d4c1a1490e3cdb1f93407ea212d45aa3ccef688aa0d610c00c86d04",
+ "bytes": 201193,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-01T06:35:44+00:00"
+ "sellado": "2026-12-01T07:27:01+00:00"
 }
