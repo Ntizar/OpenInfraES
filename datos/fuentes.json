@@ -983,13 +983,13 @@
    "licencia": "abierta con atribución",
    "actualizado": "2026-11-25",
    "descargado": "2026-12-02",
-   "features": 120,
+   "features": 121,
    "url": "https://www.seismicportal.eu/fdsnws/event/1/query",
    "metodo": "FDSN query con bbox de Espana",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 39461
+   "bytes": 39823
   },
   "paradas-autobus": {
    "capa": "paradas-autobus",
@@ -1048,7 +1048,7 @@
    "fuente": "NASA FIRMS",
    "editor": "NASA LANCE / EOSDIS",
    "licencia": "Datos abiertos NASA (FIRMS/LANCE) · atribución «NASA FIRMS»",
-   "actualizado": "2026-12-02T19:42:26Z",
+   "actualizado": "2026-12-02T20:42:26Z",
    "descargado": "2026-12-02",
    "features": 43,
    "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/",
@@ -1065,7 +1065,7 @@
    "fuente": "MITECO",
    "editor": "MITECO · Índice Nacional de Calidad del Aire",
    "licencia": "Reutilización libre con atribución (© MITECO)",
-   "actualizado": "2026-12-02T18:00:00",
+   "actualizado": "2026-12-02T19:00:00",
    "descargado": "2026-12-02",
    "features": 545,
    "url": "https://ica.miteco.es/datos/ica-ultima-hora.csv",
@@ -1074,7 +1074,7 @@
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "Fichero descargado del organismo",
-   "bytes": 174597
+   "bytes": 174633
   },
   "peajes": {
    "capa": "peajes",
@@ -1438,13 +1438,13 @@
    "licencia": "reutilización con atribución",
    "actualizado": null,
    "descargado": "2026-12-02",
-   "features": 887,
+   "features": 814,
    "url": "https://nap.dgt.es",
    "metodo": "DATEX II v3 (XML) del NAP de Tráfico · Paneles DGT DATEX2 v3.7",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 189139
+   "bytes": 172951
   },
   "dgt-incidencias": {
    "capa": "dgt-incidencias",
@@ -1454,13 +1454,13 @@
    "licencia": "reutilización con atribución",
    "actualizado": null,
    "descargado": "2026-12-02",
-   "features": 946,
+   "features": 926,
    "url": "https://nap.dgt.es",
    "metodo": "DATEX II v3 (XML) del NAP de Tráfico · Incidencias DGT DATEX2 v3.7",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 403525
+   "bytes": 399526
   },
   "dgt-electrolineras": {
    "capa": "dgt-electrolineras",
@@ -1484,15 +1484,15 @@
    "fuente": "Operadores (Renfe)",
    "editor": "GTFS-Realtime",
    "licencia": "condiciones del editor",
-   "actualizado": "2026-12-02T19:42:26",
-   "descargado": "2026-12-02T19:42:27",
-   "features": 420,
+   "actualizado": "2026-12-02T20:42:25",
+   "descargado": "2026-12-02T20:42:27",
+   "features": 355,
    "url": "https://gtfsrt.renfe.com/vehicle_positions.pb",
    "metodo": "protobuf GTFS-RT, refresco continuo",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 119855
+   "bytes": 101192
   },
   "aemet-zonas": {
    "capa": "aemet-zonas",
@@ -1501,14 +1501,14 @@
    "editor": "AEMET · Meteoalerta",
    "licencia": "© AEMET, citar como autora",
    "actualizado": "20261202",
-   "descargado": "2026-12-02T20:22:46",
+   "descargado": "2026-12-02T21:20:35",
    "features": 26,
    "url": "https://www.aemet.es/es/eltiempo/prediccion/avisos",
    "metodo": "tar.gz de GeoJSON de la pagina de avisos (sin clave)",
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "Fichero descargado del organismo",
-   "bytes": 197946
+   "bytes": 197931
   },
   "municipios": {
    "capa": "municipios",
@@ -1532,15 +1532,15 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-02T21:15",
-   "descargado": "2026-12-02T20:22:50Z",
+   "actualizado": "2026-12-02T22:15",
+   "descargado": "2026-12-02T21:20:40Z",
    "features": 52,
    "url": "https://open-meteo.com/",
    "metodo": "modelo ICON/GFS por provincia sobre el shape de nuts3_es.geojson (consulta en el centroide, pintado en el poligono), paso 15 min",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Interpolación IDW sobre Open-Meteo",
-   "bytes": 48803
+   "bytes": 48833
   },
   "clima-viento": {
    "capa": "clima-viento",
@@ -1548,15 +1548,15 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-02T21:15",
-   "descargado": "2026-12-02T20:22:50Z",
+   "actualizado": "2026-12-02T22:15",
+   "descargado": "2026-12-02T21:20:40Z",
    "features": 52,
    "url": "https://open-meteo.com/",
    "metodo": "interpolacion IDW vectorial sobre rejilla propia, barbas de 2 vertices; rejilla aparte para Canarias",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes",
-   "bytes": 53933
+   "bytes": 53957
   },
   "alojamiento-ign": {
    "capa": "alojamiento-ign",
@@ -1887,8 +1887,8 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-02T21:15",
-   "descargado": "2026-12-02T20:22:50Z",
+   "actualizado": "2026-12-02T22:15",
+   "descargado": "2026-12-02T21:20:40Z",
    "features": 52,
    "fecha_dato": null,
    "url": "https://open-meteo.com/",
@@ -1903,8 +1903,8 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-02T21:15",
-   "descargado": "2026-12-02T20:22:50Z",
+   "actualizado": "2026-12-02T22:15",
+   "descargado": "2026-12-02T21:20:40Z",
    "features": 52,
    "fecha_dato": null,
    "url": "https://open-meteo.com/",
