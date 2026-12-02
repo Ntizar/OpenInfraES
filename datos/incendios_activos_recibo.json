@@ -55,5 +55,9 @@
  "ttl_horas": 3,
  "metodo": "CSV público por región (sin clave) → recorte por caja → filtro de confianza → agrupación greedy a 3 km → punto por foco con FRP máximo y total",
  "aviso": "Teledetección, no parte oficial: una quema agrícola o una industria también sale como píxel caliente. La caja peninsular puede incluir focos de Portugal o del sur de Francia en la raya.",
- "fichero": "incendios_activos.geojson"
+ "fichero": "incendios_activos.geojson",
+ "sha256": "3b293fd17e6cc07d87e80fc31f97a53b5c809be259190e1399ea7bac90454229",
+ "bytes": 9976,
+ "huella_de": "incendios_activos.geojson",
+ "sellado": "2026-12-02T06:34:13+00:00"
 }
