@@ -6,23 +6,23 @@
  "licencia": "reutilización con atribución",
  "features": 878,
  "paneles_localizados": 2539,
- "descargado": "2026-12-02T01:28:52",
+ "descargado": "2026-12-02T02:29:46",
  "mensajes_top": [
   {
    "texto": "PRECAUCION BANCOS DE NIEBLA",
-   "paneles": 218
+   "paneles": 221
   },
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
-   "paneles": 76
-  },
-  {
-   "texto": "@H @F",
-   "paneles": 65
+   "paneles": 77
   },
   {
    "texto": "MAQUINAS EN TRATAMIENTO INVERNAL",
-   "paneles": 62
+   "paneles": 69
+  },
+  {
+   "texto": "@H @F",
+   "paneles": 66
   },
   {
    "texto": "CON NIEBLA MODERE VELOCIDAD",
@@ -37,20 +37,20 @@
    "paneles": 11
   },
   {
-   "texto": "MAQUINAS TRATAMIENTO INVERNAL",
-   "paneles": 9
-  },
-  {
-   "texto": "AP-6 TRATAMIENTO INVERNAL",
-   "paneles": 8
-  },
-  {
    "texto": "CON NIEBLA MODERE LA VELOCIDAD · CON NEBOA MODERE A VELOCIDADE",
    "paneles": 7
+  },
+  {
+   "texto": "CON VIENTO MODERE LA VELOCIDAD · CON VENTO MODERE A VELOCIDADE",
+   "paneles": 6
+  },
+  {
+   "texto": "CARRIL BUS-VAO CERRADO",
+   "paneles": 6
   }
  ],
- "sha256": "164173daa0fce31feb76137acb91283e8c2c460907377972a713590446f67a99",
- "bytes": 187823,
+ "sha256": "e88d49bc4513d0fb6f8ee2f5974f687ed80dafd6b589d1431f244436866bf346",
+ "bytes": 188050,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-02T01:30:27+00:00"
+ "sellado": "2026-12-02T02:31:21+00:00"
 }

@@ -6,5 +6,9 @@
  "fuente": "Open-Meteo",
  "url": "https://open-meteo.com/",
  "licencia": "CC BY 4.0",
- "metodo": "interpolacion IDW vectorial sobre rejilla de 0,90° x 0,70°, barbas de 2 vertices"
+ "metodo": "interpolacion IDW vectorial sobre rejilla de 0,90° x 0,70°, barbas de 2 vertices",
+ "sha256": "f046439745520a15c9425e620a87df7c4ccd09a71f3590b263fc6e7e91251608",
+ "bytes": 53925,
+ "huella_de": "clima_viento.geojson",
+ "sellado": "2026-12-02T02:31:21+00:00"
 }
