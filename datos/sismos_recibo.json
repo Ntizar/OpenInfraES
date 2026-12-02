@@ -1,13 +1,9 @@
 {
- "features": 118,
+ "features": 120,
  "dias": 7,
  "desde": "2026-11-25",
  "mag_max": 3.6,
- "mag_media": 2.03,
+ "mag_media": 2.02,
  "fuente": "EMSC-CSEM",
- "fichero": "sismos.geojson",
- "sha256": "22d0d89e7ca28b05ca304fd7959740f04f5f0cf938028a898c82640561bdb962",
- "bytes": 38803,
- "huella_de": "sismos.geojson",
- "sellado": "2026-12-02T15:19:39+00:00"
+ "fichero": "sismos.geojson"
 }
