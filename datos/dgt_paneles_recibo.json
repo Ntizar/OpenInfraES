@@ -4,17 +4,17 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 814,
+ "features": 819,
  "paneles_localizados": 2539,
- "descargado": "2026-12-02T21:20:37",
+ "descargado": "2026-12-02T22:19:58",
  "mensajes_top": [
   {
    "texto": "PRECAUCION BANCOS DE NIEBLA",
-   "paneles": 226
+   "paneles": 221
   },
   {
    "texto": "@H @F",
-   "paneles": 79
+   "paneles": 78
   },
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
@@ -22,22 +22,22 @@
   },
   {
    "texto": "CON NIEBLA MODERE VELOCIDAD",
-   "paneles": 42
+   "paneles": 44
+  },
+  {
+   "texto": "MAQUINAS EN TRATAMIENTO INVERNAL",
+   "paneles": 16
   },
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR · VELOCITAT CONTROLADA PER RADAR",
-   "paneles": 10
-  },
-  {
-   "texto": "22 A 6 H CORTADO P.CENTENARIO",
-   "paneles": 10
-  },
-  {
-   "texto": "ENTRADA PROHIBIDA · CARRIL CERRADO",
-   "paneles": 7
+   "paneles": 9
   },
   {
    "texto": "CARRIL IZQUIERDO BUS-VAO · CARRIL ESQUERRE BUS-VAO",
+   "paneles": 7
+  },
+  {
+   "texto": "MAQUINAS TRATAMIENTO INVERNAL",
    "paneles": 7
   },
   {
@@ -45,12 +45,12 @@
    "paneles": 7
   },
   {
-   "texto": "CONTROL DE VELOCIDAD POR RADAR · CONTROL DE VELOCIDADE POR RADAR",
+   "texto": "CARRIL BUS-VAO CERRADO",
    "paneles": 6
   }
  ],
- "sha256": "b7a92133ee53406050bafe95097a58d7ca6db09bf9bda288dc71f43390301e67",
- "bytes": 172951,
+ "sha256": "27be6805b30c6e833d6333f633aa680c01947c889c25b0ab566744489de4a6a3",
+ "bytes": 174024,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-02T21:20:41+00:00"
+ "sellado": "2026-12-02T22:20:03+00:00"
 }

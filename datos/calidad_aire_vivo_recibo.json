@@ -22,5 +22,9 @@
  "metodo": "CSV nacional de la última hora → una fila por estación (la que trae índice) → índice≥10 se divide entre 10 y se marca parcial → se descarta el 0 (sin dato) y las estaciones marcadas inactivas",
  "aviso": "Datos provisionales y no validados, y el índice es el peor de los contaminantes de esa estación (PM10, PM2,5, O3, NO2, SO2). Una estación «parcial» midió menos contaminantes de los que puede medir.",
  "ttl_horas": 1,
- "texto": "545 estaciones con índice de la última hora · Buena: 160 · Desfavorable: 10 · Muy desfavorable: 1 · Razonablemente buena: 352 · Regular: 22"
+ "texto": "545 estaciones con índice de la última hora · Buena: 160 · Desfavorable: 10 · Muy desfavorable: 1 · Razonablemente buena: 352 · Regular: 22",
+ "sha256": "dab2057d1420027aa8231f8e213d419847954aaf5619db5f1b20022aa7f7ec7d",
+ "bytes": 174471,
+ "huella_de": "calidad_aire_vivo.geojson",
+ "sellado": "2026-12-02T22:20:03+00:00"
 }
