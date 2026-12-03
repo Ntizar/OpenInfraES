@@ -1,0 +1,46 @@
+{
+ "capa": "miteco-agua-estado-masas-aguasub-2027-qui",
+ "titulo": "Estado químico de masas subterráneas (2027)",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:estado_masas_aguasub_2027_qui",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 804,
+ "bytes": 3132120,
+ "bbox": [
+  -18.16,
+  27.6381,
+  4.3071,
+  43.7902
+ ],
+ "simplificado": 0.01,
+ "coleccion": "agua:estado_masas_aguasub_2027_qui",
+ "estado": "ok",
+ "popupTitulo": "tituloFijo",
+ "campos": {
+  "cod_masa": "cod_masa",
+  "cod_demarc": "cod_demarc",
+  "nom_masa": "nom_masa",
+  "nom_demarc": "nom_demarc",
+  "zp_ave_hab": "zp_ave_hab",
+  "zp_nitra": "zp_nitra",
+  "zp_abast": "zp_abast",
+  "zp_otras": "zp_otras"
+ },
+ "etiquetas": {
+  "cod_masa": "Código de masa",
+  "cod_demarc": "Demarcación",
+  "nom_masa": "Masa de agua",
+  "nom_demarc": "Nom demarc",
+  "zp_ave_hab": "Zp ave hab",
+  "zp_nitra": "Zp nitra",
+  "zp_abast": "Zp abast",
+  "zp_otras": "Zp otras"
+ },
+ "sha256": "ae17607e0d8af2033e3fce9497523362ae9a100d95d0e858e8f9d2de4d5aceca",
+ "huella_de": "miteco-agua-estado-masas-aguasub-2027-qui.geojson",
+ "sellado": "2026-12-03T18:50:30+00:00"
+}

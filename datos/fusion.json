@@ -1,12 +1,12 @@
 {
  "fecha": "2026-12-03",
- "total_capas": 270,
- "total_familias": 26,
- "capas_en_familia": 90,
+ "total_capas": 286,
+ "total_familias": 31,
+ "capas_en_familia": 105,
  "duplicados_exactos": [],
  "familias": [
   {
-   "id": "f009",
+   "id": "f010",
    "entidad": "Tramos Fichas - Canarias",
    "capas": [
     {
@@ -309,7 +309,90 @@
    ]
   },
   {
-   "id": "f020",
+   "id": "f027",
+   "entidad": "Estado global de masas subterráneas (2027)",
+   "capas": [
+    {
+     "id": "miteco-agua-estado-eco-masas-aguaspf-2021-a",
+     "label": "Estado ecológico de masas superficiales (2021)",
+     "grupo": "Agua",
+     "tipo": "poligono",
+     "n": 1194,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:estado_eco_masas_aguaspf_2021_a"
+    },
+    {
+     "id": "miteco-agua-estado-quim-masas-aguaspf-2021-a",
+     "label": "Estado químico de masas superficiales (2021)",
+     "grupo": "Agua",
+     "tipo": "poligono",
+     "n": 1194,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:estado_quim_masas_aguaspf_2021_a"
+    },
+    {
+     "id": "miteco-agua-estado-masas-aguasub-2027",
+     "label": "Estado cuantitativo masas de agua subterránea",
+     "grupo": "Agua",
+     "tipo": "poligono",
+     "n": 804,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:estado_masas_aguasub_2027"
+    },
+    {
+     "id": "miteco-agua-estado-masas-aguasub-2027-global",
+     "label": "Estado global de masas subterráneas (2027)",
+     "grupo": "Agua",
+     "tipo": "poligono",
+     "n": 804,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:estado_masas_aguasub_2027_global"
+    },
+    {
+     "id": "miteco-agua-estado-masas-aguasub-2027-qui",
+     "label": "Estado químico de masas subterráneas (2027)",
+     "grupo": "Agua",
+     "tipo": "poligono",
+     "n": 804,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:estado_masas_aguasub_2027_qui"
+    },
+    {
+     "id": "miteco-agua-estado-cuant-masas-aguasub-2021",
+     "label": "Estado cuantitativo de masas subterráneas (2021)",
+     "grupo": "Agua",
+     "tipo": "poligono",
+     "n": 762,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:estado_cuant_masas_aguasub_2021"
+    },
+    {
+     "id": "miteco-agua-estado-quim-masas-aguasub-2021",
+     "label": "Estado químico de masas subterráneas (2021)",
+     "grupo": "Agua",
+     "tipo": "poligono",
+     "n": 762,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:estado_quim_masas_aguasub_2021"
+    }
+   ]
+  },
+  {
+   "id": "f022",
    "entidad": "Masas de agua superficial (2015)",
    "capas": [
     {
@@ -359,7 +442,7 @@
    ]
   },
   {
-   "id": "f021",
+   "id": "f023",
    "entidad": "Áreas de riesgo potencial significativo de inundación (ARPSI)",
    "capas": [
     {
@@ -409,7 +492,7 @@
    ]
   },
   {
-   "id": "f024",
+   "id": "f026",
    "entidad": "Fitobentos en ríos (2022)",
    "capas": [
     {
@@ -459,57 +542,7 @@
    ]
   },
   {
-   "id": "f025",
-   "entidad": "Estado global de masas subterráneas (2027)",
-   "capas": [
-    {
-     "id": "miteco-agua-estado-masas-aguasub-2027",
-     "label": "Estado cuantitativo masas de agua subterránea",
-     "grupo": "Agua",
-     "tipo": "poligono",
-     "n": 804,
-     "fuente": "MITECO · GeoServidor OGC API",
-     "fecha": "2026-12-03",
-     "licencia": "Reutilización Ley 37/2007 con atribución",
-     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:estado_masas_aguasub_2027"
-    },
-    {
-     "id": "miteco-agua-estado-masas-aguasub-2027-global",
-     "label": "Estado global de masas subterráneas (2027)",
-     "grupo": "Agua",
-     "tipo": "poligono",
-     "n": 804,
-     "fuente": "MITECO · GeoServidor OGC API",
-     "fecha": "2026-12-03",
-     "licencia": "Reutilización Ley 37/2007 con atribución",
-     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:estado_masas_aguasub_2027_global"
-    },
-    {
-     "id": "miteco-agua-estado-cuant-masas-aguasub-2021",
-     "label": "Estado cuantitativo de masas subterráneas (2021)",
-     "grupo": "Agua",
-     "tipo": "poligono",
-     "n": 762,
-     "fuente": "MITECO · GeoServidor OGC API",
-     "fecha": "2026-12-03",
-     "licencia": "Reutilización Ley 37/2007 con atribución",
-     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:estado_cuant_masas_aguasub_2021"
-    },
-    {
-     "id": "miteco-agua-estado-quim-masas-aguasub-2021",
-     "label": "Estado químico de masas subterráneas (2021)",
-     "grupo": "Agua",
-     "tipo": "poligono",
-     "n": 762,
-     "fuente": "MITECO · GeoServidor OGC API",
-     "fecha": "2026-12-03",
-     "licencia": "Reutilización Ley 37/2007 con atribución",
-     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:estado_quim_masas_aguasub_2021"
-    }
-   ]
-  },
-  {
-   "id": "f012",
+   "id": "f013",
    "entidad": "Líneas ferroviarias Ln",
    "capas": [
     {
@@ -548,7 +581,7 @@
    ]
   },
   {
-   "id": "f015",
+   "id": "f016",
    "entidad": "Aeropuertos Le",
    "capas": [
     {
@@ -587,7 +620,7 @@
    ]
   },
   {
-   "id": "f018",
+   "id": "f019",
    "entidad": "Estado trófico de aguas superficiales para el período 2020-2023",
    "capas": [
     {
@@ -626,7 +659,7 @@
    ]
   },
   {
-   "id": "f019",
+   "id": "f021",
    "entidad": "Grado trófico de aguas lénticas (2021)",
    "capas": [
     {
@@ -665,7 +698,7 @@
    ]
   },
   {
-   "id": "f026",
+   "id": "f028",
    "entidad": "Fósforo total en lagos (2021)",
    "capas": [
     {
@@ -704,6 +737,84 @@
    ]
   },
   {
+   "id": "f029",
+   "entidad": "Zonas sensibles (2011)",
+   "capas": [
+    {
+     "id": "miteco-agua-zonas-sensibles-q2011-a",
+     "label": "Zonas sensibles (2011)",
+     "grupo": "Calidad del agua",
+     "tipo": "poligono",
+     "n": 181,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:zonas_sensibles_q2011_a"
+    },
+    {
+     "id": "miteco-agua-zonas-sensibles-inter-2023-a",
+     "label": "Zonas sensibles (2023)",
+     "grupo": "Calidad del agua",
+     "tipo": "poligono",
+     "n": 176,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:zonas_sensibles_inter_2023_a"
+    },
+    {
+     "id": "miteco-agua-zonas-sensibles-inter-2019-a",
+     "label": "Zonas sensibles (2019)",
+     "grupo": "Calidad del agua",
+     "tipo": "poligono",
+     "n": 171,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:zonas_sensibles_inter_2019_a"
+    }
+   ]
+  },
+  {
+   "id": "f030",
+   "entidad": "Zonas vulnerables a nitratos (2021)",
+   "capas": [
+    {
+     "id": "miteco-agua-zonas-vulnerables-2021",
+     "label": "Zonas vulnerables a nitratos (2021)",
+     "grupo": "Calidad del agua",
+     "tipo": "poligono",
+     "n": 493,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:zonas_vulnerables_2021"
+    },
+    {
+     "id": "miteco-agua-zonas-vulnerables-2015",
+     "label": "Zonas vulnerables a nitratos (2015)",
+     "grupo": "Calidad del agua",
+     "tipo": "poligono",
+     "n": 125,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:zonas_vulnerables_2015"
+    },
+    {
+     "id": "miteco-agua-zonas-vulnerables-2011",
+     "label": "Zonas vulnerables a nitratos (2011)",
+     "grupo": "Calidad del agua",
+     "tipo": "poligono",
+     "n": 121,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:zonas_vulnerables_2011"
+    }
+   ]
+  },
+  {
    "id": "f001",
    "entidad": "Zona inundable · T=100 años (SNCZI)",
    "capas": [
@@ -733,6 +844,34 @@
   },
   {
    "id": "f002",
+   "entidad": "Masas de agua subterránea",
+   "capas": [
+    {
+     "id": "masas-subterraneas",
+     "label": "Masas de agua subterránea",
+     "grupo": "Agua",
+     "tipo": "poligono",
+     "n": 804,
+     "fuente": "MITECO",
+     "fecha": "",
+     "licencia": "Reutilización Ley 37/2007 con atribución (© MITECO)",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua%3Aestado_masas_aguasub_2027_global"
+    },
+    {
+     "id": "miteco-agua-masas-aguasub-2005",
+     "label": "Masas de agua subterránea DMA 2005",
+     "grupo": "Agua",
+     "tipo": "poligono",
+     "n": 699,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:masas_aguasub_2005"
+    }
+   ]
+  },
+  {
+   "id": "f003",
    "entidad": "Red Hidrométrica de Manantiales",
    "capas": [
     {
@@ -760,7 +899,7 @@
    ]
   },
   {
-   "id": "f003",
+   "id": "f004",
    "entidad": "Central",
    "capas": [
     {
@@ -788,7 +927,7 @@
    ]
   },
   {
-   "id": "f004",
+   "id": "f005",
    "entidad": "Restitución",
    "capas": [
     {
@@ -816,7 +955,7 @@
    ]
   },
   {
-   "id": "f005",
+   "id": "f006",
    "entidad": "Red de canales principales",
    "capas": [
     {
@@ -844,7 +983,7 @@
    ]
   },
   {
-   "id": "f006",
+   "id": "f007",
    "entidad": "Subcuencas nivales de las cuencas hidrográficas",
    "capas": [
     {
@@ -872,7 +1011,7 @@
    ]
   },
   {
-   "id": "f007",
+   "id": "f008",
    "entidad": "Reservas Naturales Subterráneas declaradas",
    "capas": [
     {
@@ -900,7 +1039,7 @@
    ]
   },
   {
-   "id": "f008",
+   "id": "f009",
    "entidad": "Riesgo a la población de origen marino · T=100",
    "capas": [
     {
@@ -928,7 +1067,7 @@
    ]
   },
   {
-   "id": "f010",
+   "id": "f011",
    "entidad": "Zonas de alto potencial para la actividad portuaria",
    "capas": [
     {
@@ -956,7 +1095,7 @@
    ]
   },
   {
-   "id": "f011",
+   "id": "f012",
    "entidad": "Zonas de uso prioritario para la protección del patrimonio cultural",
    "capas": [
     {
@@ -984,7 +1123,7 @@
    ]
   },
   {
-   "id": "f013",
+   "id": "f014",
    "entidad": "Vertedero de Residuos",
    "capas": [
     {
@@ -1012,7 +1151,7 @@
    ]
   },
   {
-   "id": "f014",
+   "id": "f015",
    "entidad": "Aeropuertos Ln",
    "capas": [
     {
@@ -1040,7 +1179,7 @@
    ]
   },
   {
-   "id": "f016",
+   "id": "f017",
    "entidad": "Aglomeraciones",
    "capas": [
     {
@@ -1068,7 +1207,7 @@
    ]
   },
   {
-   "id": "f017",
+   "id": "f018",
    "entidad": "Distribución proyectos singulares",
    "capas": [
     {
@@ -1096,7 +1235,35 @@
    ]
   },
   {
-   "id": "f022",
+   "id": "f020",
+   "entidad": "Plaguicidas en aguas subterráneas (2021)",
+   "capas": [
+    {
+     "id": "miteco-agua-iasub-plaguicidas-2021",
+     "label": "Plaguicidas en aguas subterráneas (2021)",
+     "grupo": "Calidad del agua",
+     "tipo": "punto",
+     "n": 1310,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasub_plaguicidas_2021"
+    },
+    {
+     "id": "miteco-agua-iasub-plaguicidas-2020",
+     "label": "Plaguicidas en aguas subterráneas (2020)",
+     "grupo": "Calidad del agua",
+     "tipo": "punto",
+     "n": 1173,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasub_plaguicidas_2020"
+    }
+   ]
+  },
+  {
+   "id": "f024",
    "entidad": "Contenido de amonio en ríos (2024)",
    "capas": [
     {
@@ -1124,7 +1291,7 @@
    ]
   },
   {
-   "id": "f023",
+   "id": "f025",
    "entidad": "Detección de plaguicidas en las aguas subterráneas (2022)",
    "capas": [
     {
@@ -1148,6 +1315,34 @@
      "fecha": "2026-12-03",
      "licencia": "Reutilización Ley 37/2007 con atribución",
      "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasub_plaguicidas_2022"
+    }
+   ]
+  },
+  {
+   "id": "f031",
+   "entidad": "Captación de zonas sensibles (2023)",
+   "capas": [
+    {
+     "id": "miteco-agua-zonsen-captacion-inter-2023",
+     "label": "Captación de zonas sensibles (2023)",
+     "grupo": "Calidad del agua",
+     "tipo": "poligono",
+     "n": 203,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:zonsen_captacion_inter_2023"
+    },
+    {
+     "id": "miteco-agua-zonsen-captacion-inter-2019",
+     "label": "Captación de zonas sensibles (2019)",
+     "grupo": "Calidad del agua",
+     "tipo": "poligono",
+     "n": 201,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:zonsen_captacion_inter_2019"
     }
    ]
   }

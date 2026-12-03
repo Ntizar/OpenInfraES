@@ -2,7 +2,7 @@
 
 **Visor:** <https://openinfraes-ntizar-ntizar.apps.nan.builders> · **Copia estática:** <https://ntizar.github.io/OpenInfraES/>
 
-**244 capas en 22 grupos temáticos** · 574.831 objetos · 537 campos distintos · 26 organismos · sin clave de API
+**260 capas en 22 grupos temáticos** · 574.831 objetos · 537 campos distintos · 26 organismos · sin clave de API
 
 No es un mapa con datos pegados detrás: es **un dato ordenado que además se puede mirar**. Cada capa
 declara de qué organismo sale, de cuándo es, qué licencia tiene y qué significa cada uno de sus
@@ -307,7 +307,7 @@ Las puertas que no se saltan:
 
 | | |
 |---|---|
-| Capas en el visor | **244** |
+| Capas en el visor | **260** |
 | Grupos temáticos | **22** |
 | Objetos | **574.831** |
 | Campos distintos documentados | **537** |

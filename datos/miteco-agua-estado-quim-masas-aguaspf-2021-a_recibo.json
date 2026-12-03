@@ -1,0 +1,46 @@
+{
+ "capa": "miteco-agua-estado-quim-masas-aguaspf-2021-a",
+ "titulo": "Estado químico de masas superficiales (2021)",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:estado_quim_masas_aguaspf_2021_a",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 1194,
+ "bytes": 5169812,
+ "bbox": [
+  -18.18,
+  27.6208,
+  4.3498,
+  43.8093
+ ],
+ "simplificado": 0.01,
+ "coleccion": "agua:estado_quim_masas_aguaspf_2021_a",
+ "estado": "ok",
+ "popupTitulo": "tituloFijo",
+ "campos": {
+  "cod_masa": "cod_masa",
+  "anio_valeco": "anio_valeco",
+  "estado_eco2015": "estado_eco2015",
+  "fecha_buesteco": "fecha_buesteco",
+  "anio_valqu": "anio_valqu",
+  "estado_qu2015": "estado_qu2015",
+  "fecha_buestqu": "fecha_buestqu",
+  "nom_masa": "nom_masa"
+ },
+ "etiquetas": {
+  "cod_masa": "Código de masa",
+  "anio_valeco": "Anio valeco",
+  "estado_eco2015": "Estado eco2015",
+  "fecha_buesteco": "Fecha buesteco",
+  "anio_valqu": "Anio valqu",
+  "estado_qu2015": "Estado qu2015",
+  "fecha_buestqu": "Fecha buestqu",
+  "nom_masa": "Masa de agua"
+ },
+ "sha256": "11fee6343bb03eb45e7c8e1025e1370abd21bebcb7c3280f7214d1010b8574ce",
+ "huella_de": "miteco-agua-estado-quim-masas-aguaspf-2021-a.geojson",
+ "sellado": "2026-12-03T18:50:30+00:00"
+}
