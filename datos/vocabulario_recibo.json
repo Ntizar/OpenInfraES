@@ -2,15 +2,15 @@
  "capa": "vocabulario",
  "titulo": "Vocabulario de códigos de las fuentes",
  "fuente": "datos/vocabulario.json (a mano) medido sobre los GeoJSON publicados",
- "generado": "2026-12-02T06:21:06Z",
+ "generado": "2026-12-03T06:20:54Z",
  "campos_declarados": 18,
  "codigos_comunes": 9,
  "sin_diccionario": 7,
  "campos_enumerados": 60,
  "campos_con_diccionario": 39,
- "campos_con_huecos": 23,
- "valores": 108067,
- "cobertura_pct": 99.82,
+ "campos_con_huecos": 22,
+ "valores": 108083,
+ "cobertura_pct": 99.81,
  "huecos": {
   "aforos.sensor": {
    "CAUDALIMETRO": 1,
@@ -60,15 +60,15 @@
    "FUERTEVENTURA": 1
   },
   "dgt_incidencias.subtipo": {
-   "visibilityReduced": 41,
+   "visibilityReduced": 46,
    "driveCarefully": 4,
-   "badWeather": 4,
+   "badWeather": 2,
    "vehicleWithOverwideLoad": 1,
    "noOvertaking": 1
   },
   "dgt_incidencias.carril": {
-   "middleLane": 3,
-   "carPoolLane": 2
+   "carPoolLane": 7,
+   "middleLane": 2
   },
   "dgt_incidencias.carretera": {
    "RM": 1
@@ -131,9 +131,6 @@
   "nap_lineas_metro-madrid.linea": {
    "R": 2
   },
-  "sismos.region": {
-   "FRANCE": 1
-  },
   "trafico_estaciones.tipo": {
    "CHIO": 1
   },
@@ -141,5 +138,5 @@
    "VL": 1
   }
  },
- "texto": "60 campos enumerados · 99.8% de los valores con etiqueta · 23 campos con códigos sin traducir"
+ "texto": "60 campos enumerados · 99.8% de los valores con etiqueta · 22 campos con códigos sin traducir"
 }
