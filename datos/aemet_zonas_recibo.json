@@ -2,39 +2,40 @@
  "fuente": "AEMET",
  "dataset": "Meteoalerta — zonas de aviso",
  "url": "https://www.aemet.es/es/eltiempo/prediccion/avisos",
- "url_geojson": "https://www.aemet.es/es/geojson/download/avisos/geojson_1796288400.tar.gz",
+ "url_geojson": "https://www.aemet.es/es/geojson/download/avisos/geojson_1796292960.tar.gz",
  "licencia": "© AEMET. Reproducción autorizada citando a AEMET como autora.",
- "elaborado": "20261203075518",
- "descargado": "2026-12-03T09:23:42",
+ "elaborado": "20261203100930",
+ "descargado": "2026-12-03T10:22:49",
  "esquema": "av_hh",
  "ventana_horas": 48,
  "ficheros": [
-  "av_hh_20261203075518_penbal_2026120402CET_1796288400.geojson",
-  "av_hh_20261203075518_penbal_2026120403CET_1796288400.geojson",
-  "av_hh_20261203075518_penbal_2026120404CET_1796288400.geojson",
-  "av_hh_20261203075518_penbal_2026120405CET_1796288400.geojson",
-  "av_hh_20261203075518_penbal_2026120406CET_1796288400.geojson",
-  "av_hh_20261203075518_penbal_2026120407CET_1796288400.geojson",
-  "av_hh_20261203075518_penbal_2026120309CET_1796288400.geojson",
-  "av_hh_20261203075518_penbal_2026120408CET_1796288400.geojson",
-  "av_hh_20261203075518_penbal_2026120320CET_1796288400.geojson",
-  "av_hh_20261203075518_penbal_2026120409CET_1796288400.geojson",
-  "av_hh_20261203075518_penbal_2026120310CET_1796288400.geojson",
-  "av_hh_20261203075518_penbal_2026120321CET_1796288400.geojson",
-  "av_hh_20261203075518_penbal_2026120311CET_1796288400.geojson",
-  "av_hh_20261203075518_penbal_2026120322CET_1796288400.geojson",
-  "av_hh_20261203075518_penbal_2026120410CET_1796288400.geojson",
-  "av_hh_20261203075518_penbal_2026120323CET_1796288400.geojson",
-  "av_hh_20261203075518_penbal_2026120400CET_1796288400.geojson",
-  "av_hh_20261203075518_penbal_2026120411CET_1796288400.geojson",
-  "av_hh_20261203075518_penbal_2026120401CET_1796288400.geojson"
+  "av_hh_20261203100930_penbal_2026120323CET_1796292960.geojson",
+  "av_hh_20261203100930_penbal_2026120400CET_1796292960.geojson",
+  "av_hh_20261203100930_penbal_2026120411CET_1796292960.geojson",
+  "av_hh_20261203100930_penbal_2026120422CET_1796292960.geojson",
+  "av_hh_20261203100930_penbal_2026120401CET_1796292960.geojson",
+  "av_hh_20261203100930_penbal_2026120423CET_1796292960.geojson",
+  "av_hh_20261203100930_penbal_2026120402CET_1796292960.geojson",
+  "av_hh_20261203100930_penbal_2026120403CET_1796292960.geojson",
+  "av_hh_20261203100930_penbal_2026120404CET_1796292960.geojson",
+  "av_hh_20261203100930_penbal_2026120405CET_1796292960.geojson",
+  "av_hh_20261203100930_penbal_2026120406CET_1796292960.geojson",
+  "av_hh_20261203100930_penbal_2026120407CET_1796292960.geojson",
+  "av_hh_20261203100930_penbal_2026120408CET_1796292960.geojson",
+  "av_hh_20261203100930_penbal_2026120320CET_1796292960.geojson",
+  "av_hh_20261203100930_penbal_2026120409CET_1796292960.geojson",
+  "av_hh_20261203100930_penbal_2026120321CET_1796292960.geojson",
+  "av_hh_20261203100930_penbal_2026120311CET_1796292960.geojson",
+  "av_hh_20261203100930_penbal_2026120322CET_1796292960.geojson",
+  "av_hh_20261203100930_penbal_2026120410CET_1796292960.geojson"
  ],
- "features": 16,
+ "features": 23,
  "por_nivel": {
-  "amarillo": 16
+  "amarillo": 23
  },
  "por_estado": {
-  "vigente": 16
+  "vigente": 17,
+  "previsto": 6
  },
  "descartados": {
   "caducados": 0,
@@ -42,8 +43,8 @@
  },
  "geometria": true,
  "nota": "Zonas con aviso vigente o previsto en las próximas 48 h, como polígonos. El nivel sale del texto Sev_*/Resum_*: Nivel_COCO es un código (3 = amarillo). Ficheros de menos de 300 bytes = sin avisos en esa área y hora.",
- "sha256": "59049b18718e4c7a38e5738e27ab6b5daf70ca9b570f2b57f29309ab447e88e2",
- "bytes": 133503,
+ "sha256": "c93da3c5c149ddd076e32bb8e8c32e483ba817def76d6b8097ac27c75dc65d81",
+ "bytes": 170393,
  "huella_de": "aemet_zonas.geojson",
- "sellado": "2026-12-03T09:23:52+00:00"
+ "sellado": "2026-12-03T10:22:57+00:00"
 }
