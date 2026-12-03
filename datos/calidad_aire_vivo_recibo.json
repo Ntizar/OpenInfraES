@@ -7,24 +7,20 @@
  "url": "https://ica.miteco.es/datos/ica-ultima-hora.csv",
  "crs": "EPSG:4326",
  "features": 540,
- "fecha_dato": "2026-12-03T06:00:00",
- "descargado": "2026-12-03T07:42:28Z",
+ "fecha_dato": "2026-12-03T07:00:00",
+ "descargado": "2026-12-03T08:42:26Z",
  "descartadas_sin_dato": 18,
  "descartadas_inactivas": 1,
- "parciales": 131,
+ "parciales": 110,
  "por_categoria": {
-  "Buena": 239,
-  "Razonablemente buena": 266,
-  "Desfavorable": 8,
-  "Regular": 26,
+  "Buena": 224,
+  "Razonablemente buena": 280,
+  "Desfavorable": 7,
+  "Regular": 28,
   "Muy desfavorable": 1
  },
  "metodo": "CSV nacional de la última hora → una fila por estación (la que trae índice) → índice≥10 se divide entre 10 y se marca parcial → se descarta el 0 (sin dato) y las estaciones marcadas inactivas",
  "aviso": "Datos provisionales y no validados, y el índice es el peor de los contaminantes de esa estación (PM10, PM2,5, O3, NO2, SO2). Una estación «parcial» midió menos contaminantes de los que puede medir.",
  "ttl_horas": 1,
- "texto": "540 estaciones con índice de la última hora · Buena: 239 · Desfavorable: 8 · Muy desfavorable: 1 · Razonablemente buena: 266 · Regular: 26",
- "sha256": "a16c11205486f47af3df9c7c916a1cf478af40bf373a5843425c5b81e28906b3",
- "bytes": 171748,
- "huella_de": "calidad_aire_vivo.geojson",
- "sellado": "2026-12-03T08:28:05+00:00"
+ "texto": "540 estaciones con índice de la última hora · Buena: 224 · Desfavorable: 7 · Muy desfavorable: 1 · Razonablemente buena: 280 · Regular: 28"
 }
