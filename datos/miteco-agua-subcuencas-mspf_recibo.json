@@ -1,0 +1,34 @@
+{
+ "capa": "miteco-agua-subcuencas-mspf",
+ "titulo": "Subcuencas de las masas de agua superficiales de la DMA",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:subcuencas_mspf",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 4161,
+ "bytes": 4332054,
+ "bbox": [
+  -9.2573,
+  36.0228,
+  3.2979,
+  43.7519
+ ],
+ "simplificado": 0.01,
+ "coleccion": "agua:subcuencas_mspf",
+ "estado": "ok",
+ "popupTitulo": "tituloFijo",
+ "campos": {
+  "cod_massup": "cod_massup",
+  "area_cmspf": "area_cmspf"
+ },
+ "etiquetas": {
+  "cod_massup": "Cod massup",
+  "area_cmspf": "Area cmspf"
+ },
+ "sha256": "5cb35a843e356e41bae78043b0ddd25461f149250e8226bd51a534d1670998ba",
+ "huella_de": "miteco-agua-subcuencas-mspf.geojson",
+ "sellado": "2026-12-03T18:36:58+00:00"
+}

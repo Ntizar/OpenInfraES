@@ -1,0 +1,44 @@
+{
+ "capa": "miteco-costas-pr-sds-crudo-canarias",
+ "titulo": "Daños socioeconómicos por crudo · Canarias",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:pr_sds_crudo_canarias",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 148,
+ "bytes": 313869,
+ "bbox": [
+  -18.1608,
+  27.6377,
+  -13.4194,
+  29.415
+ ],
+ "simplificado": 0.001,
+ "coleccion": "costas:pr_sds_crudo_canarias",
+ "estado": "ok",
+ "popupTitulo": "nombre",
+ "campos": {
+  "nombre": "nombre",
+  "ccaa": "ccaa",
+  "longitud": "longitud",
+  "tramo": "tramo",
+  "codine": "codine",
+  "cr_f9ds": "cr_f9ds",
+  "ambito": "ambito"
+ },
+ "etiquetas": {
+  "nombre": "Nombre",
+  "ccaa": "Comunidad autónoma",
+  "longitud": "Longitud",
+  "tramo": "Tramo",
+  "codine": "Codine",
+  "cr_f9ds": "Cr f9ds",
+  "ambito": "Ambito"
+ },
+ "sha256": "67e55bdcd965b7903f948fdc29cea217bc58f2f4dfec4f18f07ee1904749ebd8",
+ "huella_de": "miteco-costas-pr-sds-crudo-canarias.geojson",
+ "sellado": "2026-12-03T18:36:58+00:00"
+}

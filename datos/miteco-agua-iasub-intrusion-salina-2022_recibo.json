@@ -1,0 +1,46 @@
+{
+ "capa": "miteco-agua-iasub-intrusion-salina-2022",
+ "titulo": "dentificación de la intrusión salina en aguas subterráneas (2022)",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasub_intrusion_salina_2022",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 3602,
+ "bytes": 941324,
+ "bbox": [
+  -9.1257,
+  35.2779,
+  4.2923,
+  43.7287
+ ],
+ "simplificado": 0.0,
+ "coleccion": "agua:iasub_intrusion_salina_2022",
+ "estado": "ok",
+ "popupTitulo": "tituloFijo",
+ "campos": {
+  "cod_punto": "cod_punto",
+  "valoracion": "valoracion",
+  "cod_parame": "cod_parame",
+  "promediode": "promediode",
+  "utmx": "utmx",
+  "utmy": "utmy",
+  "huso": "huso",
+  "demarcacion": "demarcacion"
+ },
+ "etiquetas": {
+  "cod_punto": "Punto",
+  "valoracion": "Valoración",
+  "cod_parame": "Cod parame",
+  "promediode": "Promedio",
+  "utmx": "Utmx",
+  "utmy": "Utmy",
+  "huso": "Huso",
+  "demarcacion": "Demarcación"
+ },
+ "sha256": "0a95a38f384f78afdf5e558b9387fa92764ad1952914d631d6ddfc9dce55c53f",
+ "huella_de": "miteco-agua-iasub-intrusion-salina-2022.geojson",
+ "sellado": "2026-12-03T18:36:58+00:00"
+}

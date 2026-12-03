@@ -151,7 +151,8 @@ def main():
         # duplicado exacto: misma geometria y mismo titulo normalizado (4 palabras)
         for i in range(len(g)):
             for j in range(i + 1, len(g)):
-                if mismo_geo(g[i], g[j]) and sig(g[i]["label"], 4) == sig(g[j]["label"], 4):
+                if (mismo_geo(g[i], g[j]) and sig(g[i]["label"], 4) == sig(g[j]["label"], 4)
+                        and set(re.findall(r"\d+", g[i]["label"])) == set(re.findall(r"\d+", g[j]["label"]))):
                     duplicados.append({"a": g[i]["id"], "b": g[j]["id"],
                                        "n": g[i]["n"], "entidad": g[i]["label"]})
 

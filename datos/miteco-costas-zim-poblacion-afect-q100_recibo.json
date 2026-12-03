@@ -1,0 +1,46 @@
+{
+ "capa": "miteco-costas-zim-poblacion-afect-q100",
+ "titulo": "Riesgo a la población de origen marino · T=100",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:zim_poblacion_afect_q100",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 625,
+ "bytes": 4295273,
+ "bbox": [
+  -17.9585,
+  27.7161,
+  4.2905,
+  43.7121
+ ],
+ "simplificado": 0.001,
+ "coleccion": "costas:zim_poblacion_afect_q100",
+ "estado": "ok",
+ "popupTitulo": "tituloFijo",
+ "campos": {
+  "cod_arpsi": "cod_arpsi",
+  "superficie": "superficie",
+  "id_poblaci": "id_poblaci",
+  "id_municip": "id_municip",
+  "nom_munici": "nom_munici",
+  "n_hab_muni": "n_hab_muni",
+  "num_hab_zi": "num_hab_zi",
+  "victim_ori": "victim_ori"
+ },
+ "etiquetas": {
+  "cod_arpsi": "ARPSI",
+  "superficie": "Superficie",
+  "id_poblaci": "Id poblaci",
+  "id_municip": "Id municip",
+  "nom_munici": "Nom munici",
+  "n_hab_muni": "N hab muni",
+  "num_hab_zi": "Num hab zi",
+  "victim_ori": "Victim ori"
+ },
+ "sha256": "a0a445b1fa1690f67ca624cb721ecec5b409e62d82d854224fdaca8ebd34c786",
+ "huella_de": "miteco-costas-zim-poblacion-afect-q100.geojson",
+ "sellado": "2026-12-03T18:36:58+00:00"
+}

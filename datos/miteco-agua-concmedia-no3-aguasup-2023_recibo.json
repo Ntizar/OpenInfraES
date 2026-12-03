@@ -1,0 +1,46 @@
+{
+ "capa": "miteco-agua-concmedia-no3-aguasup-2023",
+ "titulo": "Concentración media de nitratos en aguas superficiales para el período",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:concmedia_no3_aguasup_2023",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 5203,
+ "bytes": 3079879,
+ "bbox": [
+  -9.2518,
+  35.89,
+  4.3124,
+  43.7539
+ ],
+ "simplificado": 0.0,
+ "coleccion": "agua:concmedia_no3_aguasup_2023",
+ "estado": "ok",
+ "popupTitulo": "tituloFijo",
+ "campos": {
+  "cod_pto": "cod_pto",
+  "tipo_pto": "tipo_pto",
+  "nom_tipo_pto": "nom_tipo_pto",
+  "cod_masa": "cod_masa",
+  "nom_pto": "nom_pto",
+  "nom_masa": "nom_masa",
+  "lat_etrs89": "lat_etrs89",
+  "lon_etrs89": "lon_etrs89"
+ },
+ "etiquetas": {
+  "cod_pto": "Punto",
+  "tipo_pto": "Tipo de punto",
+  "nom_tipo_pto": "Tipo de punto",
+  "cod_masa": "Código de masa",
+  "nom_pto": "Nom pto",
+  "nom_masa": "Masa de agua",
+  "lat_etrs89": "Lat etrs89",
+  "lon_etrs89": "Lon etrs89"
+ },
+ "sha256": "7f9cdc1d9b2dcc278f2ae4f084767b78bc6cf142455778f3073d950c78853a1d",
+ "huella_de": "miteco-agua-concmedia-no3-aguasup-2023.geojson",
+ "sellado": "2026-12-03T18:36:58+00:00"
+}

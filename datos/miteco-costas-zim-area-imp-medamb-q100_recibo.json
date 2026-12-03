@@ -1,0 +1,46 @@
+{
+ "capa": "miteco-costas-zim-area-imp-medamb-q100",
+ "titulo": "Áreas de importancia ambiental marina · T=100",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:zim_area_imp_medamb_q100",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 405,
+ "bytes": 4053304,
+ "bbox": [
+  -17.9585,
+  27.7161,
+  4.2905,
+  43.7124
+ ],
+ "simplificado": 0.001,
+ "coleccion": "costas:zim_area_imp_medamb_q100",
+ "estado": "ok",
+ "popupTitulo": "tituloFijo",
+ "campos": {
+  "cod_arpsi": "cod_arpsi",
+  "cod_ma_dma": "cod_ma_dma",
+  "id_zopr": "id_zopr",
+  "afe_ma_dma": "afe_ma_dma",
+  "z_p_recrea": "z_p_recrea",
+  "afe_recrea": "afe_recrea",
+  "z_p_habita": "z_p_habita",
+  "afe_habita": "afe_habita"
+ },
+ "etiquetas": {
+  "cod_arpsi": "ARPSI",
+  "cod_ma_dma": "Cod ma dma",
+  "id_zopr": "Id zopr",
+  "afe_ma_dma": "Afe ma dma",
+  "z_p_recrea": "Z p recrea",
+  "afe_recrea": "Afe recrea",
+  "z_p_habita": "Z p habita",
+  "afe_habita": "Afe habita"
+ },
+ "sha256": "a5790b84baf532652471ffe1bfb1c385eee1b36966b8b4e7d9fbbcdf4353bbd4",
+ "huella_de": "miteco-costas-zim-area-imp-medamb-q100.geojson",
+ "sellado": "2026-12-03T18:36:58+00:00"
+}

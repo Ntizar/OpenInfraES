@@ -2080,6 +2080,23 @@
    "origen_detalle": "Servicio web del organismo",
    "bytes": 309664
   },
+  "miteco-aemet-estaciones-pluv": {
+   "capa": "miteco-aemet-estaciones-pluv",
+   "titulo": "Estaciones Pluviométricas (AEMET)",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 2362,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/aemet:estaciones_pluv",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 861524
+  },
   "miteco-agua-aprov-hidro-central": {
    "capa": "miteco-agua-aprov-hidro-central",
    "titulo": "Central",
@@ -2148,6 +2165,23 @@
    "origen_detalle": "Servicio web del organismo",
    "bytes": 2368223
   },
+  "miteco-agua-concmedia-no3-aguasup-2023": {
+   "capa": "miteco-agua-concmedia-no3-aguasup-2023",
+   "titulo": "Concentración media de nitratos en aguas superficiales para el período",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 5203,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:concmedia_no3_aguasup_2023",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 3079879
+  },
   "miteco-agua-cuencashidro-rnf-decl": {
    "capa": "miteco-agua-cuencashidro-rnf-decl",
    "titulo": "Cuencas hidrográficas de las Reservas Naturales Fluviales declaradas",
@@ -2182,6 +2216,40 @@
    "origen_detalle": "Servicio web del organismo",
    "bytes": 4229350
   },
+  "miteco-agua-esttrofico-no3-aguasup-2023": {
+   "capa": "miteco-agua-esttrofico-no3-aguasup-2023",
+   "titulo": "Estado trófico de aguas superficiales para el período 2020-2023",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 5203,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:esttrofico_no3_aguasup_2023",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 3079879
+  },
+  "miteco-agua-grado-eutrofizacion-2019": {
+   "capa": "miteco-agua-grado-eutrofizacion-2019",
+   "titulo": "Evaluación del grado de eutrofización durante el periodo 2016-2019",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 4606,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:grado_eutrofizacion_2019",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 2738498
+  },
   "miteco-agua-horizontes-masas-aguasub-2027": {
    "capa": "miteco-agua-horizontes-masas-aguasub-2027",
    "titulo": "Horizontes de las masas de agua subterránea",
@@ -2198,6 +2266,57 @@
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
    "bytes": 3099888
+  },
+  "miteco-agua-iasub-intrusion-salina-2020": {
+   "capa": "miteco-agua-iasub-intrusion-salina-2020",
+   "titulo": "Identificación de la intrusión salina en aguas subterráneas (2020)",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 3459,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasub_intrusion_salina_2020",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 907614
+  },
+  "miteco-agua-iasub-intrusion-salina-2022": {
+   "capa": "miteco-agua-iasub-intrusion-salina-2022",
+   "titulo": "dentificación de la intrusión salina en aguas subterráneas (2022)",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 3602,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasub_intrusion_salina_2022",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 941324
+  },
+  "miteco-agua-iasub-plaguicidas-2020": {
+   "capa": "miteco-agua-iasub-plaguicidas-2020",
+   "titulo": "Plaguicidas en aguas subterráneas (2020)",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 1173,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasub_plaguicidas_2020",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 241375
   },
   "miteco-agua-iasup-fosforo-total-2024": {
    "capa": "miteco-agua-iasup-fosforo-total-2024",
@@ -2216,6 +2335,23 @@
    "origen_detalle": "Servicio web del organismo",
    "bytes": 44176
   },
+  "miteco-agua-iasup-grado-trofico-2020": {
+   "capa": "miteco-agua-iasup-grado-trofico-2020",
+   "titulo": "Grado trófico de aguas lénticas (2020)",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 533,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_grado_trofico_2020",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 145884
+  },
   "miteco-agua-manantiales": {
    "capa": "miteco-agua-manantiales",
    "titulo": "Red Hidrométrica de Manantiales",
@@ -2232,6 +2368,23 @@
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
    "bytes": 681487
+  },
+  "miteco-agua-masas-aguaspf-a": {
+   "capa": "miteco-agua-masas-aguaspf-a",
+   "titulo": "Masas de agua superficial (DMA 2005)",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 1236,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:masas_aguaspf_a",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 6594193
   },
   "miteco-agua-masas-aguasub-nbec-2027": {
    "capa": "miteco-agua-masas-aguasub-nbec-2027",
@@ -2266,6 +2419,23 @@
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
    "bytes": 62128
+  },
+  "miteco-agua-redcontrol-no3-aguasup-2023": {
+   "capa": "miteco-agua-redcontrol-no3-aguasup-2023",
+   "titulo": "Red de control de nitratos en aguas superficiales (Informe cuatrienio ",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 5203,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:redcontrol_no3_aguasup_2023",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 3079879
   },
   "miteco-agua-rios-princ": {
    "capa": "miteco-agua-rios-princ",
@@ -2334,6 +2504,23 @@
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
    "bytes": 3285457
+  },
+  "miteco-agua-subcuencas-mspf": {
+   "capa": "miteco-agua-subcuencas-mspf",
+   "titulo": "Subcuencas de las masas de agua superficiales de la DMA",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 4161,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:subcuencas_mspf",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 4332054
   },
   "miteco-agua-subcuencas-nivales": {
    "capa": "miteco-agua-subcuencas-nivales",
@@ -2794,6 +2981,23 @@
    "origen_detalle": "Servicio web del organismo",
    "bytes": 508271
   },
+  "miteco-costas-pr-sde-crudo-canarias": {
+   "capa": "miteco-costas-pr-sde-crudo-canarias",
+   "titulo": "Daños ecológicos por crudo · Canarias",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 148,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:pr_sde_crudo_canarias",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 313721
+  },
   "miteco-costas-pr-sde-crudo-mediterraneo": {
    "capa": "miteco-costas-pr-sde-crudo-mediterraneo",
    "titulo": "Daños Severidad ecológicos - Crudo - Mediterráneo",
@@ -2845,6 +3049,23 @@
    "origen_detalle": "Servicio web del organismo",
    "bytes": 676954
   },
+  "miteco-costas-pr-sds-crudo-canarias": {
+   "capa": "miteco-costas-pr-sds-crudo-canarias",
+   "titulo": "Daños socioeconómicos por crudo · Canarias",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 148,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:pr_sds_crudo_canarias",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 313869
+  },
   "miteco-costas-pr-sds-crudo-mediterraneo": {
    "capa": "miteco-costas-pr-sds-crudo-mediterraneo",
    "titulo": "Daños Severidad socioeconómicos - Crudo - Mediterráneo",
@@ -2895,6 +3116,23 @@
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
    "bytes": 676964
+  },
+  "miteco-costas-pr-sev-crudo-canarias": {
+   "capa": "miteco-costas-pr-sev-crudo-canarias",
+   "titulo": "Severidad de contaminación por crudo · Canarias",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 148,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:pr_sev_crudo_canarias",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 313545
   },
   "miteco-costas-pr-sev-gasoil-mediterraneo": {
    "capa": "miteco-costas-pr-sev-gasoil-mediterraneo",
@@ -2964,6 +3202,23 @@
    "origen_detalle": "Servicio web del organismo",
    "bytes": 671912
   },
+  "miteco-costas-pr-vol-crudo-canarias": {
+   "capa": "miteco-costas-pr-vol-crudo-canarias",
+   "titulo": "Volumen de crudo arribado · Canarias",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 148,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:pr_vol_crudo_canarias",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 313892
+  },
   "miteco-costas-pr-vol-gasoil-mediterraneo": {
    "capa": "miteco-costas-pr-vol-gasoil-mediterraneo",
    "titulo": "Llegada potencial Volumen arribado a la costa – Gasoil - Mediterráneo",
@@ -3015,6 +3270,40 @@
    "origen_detalle": "Servicio web del organismo",
    "bytes": 61402
   },
+  "miteco-costas-zim-area-imp-medamb-q100": {
+   "capa": "miteco-costas-zim-area-imp-medamb-q100",
+   "titulo": "Áreas de importancia ambiental marina · T=100",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 405,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:zim_area_imp_medamb_q100",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 4053304
+  },
+  "miteco-costas-zim-poblacion-afect-q100": {
+   "capa": "miteco-costas-zim-poblacion-afect-q100",
+   "titulo": "Riesgo a la población de origen marino · T=100",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 625,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:zim_poblacion_afect_q100",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 4295273
+  },
   "miteco-costas-zim-poblacion-afect-q500": {
    "capa": "miteco-costas-zim-poblacion-afect-q500",
    "titulo": "Riesgo a la población de origen marino T=500 años",
@@ -3031,6 +3320,23 @@
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
    "bytes": 3687161
+  },
+  "miteco-costas-zim-ptos-esp-import-q100": {
+   "capa": "miteco-costas-zim-ptos-esp-import-q100",
+   "titulo": "Riesgo en puntos de importancia marina · T=100",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 1325,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:zim_ptos_esp_import_q100",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 508525
   },
   "miteco-ea-ca-red-estaciones": {
    "capa": "miteco-ea-ca-red-estaciones",
@@ -3747,5 +4053,5 @@
    "kb": 7
   }
  },
- "total_capas": 219
+ "total_capas": 237
 }

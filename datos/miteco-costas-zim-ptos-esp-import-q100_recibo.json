@@ -1,0 +1,46 @@
+{
+ "capa": "miteco-costas-zim-ptos-esp-import-q100",
+ "titulo": "Riesgo en puntos de importancia marina · T=100",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:zim_ptos_esp_import_q100",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 1325,
+ "bytes": 508525,
+ "bbox": [
+  -17.9469,
+  27.7352,
+  4.2895,
+  43.6979
+ ],
+ "simplificado": 0.0,
+ "coleccion": "costas:zim_ptos_esp_import_q100",
+ "estado": "ok",
+ "popupTitulo": "tituloFijo",
+ "campos": {
+  "cod_arpsi": "cod_arpsi",
+  "tipo_afecc": "tipo_afecc",
+  "cod_prtr": "cod_prtr",
+  "cod_edar": "cod_edar",
+  "cod_elto": "cod_elto",
+  "id_medamb": "id_medamb",
+  "nombr_inst": "nombr_inst",
+  "cnae_2009": "cnae_2009"
+ },
+ "etiquetas": {
+  "cod_arpsi": "ARPSI",
+  "tipo_afecc": "Tipo afecc",
+  "cod_prtr": "Cod prtr",
+  "cod_edar": "Cod edar",
+  "cod_elto": "Cod elto",
+  "id_medamb": "Id medamb",
+  "nombr_inst": "Nombr inst",
+  "cnae_2009": "Cnae 2009"
+ },
+ "sha256": "8b579c30ce8b1738dedf96992ca7185019439b815d139a94a4087c6d7417e94d",
+ "huella_de": "miteco-costas-zim-ptos-esp-import-q100.geojson",
+ "sellado": "2026-12-03T18:36:58+00:00"
+}

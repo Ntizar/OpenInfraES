@@ -1,12 +1,12 @@
 {
  "fecha": "2026-12-03",
- "total_capas": 224,
- "total_familias": 16,
- "capas_en_familia": 55,
+ "total_capas": 245,
+ "total_familias": 18,
+ "capas_en_familia": 64,
  "duplicados_exactos": [],
  "familias": [
   {
-   "id": "f008",
+   "id": "f009",
    "entidad": "Tramos Fichas - Canarias",
    "capas": [
     {
@@ -261,11 +261,55 @@
      "fecha": "2026-12-03",
      "licencia": "Reutilización Ley 37/2007 con atribución",
      "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:pr_tramosfichas_canarias"
+    },
+    {
+     "id": "miteco-costas-pr-sde-crudo-canarias",
+     "label": "Daños ecológicos por crudo · Canarias",
+     "grupo": "Costas",
+     "tipo": "linea",
+     "n": 148,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:pr_sde_crudo_canarias"
+    },
+    {
+     "id": "miteco-costas-pr-sds-crudo-canarias",
+     "label": "Daños socioeconómicos por crudo · Canarias",
+     "grupo": "Costas",
+     "tipo": "linea",
+     "n": 148,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:pr_sds_crudo_canarias"
+    },
+    {
+     "id": "miteco-costas-pr-sev-crudo-canarias",
+     "label": "Severidad de contaminación por crudo · Canarias",
+     "grupo": "Costas",
+     "tipo": "linea",
+     "n": 148,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:pr_sev_crudo_canarias"
+    },
+    {
+     "id": "miteco-costas-pr-vol-crudo-canarias",
+     "label": "Volumen de crudo arribado · Canarias",
+     "grupo": "Costas",
+     "tipo": "linea",
+     "n": 148,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:pr_vol_crudo_canarias"
     }
    ]
   },
   {
-   "id": "f011",
+   "id": "f012",
    "entidad": "Líneas ferroviarias Ln",
    "capas": [
     {
@@ -304,7 +348,7 @@
    ]
   },
   {
-   "id": "f014",
+   "id": "f015",
    "entidad": "Aeropuertos Le",
    "capas": [
     {
@@ -339,6 +383,45 @@
      "fecha": "",
      "licencia": "",
      "url": ""
+    }
+   ]
+  },
+  {
+   "id": "f018",
+   "entidad": "Estado trófico de aguas superficiales para el período 2020-2023",
+   "capas": [
+    {
+     "id": "miteco-agua-concmedia-no3-aguasup-2023",
+     "label": "Concentración media de nitratos en aguas superficiales para el período",
+     "grupo": "Calidad del agua",
+     "tipo": "punto",
+     "n": 5203,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:concmedia_no3_aguasup_2023"
+    },
+    {
+     "id": "miteco-agua-esttrofico-no3-aguasup-2023",
+     "label": "Estado trófico de aguas superficiales para el período 2020-2023",
+     "grupo": "Calidad del agua",
+     "tipo": "punto",
+     "n": 5203,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:esttrofico_no3_aguasup_2023"
+    },
+    {
+     "id": "miteco-agua-redcontrol-no3-aguasup-2023",
+     "label": "Red de control de nitratos en aguas superficiales (Informe cuatrienio ",
+     "grupo": "Calidad del agua",
+     "tipo": "punto",
+     "n": 5203,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:redcontrol_no3_aguasup_2023"
     }
    ]
   },
@@ -539,7 +622,35 @@
    ]
   },
   {
-   "id": "f009",
+   "id": "f008",
+   "entidad": "Riesgo a la población de origen marino · T=100",
+   "capas": [
+    {
+     "id": "miteco-costas-zim-poblacion-afect-q500",
+     "label": "Riesgo a la población de origen marino T=500 años",
+     "grupo": "Costas",
+     "tipo": "poligono",
+     "n": 626,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:zim_poblacion_afect_q500"
+    },
+    {
+     "id": "miteco-costas-zim-poblacion-afect-q100",
+     "label": "Riesgo a la población de origen marino · T=100",
+     "grupo": "Costas",
+     "tipo": "poligono",
+     "n": 625,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:zim_poblacion_afect_q100"
+    }
+   ]
+  },
+  {
+   "id": "f010",
    "entidad": "Zonas de alto potencial para la actividad portuaria",
    "capas": [
     {
@@ -567,7 +678,7 @@
    ]
   },
   {
-   "id": "f010",
+   "id": "f011",
    "entidad": "Zonas de uso prioritario para la protección del patrimonio cultural",
    "capas": [
     {
@@ -595,7 +706,7 @@
    ]
   },
   {
-   "id": "f012",
+   "id": "f013",
    "entidad": "Vertedero de Residuos",
    "capas": [
     {
@@ -623,7 +734,7 @@
    ]
   },
   {
-   "id": "f013",
+   "id": "f014",
    "entidad": "Aeropuertos Ln",
    "capas": [
     {
@@ -651,7 +762,7 @@
    ]
   },
   {
-   "id": "f015",
+   "id": "f016",
    "entidad": "Aglomeraciones",
    "capas": [
     {
@@ -679,7 +790,7 @@
    ]
   },
   {
-   "id": "f016",
+   "id": "f017",
    "entidad": "Distribución proyectos singulares",
    "capas": [
     {

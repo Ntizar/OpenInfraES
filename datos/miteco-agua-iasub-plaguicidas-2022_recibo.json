@@ -1,0 +1,42 @@
+{
+ "capa": "miteco-agua-iasub-plaguicidas-2022",
+ "titulo": "Detección de plaguicidas en las aguas subterráneas (2022)",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasub_plaguicidas_2022",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 1644,
+ "bytes": 335347,
+ "bbox": [
+  -8.8752,
+  35.2779,
+  3.1713,
+  43.5893
+ ],
+ "simplificado": 0.0,
+ "coleccion": "agua:iasub_plaguicidas_2022",
+ "estado": "ok",
+ "popupTitulo": "tituloFijo",
+ "campos": {
+  "cod_punto": "cod_punto",
+  "valoracion": "valoracion",
+  "utmx": "utmx",
+  "utmy": "utmy",
+  "huso": "huso",
+  "demarcacion": "demarcacion"
+ },
+ "etiquetas": {
+  "cod_punto": "Punto",
+  "valoracion": "Valoración",
+  "utmx": "Utmx",
+  "utmy": "Utmy",
+  "huso": "Huso",
+  "demarcacion": "Demarcación"
+ },
+ "sha256": "a83b17035b850967da1582b089969b3bf9c3b2d2552768f376c156a9344bba24",
+ "huella_de": "miteco-agua-iasub-plaguicidas-2022.geojson",
+ "sellado": "2026-12-03T18:36:58+00:00"
+}

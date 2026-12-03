@@ -1,0 +1,46 @@
+{
+ "capa": "miteco-aemet-estaciones-pluv",
+ "titulo": "Estaciones Pluviométricas (AEMET)",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/aemet:estaciones_pluv",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 2362,
+ "bytes": 861524,
+ "bbox": [
+  -18.0311,
+  27.6422,
+  4.317,
+  43.6733
+ ],
+ "simplificado": 0.0,
+ "coleccion": "aemet:estaciones_pluv",
+ "estado": "ok",
+ "popupTitulo": "tituloFijo",
+ "campos": {
+  "amt_ds_provincia": "amt_ds_provincia",
+  "amt_ds_tipo": "amt_ds_tipo",
+  "amt_ds_indicativo": "amt_ds_indicativo",
+  "amt_ds_nom_estacion": "amt_ds_nom_estacion",
+  "amt_nm_altitud": "amt_nm_altitud",
+  "amt_nm_coordenada_x": "amt_nm_coordenada_x",
+  "amt_nm_coordenada_y": "amt_nm_coordenada_y",
+  "amt_ds_var_observadas": "amt_ds_var_observadas"
+ },
+ "etiquetas": {
+  "amt_ds_provincia": "Amt ds provincia",
+  "amt_ds_tipo": "Amt ds tipo",
+  "amt_ds_indicativo": "Amt ds indicativo",
+  "amt_ds_nom_estacion": "Amt ds nom estacion",
+  "amt_nm_altitud": "Amt nm altitud",
+  "amt_nm_coordenada_x": "Amt nm coordenada x",
+  "amt_nm_coordenada_y": "Amt nm coordenada y",
+  "amt_ds_var_observadas": "Amt ds var observadas"
+ },
+ "sha256": "0a855989cbc768f20c5c032faf59359ea6a22ad8dff56f6376d04ea0084efa9b",
+ "huella_de": "miteco-aemet-estaciones-pluv.geojson",
+ "sellado": "2026-12-03T18:36:58+00:00"
+}

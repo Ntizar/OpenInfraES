@@ -1,0 +1,46 @@
+{
+ "capa": "miteco-agua-grado-eutrofizacion-2019",
+ "titulo": "Evaluación del grado de eutrofización durante el periodo 2016-2019",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:grado_eutrofizacion_2019",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 4606,
+ "bytes": 2738498,
+ "bbox": [
+  -9.2503,
+  35.89,
+  4.3123,
+  43.755
+ ],
+ "simplificado": 0.0,
+ "coleccion": "agua:grado_eutrofizacion_2019",
+ "estado": "ok",
+ "popupTitulo": "stat_name",
+ "campos": {
+  "stat_name": "stat_name",
+  "wat_ent_name": "wat_ent_name",
+  "stat_code": "stat_code",
+  "cod_masa": "cod_masa",
+  "country": "country",
+  "stat_type": "stat_type",
+  "removed": "removed",
+  "nom_masa": "nom_masa"
+ },
+ "etiquetas": {
+  "stat_name": "Stat name",
+  "wat_ent_name": "Wat ent name",
+  "stat_code": "Stat code",
+  "cod_masa": "Código de masa",
+  "country": "Country",
+  "stat_type": "Stat type",
+  "removed": "Removed",
+  "nom_masa": "Masa de agua"
+ },
+ "sha256": "88c69bdc97846ef7bf8e86a31a3f2442b21a774fb050796f74e7a7571dc8e170",
+ "huella_de": "miteco-agua-grado-eutrofizacion-2019.geojson",
+ "sellado": "2026-12-03T18:36:58+00:00"
+}

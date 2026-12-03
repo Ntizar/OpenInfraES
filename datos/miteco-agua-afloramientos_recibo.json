@@ -1,0 +1,34 @@
+{
+ "capa": "miteco-agua-afloramientos",
+ "titulo": "Afloramientos Permeables",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:afloramientos",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 1663,
+ "bytes": 1285962,
+ "bbox": [
+  -18.1573,
+  27.6396,
+  4.307,
+  43.6314
+ ],
+ "simplificado": 0.02,
+ "coleccion": "agua:afloramientos",
+ "estado": "ok",
+ "popupTitulo": "tituloFijo",
+ "campos": {
+  "lito": "lito",
+  "desc_lito": "desc_lito"
+ },
+ "etiquetas": {
+  "lito": "Lito",
+  "desc_lito": "Desc lito"
+ },
+ "sha256": "8e8b27c838b73bd25ed49b9d5b51bee6e9131b843280df696dd025b4d28da906",
+ "huella_de": "miteco-agua-afloramientos.geojson",
+ "sellado": "2026-12-03T18:36:58+00:00"
+}

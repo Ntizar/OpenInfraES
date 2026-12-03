@@ -211,9 +211,11 @@ def campos_y_titulo(props):
 def tol_para(c, total):
     if c["tipo"] == "punto":
         return 0.0
-    if total > 10000:
+    if total > 1500:
+        return 0.02
+    if total > 800:
         return 0.01
-    if total > 5000:
+    if total > 300:
         return 0.005
     return 0.001
 

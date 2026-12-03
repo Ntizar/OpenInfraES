@@ -1,0 +1,42 @@
+{
+ "capa": "miteco-agua-iasup-fitobentos-2022",
+ "titulo": "Fitobentos en ríos (2022)",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_fitobentos_2022",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 1997,
+ "bytes": 432729,
+ "bbox": [
+  -8.83,
+  36.1743,
+  3.2291,
+  43.6029
+ ],
+ "simplificado": 0.0,
+ "coleccion": "agua:iasup_fitobentos_2022",
+ "estado": "ok",
+ "popupTitulo": "tituloFijo",
+ "campos": {
+  "cod_estacion": "cod_estacion",
+  "valoracion": "valoracion",
+  "utmx": "utmx",
+  "utmy": "utmy",
+  "huso": "huso",
+  "demarcacion": "demarcacion"
+ },
+ "etiquetas": {
+  "cod_estacion": "Estación",
+  "valoracion": "Valoración",
+  "utmx": "Utmx",
+  "utmy": "Utmy",
+  "huso": "Huso",
+  "demarcacion": "Demarcación"
+ },
+ "sha256": "16bfdfa2f0e897bbb64344ff0899d3661cd623b602a15334dcb09fd6430819f4",
+ "huella_de": "miteco-agua-iasup-fitobentos-2022.geojson",
+ "sellado": "2026-12-03T18:36:58+00:00"
+}

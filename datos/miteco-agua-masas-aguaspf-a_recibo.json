@@ -1,0 +1,40 @@
+{
+ "capa": "miteco-agua-masas-aguaspf-a",
+ "titulo": "Masas de agua superficial (DMA 2005)",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:masas_aguaspf_a",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 1236,
+ "bytes": 6594193,
+ "bbox": [
+  -18.1803,
+  27.6208,
+  4.3501,
+  43.8093
+ ],
+ "simplificado": 0.001,
+ "coleccion": "agua:masas_aguaspf_a",
+ "estado": "ok",
+ "popupTitulo": "tituloFijo",
+ "campos": {
+  "cod_massup": "cod_massup",
+  "tipol_id": "tipol_id",
+  "categ_id": "categ_id",
+  "nom_massup": "nom_massup",
+  "ntz_id": "ntz_id"
+ },
+ "etiquetas": {
+  "cod_massup": "Cod massup",
+  "tipol_id": "Tipol id",
+  "categ_id": "Categ id",
+  "nom_massup": "Nom massup",
+  "ntz_id": "Ntz id"
+ },
+ "sha256": "4b9f8efbb2b4ce15c6bfbcb90fa0e52cd6e8d8d5d2ad891a45cb6a5dee6c8bb7",
+ "huella_de": "miteco-agua-masas-aguaspf-a.geojson",
+ "sellado": "2026-12-03T18:36:58+00:00"
+}
