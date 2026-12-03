@@ -1222,6 +1222,54 @@
    "origen_detalle": "Servicio web del organismo",
    "bytes": 6215578
   },
+  "caminos-naturales": {
+   "capa": "caminos-naturales",
+   "titulo": "Caminos Naturales (MITECO)",
+   "fuente": "MITECO",
+   "editor": "MITECO · OGC API Features (GeoServer)",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": "2026-12-03",
+   "features": 733,
+   "url": "https://wmts.mapama.gob.es/sig-api/ogc/features/v1/collections/desarrollorural%3Accnn_etapas",
+   "metodo": "OGC API Features, coleccion desarrollorural:ccnn_etapas, simplificado a ~22 m",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 1147403
+  },
+  "caminos-naturales-poi": {
+   "capa": "caminos-naturales-poi",
+   "titulo": "Caminos Naturales · puntos de interés (MITECO)",
+   "fuente": "MITECO",
+   "editor": "MITECO · OGC API Features (GeoServer)",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": "2026-12-03",
+   "features": 4792,
+   "url": "https://wmts.mapama.gob.es/sig-api/ogc/features/v1/collections/desarrollorural%3Accnn_ptosinteres",
+   "metodo": "OGC API Features, coleccion desarrollorural:ccnn_ptosinteres",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 944165
+  },
+  "denominaciones-origen": {
+   "capa": "denominaciones-origen",
+   "titulo": "Denominaciones de origen e IGP (MITECO)",
+   "fuente": "MITECO",
+   "editor": "MITECO · OGC API Features (GeoServer)",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": "2026-12-03",
+   "features": 301,
+   "url": "https://wmts.mapama.gob.es/sig-api/ogc/features/v1/collections/alimentacion%3ACDZ_CalidadDiferenciada",
+   "metodo": "OGC API Features, coleccion alimentacion:CDZ_CalidadDiferenciada, simplificado a ~220 m",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 3863278
+  },
   "espacios-protegidos": {
    "capa": "espacios-protegidos",
    "titulo": "Espacios naturales protegidos (IGN)",
@@ -2407,5 +2455,5 @@
    "kb": 7
   }
  },
- "total_capas": 140
+ "total_capas": 143
 }

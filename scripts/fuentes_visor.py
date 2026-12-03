@@ -567,6 +567,14 @@ def main():
          "OGC API Features, coleccion agua:estado_masas_aguasub_2027_global, simplificado a ~220 m"),
         ("dpmt", "dpmt_recibo.json", "Dominio público marítimo-terrestre",
          "OGC API Features, coleccion costas:dominio_publico_maritimo_terrestre, simplificado a ~22 m"),
+        ("caminos-naturales", "caminos-naturales_recibo.json", "Caminos Naturales (MITECO)",
+         "OGC API Features, coleccion desarrollorural:ccnn_etapas, simplificado a ~22 m"),
+        ("caminos-naturales-poi", "caminos-naturales-poi_recibo.json",
+         "Caminos Naturales · puntos de interés (MITECO)",
+         "OGC API Features, coleccion desarrollorural:ccnn_ptosinteres"),
+        ("denominaciones-origen", "denominaciones-origen_recibo.json",
+         "Denominaciones de origen e IGP (MITECO)",
+         "OGC API Features, coleccion alimentacion:CDZ_CalidadDiferenciada, simplificado a ~220 m"),
     ):
         r = leer(fich, {})
         if r:

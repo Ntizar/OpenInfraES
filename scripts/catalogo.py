@@ -185,6 +185,10 @@ TTL = {
     "calidad-aire-estaciones": (7776000, "trimestral", "foto"),
     "masas-subterraneas": (31536000, "por ciclo de planificación (6 años)", "foto"),
     "dpmt": (31536000, "por deslinde aprobado", "foto"),
+    # Caminos Naturales y DOP/IGP: inventarios de planificación, se revisan por año.
+    "caminos-naturales": (31536000, "anual (planificación)", "foto"),
+    "caminos-naturales-poi": (31536000, "anual (planificación)", "foto"),
+    "denominaciones-origen": (31536000, "anual (registro de la UE)", "foto"),
     # IGN · SignA: figuras de proteccion y red fluvial oficial. Cambian cuando se declara un
     # parque o se revisa el MTN, no cada dia; se refrescan con el cron semanal.
     "espacios-protegidos": (7776000, "trimestral", "foto"),

@@ -93,6 +93,18 @@ CADENAS = {
              "OGC API Features del propio ministerio",
              "Colección costas:dominio_publico_maritimo_terrestre. Cada tramo lleva su referencia de "
              "deslinde y la orden ministerial; es un límite administrativo, no una cota de marea."),
+    "caminos-naturales": ("MITECO — Programa de Caminos Naturales",
+                          "OGC API Features del propio ministerio",
+                          "Colección desarrollorural:ccnn_etapas. 733 etapas señalizadas; no confundir "
+                          "con las Vías Verdes, que son otro programa (ferrocarriles reconvertidos)."),
+    "caminos-naturales-poi": ("MITECO — Programa de Caminos Naturales",
+                              "OGC API Features del propio ministerio",
+                              "Colección desarrollorural:ccnn_ptosinteres: municipios, miradores y "
+                              "áreas de descanso señalados en cada camino."),
+    "denominaciones-origen": ("MITECO — Registro de denominaciones de origen e indicaciones geográficas",
+                              "OGC API Features del propio ministerio",
+                              "Colección alimentacion:CDZ_CalidadDiferenciada. Es la zona de producción "
+                              "declarada, no la finca ni la bodega."),
 }
 
 
