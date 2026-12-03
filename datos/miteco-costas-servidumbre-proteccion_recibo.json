@@ -1,0 +1,46 @@
+{
+ "capa": "miteco-costas-servidumbre-proteccion",
+ "titulo": "Información adicional para la Servidumbre de Protección",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:Servidumbre_Proteccion",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 78,
+ "bytes": 38279,
+ "bbox": [
+  -16.2043,
+  28.1589,
+  4.2956,
+  43.7248
+ ],
+ "simplificado": 0.001,
+ "coleccion": "costas:Servidumbre_Proteccion",
+ "estado": "ok",
+ "popupTitulo": "tituloFijo",
+ "campos": {
+  "provincia": "provincia",
+  "estado": "estado",
+  "tipo_linea": "tipo_linea",
+  "id_tramo": "id_tramo",
+  "referencia": "referencia",
+  "tm": "tm",
+  "sit_admin": "sit_admin",
+  "llabel": "llabel"
+ },
+ "etiquetas": {
+  "provincia": "Provincia",
+  "estado": "Estado",
+  "tipo_linea": "Tipo linea",
+  "id_tramo": "Id tramo",
+  "referencia": "Referencia",
+  "tm": "Tm",
+  "sit_admin": "Sit admin",
+  "llabel": "Llabel"
+ },
+ "sha256": "864627875944a28ebb77acc4fef16e0741c356f6f627d5b9bf64107909f4c57c",
+ "huella_de": "miteco-costas-servidumbre-proteccion.geojson",
+ "sellado": "2026-12-03T18:27:54+00:00"
+}

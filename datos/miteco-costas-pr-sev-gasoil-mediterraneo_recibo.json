@@ -1,0 +1,44 @@
+{
+ "capa": "miteco-costas-pr-sev-gasoil-mediterraneo",
+ "titulo": "Llegada potencial Severidad de contaminación – Gasoil - Mediterráneo",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:pr_sev_gasoil_mediterraneo",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 377,
+ "bytes": 675894,
+ "bbox": [
+  -7.4097,
+  35.2722,
+  4.3276,
+  42.4349
+ ],
+ "simplificado": 0.001,
+ "coleccion": "costas:pr_sev_gasoil_mediterraneo",
+ "estado": "ok",
+ "popupTitulo": "nombre",
+ "campos": {
+  "nombre": "nombre",
+  "ccaa": "ccaa",
+  "longitud": "longitud",
+  "tramo": "tramo",
+  "codine": "codine",
+  "gasoil_f9s": "gasoil_f9s",
+  "ambito": "ambito"
+ },
+ "etiquetas": {
+  "nombre": "Nombre",
+  "ccaa": "Comunidad autónoma",
+  "longitud": "Longitud",
+  "tramo": "Tramo",
+  "codine": "Codine",
+  "gasoil_f9s": "Gasoil f9s",
+  "ambito": "Ambito"
+ },
+ "sha256": "1fbeb5af97a47fddd34bfb7c20ed00016596cd1cb06ead1c0baa9fe9ca1e1580",
+ "huella_de": "miteco-costas-pr-sev-gasoil-mediterraneo.geojson",
+ "sellado": "2026-12-03T18:27:54+00:00"
+}

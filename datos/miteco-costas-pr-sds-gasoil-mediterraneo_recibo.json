@@ -1,0 +1,44 @@
+{
+ "capa": "miteco-costas-pr-sds-gasoil-mediterraneo",
+ "titulo": "Daños Severidad socioeconómicos – Gasoil - Mediterráneo",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:pr_sds_gasoil_mediterraneo",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 377,
+ "bytes": 676964,
+ "bbox": [
+  -7.4097,
+  35.2722,
+  4.3276,
+  42.4349
+ ],
+ "simplificado": 0.001,
+ "coleccion": "costas:pr_sds_gasoil_mediterraneo",
+ "estado": "ok",
+ "popupTitulo": "nombre",
+ "campos": {
+  "nombre": "nombre",
+  "ccaa": "ccaa",
+  "longitud": "longitud",
+  "tramo": "tramo",
+  "codine": "codine",
+  "gasoil_f9d": "gasoil_f9d",
+  "ambito": "ambito"
+ },
+ "etiquetas": {
+  "nombre": "Nombre",
+  "ccaa": "Comunidad autónoma",
+  "longitud": "Longitud",
+  "tramo": "Tramo",
+  "codine": "Codine",
+  "gasoil_f9d": "Gasoil f9d",
+  "ambito": "Ambito"
+ },
+ "sha256": "9c1ad215027232f9d6a5463a602ef7465c51615e065e4796639bd538e1269339",
+ "huella_de": "miteco-costas-pr-sds-gasoil-mediterraneo.geojson",
+ "sellado": "2026-12-03T18:27:54+00:00"
+}

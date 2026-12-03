@@ -1,0 +1,46 @@
+{
+ "capa": "miteco-agua-zonas-sensibles-q2023-a",
+ "titulo": "Zonas sensibles identificadas por polígonos (Q2023. Dir 91/271/CEE)",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:zonas_sensibles_q2023_a",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 395,
+ "bytes": 2476533,
+ "bbox": [
+  -18.1857,
+  27.5872,
+  4.311,
+  43.6157
+ ],
+ "simplificado": 0.001,
+ "coleccion": "agua:zonas_sensibles_q2023_a",
+ "estado": "ok",
+ "popupTitulo": "nombre",
+ "campos": {
+  "nombre": "nombre",
+  "cod_zse": "cod_zse",
+  "ztype": "ztype",
+  "spztyp": "spztyp",
+  "paramn": "paramn",
+  "paramp": "paramp",
+  "paramm": "paramm",
+  "paramoth": "paramoth"
+ },
+ "etiquetas": {
+  "nombre": "Nombre",
+  "cod_zse": "Cod zse",
+  "ztype": "Ztype",
+  "spztyp": "Spztyp",
+  "paramn": "Paramn",
+  "paramp": "Paramp",
+  "paramm": "Paramm",
+  "paramoth": "Paramoth"
+ },
+ "sha256": "a88ee9cc9f39e427a585930abfbec6eb01047a9a463a3c618ccdffb9b8d2485a",
+ "huella_de": "miteco-agua-zonas-sensibles-q2023-a.geojson",
+ "sellado": "2026-12-03T18:27:54+00:00"
+}

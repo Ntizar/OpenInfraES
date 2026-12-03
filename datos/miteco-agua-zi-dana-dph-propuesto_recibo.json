@@ -1,0 +1,46 @@
+{
+ "capa": "miteco-agua-zi-dana-dph-propuesto",
+ "titulo": "Superficie estimada del DPH tras la DANA (consulta pública)",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:zi_dana_dph_propuesto",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 21,
+ "bytes": 355121,
+ "bbox": [
+  -1.3162,
+  39.1239,
+  -0.2579,
+  39.6318
+ ],
+ "simplificado": 0.0005,
+ "coleccion": "agua:zi_dana_dph_propuesto",
+ "estado": "ok",
+ "popupTitulo": "tituloFijo",
+ "campos": {
+  "cod_zona": "cod_zona",
+  "tipo_zona": "tipo_zona",
+  "tipo_est": "tipo_est",
+  "fecha": "fecha",
+  "id_zona": "id_zona",
+  "zona": "zona",
+  "rio": "rio",
+  "long_km": "long_km"
+ },
+ "etiquetas": {
+  "cod_zona": "Zona",
+  "tipo_zona": "Tipo de zona",
+  "tipo_est": "Tipo de estación",
+  "fecha": "Fecha",
+  "id_zona": "Zona",
+  "zona": "Zona",
+  "rio": "Río",
+  "long_km": "Long km"
+ },
+ "sha256": "ad49f924bbd5c133b16773e154d3fc91940c8034563c21d8212b4c2088ba53e4",
+ "huella_de": "miteco-agua-zi-dana-dph-propuesto.geojson",
+ "sellado": "2026-12-03T18:27:54+00:00"
+}

@@ -1,0 +1,46 @@
+{
+ "capa": "miteco-costas-pr-tramosfichas-noratlantico",
+ "titulo": "Tramos Fichas - Noratlántico",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:pr_tramosfichas_noratlantico",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 369,
+ "bytes": 671912,
+ "bbox": [
+  -9.2989,
+  41.8601,
+  -1.7878,
+  43.7904
+ ],
+ "simplificado": 0.001,
+ "coleccion": "costas:pr_tramosfichas_noratlantico",
+ "estado": "ok",
+ "popupTitulo": "nombre",
+ "campos": {
+  "nombre": "nombre",
+  "ccaa": "ccaa",
+  "longitud": "longitud",
+  "tramo": "tramo",
+  "tramo_ant": "tramo_ant",
+  "codine": "codine",
+  "tramo_1": "tramo_1",
+  "damage": "damage"
+ },
+ "etiquetas": {
+  "nombre": "Nombre",
+  "ccaa": "Comunidad autónoma",
+  "longitud": "Longitud",
+  "tramo": "Tramo",
+  "tramo_ant": "Tramo ant",
+  "codine": "Codine",
+  "tramo_1": "Tramo 1",
+  "damage": "Damage"
+ },
+ "sha256": "118090fc65887da8562f42782faf15ffec1188ba7d531d33c587b92428224b35",
+ "huella_de": "miteco-costas-pr-tramosfichas-noratlantico.geojson",
+ "sellado": "2026-12-03T18:27:54+00:00"
+}

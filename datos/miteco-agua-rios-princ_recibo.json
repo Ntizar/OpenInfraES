@@ -1,0 +1,40 @@
+{
+ "capa": "miteco-agua-rios-princ",
+ "titulo": "Ríos principales (superficie de cuenca mayor de 500 km2)",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:rios_princ",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 359,
+ "bytes": 4313342,
+ "bbox": [
+  -9.1257,
+  36.1496,
+  3.1953,
+  43.5697
+ ],
+ "simplificado": 0.001,
+ "coleccion": "agua:rios_princ",
+ "estado": "ok",
+ "popupTitulo": "tituloFijo",
+ "campos": {
+  "cod_rio": "cod_rio",
+  "cod_cuenca": "cod_cuenca",
+  "cod_demar": "cod_demar",
+  "nom_rio": "nom_rio",
+  "long_rio": "long_rio"
+ },
+ "etiquetas": {
+  "cod_rio": "Cod rio",
+  "cod_cuenca": "Cod cuenca",
+  "cod_demar": "Cod demar",
+  "nom_rio": "Nom rio",
+  "long_rio": "Long rio"
+ },
+ "sha256": "8449abbe3b04cac9683427398740abe53ff34d79a3457f295c8b426174568026",
+ "huella_de": "miteco-agua-rios-princ.geojson",
+ "sellado": "2026-12-03T18:27:54+00:00"
+}

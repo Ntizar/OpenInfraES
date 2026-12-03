@@ -1,0 +1,46 @@
+{
+ "capa": "miteco-agua-masas-aguasub-nbec-2027",
+ "titulo": "Masas de agua subterráneas que no alcanzan el buen estado por razones ",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:masas_aguasub_nbec_2027",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 242,
+ "bytes": 3713678,
+ "bbox": [
+  -16.9254,
+  27.7346,
+  4.3087,
+  43.4185
+ ],
+ "simplificado": 0.001,
+ "coleccion": "agua:masas_aguasub_nbec_2027",
+ "estado": "ok",
+ "popupTitulo": "tituloFijo",
+ "campos": {
+  "codmasa": "codmasa",
+  "nommasa": "nommasa",
+  "coddemarc": "coddemarc",
+  "nomdemarc": "nomdemarc",
+  "riesgocu": "riesgocu",
+  "riescuoba": "riescuoba",
+  "estcucod": "estcucod",
+  "estcudesc": "estcudesc"
+ },
+ "etiquetas": {
+  "codmasa": "Codmasa",
+  "nommasa": "Nommasa",
+  "coddemarc": "Coddemarc",
+  "nomdemarc": "Nomdemarc",
+  "riesgocu": "Riesgocu",
+  "riescuoba": "Riescuoba",
+  "estcucod": "Estcucod",
+  "estcudesc": "Estcudesc"
+ },
+ "sha256": "471f218a39f3297a16b32f1d276254fc68c00d7ba51ca3d677fe75a4791c8a94",
+ "huella_de": "miteco-agua-masas-aguasub-nbec-2027.geojson",
+ "sellado": "2026-12-03T18:27:54+00:00"
+}

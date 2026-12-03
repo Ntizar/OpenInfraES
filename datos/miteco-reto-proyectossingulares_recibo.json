@@ -1,0 +1,40 @@
+{
+ "capa": "miteco-reto-proyectossingulares",
+ "titulo": "Distribución proyectos singulares",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/retodemografico:proyectossingulares",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 494,
+ "bytes": 127116,
+ "bbox": [
+  -16.6475,
+  28.1557,
+  3.0295,
+  43.485
+ ],
+ "simplificado": 0.0,
+ "coleccion": "retodemografico:proyectossingulares",
+ "estado": "ok",
+ "popupTitulo": "tituloFijo",
+ "campos": {
+  "municipio": "municipio",
+  "ccaa": "ccaa",
+  "provincia": "provincia",
+  "codmun": "codmun",
+  "proyecto": "proyecto"
+ },
+ "etiquetas": {
+  "municipio": "Municipio",
+  "ccaa": "Comunidad autónoma",
+  "provincia": "Provincia",
+  "codmun": "Codmun",
+  "proyecto": "Proyecto"
+ },
+ "sha256": "9e083770caabfea7ce027d3890c17494a8af4c437d19412f1e3c885ff560458a",
+ "huella_de": "miteco-reto-proyectossingulares.geojson",
+ "sellado": "2026-12-03T18:27:54+00:00"
+}

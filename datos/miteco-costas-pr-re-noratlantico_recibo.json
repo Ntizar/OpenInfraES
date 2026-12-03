@@ -1,0 +1,44 @@
+{
+ "capa": "miteco-costas-pr-re-noratlantico",
+ "titulo": "Riesgo Ecológico Total - Noratlántico",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:pr_re_noratlantico",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 369,
+ "bytes": 508271,
+ "bbox": [
+  -9.2989,
+  41.8601,
+  -1.7878,
+  43.7904
+ ],
+ "simplificado": 0.001,
+ "coleccion": "costas:pr_re_noratlantico",
+ "estado": "ok",
+ "popupTitulo": "nombre",
+ "campos": {
+  "nombre": "nombre",
+  "ccaa": "ccaa",
+  "longitud": "longitud",
+  "tramo": "tramo",
+  "codine": "codine",
+  "re_total": "re_total",
+  "ambito": "ambito"
+ },
+ "etiquetas": {
+  "nombre": "Nombre",
+  "ccaa": "Comunidad autónoma",
+  "longitud": "Longitud",
+  "tramo": "Tramo",
+  "codine": "Codine",
+  "re_total": "Re total",
+  "ambito": "Ambito"
+ },
+ "sha256": "86fc1e79c9657818726c0ec47eb211365bbb96b5aa691850596449943c23de05",
+ "huella_de": "miteco-costas-pr-re-noratlantico.geojson",
+ "sellado": "2026-12-03T18:27:54+00:00"
+}

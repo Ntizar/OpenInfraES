@@ -1,0 +1,46 @@
+{
+ "capa": "miteco-agua-zi-constescalapeces",
+ "titulo": "Escalas y otras estructuras construidas para el paso de peces",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:zi_constescalapeces",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 529,
+ "bytes": 232382,
+ "bbox": [
+  -8.5576,
+  37.1099,
+  3.1254,
+  43.4078
+ ],
+ "simplificado": 0.0,
+ "coleccion": "agua:zi_constescalapeces",
+ "estado": "ok",
+ "popupTitulo": "nombre",
+ "campos": {
+  "nombre": "nombre",
+  "codigo": "codigo",
+  "provincia": "provincia",
+  "municipio": "municipio",
+  "rio": "rio",
+  "dh": "dh",
+  "huso": "huso",
+  "coordx_etrs89": "coordx_etrs89"
+ },
+ "etiquetas": {
+  "nombre": "Nombre",
+  "codigo": "Código",
+  "provincia": "Provincia",
+  "municipio": "Municipio",
+  "rio": "Río",
+  "dh": "Dh",
+  "huso": "Huso",
+  "coordx_etrs89": "Coordx etrs89"
+ },
+ "sha256": "a89cd7491fc455ed995933c19347020a37bcab8bdccaefe1d8584dbb65847901",
+ "huella_de": "miteco-agua-zi-constescalapeces.geojson",
+ "sellado": "2026-12-03T18:27:54+00:00"
+}

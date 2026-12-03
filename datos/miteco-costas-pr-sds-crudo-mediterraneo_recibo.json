@@ -1,0 +1,44 @@
+{
+ "capa": "miteco-costas-pr-sds-crudo-mediterraneo",
+ "titulo": "Daños Severidad socioeconómicos - Crudo - Mediterráneo",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:pr_sds_crudo_mediterraneo",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 377,
+ "bytes": 675473,
+ "bbox": [
+  -7.4097,
+  35.2722,
+  4.3276,
+  42.4349
+ ],
+ "simplificado": 0.001,
+ "coleccion": "costas:pr_sds_crudo_mediterraneo",
+ "estado": "ok",
+ "popupTitulo": "nombre",
+ "campos": {
+  "nombre": "nombre",
+  "ccaa": "ccaa",
+  "longitud": "longitud",
+  "tramo": "tramo",
+  "codine": "codine",
+  "cr_f9ds": "cr_f9ds",
+  "ambito": "ambito"
+ },
+ "etiquetas": {
+  "nombre": "Nombre",
+  "ccaa": "Comunidad autónoma",
+  "longitud": "Longitud",
+  "tramo": "Tramo",
+  "codine": "Codine",
+  "cr_f9ds": "Cr f9ds",
+  "ambito": "Ambito"
+ },
+ "sha256": "4ce54b19ece73daae03b25fce108b81655f1392f7759edeca7049b179cd8a878",
+ "huella_de": "miteco-costas-pr-sds-crudo-mediterraneo.geojson",
+ "sellado": "2026-12-03T18:27:54+00:00"
+}

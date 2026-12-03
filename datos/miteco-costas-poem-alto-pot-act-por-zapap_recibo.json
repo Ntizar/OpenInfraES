@@ -1,0 +1,46 @@
+{
+ "capa": "miteco-costas-poem-alto-pot-act-por-zapap",
+ "titulo": "Zonas de alto potencial para la actividad portuaria",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:poem_alto_pot_act_por_zapap",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 53,
+ "bytes": 53268,
+ "bbox": [
+  -17.7596,
+  27.8295,
+  4.2001,
+  43.7497
+ ],
+ "simplificado": 0.0005,
+ "coleccion": "costas:poem_alto_pot_act_por_zapap",
+ "estado": "ok",
+ "popupTitulo": "tituloFijo",
+ "campos": {
+  "codigo": "codigo",
+  "tipo": "tipo",
+  "fecha_pub": "fecha_pub",
+  "nomb_zona": "nomb_zona",
+  "dm": "dm",
+  "sup_m2": "sup_m2",
+  "epsg_sup": "epsg_sup",
+  "ciclo_poem": "ciclo_poem"
+ },
+ "etiquetas": {
+  "codigo": "Código",
+  "tipo": "Tipo",
+  "fecha_pub": "Fecha pub",
+  "nomb_zona": "Nomb zona",
+  "dm": "Dm",
+  "sup_m2": "Sup m2",
+  "epsg_sup": "Epsg sup",
+  "ciclo_poem": "Ciclo poem"
+ },
+ "sha256": "cfda41b581b32b84570ac21d8b06a9d239493d3b4047552aac389a2699a886ae",
+ "huella_de": "miteco-costas-poem-alto-pot-act-por-zapap.geojson",
+ "sellado": "2026-12-03T18:27:54+00:00"
+}

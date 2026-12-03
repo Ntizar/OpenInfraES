@@ -1,0 +1,46 @@
+{
+ "capa": "miteco-ea-mer-aeropuerto-ln",
+ "titulo": "Aeropuertos Ln",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/evaluacionambiental:mer_aeropuerto_ln",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 87,
+ "bytes": 289000,
+ "bbox": [
+  -16.6371,
+  27.8646,
+  2.87,
+  43.3109
+ ],
+ "simplificado": 0.001,
+ "coleccion": "evaluacionambiental:mer_aeropuerto_ln",
+ "estado": "ok",
+ "popupTitulo": "tituloFijo",
+ "campos": {
+  "tipo_ume": "tipo_ume",
+  "tipo_emiso": "tipo_emiso",
+  "agl_aglomi": "agl_aglomi",
+  "sourceiden": "sourceiden",
+  "fase_end": "fase_end",
+  "zip_origen": "zip_origen",
+  "ln": "ln",
+  "territoria": "territoria"
+ },
+ "etiquetas": {
+  "tipo_ume": "Tipo ume",
+  "tipo_emiso": "Tipo emiso",
+  "agl_aglomi": "Agl aglomi",
+  "sourceiden": "Sourceiden",
+  "fase_end": "Fase end",
+  "zip_origen": "Zip origen",
+  "ln": "Ln",
+  "territoria": "Territoria"
+ },
+ "sha256": "01bd571d2b325174f107f5c66d22ccbf3d617ccb6389915a1647bb0f7028b557",
+ "huella_de": "miteco-ea-mer-aeropuerto-ln.geojson",
+ "sellado": "2026-12-03T18:27:54+00:00"
+}

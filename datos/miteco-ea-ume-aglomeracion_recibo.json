@@ -1,0 +1,46 @@
+{
+ "capa": "miteco-ea-ume-aglomeracion",
+ "titulo": "Aglomeraciones",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/evaluacionambiental:ume_aglomeracion",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 25,
+ "bytes": 418337,
+ "bbox": [
+  -15.5272,
+  28.0245,
+  -0.2754,
+  43.4951
+ ],
+ "simplificado": 0.0005,
+ "coleccion": "evaluacionambiental:ume_aglomeracion",
+ "estado": "ok",
+ "popupTitulo": "name",
+ "campos": {
+  "name": "name",
+  "denominaci": "denominaci",
+  "tipo_ume": "tipo_ume",
+  "tipo_emiso": "tipo_emiso",
+  "nationalco": "nationalco",
+  "road_eucod": "road_eucod",
+  "inspireid": "inspireid",
+  "competenta": "competenta"
+ },
+ "etiquetas": {
+  "name": "Nombre",
+  "denominaci": "Denominaci",
+  "tipo_ume": "Tipo ume",
+  "tipo_emiso": "Tipo emiso",
+  "nationalco": "Nationalco",
+  "road_eucod": "Road eucod",
+  "inspireid": "Inspireid",
+  "competenta": "Competenta"
+ },
+ "sha256": "952a8b11bb70c505a66d2e8269e4be4bbc4f636dcf5b11af45a07993fd3ed22f",
+ "huella_de": "miteco-ea-ume-aglomeracion.geojson",
+ "sellado": "2026-12-03T18:27:54+00:00"
+}

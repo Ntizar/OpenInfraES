@@ -1,0 +1,44 @@
+{
+ "capa": "miteco-costas-poem-uso-prio-aridos-zupea",
+ "titulo": "Zonas de uso prioritario para la extracción de áridos destinados a la ",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:poem_uso_prio_aridos_zupea",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 38,
+ "bytes": 85044,
+ "bbox": [
+  -7.3574,
+  35.913,
+  3.0816,
+  43.6001
+ ],
+ "simplificado": 0.0005,
+ "coleccion": "costas:poem_uso_prio_aridos_zupea",
+ "estado": "ok",
+ "popupTitulo": "tituloFijo",
+ "campos": {
+  "codigo": "codigo",
+  "tipo": "tipo",
+  "fecha_pub": "fecha_pub",
+  "dm": "dm",
+  "sup_km2": "sup_km2",
+  "epsg_sup": "epsg_sup",
+  "ciclo_poem": "ciclo_poem"
+ },
+ "etiquetas": {
+  "codigo": "Código",
+  "tipo": "Tipo",
+  "fecha_pub": "Fecha pub",
+  "dm": "Dm",
+  "sup_km2": "Sup km2",
+  "epsg_sup": "Epsg sup",
+  "ciclo_poem": "Ciclo poem"
+ },
+ "sha256": "3ac4f86ca50f3203e416e887d5c8cb0d8ec61e91973e174a33b542b7a21774b9",
+ "huella_de": "miteco-costas-poem-uso-prio-aridos-zupea.geojson",
+ "sellado": "2026-12-03T18:27:54+00:00"
+}

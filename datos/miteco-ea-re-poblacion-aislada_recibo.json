@@ -1,0 +1,46 @@
+{
+ "capa": "miteco-ea-re-poblacion-aislada",
+ "titulo": "Poblaciones aisladas en el ámbito RD 1481/2001",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/evaluacionambiental:re_poblacion_aislada",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 1003,
+ "bytes": 359690,
+ "bbox": [
+  -6.9759,
+  39.9099,
+  0.747,
+  43.2131
+ ],
+ "simplificado": 0.0,
+ "coleccion": "evaluacionambiental:re_poblacion_aislada",
+ "estado": "ok",
+ "popupTitulo": "nombre",
+ "campos": {
+  "nombre": "nombre",
+  "cod_ine": "cod_ine",
+  "cod_ccaa": "cod_ccaa",
+  "cod_prov": "cod_prov",
+  "cod_muni": "cod_muni",
+  "ccaa": "ccaa",
+  "provincia": "provincia",
+  "longitud": "longitud"
+ },
+ "etiquetas": {
+  "nombre": "Nombre",
+  "cod_ine": "Cod ine",
+  "cod_ccaa": "Cod ccaa",
+  "cod_prov": "Cod prov",
+  "cod_muni": "Cod muni",
+  "ccaa": "Comunidad autónoma",
+  "provincia": "Provincia",
+  "longitud": "Longitud"
+ },
+ "sha256": "1ddc0750de9c9bc76860b0e541bafd06a86bfdbf739a2418ea53bdfa64dd1708",
+ "huella_de": "miteco-ea-re-poblacion-aislada.geojson",
+ "sellado": "2026-12-03T18:27:54+00:00"
+}

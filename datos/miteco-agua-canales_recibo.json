@@ -1,0 +1,40 @@
+{
+ "capa": "miteco-agua-canales",
+ "titulo": "Red de canales principales",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:canales",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 792,
+ "bytes": 2368223,
+ "bbox": [
+  -9.1193,
+  36.2275,
+  3.1264,
+  43.5631
+ ],
+ "simplificado": 0.001,
+ "coleccion": "agua:canales",
+ "estado": "ok",
+ "popupTitulo": "tituloFijo",
+ "campos": {
+  "cod_canal": "cod_canal",
+  "cod_demar": "cod_demar",
+  "id_canal": "id_canal",
+  "toma": "toma",
+  "nom_canal": "nom_canal"
+ },
+ "etiquetas": {
+  "cod_canal": "Cod canal",
+  "cod_demar": "Cod demar",
+  "id_canal": "Id canal",
+  "toma": "Toma",
+  "nom_canal": "Nom canal"
+ },
+ "sha256": "0d9d9fff4bfdada1255a44057281096da46bbd29563ae001b5496063185fdcec",
+ "huella_de": "miteco-agua-canales.geojson",
+ "sellado": "2026-12-03T18:27:54+00:00"
+}

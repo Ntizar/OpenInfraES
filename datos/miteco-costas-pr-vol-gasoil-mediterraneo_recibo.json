@@ -1,0 +1,44 @@
+{
+ "capa": "miteco-costas-pr-vol-gasoil-mediterraneo",
+ "titulo": "Llegada potencial Volumen arribado a la costa – Gasoil - Mediterráneo",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:pr_vol_gasoil_mediterraneo",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 377,
+ "bytes": 678652,
+ "bbox": [
+  -7.4097,
+  35.2722,
+  4.3276,
+  42.4349
+ ],
+ "simplificado": 0.001,
+ "coleccion": "costas:pr_vol_gasoil_mediterraneo",
+ "estado": "ok",
+ "popupTitulo": "nombre",
+ "campos": {
+  "nombre": "nombre",
+  "ccaa": "ccaa",
+  "longitud": "longitud",
+  "tramo": "tramo",
+  "codine": "codine",
+  "gasoil_f9v": "gasoil_f9v",
+  "ambito": "ambito"
+ },
+ "etiquetas": {
+  "nombre": "Nombre",
+  "ccaa": "Comunidad autónoma",
+  "longitud": "Longitud",
+  "tramo": "Tramo",
+  "codine": "Codine",
+  "gasoil_f9v": "Gasoil f9v",
+  "ambito": "Ambito"
+ },
+ "sha256": "3f7effd3b1365d3f0cc8336bb1c67a6f19dc5c0ef0565edc64d7baa98bfa9b55",
+ "huella_de": "miteco-costas-pr-vol-gasoil-mediterraneo.geojson",
+ "sellado": "2026-12-03T18:27:54+00:00"
+}

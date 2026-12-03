@@ -1,0 +1,46 @@
+{
+ "capa": "miteco-ea-re-inst-gst-industrias-extr",
+ "titulo": "Instalaciones para la gestión de residuos de industrias extractivas",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/evaluacionambiental:re_inst_gst_industrias_extr",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 1261,
+ "bytes": 2417617,
+ "bbox": [
+  -9.0742,
+  36.2446,
+  3.1899,
+  43.7535
+ ],
+ "simplificado": 0.0,
+ "coleccion": "evaluacionambiental:re_inst_gst_industrias_extr",
+ "estado": "ok",
+ "popupTitulo": "tituloFijo",
+ "campos": {
+  "cod_autonomico": "cod_autonomico",
+  "longitud": "longitud",
+  "cod_region": "cod_region",
+  "tipo_inst_residuos": "tipo_inst_residuos",
+  "tipo_residuo": "tipo_residuo",
+  "tipo_residuo2": "tipo_residuo2",
+  "tipo_residuo3": "tipo_residuo3",
+  "tipo_residuo4": "tipo_residuo4"
+ },
+ "etiquetas": {
+  "cod_autonomico": "Cod autonomico",
+  "longitud": "Longitud",
+  "cod_region": "Cod region",
+  "tipo_inst_residuos": "Tipo inst residuos",
+  "tipo_residuo": "Tipo residuo",
+  "tipo_residuo2": "Tipo residuo2",
+  "tipo_residuo3": "Tipo residuo3",
+  "tipo_residuo4": "Tipo residuo4"
+ },
+ "sha256": "a0c1b2547ad7d0b26b5f3c9b439225d8fd2a8842510d74f3ad43e89ac4d8cfe7",
+ "huella_de": "miteco-ea-re-inst-gst-industrias-extr.geojson",
+ "sellado": "2026-12-03T18:27:54+00:00"
+}

@@ -325,6 +325,8 @@ def main():
         estado_lic, nombre_lic, url_lic = LICENCIA_POR_CAPA.get(cid) or LICENCIA.get(
             organismo, ("pendiente", "sin evaluar", ""))
         ttl, frecuencia, modo = TTL.get(cid, TTL_DEFECTO)
+        if cid.startswith("miteco-") and cid not in TTL:
+            ttl, frecuencia, modo = 31536000, "anual", "foto"
 
         # fecha del dato y fecha de descarga son cosas distintas (P2)
         fecha_dato = f.get("actualizado") or f.get("descargado")

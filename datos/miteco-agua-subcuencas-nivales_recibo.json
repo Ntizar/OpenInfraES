@@ -1,0 +1,42 @@
+{
+ "capa": "miteco-agua-subcuencas-nivales",
+ "titulo": "Subcuencas nivales de las cuencas hidrográficas",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:Subcuencas_Nivales",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 73,
+ "bytes": 1607791,
+ "bbox": [
+  -7.4998,
+  37.0532,
+  2.1571,
+  43.412
+ ],
+ "simplificado": 0.0005,
+ "coleccion": "agua:Subcuencas_Nivales",
+ "estado": "ok",
+ "popupTitulo": "nombre",
+ "campos": {
+  "nombre": "nombre",
+  "tipocuenca": "tipocuenca",
+  "codigo": "codigo",
+  "chidrograf": "chidrograf",
+  "area_sub": "area_sub",
+  "etiqueta": "etiqueta"
+ },
+ "etiquetas": {
+  "nombre": "Nombre",
+  "tipocuenca": "Tipocuenca",
+  "codigo": "Código",
+  "chidrograf": "Chidrograf",
+  "area_sub": "Area sub",
+  "etiqueta": "Etiqueta"
+ },
+ "sha256": "c9ab5a2efe91ef5caafdf3cb2cf2702bca18f83d7ae3ac8078826c588a6063d6",
+ "huella_de": "miteco-agua-subcuencas-nivales.geojson",
+ "sellado": "2026-12-03T18:27:54+00:00"
+}

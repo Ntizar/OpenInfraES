@@ -1,0 +1,46 @@
+{
+ "capa": "miteco-agua-aprov-hidro-restitucion",
+ "titulo": "Restitución",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:aprov_hidro_restitucion",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 801,
+ "bytes": 192996,
+ "bbox": [
+  -9.1222,
+  36.4953,
+  2.8359,
+  43.5148
+ ],
+ "simplificado": 0.0,
+ "coleccion": "agua:aprov_hidro_restitucion",
+ "estado": "ok",
+ "popupTitulo": "nombrerest",
+ "campos": {
+  "nombrerest": "nombrerest",
+  "nombrecent": "nombrecent",
+  "id": "id",
+  "codrestitu": "codrestitu",
+  "corriente": "corriente",
+  "x30_ed50": "x30_ed50",
+  "y30_ed50": "y30_ed50",
+  "z_restituc": "z_restituc"
+ },
+ "etiquetas": {
+  "nombrerest": "Nombrerest",
+  "nombrecent": "Nombrecent",
+  "id": "Identificador",
+  "codrestitu": "Codrestitu",
+  "corriente": "Corriente",
+  "x30_ed50": "X30 ed50",
+  "y30_ed50": "Y30 ed50",
+  "z_restituc": "Z restituc"
+ },
+ "sha256": "c3ad7b8481d7ac93650f4551bd6dc306b6cfab5cb1bd08a837179a25094095c9",
+ "huella_de": "miteco-agua-aprov-hidro-restitucion.geojson",
+ "sellado": "2026-12-03T18:27:54+00:00"
+}

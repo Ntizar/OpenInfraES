@@ -1,0 +1,42 @@
+{
+ "capa": "miteco-agua-uudd-urbana-2027-p",
+ "titulo": "Unidades de demanda urbana (puntos)",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:uudd_urbana_2027_p",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 414,
+ "bytes": 89431,
+ "bbox": [
+  -8.8497,
+  41.9031,
+  -1.515,
+  43.605
+ ],
+ "simplificado": 0.0,
+ "coleccion": "agua:uudd_urbana_2027_p",
+ "estado": "ok",
+ "popupTitulo": "tituloFijo",
+ "campos": {
+  "cod_euud": "cod_euud",
+  "cod_eudh": "cod_eudh",
+  "cod_ud": "cod_ud",
+  "cod_se": "cod_se",
+  "nom_ud": "nom_ud",
+  "observaciones": "observaciones"
+ },
+ "etiquetas": {
+  "cod_euud": "Cod euud",
+  "cod_eudh": "Cod eudh",
+  "cod_ud": "Cod ud",
+  "cod_se": "Cod se",
+  "nom_ud": "Nom ud",
+  "observaciones": "Observaciones"
+ },
+ "sha256": "388150662a6016b12ff77f7ecb2ab2273ff76cca8fa82a41250da4c547d96c27",
+ "huella_de": "miteco-agua-uudd-urbana-2027-p.geojson",
+ "sellado": "2026-12-03T18:27:54+00:00"
+}

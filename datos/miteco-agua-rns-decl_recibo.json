@@ -1,0 +1,46 @@
+{
+ "capa": "miteco-agua-rns-decl",
+ "titulo": "Reservas Naturales Subterráneas declaradas",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:rns_decl",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 22,
+ "bytes": 176947,
+ "bbox": [
+  -7.2623,
+  36.8323,
+  -0.2974,
+  43.3868
+ ],
+ "simplificado": 0.0005,
+ "coleccion": "agua:rns_decl",
+ "estado": "ok",
+ "popupTitulo": "tituloFijo",
+ "campos": {
+  "cod_rns": "cod_rns",
+  "fecha_decl": "fecha_decl",
+  "den_rns": "den_rns",
+  "sup_km2": "sup_km2",
+  "x_cent": "x_cent",
+  "y_cent": "y_cent",
+  "acto_decl": "acto_decl",
+  "sit_admin": "sit_admin"
+ },
+ "etiquetas": {
+  "cod_rns": "Cod rns",
+  "fecha_decl": "Fecha decl",
+  "den_rns": "Den rns",
+  "sup_km2": "Sup km2",
+  "x_cent": "X cent",
+  "y_cent": "Y cent",
+  "acto_decl": "Acto decl",
+  "sit_admin": "Sit admin"
+ },
+ "sha256": "3367eed2c8039571a746534f6dd7cde352ef520e5cc15d7d86af7b1f449cb127",
+ "huella_de": "miteco-agua-rns-decl.geojson",
+ "sellado": "2026-12-03T18:27:54+00:00"
+}

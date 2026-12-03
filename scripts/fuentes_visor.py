@@ -827,6 +827,16 @@ def main():
             if os.path.exists(ruta_fich):
                 v["bytes"] = os.path.getsize(ruta_fich)
 
+    ruta_auto = os.path.join(DATOS, "fichas_auto.json")
+    if os.path.exists(ruta_auto):
+        auto = json.load(open(ruta_auto, encoding="utf-8"))
+        for k, v in auto.items():
+            v.setdefault("descargado", v.get("fecha"))
+            v.setdefault("actualizado", v.get("fecha"))
+            v.setdefault("organismo", "MITECO")
+            v.setdefault("origen_txt", "API OGC")
+            fuentes.setdefault(k, v)
+
     salida = {
         "generado": HOY,
         "nota": "Generado por scripts/fuentes_visor.py desde los recibos reales. "

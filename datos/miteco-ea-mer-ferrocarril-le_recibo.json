@@ -1,0 +1,46 @@
+{
+ "capa": "miteco-ea-mer-ferrocarril-le",
+ "titulo": "Líneas ferroviarias Le",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/evaluacionambiental:mer_ferrocarril_le",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 88,
+ "bytes": 310415,
+ "bbox": [
+  -6.0511,
+  36.7163,
+  -0.3295,
+  43.4017
+ ],
+ "simplificado": 0.001,
+ "coleccion": "evaluacionambiental:mer_ferrocarril_le",
+ "estado": "ok",
+ "popupTitulo": "tituloFijo",
+ "campos": {
+  "tipo_ume": "tipo_ume",
+  "tipo_emiso": "tipo_emiso",
+  "agl_aglomi": "agl_aglomi",
+  "sourceiden": "sourceiden",
+  "fase_end": "fase_end",
+  "zip_origen": "zip_origen",
+  "le": "le",
+  "territoria": "territoria"
+ },
+ "etiquetas": {
+  "tipo_ume": "Tipo ume",
+  "tipo_emiso": "Tipo emiso",
+  "agl_aglomi": "Agl aglomi",
+  "sourceiden": "Sourceiden",
+  "fase_end": "Fase end",
+  "zip_origen": "Zip origen",
+  "le": "Le",
+  "territoria": "Territoria"
+ },
+ "sha256": "47bfe6832390c11b3d7cbe536dcf089a54cc2a2d759dbc4427e285197560930e",
+ "huella_de": "miteco-ea-mer-ferrocarril-le.geojson",
+ "sellado": "2026-12-03T18:27:54+00:00"
+}

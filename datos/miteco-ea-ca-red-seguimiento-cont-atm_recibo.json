@@ -1,0 +1,46 @@
+{
+ "capa": "miteco-ea-ca-red-seguimiento-cont-atm",
+ "titulo": "Red de lugares para el seguimiento de la Contaminación Atmosférica en ",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/evaluacionambiental:ca_red_seguimiento_cont_atm",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 46,
+ "bytes": 18716,
+ "bbox": [
+  -8.9236,
+  37.0519,
+  3.3021,
+  43.4392
+ ],
+ "simplificado": 0.0,
+ "coleccion": "evaluacionambiental:ca_red_seguimiento_cont_atm",
+ "estado": "ok",
+ "popupTitulo": "site_name",
+ "campos": {
+  "site_name": "site_name",
+  "site_code": "site_code",
+  "longitude": "longitude",
+  "country_co": "country_co",
+  "european_c": "european_c",
+  "monitoring": "monitoring",
+  "latitude": "latitude",
+  "eunis_clas": "eunis_clas"
+ },
+ "etiquetas": {
+  "site_name": "Site name",
+  "site_code": "Site code",
+  "longitude": "Longitude",
+  "country_co": "Country co",
+  "european_c": "European c",
+  "monitoring": "Monitoring",
+  "latitude": "Latitude",
+  "eunis_clas": "Eunis clas"
+ },
+ "sha256": "834f96a6865445261cf2ff4f49c15f17147c03479b8cdb5d3996853f83595583",
+ "huella_de": "miteco-ea-ca-red-seguimiento-cont-atm.geojson",
+ "sellado": "2026-12-03T18:27:54+00:00"
+}

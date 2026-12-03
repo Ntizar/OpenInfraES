@@ -1,0 +1,46 @@
+{
+ "capa": "miteco-costas-poem-uso-prio-pat-cul-zuppc",
+ "titulo": "Zonas de uso prioritario para la protección del patrimonio cultural",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:poem_uso_prio_pat_cul_zuppc",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 34,
+ "bytes": 21993,
+ "bbox": [
+  -9.0363,
+  35.9477,
+  -1.9892,
+  43.6097
+ ],
+ "simplificado": 0.0005,
+ "coleccion": "costas:poem_uso_prio_pat_cul_zuppc",
+ "estado": "ok",
+ "popupTitulo": "tituloFijo",
+ "campos": {
+  "codigo": "codigo",
+  "tipo": "tipo",
+  "subtipo": "subtipo",
+  "fecha_pub": "fecha_pub",
+  "nomb_zona": "nomb_zona",
+  "dm": "dm",
+  "sup_m2": "sup_m2",
+  "epsg_sup": "epsg_sup"
+ },
+ "etiquetas": {
+  "codigo": "Código",
+  "tipo": "Tipo",
+  "subtipo": "Subtipo",
+  "fecha_pub": "Fecha pub",
+  "nomb_zona": "Nomb zona",
+  "dm": "Dm",
+  "sup_m2": "Sup m2",
+  "epsg_sup": "Epsg sup"
+ },
+ "sha256": "a788364350ef3a61d7069c7e97ed231388c72cbafee9f03f84ab60b0c6ae40c1",
+ "huella_de": "miteco-costas-poem-uso-prio-pat-cul-zuppc.geojson",
+ "sellado": "2026-12-03T18:27:54+00:00"
+}

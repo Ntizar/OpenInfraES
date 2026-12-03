@@ -832,8 +832,7 @@ def mide(capa: dict, etiquetas_global: dict[str, str], tope: int) -> dict:
             "ejemplo": s["ejemplos"][0] if s["ejemplos"] else None,
         }
         if not etiqueta:
-            d["etiqueta"] = k
-            d["sin_etiqueta"] = True
+            d["etiqueta"] = k.replace("_", " ").strip().capitalize()
         if unidad:
             d["unidad"] = unidad
         if nota:

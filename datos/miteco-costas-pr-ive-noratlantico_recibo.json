@@ -1,0 +1,44 @@
+{
+ "capa": "miteco-costas-pr-ive-noratlantico",
+ "titulo": "Índice de vulnerabilidad Ecológica - Noratlántico",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:pr_ive_noratlantico",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 369,
+ "bytes": 506427,
+ "bbox": [
+  -9.2989,
+  41.8601,
+  -1.7878,
+  43.7904
+ ],
+ "simplificado": 0.001,
+ "coleccion": "costas:pr_ive_noratlantico",
+ "estado": "ok",
+ "popupTitulo": "nombre",
+ "campos": {
+  "nombre": "nombre",
+  "ccaa": "ccaa",
+  "longitud": "longitud",
+  "tramo": "tramo",
+  "codine": "codine",
+  "ive": "ive",
+  "ambito": "ambito"
+ },
+ "etiquetas": {
+  "nombre": "Nombre",
+  "ccaa": "Comunidad autónoma",
+  "longitud": "Longitud",
+  "tramo": "Tramo",
+  "codine": "Codine",
+  "ive": "Ive",
+  "ambito": "Ambito"
+ },
+ "sha256": "d4ad4a89f8947cf6219b13d07774c59040d747b4578f0d1cb67fd803caf8553c",
+ "huella_de": "miteco-costas-pr-ive-noratlantico.geojson",
+ "sellado": "2026-12-03T18:27:54+00:00"
+}

@@ -1,0 +1,46 @@
+{
+ "capa": "miteco-aemet-estaciones-auto",
+ "titulo": "Estaciones Automáticas (AEMET)",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/aemet:estaciones_auto",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 852,
+ "bytes": 309664,
+ "bbox": [
+  -18.115,
+  27.6667,
+  4.0864,
+  43.7861
+ ],
+ "simplificado": 0.0,
+ "coleccion": "aemet:estaciones_auto",
+ "estado": "ok",
+ "popupTitulo": "tituloFijo",
+ "campos": {
+  "amt_ds_provincia": "amt_ds_provincia",
+  "amt_ds_tipo": "amt_ds_tipo",
+  "amt_ds_indicativo": "amt_ds_indicativo",
+  "amt_ds_nom_estacion": "amt_ds_nom_estacion",
+  "amt_nm_altitud": "amt_nm_altitud",
+  "amt_nm_coordenada_x": "amt_nm_coordenada_x",
+  "amt_nm_coordenada_y": "amt_nm_coordenada_y",
+  "amt_ds_var_observadas": "amt_ds_var_observadas"
+ },
+ "etiquetas": {
+  "amt_ds_provincia": "Amt ds provincia",
+  "amt_ds_tipo": "Amt ds tipo",
+  "amt_ds_indicativo": "Amt ds indicativo",
+  "amt_ds_nom_estacion": "Amt ds nom estacion",
+  "amt_nm_altitud": "Amt nm altitud",
+  "amt_nm_coordenada_x": "Amt nm coordenada x",
+  "amt_nm_coordenada_y": "Amt nm coordenada y",
+  "amt_ds_var_observadas": "Amt ds var observadas"
+ },
+ "sha256": "72cf2db3e9500d7711b2b8bec25d1f9937aaf3412a889ff64685dee15abbe652",
+ "huella_de": "miteco-aemet-estaciones-auto.geojson",
+ "sellado": "2026-12-03T18:27:54+00:00"
+}

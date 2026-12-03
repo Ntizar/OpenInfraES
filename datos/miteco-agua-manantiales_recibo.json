@@ -1,0 +1,46 @@
+{
+ "capa": "miteco-agua-manantiales",
+ "titulo": "Red Hidrométrica de Manantiales",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:manantiales",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 908,
+ "bytes": 681487,
+ "bbox": [
+  -8.8259,
+  36.273,
+  1.8013,
+  43.5288
+ ],
+ "simplificado": 0.0,
+ "coleccion": "agua:manantiales",
+ "estado": "ok",
+ "popupTitulo": "nombre_mas_geo_2023",
+ "campos": {
+  "nombre_mas_geo_2023": "nombre_mas_geo_2023",
+  "nombre_mas_control_2023": "nombre_mas_control_2023",
+  "cod_dem_id": "cod_dem_id",
+  "cod_man": "cod_man",
+  "cod_punto": "cod_punto",
+  "cod_eur_punto": "cod_eur_punto",
+  "codigo_ine": "codigo_ine",
+  "cod_prov": "cod_prov"
+ },
+ "etiquetas": {
+  "nombre_mas_geo_2023": "Nombre mas geo 2023",
+  "nombre_mas_control_2023": "Nombre mas control 2023",
+  "cod_dem_id": "Cod dem id",
+  "cod_man": "Cod man",
+  "cod_punto": "Punto",
+  "cod_eur_punto": "Cod eur punto",
+  "codigo_ine": "Codigo ine",
+  "cod_prov": "Cod prov"
+ },
+ "sha256": "201678dbb8e74de6c4f61fa4b1fd454e2bd146cf19b05b6f02f0a89798f9173d",
+ "huella_de": "miteco-agua-manantiales.geojson",
+ "sellado": "2026-12-03T18:27:54+00:00"
+}

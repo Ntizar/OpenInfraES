@@ -1,0 +1,44 @@
+{
+ "capa": "miteco-costas-pr-rs-canarias",
+ "titulo": "Riesgo Socioeconómico Total - Canarias",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:pr_rs_canarias",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 148,
+ "bytes": 314217,
+ "bbox": [
+  -18.1608,
+  27.6377,
+  -13.4194,
+  29.415
+ ],
+ "simplificado": 0.001,
+ "coleccion": "costas:pr_rs_canarias",
+ "estado": "ok",
+ "popupTitulo": "nombre",
+ "campos": {
+  "nombre": "nombre",
+  "ccaa": "ccaa",
+  "longitud": "longitud",
+  "tramo": "tramo",
+  "codine": "codine",
+  "rs_total": "rs_total",
+  "ambito": "ambito"
+ },
+ "etiquetas": {
+  "nombre": "Nombre",
+  "ccaa": "Comunidad autónoma",
+  "longitud": "Longitud",
+  "tramo": "Tramo",
+  "codine": "Codine",
+  "rs_total": "Rs total",
+  "ambito": "Ambito"
+ },
+ "sha256": "0f480be5a44f81f14a9e5a116874040a2b7de92c1ecddb7cf2409a2d26cc3110",
+ "huella_de": "miteco-costas-pr-rs-canarias.geojson",
+ "sellado": "2026-12-03T18:27:54+00:00"
+}

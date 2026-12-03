@@ -1,0 +1,46 @@
+{
+ "capa": "miteco-agua-zi-pryrestauracionrios",
+ "titulo": "Proyectos ejecutados de la Estrategia Nacional de Restauración de Ríos",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:zi_pryrestauracionrios",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 422,
+ "bytes": 1261820,
+ "bbox": [
+  -17.3273,
+  28.1036,
+  3.1899,
+  43.5424
+ ],
+ "simplificado": 0.001,
+ "coleccion": "agua:zi_pryrestauracionrios",
+ "estado": "ok",
+ "popupTitulo": "titulo_act",
+ "campos": {
+  "titulo_act": "titulo_act",
+  "tipologia": "tipologia",
+  "anio_inici": "anio_inici",
+  "anio_fin": "anio_fin",
+  "cod_masa": "cod_masa",
+  "cod_arpsi": "cod_arpsi",
+  "ccaa": "ccaa",
+  "provincia": "provincia"
+ },
+ "etiquetas": {
+  "titulo_act": "Titulo act",
+  "tipologia": "Tipologia",
+  "anio_inici": "Anio inici",
+  "anio_fin": "Anio fin",
+  "cod_masa": "Código de masa",
+  "cod_arpsi": "ARPSI",
+  "ccaa": "Comunidad autónoma",
+  "provincia": "Provincia"
+ },
+ "sha256": "73d18e5bce81e965038e3c29330570abe161a9a936fdaf18e530935d503b3084",
+ "huella_de": "miteco-agua-zi-pryrestauracionrios.geojson",
+ "sellado": "2026-12-03T18:27:54+00:00"
+}

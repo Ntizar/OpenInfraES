@@ -1,0 +1,46 @@
+{
+ "capa": "miteco-ea-ume-carretera",
+ "titulo": "Carreteras",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/evaluacionambiental:ume_carretera",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 614,
+ "bytes": 5328901,
+ "bbox": [
+  -6.9681,
+  36.7289,
+  2.7648,
+  43.5604
+ ],
+ "simplificado": 0.001,
+ "coleccion": "evaluacionambiental:ume_carretera",
+ "estado": "ok",
+ "popupTitulo": "name",
+ "campos": {
+  "name": "name",
+  "denominaci": "denominaci",
+  "tipo_ume": "tipo_ume",
+  "tipo_emiso": "tipo_emiso",
+  "nationalco": "nationalco",
+  "road_eucod": "road_eucod",
+  "inspireid": "inspireid",
+  "competenta": "competenta"
+ },
+ "etiquetas": {
+  "name": "Nombre",
+  "denominaci": "Denominaci",
+  "tipo_ume": "Tipo ume",
+  "tipo_emiso": "Tipo emiso",
+  "nationalco": "Nationalco",
+  "road_eucod": "Road eucod",
+  "inspireid": "Inspireid",
+  "competenta": "Competenta"
+ },
+ "sha256": "97da0ad3c64bd80574b41ed84401208f8a8286c3de3c51e6e0ff5e72edbe06f5",
+ "huella_de": "miteco-ea-ume-carretera.geojson",
+ "sellado": "2026-12-03T18:27:54+00:00"
+}

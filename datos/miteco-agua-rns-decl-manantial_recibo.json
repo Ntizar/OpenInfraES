@@ -1,0 +1,46 @@
+{
+ "capa": "miteco-agua-rns-decl-manantial",
+ "titulo": "Manantiales de las Reservas Naturales Subterráneas declaradas",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:rns_decl_manantial",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 22,
+ "bytes": 14414,
+ "bbox": [
+  -7.2615,
+  36.9274,
+  -0.3465,
+  43.378
+ ],
+ "simplificado": 0.0,
+ "coleccion": "agua:rns_decl_manantial",
+ "estado": "ok",
+ "popupTitulo": "denom_rns",
+ "campos": {
+  "denom_rns": "denom_rns",
+  "nombre_man": "nombre_man",
+  "cod_rns": "cod_rns",
+  "cod_manan": "cod_manan",
+  "provincia": "provincia",
+  "cod_msbt": "cod_msbt",
+  "fecha_decl": "fecha_decl",
+  "x_etrsh30": "x_etrsh30"
+ },
+ "etiquetas": {
+  "denom_rns": "Denom rns",
+  "nombre_man": "Nombre man",
+  "cod_rns": "Cod rns",
+  "cod_manan": "Cod manan",
+  "provincia": "Provincia",
+  "cod_msbt": "Cod msbt",
+  "fecha_decl": "Fecha decl",
+  "x_etrsh30": "X etrsh30"
+ },
+ "sha256": "20d1a51feb17bed26832c54ed305b92fc621fbf3e6774cfddb001a798718d584",
+ "huella_de": "miteco-agua-rns-decl-manantial.geojson",
+ "sellado": "2026-12-03T18:27:54+00:00"
+}

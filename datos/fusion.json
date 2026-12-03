@@ -1,0 +1,710 @@
+{
+ "fecha": "2026-12-03",
+ "total_capas": 224,
+ "total_familias": 16,
+ "capas_en_familia": 55,
+ "duplicados_exactos": [],
+ "familias": [
+  {
+   "id": "f008",
+   "entidad": "Tramos Fichas - Canarias",
+   "capas": [
+    {
+     "id": "miteco-costas-pr-ive-mediterraneo",
+     "label": "Índice de vulnerabilidad Ecológica - Mediterráneo",
+     "grupo": "Costas",
+     "tipo": "linea",
+     "n": 377,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:pr_ive_mediterraneo"
+    },
+    {
+     "id": "miteco-costas-pr-ivs-mediterraneo",
+     "label": "Índice de vulnerabilidad Socioeconómica - Mediterráneo",
+     "grupo": "Costas",
+     "tipo": "linea",
+     "n": 377,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:pr_ivs_mediterraneo"
+    },
+    {
+     "id": "miteco-costas-pr-re-mediterraneo",
+     "label": "Riesgo Ecológico Total - Mediterráneo",
+     "grupo": "Costas",
+     "tipo": "linea",
+     "n": 377,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:pr_re_mediterraneo"
+    },
+    {
+     "id": "miteco-costas-pr-rs-mediterraneo",
+     "label": "Riesgo Socioeconómico Total - Mediterráneo",
+     "grupo": "Costas",
+     "tipo": "linea",
+     "n": 377,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:pr_rs_mediterraneo"
+    },
+    {
+     "id": "miteco-costas-pr-sde-crudo-mediterraneo",
+     "label": "Daños Severidad ecológicos - Crudo - Mediterráneo",
+     "grupo": "Costas",
+     "tipo": "linea",
+     "n": 377,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:pr_sde_crudo_mediterraneo"
+    },
+    {
+     "id": "miteco-costas-pr-sde-fuelpesado-mediterraneo",
+     "label": "Daños Severidad ecológicos - Fuel pesado - Mediterráneo",
+     "grupo": "Costas",
+     "tipo": "linea",
+     "n": 377,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:pr_sde_fuelpesado_mediterraneo"
+    },
+    {
+     "id": "miteco-costas-pr-sde-gasoil-mediterraneo",
+     "label": "Daños Severidad ecológicos – Gasoil - Mediterráneo",
+     "grupo": "Costas",
+     "tipo": "linea",
+     "n": 377,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:pr_sde_gasoil_mediterraneo"
+    },
+    {
+     "id": "miteco-costas-pr-sds-crudo-mediterraneo",
+     "label": "Daños Severidad socioeconómicos - Crudo - Mediterráneo",
+     "grupo": "Costas",
+     "tipo": "linea",
+     "n": 377,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:pr_sds_crudo_mediterraneo"
+    },
+    {
+     "id": "miteco-costas-pr-sds-fuelpesado-mediterraneo",
+     "label": "Daños Severidad socioeconómicos - Fuel pesado - Mediterráneo",
+     "grupo": "Costas",
+     "tipo": "linea",
+     "n": 377,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:pr_sds_fuelpesado_mediterraneo"
+    },
+    {
+     "id": "miteco-costas-pr-sds-gasoil-mediterraneo",
+     "label": "Daños Severidad socioeconómicos – Gasoil - Mediterráneo",
+     "grupo": "Costas",
+     "tipo": "linea",
+     "n": 377,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:pr_sds_gasoil_mediterraneo"
+    },
+    {
+     "id": "miteco-costas-pr-sev-gasoil-mediterraneo",
+     "label": "Llegada potencial Severidad de contaminación – Gasoil - Mediterráneo",
+     "grupo": "Costas",
+     "tipo": "linea",
+     "n": 377,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:pr_sev_gasoil_mediterraneo"
+    },
+    {
+     "id": "miteco-costas-pr-tramosfichas-mediterraneo",
+     "label": "Tramos Fichas - Mediterráneo",
+     "grupo": "Costas",
+     "tipo": "linea",
+     "n": 377,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:pr_tramosfichas_mediterraneo"
+    },
+    {
+     "id": "miteco-costas-pr-vol-gasoil-mediterraneo",
+     "label": "Llegada potencial Volumen arribado a la costa – Gasoil - Mediterráneo",
+     "grupo": "Costas",
+     "tipo": "linea",
+     "n": 377,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:pr_vol_gasoil_mediterraneo"
+    },
+    {
+     "id": "miteco-costas-pr-ive-noratlantico",
+     "label": "Índice de vulnerabilidad Ecológica - Noratlántico",
+     "grupo": "Costas",
+     "tipo": "linea",
+     "n": 369,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:pr_ive_noratlantico"
+    },
+    {
+     "id": "miteco-costas-pr-ivs-noratlantico",
+     "label": "Índice de vulnerabilidad Socioeconómica - Noratlántico",
+     "grupo": "Costas",
+     "tipo": "linea",
+     "n": 369,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:pr_ivs_noratlantico"
+    },
+    {
+     "id": "miteco-costas-pr-re-noratlantico",
+     "label": "Riesgo Ecológico Total - Noratlántico",
+     "grupo": "Costas",
+     "tipo": "linea",
+     "n": 369,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:pr_re_noratlantico"
+    },
+    {
+     "id": "miteco-costas-pr-rs-noratlantico",
+     "label": "Riesgo Socioeconómico Total - Noratlántico",
+     "grupo": "Costas",
+     "tipo": "linea",
+     "n": 369,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:pr_rs_noratlantico"
+    },
+    {
+     "id": "miteco-costas-pr-tramosfichas-noratlantico",
+     "label": "Tramos Fichas - Noratlántico",
+     "grupo": "Costas",
+     "tipo": "linea",
+     "n": 369,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:pr_tramosfichas_noratlantico"
+    },
+    {
+     "id": "miteco-costas-pr-ive-canarias",
+     "label": "Índice de vulnerabilidad Ecológica - Canarias",
+     "grupo": "Costas",
+     "tipo": "linea",
+     "n": 148,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:pr_ive_canarias"
+    },
+    {
+     "id": "miteco-costas-pr-ivs-canarias",
+     "label": "Índice de vulnerabilidad Socioeconómica - Canarias",
+     "grupo": "Costas",
+     "tipo": "linea",
+     "n": 148,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:pr_ivs_canarias"
+    },
+    {
+     "id": "miteco-costas-pr-re-canarias",
+     "label": "Riesgo Ecológico Total - Canarias",
+     "grupo": "Costas",
+     "tipo": "linea",
+     "n": 148,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:pr_re_canarias"
+    },
+    {
+     "id": "miteco-costas-pr-rs-canarias",
+     "label": "Riesgo Socioeconómico Total - Canarias",
+     "grupo": "Costas",
+     "tipo": "linea",
+     "n": 148,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:pr_rs_canarias"
+    },
+    {
+     "id": "miteco-costas-pr-tramosfichas-canarias",
+     "label": "Tramos Fichas - Canarias",
+     "grupo": "Costas",
+     "tipo": "linea",
+     "n": 148,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:pr_tramosfichas_canarias"
+    }
+   ]
+  },
+  {
+   "id": "f011",
+   "entidad": "Líneas ferroviarias Ln",
+   "capas": [
+    {
+     "id": "miteco-ea-mer-ferrocarril-ln",
+     "label": "Líneas ferroviarias Ln",
+     "grupo": "Medio ambiente",
+     "tipo": "linea",
+     "n": 628,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/evaluacionambiental:mer_ferrocarril_ln"
+    },
+    {
+     "id": "installation_part_inspire_id",
+     "label": "Líneas ferroviarias Ln",
+     "grupo": "Medio ambiente",
+     "tipo": "linea",
+     "n": null,
+     "fuente": "sin recibo",
+     "fecha": "",
+     "licencia": "",
+     "url": ""
+    },
+    {
+     "id": "parent_installation_inspire_id",
+     "label": "Líneas ferroviarias Ln",
+     "grupo": "Medio ambiente",
+     "tipo": "linea",
+     "n": null,
+     "fuente": "sin recibo",
+     "fecha": "",
+     "licencia": "",
+     "url": ""
+    }
+   ]
+  },
+  {
+   "id": "f014",
+   "entidad": "Aeropuertos Le",
+   "capas": [
+    {
+     "id": "miteco-ea-mer-aeropuerto-le",
+     "label": "Aeropuertos Le",
+     "grupo": "Medio ambiente",
+     "tipo": "linea",
+     "n": 66,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/evaluacionambiental:mer_aeropuerto_le"
+    },
+    {
+     "id": "installation_part_inspire_id",
+     "label": "Aeropuertos Le",
+     "grupo": "Medio ambiente",
+     "tipo": "linea",
+     "n": null,
+     "fuente": "sin recibo",
+     "fecha": "",
+     "licencia": "",
+     "url": ""
+    },
+    {
+     "id": "parent_installation_inspire_id",
+     "label": "Aeropuertos Le",
+     "grupo": "Medio ambiente",
+     "tipo": "linea",
+     "n": null,
+     "fuente": "sin recibo",
+     "fecha": "",
+     "licencia": "",
+     "url": ""
+    }
+   ]
+  },
+  {
+   "id": "f001",
+   "entidad": "Zona inundable · T=100 años (SNCZI)",
+   "capas": [
+    {
+     "id": "inundacion-t100",
+     "label": "Zona inundable · T=100 años (SNCZI)",
+     "grupo": "Riesgo",
+     "tipo": "wms",
+     "n": null,
+     "fuente": "sin recibo",
+     "fecha": "",
+     "licencia": "",
+     "url": ""
+    },
+    {
+     "id": "inundacion-t500",
+     "label": "Zona inundable · T=500 años (SNCZI)",
+     "grupo": "Riesgo",
+     "tipo": "wms",
+     "n": null,
+     "fuente": "sin recibo",
+     "fecha": "",
+     "licencia": "",
+     "url": ""
+    }
+   ]
+  },
+  {
+   "id": "f002",
+   "entidad": "Red Hidrométrica de Manantiales",
+   "capas": [
+    {
+     "id": "miteco-agua-manantiales",
+     "label": "Red Hidrométrica de Manantiales",
+     "grupo": "Agua",
+     "tipo": "punto",
+     "n": 908,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:manantiales"
+    },
+    {
+     "id": "id",
+     "label": "Red Hidrométrica de Manantiales",
+     "grupo": "Agua",
+     "tipo": "punto",
+     "n": null,
+     "fuente": "sin recibo",
+     "fecha": "",
+     "licencia": "",
+     "url": ""
+    }
+   ]
+  },
+  {
+   "id": "f003",
+   "entidad": "Central",
+   "capas": [
+    {
+     "id": "miteco-agua-aprov-hidro-central",
+     "label": "Central",
+     "grupo": "Agua",
+     "tipo": "punto",
+     "n": 876,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:aprov_hidro_central"
+    },
+    {
+     "id": "cod_dem_id",
+     "label": "Central",
+     "grupo": "Agua",
+     "tipo": "punto",
+     "n": null,
+     "fuente": "sin recibo",
+     "fecha": "",
+     "licencia": "",
+     "url": ""
+    }
+   ]
+  },
+  {
+   "id": "f004",
+   "entidad": "Restitución",
+   "capas": [
+    {
+     "id": "miteco-agua-aprov-hidro-restitucion",
+     "label": "Restitución",
+     "grupo": "Agua",
+     "tipo": "punto",
+     "n": 801,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:aprov_hidro_restitucion"
+    },
+    {
+     "id": "id",
+     "label": "Restitución",
+     "grupo": "Agua",
+     "tipo": "punto",
+     "n": null,
+     "fuente": "sin recibo",
+     "fecha": "",
+     "licencia": "",
+     "url": ""
+    }
+   ]
+  },
+  {
+   "id": "f005",
+   "entidad": "Red de canales principales",
+   "capas": [
+    {
+     "id": "miteco-agua-canales",
+     "label": "Red de canales principales",
+     "grupo": "Agua",
+     "tipo": "linea",
+     "n": 792,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:canales"
+    },
+    {
+     "id": "id",
+     "label": "Red de canales principales",
+     "grupo": "Agua",
+     "tipo": "linea",
+     "n": null,
+     "fuente": "sin recibo",
+     "fecha": "",
+     "licencia": "",
+     "url": ""
+    }
+   ]
+  },
+  {
+   "id": "f006",
+   "entidad": "Subcuencas nivales de las cuencas hidrográficas",
+   "capas": [
+    {
+     "id": "miteco-agua-subcuencas-nivales",
+     "label": "Subcuencas nivales de las cuencas hidrográficas",
+     "grupo": "Agua",
+     "tipo": "poligono",
+     "n": 73,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:Subcuencas_Nivales"
+    },
+    {
+     "id": "thematic_id",
+     "label": "Subcuencas nivales de las cuencas hidrográficas",
+     "grupo": "Agua",
+     "tipo": "poligono",
+     "n": null,
+     "fuente": "sin recibo",
+     "fecha": "",
+     "licencia": "",
+     "url": ""
+    }
+   ]
+  },
+  {
+   "id": "f007",
+   "entidad": "Reservas Naturales Subterráneas declaradas",
+   "capas": [
+    {
+     "id": "miteco-agua-rns-decl",
+     "label": "Reservas Naturales Subterráneas declaradas",
+     "grupo": "Agua",
+     "tipo": "poligono",
+     "n": 22,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:rns_decl"
+    },
+    {
+     "id": "comunid",
+     "label": "Reservas Naturales Subterráneas declaradas",
+     "grupo": "Agua",
+     "tipo": "poligono",
+     "n": null,
+     "fuente": "sin recibo",
+     "fecha": "",
+     "licencia": "",
+     "url": ""
+    }
+   ]
+  },
+  {
+   "id": "f009",
+   "entidad": "Zonas de alto potencial para la actividad portuaria",
+   "capas": [
+    {
+     "id": "miteco-costas-poem-alto-pot-aridos-zapea",
+     "label": "Zonas de alto potencial para la extracción de áridos destinados a la p",
+     "grupo": "Costas",
+     "tipo": "poligono",
+     "n": 374,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:poem_alto_pot_aridos_zapea"
+    },
+    {
+     "id": "miteco-costas-poem-alto-pot-act-por-zapap",
+     "label": "Zonas de alto potencial para la actividad portuaria",
+     "grupo": "Costas",
+     "tipo": "poligono",
+     "n": 53,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:poem_alto_pot_act_por_zapap"
+    }
+   ]
+  },
+  {
+   "id": "f010",
+   "entidad": "Zonas de uso prioritario para la protección del patrimonio cultural",
+   "capas": [
+    {
+     "id": "miteco-costas-poem-uso-prio-aridos-zupea",
+     "label": "Zonas de uso prioritario para la extracción de áridos destinados a la ",
+     "grupo": "Costas",
+     "tipo": "poligono",
+     "n": 38,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:poem_uso_prio_aridos_zupea"
+    },
+    {
+     "id": "miteco-costas-poem-uso-prio-pat-cul-zuppc",
+     "label": "Zonas de uso prioritario para la protección del patrimonio cultural",
+     "grupo": "Costas",
+     "tipo": "poligono",
+     "n": 34,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:poem_uso_prio_pat_cul_zuppc"
+    }
+   ]
+  },
+  {
+   "id": "f012",
+   "entidad": "Vertedero de Residuos",
+   "capas": [
+    {
+     "id": "miteco-ea-re-vertedero",
+     "label": "Vertedero de Residuos",
+     "grupo": "Medio ambiente",
+     "tipo": "punto",
+     "n": 259,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/evaluacionambiental:re_vertedero"
+    },
+    {
+     "id": "inspireid",
+     "label": "Vertedero de Residuos",
+     "grupo": "Medio ambiente",
+     "tipo": "punto",
+     "n": null,
+     "fuente": "sin recibo",
+     "fecha": "",
+     "licencia": "",
+     "url": ""
+    }
+   ]
+  },
+  {
+   "id": "f013",
+   "entidad": "Aeropuertos Ln",
+   "capas": [
+    {
+     "id": "miteco-ea-mer-aeropuerto-lden",
+     "label": "Aeropuertos Lden",
+     "grupo": "Medio ambiente",
+     "tipo": "linea",
+     "n": 89,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/evaluacionambiental:mer_aeropuerto_lden"
+    },
+    {
+     "id": "miteco-ea-mer-aeropuerto-ln",
+     "label": "Aeropuertos Ln",
+     "grupo": "Medio ambiente",
+     "tipo": "linea",
+     "n": 87,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/evaluacionambiental:mer_aeropuerto_ln"
+    }
+   ]
+  },
+  {
+   "id": "f015",
+   "entidad": "Aglomeraciones",
+   "capas": [
+    {
+     "id": "miteco-ea-ume-aglomeracion",
+     "label": "Aglomeraciones",
+     "grupo": "Medio ambiente",
+     "tipo": "poligono",
+     "n": 25,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/evaluacionambiental:ume_aglomeracion"
+    },
+    {
+     "id": "inspireid",
+     "label": "Aglomeraciones",
+     "grupo": "Medio ambiente",
+     "tipo": "poligono",
+     "n": null,
+     "fuente": "sin recibo",
+     "fecha": "",
+     "licencia": "",
+     "url": ""
+    }
+   ]
+  },
+  {
+   "id": "f016",
+   "entidad": "Distribución proyectos singulares",
+   "capas": [
+    {
+     "id": "miteco-reto-proyectossingulares",
+     "label": "Distribución proyectos singulares",
+     "grupo": "Demografía",
+     "tipo": "punto",
+     "n": 494,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/retodemografico:proyectossingulares"
+    },
+    {
+     "id": "inspireid",
+     "label": "Distribución proyectos singulares",
+     "grupo": "Demografía",
+     "tipo": "punto",
+     "n": null,
+     "fuente": "sin recibo",
+     "fecha": "",
+     "licencia": "",
+     "url": ""
+    }
+   ]
+  }
+ ]
+}

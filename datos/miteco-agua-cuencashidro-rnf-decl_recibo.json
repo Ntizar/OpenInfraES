@@ -1,0 +1,46 @@
+{
+ "capa": "miteco-agua-cuencashidro-rnf-decl",
+ "titulo": "Cuencas hidrográficas de las Reservas Naturales Fluviales declaradas",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:cuencashidro_rnf_decl",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 217,
+ "bytes": 2215085,
+ "bbox": [
+  -8.3855,
+  37.0532,
+  2.9884,
+  43.6695
+ ],
+ "simplificado": 0.001,
+ "coleccion": "agua:cuencashidro_rnf_decl",
+ "estado": "ok",
+ "popupTitulo": "tituloFijo",
+ "campos": {
+  "cod_rnf": "cod_rnf",
+  "cod_dh": "cod_dh",
+  "nom_ccaa": "nom_ccaa",
+  "superficie": "superficie",
+  "fecha_decl": "fecha_decl",
+  "nom_rnf": "nom_rnf",
+  "nom_dh": "nom_dh",
+  "sit_admin": "sit_admin"
+ },
+ "etiquetas": {
+  "cod_rnf": "Cod rnf",
+  "cod_dh": "Cod dh",
+  "nom_ccaa": "Nom ccaa",
+  "superficie": "Superficie",
+  "fecha_decl": "Fecha decl",
+  "nom_rnf": "Nom rnf",
+  "nom_dh": "Nom dh",
+  "sit_admin": "Sit admin"
+ },
+ "sha256": "907bf3fffa156bddc0c9e6f3e54f307e987713aaf0785326fab2ff7ee9d3fc0e",
+ "huella_de": "miteco-agua-cuencashidro-rnf-decl.geojson",
+ "sellado": "2026-12-03T18:27:54+00:00"
+}

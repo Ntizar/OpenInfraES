@@ -1,0 +1,46 @@
+{
+ "capa": "miteco-costas-transectos-de-seguimiento",
+ "titulo": "Transectos de seguimiento - Estrategias marinas",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:transectos_de_seguimiento",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 81,
+ "bytes": 61402,
+ "bbox": [
+  -16.603,
+  28.3941,
+  3.1196,
+  43.6729
+ ],
+ "simplificado": 0.001,
+ "coleccion": "costas:transectos_de_seguimiento",
+ "estado": "ok",
+ "popupTitulo": "nombre",
+ "campos": {
+  "nombre": "nombre",
+  "codigo": "codigo",
+  "tipo_esta": "tipo_esta",
+  "ds_url": "ds_url",
+  "masa_agua": "masa_agua",
+  "prof": "prof",
+  "dt_ini_medida": "dt_ini_medida",
+  "dt_fin_medida": "dt_fin_medida"
+ },
+ "etiquetas": {
+  "nombre": "Nombre",
+  "codigo": "Código",
+  "tipo_esta": "Tipo esta",
+  "ds_url": "Ds url",
+  "masa_agua": "Masa agua",
+  "prof": "Prof",
+  "dt_ini_medida": "Dt ini medida",
+  "dt_fin_medida": "Dt fin medida"
+ },
+ "sha256": "fdf5fd85d65eeecff6f3c373d18aeb948640e7864ad40045a31d38d767a109cf",
+ "huella_de": "miteco-costas-transectos-de-seguimiento.geojson",
+ "sellado": "2026-12-03T18:27:54+00:00"
+}

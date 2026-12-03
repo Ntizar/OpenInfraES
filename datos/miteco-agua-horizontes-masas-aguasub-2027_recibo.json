@@ -1,0 +1,36 @@
+{
+ "capa": "miteco-agua-horizontes-masas-aguasub-2027",
+ "titulo": "Horizontes de las masas de agua subterránea",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:horizontes_masas_aguasub_2027",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 74,
+ "bytes": 3099888,
+ "bbox": [
+  -7.7173,
+  37.9989,
+  3.2107,
+  43.1257
+ ],
+ "simplificado": 0.001,
+ "coleccion": "agua:horizontes_masas_aguasub_2027",
+ "estado": "ok",
+ "popupTitulo": "tituloFijo",
+ "campos": {
+  "thematic_id": "thematic_id",
+  "thema_id_sch": "thema_id_sch",
+  "horizon": "horizon"
+ },
+ "etiquetas": {
+  "thematic_id": "Thematic id",
+  "thema_id_sch": "Thema id sch",
+  "horizon": "Horizon"
+ },
+ "sha256": "67694f6135035beb1b06d1b484f40cff9a351487a115adfc4c8ff92d13c4b96f",
+ "huella_de": "miteco-agua-horizontes-masas-aguasub-2027.geojson",
+ "sellado": "2026-12-03T18:27:54+00:00"
+}

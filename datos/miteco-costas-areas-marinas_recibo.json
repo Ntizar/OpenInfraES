@@ -1,0 +1,46 @@
+{
+ "capa": "miteco-costas-areas-marinas",
+ "titulo": "Áreas marinas de evaluación de la eutrofización - Estrategias marinas",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:areas_marinas",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 163,
+ "bytes": 2386725,
+ "bbox": [
+  -21.9054,
+  24.5941,
+  6.3,
+  46.8676
+ ],
+ "simplificado": 0.001,
+ "coleccion": "costas:areas_marinas",
+ "estado": "ok",
+ "popupTitulo": "nombre_int",
+ "campos": {
+  "nombre_int": "nombre_int",
+  "nombre": "nombre",
+  "cod_ddmm": "cod_ddmm",
+  "id_local": "id_local",
+  "uri": "uri",
+  "dt_version": "dt_version",
+  "id_tematico": "id_tematico",
+  "idioma": "idioma"
+ },
+ "etiquetas": {
+  "nombre_int": "Nombre int",
+  "nombre": "Nombre",
+  "cod_ddmm": "Cod ddmm",
+  "id_local": "Id local",
+  "uri": "Uri",
+  "dt_version": "Dt version",
+  "id_tematico": "Id tematico",
+  "idioma": "Idioma"
+ },
+ "sha256": "fc2fdfac083e93008de283a1b025cd71f7f7a8a2de455a0820c70f3b2e7fb30f",
+ "huella_de": "miteco-costas-areas-marinas.geojson",
+ "sellado": "2026-12-03T18:27:54+00:00"
+}

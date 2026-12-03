@@ -1,0 +1,25 @@
+{
+ "capa": "miteco-costas-estaciones-seguimiento",
+ "titulo": "Estaciones de seguimiento - Estrategias marinas",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:estaciones_seguimiento",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 1475,
+ "bytes": 936756,
+ "bbox": [
+  -9.2164,
+  36.0079,
+  0.517,
+  43.7539
+ ],
+ "simplificado": 0.0,
+ "coleccion": "costas:estaciones_seguimiento",
+ "estado": "ok",
+ "sha256": "e0e185f98d247f3a20ab66f553cefe79eccf249d4b8c951982542b1838795d97",
+ "huella_de": "miteco-costas-estaciones-seguimiento.geojson",
+ "sellado": "2026-12-03T18:27:54+00:00"
+}

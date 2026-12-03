@@ -1,0 +1,46 @@
+{
+ "capa": "miteco-ea-ume-ferrocarril",
+ "titulo": "Líneas ferroviarias",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/evaluacionambiental:ume_ferrocarril",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 30,
+ "bytes": 283735,
+ "bbox": [
+  -6.0521,
+  36.7164,
+  -0.33,
+  43.4016
+ ],
+ "simplificado": 0.0005,
+ "coleccion": "evaluacionambiental:ume_ferrocarril",
+ "estado": "ok",
+ "popupTitulo": "name",
+ "campos": {
+  "name": "name",
+  "denominaci": "denominaci",
+  "tipo_ume": "tipo_ume",
+  "tipo_emiso": "tipo_emiso",
+  "nationalco": "nationalco",
+  "road_eucod": "road_eucod",
+  "inspireid": "inspireid",
+  "competenta": "competenta"
+ },
+ "etiquetas": {
+  "name": "Nombre",
+  "denominaci": "Denominaci",
+  "tipo_ume": "Tipo ume",
+  "tipo_emiso": "Tipo emiso",
+  "nationalco": "Nationalco",
+  "road_eucod": "Road eucod",
+  "inspireid": "Inspireid",
+  "competenta": "Competenta"
+ },
+ "sha256": "60a0590e51d2a696f37d79b1fbf1d19feb2831e2a2460f018737b33f28655876",
+ "huella_de": "miteco-ea-ume-ferrocarril.geojson",
+ "sellado": "2026-12-03T18:27:54+00:00"
+}

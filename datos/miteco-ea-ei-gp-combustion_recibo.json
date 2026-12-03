@@ -1,0 +1,46 @@
+{
+ "capa": "miteco-ea-ei-gp-combustion",
+ "titulo": "Grandes Plantas de Combustión (LCP/GIC)",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/evaluacionambiental:ei_gp_combustion",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 758,
+ "bytes": 819534,
+ "bbox": [
+  -17.7917,
+  27.804,
+  4.2597,
+  43.6975
+ ],
+ "simplificado": 0.0,
+ "coleccion": "evaluacionambiental:ei_gp_combustion",
+ "estado": "ok",
+ "popupTitulo": "nameoffeature",
+ "campos": {
+  "nameoffeature": "nameoffeature",
+  "reportingyear": "reportingyear",
+  "installation_part_inspire_id": "installation_part_inspire_id",
+  "parent_installation_inspire_id": "parent_installation_inspire_id",
+  "combustionplantcategory": "combustionplantcategory",
+  "status": "status",
+  "withinrefinery": "withinrefinery",
+  "totalratedthermalinput": "totalratedthermalinput"
+ },
+ "etiquetas": {
+  "nameoffeature": "Nameoffeature",
+  "reportingyear": "Reportingyear",
+  "installation_part_inspire_id": "Installation part inspire id",
+  "parent_installation_inspire_id": "Parent installation inspire id",
+  "combustionplantcategory": "Combustionplantcategory",
+  "status": "Status",
+  "withinrefinery": "Withinrefinery",
+  "totalratedthermalinput": "Totalratedthermalinput"
+ },
+ "sha256": "2944e1229a1879d76ca1576e0f8dfa802df1c6d7ce7c34969003f48add1b8c1d",
+ "huella_de": "miteco-ea-ei-gp-combustion.geojson",
+ "sellado": "2026-12-03T18:27:54+00:00"
+}

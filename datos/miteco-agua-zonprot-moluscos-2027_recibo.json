@@ -1,0 +1,46 @@
+{
+ "capa": "miteco-agua-zonprot-moluscos-2027",
+ "titulo": "Zonas protegidas especies acuáticas: moluscos",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:zonprot_moluscos_2027",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 247,
+ "bytes": 1235400,
+ "bbox": [
+  -9.3322,
+  35.9087,
+  4.3316,
+  43.8123
+ ],
+ "simplificado": 0.001,
+ "coleccion": "agua:zonprot_moluscos_2027",
+ "estado": "ok",
+ "popupTitulo": "namespace",
+ "campos": {
+  "namespace": "namespace",
+  "nombre": "nombre",
+  "nombre_int": "nombre_int",
+  "cod_zona": "cod_zona",
+  "esq_cod_zona": "esq_cod_zona",
+  "fecha_ini": "fecha_ini",
+  "fecha_fin": "fecha_fin",
+  "cod_demarc": "cod_demarc"
+ },
+ "etiquetas": {
+  "namespace": "Namespace",
+  "nombre": "Nombre",
+  "nombre_int": "Nombre int",
+  "cod_zona": "Zona",
+  "esq_cod_zona": "Esq cod zona",
+  "fecha_ini": "Fecha ini",
+  "fecha_fin": "Fecha fin",
+  "cod_demarc": "Demarcación"
+ },
+ "sha256": "1fa1b9f25a71167526378d6dc48462a3326399965fe00322bb4819cda7211d6f",
+ "huella_de": "miteco-agua-zonprot-moluscos-2027.geojson",
+ "sellado": "2026-12-03T18:27:54+00:00"
+}
