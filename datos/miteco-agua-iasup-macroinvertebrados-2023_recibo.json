@@ -1,0 +1,42 @@
+{
+ "capa": "miteco-agua-iasup-macroinvertebrados-2023",
+ "titulo": "Macroinvertebrados en ríos (2023)",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_macroinvertebrados_2023",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 1464,
+ "bytes": 318429,
+ "bbox": [
+  -8.6361,
+  36.0276,
+  3.2291,
+  43.6029
+ ],
+ "simplificado": 0.0,
+ "coleccion": "agua:iasup_macroinvertebrados_2023",
+ "estado": "ok",
+ "popupTitulo": "tituloFijo",
+ "campos": {
+  "cod_estacion": "cod_estacion",
+  "valoracion": "valoracion",
+  "utmx": "utmx",
+  "utmy": "utmy",
+  "huso": "huso",
+  "demarcacion": "demarcacion"
+ },
+ "etiquetas": {
+  "cod_estacion": "Estación",
+  "valoracion": "Valoración",
+  "utmx": "Utmx",
+  "utmy": "Utmy",
+  "huso": "Huso",
+  "demarcacion": "Demarcación"
+ },
+ "sha256": "ebb0694ad2fc6a221971f90f494f1e357e5d280800ff9c90ab129de9ccfb2b6b",
+ "huella_de": "miteco-agua-iasup-macroinvertebrados-2023.geojson",
+ "sellado": "2026-12-03T18:42:15+00:00"
+}

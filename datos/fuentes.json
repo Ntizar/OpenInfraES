@@ -2111,7 +2111,8 @@
    "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
    "origen": "api",
    "origen_txt": "API",
-   "origen_detalle": "Servicio web del organismo"
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 1285962
   },
   "miteco-agua-aguasbanio24": {
    "capa": "miteco-agua-aguasbanio24",
@@ -2127,7 +2128,8 @@
    "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
    "origen": "api",
    "origen_txt": "API",
-   "origen_detalle": "Servicio web del organismo"
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 2381663
   },
   "miteco-agua-aprov-hidro-central": {
    "capa": "miteco-agua-aprov-hidro-central",
@@ -2248,6 +2250,23 @@
    "origen_detalle": "Servicio web del organismo",
    "bytes": 4229350
   },
+  "miteco-agua-estado-cuant-masas-aguasub-2021": {
+   "capa": "miteco-agua-estado-cuant-masas-aguasub-2021",
+   "titulo": "Estado cuantitativo de masas subterráneas (2021)",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 762,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:estado_cuant_masas_aguasub_2021",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 4919814
+  },
   "miteco-agua-estado-masas-aguasub-2027-global": {
    "capa": "miteco-agua-estado-masas-aguasub-2027-global",
    "titulo": "Estado global de masas subterráneas (2027)",
@@ -2262,7 +2281,42 @@
    "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
    "origen": "api",
    "origen_txt": "API",
-   "origen_detalle": "Servicio web del organismo"
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 3132120
+  },
+  "miteco-agua-estado-masas-aguasub-2027": {
+   "capa": "miteco-agua-estado-masas-aguasub-2027",
+   "titulo": "Estado cuantitativo masas de agua subterránea",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 804,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:estado_masas_aguasub_2027",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 3132120
+  },
+  "miteco-agua-estado-quim-masas-aguasub-2021": {
+   "capa": "miteco-agua-estado-quim-masas-aguasub-2021",
+   "titulo": "Estado químico de masas subterráneas (2021)",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 762,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:estado_quim_masas_aguasub_2021",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 4919814
   },
   "miteco-agua-esttrofico-no3-aguasup-2023": {
    "capa": "miteco-agua-esttrofico-no3-aguasup-2023",
@@ -2280,6 +2334,40 @@
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
    "bytes": 3079879
+  },
+  "miteco-agua-excepcion-masas-aguaspf-a-oma": {
+   "capa": "miteco-agua-excepcion-masas-aguaspf-a-oma",
+   "titulo": "Excepciones OMA de masas superficiales",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 1141,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:excepcion_masas_aguaspf_a_oma",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 5221606
+  },
+  "miteco-agua-excepcion-masas-aguasub": {
+   "capa": "miteco-agua-excepcion-masas-aguasub",
+   "titulo": "Excepciones OMA de masas subterráneas",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 716,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:excepcion_masas_aguasub",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 4485316
   },
   "miteco-agua-grado-eutrofizacion-2019": {
    "capa": "miteco-agua-grado-eutrofizacion-2019",
@@ -2380,7 +2468,8 @@
    "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
    "origen": "api",
    "origen_txt": "API",
-   "origen_detalle": "Servicio web del organismo"
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 335347
   },
   "miteco-agua-iasup-amonio-2024": {
    "capa": "miteco-agua-iasup-amonio-2024",
@@ -2396,7 +2485,8 @@
    "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
    "origen": "api",
    "origen_txt": "API",
-   "origen_detalle": "Servicio web del organismo"
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 857937
   },
   "miteco-agua-iasup-fitobentos-2022": {
    "capa": "miteco-agua-iasup-fitobentos-2022",
@@ -2412,7 +2502,8 @@
    "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
    "origen": "api",
    "origen_txt": "API",
-   "origen_detalle": "Servicio web del organismo"
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 432729
   },
   "miteco-agua-iasup-fosfatos-2024": {
    "capa": "miteco-agua-iasup-fosfatos-2024",
@@ -2428,7 +2519,59 @@
    "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
    "origen": "api",
    "origen_txt": "API",
-   "origen_detalle": "Servicio web del organismo"
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 856331
+  },
+  "miteco-agua-iasup-fosforo-total-2020": {
+   "capa": "miteco-agua-iasup-fosforo-total-2020",
+   "titulo": "Fósforo total en lagos (2020)",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 132,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_fosforo_total_2020",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 36656
+  },
+  "miteco-agua-iasup-fosforo-total-2021": {
+   "capa": "miteco-agua-iasup-fosforo-total-2021",
+   "titulo": "Fósforo total en lagos (2021)",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 142,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_fosforo_total_2021",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 39063
+  },
+  "miteco-agua-iasup-fosforo-total-2022": {
+   "capa": "miteco-agua-iasup-fosforo-total-2022",
+   "titulo": "Fósforo total en lagos (2022)",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 133,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_fosforo_total_2022",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 37049
   },
   "miteco-agua-iasup-fosforo-total-2024": {
    "capa": "miteco-agua-iasup-fosforo-total-2024",
@@ -2464,6 +2607,40 @@
    "origen_detalle": "Servicio web del organismo",
    "bytes": 145884
   },
+  "miteco-agua-iasup-grado-trofico-2021": {
+   "capa": "miteco-agua-iasup-grado-trofico-2021",
+   "titulo": "Grado trófico de aguas lénticas (2021)",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 549,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_grado_trofico_2021",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 150144
+  },
+  "miteco-agua-iasup-grado-trofico-2022": {
+   "capa": "miteco-agua-iasup-grado-trofico-2022",
+   "titulo": "Grado trófico de aguas lénticas (2022)",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 547,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_grado_trofico_2022",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 151094
+  },
   "miteco-agua-iasup-macroinvertebrados-2022": {
    "capa": "miteco-agua-iasup-macroinvertebrados-2022",
    "titulo": "Macroinvertebrados bentónicos en ríos (2022)",
@@ -2478,7 +2655,25 @@
    "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
    "origen": "api",
    "origen_txt": "API",
-   "origen_detalle": "Servicio web del organismo"
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 424519
+  },
+  "miteco-agua-iasup-macroinvertebrados-2023": {
+   "capa": "miteco-agua-iasup-macroinvertebrados-2023",
+   "titulo": "Macroinvertebrados en ríos (2023)",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 1464,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_macroinvertebrados_2023",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 318429
   },
   "miteco-agua-iasup-plaguicidas-2022": {
    "capa": "miteco-agua-iasup-plaguicidas-2022",
@@ -2494,7 +2689,8 @@
    "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
    "origen": "api",
    "origen_txt": "API",
-   "origen_detalle": "Servicio web del organismo"
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 633715
   },
   "miteco-agua-manantiales": {
    "capa": "miteco-agua-manantiales",
@@ -2512,6 +2708,23 @@
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
    "bytes": 681487
+  },
+  "miteco-agua-masas-aguaspf-2015-a": {
+   "capa": "miteco-agua-masas-aguaspf-2015-a",
+   "titulo": "Masas de agua superficial (2015)",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 1141,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:masas_aguaspf_2015_a",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 4460782
   },
   "miteco-agua-masas-aguaspf-a": {
    "capa": "miteco-agua-masas-aguaspf-a",
@@ -2714,7 +2927,8 @@
    "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
    "origen": "api",
    "origen_txt": "API",
-   "origen_detalle": "Servicio web del organismo"
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 2754664
   },
   "miteco-agua-zi-constescalapeces": {
    "capa": "miteco-agua-zi-constescalapeces",
@@ -4213,5 +4427,5 @@
    "kb": 7
   }
  },
- "total_capas": 247
+ "total_capas": 259
 }

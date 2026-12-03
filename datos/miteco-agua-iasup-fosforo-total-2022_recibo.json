@@ -1,0 +1,46 @@
+{
+ "capa": "miteco-agua-iasup-fosforo-total-2022",
+ "titulo": "Fósforo total en lagos (2022)",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_fosforo_total_2022",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 133,
+ "bytes": 37049,
+ "bbox": [
+  -7.0451,
+  36.4407,
+  2.7575,
+  43.3867
+ ],
+ "simplificado": 0.0,
+ "coleccion": "agua:iasup_fosforo_total_2022",
+ "estado": "ok",
+ "popupTitulo": "tituloFijo",
+ "campos": {
+  "cod_estacion": "cod_estacion",
+  "cod_parame": "cod_parame",
+  "valoracion": "valoracion",
+  "promediode": "promediode",
+  "utmx": "utmx",
+  "utmy": "utmy",
+  "huso": "huso",
+  "demarcacion": "demarcacion"
+ },
+ "etiquetas": {
+  "cod_estacion": "Estación",
+  "cod_parame": "Cod parame",
+  "valoracion": "Valoración",
+  "promediode": "Promedio",
+  "utmx": "Utmx",
+  "utmy": "Utmy",
+  "huso": "Huso",
+  "demarcacion": "Demarcación"
+ },
+ "sha256": "a9793db2f94c646dbeb7d9f4a5551cc65877d12f3d449536d470b14650f9bb8e",
+ "huella_de": "miteco-agua-iasup-fosforo-total-2022.geojson",
+ "sellado": "2026-12-03T18:42:15+00:00"
+}

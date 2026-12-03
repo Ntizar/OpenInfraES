@@ -1,0 +1,46 @@
+{
+ "capa": "miteco-agua-iasup-grado-trofico-2022",
+ "titulo": "Grado trófico de aguas lénticas (2022)",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_grado_trofico_2022",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 547,
+ "bytes": 151094,
+ "bbox": [
+  -9.0999,
+  36.1545,
+  3.3026,
+  43.6789
+ ],
+ "simplificado": 0.0,
+ "coleccion": "agua:iasup_grado_trofico_2022",
+ "estado": "ok",
+ "popupTitulo": "tituloFijo",
+ "campos": {
+  "cod_estacion": "cod_estacion",
+  "valoracion": "valoracion",
+  "cod_parame": "cod_parame",
+  "promediode": "promediode",
+  "utmx": "utmx",
+  "utmy": "utmy",
+  "huso": "huso",
+  "demarcacion": "demarcacion"
+ },
+ "etiquetas": {
+  "cod_estacion": "Estación",
+  "valoracion": "Valoración",
+  "cod_parame": "Cod parame",
+  "promediode": "Promedio",
+  "utmx": "Utmx",
+  "utmy": "Utmy",
+  "huso": "Huso",
+  "demarcacion": "Demarcación"
+ },
+ "sha256": "3256eb41f3ba995fd30ab241d2bcf5dd91e812fb58e423561f7823cf951a9308",
+ "huella_de": "miteco-agua-iasup-grado-trofico-2022.geojson",
+ "sellado": "2026-12-03T18:42:15+00:00"
+}

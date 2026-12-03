@@ -1,0 +1,42 @@
+{
+ "capa": "miteco-agua-masas-aguasub-2005",
+ "titulo": "Masas de agua subterránea DMA 2005",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:masas_aguasub_2005",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 699,
+ "bytes": 4478563,
+ "bbox": [
+  -18.1606,
+  27.6386,
+  4.3086,
+  43.7895
+ ],
+ "simplificado": 0.005,
+ "coleccion": "agua:masas_aguasub_2005",
+ "estado": "ok",
+ "popupTitulo": "tituloFijo",
+ "campos": {
+  "cod_massub": "cod_massub",
+  "nom_massub": "nom_massub",
+  "presion": "presion",
+  "impacto": "impacto",
+  "riesgo_ue": "riesgo_ue",
+  "area_msbt": "area_msbt"
+ },
+ "etiquetas": {
+  "cod_massub": "Cod massub",
+  "nom_massub": "Nom massub",
+  "presion": "Presion",
+  "impacto": "Impacto",
+  "riesgo_ue": "Riesgo ue",
+  "area_msbt": "Area msbt"
+ },
+ "sha256": "2f361c094e77dc83b13e4842558d6b97c5cca2fdf0567a017d821e50f331d03d",
+ "huella_de": "miteco-agua-masas-aguasub-2005.geojson",
+ "sellado": "2026-12-03T18:42:15+00:00"
+}

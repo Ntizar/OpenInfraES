@@ -1,0 +1,40 @@
+{
+ "capa": "miteco-agua-zonas-vulnerables-2015",
+ "titulo": "Zonas vulnerables a nitratos (2015)",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:zonas_vulnerables_2015",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 125,
+ "bytes": 3647880,
+ "bbox": [
+  -17.9496,
+  27.8589,
+  4.3088,
+  42.905
+ ],
+ "simplificado": 0.001,
+ "coleccion": "agua:zonas_vulnerables_2015",
+ "estado": "ok",
+ "popupTitulo": "tituloFijo",
+ "campos": {
+  "cod_zvul": "cod_zvul",
+  "nom_zvul": "nom_zvul",
+  "dt_design": "dt_design",
+  "superf_decl": "superf_decl",
+  "superf_km2": "superf_km2"
+ },
+ "etiquetas": {
+  "cod_zvul": "Cod zvul",
+  "nom_zvul": "Nom zvul",
+  "dt_design": "Dt design",
+  "superf_decl": "Superf decl",
+  "superf_km2": "Superf km2"
+ },
+ "sha256": "f543e060fd44878c43e14b29e7d6af61a1f8fc7e19c6aaa77d63d63fe9554a19",
+ "huella_de": "miteco-agua-zonas-vulnerables-2015.geojson",
+ "sellado": "2026-12-03T18:42:15+00:00"
+}

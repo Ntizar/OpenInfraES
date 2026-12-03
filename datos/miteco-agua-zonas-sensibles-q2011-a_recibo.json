@@ -1,0 +1,36 @@
+{
+ "capa": "miteco-agua-zonas-sensibles-q2011-a",
+ "titulo": "Zonas sensibles (2011)",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:zonas_sensibles_q2011_a",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 181,
+ "bytes": 323662,
+ "bbox": [
+  -18.1857,
+  27.5872,
+  4.311,
+  43.5165
+ ],
+ "simplificado": 0.001,
+ "coleccion": "agua:zonas_sensibles_q2011_a",
+ "estado": "ok",
+ "popupTitulo": "tituloFijo",
+ "campos": {
+  "tipo_zsen": "tipo_zsen",
+  "cod_zsen": "cod_zsen",
+  "nom_zsen": "nom_zsen"
+ },
+ "etiquetas": {
+  "tipo_zsen": "Tipo zsen",
+  "cod_zsen": "Cod zsen",
+  "nom_zsen": "Nom zsen"
+ },
+ "sha256": "54ec0bd02aead7d44db94930d19f1257cb7edaf8d803462cf0a2123cdde7f8d0",
+ "huella_de": "miteco-agua-zonas-sensibles-q2011-a.geojson",
+ "sellado": "2026-12-03T18:42:15+00:00"
+}

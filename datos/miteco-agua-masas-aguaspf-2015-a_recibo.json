@@ -1,0 +1,46 @@
+{
+ "capa": "miteco-agua-masas-aguaspf-2015-a",
+ "titulo": "Masas de agua superficial (2015)",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:masas_aguaspf_2015_a",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 1141,
+ "bytes": 4460782,
+ "bbox": [
+  -9.3235,
+  35.2751,
+  4.3498,
+  43.8093
+ ],
+ "simplificado": 0.01,
+ "coleccion": "agua:masas_aguaspf_2015_a",
+ "estado": "ok",
+ "popupTitulo": "tituloFijo",
+ "campos": {
+  "cod_masa": "cod_masa",
+  "tipo_cod": "tipo_cod",
+  "tipo_nom": "tipo_nom",
+  "nom_masa": "nom_masa",
+  "categoria": "categoria",
+  "naturalidad": "naturalidad",
+  "dh_cod": "dh_cod",
+  "dh_nom": "dh_nom"
+ },
+ "etiquetas": {
+  "cod_masa": "Código de masa",
+  "tipo_cod": "Tipo cod",
+  "tipo_nom": "Tipo nom",
+  "nom_masa": "Masa de agua",
+  "categoria": "Categoría",
+  "naturalidad": "Naturalidad",
+  "dh_cod": "Dh cod",
+  "dh_nom": "Dh nom"
+ },
+ "sha256": "862af8054f37c5e6d4d1af54e00cb976953ea20981f47d86744b81aa77c644ce",
+ "huella_de": "miteco-agua-masas-aguaspf-2015-a.geojson",
+ "sellado": "2026-12-03T18:42:15+00:00"
+}

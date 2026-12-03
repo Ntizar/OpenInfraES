@@ -1,0 +1,46 @@
+{
+ "capa": "miteco-agua-zonprot-moluscos-2015",
+ "titulo": "Zonas protegidas de moluscos (2015)",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:zonprot_moluscos_2015",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 218,
+ "bytes": 1533352,
+ "bbox": [
+  -9.3321,
+  35.9087,
+  4.3283,
+  43.8123
+ ],
+ "simplificado": 0.001,
+ "coleccion": "agua:zonprot_moluscos_2015",
+ "estado": "ok",
+ "popupTitulo": "tituloFijo",
+ "campos": {
+  "cod_tema": "cod_tema",
+  "tipo_zona": "tipo_zona",
+  "tamanio": "tamanio",
+  "nom_schtema": "nom_schtema",
+  "nom_zona": "nom_zona",
+  "dt_design": "dt_design",
+  "nom_legalb": "nom_legalb",
+  "link_legalb": "link_legalb"
+ },
+ "etiquetas": {
+  "cod_tema": "Cod tema",
+  "tipo_zona": "Tipo de zona",
+  "tamanio": "Tamanio",
+  "nom_schtema": "Nom schtema",
+  "nom_zona": "Nom zona",
+  "dt_design": "Dt design",
+  "nom_legalb": "Nom legalb",
+  "link_legalb": "Link legalb"
+ },
+ "sha256": "934bd818281ff0494b55cf20a62b4389182a77d46ec762ba0d5f86b5fe941650",
+ "huella_de": "miteco-agua-zonprot-moluscos-2015.geojson",
+ "sellado": "2026-12-03T18:42:15+00:00"
+}

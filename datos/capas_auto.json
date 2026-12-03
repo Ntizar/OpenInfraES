@@ -1,1 +1,22 @@
-[]
+[
+ {
+  "id": "miteco-agua-zonsen-captacion-inter-2019",
+  "grupo": "Calidad del agua",
+  "label": "Captación de zonas sensibles (2019)",
+  "tipo": "poligono",
+  "color": "#14b8a6",
+  "fichero": "datos/miteco-agua-zonsen-captacion-inter-2019.geojson",
+  "popupTitulo": "tituloFijo",
+  "tituloFijo": "Captación de zonas sensibles (2019)",
+  "campos": {
+   "cod_czsen": "cod_czsen",
+   "cod_zsen": "cod_zsen"
+  },
+  "etiquetas": {
+   "cod_czsen": "Cod czsen",
+   "cod_zsen": "Cod zsen"
+  },
+  "zoomMin": 7,
+  "on": false
+ }
+]

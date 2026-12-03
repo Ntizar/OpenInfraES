@@ -1,0 +1,46 @@
+{
+ "capa": "miteco-agua-estado-quim-masas-aguasub-2021",
+ "titulo": "Estado químico de masas subterráneas (2021)",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:estado_quim_masas_aguasub_2021",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 762,
+ "bytes": 4919814,
+ "bbox": [
+  -18.16,
+  27.6387,
+  4.3078,
+  43.7903
+ ],
+ "simplificado": 0.005,
+ "coleccion": "agua:estado_quim_masas_aguasub_2021",
+ "estado": "ok",
+ "popupTitulo": "tituloFijo",
+ "campos": {
+  "cod_masa": "cod_masa",
+  "anio_valcu": "anio_valcu",
+  "estado_cu2015": "estado_cu2015",
+  "fecha_buestcu": "fecha_buestcu",
+  "anio_valqu": "anio_valqu",
+  "estado_qu2015": "estado_qu2015",
+  "fecha_buestqu": "fecha_buestqu",
+  "nom_masa": "nom_masa"
+ },
+ "etiquetas": {
+  "cod_masa": "Código de masa",
+  "anio_valcu": "Anio valcu",
+  "estado_cu2015": "Estado cu2015",
+  "fecha_buestcu": "Fecha buestcu",
+  "anio_valqu": "Anio valqu",
+  "estado_qu2015": "Estado qu2015",
+  "fecha_buestqu": "Fecha buestqu",
+  "nom_masa": "Masa de agua"
+ },
+ "sha256": "d1ee9b0b068039c3ac14a74362969a643d6f99ed04a8d38635acf2ea34272380",
+ "huella_de": "miteco-agua-estado-quim-masas-aguasub-2021.geojson",
+ "sellado": "2026-12-03T18:42:15+00:00"
+}

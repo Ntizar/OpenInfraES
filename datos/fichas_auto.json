@@ -1,1 +1,16 @@
-{}
+{
+ "miteco-agua-zonsen-captacion-inter-2019": {
+  "capa": "miteco-agua-zonsen-captacion-inter-2019",
+  "titulo": "Captación de zonas sensibles (2019)",
+  "fuente": "MITECO · GeoServidor OGC API",
+  "editor": "Ministerio para la Transición Ecológica y el Reto Demográfico",
+  "organismo": "MITECO",
+  "licencia": "Reutilización Ley 37/2007 con atribución",
+  "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+  "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:zonsen_captacion_inter_2019",
+  "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+  "origen": "api",
+  "fecha": "2026-12-03",
+  "nota": "Colección agua:zonsen_captacion_inter_2019 del GeoServidor del MITECO. 201 objetos."
+ }
+}

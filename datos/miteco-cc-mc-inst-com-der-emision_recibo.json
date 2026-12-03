@@ -1,0 +1,46 @@
+{
+ "capa": "miteco-cc-mc-inst-com-der-emision",
+ "titulo": "Instalaciones sujetas a comercio de derechos de emisión",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/cambioclimatico:mc_inst_com_der_emision",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 1438,
+ "bytes": 1364816,
+ "bbox": [
+  -17.9177,
+  27.8015,
+  4.2629,
+  43.6844
+ ],
+ "simplificado": 0.0,
+ "coleccion": "cambioclimatico:mc_inst_com_der_emision",
+ "estado": "ok",
+ "popupTitulo": "nombre_instalacion",
+ "campos": {
+  "nombre_instalacion": "nombre_instalacion",
+  "codigo_postal": "codigo_postal",
+  "provincia": "provincia",
+  "longitud": "longitud",
+  "renade": "renade",
+  "id_instalacion": "id_instalacion",
+  "direccion": "direccion",
+  "localidad": "localidad"
+ },
+ "etiquetas": {
+  "nombre_instalacion": "Nombre instalacion",
+  "codigo_postal": "Codigo postal",
+  "provincia": "Provincia",
+  "longitud": "Longitud",
+  "renade": "Renade",
+  "id_instalacion": "Id instalacion",
+  "direccion": "Direccion",
+  "localidad": "Localidad"
+ },
+ "sha256": "97183a0805ddbe31873d3461a8962a6123bdbb42345bbe0c7b7aac4deba6f10e",
+ "huella_de": "miteco-cc-mc-inst-com-der-emision.geojson",
+ "sellado": "2026-12-03T18:42:15+00:00"
+}

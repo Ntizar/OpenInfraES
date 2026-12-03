@@ -1,0 +1,46 @@
+{
+ "capa": "miteco-agua-excepcion-masas-aguaspf-a-oma",
+ "titulo": "Excepciones OMA de masas superficiales",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:excepcion_masas_aguaspf_a_oma",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 1141,
+ "bytes": 5221606,
+ "bbox": [
+  -9.3235,
+  35.2751,
+  4.3498,
+  43.8093
+ ],
+ "simplificado": 0.01,
+ "coleccion": "agua:excepcion_masas_aguaspf_a_oma",
+ "estado": "ok",
+ "popupTitulo": "tituloFijo",
+ "campos": {
+  "cod_masa": "cod_masa",
+  "tipo_cod": "tipo_cod",
+  "tipo_nom": "tipo_nom",
+  "nom_masa": "nom_masa",
+  "categoria": "categoria",
+  "naturalidad": "naturalidad",
+  "dh_cod": "dh_cod",
+  "dh_nom": "dh_nom"
+ },
+ "etiquetas": {
+  "cod_masa": "Código de masa",
+  "tipo_cod": "Tipo cod",
+  "tipo_nom": "Tipo nom",
+  "nom_masa": "Masa de agua",
+  "categoria": "Categoría",
+  "naturalidad": "Naturalidad",
+  "dh_cod": "Dh cod",
+  "dh_nom": "Dh nom"
+ },
+ "sha256": "1d6e1658dd2d9d9a7fe8f7561f2a7e70b2cff685a7c07970d91a47a3342361c0",
+ "huella_de": "miteco-agua-excepcion-masas-aguaspf-a-oma.geojson",
+ "sellado": "2026-12-03T18:42:15+00:00"
+}

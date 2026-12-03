@@ -1,0 +1,46 @@
+{
+ "capa": "miteco-agua-zonprot-potables-2015-l",
+ "titulo": "Zonas protegidas de aguas potables (2015)",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:zonprot_potables_2015_l",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-03",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 975,
+ "bytes": 922173,
+ "bbox": [
+  -9.245,
+  36.1993,
+  3.045,
+  43.7026
+ ],
+ "simplificado": 0.01,
+ "coleccion": "agua:zonprot_potables_2015_l",
+ "estado": "ok",
+ "popupTitulo": "tituloFijo",
+ "campos": {
+  "cod_tema": "cod_tema",
+  "tipo_zona": "tipo_zona",
+  "tamanio": "tamanio",
+  "nom_schtema": "nom_schtema",
+  "nom_zona": "nom_zona",
+  "nom_zona_inter": "nom_zona_inter",
+  "dt_design": "dt_design",
+  "nom_lebalb": "nom_lebalb"
+ },
+ "etiquetas": {
+  "cod_tema": "Cod tema",
+  "tipo_zona": "Tipo de zona",
+  "tamanio": "Tamanio",
+  "nom_schtema": "Nom schtema",
+  "nom_zona": "Nom zona",
+  "nom_zona_inter": "Nom zona inter",
+  "dt_design": "Dt design",
+  "nom_lebalb": "Nom lebalb"
+ },
+ "sha256": "d30c4786cc1cd5e43e9ef479971d03c202d18886d91f190362cc99da5290dbd5",
+ "huella_de": "miteco-agua-zonprot-potables-2015-l.geojson",
+ "sellado": "2026-12-03T18:42:15+00:00"
+}

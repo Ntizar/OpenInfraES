@@ -1,8 +1,8 @@
 {
  "fecha": "2026-12-03",
- "total_capas": 245,
- "total_familias": 18,
- "capas_en_familia": 64,
+ "total_capas": 270,
+ "total_familias": 26,
+ "capas_en_familia": 90,
  "duplicados_exactos": [],
  "familias": [
   {
@@ -309,6 +309,206 @@
    ]
   },
   {
+   "id": "f020",
+   "entidad": "Masas de agua superficial (2015)",
+   "capas": [
+    {
+     "id": "miteco-agua-masas-aguaspf-a",
+     "label": "Masas de agua superficial (DMA 2005)",
+     "grupo": "Agua",
+     "tipo": "poligono",
+     "n": 1236,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:masas_aguaspf_a"
+    },
+    {
+     "id": "miteco-agua-masas-aguaspf-2015-a",
+     "label": "Masas de agua superficial (2015)",
+     "grupo": "Agua",
+     "tipo": "poligono",
+     "n": 1141,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:masas_aguaspf_2015_a"
+    },
+    {
+     "id": "miteco-agua-excepcion-masas-aguaspf-a-oma",
+     "label": "Excepciones OMA de masas superficiales",
+     "grupo": "Agua",
+     "tipo": "poligono",
+     "n": 1141,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:excepcion_masas_aguaspf_a_oma"
+    },
+    {
+     "id": "miteco-agua-excepcion-masas-aguasub",
+     "label": "Excepciones OMA de masas subterráneas",
+     "grupo": "Agua",
+     "tipo": "poligono",
+     "n": 716,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:excepcion_masas_aguasub"
+    }
+   ]
+  },
+  {
+   "id": "f021",
+   "entidad": "Áreas de riesgo potencial significativo de inundación (ARPSI)",
+   "capas": [
+    {
+     "id": "miteco-agua-zi-arpsi",
+     "label": "Áreas de riesgo potencial significativo de inundación (ARPSI)",
+     "grupo": "Riesgo de inundación",
+     "tipo": "linea",
+     "n": 3094,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:Zi_arpsi"
+    },
+    {
+     "id": "tipol_id",
+     "label": "Áreas de riesgo potencial significativo de inundación (ARPSI)",
+     "grupo": "Riesgo de inundación",
+     "tipo": "linea",
+     "n": null,
+     "fuente": "sin recibo",
+     "fecha": "",
+     "licencia": "",
+     "url": ""
+    },
+    {
+     "id": "categ_id",
+     "label": "Áreas de riesgo potencial significativo de inundación (ARPSI)",
+     "grupo": "Riesgo de inundación",
+     "tipo": "linea",
+     "n": null,
+     "fuente": "sin recibo",
+     "fecha": "",
+     "licencia": "",
+     "url": ""
+    },
+    {
+     "id": "ntz_id",
+     "label": "Áreas de riesgo potencial significativo de inundación (ARPSI)",
+     "grupo": "Riesgo de inundación",
+     "tipo": "linea",
+     "n": null,
+     "fuente": "sin recibo",
+     "fecha": "",
+     "licencia": "",
+     "url": ""
+    }
+   ]
+  },
+  {
+   "id": "f024",
+   "entidad": "Fitobentos en ríos (2022)",
+   "capas": [
+    {
+     "id": "miteco-agua-iasup-fitobentos-2022",
+     "label": "Fitobentos en ríos (2022)",
+     "grupo": "Calidad del agua",
+     "tipo": "punto",
+     "n": 1997,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_fitobentos_2022"
+    },
+    {
+     "id": "local_id",
+     "label": "Fitobentos en ríos (2022)",
+     "grupo": "Calidad del agua",
+     "tipo": "punto",
+     "n": null,
+     "fuente": "sin recibo",
+     "fecha": "",
+     "licencia": "",
+     "url": ""
+    },
+    {
+     "id": "version_id",
+     "label": "Fitobentos en ríos (2022)",
+     "grupo": "Calidad del agua",
+     "tipo": "punto",
+     "n": null,
+     "fuente": "sin recibo",
+     "fecha": "",
+     "licencia": "",
+     "url": ""
+    },
+    {
+     "id": "thematic_id",
+     "label": "Fitobentos en ríos (2022)",
+     "grupo": "Calidad del agua",
+     "tipo": "punto",
+     "n": null,
+     "fuente": "sin recibo",
+     "fecha": "",
+     "licencia": "",
+     "url": ""
+    }
+   ]
+  },
+  {
+   "id": "f025",
+   "entidad": "Estado global de masas subterráneas (2027)",
+   "capas": [
+    {
+     "id": "miteco-agua-estado-masas-aguasub-2027",
+     "label": "Estado cuantitativo masas de agua subterránea",
+     "grupo": "Agua",
+     "tipo": "poligono",
+     "n": 804,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:estado_masas_aguasub_2027"
+    },
+    {
+     "id": "miteco-agua-estado-masas-aguasub-2027-global",
+     "label": "Estado global de masas subterráneas (2027)",
+     "grupo": "Agua",
+     "tipo": "poligono",
+     "n": 804,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:estado_masas_aguasub_2027_global"
+    },
+    {
+     "id": "miteco-agua-estado-cuant-masas-aguasub-2021",
+     "label": "Estado cuantitativo de masas subterráneas (2021)",
+     "grupo": "Agua",
+     "tipo": "poligono",
+     "n": 762,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:estado_cuant_masas_aguasub_2021"
+    },
+    {
+     "id": "miteco-agua-estado-quim-masas-aguasub-2021",
+     "label": "Estado químico de masas subterráneas (2021)",
+     "grupo": "Agua",
+     "tipo": "poligono",
+     "n": 762,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:estado_quim_masas_aguasub_2021"
+    }
+   ]
+  },
+  {
    "id": "f012",
    "entidad": "Líneas ferroviarias Ln",
    "capas": [
@@ -422,6 +622,84 @@
      "fecha": "2026-12-03",
      "licencia": "Reutilización Ley 37/2007 con atribución",
      "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:redcontrol_no3_aguasup_2023"
+    }
+   ]
+  },
+  {
+   "id": "f019",
+   "entidad": "Grado trófico de aguas lénticas (2021)",
+   "capas": [
+    {
+     "id": "miteco-agua-iasup-grado-trofico-2021",
+     "label": "Grado trófico de aguas lénticas (2021)",
+     "grupo": "Calidad del agua",
+     "tipo": "punto",
+     "n": 549,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_grado_trofico_2021"
+    },
+    {
+     "id": "miteco-agua-iasup-grado-trofico-2022",
+     "label": "Grado trófico de aguas lénticas (2022)",
+     "grupo": "Calidad del agua",
+     "tipo": "punto",
+     "n": 547,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_grado_trofico_2022"
+    },
+    {
+     "id": "miteco-agua-iasup-grado-trofico-2020",
+     "label": "Grado trófico de aguas lénticas (2020)",
+     "grupo": "Calidad del agua",
+     "tipo": "punto",
+     "n": 533,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_grado_trofico_2020"
+    }
+   ]
+  },
+  {
+   "id": "f026",
+   "entidad": "Fósforo total en lagos (2021)",
+   "capas": [
+    {
+     "id": "miteco-agua-iasup-fosforo-total-2021",
+     "label": "Fósforo total en lagos (2021)",
+     "grupo": "Calidad del agua",
+     "tipo": "punto",
+     "n": 142,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_fosforo_total_2021"
+    },
+    {
+     "id": "miteco-agua-iasup-fosforo-total-2022",
+     "label": "Fósforo total en lagos (2022)",
+     "grupo": "Calidad del agua",
+     "tipo": "punto",
+     "n": 133,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_fosforo_total_2022"
+    },
+    {
+     "id": "miteco-agua-iasup-fosforo-total-2020",
+     "label": "Fósforo total en lagos (2020)",
+     "grupo": "Calidad del agua",
+     "tipo": "punto",
+     "n": 132,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_fosforo_total_2020"
     }
    ]
   },
@@ -814,6 +1092,62 @@
      "fecha": "",
      "licencia": "",
      "url": ""
+    }
+   ]
+  },
+  {
+   "id": "f022",
+   "entidad": "Contenido de amonio en ríos (2024)",
+   "capas": [
+    {
+     "id": "miteco-agua-iasup-amonio-2024",
+     "label": "Contenido de amonio en ríos (2024)",
+     "grupo": "Calidad del agua",
+     "tipo": "punto",
+     "n": 3047,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_amonio_2024"
+    },
+    {
+     "id": "miteco-agua-iasup-fosfatos-2024",
+     "label": "Contenido de fosfatos en ríos (2024)",
+     "grupo": "Calidad del agua",
+     "tipo": "punto",
+     "n": 3047,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_fosfatos_2024"
+    }
+   ]
+  },
+  {
+   "id": "f023",
+   "entidad": "Detección de plaguicidas en las aguas subterráneas (2022)",
+   "capas": [
+    {
+     "id": "miteco-agua-iasup-plaguicidas-2022",
+     "label": "Detección de plaguicidas en las aguas superficiales (2022)",
+     "grupo": "Calidad del agua",
+     "tipo": "punto",
+     "n": 2994,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_plaguicidas_2022"
+    },
+    {
+     "id": "miteco-agua-iasub-plaguicidas-2022",
+     "label": "Detección de plaguicidas en las aguas subterráneas (2022)",
+     "grupo": "Calidad del agua",
+     "tipo": "punto",
+     "n": 1644,
+     "fuente": "MITECO · GeoServidor OGC API",
+     "fecha": "2026-12-03",
+     "licencia": "Reutilización Ley 37/2007 con atribución",
+     "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasub_plaguicidas_2022"
     }
    ]
   }
