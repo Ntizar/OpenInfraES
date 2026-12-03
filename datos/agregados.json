@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-03T05:23:32Z",
+ "generado": "2026-12-03T05:38:19Z",
  "nota": "Agregados calculados de los GeoJSON de datos/. No se edita a mano.",
  "agua": {
   "capacidad_hm3": 56486,
@@ -16,8 +16,8 @@
   "fuente": "EMSC-CSEM (seismicportal.eu)"
  },
  "trafico": {
-  "incidencias": 766,
-  "activas": 766,
+  "incidencias": 782,
+  "activas": 782,
   "fuente": "DGT · NAP de Tráfico (DATEX II)"
  },
  "trenes": {
@@ -51,7 +51,7 @@
    "provincia": "Teruel",
    "temperatura": -1.4
   },
-  "actualizado": "2026-12-03T06:15",
+  "actualizado": "2026-12-03T06:30",
   "provincias": 52,
   "fuente": "Open-Meteo",
   "nota": "Modelo interpolado, no estación oficial. Los avisos oficiales son la capa aemet-zonas."
@@ -64,5 +64,5 @@
   "agregado_plantas_tecnologia.csv": "a93f148e9c115591fc770e26a6e37ce0cca1126ce9e7ce316928e319bc666382"
  },
  "huellas_bytes": 4874,
- "sellado": "2026-12-03T05:23:33+00:00"
+ "sellado": "2026-12-03T05:38:20+00:00"
 }
