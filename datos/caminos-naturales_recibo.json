@@ -1,0 +1,22 @@
+{
+ "capa": "caminos-naturales",
+ "titulo": "Caminos Naturales (MITECO)",
+ "fuente": "MITECO",
+ "editor": "MITECO · OGC API Features (GeoServer)",
+ "producto": "Conjunto de datos de alto valor (HVD) publicado como coleccion OGC API Features",
+ "coleccion": "desarrollorural:ccnn_etapas",
+ "url": "https://wmts.mapama.gob.es/sig-api/ogc/features/v1/collections/desarrollorural%3Accnn_etapas",
+ "licencia": "Reutilización Ley 37/2007 con atribución (© MITECO)",
+ "crs": "EPSG:4326 (CRS84)",
+ "features": 733,
+ "descartados_sin_geometria": 0,
+ "numberMatched": 733,
+ "bytes": 1147403,
+ "kb": 1126.2,
+ "descargado": "2026-12-03T13:16:10",
+ "metodo": "OGC API Features: wmts.mapama.gob.es/sig-api/ogc/features/v1/collections/desarrollorural:ccnn_etapas/items, lotes de 500",
+ "simplificado_m": 22,
+ "sha256": "59820993a22352af680a1851af835dbf6454495db6b02274fffaba1563c4eab4",
+ "huella_de": "caminos-naturales.geojson",
+ "sellado": "2026-12-03T13:21:02+00:00"
+}

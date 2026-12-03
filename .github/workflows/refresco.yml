@@ -16,6 +16,7 @@ on:
     - cron: "7 * * * *"         # cada hora a los :07 UTC (antes */30: 48 commits/dia
                                  #  y choques con el cron horario de la VM)
     - cron: "23 5 3 * *"        # día 3 de cada mes: renta municipal del INE (dato anual)
+    - cron: "13 4 5 * *"        # día 5 de cada mes: caminos naturales y DOP/IGP (MITECO)
   workflow_dispatch:            # y a mano desde la pestaña Actions
   push:
     branches: [main]
@@ -198,3 +199,47 @@ jobs:
             git commit -m "datos: frecuencias de metro del CRTM ($(date -u +%Y-%m-%d))"
             git pull --rebase --autostash origin main && git push origin main
           fi
+
+  # Caminos Naturales y denominaciones de origen / IGP (MITECO). Inventarios de planificación:
+  # no cambian cada semana y la descarga de las zonas DOP pesa 114 MB en origen. Una vez al mes
+  # sobra. El TTL de las tres capas es anual; si un mes falla, el dato sigue declarado y fechado.
+  miteco-rural:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '13 4 5 * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Caminos Naturales y DOP/IGP (OGC API del MITECO)
+        run: python3 scripts/miteco_ogc.py caminos-naturales caminos-naturales-poi denominaciones-origen
+
+      - name: Huellas
+        run: python3 scripts/huellas.py --sellar
+
+      - name: Validador (aviso, no congela el dato)
+        continue-on-error: true
+        run: python3 scripts/validar.py
+
+      - name: Guardar si cambió
+        run: |
+          git config user.name  "OpenInfraES bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A datos/
+          if git diff --cached --quiet; then
+            echo "sin cambios"
+            exit 0
+          fi
+          git commit -m "datos: caminos naturales y DOP/IGP (MITECO) $(date -u +%Y-%m-%d)"
+          ok=0
+          for i in 1 2 3; do
+            git pull --rebase --autostash -X theirs origin main || { git rebase --abort || true; }
+            if git push origin HEAD:main; then ok=1; break; fi
+            echo "push rechazado (intento $i/3)"
+            sleep $((i*5))
+            git fetch -q origin
+          done
+          [ "$ok" -eq 1 ] || { echo "::error title=Publicacion::no se pudo empujar tras 3 intentos"; exit 1; }

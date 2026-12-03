@@ -983,13 +983,13 @@
    "licencia": "abierta con atribución",
    "actualizado": "2026-11-26",
    "descargado": "2026-12-03",
-   "features": 113,
+   "features": 115,
    "url": "https://www.seismicportal.eu/fdsnws/event/1/query",
    "metodo": "FDSN query con bbox de Espana",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 37179
+   "bytes": 37804
   },
   "paradas-autobus": {
    "capa": "paradas-autobus",
@@ -1048,7 +1048,7 @@
    "fuente": "NASA FIRMS",
    "editor": "NASA LANCE / EOSDIS",
    "licencia": "Datos abiertos NASA (FIRMS/LANCE) · atribución «NASA FIRMS»",
-   "actualizado": "2026-12-03T11:42:26Z",
+   "actualizado": "2026-12-03T12:42:27Z",
    "descargado": "2026-12-03",
    "features": 29,
    "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/",
@@ -1065,7 +1065,7 @@
    "fuente": "MITECO",
    "editor": "MITECO · Índice Nacional de Calidad del Aire",
    "licencia": "Reutilización libre con atribución (© MITECO)",
-   "actualizado": "2026-12-03T10:00:00",
+   "actualizado": "2026-12-03T11:00:00",
    "descargado": "2026-12-03",
    "features": 541,
    "url": "https://ica.miteco.es/datos/ica-ultima-hora.csv",
@@ -1074,7 +1074,7 @@
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "Fichero descargado del organismo",
-   "bytes": 172158
+   "bytes": 172300
   },
   "peajes": {
    "capa": "peajes",
@@ -1221,6 +1221,54 @@
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
    "bytes": 6215578
+  },
+  "caminos-naturales": {
+   "capa": "caminos-naturales",
+   "titulo": "Caminos Naturales (MITECO)",
+   "fuente": "MITECO",
+   "editor": "MITECO · OGC API Features (GeoServer)",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": "2026-12-03",
+   "features": 733,
+   "url": "https://wmts.mapama.gob.es/sig-api/ogc/features/v1/collections/desarrollorural%3Accnn_etapas",
+   "metodo": "OGC API Features, coleccion desarrollorural:ccnn_etapas, simplificado a ~22 m",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 1147403
+  },
+  "caminos-naturales-poi": {
+   "capa": "caminos-naturales-poi",
+   "titulo": "Caminos Naturales · puntos de interés (MITECO)",
+   "fuente": "MITECO",
+   "editor": "MITECO · OGC API Features (GeoServer)",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": "2026-12-03",
+   "features": 4792,
+   "url": "https://wmts.mapama.gob.es/sig-api/ogc/features/v1/collections/desarrollorural%3Accnn_ptosinteres",
+   "metodo": "OGC API Features, coleccion desarrollorural:ccnn_ptosinteres",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 944165
+  },
+  "denominaciones-origen": {
+   "capa": "denominaciones-origen",
+   "titulo": "Denominaciones de origen e IGP (MITECO)",
+   "fuente": "MITECO",
+   "editor": "MITECO · OGC API Features (GeoServer)",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": "2026-12-03",
+   "features": 301,
+   "url": "https://wmts.mapama.gob.es/sig-api/ogc/features/v1/collections/alimentacion%3ACDZ_CalidadDiferenciada",
+   "metodo": "OGC API Features, coleccion alimentacion:CDZ_CalidadDiferenciada, simplificado a ~220 m",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 3863278
   },
   "espacios-protegidos": {
    "capa": "espacios-protegidos",
@@ -1484,15 +1532,15 @@
    "fuente": "Operadores (Renfe)",
    "editor": "GTFS-Realtime",
    "licencia": "condiciones del editor",
-   "actualizado": "2026-12-03T11:42:26",
-   "descargado": "2026-12-03T11:42:28",
-   "features": 388,
+   "actualizado": "2026-12-03T12:42:27",
+   "descargado": "2026-12-03T12:42:28",
+   "features": 440,
    "url": "https://gtfsrt.renfe.com/vehicle_positions.pb",
    "metodo": "protobuf GTFS-RT, refresco continuo",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 110793
+   "bytes": 125827
   },
   "aemet-zonas": {
    "capa": "aemet-zonas",
@@ -1532,15 +1580,15 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-03T13:15",
-   "descargado": "2026-12-03T12:29:53Z",
+   "actualizado": "2026-12-03T13:30",
+   "descargado": "2026-12-03T12:42:29Z",
    "features": 52,
    "url": "https://open-meteo.com/",
    "metodo": "modelo ICON/GFS por provincia sobre el shape de nuts3_es.geojson (consulta en el centroide, pintado en el poligono), paso 15 min",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Interpolación IDW sobre Open-Meteo",
-   "bytes": 48765
+   "bytes": 48763
   },
   "clima-viento": {
    "capa": "clima-viento",
@@ -1548,15 +1596,15 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-03T13:15",
-   "descargado": "2026-12-03T12:29:53Z",
+   "actualizado": "2026-12-03T13:30",
+   "descargado": "2026-12-03T12:42:29Z",
    "features": 52,
    "url": "https://open-meteo.com/",
    "metodo": "interpolacion IDW vectorial sobre rejilla propia, barbas de 2 vertices; rejilla aparte para Canarias",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes",
-   "bytes": 54070
+   "bytes": 54018
   },
   "alojamiento-ign": {
    "capa": "alojamiento-ign",
@@ -1887,8 +1935,8 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-03T13:15",
-   "descargado": "2026-12-03T12:29:53Z",
+   "actualizado": "2026-12-03T13:30",
+   "descargado": "2026-12-03T12:42:29Z",
    "features": 52,
    "fecha_dato": null,
    "url": "https://open-meteo.com/",
@@ -1903,8 +1951,8 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-03T13:15",
-   "descargado": "2026-12-03T12:29:53Z",
+   "actualizado": "2026-12-03T13:30",
+   "descargado": "2026-12-03T12:42:29Z",
    "features": 52,
    "fecha_dato": null,
    "url": "https://open-meteo.com/",
@@ -2407,5 +2455,5 @@
    "kb": 7
   }
  },
- "total_capas": 140
+ "total_capas": 143
 }

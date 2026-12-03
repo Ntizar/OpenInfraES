@@ -23,6 +23,9 @@ import urllib.parse
 import urllib.request
 
 BASE = "https://gis.miteco.gob.es/geoserver/ogc/features/v1"
+# El catálogo de desarrollo rural y alimentación vive en el otro GeoServidor del ministerio
+# (sig-api). Mismo protocolo OGC API, distinto host: se declara por capa, no se mezcla.
+BASE_MAPAMA = "https://wmts.mapama.gob.es/sig-api/ogc/features/v1"
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATOS = os.path.join(RAIZ, "datos")
 UA = {"User-Agent": "OpenInfraES/1.0 (datos abiertos MITECO; contacto en el repo)"}
@@ -77,6 +80,42 @@ CAPAS = {
         "campos": {"tm": "municipio", "provincia": "provincia", "referencia": "referencia",
                    "tipo_linea": "tipo_linea", "sit_admin": "situacion", "estado": "estado"},
     },
+    # --- Caminos Naturales (MITECO · desarrollo rural) --------------------------------
+    # 733 etapas de senderos señalizados y 4.792 puntos de interés. No existía en el
+    # visor: las Vías Verdes son otro programa (ferrocarriles reconvertidos) y no cubren
+    # esta red. Se simplifica a ~22 m: son trazados de montaña, el detalle fino no se pinta.
+    "caminos-naturales": {
+        "base": BASE_MAPAMA,
+        "coleccion": "desarrollorural:ccnn_etapas",
+        "titulo": "Caminos Naturales (MITECO)",
+        "lote": 500,
+        "simplificar": 0.0002,
+        "campos": {"nom_camino": "nombre", "nom_etapa": "etapa", "tipologia": "tipologia",
+                   "longitud": "longitud_km", "ccaa": "ccaa", "provincia": "provincia"},
+        "escala": {"longitud_km": 0.001},
+    },
+    "caminos-naturales-poi": {
+        "base": BASE_MAPAMA,
+        "coleccion": "desarrollorural:ccnn_ptosinteres",
+        "titulo": "Caminos Naturales · puntos de interés (MITECO)",
+        "lote": 5000,
+        "campos": {"nombre": "nombre", "tipologia": "tipologia",
+                   "camino_natural": "camino_natural"},
+    },
+    # --- Calidad diferenciada (DOP/IGP) ------------------------------------------------
+    # 301 zonas de producción declaradas (vinos, quesos, aceites...). La geometría viene
+    # con detalle catastral y pesa 114 MB: a 220 m se queda en lo que se ve a escala
+    # provincial. El tipo y la familia van como atributos para poder filtrar.
+    "denominaciones-origen": {
+        "base": BASE_MAPAMA,
+        "coleccion": "alimentacion:CDZ_CalidadDiferenciada",
+        "titulo": "Denominaciones de origen e IGP (MITECO)",
+        "lote": 50,
+        "simplificar": 0.002,
+        "campos": {"cal_ds_nombre": "nombre", "tpr_ds_descripcion": "tipo",
+                   "fam_ds_nombre": "familia", "zon_ds_nombre": "zona",
+                   "cal_ds_codigo": "codigo"},
+    },
 }
 
 VACIOS = ("", "None", "none", "null", "NULL", "-")
@@ -112,6 +151,9 @@ def _dp(puntos, tol):
     """
     if len(puntos) < 3:
         return puntos
+    # Las lineas del MITECO vienen en 3D (lon, lat, cota). El visor pinta en 2D: se recorta
+    # antes de medir, o Douglas-Peucker revienta al desempaquetar tres valores en dos.
+    puntos = [(p[0], p[1]) for p in puntos]
     def d_seg(p, a, b):
         (x, y), (x1, y1), (x2, y2) = p, a, b
         dx, dy = x2 - x1, y2 - y1
@@ -189,7 +231,9 @@ def redondea(g, dec=5):
 
 def descargar(clave, cfg):
     col = cfg["coleccion"]
-    base_url = "%s/collections/%s/items?f=json" % (BASE, urllib.parse.quote(col))
+    base = cfg.get("base", BASE)
+    lote = cfg.get("lote", LOTE)
+    base_url = "%s/collections/%s/items?f=json" % (base, urllib.parse.quote(col))
     print("== %s  (%s)" % (clave, col))
     # GeoServer pagina con `startIndex`, no con `offset` (medido: con offset repetia la misma
     # pagina y la descarga cuadruplicaba los objetos). Primero se pregunta cuantos hay.
@@ -197,39 +241,46 @@ def descargar(clave, cfg):
     total = sonda.get("numberMatched")
     if not total:
         raise SystemExit("   la coleccion no declara numberMatched: no se descarga a ciegas")
-    feats = []
+    salida = []
+    descartados = 0
     vistos = 0
     while vistos < total:
-        pagina = pedir(base_url + "&limit=%d&startIndex=%d" % (min(5000, total - vistos), vistos))
-        lote = pagina.get("features") or []
-        if not lote:
+        pagina = pedir(base_url + "&limit=%d&startIndex=%d" % (min(lote, total - vistos), vistos))
+        lote_feats = pagina.get("features") or []
+        if not lote_feats:
             break
-        feats.extend(lote)
-        vistos += len(lote)
-    print("   fuente dice %d · descargados %d" % (total, len(feats)))
-    if len(feats) != total:
-        raise SystemExit("   DESCUADRE: %d de %d (no se escribe el recibo)" % (len(feats), total))
-
-    salida = []
-    for f in feats:
-        p = f.get("properties") or {}
-        nuevo = {}
-        for origen, destino in cfg["campos"].items():
-            v = limpia(p.get(origen))
-            if v is not None:
-                nuevo[destino] = v
-        g = f.get("geometry")
-        if not g:
-            continue
-        # CRS84: [lon, lat]. Se comprueba en vez de suponerlo; si viene al reves, se endereza.
-        if g.get("type") == "Point":
-            x, y = g["coordinates"][0], g["coordinates"][1]
-            if abs(x) > 20 and abs(y) < 20:
-                g["coordinates"] = [y, x]
-        if cfg.get("simplificar"):
-            g = simplifica_geometria(g, cfg["simplificar"])
-        g = redondea(g)
-        salida.append({"type": "Feature", "geometry": g, "properties": nuevo})
+        for f in lote_feats:
+            p = f.get("properties") or {}
+            nuevo = {}
+            for origen, destino in cfg["campos"].items():
+                v = limpia(p.get(origen))
+                if v is not None:
+                    nuevo[destino] = v
+            for campo, factor in cfg.get("escala", {}).items():
+                if campo in nuevo:
+                    try:
+                        nuevo[campo] = round(float(nuevo[campo]) * factor, 2)
+                    except (TypeError, ValueError):
+                        pasado = nuevo.pop(campo, None)
+                        print("      aviso: %s no es numero (%r), se descarta" % (campo, pasado))
+            g = f.get("geometry")
+            if not g:
+                descartados += 1
+                continue
+            # CRS84: [lon, lat]. Se comprueba en vez de suponerlo; si viene al reves, se endereza.
+            if g.get("type") == "Point":
+                x, y = g["coordinates"][0], g["coordinates"][1]
+                if abs(x) > 20 and abs(y) < 20:
+                    g["coordinates"] = [y, x]
+            if cfg.get("simplificar"):
+                g = simplifica_geometria(g, cfg["simplificar"])
+            g = redondea(g)
+            salida.append({"type": "Feature", "geometry": g, "properties": nuevo})
+        vistos += len(lote_feats)
+        print("   %d/%d" % (vistos, total), flush=True)
+    print("   fuente dice %d · descargados %d · guardados %d" % (total, vistos, len(salida)))
+    if vistos != total:
+        raise SystemExit("   DESCUADRE: %d de %d (no se escribe el recibo)" % (vistos, total))
 
     ruta = os.path.join(DATOS, clave + ".geojson")
     with open(ruta, "w", encoding="utf-8") as fh:
@@ -243,17 +294,17 @@ def descargar(clave, cfg):
         "editor": "MITECO · OGC API Features (GeoServer)",
         "producto": "Conjunto de datos de alto valor (HVD) publicado como coleccion OGC API Features",
         "coleccion": col,
-        "url": "%s/collections/%s" % (BASE, urllib.parse.quote(col)),
+        "url": "%s/collections/%s" % (base, urllib.parse.quote(col)),
         "licencia": "Reutilización Ley 37/2007 con atribución (© MITECO)",
         "crs": "EPSG:4326 (CRS84)",
         "features": len(salida),
-        "descartados_sin_geometria": len(feats) - len(salida),
+        "descartados_sin_geometria": descartados,
         "numberMatched": total,
         "bytes": os.path.getsize(ruta),
         "kb": round(kb, 1),
         "descargado": time.strftime("%Y-%m-%dT%H:%M:%S"),
         "metodo": ("OGC API Features: %s/collections/%s/items, lotes de %d"
-                   % (BASE.replace("https://", ""), col, LOTE)),
+                   % (base.replace("https://", ""), col, lote)),
     }
     if cfg.get("simplificar"):
         recibo["simplificado_m"] = int(cfg["simplificar"] * 111000)
