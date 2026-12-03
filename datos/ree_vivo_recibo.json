@@ -2,14 +2,14 @@
  "fuente": "REE · ESIOS",
  "url": "https://api.esios.ree.es/indicators",
  "fecha": "2026-12-03",
- "descargado": "2026-12-03T13:22:19",
+ "descargado": "2026-12-03T13:27:10",
  "indicadores_ok": 27,
  "indicadores_probados": 27,
  "series": {
   "demanda": {
    "id": 2037,
    "puntos": 72,
-   "ultimo": 38977.0,
+   "ultimo": 38976.0,
    "hora": "14:10"
   },
   "demanda_gen": {
@@ -39,7 +39,7 @@
   "ciclo": {
    "id": 2041,
    "puntos": 72,
-   "ultimo": 12261.0,
+   "ultimo": 12260.0,
    "hora": "14:10"
   },
   "hidro": {

@@ -1,6 +1,6 @@
 {
  "paso": 0.05,
- "generado": "2026-12-03T13:22:39Z",
+ "generado": "2026-12-03T13:27:42Z",
  "capas": {
   "residuos": {
    "total": 14,
@@ -43,19 +43,24 @@
    "bytes": 391
   },
   "dgt-paneles": {
-   "total": 854,
-   "celdas": 513,
-   "bytes": 7730
+   "total": 860,
+   "celdas": 512,
+   "bytes": 7715
   },
   "dgt-incidencias": {
    "total": 1483,
-   "celdas": 988,
-   "bytes": 14830
+   "celdas": 986,
+   "bytes": 14803
   },
   "sismos": {
    "total": 115,
    "celdas": 97,
    "bytes": 1511
+  },
+  "caminos-naturales-poi": {
+   "total": 4792,
+   "celdas": 1790,
+   "bytes": 26870
   },
   "sanidad-ign": {
    "total": 3531,
