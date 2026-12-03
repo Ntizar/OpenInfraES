@@ -3,12 +3,12 @@
  "dataset": "Incidencias DGT DATEX2 v3.7",
  "url": "https://nap.dgt.es/datex2/v3/dgt/SituationPublication/datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 1102,
- "activas": 1102,
+ "features": 1096,
+ "activas": 1096,
  "por_tipo": {
-  "roadOrCarriagewayOrLaneManagement": 587,
-  "otra": 371,
-  "abnormalTraffic": 57,
+  "roadOrCarriagewayOrLaneManagement": 575,
+  "otra": 386,
+  "abnormalTraffic": 48,
   "speedManagement": 29,
   "obstruction": 29,
   "poorEnvironment": 17,
@@ -16,9 +16,9 @@
   "generalInstructionToRoadUsers": 5,
   "vehicleObstruction": 1
  },
- "descargado": "2026-12-03T18:29:28",
- "sha256": "33e14720f25a3389714a49e37900dc3838775e4a1db85fefb70ef53462ec07bf",
- "bytes": 467148,
+ "descargado": "2026-12-03T18:38:22",
+ "sha256": "4a1a8d661a541c072e92946fb44d0187e0e0b54cd868bbe976e0ae2b402ae5cb",
+ "bytes": 463391,
  "huella_de": "dgt_incidencias.geojson",
- "sellado": "2026-12-03T18:29:33+00:00"
+ "sellado": "2026-12-03T18:38:28+00:00"
 }

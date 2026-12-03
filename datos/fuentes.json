@@ -1486,13 +1486,13 @@
    "licencia": "reutilización con atribución",
    "actualizado": null,
    "descargado": "2026-12-03",
-   "features": 718,
+   "features": 722,
    "url": "https://nap.dgt.es",
    "metodo": "DATEX II v3 (XML) del NAP de Tráfico · Paneles DGT DATEX2 v3.7",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 154645
+   "bytes": 155212
   },
   "dgt-incidencias": {
    "capa": "dgt-incidencias",
@@ -1502,13 +1502,13 @@
    "licencia": "reutilización con atribución",
    "actualizado": null,
    "descargado": "2026-12-03",
-   "features": 1102,
+   "features": 1096,
    "url": "https://nap.dgt.es",
    "metodo": "DATEX II v3 (XML) del NAP de Tráfico · Incidencias DGT DATEX2 v3.7",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 467148
+   "bytes": 463391
   },
   "dgt-electrolineras": {
    "capa": "dgt-electrolineras",
@@ -1549,7 +1549,7 @@
    "editor": "AEMET · Meteoalerta",
    "licencia": "© AEMET, citar como autora",
    "actualizado": "20261203",
-   "descargado": "2026-12-03T18:29:27",
+   "descargado": "2026-12-03T18:38:21",
    "features": 36,
    "url": "https://www.aemet.es/es/eltiempo/prediccion/avisos",
    "metodo": "tar.gz de GeoJSON de la pagina de avisos (sin clave)",
@@ -1580,15 +1580,15 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-03T19:15",
-   "descargado": "2026-12-03T18:29:32Z",
+   "actualizado": "2026-12-03T19:30",
+   "descargado": "2026-12-03T18:38:27Z",
    "features": 52,
    "url": "https://open-meteo.com/",
    "metodo": "modelo ICON/GFS por provincia sobre el shape de nuts3_es.geojson (consulta en el centroide, pintado en el poligono), paso 15 min",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Interpolación IDW sobre Open-Meteo",
-   "bytes": 48737
+   "bytes": 48744
   },
   "clima-viento": {
    "capa": "clima-viento",
@@ -1596,15 +1596,15 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-03T19:15",
-   "descargado": "2026-12-03T18:29:32Z",
+   "actualizado": "2026-12-03T19:30",
+   "descargado": "2026-12-03T18:38:27Z",
    "features": 52,
    "url": "https://open-meteo.com/",
    "metodo": "interpolacion IDW vectorial sobre rejilla propia, barbas de 2 vertices; rejilla aparte para Canarias",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes",
-   "bytes": 53971
+   "bytes": 53960
   },
   "alojamiento-ign": {
    "capa": "alojamiento-ign",
@@ -1935,8 +1935,8 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-03T19:15",
-   "descargado": "2026-12-03T18:29:32Z",
+   "actualizado": "2026-12-03T19:30",
+   "descargado": "2026-12-03T18:38:27Z",
    "features": 52,
    "fecha_dato": null,
    "url": "https://open-meteo.com/",
@@ -1951,8 +1951,8 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-03T19:15",
-   "descargado": "2026-12-03T18:29:32Z",
+   "actualizado": "2026-12-03T19:30",
+   "descargado": "2026-12-03T18:38:27Z",
    "features": 52,
    "fecha_dato": null,
    "url": "https://open-meteo.com/",
@@ -2097,6 +2097,38 @@
    "origen_detalle": "Servicio web del organismo",
    "bytes": 861524
   },
+  "miteco-agua-afloramientos": {
+   "capa": "miteco-agua-afloramientos",
+   "titulo": "Afloramientos Permeables",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 1663,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:afloramientos",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo"
+  },
+  "miteco-agua-aguasbanio24": {
+   "capa": "miteco-agua-aguasbanio24",
+   "titulo": "Censo de zonas de aguas de baño 2024",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 2310,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:AguasBanio24",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo"
+  },
   "miteco-agua-aprov-hidro-central": {
    "capa": "miteco-agua-aprov-hidro-central",
    "titulo": "Central",
@@ -2216,6 +2248,22 @@
    "origen_detalle": "Servicio web del organismo",
    "bytes": 4229350
   },
+  "miteco-agua-estado-masas-aguasub-2027-global": {
+   "capa": "miteco-agua-estado-masas-aguasub-2027-global",
+   "titulo": "Estado global de masas subterráneas (2027)",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 804,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:estado_masas_aguasub_2027_global",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo"
+  },
   "miteco-agua-esttrofico-no3-aguasup-2023": {
    "capa": "miteco-agua-esttrofico-no3-aguasup-2023",
    "titulo": "Estado trófico de aguas superficiales para el período 2020-2023",
@@ -2318,6 +2366,70 @@
    "origen_detalle": "Servicio web del organismo",
    "bytes": 241375
   },
+  "miteco-agua-iasub-plaguicidas-2022": {
+   "capa": "miteco-agua-iasub-plaguicidas-2022",
+   "titulo": "Detección de plaguicidas en las aguas subterráneas (2022)",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 1644,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasub_plaguicidas_2022",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo"
+  },
+  "miteco-agua-iasup-amonio-2024": {
+   "capa": "miteco-agua-iasup-amonio-2024",
+   "titulo": "Contenido de amonio en ríos (2024)",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 3047,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_amonio_2024",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo"
+  },
+  "miteco-agua-iasup-fitobentos-2022": {
+   "capa": "miteco-agua-iasup-fitobentos-2022",
+   "titulo": "Fitobentos en ríos (2022)",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 1997,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_fitobentos_2022",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo"
+  },
+  "miteco-agua-iasup-fosfatos-2024": {
+   "capa": "miteco-agua-iasup-fosfatos-2024",
+   "titulo": "Contenido de fosfatos en ríos (2024)",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 3047,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_fosfatos_2024",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo"
+  },
   "miteco-agua-iasup-fosforo-total-2024": {
    "capa": "miteco-agua-iasup-fosforo-total-2024",
    "titulo": "Contenido de fósforo total en lagos (2024)",
@@ -2351,6 +2463,38 @@
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
    "bytes": 145884
+  },
+  "miteco-agua-iasup-macroinvertebrados-2022": {
+   "capa": "miteco-agua-iasup-macroinvertebrados-2022",
+   "titulo": "Macroinvertebrados bentónicos en ríos (2022)",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 1960,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_macroinvertebrados_2022",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo"
+  },
+  "miteco-agua-iasup-plaguicidas-2022": {
+   "capa": "miteco-agua-iasup-plaguicidas-2022",
+   "titulo": "Detección de plaguicidas en las aguas superficiales (2022)",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 2994,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_plaguicidas_2022",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo"
   },
   "miteco-agua-manantiales": {
    "capa": "miteco-agua-manantiales",
@@ -2555,6 +2699,22 @@
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
    "bytes": 89431
+  },
+  "miteco-agua-zi-arpsi": {
+   "capa": "miteco-agua-zi-arpsi",
+   "titulo": "Áreas de riesgo potencial significativo de inundación (ARPSI)",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 3094,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:Zi_arpsi",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo"
   },
   "miteco-agua-zi-constescalapeces": {
    "capa": "miteco-agua-zi-constescalapeces",
@@ -4053,5 +4213,5 @@
    "kb": 7
   }
  },
- "total_capas": 237
+ "total_capas": 247
 }
