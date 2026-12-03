@@ -4,33 +4,33 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 1056,
+ "features": 1049,
  "paneles_localizados": 2539,
- "descargado": "2026-12-03T07:27:51",
+ "descargado": "2026-12-03T08:28:00",
  "mensajes_top": [
   {
    "texto": "PRECAUCION BANCOS DE NIEBLA",
-   "paneles": 202
+   "paneles": 217
   },
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
-   "paneles": 76
+   "paneles": 79
   },
   {
    "texto": "@H @F",
-   "paneles": 72
+   "paneles": 75
   },
   {
    "texto": "CON NIEBLA MODERE VELOCIDAD",
-   "paneles": 65
+   "paneles": 63
+  },
+  {
+   "texto": "CONTROL MOVIL DE VELOCIDAD",
+   "paneles": 42
   },
   {
    "texto": "SOL BAJO MODERE VELOCIDAD",
    "paneles": 35
-  },
-  {
-   "texto": "CONTROL MOVIL DE VELOCIDAD",
-   "paneles": 31
   },
   {
    "texto": "CONTROLES MOVILES DE VELOCIDAD",
@@ -41,16 +41,16 @@
    "paneles": 9
   },
   {
-   "texto": "MODERE VELOCIDAD · MODERE VELOCITAT",
-   "paneles": 9
+   "texto": "CARRIL IZQUIERDO BUS-VAO · CARRIL ESQUERRE BUS-VAO",
+   "paneles": 7
   },
   {
    "texto": "MODERE VELOCIDAD",
    "paneles": 7
   }
  ],
- "sha256": "83aba022aea0998d052b51d972bd6516d4a2308f80e6d3e0cf99d157923a3930",
- "bytes": 225447,
+ "sha256": "49a57ab1831afc106e4497b957c00cc67ad224dafff95835ecf08b86e3db02c4",
+ "bytes": 223451,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-03T07:29:26+00:00"
+ "sellado": "2026-12-03T08:28:05+00:00"
 }
