@@ -1,6 +1,6 @@
 {
  "paso": 0.05,
- "generado": "2026-12-03T18:23:44Z",
+ "generado": "2026-12-03T18:29:33Z",
  "capas": {
   "residuos": {
    "total": 14,
@@ -43,14 +43,14 @@
    "bytes": 391
   },
   "dgt-paneles": {
-   "total": 714,
-   "celdas": 425,
-   "bytes": 6417
+   "total": 718,
+   "celdas": 428,
+   "bytes": 6464
   },
   "dgt-incidencias": {
-   "total": 1096,
-   "celdas": 714,
-   "bytes": 10723
+   "total": 1102,
+   "celdas": 726,
+   "bytes": 10892
   },
   "sismos": {
    "total": 116,
@@ -61,6 +61,106 @@
    "total": 3531,
    "celdas": 2171,
    "bytes": 32517
+  },
+  "miteco-aemet-estaciones-auto": {
+   "total": 852,
+   "celdas": 818,
+   "bytes": 12237
+  },
+  "miteco-agua-zi-presasdemolidas": {
+   "total": 1050,
+   "celdas": 607,
+   "bytes": 9125
+  },
+  "miteco-agua-aprov-hidro-toma": {
+   "total": 995,
+   "celdas": 729,
+   "bytes": 10907
+  },
+  "miteco-agua-manantiales": {
+   "total": 908,
+   "celdas": 636,
+   "bytes": 9537
+  },
+  "miteco-agua-aprov-hidro-central": {
+   "total": 876,
+   "celdas": 691,
+   "bytes": 10349
+  },
+  "miteco-agua-aprov-hidro-restitucion": {
+   "total": 801,
+   "celdas": 632,
+   "bytes": 9496
+  },
+  "miteco-agua-zi-constescalapeces": {
+   "total": 522,
+   "celdas": 345,
+   "bytes": 5209
+  },
+  "miteco-agua-uudd-urbana-2027-p": {
+   "total": 414,
+   "celdas": 370,
+   "bytes": 5638
+  },
+  "miteco-agua-pertigas-erhin": {
+   "total": 282,
+   "celdas": 220,
+   "bytes": 3294
+  },
+  "miteco-agua-iasup-fosforo-total-2024": {
+   "total": 153,
+   "celdas": 130,
+   "bytes": 2017
+  },
+  "miteco-agua-rns-decl-manantial": {
+   "total": 22,
+   "celdas": 22,
+   "bytes": 406
+  },
+  "miteco-costas-estaciones-seguimiento": {
+   "total": 1475,
+   "celdas": 600,
+   "bytes": 8893
+  },
+  "miteco-ea-re-inst-gst-industrias-extr": {
+   "total": 1261,
+   "celdas": 643,
+   "bytes": 9651
+  },
+  "miteco-ea-re-poblacion-aislada": {
+   "total": 1003,
+   "celdas": 748,
+   "bytes": 11279
+  },
+  "miteco-ea-ca-red-estaciones": {
+   "total": 783,
+   "celdas": 544,
+   "bytes": 8186
+  },
+  "miteco-ea-ei-gp-combustion": {
+   "total": 758,
+   "celdas": 166,
+   "bytes": 2554
+  },
+  "miteco-ea-re-vertedero": {
+   "total": 259,
+   "celdas": 225,
+   "bytes": 3443
+  },
+  "miteco-ea-ei-incineracion": {
+   "total": 68,
+   "celdas": 61,
+   "bytes": 955
+  },
+  "miteco-ea-ca-red-seguimiento-cont-atm": {
+   "total": 46,
+   "celdas": 45,
+   "bytes": 752
+  },
+  "miteco-reto-proyectossingulares": {
+   "total": 494,
+   "celdas": 456,
+   "bytes": 6882
   }
  }
 }
