@@ -1,91 +1,76 @@
 {
  "paso": 0.05,
- "generado": "2026-12-03T18:42:58Z",
+ "generado": "2026-12-03T19:18:06Z",
  "capas": {
-  "gtfsrt": {
-   "total": 432,
-   "celdas": 211,
-   "bytes": 3167
+  "residuos": {
+   "total": 14,
+   "celdas": 11,
+   "bytes": 211
   },
-  "calidad-aire-vivo": {
-   "total": 539,
-   "celdas": 416,
-   "bytes": 6259
+  "petrolifero": {
+   "total": 133,
+   "celdas": 99,
+   "bytes": 1539
   },
-  "incendios-activos": {
-   "total": 32,
-   "celdas": 32,
-   "bytes": 532
+  "embalses": {
+   "total": 402,
+   "celdas": 390,
+   "bytes": 5857
+  },
+  "vivienda-turistica": {
+   "total": 8111,
+   "celdas": 7034,
+   "bytes": 104674
+  },
+  "tejido-productivo": {
+   "total": 4143,
+   "celdas": 3766,
+   "bytes": 56026
+  },
+  "vertidos": {
+   "total": 2453,
+   "celdas": 2210,
+   "bytes": 32903
+  },
+  "trafico-estaciones": {
+   "total": 1074,
+   "celdas": 538,
+   "bytes": 7772
+  },
+  "sct-camaras": {
+   "total": 38,
+   "celdas": 24,
+   "bytes": 391
+  },
+  "dgt-paneles": {
+   "total": 714,
+   "celdas": 435,
+   "bytes": 6570
+  },
+  "dgt-incidencias": {
+   "total": 962,
+   "celdas": 634,
+   "bytes": 9539
   },
   "sismos": {
    "total": 116,
    "celdas": 98,
    "bytes": 1525
   },
-  "miteco-agua-iasup-amonio-2024": {
-   "total": 3047,
-   "celdas": 2717,
-   "bytes": 40583
+  "sanidad-ign": {
+   "total": 3531,
+   "celdas": 2171,
+   "bytes": 32517
   },
-  "miteco-agua-iasup-fosfatos-2024": {
-   "total": 3047,
-   "celdas": 2717,
-   "bytes": 40585
+  "miteco-cc-mc-inst-com-der-emision": {
+   "total": 1438,
+   "celdas": 799,
+   "bytes": 11919
   },
-  "miteco-agua-iasup-plaguicidas-2022": {
-   "total": 2994,
-   "celdas": 2718,
-   "bytes": 40572
-  },
-  "miteco-agua-aguasbanio24": {
-   "total": 2310,
-   "celdas": 974,
-   "bytes": 14558
-  },
-  "miteco-agua-iasup-fitobentos-2022": {
-   "total": 1997,
-   "celdas": 1812,
-   "bytes": 27054
-  },
-  "miteco-agua-iasup-macroinvertebrados-2022": {
-   "total": 1960,
-   "celdas": 1805,
-   "bytes": 26971
-  },
-  "miteco-agua-iasub-plaguicidas-2022": {
-   "total": 1644,
-   "celdas": 1350,
-   "bytes": 20121
-  },
-  "miteco-agua-iasup-fosforo-total-2020": {
-   "total": 132,
-   "celdas": 110,
-   "bytes": 1734
-  },
-  "miteco-agua-iasup-fosforo-total-2021": {
-   "total": 142,
-   "celdas": 126,
-   "bytes": 1960
-  },
-  "miteco-agua-iasup-fosforo-total-2022": {
-   "total": 133,
-   "celdas": 117,
-   "bytes": 1834
-  },
-  "miteco-agua-iasup-grado-trofico-2021": {
-   "total": 549,
-   "celdas": 525,
-   "bytes": 7911
-  },
-  "miteco-agua-iasup-grado-trofico-2022": {
-   "total": 547,
-   "celdas": 520,
-   "bytes": 7836
-  },
-  "miteco-agua-iasup-macroinvertebrados-2023": {
-   "total": 1464,
-   "celdas": 1360,
-   "bytes": 20352
+  "miteco-agua-iasub-plaguicidas-2021": {
+   "total": 1310,
+   "celdas": 1127,
+   "bytes": 16851
   }
  }
 }
