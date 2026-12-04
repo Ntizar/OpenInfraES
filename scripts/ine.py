@@ -173,6 +173,10 @@ def paro_ccaa():
     """
     from normaliza import CCAA, EXTRA_CCAA
     idx = {normaliza(nom): cod for cod, (nom, _) in CCAA.items()}
+    # El INE llama a Valencia de tres formas según la tabla; en la EPA escribe «Comunitat
+    # Valenciana» y sin alias la comunidad se quedaba fuera (18 de 19 con paro).
+    for alias in ("comunitat valenciana", "comunidad valenciana"):
+        idx.setdefault(alias, "17")
     salida = {}
     for reg in descarga(14506):
         nom = reg.get("Nombre") or ""
@@ -393,6 +397,14 @@ def main():
                      ["bajo", "medio-bajo", "medio-alto", "alto"], "comunidades")
     else:
         print("  IPV: sin datos")
+    ipc = (ind.get("ipc-ccaa") or {}).get("valores") or {}
+    if ipc:
+        print("  IPC: %d comunidades, dato de %s" % (len(ipc), ind["ipc-ccaa"]["periodo"]))
+        aplica_campo("nuts2_es.geojson", ipc, "ipc_var",
+                     ["#eff6ff", "#93c5fd", "#3b82f6", "#1e3a8a"],
+                     ["bajo", "medio-bajo", "medio-alto", "alto"], "comunidades")
+    else:
+        print("  IPC: sin datos")
 
     # cortes de los tramos, para que la leyenda del visor muestre RANGOS y no solo etiquetas
     cortes = {}
@@ -402,7 +414,8 @@ def main():
             continue
         d = json.load(open(ruta, encoding="utf-8"))
         for campo, nombre in (("poblacion", "poblacion"), ("densidad", "densidad"),
-                              ("paro_pct", "paro"), ("pib_pc", "pib_pc"), ("ipv_var", "ipv_var")):
+                              ("paro_pct", "paro"), ("pib_pc", "pib_pc"), ("ipv_var", "ipv_var"),
+                              ("ipc_var", "ipc_var")):
             vals = sorted(f["properties"][campo] for f in d["features"]
                           if f["properties"].get(campo) is not None)
             if len(vals) > 3:
@@ -427,6 +440,9 @@ def main():
             "ipv": {"fuente": "INE · IPV (tabla 79540)",
                     "periodo": (ind.get("ipv-ccaa") or {}).get("periodo"),
                     "campos": ["ipv_var"] if ipv else []},
+            "ipc": {"fuente": "INE · IPC (tabla 24078)",
+                    "periodo": (ind.get("ipc-ccaa") or {}).get("periodo"),
+                    "campos": ["ipc_var"] if ipc else []},
             "como_citar": "INE · Contabilidad Regional de España e IPV · API Tempus3 · CC BY 4.0",
         },
     }

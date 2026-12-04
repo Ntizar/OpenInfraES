@@ -43,10 +43,11 @@ import subprocess
 import sys
 import time
 import unicodedata
+import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-VERSION = "1.4.0"
+VERSION = "1.5.0"
 SERVIDOR = "mcp-openinfra"
 PROTOCOLOS = {"2024-11-05", "2025-03-26", "2025-06-18"}
 
@@ -3430,6 +3431,9 @@ def t_ine_lista(args: dict) -> dict:
                          f"({_periodo(x['periodo'])})" for x in filas)
              + "\n\nPor comunidad: " + "; ".join(f"{f['id']} ({f['territorios']} territorios)"
                                                  for f in fams)
+             + (f"\n\nAdemás hay {len((_ine_descubiertas() or {}).get('series') or [])} series del "
+                f"barrido completo del INE (166 operaciones): búscalas con es.ine.buscar."
+                if _ine_descubiertas() else "")
              + "\n\nPide una con es.ine.indicador (nacional) o es.ine.territorio (por comunidad).")
     return responder("es.ine.lista", texto,
                      {"nacional": filas, "territorial": fams, "generado": d.get("generado")},
@@ -3440,6 +3444,193 @@ def t_ine_lista(args: dict) -> dict:
                          "titulo": "Indicadores del INE disponibles",
                          "fecha_dato": (d.get("generado") or "")[:10],
                          "url": "https://servicios.ine.es/wstempus/js/ES/",
+                         "enlace": "https://www.ine.es/",
+                         "licencia": "CC BY 4.0",
+                         "licencia_url": "https://www.ine.es/aviso_legal/index.htm",
+                     }])
+
+
+_INE_DESC = {"mtime": None, "datos": None}
+
+
+def _ine_descubiertas() -> dict | None:
+    """El barrido completo del INE (datos/ine/descubiertas.json), cacheado por mtime."""
+    ruta = str(DATOS / "ine" / "descubiertas.json")
+    if not os.path.exists(ruta):
+        return None
+    mt = os.path.getmtime(ruta)
+    if _INE_DESC["mtime"] != mt:
+        try:
+            with open(ruta, encoding="utf-8") as f:
+                _INE_DESC["datos"] = json.load(f)
+            _INE_DESC["mtime"] = mt
+        except Exception:  # noqa: BLE001
+            return _INE_DESC["datos"]
+    return _INE_DESC["datos"]
+
+
+def _sin_acentos(s: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFD", str(s or ""))
+                   if unicodedata.category(c) != "Mn").lower()
+
+
+def t_ine_buscar(args: dict) -> dict:
+    """Busca en TODO el INE: la serie cuya operación o nombre case con lo que se pide."""
+    t0 = time.time()
+    texto = (args.get("texto") or "").strip()
+    if len(texto) < 3:
+        return error("es.ine.buscar", "hace falta un texto de al menos 3 letras",
+                     "Ejemplo: {\"texto\": \"hipotecas\"} o {\"texto\": \"ocupación hotelera\"}.")
+    limite = max(3, min(int(args.get("limite") or 12), 40))
+    filtro_per = _sin_acentos(args.get("periodicidad") or "")
+    filtro_op = _sin_acentos(args.get("operacion") or "")
+    tokens = [t for t in re.split(r"[\s,]+", _sin_acentos(texto)) if len(t) >= 2]
+
+    d = _ine_datos() or {}
+    desc = _ine_descubiertas() or {}
+
+    def casa(nombre, exacto):
+        """Exacto primero; si no hay nada, por raíz («salarios» -> «salarial», 5 letras)."""
+        if exacto:
+            return all(t in nombre for t in tokens)
+        # por raíz, pero solo al principio de palabra: «salarios» -> «Salarial» sí, «asalariados» no
+        return all(t in nombre or (len(t) >= 5 and re.search(r"\b" + re.escape(t[:5]), nombre))
+                   for t in tokens)
+
+    filas = []
+    for exacto in (True, False):
+        filas = []
+        for clave, ind in (d.get("indicadores") or {}).items():
+            if not casa(_sin_acentos(ind.get("titulo") + " " + ind.get("operacion", "")), exacto):
+                continue
+            u = ind.get("ultimo") or {}
+            filas.append({"origen": "curado", "id": clave, "titulo": ind["titulo"],
+                          "operacion": ind.get("operacion"), "serie": ind.get("serie"),
+                          "unidad": ind.get("unidad"), "periodicidad": ind.get("periodicidad"),
+                          "periodo": u.get("p"), "valor": u.get("v"), "tabla": ind.get("tabla")})
+        for s in (desc.get("series") or []):
+            nombre = _sin_acentos(" ".join(str(s.get(k) or "") for k in
+                                           ("nombre", "operacion", "tabla_nombre")))
+            if not casa(nombre, exacto):
+                continue
+            if filtro_per and filtro_per not in _sin_acentos(s.get("periodicidad")):
+                continue
+            if filtro_op and filtro_op not in _sin_acentos(s.get("operacion")):
+                continue
+            u = s.get("ultimo") or {}
+            filas.append({"origen": "barrido", "id": s["serie"], "titulo": s.get("nombre"),
+                          "operacion": s.get("operacion"), "serie": s["serie"],
+                          "unidad": s.get("unidad"), "periodicidad": s.get("periodicidad"),
+                          "periodo": u.get("p"), "valor": u.get("v"), "tabla": s.get("tabla")})
+        if filas:
+            break
+
+    # «Total Nacional» manda; una serie municipal (código de 5 cifras) no es el total de nada; una
+    # ponderación no es un precio; y el concepto en el nombre de la OPERACIÓN es buena señal.
+    def _peso(x):
+        n = _sin_acentos(x["titulo"] or "")
+        op = _sin_acentos(x.get("operacion") or "")
+        p = 0
+        if "total nacional" in n:
+            p += 30
+        elif n.startswith("nacional"):
+            p += 10
+        if re.search(r"\b\d{4,5}\s*-", n):
+            p -= 60
+        if "ponderacion" in n or "peso relativo" in n:
+            p -= 45
+        p += 8 * sum(1 for t in tokens if t in op)
+        p -= max(0, len(n.split()) - 7) * 4
+        return (-p + len(n.split()), 0 if x["origen"] == "curado" else 1)
+
+    filas.sort(key=_peso)
+    if not filas:
+        hay = len((desc.get("series") or []))
+        return error("es.ine.buscar", f"nada del INE casa con «{texto}»",
+                     f"Hay {hay} series barridas de {desc.get('operaciones', 0)} operaciones. "
+                     "Prueba con otra palabra (el nombre de la operación, no el concepto).")
+
+    vistos, ops = set(), []
+    for x in filas[:limite]:
+        if x["operacion"] and x["operacion"] not in vistos:
+            vistos.add(x["operacion"])
+            ops.append(x["operacion"])
+    texto_out = (f"{len(filas)} series del INE casan con «{texto}»"
+                 + (f" (se enseñan {min(limite, len(filas))})" if len(filas) > limite else "")
+                 + ":\n"
+                 + "\n".join(f"  {x['serie']:14s} {str(x['titulo'])[:96]}\n"
+                             f"  {'':14s} {_cifra(x.get('valor'), x.get('unidad'))} "
+                             f"({_periodo(x.get('periodo'))}) · {x.get('operacion')}"
+                             for x in filas[:limite])
+                 + "\n\nPara el histórico de una: es.ine.serie con su código.")
+    vivos = []
+    for op in ops:
+        ej = next(x for x in filas if x.get("operacion") == op)
+        vivos.append(_procedencia_ine(
+            {"operacion": op, "tabla": ej.get("tabla"),
+             "url": (f"https://www.ine.es/jaxiT3/Tabla.htm?t={ej['tabla']}"
+                     if ej.get("tabla") else "https://www.ine.es/"),
+             "ultimo": {"p": ej.get("periodo")}},
+            ej.get("titulo"), ej.get("periodo")))
+    return responder("es.ine.buscar", texto_out,
+                     {"texto": texto, "total": len(filas), "series": filas[:limite]},
+                     [], t0=t0, vivos=vivos)
+
+
+def t_ine_serie(args: dict) -> dict:
+    """La historia completa de una serie del INE por su código (DATOS_SERIE en vivo)."""
+    t0 = time.time()
+    cod = (args.get("serie") or "").strip().upper()
+    if not cod:
+        return error("es.ine.serie", "falta el código de serie",
+                     "El código sale de es.ine.buscar, p. ej. ETDP1826 o EPA387800.")
+    puntos = max(2, min(int(args.get("puntos") or 12), 120))
+    try:
+        with urllib.request.urlopen(urllib.request.Request(
+                f"https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/{cod}?nult={puntos}",
+                headers={"User-Agent": "Mozilla/5.0 (compatible; OpenInfraES/1.0)",
+                         "Accept": "application/json"}), timeout=40) as r:
+            d = json.loads(r.read())
+    except Exception as e:  # noqa: BLE001
+        return error("es.ine.serie", f"el INE no devuelve la serie {cod}",
+                     f"{str(e)[:90]}. Comprueba el código con es.ine.buscar.")
+    datos = [x for x in (d.get("Data") or []) if x.get("Valor") is not None]
+    if not datos:
+        return error("es.ine.serie", f"la serie {cod} no trae datos")
+    factores = {"1E0": 1.0, "1E3": 1e3, "1E6": 1e6, "1E9": 1e9}
+    try:
+        with urllib.request.urlopen(urllib.request.Request(
+                "https://servicios.ine.es/wstempus/js/ES/ESCALAS",
+                headers={"User-Agent": "Mozilla/5.0 (compatible; OpenInfraES/1.0)"}), timeout=30) as r:
+            escalas = {e["Id"]: (e.get("Nombre"), float(str(e.get("Factor", "1E0")).replace(",", ".")))
+                       for e in json.loads(r.read())}
+    except Exception:  # noqa: BLE001
+        escalas = {}
+    esc_nom, factor = escalas.get(d.get("FK_Escala"), ("Unidades", 1.0))
+    filas = []
+    for x in datos:
+        fk, anyo = x.get("FK_Periodo"), x.get("Anyo")
+        p = (str(anyo) if fk == 28 else
+             f"{anyo}T{fk-18}" if fk in (19, 20, 21, 22) else
+             f"{anyo}-{fk:02d}" if isinstance(fk, int) and 1 <= fk <= 12 else f"{anyo}-P{fk}")
+        filas.append({"p": p, "v": round(x["Valor"] * factor, 4)})
+    filas.sort(key=lambda z: z["p"])
+    delta = ""
+    if len(filas) > 1:
+        a, b = filas[-2]["v"], filas[-1]["v"]
+        delta = f" ({b - a:+.2f} sobre el dato anterior)" if a else ""
+    texto = (f"{d.get('Nombre') or cod} — {_cifra(filas[-1]['v'], esc_nom)} "
+             f"({_periodo(filas[-1]['p'])}){delta}\n"
+             + "\n".join(f"  {z['p']:10s} {_cifra(z['v'], esc_nom)}" for z in filas[-12:]))
+    return responder("es.ine.serie", texto,
+                     {"serie": cod, "nombre": d.get("Nombre"), "unidad": esc_nom,
+                      "escala": esc_nom, "datos": filas},
+                     [], t0=t0, vivos=[{
+                         "flujo": "INE · Tempus3", "organismo": "INE",
+                         "producto": "API Tempus3 (serie %s)" % cod,
+                         "titulo": d.get("Nombre") or cod,
+                         "fecha_dato": filas[-1]["p"],
+                         "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/" + cod,
                          "enlace": "https://www.ine.es/",
                          "licencia": "CC BY 4.0",
                          "licencia_url": "https://www.ine.es/aviso_legal/index.htm",
@@ -3508,6 +3699,36 @@ HERRAMIENTAS = [
                        "periodicidad. Úsala cuando no sepas si un indicador está disponible, antes "
                        "de decir que no hay datos. Para pedir uno concreto usa es.ine.indicador.",
         "inputSchema": {"type": "object", "properties": {}, "required": []},
+    },
+
+    {
+        "name": "es.ine.buscar",
+        "ejemplo": {"texto": "hipotecas", "limite": 8},
+        "fn": t_ine_buscar,
+        "description": "BUSCA EN TODO EL CATÁLOGO DEL INE —166 operaciones barridas— por texto: "
+                       "«hipotecas», «ocupación hotelera», «salarios», «alquiler», «defunciones», "
+                       "«coste laboral». Devuelve las series que casan, con su código, último dato, "
+                       "periodo y operación. Es la puerta cuando no sabes si el INE lo publica; el "
+                       "código que devuelve se pasa a es.ine.serie para el histórico.",
+        "inputSchema": {"type": "object", "properties": {
+            "texto": {"type": "string", "description": "Concepto u operación, en castellano"},
+            "limite": {"type": "integer", "description": "Cuántas series devolver (3-40, por defecto 12)"},
+            "periodicidad": {"type": "string", "description": "Filtro: mensual, trimestral, anual"},
+            "operacion": {"type": "string", "description": "Filtro por nombre de operación"},
+        }, "required": ["texto"]},
+    },
+
+    {
+        "name": "es.ine.serie",
+        "ejemplo": {"serie": "ETDP1826", "puntos": 12},
+        "fn": t_ine_serie,
+        "description": "EL HISTÓRICO DE UNA SERIE DEL INE por su código (el que da es.ine.buscar o "
+                       "es.ine.lista), leído en vivo de DATOS_SERIE. Devuelve los últimos puntos en "
+                       "unidad base, con su periodo y la variación sobre el anterior.",
+        "inputSchema": {"type": "object", "properties": {
+            "serie": {"type": "string", "description": "Código de serie del INE, p. ej. ETDP1826"},
+            "puntos": {"type": "integer", "description": "Cuántos puntos devolver (2-120, por defecto 12)"},
+        }, "required": ["serie"]},
     },
 
     {

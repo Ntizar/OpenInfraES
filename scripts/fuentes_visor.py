@@ -206,6 +206,7 @@ ORIGEN = {
     "ine-densidad": ("elaborado", "Elaborado desde tablas del INE"),
     "ine-pib": ("fichero", "Contabilidad Regional del INE cruzada con NUTS de Eurostat"),
     "ine-ipv": ("fichero", "IPV del INE cruzado con NUTS de Eurostat"),
+    "ine-ipc": ("elaborado", "IPC del INE (índice → tasa anual) cruzado con NUTS de Eurostat"),
     "clima-temperatura": ("elaborado", "Interpolación IDW sobre Open-Meteo"),
     "clima-provincias": ("elaborado", "Interpolación IDW sobre Open-Meteo"),
     "trafico-estaciones": ("fichero", "CSV del Cabildo de Tenerife, cruzado por PK"),
@@ -360,6 +361,7 @@ def main():
         "ine-paro": ("Tasa de paro (EPA)", "paro_pct"),
         "ine-pib": ("PIB por habitante", "pib_pc"),
         "ine-ipv": ("Precio de la vivienda (variación anual)", "ipv_var"),
+        "ine-ipc": ("IPC general (variación anual)", "ipc_var"),
     }
     for cid, (titulo, campo) in DEMO.items():
         base = "nuts3_es.geojson" if "provincia" in cid or "densidad" in cid else "nuts2_es.geojson"
@@ -379,14 +381,17 @@ def main():
             "url": {"poblacion": "https://www.ine.es/jaxiT3/Tabla.htm?t=2852",
                     "paro_pct": "https://www.ine.es/jaxiT3/Tabla.htm?t=14506",
                     "pib_pc": "https://www.ine.es/jaxiT3/Tabla.htm?t=80109",
-                    "ipv_var": "https://www.ine.es/jaxiT3/Tabla.htm?t=79540"}.get(campo),
+                    "ipv_var": "https://www.ine.es/jaxiT3/Tabla.htm?t=79540",
+                    "ipc_var": "https://www.ine.es/jaxiT3/Tabla.htm?t=24078"}.get(campo),
             "metodo": {"poblacion": "padrón del INE cruzado por nombre con polígonos NUTS de Eurostat",
                        "densidad": "población / superficie del polígono",
                        "paro_pct": "EPA del INE (tabla 14506) cruzada por nombre con NUTS 2021",
                        "pib_pc": "Contabilidad Regional del INE (tabla 80109) entre el padrón, "
                                  "sobre polígonos NUTS 2021",
                        "ipv_var": "Índice de Precios de la Vivienda del INE (tabla 79540) "
-                                  "sobre polígonos NUTS 2021"}.get(campo, "INE sobre NUTS 2021"),
+                                  "sobre polígonos NUTS 2021",
+                       "ipc_var": "IPC general del INE (tabla 24078), variación anual calculada "
+                                  "contra el mismo mes del año anterior, sobre NUTS 2021"}.get(campo, "INE sobre NUTS 2021"),
         }
 
     # capas que salen de ficheros propios generados con Overpass/REE

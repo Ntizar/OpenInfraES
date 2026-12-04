@@ -1521,6 +1521,7 @@ const RESUMEN_NUM = {
   volumen_aprovechable_m3: ["m³ aprovechables", 0],
   poblacion: ["habitantes", 0], densidad: ["hab/km²", 1], paro_pct: ["% de paro", 1],
   pib_eur: ["€ de PIB", 0], pib_pc: ["€/hab", 0], ipv_var: ["% de variación anual", 1],
+  ipc_var: ["% de variación anual", 1],
   superficie_potencialmente_regable_ha: ["hectáreas potencialmente regables", 0]
 };
 
@@ -1760,6 +1761,9 @@ const CAPAS = [
   { id:"ine-pib", grupo:"Economía", label:"PIB per cápita", tipo:"poligono", on:false,
     color:"#22c55e", fichero:"datos/nuts2_es.geojson", zoomMin:5, opacidad:.62,
     peso:1.1, popupTitulo:"nombre", colorCampo:"color_pib_pc", corteVar:"comunidades_pib_pc" },
+  { id:"ine-ipc", grupo:"Economía", label:"IPC general (var. anual)", tipo:"poligono", on:false,
+    color:"#3b82f6", fichero:"datos/nuts2_es.geojson", zoomMin:5, opacidad:.62,
+    peso:1.1, popupTitulo:"nombre", colorCampo:"color_ipc_var", corteVar:"comunidades_ipc_var" },
   { id:"ine-ipv", grupo:"Vivienda", label:"Precio de la vivienda (var. anual)", tipo:"poligono", on:false,
     color:"#f59e0b", fichero:"datos/nuts2_es.geojson", zoomMin:5, opacidad:.62,
     peso:1.1, popupTitulo:"nombre", colorCampo:"color_ipv_var", corteVar:"comunidades_ipv_var" },
@@ -2507,7 +2511,7 @@ for (const c of CAPAS) {
 
 // Version de los datos: se sube al regenerar los geojson. Sin ella el navegador puede seguir
 // sirviendo de cache un fichero viejo y los cambios no aparecen por mucho que recargues.
-const VER_DATOS = "2026-12-04a";
+const VER_DATOS = "2026-12-04b";
 
 const grupos = {}, capas = {}, conteo = {}, elementos = {}, datos = {}, INDICE = [];
 let INFO_CAPA = null;   // la capa cuyo resumen está abierto en el panel derecho (no se suelta)
@@ -3500,6 +3504,7 @@ function bloqueLeyenda(c) {
                : (c.corteVar || "").indexOf("densidad") !== -1 ? " hab/km²"
                : (c.corteVar || "").indexOf("pib_pc") !== -1 ? " €/hab"
                : (c.corteVar || "").indexOf("ipv") !== -1 ? " %"
+               : (c.corteVar || "").indexOf("ipc") !== -1 ? " %"
                : (c.corteVar || "").indexOf("poblacion") !== -1 ? " hab" : "";
   return "<h5>" + esc(c.label || c.id) + "</h5>" +
     (c.nota ? '<div class="ly-nota">' + esc(c.nota) + "</div>" : "") +
@@ -3683,6 +3688,7 @@ const ETIQUETA = {
   densidad:"Densidad (hab/km²)", paro_pct:"Tasa de paro", superficie_km2:"Superficie (km²)",
   pib_eur:"PIB a precios de mercado (€)", pib_pc:"PIB por habitante (€/hab)",
   ipv_var:"Vivienda · variación anual del precio (%)",
+  ipc_var:"IPC general · variación anual (%)",
   poblacion:"Población", nuts:"Código NUTS", tecnologia_ree:"Tecnología (REE)",
   // aeródromos (OurAirports) y alertas de desastre (GDACS)
   iata:"Código IATA", icao:"Código OACI", elevacion_m:"Altitud (m)",

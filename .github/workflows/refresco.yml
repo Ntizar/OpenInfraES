@@ -102,6 +102,12 @@ jobs:
         continue-on-error: true
         run: python scripts/vuelos_aena.py --si-toca 20
 
+      - name: Catálogo completo del INE (una vez por semana)
+        continue-on-error: true
+        run: python scripts/ine_catalogo.py --si-caduca
+        # Barre las 166 operaciones del INE y guarda la serie «total» de cada tabla principal.
+        # Son ~1.000 peticiones: solo corre si el fichero tiene más de 7 días.
+
       - name: Indicadores del INE (una vez al día)
         # Paro, IPC, PIB, pobreza, vivienda, demografía, turismo y empresas, serie a serie desde la
         # API oficial Tempus3. --si-caduca hace que las 23 ejecuciones horarias restantes salgan

@@ -159,6 +159,20 @@ FAMILIAS = [
         "contiene": ["variacion anual", "general"],
         "excluye": ["nueva", "segunda mano"],
     },
+    {
+        "id": "ipc-ccaa",
+        "titulo": "IPC general · variación anual por comunidad",
+        "tabla": 24078,
+        "unidad": "porcentaje",
+        "periodicidad": "mensual",
+        "operacion": "Índice de Precios de Consumo (IPC)",
+        "contiene": ["indice general"],
+        "excluye": [],
+        # La tabla da el ÍNDICE, no la tasa: la variación anual se calcula aquí, contra el mismo
+        # mes del año anterior (no contra el mes previo, que sería una tasa mensual y no es lo que
+        # se lee en el telediario).
+        "modo": "yoy",
+    },
 ]
 
 
@@ -361,10 +375,19 @@ def construye(limite=None):
             }
             for territorio, codigo in codigos.items():
                 try:
-                    bruto = baja_serie(codigo, n=10)
+                    bruto = baja_serie(codigo, n=14 if familia.get("modo") == "yoy" else 10)
                     meta, puntos = normaliza_serie(bruto, unidades, escalas)
                     if not puntos:
                         continue
+                    if familia.get("modo") == "yoy":
+                        # Índice → tasa anual: hace falta el mismo mes del año anterior.
+                        crudos = puntos
+                        yoy = [{"p": crudos[i]["p"],
+                                "v": round((crudos[i]["v"] / crudos[i - 12]["v"] - 1) * 100, 2)}
+                               for i in range(12, len(crudos)) if crudos[i - 12]["v"]]
+                        if not yoy:
+                            continue
+                        puntos, meta = yoy, dict(meta, unidad="porcentaje")
                     var_pct, var_pp = variacion(puntos, meta.get("unidad") or familia["unidad"])
                     bloque["territorios"][territorio] = {
                         "cod_ine": COD_TERRITORIO.get(territorio),
