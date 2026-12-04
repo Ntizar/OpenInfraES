@@ -102,6 +102,13 @@ jobs:
         continue-on-error: true
         run: python scripts/vuelos_aena.py --si-toca 20
 
+      - name: Indicadores del INE (una vez al día)
+        # Paro, IPC, PIB, pobreza, vivienda, demografía, turismo y empresas, serie a serie desde la
+        # API oficial Tempus3. --si-caduca hace que las 23 ejecuciones horarias restantes salgan
+        # en el acto: el INE publica mensual o trimestral, no cada hora.
+        continue-on-error: true
+        run: python scripts/ine_indicadores.py --si-caduca
+
       - name: Sellar huellas
         # La huella tiene que escribirse DESPUES de generar y ANTES de commitear: es lo que
         # demuestra que el GeoJSON publicado es el que declara su recibo. Si se sella antes de

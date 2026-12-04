@@ -46,7 +46,7 @@ import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
 
-VERSION = "1.3.0"
+VERSION = "1.4.0"
 SERVIDOR = "mcp-openinfra"
 PROTOCOLOS = {"2024-11-05", "2025-03-26", "2025-06-18"}
 
@@ -114,6 +114,8 @@ _FUENTES_SUELTAS = {
                  "5c7f2951962540d69ffe8f640d94c246/data"),
     "ine/municipios": ("INE · padrón municipal (Cifras de población)",
                        "https://www.ine.es/jaxiT3/Tabla.htm?t=2879"),
+    "ine/indicadores": ("INE · API Tempus3 (series oficiales)",
+                        "https://servicios.ine.es/wstempus/js/ES/"),
 }
 
 
@@ -3091,7 +3093,423 @@ def t_ayuda_preguntas(args: dict) -> dict:
     return responder("es.ayuda.preguntas", " ".join(lineas), datos, [], None, t0)
 
 
+# ---------------------------------------------------------------------------
+# INE · indicadores de coyuntura, leídos de la API Tempus3 del propio INE
+# ---------------------------------------------------------------------------
+# Los datos los deja datos/ine/indicadores.json (scripts/ine_indicadores.py). Aquí solo se leen,
+# se formatean y se citan. La fuente no es un agregador: es el INE, serie a serie.
+
+_INE_CACHE = {"mtime": None, "datos": None}
+
+# Qué se entiende por cada palabra suelta que puede escribir quien pregunta.
+_INE_ALIAS = {
+    "paro": "tasa-paro-epa", "desempleo": "tasa-paro-epa", "tasa de paro": "tasa-paro-epa",
+    "parados": "parados-epa", "desempleados": "parados-epa",
+    "ocupados": "ocupados-epa", "empleo": "ocupados-epa", "ocupacion": "ocupados-epa",
+    "activos": "activos-epa", "inactivos": "inactivos-epa",
+    "ipc": "ipc-anual", "inflacion": "ipc-anual", "precios": "ipc-anual",
+    "pib": "pib-anual", "crecimiento": "pib-anual", "economia": "pib-anual",
+    "pobreza": "pobreza", "pobre": "pobreza",
+    "vivienda": "ipv-anual", "alquiler": "ipv-anual", "precio de la vivienda": "ipv-anual",
+    "esperanza de vida": "esperanza-vida", "mortalidad": "esperanza-vida",
+    "turismo": "turistas", "turistas": "turistas",
+    "empresas": "empresas", "tejido empresarial": "empresas",
+}
+
+
+def _ine_datos() -> dict | None:
+    """Carga datos/ine/indicadores.json, releyendo si el fichero cambió en disco."""
+    ruta = DATOS / "ine" / "indicadores.json"
+    try:
+        mt = ruta.stat().st_mtime
+    except OSError:
+        return None
+    if _INE_CACHE["mtime"] != mt:
+        try:
+            with ruta.open(encoding="utf-8") as f:
+                _INE_CACHE["datos"] = json.load(f)
+            _INE_CACHE["mtime"] = mt
+        except (ValueError, OSError):
+            return None
+    return _INE_CACHE["datos"]
+
+
+def _mil(v: float, dec: int = 0) -> str:
+    """Número con separador de miles español: 2591200 → 2.591.200."""
+    if v is None:
+        return "—"
+    txt = f"{v:,.{dec}f}"
+    return txt.replace(",", "\u00a0").replace(".", ",").replace("\u00a0", ".")
+
+
+def _cifra(v: float, unidad: str | None) -> str:
+    """Valor con su unidad en lenguaje llano: 2.591.200 personas → «2,59 millones de personas»."""
+    if v is None:
+        return "—"
+    u = (unidad or "").lower()
+    if "tasa" in u or "porcentaje" in u:
+        return f"{_mil(v, 2)} %"
+    if "índice" in u or "indice" in u:
+        return _mil(v, 2)
+    if "año" in u or "ano" in u:
+        return f"{_mil(v, 2)} años"
+    if "empresa" in u:
+        return f"{_mil(v)} empresas" if abs(v) < 1e6 else f"{_mil(v / 1e6, 2)} millones de empresas"
+    if "euro" in u:
+        if abs(v) >= 1e9:
+            return f"{_mil(v / 1e9, 2)} mil millones de €"
+        if abs(v) >= 1e6:
+            return f"{_mil(v / 1e6, 1)} millones de €"
+        return f"{_mil(v)} €"
+    if "persona" in u:
+        if abs(v) >= 1e6:
+            return f"{_mil(v / 1e6, 2)} millones de personas"
+        return f"{_mil(v)} personas"
+    return f"{_mil(v, 2)} {unidad or ''}".strip()
+
+
+_MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
+          "septiembre", "octubre", "noviembre", "diciembre"]
+
+
+def _periodo(p: str) -> str:
+    """«2026T3» → «3T de 2026»; «2026-10» → «octubre de 2026»; «2025» → «2025»."""
+    p = str(p or "")
+    if "T" in p:
+        anyo, t = p.split("T", 1)
+        return f"{t}T de {anyo}"
+    if re.fullmatch(r"\d{4}-\d{2}", p):
+        anyo, mes = p.split("-")
+        return f"{_MESES[int(mes) - 1]} de {anyo}"
+    return p
+
+
+def _variacion_txt(ind: dict) -> str:
+    """«+0,31 pp» o «+3,8 %» según lo que sea comparable, con el periodo anterior al lado."""
+    ant = ind.get("anterior") or {}
+    if ind.get("variacion_pp") is not None:
+        v = ind["variacion_pp"]
+        return f"{'+' if v >= 0 else '−'}{_mil(abs(v), 2)} pp"
+    if ind.get("variacion_pct") is not None:
+        v = ind["variacion_pct"]
+        return f"{'+' if v >= 0 else '−'}{_mil(abs(v), 2)} %"
+    return "sin dato anterior"
+
+
+def _procedencia_ine(fuente: dict, titulo: str | None = None, periodo: str | None = None) -> dict:
+    """Procedencia para `responder`: organismo, producto, fecha del dato, licencia y enlace."""
+    operacion = fuente.get("operacion") or "API Tempus3"
+    tabla = fuente.get("tabla")
+    return {
+        "flujo": "INE · Tempus3",
+        "organismo": "INE",
+        "producto": operacion + (f" (tabla {tabla})" if tabla else ""),
+        "titulo": titulo or operacion,
+        "fecha_dato": periodo or (fuente.get("ultimo") or {}).get("p"),
+        "url": fuente.get("url"),
+        "enlace": fuente.get("url"),
+        "licencia": "CC BY 4.0",
+        "licencia_url": "https://www.ine.es/aviso_legal/index.htm",
+    }
+
+
+def _busca_indicador(texto: str) -> str | None:
+    """Resuelve «paro», «IPC», «pib» o un id exacto al id del catálogo."""
+    d = _ine_datos()
+    if not d:
+        return None
+    inds = d.get("indicadores") or {}
+    q = _norm(texto or "")
+    if not q:
+        return None
+    if q in inds:
+        return q
+    if q in _INE_ALIAS and _INE_ALIAS[q] in inds:
+        return _INE_ALIAS[q]
+    # puntuación por palabras: gana el indicador que las contenga todas y con el título más corto
+    palabras = [p for p in q.split() if len(p) > 2]
+    mejores = []
+    for clave, ind in inds.items():
+        heno = _norm(" ".join([clave, ind.get("titulo", ""), ind.get("serie_nombre", "")]))
+        aciertos = sum(1 for p in palabras if p in heno)
+        if aciertos and aciertos == len(palabras):
+            mejores.append((len(heno), clave))
+    if mejores:
+        mejores.sort()
+        return mejores[0][1]
+    return None
+
+
+def t_ine_resumen(args: dict) -> dict:
+    """Titulares de coyuntura, ya calculados: paro, IPC, PIB, pobreza, vivienda y demografía."""
+    t0 = time.time()
+    d = _ine_datos()
+    if not d:
+        return error("es.ine.resumen", "no hay datos del INE en este servidor",
+                     "Falta datos/ine/indicadores.json; se genera con scripts/ine_indicadores.py.")
+    inds = d.get("indicadores") or {}
+    orden = ["tasa-paro-epa", "parados-epa", "ocupados-epa", "ipc-anual", "ipc-indice",
+             "pib-anual", "pib-nivel", "pobreza", "ipv-anual", "esperanza-vida",
+             "turistas", "empresas"]
+    lineas, filas, usados = [], [], []
+    for clave in orden:
+        ind = inds.get(clave)
+        if not ind:
+            continue
+        u = ind.get("ultimo") or {}
+        lineas.append(f"· {ind['titulo']}: {_cifra(u.get('v'), ind.get('unidad'))} "
+                      f"({_periodo(u.get('p'))}; {_variacion_txt(ind)} sobre el dato anterior)")
+        filas.append({"id": clave, "titulo": ind["titulo"], "unidad": ind.get("unidad"),
+                      "periodo": u.get("p"), "valor": u.get("v"),
+                      "variacion_pct": ind.get("variacion_pct"),
+                      "variacion_pp": ind.get("variacion_pp"),
+                      "serie": ind.get("serie"), "periodicidad": ind.get("periodicidad")})
+        usados.append(_procedencia_ine(ind, ind["titulo"]))
+    # Una cita por operación y tabla: cinco series del INE no son cinco fuentes distintas.
+    vistos, unicos = set(), []
+    for p in usados:
+        clave_cita = (p["organismo"], p["producto"], p["fecha_dato"])
+        if clave_cita in vistos:
+            continue
+        vistos.add(clave_cita)
+        unicos.append(p)
+    usados = unicos
+    if not lineas:
+        return error("es.ine.resumen", "el fichero del INE está vacío")
+    texto = ("Coyuntura de España según el INE (fuente original, API Tempus3). "
+             "Cada cifra con su periodo y su cambio sobre el dato anterior:\n"
+             + "\n".join(lineas)
+             + "\n\nSon series distintas con calendarios distintos: la EPA es trimestral, el IPC "
+               "mensual y la pobreza anual. No compares periodos que no coinciden.")
+    return responder("es.ine.resumen", texto,
+                     {"indicadores": filas, "generado": d.get("generado")},
+                     [], t0=t0, vivos=usados)
+
+
+def t_ine_indicador(args: dict) -> dict:
+    """Serie temporal de un indicador del INE, con su último dato, variación y fuente."""
+    t0 = time.time()
+    d = _ine_datos()
+    if not d:
+        return error("es.ine.indicador", "no hay datos del INE en este servidor",
+                     "Falta datos/ine/indicadores.json; se genera con scripts/ine_indicadores.py.")
+    clave = _busca_indicador(args.get("indicador") or "")
+    inds = d.get("indicadores") or {}
+    if not clave or clave not in inds:
+        disponibles = ", ".join(sorted(inds)[:14])
+        return error("es.ine.indicador",
+                     f"No conozco el indicador «{args.get('indicador')}».",
+                     f"Los que hay: {disponibles}… Usa es.ine.lista para verlos todos.")
+    ind = inds[clave]
+    n = max(2, min(int(args.get("puntos") or 8), len(ind.get("datos") or [])))
+    serie = (ind.get("datos") or [])[-n:]
+    u = ind.get("ultimo") or {}
+    tabla = "\n".join(f"  {_periodo(x['p']):22s} {_cifra(x['v'], ind.get('unidad'))}" for x in serie)
+    texto = (f"{ind['titulo']} — {_cifra(u.get('v'), ind.get('unidad'))} en {_periodo(u.get('p'))} "
+             f"({_variacion_txt(ind)} sobre {_periodo((ind.get('anterior') or {}).get('p'))}). "
+             f"Serie oficial {ind.get('serie')} del INE, {ind.get('periodicidad')}, "
+             f"operación «{ind.get('operacion')}».\n"
+             f"Últimos {n} datos:\n{tabla}")
+    return responder("es.ine.indicador", texto,
+                     {"id": clave, "titulo": ind["titulo"], "unidad": ind.get("unidad"),
+                      "periodicidad": ind.get("periodicidad"), "serie": ind.get("serie"),
+                      "operacion": ind.get("operacion"), "tabla": ind.get("tabla"),
+                      "ultimo": u, "anterior": ind.get("anterior"),
+                      "variacion_pct": ind.get("variacion_pct"),
+                      "variacion_pp": ind.get("variacion_pp"), "serie_datos": serie},
+                     [], t0=t0, vivos=[_procedencia_ine(ind, ind["titulo"])])
+
+
+def t_ine_territorio(args: dict) -> dict:
+    """Ranking por comunidad autónoma de paro, PIB o precio de la vivienda, o el dato de una."""
+    t0 = time.time()
+    d = _ine_datos()
+    if not d:
+        return error("es.ine.territorio", "no hay datos del INE en este servidor",
+                     "Falta datos/ine/indicadores.json; se genera con scripts/ine_indicadores.py.")
+    fams = d.get("territorial") or {}
+    if not fams:
+        return error("es.ine.territorio", "no hay series territoriales cargadas")
+    pedida = _norm(args.get("familia") or args.get("indicador") or "paro")
+    familia = None
+    for fid, f in fams.items():
+        if pedida in _norm(fid + " " + f.get("titulo", "")):
+            familia = (fid, f)
+            break
+    if familia is None:
+        alias = {"paro": "tasa-paro-ccaa", "desempleo": "tasa-paro-ccaa",
+                 "pib": "pib-ccaa", "vivienda": "ipv-ccaa", "ipv": "ipv-ccaa"}
+        fid = alias.get(pedida)
+        if fid in fams:
+            familia = (fid, fams[fid])
+    if familia is None:
+        return error("es.ine.territorio", f"No hay serie territorial de «{args.get('familia')}».",
+                     f"Hay: {', '.join(fams)}. Ámbito autonómico, no municipal.")
+    fid, f = familia
+    terrs = f.get("territorios") or {}
+    quiere = _norm(args.get("territorio") or "")
+    if quiere:
+        elegido = None
+        for nombre, v in terrs.items():
+            if quiere in _norm(nombre):
+                elegido = (nombre, v)
+                break
+        if not elegido:
+            return error("es.ine.territorio", f"No tengo «{args.get('territorio')}» en esa serie.",
+                         f"Territorios: {', '.join(sorted(terrs))}.")
+        nombre, v = elegido
+        u = v.get("ultimo") or {}
+        serie = v.get("datos") or []
+        tabla = "\n".join(f"  {_periodo(x['p']):22s} {_cifra(x['v'], v.get('unidad'))}"
+                          for x in serie[-8:])
+        texto = (f"{f['titulo']} — {nombre}: {_cifra(u.get('v'), v.get('unidad'))} en "
+                 f"{_periodo(u.get('p'))} ({_variacion_txt(v)} sobre el dato anterior). "
+                 f"Serie {v.get('serie')} del INE.\nÚltimos datos:\n{tabla}")
+        return responder("es.ine.territorio", texto,
+                         {"familia": fid, "titulo": f["titulo"], "territorio": nombre,
+                          "unidad": v.get("unidad"), "ultimo": u, "serie": v.get("serie"),
+                          "serie_datos": serie},
+                         [], t0=t0, vivos=[_procedencia_ine(f, f["titulo"], u.get("p"))])
+
+    orden = (args.get("orden") or "desc").lower()
+    limite = max(3, min(int(args.get("limite") or 19), 20))
+    filas = []
+    for nombre, v in terrs.items():
+        if nombre == "España":
+            continue
+        u = v.get("ultimo") or {}
+        if u.get("v") is None:
+            continue
+        filas.append({"territorio": nombre, "valor": u.get("v"), "periodo": u.get("p"),
+                      "unidad": v.get("unidad"), "variacion_pct": v.get("variacion_pct"),
+                      "variacion_pp": v.get("variacion_pp"), "serie": v.get("serie")})
+    if not filas:
+        return error("es.ine.territorio", "la serie territorial llegó vacía")
+    # El máximo, el mínimo y el orden de la lista son cosas distintas: con orden «asc» la cabeza
+    # de la tabla es el mínimo, y decir «más alto» ahí es mentir con una cifra correcta.
+    maxi = max(filas, key=lambda x: x["valor"])
+    mini = min(filas, key=lambda x: x["valor"])
+    filas.sort(key=lambda x: x["valor"], reverse=(orden != "asc"))
+    espana = terrs.get("España") or {}
+    media = espana.get("ultimo") or {}
+    unidad = (espana.get("unidad") or filas[0]["unidad"])
+    periodo = media.get("p") or maxi["periodo"]
+    texto = (f"{f['titulo']} — {_periodo(periodo)}. "
+             + (f"Media de España: {_cifra(media.get('v'), unidad)}. "
+                if media.get("v") is not None else "")
+             + f"Más alto: {maxi['territorio']} con {_cifra(maxi['valor'], maxi['unidad'])}. "
+               f"Más bajo: {mini['territorio']} con {_cifra(mini['valor'], mini['unidad'])}.\n"
+             + "\n".join(f"  {i+1:2d}. {x['territorio']:18s} {_cifra(x['valor'], x['unidad'])}"
+                         for i, x in enumerate(filas[:limite])))
+    return responder("es.ine.territorio", texto,
+                     {"familia": fid, "titulo": f["titulo"], "unidad": unidad,
+                      "periodo": periodo, "orden": orden,
+                      "espana": media.get("v"), "filas": filas[:limite]},
+                     [], t0=t0, vivos=[_procedencia_ine(f, f["titulo"], periodo)])
+
+
+def t_ine_lista(args: dict) -> dict:
+    """Qué indicadores del INE hay disponibles, con su último dato y su periodicidad."""
+    t0 = time.time()
+    d = _ine_datos()
+    if not d:
+        return error("es.ine.lista", "no hay datos del INE en este servidor",
+                     "Falta datos/ine/indicadores.json; se genera con scripts/ine_indicadores.py.")
+    filas = []
+    for clave, ind in (d.get("indicadores") or {}).items():
+        u = ind.get("ultimo") or {}
+        filas.append({"id": clave, "titulo": ind["titulo"], "unidad": ind.get("unidad"),
+                      "periodicidad": ind.get("periodicidad"), "periodo": u.get("p"),
+                      "valor": u.get("v"), "serie": ind.get("serie")})
+    fams = [{"id": fid, "titulo": f["titulo"], "territorios": len(f.get("territorios") or {}),
+             "unidad": f.get("unidad"), "periodicidad": f.get("periodicidad")}
+            for fid, f in (d.get("territorial") or {}).items()]
+    texto = (f"Indicadores del INE disponibles ({len(filas)} nacionales y {len(fams)} familias "
+             f"por comunidad autónoma), leídos de la API oficial Tempus3:\n"
+             + "\n".join(f"  {x['id']:22s} {x['titulo']} — {_cifra(x['valor'], x['unidad'])} "
+                         f"({_periodo(x['periodo'])})" for x in filas)
+             + "\n\nPor comunidad: " + "; ".join(f"{f['id']} ({f['territorios']} territorios)"
+                                                 for f in fams)
+             + "\n\nPide una con es.ine.indicador (nacional) o es.ine.territorio (por comunidad).")
+    return responder("es.ine.lista", texto,
+                     {"nacional": filas, "territorial": fams, "generado": d.get("generado")},
+                     [], t0=t0, vivos=[{
+                         "flujo": "INE · Tempus3",
+                         "organismo": "INE",
+                         "producto": "API Tempus3 (series oficiales)",
+                         "titulo": "Indicadores del INE disponibles",
+                         "fecha_dato": (d.get("generado") or "")[:10],
+                         "url": "https://servicios.ine.es/wstempus/js/ES/",
+                         "enlace": "https://www.ine.es/",
+                         "licencia": "CC BY 4.0",
+                         "licencia_url": "https://www.ine.es/aviso_legal/index.htm",
+                     }])
+
+
 HERRAMIENTAS = [
+    {
+        "name": "es.ine.resumen",
+        "ejemplo": {},
+        "fn": t_ine_resumen,
+        "description": "LA FOTO DE LA ECONOMÍA ESPAÑOLA EN UN DATO POR CONCEPTO: paro (EPA), IPC, "
+                       "PIB, riesgo de pobreza, precio de la vivienda, esperanza de vida, turismo y "
+                       "empresas, cada uno con su periodo y su variación. Es la herramienta de «cómo "
+                       "va España», «resumen económico», «dame los últimos datos de paro e IPC». "
+                       "Todo sale de la API oficial del INE (Tempus3), serie a serie; NO de un "
+                       "agregado de terceros ni de tu memoria. Si pregunta por una cifra concreta "
+                       "de paro, IPC o PIB, contéstala CON ESTA herramienta y cita el periodo: son "
+                       "series con calendarios distintos (EPA trimestral, IPC mensual, pobreza anual).",
+        "inputSchema": {"type": "object", "properties": {}, "required": []},
+    },
+    {
+        "name": "es.ine.indicador",
+        "ejemplo": {"indicador": "paro", "puntos": 8},
+        "fn": t_ine_indicador,
+        "description": "SERIE TEMPORAL DE UN INDICADOR DEL INE, con los últimos N datos y la "
+                       "variación. Acepta el nombre en palabras normales («paro», «parados», «IPC», "
+                       "«inflación», «PIB», «pobreza», «vivienda», «esperanza de vida», «turistas», "
+                       "«empresas») o el id del catálogo. Devuelve la serie oficial con su código, su "
+                       "operación y su tabla. Úsala para «cómo ha evolucionado», «cuánto ha subido», "
+                       "«dame la serie de». Para comparar comunidades usa es.ine.territorio.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "indicador": {"type": "string", "description": "«paro», «IPC», «PIB», «pobreza»… o un id del catálogo"},
+                "puntos": {"type": "number", "description": "Cuántos datos devolver (por defecto 8, máximo 16)"},
+            },
+            "required": ["indicador"],
+        },
+    },
+    {
+        "name": "es.ine.territorio",
+        "ejemplo": {"familia": "paro", "limite": 19},
+        "fn": t_ine_territorio,
+        "description": "RANKING POR COMUNIDAD AUTÓNOMA de paro (EPA), PIB o precio de la vivienda "
+                       "(IPV), o el dato y la serie de UNA comunidad concreta. Es la herramienta de "
+                       "«qué comunidad tiene más paro», «el PIB de Andalucía», «dónde sube más la "
+                       "vivienda», «compara Madrid y Cataluña». Ámbito autonómico: para municipios "
+                       "usa las capas del visor o es.geo.renta. Ordena de mayor a menor por defecto.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "familia": {"type": "string", "description": "«paro», «pib» o «vivienda»"},
+                "territorio": {"type": "string", "description": "Opcional: comunidad concreta («Andalucía», «Madrid»)"},
+                "orden": {"type": "string", "description": "«desc» (por defecto) o «asc»"},
+                "limite": {"type": "number", "description": "Cuántas comunidades listar (por defecto 19)"},
+            },
+            "required": ["familia"],
+        },
+    },
+    {
+        "name": "es.ine.lista",
+        "ejemplo": {},
+        "fn": t_ine_lista,
+        "description": "QUÉ INDICADORES DEL INE HAY EN ESTE SERVIDOR, con su último dato y su "
+                       "periodicidad. Úsala cuando no sepas si un indicador está disponible, antes "
+                       "de decir que no hay datos. Para pedir uno concreto usa es.ine.indicador.",
+        "inputSchema": {"type": "object", "properties": {}, "required": []},
+    },
+
     {
         "name": "es.transporte.ruta",
         "ejemplo": {"destino": "Atocha", "lat": 40.4168, "lon": -3.7038},
