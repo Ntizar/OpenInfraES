@@ -1522,7 +1522,7 @@ def _capas_visor() -> list[dict]:
     ini = html.index("const CAPAS = [")
     bloque = html[ini:html.index("\n];", ini)]
     marcas = [(m.start(), m.group(1))
-              for m in re.finditer(r'\{ id:\s*"([a-z0-9\-_]+)"', bloque)]
+              for m in re.finditer(r'\{\s*id:\s*"([a-z0-9\-_.]+)"', bloque)]
     cat = catalogo()["capas"]
     capas = []
     for i, (pos, cid) in enumerate(marcas):
@@ -3831,9 +3831,14 @@ def autochequeo() -> int:
             print(f"  FALLO control «{pregunta}»: esperaba {capa}, salió {capas[:3]}")
     r = t_puedo_responder({"pregunta": "¿qué riesgo de inundación hay en Murcia?"})
     d = r.get("structuredData") or {}
-    if not (d.get("answerable") and d.get("solo_mapa")):
-        fallos.append("control: «inundación» debe contestarse como mapa (WMS), no como dato")
-        print("  FALLO control: «inundación» no se reconoce como capa de mapa")
+    # Puede contestarse con el WMS del SNCZI o con una capa vectorial del MITECO; lo que no
+    # vale es decir que no hay nada. El test antiguo exigía WMS porque no había datos.
+    if not d.get("answerable"):
+        fallos.append("control: «inundación» no se reconoce ni como mapa ni como capa")
+        print("  FALLO control: «inundación» no se reconoce ni como mapa ni como capa")
+    elif not d.get("solo_mapa") and not d.get("capas"):
+        fallos.append("control: «inundación» se reconoce pero no apunta a ninguna capa")
+        print("  FALLO control: «inundación» no apunta a ninguna capa")
     # Regresión 1-dic: «zona=Yaiza» se comparaba contra el campo provincia y devolvía 0 objetos;
     # el modelo lo leía como «no hay viviendas turísticas en Yaiza» con las 2.243 delante.
     r = t_capa_agregado({"id": "vivienda-turistica", "zona": "Yaiza",
