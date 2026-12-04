@@ -231,7 +231,7 @@ def main() -> int:
     for c in sorted(capas, key=lambda x: (x["grupo"], x["etiqueta"].lower())):
         e = esq.get(c["id"], {})
         campos = []
-        for k in c.get("campos") or []:
+        for k in (e.get("campos") or {}):
             d = (e.get("campos") or {}).get(k) or {}
             campos.append({
                 "k": k,
