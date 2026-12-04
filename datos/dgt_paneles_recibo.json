@@ -4,37 +4,33 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 747,
+ "features": 738,
  "paneles_localizados": 2541,
- "descargado": "2026-12-04T02:23:47",
+ "descargado": "2026-12-04T03:19:51",
  "mensajes_top": [
   {
    "texto": "CON NIEBLA MODERE VELOCIDAD",
-   "paneles": 92
+   "paneles": 105
   },
   {
    "texto": "@H @F",
-   "paneles": 83
-  },
-  {
-   "texto": "MAQUINAS EN TRATAMIENTO INVERNAL",
-   "paneles": 81
+   "paneles": 86
   },
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
-   "paneles": 80
+   "paneles": 81
   },
   {
    "texto": "PRECAUCION BANCOS DE NIEBLA",
-   "paneles": 39
+   "paneles": 57
   },
   {
-   "texto": "PRECAUCION BANCOS DE NIEBLA · MAQUINAS EN TRATAMIENTO INVERNAL",
-   "paneles": 14
+   "texto": "MAQUINAS EN TRATAMIENTO INVERNAL",
+   "paneles": 55
   },
   {
    "texto": "CON NIEBLA MODERE LA VELOCIDAD · CON NEBOA MODERE A VELOCIDADE",
-   "paneles": 12
+   "paneles": 19
   },
   {
    "texto": "CONTROL MOVIL DE VELOCIDAD",
@@ -45,12 +41,16 @@
    "paneles": 10
   },
   {
-   "texto": "MAQUINAS EN TRATAMIENTO INVERNAL · PRECAUCION BANCOS DE NIEBLA",
-   "paneles": 8
+   "texto": "PRECAUCION BANCOS DE NIEBLA · PRECAUCION BANCOS DE NEBOA",
+   "paneles": 9
+  },
+  {
+   "texto": "CARRIL IZQUIERDO BUS-VAO · CARRIL ESQUERRE BUS-VAO",
+   "paneles": 7
   }
  ],
- "sha256": "e7cae019f27a07d29aca06f2472f3f6b4655aad6833334ed214886af17b0c692",
- "bytes": 159853,
+ "sha256": "8fd9a2500fe15055d8fc8942aeebcde7c2acc455d3e5d1b409552a037f5a9bb6",
+ "bytes": 157451,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-04T02:23:59+00:00"
+ "sellado": "2026-12-04T03:20:05+00:00"
 }
