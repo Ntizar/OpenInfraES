@@ -2,7 +2,7 @@
 
 **Visor:** <https://openinfraes-ntizar-ntizar.apps.nan.builders> · **Copia estática:** <https://ntizar.github.io/OpenInfraES/>
 
-**260 capas en 22 grupos temáticos** · 707.758 objetos · 1.395 campos distintos · 27 organismos · sin clave de API
+**260 capas en 22 grupos temáticos** · 707.780 objetos · 1.395 campos distintos · 27 organismos · sin clave de API
 
 No es un mapa con datos pegados detrás: es **un dato ordenado que además se puede mirar**. Cada capa
 con ficha declara de qué organismo sale, de cuándo es, qué licencia tiene y qué significa cada uno de
@@ -174,8 +174,8 @@ flowchart TD
 | **Ciudad** | 8 | 56.752 |
 | **Servicios** | 7 | 51.618 |
 | **Gas** | 6 | 843 |
-| **DGT · Tráfico** | 6 | 15.728 |
-| **Tiempo real** | 5 | 12.446 |
+| **DGT · Tráfico** | 6 | 15.686 |
+| **Tiempo real** | 5 | 12.510 |
 | **Riesgo** | 5 | 10.296 |
 | **Red eléctrica** | 4 | 5.593 |
 | **Clima** | 4 | 3.318 |
@@ -186,7 +186,7 @@ flowchart TD
 | **Riesgo de inundación** | 2 | 3.115 |
 | **Vivienda** | 1 | 8.111 |
 | **Patrimonio** | 1 | 20.116 |
-| **Total** | **260** | **707.758** |
+| **Total** | **260** | **707.780** |
 <!-- INDICE:FIN -->
 
 **Transporte** — paradas de autobús del NAP, metro y cercanías, red de Adif y AVE, puertos y
@@ -327,7 +327,7 @@ Las puertas que no se saltan:
 |---|---|
 | Capas en el visor | **260** |
 | Grupos temáticos | **22** |
-| Objetos | **707.758** |
+| Objetos | **707.780** |
 | Campos distintos documentados | **1.395** |
 | Entradas en el catálogo | **275** |
 | Organismos citados | **27** |
