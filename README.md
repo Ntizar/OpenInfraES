@@ -2,7 +2,7 @@
 
 **Visor:** <https://openinfraes-ntizar-ntizar.apps.nan.builders> · **Copia estática:** <https://ntizar.github.io/OpenInfraES/>
 
-**260 capas en 22 grupos temáticos** · 707.832 objetos · 1.395 campos distintos · 27 organismos · sin clave de API
+**260 capas en 22 grupos temáticos** · 707.803 objetos · 1.395 campos distintos · 27 organismos · sin clave de API
 
 No es un mapa con datos pegados detrás: es **un dato ordenado que además se puede mirar**. Cada capa
 con ficha declara de qué organismo sale, de cuándo es, qué licencia tiene y qué significa cada uno de
@@ -104,7 +104,7 @@ El producto (visor, chat, API, MCP) no inventa nada: lee esos ficheros.
 | `catalogo.html` | **El catálogo navegable**: las 267 capas del catálogo (260 de datos + 7 WMS), sus 1.395 campos distintos con su significado, su organismo y su licencia, con buscador. Generado por `scripts/catalogo_html.py`; no carga ni un vértice. |
 | `docs/INDICE-DATOS.md` | **El índice completo, capa por capa**: qué aporta cada una, objetos, editor, licencia, fecha del dato, fecha de descarga, URL y método. Generado por `scripts/indice_datos.py`. |
 | `scripts/` | **Un conector por fuente**. Cada uno con `--probar` (cuenta sin escribir) y `--tope N`. |
-| `datos/` | 623 MB de GeoJSON, recibos, índices, agregados y series. Es la base de datos. |
+| `datos/` | 634 MB de GeoJSON, recibos, índices, agregados y series. Es la base de datos. |
 | `tp/` | Motor de transporte público: índice GTFS (paradas, líneas, horarios) y planificador. |
 | `chat_openinfra.py` | Frase en castellano → `{verbo, texto, acciones}`. Reglas deterministas primero; modelo solo si no reconoce. |
 | `servidor_nan.py` | El servidor de producción: estáticos + `/api/chat`, `/api/parada`, `/api/horarios`, `/api/salud`, `/api/transcribir`. |
@@ -174,7 +174,7 @@ flowchart TD
 | **Ciudad** | 8 | 56.752 |
 | **Servicios** | 7 | 51.618 |
 | **Gas** | 6 | 843 |
-| **DGT · Tráfico** | 6 | 15.799 |
+| **DGT · Tráfico** | 6 | 15.770 |
 | **Tiempo real** | 5 | 12.449 |
 | **Riesgo** | 5 | 10.296 |
 | **Red eléctrica** | 4 | 5.593 |
@@ -186,7 +186,7 @@ flowchart TD
 | **Riesgo de inundación** | 2 | 3.115 |
 | **Vivienda** | 1 | 8.111 |
 | **Patrimonio** | 1 | 20.116 |
-| **Total** | **260** | **707.832** |
+| **Total** | **260** | **707.803** |
 <!-- INDICE:FIN -->
 
 **Transporte** — paradas de autobús del NAP, metro y cercanías, red de Adif y AVE, puertos y
@@ -327,12 +327,12 @@ Las puertas que no se saltan:
 |---|---|
 | Capas en el visor | **260** |
 | Grupos temáticos | **22** |
-| Objetos | **707.832** |
+| Objetos | **707.803** |
 | Campos distintos documentados | **1.395** |
 | Entradas en el catálogo | **275** |
 | Organismos citados | **27** |
 | Capas servidas por WMS (imagen) | 7 |
-| Tamaño de `datos/` | 623 MB |
+| Tamaño de `datos/` | 634 MB |
 
 **Lo que se actualiza solo** (basta relanzar el script): demanda y mix de REE cada 5 minutos,
 tráfico en vivo (incidencias y paneles de la DGT), posición de los trenes, precio del día siguiente
