@@ -4,16 +4,20 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 1351,
+ "features": 1356,
  "paneles_localizados": 2541,
- "descargado": "2026-12-04T17:14:49",
+ "descargado": "2026-12-04T18:19:14",
  "mensajes_top": [
   {
    "texto": "SI BEBES NO CONDUZCAS",
-   "paneles": 84
+   "paneles": 91
   },
   {
    "texto": "LAS MANOS EN EL VOLANTE · EVITA DISTRACCION",
+   "paneles": 83
+  },
+  {
+   "texto": "TU UNICA TAREA ES CONDUCIR",
    "paneles": 81
   },
   {
@@ -21,36 +25,32 @@
    "paneles": 78
   },
   {
-   "texto": "TU UNICA TAREA ES CONDUCIR",
-   "paneles": 73
-  },
-  {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
-   "paneles": 64
-  },
-  {
-   "texto": "SI BEBES NO CONDUZCAS · SE BEBES NON CONDUZAS",
-   "paneles": 61
+   "paneles": 66
   },
   {
    "texto": "BALIZA V16 POR TU SEGURIDAD",
-   "paneles": 58
+   "paneles": 65
   },
   {
    "texto": "CON NIEBLA MODERE VELOCIDAD",
-   "paneles": 40
+   "paneles": 61
   },
   {
-   "texto": "OBLIGATORIO CONDUCTOR Y PASAJEROS",
-   "paneles": 34
+   "texto": "SI BEBES NO CONDUZCAS · SE BEBES NON CONDUZAS",
+   "paneles": 56
   },
   {
    "texto": "CINTURON PASAJEROS POR FAVOR",
-   "paneles": 31
+   "paneles": 39
+  },
+  {
+   "texto": "OBLIGATORIO CONDUCTOR Y PASAJEROS",
+   "paneles": 36
   }
  ],
- "sha256": "3680ba4f20fb7b33b0cdc0dbfbaa0ae964cea2e8beef515dd5b4da0437609cfd",
- "bytes": 296784,
+ "sha256": "704419c62e003bd573d7d0602159060e86ec74d45245eb6fcb323c63f5aa5747",
+ "bytes": 297675,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-04T17:15:02+00:00"
+ "sellado": "2026-12-04T18:19:29+00:00"
 }
