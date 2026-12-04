@@ -4,53 +4,53 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 1338,
+ "features": 1328,
  "paneles_localizados": 2541,
- "descargado": "2026-12-04T20:23:04",
+ "descargado": "2026-12-04T21:04:49",
  "mensajes_top": [
   {
    "texto": "SI BEBES NO CONDUZCAS",
-   "paneles": 115
+   "paneles": 117
   },
   {
    "texto": "LAS MANOS EN EL VOLANTE · EVITA DISTRACCION",
    "paneles": 98
   },
   {
+   "texto": "CINTURON PASAJEROS POR FAVOR · CINTO PASAXEIROS POR FAVOR",
+   "paneles": 97
+  },
+  {
    "texto": "TU UNICA TAREA ES CONDUCIR",
-   "paneles": 89
+   "paneles": 96
   },
   {
    "texto": "CON NIEBLA MODERE VELOCIDAD",
-   "paneles": 81
-  },
-  {
-   "texto": "CINTURON PASAJEROS POR FAVOR · CINTO PASAXEIROS POR FAVOR",
-   "paneles": 79
+   "paneles": 87
   },
   {
    "texto": "BALIZA V16 POR TU SEGURIDAD",
    "paneles": 79
   },
   {
-   "texto": "VELOCIDAD CONTROLADA POR RADAR",
-   "paneles": 65
+   "texto": "SI BEBES NO CONDUZCAS · SE BEBES NON CONDUZAS",
+   "paneles": 70
   },
   {
-   "texto": "SI BEBES NO CONDUZCAS · SE BEBES NON CONDUZAS",
-   "paneles": 59
+   "texto": "VELOCIDAD CONTROLADA POR RADAR",
+   "paneles": 67
   },
   {
    "texto": "CINTURON PASAJEROS POR FAVOR",
-   "paneles": 44
+   "paneles": 46
   },
   {
    "texto": "MAS RIESGO EN CARRETERA SECUNDARIA",
-   "paneles": 38
+   "paneles": 42
   }
  ],
- "sha256": "e6bc8c5efe103ef78463b0f878f2b210ea4d4c2e35d8f922756ddffe0ff07b06",
- "bytes": 293945,
+ "sha256": "6bae9d3e64265726abbc778ac8c2e9d73e991b1452bc98452cb63bde2479def9",
+ "bytes": 290987,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-04T20:23:15+00:00"
+ "sellado": "2026-12-04T21:04:59+00:00"
 }
