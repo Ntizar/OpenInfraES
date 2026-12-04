@@ -34,6 +34,7 @@ Reglas que este servidor cumple y que están pagadas con errores reales:
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import math
 import os
@@ -45,12 +46,24 @@ import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
 
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 SERVIDOR = "mcp-openinfra"
 PROTOCOLOS = {"2024-11-05", "2025-03-26", "2025-06-18"}
 
 RAIZ = Path(__file__).resolve().parent.parent
 DATOS = RAIZ / "datos"
+
+# El visor es donde se comprueba cada dato. Toda respuesta que trae datos lleva su enlace:
+# un dato sin enlace a su ficha es un dato que no se puede verificar.
+VISOR = "https://ntizar.github.io/OpenInfraES/"
+SERVIDOR_URL = os.environ.get("MCP_URL", "https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp")
+
+
+def enlace_de(capa_id: str | None = None) -> str:
+    """Enlace al visor con la capa encendida (#c=… lo lee aplicarUrl en index.html)."""
+    if not capa_id:
+        return VISOR
+    return f"{VISOR}#c={capa_id}"
 
 
 # --------------------------------------------------------------------------
@@ -115,6 +128,7 @@ def frescura(capa_id: str) -> dict:
     lic = c.get("licencia") or {}
     return {
         "capa": capa_id,
+        "titulo": c.get("titulo"),
         "organismo": c.get("organismo"),
         "producto": c.get("producto"),
         "fecha_dato": c.get("fecha_dato"),
@@ -125,6 +139,7 @@ def frescura(capa_id: str) -> dict:
         "licencia": lic.get("nombre"),
         "licencia_url": lic.get("url_terminos"),
         "url": c.get("endpoint"),
+        "enlace": enlace_de(capa_id),
         "features": c.get("features"),
     }
 
@@ -155,8 +170,34 @@ def frescura_viva(nombre: str, fuente: str, edad_min=None, resolucion=None,
     los avisos de una capa estática que no se ha usado."""
     return {"flujo": nombre, "organismo": fuente, "edad_min": edad_min,
             "resolucion": resolucion, "actualizado": actualizado, "caducado": None,
+            "enlace": VISOR,
             "url": url or URLS_VIVAS.get((fuente or "").split(" ·")[0].strip())
                    or URLS_VIVAS.get(fuente or "")}
+
+
+def como_citar(procedencias: list) -> str:
+    """Una línea lista para pegar: fuente, fecha, licencia y enlace a su ficha en el visor.
+
+    Es lo que un asistente cita cuando responde: la fuente con su fecha y dónde se comprueba.
+    """
+    partes = []
+    for p in procedencias or []:
+        if not p:
+            continue
+        quien = " · ".join(str(x) for x in (p.get("organismo"), p.get("producto") or p.get("flujo")) if x)
+        que = p.get("titulo") or p.get("capa") or p.get("flujo")
+        fecha = p.get("fecha_dato") or p.get("actualizado")
+        if p.get("edad_min") is not None:
+            fecha = f"hace {p['edad_min']} min"
+        bits = [x for x in (que, quien, f"dato de {fecha}" if fecha else "",
+                            f"licencia {p['licencia']}" if p.get("licencia") else "",
+                            "CADUCADO" if p.get("caducado") else "") if x]
+        url = p.get("enlace") or p.get("url")
+        if url:
+            bits.append(url)
+        if bits:
+            partes.append(" — ".join(bits))
+    return " · ".join(partes)
 
 
 def linea_fuentes(procedencias: list) -> str:
@@ -320,17 +361,21 @@ def responder(tool: str, texto: str, datos: dict, fuentes: list[str],
         "fuentes": [
             {
                 "capa": p.get("capa") or p.get("flujo"),
+                "titulo": p.get("titulo"),
                 "organismo": p.get("organismo"),
-                "titulo": p.get("producto") or p.get("flujo"),
+                "producto": p.get("producto") or p.get("flujo"),
                 "url": p.get("url") or p.get("endpoint"),
                 "licencia": p.get("licencia"),
                 "licencia_url": p.get("licencia_url"),
+                "enlace": p.get("enlace"),
                 "fecha_dato": p.get("fecha_dato") or p.get("actualizado"),
                 "edad_dias": p.get("edad_dias"),
                 "caducado": p.get("caducado"),
             }
             for p in procedencias if p
         ],
+        # La cita entera, lista para pegar en una respuesta o en un trabajo.
+        "como_citar": como_citar(procedencias),
     }
     if avisos:
         meta["aviso"] = avisos
@@ -3612,6 +3657,137 @@ def servir_stdio() -> int:
 # --------------------------------------------------------------------------
 # Modo HTTP: /api/mcp (JSON-RPC) + /api/state (agregado para una web)
 # --------------------------------------------------------------------------
+
+
+ESTILO_MCP = """
+:root{--fondo:#05080d;--panel:#0a1119;--tinta:#e6edf3;--apagado:#8b98a5;--borde:#1b2735;--acento:#14e0c8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);
+ font:15px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+main{max-width:900px;margin:0 auto;padding:32px 20px 80px}
+h1{font-size:26px;margin:0 0 6px;letter-spacing:-.4px}
+h2{font-size:17px;margin:38px 0 12px;color:var(--acento);letter-spacing:.2px}
+p{margin:10px 0}
+a{color:var(--acento)}
+.sub{color:var(--apagado);margin:0 0 24px}
+.caja{background:var(--panel);border:1px solid var(--borde);border-radius:10px;padding:16px}
+.dir{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+code{background:#0d1620;border:1px solid var(--borde);border-radius:6px;padding:3px 8px;
+ font-size:13px;word-break:break-all}
+button{background:var(--panel);color:var(--tinta);border:1px solid var(--borde);border-radius:6px;
+ padding:5px 10px;cursor:pointer;font:inherit;font-size:13px}
+button:hover{border-color:var(--acento)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--borde);vertical-align:top}
+th{color:var(--apagado);font-weight:600}
+td.n{white-space:nowrap;color:var(--acento)}
+ul{padding-left:20px}
+li{margin:6px 0}
+.notas{color:var(--apagado);font-size:13px}
+.pie{margin-top:44px;padding-top:18px;border-top:1px solid var(--borde);color:var(--apagado);font-size:13px}
+@media (prefers-color-scheme:light){
+ :root{--fondo:#eef2f6;--panel:#fff;--tinta:#0d1117;--apagado:#57606a;--borde:#d0d7de}
+ code{background:#f6f8fa}}
+"""
+
+
+def pagina_html() -> str:
+    """La página de /mcp: qué es, cómo se conecta y qué hay dentro. Se genera del propio módulo,
+    así que la lista de herramientas y la versión nunca se desincronizan del servidor."""
+    h = lambda s: html.escape(str(s))
+    filas = "\n".join(
+        f'<tr><td class="n">{h(t["name"])}</td><td>{h(t["description"].split(".")[0])}</td></tr>'
+        for t in HERRAMIENTAS
+    )
+    return f"""<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenInfraES · Servidor MCP</title>
+<meta name="description" content="Datos de infraestructura de España para asistentes de IA:
+{len(HERRAMIENTAS)} herramientas, cada dato con su fuente, su licencia y su enlace.">
+<style>{ESTILO_MCP}</style></head>
+<body><main>
+<h1>OpenInfraES · servidor MCP</h1>
+<p class="sub">Los datos de infraestructura de España, dentro de tu asistente de IA.
+{len(HERRAMIENTAS)} herramientas · {len(catalogo()["capas"])} capas · {h(VERSION)}</p>
+
+<div class="caja"><div class="dir">
+<code id="dir">{h(SERVIDOR_URL)}</code>
+<button onclick="copiar()">Copiar</button>
+</div>
+<p class="notas" style="margin:10px 0 0">Transporte HTTP (Streamable HTTP), sin autenticación, sin
+registro. Solo lectura: no puede cambiar nada.</p></div>
+
+<h2>Cómo se conecta</h2>
+<p>En todos los casos es lo mismo: añadir un conector con esa dirección y «sin inicio de sesión».
+Los menús cambian de vez en cuando; si no coinciden, busca «conectores» o «MCP» en los ajustes.</p>
+<ul>
+<li><b>Claude</b> — Personalizar › Conectores › Añadir › Añadir conector personalizado. Ponle un
+nombre («OpenInfraES»), pega la dirección y deja la autenticación en «No sign-in». El plan gratuito
+admite un conector propio; en los de equipo lo añade quien administra la organización.</li>
+<li><b>ChatGPT</b> — en la web, ajustes › Aplicaciones › Crear. Nombre, dirección y «sin
+autenticación»; después «Escanear herramientas». Según la ayuda de OpenAI (dic 2026) los planes
+Business, Enterprise y Edu usan todas las herramientas; Plus y el gratuito no permiten servidores
+propios. En una conversación se elige con @.</li>
+<li><b>Gemini</b> — en la web, Conectores (en inglés) › Custom, pega la dirección y deja vacíos
+«Client ID» y «Client secret». Acepta el aviso de Google y «Connect» dos veces si pide confirmación.</li>
+<li><b>Claude Code</b> — <code>claude mcp add --transport http openinfraes {h(SERVIDOR_URL)}</code></li>
+<li><b>Cursor</b> — en <code>~/.cursor/mcp.json</code>:<br>
+<code>{{"mcpServers":{{"openinfraes":{{"url":"{h(SERVIDOR_URL)}"}}}}}}</code></li>
+<li><b>VS Code</b> — en <code>.vscode/mcp.json</code>:<br>
+<code>{{"servers":{{"openinfraes":{{"type":"http","url":"{h(SERVIDOR_URL)}"}}}}}}</code></li>
+</ul>
+
+<h2>Qué puedes preguntar</h2>
+<p>No hace falta saber cómo se llama cada herramienta: el asistente elige.</p>
+<ul>
+<li>¿Cuánta potencia instalada hay en mi provincia y de qué tecnologías?</li>
+<li>¿Cuánta agua queda en los embalses de mi demarcación y cómo se compara con la capacidad?</li>
+<li>¿Qué hay en un radio de 5 km de este punto: plantas, subestaciones, EDAR, desaladoras?</li>
+<li>¿Qué tramos de 400 kV cruzan mi provincia y quién los opera?</li>
+<li>¿Cómo voy de Madrid a Cádiz en transporte público, con sus transbordos?</li>
+<li>¿Qué avisos tiene AEMET ahora y hasta cuándo?</li>
+<li>¿Cuánto ha costado la luz en este cuarto de hora y cuál ha sido el mix de generación?</li>
+</ul>
+
+<h2>Qué sabe hacer</h2>
+<table><thead><tr><th>Herramienta</th><th>Qué hace</th></tr></thead><tbody>
+{filas}
+</tbody></table>
+
+<h2>Condiciones</h2>
+<ul>
+<li>Gratis, sin registro y sin clave. Solo lectura: el servidor no cambia ningún dato.</li>
+<li>Los datos salen de los mismos ficheros que la web y que el visor, así que un dato no puede
+divergir de lo que se ve en el mapa.</li>
+<li>Cada respuesta trae la fuente con su organismo, su licencia, la fecha del dato y su enlace a la
+ficha del visor (<code>meta.como_citar</code> y <code>meta.fuentes</code>). Si un dato está caducado
+lo dice en la propia respuesta.</li>
+<li>Se guarda un registro de peticiones y se limita el ritmo (120 peticiones por minuto y por
+dirección) para que el servicio no se caiga. No se guardan las preguntas ni se usan para entrenar
+nada.</li>
+</ul>
+
+<h2>Detalles técnicos</h2>
+<ul class="notas">
+<li>Versión del servidor: {h(VERSION)} · {len(HERRAMIENTAS)} herramientas · protocolo MCP.</li>
+<li>Los datos viven en el repositorio, se descargan de los organismos oficiales con
+<code>scripts/*.py</code> y cada uno guarda su recibo (<code>*_recibo.json</code>).</li>
+<li>Visor y mapa: <a href="{h(VISOR)}">{h(VISOR)}</a> · código:
+<a href="https://github.com/Ntizar/OpenInfraES">github.com/Ntizar/OpenInfraES</a></li>
+</ul>
+
+<div class="pie">OpenInfraES — federación de datos de infraestructura de España.
+El dato manda: si el servidor no lo tiene, lo dice y no lo inventa.</div>
+</main>
+<script>
+function copiar(){{
+  const t=document.getElementById('dir').textContent;
+  if(navigator.clipboard) navigator.clipboard.writeText(t);
+  const b=event.target; b.textContent='✓ copiado'; setTimeout(()=>b.textContent='Copiar',1500);
+}}
+</script>
+</body></html>"""
 
 
 def estado_agregado() -> dict:

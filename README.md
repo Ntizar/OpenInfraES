@@ -298,7 +298,11 @@ Si no hay regla, se dice; no se improvisa una cifra.
 **Como API.** `GET /api/salud` (estado), `POST /api/chat`, `GET /api/parada?lat=…&lon=…&r=400`,
 `GET /api/horarios`, `POST /api/transcribir`.
 
-**Como MCP.** Las capas se exponen como herramientas para agentes: ver `docs/MCP-FEDERADO.md`.
+**Como MCP.** El servidor MCP se sirve en producción: `POST https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp`
+(JSON-RPC 2.0, Streamable HTTP, sin clave ni registro) y su página con las instrucciones para Claude,
+ChatGPT, Gemini, Claude Code, Cursor y VS Code en `GET /mcp`. 28 herramientas sobre las mismas capas
+que ve el visor; cada respuesta trae la fuente, la licencia, la fecha del dato y el enlace a su ficha
+(`meta.como_citar`). Cómo se añadió y qué patrón sigue: `docs/MCP-FEDERADO.md`.
 
 ## Cómo se añade o se cambia una capa
 

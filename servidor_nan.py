@@ -12,6 +12,7 @@ Claves:
 - Puerto 3000, que es el que espera NaN CLOUD.
 """
 import json
+import html
 import os
 import re
 import sys
@@ -105,6 +106,48 @@ def _salidas_motivo():
         return [f"{k[0]}/{k[1]}: {v}" for k, v in list(m.items())[-4:]]
     except Exception:
         return []
+
+
+# --- servidor MCP público -----------------------------------------------------------------------
+# El mismo catálogo que sirve el visor, expuesto por JSON-RPC para cualquier cliente MCP (Claude,
+# ChatGPT, Gemini, Claude Code, Cursor, VS Code). Stateless: cada POST es una petición completa,
+# así que no hay sesión que mantener ni estado que se quede en el contenedor.
+_MCP = {"mod": None, "fallo": None}
+_MCP_SEGUNDOS = 60            # ventana del límite de peticiones
+_MCP_MAX_PETICIONES = 120     # por minuto y por dirección: de sobra para un asistente
+_mcp_peticiones: dict = {}
+_mcp_cerradura = threading.Lock()
+
+
+def mcp_mod():
+    """Carga perezosa del servidor MCP. Si falla, /mcp contesta 503 y el resto del sitio sigue."""
+    if _MCP["mod"] is not None or _MCP["fallo"]:
+        return _MCP["mod"]
+    try:
+        ruta = os.path.join(RAIZ, "scripts")
+        if ruta not in sys.path:
+            sys.path.insert(0, ruta)
+        import mcp_openinfra  # noqa: E402
+        _MCP["mod"] = mcp_openinfra
+    except Exception as e:  # noqa: BLE001
+        _MCP["fallo"] = f"{type(e).__name__}: {e}"
+        return None
+    return _MCP["mod"]
+
+
+def _mcp_limite(ip: str) -> bool:
+    """True si puede entrar. Ventana deslizante por minuto; sin estado que persista en disco."""
+    ahora = time.time()
+    with _mcp_cerradura:
+        if len(_mcp_peticiones) > 5000:      # no dejar crecer el registro de IPs para siempre
+            for k in [k for k, v in _mcp_peticiones.items() if not v or ahora - v[-1] > _MCP_SEGUNDOS]:
+                _mcp_peticiones.pop(k, None)
+        marca = _mcp_peticiones.setdefault(ip, [])
+        marca[:] = [t for t in marca if ahora - t < _MCP_SEGUNDOS]
+        if len(marca) >= _MCP_MAX_PETICIONES:
+            return False
+        marca.append(ahora)
+        return True
 
 
 def cerebro():
@@ -319,6 +362,104 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(cuerpo)
 
+    def _html(self, cuerpo: str, codigo=200):
+        data = cuerpo.encode()
+        self.send_response(codigo)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Cache-Control", "public, max-age=300")
+        self.end_headers()
+        self.wfile.write(data)
+
+    def _mcp_ip(self) -> str:
+        """Detrás de Cloudflare la dirección real viene en la cabecera, no en client_address."""
+        ip = (self.headers.get("CF-Connecting-IP") or self.headers.get("X-Forwarded-For")
+              or self.client_address[0] or "?")
+        return ip.split(",")[0].strip()
+
+    def pagina_mcp(self):
+        """GET /mcp: la página para las personas que están leyendo la dirección del conector."""
+        mod = mcp_mod()
+        if mod is None:
+            return self._html("<!doctype html><html lang=\"es\"><body><p>El servidor MCP no está "
+                              "disponible ahora mismo.</p></body></html>", 503)
+        try:
+            return self._html(mod.pagina_html())
+        except Exception as e:  # noqa: BLE001
+            return self._html("<pre>%s</pre>" % html.escape(str(e)), 500)
+
+    def info_mcp(self):
+        """GET /api/mcp: qué hay detrás, para quien comprueba antes de conectar."""
+        mod = mcp_mod()
+        if mod is None:
+            return self._json({"error": "el servidor MCP no está disponible",
+                               "detalle": _MCP["fallo"]}, 503)
+        try:
+            return self._json({
+                "servidor": mod.SERVIDOR,
+                "version": mod.VERSION,
+                "herramientas": len(mod.HERRAMIENTAS),
+                "capas": len(mod.catalogo()["capas"]),
+                "transporte": "Streamable HTTP · POST JSON-RPC 2.0 en /mcp",
+                "autenticacion": None,
+                "limite_peticiones": f"{_MCP_MAX_PETICIONES} por minuto y por dirección",
+                "pagina": "/mcp",
+                "visor": mod.VISOR,
+                "ejemplo": {"method": "tools/list", "params": {}},
+            })
+        except Exception as e:  # noqa: BLE001
+            return self._json({"error": f"{type(e).__name__}: {e}"}, 500)
+
+    def rpc_mcp(self):
+        """POST /mcp: JSON-RPC 2.0 del servidor MCP. Sin sesión, sin estado, sin clave."""
+        mod = mcp_mod()
+        if mod is None:
+            return self._json({"jsonrpc": "2.0", "id": None,
+                               "error": {"code": -32000,
+                                         "message": "el servidor MCP no está disponible: %s" % _MCP["fallo"]}}, 503)
+        if not _mcp_limite(self._mcp_ip()):
+            self.send_response(429)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Retry-After", "60")
+            self.send_header("Access-Control-Allow-Origin", "*")
+            cuerpo = json.dumps({"jsonrpc": "2.0", "id": None,
+                                 "error": {"code": -32029, "message": "demasiadas peticiones; "
+                                          "espera un minuto"}}).encode()
+            self.send_header("Content-Length", str(len(cuerpo)))
+            self.end_headers()
+            self.wfile.write(cuerpo)
+            return
+        largo = int(self.headers.get("Content-Length") or 0)
+        if largo <= 0 or largo > 262144:
+            self._drena(largo)
+            return self._json({"jsonrpc": "2.0", "id": None,
+                               "error": {"code": -32600, "message": "cuerpo vacío o demasiado grande"}}, 400)
+        try:
+            peticion = json.loads(self.rfile.read(largo) or b"{}")
+        except Exception as e:  # noqa: BLE001
+            return self._json({"jsonrpc": "2.0", "id": None,
+                               "error": {"code": -32700, "message": f"json inválido: {e}"}}, 400)
+        if isinstance(peticion, list):
+            # Lotes: se resuelven una a una y se contestan en orden. Un lote vacío es error.
+            if not peticion:
+                return self._json({"jsonrpc": "2.0", "id": None,
+                                   "error": {"code": -32600, "message": "lote vacío"}}, 400)
+            respuestas = [mod.manejar(p) for p in peticion]
+            return self._json([r for r in respuestas if r is not None])
+        try:
+            respuesta = mod.manejar(peticion)
+        except Exception as e:  # noqa: BLE001
+            return self._json({"jsonrpc": "2.0", "id": peticion.get("id") if isinstance(peticion, dict) else None,
+                               "error": {"code": -32603, "message": f"fallo interno: {e}"}}, 500)
+        if respuesta is None:      # notificación: se acepta y no se contesta
+            self.send_response(202)
+            self.send_header("Access-Control-Allow-Origin", "*")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
+        self._json(respuesta)
+
     def do_OPTIONS(self):
         self.send_response(204)
         self.send_header("Access-Control-Allow-Origin", "*")
@@ -329,6 +470,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         ruta = self.path.split("?")[0]
+        if ruta in ("/mcp", "/mcp/"):
+            return self.pagina_mcp()
+        if ruta == "/api/mcp":
+            return self.info_mcp()
         if ruta.startswith("/api/"):
             return self.api(ruta)
 
@@ -411,6 +556,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         ruta = self.path.split("?")[0]
+        if ruta in ("/mcp", "/api/mcp"):
+            return self.rpc_mcp()
         if ruta == "/api/transcribir":
             return self._transcribir()
         if ruta != "/api/chat":
