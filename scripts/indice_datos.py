@@ -49,11 +49,10 @@ def limpia(t) -> str:
 
 
 def slug(s: str) -> str:
-    """Ancla de GitHub: minúsculas, sin tildes ni puntuación, espacios a guiones."""
-    import unicodedata
-    s = unicodedata.normalize("NFD", s.lower())
-    s = "".join(ch for ch in s if unicodedata.category(ch) != "Mn")
-    return re.sub(r"[^a-z0-9 \-]", "", s).strip().replace(" ", "-")
+    """Ancla de GitHub: minúsculas, sin puntuación, espacios a guiones; conserva tildes."""
+    s = s.lower()
+    s = re.sub(r"[^\w\s-]", "", s, flags=re.UNICODE)
+    return re.sub(r"\s+", "-", s.strip())
 
 
 def enlace(url: str) -> str:
