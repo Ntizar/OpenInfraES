@@ -4,25 +4,29 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 717,
+ "features": 880,
  "paneles_localizados": 2541,
- "descargado": "2026-12-04T05:17:07",
+ "descargado": "2026-12-04T06:24:56",
  "mensajes_top": [
   {
+   "texto": "PRECAUCION BANCOS DE NIEBLA",
+   "paneles": 110
+  },
+  {
    "texto": "CON NIEBLA MODERE VELOCIDAD",
-   "paneles": 114
+   "paneles": 110
   },
   {
    "texto": "@H @F",
-   "paneles": 81
+   "paneles": 82
   },
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
-   "paneles": 80
+   "paneles": 79
   },
   {
-   "texto": "PRECAUCION BANCOS DE NIEBLA",
-   "paneles": 72
+   "texto": "CONTROL MOVIL DE VELOCIDAD · CONTROL MOBIL DE VELOCIDADE",
+   "paneles": 27
   },
   {
    "texto": "CON NIEBLA MODERE LA VELOCIDAD · CON NEBOA MODERE A VELOCIDADE",
@@ -30,10 +34,10 @@
   },
   {
    "texto": "MAQUINAS EN TRATAMIENTO INVERNAL",
-   "paneles": 20
+   "paneles": 19
   },
   {
-   "texto": "VELOCIDAD CONTROLADA POR RADAR · VELOCITAT CONTROLADA PER RADAR",
+   "texto": "VELOCIDAD CONTROLADA POR RADAR · CON NIEBLA MODERE VELOCIDAD",
    "paneles": 9
   },
   {
@@ -41,16 +45,12 @@
    "paneles": 9
   },
   {
-   "texto": "CARRIL IZQUIERDO BUS-VAO · CARRIL ESQUERRE BUS-VAO",
-   "paneles": 7
-  },
-  {
-   "texto": "CONTROL DE VELOCIDAD POR RADAR",
-   "paneles": 6
+   "texto": "VELOCIDAD CONTROLADA POR RADAR · VELOCITAT CONTROLADA PER RADAR",
+   "paneles": 8
   }
  ],
- "sha256": "1b2b109cd09bdb4035a899b2712ba09a5e260e6e7c13134c51f88e61bfc42e86",
- "bytes": 153670,
+ "sha256": "85bcaefb5eae90c0d669d10490f5477cdc84c4799ff3bba418e497989b6ce236",
+ "bytes": 189779,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-04T05:18:49+00:00"
+ "sellado": "2026-12-04T06:25:07+00:00"
 }
