@@ -4,25 +4,25 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 758,
+ "features": 735,
  "paneles_localizados": 2541,
- "descargado": "2026-12-03T23:19:57",
+ "descargado": "2026-12-04T00:43:40",
  "mensajes_top": [
+  {
+   "texto": "VELOCIDAD CONTROLADA POR RADAR",
+   "paneles": 84
+  },
   {
    "texto": "@H @F",
    "paneles": 84
   },
   {
-   "texto": "VELOCIDAD CONTROLADA POR RADAR",
-   "paneles": 82
+   "texto": "CON NIEBLA MODERE VELOCIDAD",
+   "paneles": 74
   },
   {
    "texto": "MAQUINAS EN TRATAMIENTO INVERNAL",
-   "paneles": 81
-  },
-  {
-   "texto": "CON NIEBLA MODERE VELOCIDAD",
-   "paneles": 72
+   "paneles": 74
   },
   {
    "texto": "PRECAUCION BANCOS DE NIEBLA",
@@ -49,8 +49,8 @@
    "paneles": 7
   }
  ],
- "sha256": "71e6514325c98dcd788dc6021bf6049f720799f4cc1aa94db9eae7546d14b186",
- "bytes": 161839,
+ "sha256": "9b2185f6b1bb0b42af183942e52ac38a3cc927cf31fb367bca106592c117c50d",
+ "bytes": 157147,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-03T23:20:02+00:00"
+ "sellado": "2026-12-04T00:43:52+00:00"
 }
