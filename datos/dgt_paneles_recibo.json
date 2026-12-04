@@ -4,9 +4,9 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 1328,
+ "features": 1321,
  "paneles_localizados": 2541,
- "descargado": "2026-12-04T21:14:43",
+ "descargado": "2026-12-04T21:16:18",
  "mensajes_top": [
   {
    "texto": "SI BEBES NO CONDUZCAS",
@@ -17,12 +17,12 @@
    "paneles": 98
   },
   {
-   "texto": "LAS MANOS EN EL VOLANTE · EVITA DISTRACCION",
+   "texto": "TU UNICA TAREA ES CONDUCIR",
    "paneles": 98
   },
   {
-   "texto": "TU UNICA TAREA ES CONDUCIR",
-   "paneles": 97
+   "texto": "LAS MANOS EN EL VOLANTE · EVITA DISTRACCION",
+   "paneles": 98
   },
   {
    "texto": "CON NIEBLA MODERE VELOCIDAD",
@@ -49,8 +49,8 @@
    "paneles": 43
   }
  ],
- "sha256": "85fca07524a364f3d3768d218fd37f976b890076a1476d7e9da4f4310fa3710a",
- "bytes": 291050,
+ "sha256": "975f891e45d4096f24f2161dfc008c431df149bdae3ac505248893da09bdbd65",
+ "bytes": 289569,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-04T21:14:56+00:00"
+ "sellado": "2026-12-04T21:16:28+00:00"
 }
