@@ -1520,6 +1520,7 @@ const RESUMEN_NUM = {
   superficie_pot_regable_ha: ["hectáreas regables", 0],
   volumen_aprovechable_m3: ["m³ aprovechables", 0],
   poblacion: ["habitantes", 0], densidad: ["hab/km²", 1], paro_pct: ["% de paro", 1],
+  pib_eur: ["€ de PIB", 0], pib_pc: ["€/hab", 0], ipv_var: ["% de variación anual", 1],
   superficie_potencialmente_regable_ha: ["hectáreas potencialmente regables", 0]
 };
 
@@ -1756,6 +1757,12 @@ const CAPAS = [
   { id:"ine-paro", grupo:"Demografía", label:"Tasa de paro (EPA)", tipo:"poligono", on:false,
     color:"#ef4444", fichero:"datos/nuts2_es.geojson", zoomMin:5, opacidad:.62,
     peso:1.1, popupTitulo:"nombre", colorCampo:"color_paro", corteVar:"comunidades_paro" },
+  { id:"ine-pib", grupo:"Economía", label:"PIB per cápita", tipo:"poligono", on:false,
+    color:"#22c55e", fichero:"datos/nuts2_es.geojson", zoomMin:5, opacidad:.62,
+    peso:1.1, popupTitulo:"nombre", colorCampo:"color_pib_pc", corteVar:"comunidades_pib_pc" },
+  { id:"ine-ipv", grupo:"Vivienda", label:"Precio de la vivienda (var. anual)", tipo:"poligono", on:false,
+    color:"#f59e0b", fichero:"datos/nuts2_es.geojson", zoomMin:5, opacidad:.62,
+    peso:1.1, popupTitulo:"nombre", colorCampo:"color_ipv_var", corteVar:"comunidades_ipv_var" },
   { id:"ine-provincias", grupo:"Demografía", label:"Población por provincia (INE)", tipo:"poligono", on:false,
     color:"#31a354", fichero:"datos/nuts3_es.geojson", zoomMin:6, opacidad:.62,
     peso:1.1, popupTitulo:"nombre", colorCampo:"color", corteVar:"provincias_poblacion" },
@@ -2500,7 +2507,7 @@ for (const c of CAPAS) {
 
 // Version de los datos: se sube al regenerar los geojson. Sin ella el navegador puede seguir
 // sirviendo de cache un fichero viejo y los cambios no aparecen por mucho que recargues.
-const VER_DATOS = "2026-12-01c";
+const VER_DATOS = "2026-12-04a";
 
 const grupos = {}, capas = {}, conteo = {}, elementos = {}, datos = {}, INDICE = [];
 let INFO_CAPA = null;   // la capa cuyo resumen está abierto en el panel derecho (no se suelta)
@@ -3475,15 +3482,24 @@ function bloqueLeyenda(c) {
     // frecuencia: una leyenda de escala ordenada por cuántas provincias hay en cada tramo se lee
     // como un desorden ("fresco, frío, suave, cálido, templado"). Sin `colores` (Cercanías,
     // etiquetaCampo) manda la frecuencia, que es lo que interesa ahí.
-    .sort((a, b) => c.colores
-      ? Object.keys(c.colores).indexOf(a.lab) - Object.keys(c.colores).indexOf(b.lab)
-      : b.n - a.n);
+    .sort((a, b) => {
+      // Los cuatro tramos canónicos van por su orden natural (alto -> bajo), no por cuántas
+      // comunidades caen en cada uno: ordenados por frecuencia se leen como un desorden.
+      const ORDEN = ["bajo", "medio-bajo", "medio-alto", "alto"];
+      const ia = ORDEN.indexOf(a.lab), ib = ORDEN.indexOf(b.lab);
+      if (ia !== -1 && ib !== -1) return ib - ia;
+      return c.colores
+        ? Object.keys(c.colores).indexOf(a.lab) - Object.keys(c.colores).indexOf(b.lab)
+        : b.n - a.n;
+    });
   // Cercanias tiene 12 lineas + las de otros nucleos (R11, R17...): con tope 14 se ocultaba entera
   if (pares.length < 2 || pares.length > 40) return null;
 
   const cortes = (window.__cortes && c.corteVar) ? window.__cortes[c.corteVar] : null;
   const unidad = (c.corteVar || "").indexOf("paro") !== -1 ? " %"
                : (c.corteVar || "").indexOf("densidad") !== -1 ? " hab/km²"
+               : (c.corteVar || "").indexOf("pib_pc") !== -1 ? " €/hab"
+               : (c.corteVar || "").indexOf("ipv") !== -1 ? " %"
                : (c.corteVar || "").indexOf("poblacion") !== -1 ? " hab" : "";
   return "<h5>" + esc(c.label || c.id) + "</h5>" +
     (c.nota ? '<div class="ly-nota">' + esc(c.nota) + "</div>" : "") +
@@ -3665,6 +3681,8 @@ const ETIQUETA = {
   ccaa:"Comunidad", anio:"Año del dato", red:"Red", fuente:"Fuente del dato",
   estacion:"Estación de aforo", imd:"IMD · vehículos/día", pesados_pct:"% de pesados",
   densidad:"Densidad (hab/km²)", paro_pct:"Tasa de paro", superficie_km2:"Superficie (km²)",
+  pib_eur:"PIB a precios de mercado (€)", pib_pc:"PIB por habitante (€/hab)",
+  ipv_var:"Vivienda · variación anual del precio (%)",
   poblacion:"Población", nuts:"Código NUTS", tecnologia_ree:"Tecnología (REE)",
   // aeródromos (OurAirports) y alertas de desastre (GDACS)
   iata:"Código IATA", icao:"Código OACI", elevacion_m:"Altitud (m)",

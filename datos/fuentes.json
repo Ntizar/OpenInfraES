@@ -559,11 +559,11 @@
    "descargado": "2026-12-04",
    "features": 52,
    "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=2852",
-   "metodo": "padrón del INE cruzado por cod_ine con polígonos NUTS de Eurostat",
+   "metodo": "padrón del INE cruzado por nombre con polígonos NUTS de Eurostat",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes",
-   "bytes": 45195
+   "bytes": 49808
   },
   "ine-ccaa": {
    "capa": "ine-ccaa",
@@ -575,11 +575,11 @@
    "descargado": "2026-12-04",
    "features": 19,
    "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=2852",
-   "metodo": "padrón del INE cruzado por cod_ine con polígonos NUTS de Eurostat",
+   "metodo": "padrón del INE cruzado por nombre con polígonos NUTS de Eurostat",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes",
-   "bytes": 25149
+   "bytes": 32217
   },
   "ine-densidad": {
    "capa": "ine-densidad",
@@ -590,12 +590,12 @@
    "actualizado": "2026-12-04",
    "descargado": "2026-12-04",
    "features": 52,
-   "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=14506",
+   "url": null,
    "metodo": "población / superficie del polígono",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Elaborado desde tablas del INE",
-   "bytes": 45195
+   "bytes": 49808
   },
   "ine-paro": {
    "capa": "ine-paro",
@@ -607,11 +607,43 @@
    "descargado": "2026-12-04",
    "features": 19,
    "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=14506",
-   "metodo": "padrón del INE cruzado por cod_ine con polígonos NUTS de Eurostat",
+   "metodo": "EPA del INE (tabla 14506) cruzada por nombre con NUTS 2021",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes",
-   "bytes": 25149
+   "bytes": 32217
+  },
+  "ine-pib": {
+   "capa": "ine-pib",
+   "titulo": "PIB por habitante",
+   "fuente": "INE · Eurostat GISCO",
+   "editor": "INE (padrón y EPA) + Eurostat (geometrías NUTS 2021)",
+   "licencia": "datos abiertos INE · Eurostat CC BY 4.0",
+   "actualizado": "2026-12-04",
+   "descargado": "2026-12-04",
+   "features": 19,
+   "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=80109",
+   "metodo": "Contabilidad Regional del INE (tabla 80109) entre el padrón, sobre polígonos NUTS 2021",
+   "origen": "fichero",
+   "origen_txt": "Fichero",
+   "origen_detalle": "Contabilidad Regional del INE cruzada con NUTS de Eurostat",
+   "bytes": 32217
+  },
+  "ine-ipv": {
+   "capa": "ine-ipv",
+   "titulo": "Precio de la vivienda (variación anual)",
+   "fuente": "INE · Eurostat GISCO",
+   "editor": "INE (padrón y EPA) + Eurostat (geometrías NUTS 2021)",
+   "licencia": "datos abiertos INE · Eurostat CC BY 4.0",
+   "actualizado": "2026-12-04",
+   "descargado": "2026-12-04",
+   "features": 19,
+   "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=79540",
+   "metodo": "Índice de Precios de la Vivienda del INE (tabla 79540) sobre polígonos NUTS 2021",
+   "origen": "fichero",
+   "origen_txt": "Fichero",
+   "origen_detalle": "IPV del INE cruzado con NUTS de Eurostat",
+   "bytes": 32217
   },
   "l400": {
    "capa": "l400",
@@ -4699,5 +4731,5 @@
    "kb": 7
   }
  },
- "total_capas": 275
+ "total_capas": 277
 }

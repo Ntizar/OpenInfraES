@@ -104,28 +104,29 @@ NACIONAL = [
 # así no hay 76 códigos escritos a mano que se queden viejos.
 # ---------------------------------------------------------------------------
 TERRITORIOS = [
-    # (nombre en el INE, nombre corto para el visor/MCP, alias extra para tablas que no dicen «Total»)
-    ("Total Nacional", "España", ["total nacional", "nacional"]),
-    ("Andalucía", "Andalucía", []),
-    ("Aragón", "Aragón", []),
-    ("Asturias, Principado de", "Asturias", ["asturias"]),
-    ("Balears, Illes", "Baleares", ["balears", "baleares"]),
-    ("Canarias", "Canarias", []),
-    ("Cantabria", "Cantabria", []),
-    ("Castilla y León", "Castilla y León", []),
-    ("Castilla - La Mancha", "Castilla-La Mancha", ["castilla - la mancha", "castilla-la mancha"]),
-    ("Cataluña", "Cataluña", ["cataluna", "catalunya"]),
-    ("Comunitat Valenciana", "C. Valenciana", ["comunitat valenciana", "valenciana"]),
-    ("Extremadura", "Extremadura", []),
-    ("Galicia", "Galicia", []),
-    ("Madrid, Comunidad de", "Madrid", ["madrid"]),
-    ("Murcia, Región de", "Murcia", ["murcia"]),
-    ("Navarra, Comunidad Foral de", "Navarra", ["navarra"]),
-    ("País Vasco", "País Vasco", ["pais vasco"]),
-    ("Rioja, La", "La Rioja", ["rioja"]),
-    ("Ceuta", "Ceuta", []),
-    ("Melilla", "Melilla", []),
+    # (nombre en el INE, nombre corto, alias extra, código INE de CCAA — el mismo de nuts2)
+    ("Total Nacional", "España", ["total nacional", "nacional"], None),
+    ("Andalucía", "Andalucía", [], "01"),
+    ("Aragón", "Aragón", [], "02"),
+    ("Asturias, Principado de", "Asturias", ["asturias"], "03"),
+    ("Balears, Illes", "Baleares", ["balears", "baleares"], "04"),
+    ("Canarias", "Canarias", [], "05"),
+    ("Cantabria", "Cantabria", [], "06"),
+    ("Castilla y León", "Castilla y León", [], "07"),
+    ("Castilla - La Mancha", "Castilla-La Mancha", ["castilla - la mancha", "castilla-la mancha"], "08"),
+    ("Cataluña", "Cataluña", ["cataluna", "catalunya"], "09"),
+    ("Comunitat Valenciana", "C. Valenciana", ["comunitat valenciana", "valenciana"], "10"),
+    ("Extremadura", "Extremadura", [], "11"),
+    ("Galicia", "Galicia", [], "12"),
+    ("Madrid, Comunidad de", "Madrid", ["madrid"], "13"),
+    ("Murcia, Región de", "Murcia", ["murcia"], "14"),
+    ("Navarra, Comunidad Foral de", "Navarra", ["navarra"], "15"),
+    ("País Vasco", "País Vasco", ["pais vasco"], "16"),
+    ("Rioja, La", "La Rioja", ["rioja"], "17"),
+    ("Ceuta", "Ceuta", [], "18"),
+    ("Melilla", "Melilla", [], "19"),
 ]
+COD_TERRITORIO = {corto: cod for _, corto, _, cod in TERRITORIOS}
 
 FAMILIAS = [
     {
@@ -280,7 +281,7 @@ def resuelve_familia(familia):
     contiene = [norm(t) for t in familia["contiene"]]
     excluye = [norm(t) for t in familia["excluye"]]
     elegidos = {}
-    for nombre_ine, nombre_corto, extra in TERRITORIOS:
+    for nombre_ine, nombre_corto, extra, _cod in TERRITORIOS:
         alias = [norm(nombre_ine)] + [norm(a) for a in extra]
         candidatos = []
         for s in series:
@@ -366,6 +367,7 @@ def construye(limite=None):
                         continue
                     var_pct, var_pp = variacion(puntos, meta.get("unidad") or familia["unidad"])
                     bloque["territorios"][territorio] = {
+                        "cod_ine": COD_TERRITORIO.get(territorio),
                         "serie": codigo,
                         "unidad": meta.get("unidad") or familia["unidad"],
                         "ultimo": puntos[-1],

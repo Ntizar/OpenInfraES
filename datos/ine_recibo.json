@@ -2,29 +2,29 @@
  "fuente": "INE · Cifras Oficiales de Población (padrón)",
  "cortes": {
   "provincias_poblacion": [
-   319796,
-   587064,
-   1011792
+   326013,
+   627190,
+   1044405
   ],
   "provincias_poblacion_min": 83517,
   "provincias_poblacion_max": 6751251,
   "provincias_densidad": [
-   25.6,
-   64.1,
-   167.4
+   26.6,
+   65.1,
+   214.3
   ],
   "provincias_densidad_min": 8.5,
   "provincias_densidad_max": 10782.6,
   "comunidades_poblacion": [
    661537,
    1518486,
-   2383139
+   2695645
   ],
   "comunidades_poblacion_min": 83517,
   "comunidades_poblacion_max": 8472407,
   "comunidades_densidad": [
    63.7,
-   96.6,
+   107.5,
    293.3
   ],
   "comunidades_densidad_min": 25.3,
@@ -35,7 +35,21 @@
    14.3
   ],
   "comunidades_paro_min": 4.7,
-  "comunidades_paro_max": 30.2
+  "comunidades_paro_max": 30.2,
+  "comunidades_pib_pc": [
+   28374,
+   31847,
+   41205
+  ],
+  "comunidades_pib_pc_min": 22490,
+  "comunidades_pib_pc_max": 49949,
+  "comunidades_ipv_var": [
+   11.8,
+   12.9,
+   13.6
+  ],
+  "comunidades_ipv_var_min": 11.3,
+  "comunidades_ipv_var_max": 14.3
  },
  "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=2852",
  "api": "servicios.ine.es/wstempus/js/ES/DATOS_TABLA/2852",
@@ -44,6 +58,24 @@
   "comunidades": 2853
  },
  "total_nacional": null,
- "provincias_con_dato": 51,
- "nota": "Cruce por nombre normalizado; el INE no da código de municipio en esta tabla."
+ "provincias_con_dato": 52,
+ "nota": "Cruce por nombre normalizado; el INE no da código de municipio en esta tabla.",
+ "enriquecido": {
+  "pib": {
+   "fuente": "INE · Contabilidad Regional (tabla 80109)",
+   "periodo": "2025",
+   "campos": [
+    "pib_eur",
+    "pib_pc"
+   ]
+  },
+  "ipv": {
+   "fuente": "INE · IPV (tabla 79540)",
+   "periodo": "2025",
+   "campos": [
+    "ipv_var"
+   ]
+  },
+  "como_citar": "INE · Contabilidad Regional de España e IPV · API Tempus3 · CC BY 4.0"
+ }
 }

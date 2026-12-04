@@ -520,6 +520,12 @@ SEMANTICA: dict[str, tuple] = {
     "tramo_poblacion": ("Tramo de población", None, None),
     "tramo_densidad": ("Tramo de densidad", None, None),
     "tramo_paro": ("Tramo de paro", None, None),
+    "pib_eur": ("PIB a precios de mercado", "€", "Contabilidad Regional del INE; nivel total de la comunidad"),
+    "pib_pc": ("PIB por habitante", "€/hab", "PIB de la comunidad dividido por la población del padrón"),
+    "ipv_var": ("Precio de la vivienda · variación anual", "%", "Índice de Precios de Vivienda del INE"),
+    "tramo_pib_eur": ("Tramo de PIB", None, None),
+    "tramo_pib_pc": ("Tramo de PIB por habitante", None, None),
+    "tramo_ipv_var": ("Tramo de variación del precio de la vivienda", None, None),
     # --- transporte ---
     "linea": ("Línea", None, None),
     "ramal": ("Ramal", None, None),
@@ -699,7 +705,8 @@ for _sig in ("Mg", "Co", "Gs", "Gl", "Gnl", "Rr", "Rp", "Ve", "Cr"):
     SEMANTICA[_sig] = (f"Tráfico declarado «{_sig}»", None, "0/1, sigla del dataset original")
 
 # Los campos de color son pintura del visor, no información del mundo.
-COLORES = ("color", "color_tec", "color_densidad", "color_paro", "color_uso")
+COLORES = ("color", "color_tec", "color_densidad", "color_paro", "color_uso",
+           "color_pib_eur", "color_pib_pc", "color_ipv_var")
 
 
 

@@ -2,7 +2,7 @@
 
 **Visor:** <https://openinfraes-ntizar-ntizar.apps.nan.builders> · **Copia estática:** <https://ntizar.github.io/OpenInfraES/>
 
-**260 capas en 22 grupos temáticos** · 708.822 objetos · 1.395 campos distintos · 27 organismos · sin clave de API
+**262 capas en 22 grupos temáticos** · 708.889 objetos · 1.404 campos distintos · 27 organismos · sin clave de API
 
 No es un mapa con datos pegados detrás: es **un dato ordenado que además se puede mirar**. Cada capa
 con ficha declara de qué organismo sale, de cuándo es, qué licencia tiene y qué significa cada uno de
@@ -104,7 +104,7 @@ El producto (visor, chat, API, MCP) no inventa nada: lee esos ficheros.
 | `catalogo.html` | **El catálogo navegable**: las 267 capas del catálogo (260 de datos + 7 WMS), sus 1.395 campos distintos con su significado, su organismo y su licencia, con buscador. Generado por `scripts/catalogo_html.py`; no carga ni un vértice. |
 | `docs/INDICE-DATOS.md` | **El índice completo, capa por capa**: qué aporta cada una, objetos, editor, licencia, fecha del dato, fecha de descarga, URL y método. Generado por `scripts/indice_datos.py`. |
 | `scripts/` | **Un conector por fuente**. Cada uno con `--probar` (cuenta sin escribir) y `--tope N`. |
-| `datos/` | 636 MB de GeoJSON, recibos, índices, agregados y series. Es la base de datos. |
+| `datos/` | 714 MB de GeoJSON, recibos, índices, agregados y series. Es la base de datos. |
 | `tp/` | Motor de transporte público: índice GTFS (paradas, líneas, horarios) y planificador. |
 | `chat_openinfra.py` | Frase en castellano → `{verbo, texto, acciones}`. Reglas deterministas primero; modelo solo si no reconoce. |
 | `servidor_nan.py` | El servidor de producción: estáticos + `/api/chat`, `/api/parada`, `/api/horarios`, `/api/salud`, `/api/transcribir`. |
@@ -139,11 +139,11 @@ flowchart TD
 | `datos/esquema.json` | **Qué es cada campo**: etiqueta legible, unidad, cobertura, valores posibles, si sirve para cruzar. Sin esto, un `imd` es un número mudo. | `imd` → «Intensidad media diaria (veh/día)» |
 | `datos/vocabulario.json` | **Qué significa cada código**, por (capa, campo) y nunca global: `yes` no es lo mismo en un puente que en una vía. Traduce, conserva siglas y declara lo que no se puede traducir. | `dismount` → «desmonte» |
 | `datos/fuentes.json` | La ficha de cada fuente: título, editor, licencia, actualización, número de objetos y URL. | `paradas-autobus` → NAP/MITMA, 207.881 |
-| `datos/catalogo.json` | El contrato normalizado que audita la CI: capa, organismo, oficial sí/no, licencia. | 275 entradas |
-| `datos/capas.json` | El inventario que lee el agente: etiqueta, grupo, tipo, campos, clave territorial, verbos. | 260 capas |
+| `datos/catalogo.json` | El contrato normalizado que audita la CI: capa, organismo, oficial sí/no, licencia. | 277 entradas |
+| `datos/capas.json` | El inventario que lee el agente: etiqueta, grupo, tipo, campos, clave territorial, verbos. | 262 capas |
 | `datos/simplificado/` | Copia con menos vértices de las capas gordas (Douglas-Peucker). Es lo que baja el navegador. | ríos: 11,3 → 1,1 MB |
 | `datos/<capa>/` | Trozos por provincia o comunidad de las capas enormes: se carga solo el que se mira. | `paradas-autobus/` — 53 trozos |
-| `datos/indice_municipios.json` | Índice precalculado capa → municipio. Recorrer 260 ficheros tardaba más de 500 s; el índice tarda 0,2 s. | 32 capas con municipio |
+| `datos/indice_municipios.json` | Índice precalculado capa → municipio. Recorrer 262 ficheros tardaba más de 500 s; el índice tarda 0,2 s. | 32 capas con municipio |
 | `datos/agregado_*.csv` | Tablas agregadas para análisis rápido sin abrir el GeoJSON. | generación por comunidad |
 | `datos/store/`, `datos/oficial/` | Intermedios del pipeline. **No se sirven**: no son capas. | — |
 
@@ -174,7 +174,7 @@ flowchart TD
 | **Ciudad** | 8 | 56.752 |
 | **Servicios** | 7 | 51.618 |
 | **Gas** | 6 | 843 |
-| **DGT · Tráfico** | 6 | 16.442 |
+| **DGT · Tráfico** | 6 | 16.471 |
 | **Tiempo real** | 5 | 12.787 |
 | **Riesgo** | 5 | 10.305 |
 | **Red eléctrica** | 4 | 5.593 |
@@ -186,7 +186,7 @@ flowchart TD
 | **Riesgo de inundación** | 2 | 3.115 |
 | **Vivienda** | 1 | 8.111 |
 | **Patrimonio** | 1 | 20.116 |
-| **Total** | **260** | **708.822** |
+| **Total** | **260** | **708.851** |
 <!-- INDICE:FIN -->
 
 **Transporte** — paradas de autobús del NAP, metro y cercanías, red de Adif y AVE, puertos y
@@ -247,7 +247,7 @@ Estas no son estilo: cada una sale de un error que ya se cometió.
   la otra se retira del visor; y la ficha (`fuentes.json`) no puede contradecir al recibo, porque es
   lo que se lee para decidir qué es oficial.
 - **Nada repetido, todo accesible.** `scripts/duplicados.py` y `scripts/auditar_capas.py` lo
-  comprueban: 260 capas en el visor, 0 identificadores y 0 etiquetas repetidas.
+  comprueban: 262 capas en el visor, 0 identificadores y 0 etiquetas repetidas.
 - **No se reinterpretan siglas.** `Mg`, `Co` y `Gnl` de Puertos se conservan y se explican.
 - **Los códigos se traducen por (capa, campo).** `yes` en un puente no significa lo mismo que `yes`
   en una vía ciclista.
@@ -329,14 +329,14 @@ Las puertas que no se saltan:
 
 | | |
 |---|---|
-| Capas en el visor | **260** |
+| Capas en el visor | **262** |
 | Grupos temáticos | **22** |
-| Objetos | **708.822** |
-| Campos distintos documentados | **1.395** |
-| Entradas en el catálogo | **275** |
+| Objetos | **708.889** |
+| Campos distintos documentados | **1.404** |
+| Entradas en el catálogo | **277** |
 | Organismos citados | **27** |
 | Capas servidas por WMS (imagen) | 7 |
-| Tamaño de `datos/` | 636 MB |
+| Tamaño de `datos/` | 714 MB |
 
 **Lo que se actualiza solo** (basta relanzar el script): demanda y mix de REE cada 5 minutos,
 tráfico en vivo (incidencias y paneles de la DGT), posición de los trenes, precio del día siguiente

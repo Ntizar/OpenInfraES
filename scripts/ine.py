@@ -248,6 +248,93 @@ def aplica_paro(fichero, paro, etiqueta):
     print("  %-14s %2d con tasa de paro" % (etiqueta, n))
 
 
+def aplica_campo(fichero, valores, campo, paleta, nombres, etiqueta):
+    """Pinta un campo numérico por NOMBRE de comunidad, con cuartiles.
+
+    `valores` viene como {nombre normalizado: número}. Se cruza por `normaliza(nombre)` y no por
+    `cod_ine`: el código de esta capa no es el oficial del INE (Madrid es 12 aquí y 13 allí), así
+    que unir por código pone el PIB de Madrid sobre la población del País Vasco.
+    """
+    ruta = os.path.join(DATOS, fichero)
+    if not os.path.exists(ruta) or not valores:
+        return
+    d = json.load(open(ruta, encoding="utf-8"))
+    n = 0
+    for f in d["features"]:
+        clave = normaliza(f["properties"].get("nombre"))
+        v = valores.get(clave)
+        if v is not None:
+            f["properties"][campo] = v
+            n += 1
+    vals = sorted(f["properties"][campo] for f in d["features"]
+                  if f["properties"].get(campo) is not None)
+    if len(vals) > 3:
+        cortes = [vals[int(len(vals) * q)] for q in (0.25, 0.5, 0.75)]
+        for f in d["features"]:
+            v = f["properties"].get(campo)
+            if v is None:
+                continue
+            i = sum(1 for c in cortes if v >= c)
+            f["properties"]["color_" + campo] = paleta[i]
+            f["properties"]["tramo_" + campo] = nombres[i]
+    json.dump(d, open(ruta, "w", encoding="utf-8"), ensure_ascii=False)
+    print("  %-14s %2d con %s" % (etiqueta, n, campo))
+
+
+# El nombre con el que el INE llama a una comunidad no siempre es el del GeoJSON.
+ALIAS_TERRITORIO = {"c valenciana": "valencia", "comunitat valenciana": "valencia"}
+
+
+def indicadores_territoriales():
+    """Lee datos/ine/indicadores.json (lo deja scripts/ine_indicadores.py) por familia.
+
+    Devuelve {familia: {valores: {nombre normalizado: cifra}, periodo, unidad}}. Si el fichero no
+    está —clon recién bajado, cron que aún no ha pasado— se devuelve vacío y el padrón se publica
+    igual.
+    """
+    ruta = os.path.join(DATOS, "ine", "indicadores.json")
+    if not os.path.exists(ruta):
+        return {}
+    with open(ruta, encoding="utf-8") as f:
+        d = json.load(f)
+    salida = {}
+    for fid, fam in (d.get("territorial") or {}).items():
+        valores, periodo = {}, None
+        for nombre, t in (fam.get("territorios") or {}).items():
+            u = t.get("ultimo") or {}
+            if u.get("v") is None:
+                continue
+            clave = normaliza(nombre)
+            valores[ALIAS_TERRITORIO.get(clave, clave)] = u["v"]
+            if not periodo or str(u.get("p")) > str(periodo):
+                periodo = u.get("p")
+        if valores:
+            salida[fid] = {"valores": valores, "periodo": periodo,
+                           "unidad": fam.get("unidad"), "titulo": fam.get("titulo")}
+    return salida
+
+
+def aplica_pib(fichero, pib, etiqueta):
+    """PIB por comunidad: nivel en euros y per cápita con la población del propio GeoJSON."""
+    ruta = os.path.join(DATOS, fichero)
+    if not os.path.exists(ruta) or not pib:
+        return
+    d = json.load(open(ruta, encoding="utf-8"))
+    pc = {}
+    for f in d["features"]:
+        p = f["properties"]
+        clave, pob = normaliza(p.get("nombre")), p.get("poblacion")
+        if clave in pib and pob:
+            pc[clave] = round(pib[clave] / pob)
+    aplica_campo(fichero, {c: round(v) for c, v in pib.items()}, "pib_eur",
+                 ["#f0fdf4", "#86efac", "#22c55e", "#166534"],
+                 ["bajo", "medio-bajo", "medio-alto", "alto"], etiqueta)
+    aplica_campo(fichero, pc, "pib_pc",
+                 ["#f0fdf4", "#86efac", "#22c55e", "#166534"],
+                 ["bajo", "medio-bajo", "medio-alto", "alto"], etiqueta)
+    print("  %-14s %2d con PIB per cápita" % (etiqueta, len(pc)))
+
+
 def main():
     print("  INE · Cifras oficiales del padrón")
     prov_nom = poblacion(2852)
@@ -256,8 +343,23 @@ def main():
     import sys
     sys.path.insert(0, os.path.join(RAIZ, "scripts"))
     from normaliza import PROVINCIAS, CCAA
-    prov = {cod: prov_nom.get(normaliza(nom)) for cod, (nom, _) in PROVINCIAS.items()}
-    com = {cod: com_nom.get(normaliza(nom)) for cod, (nom, _) in CCAA.items()}
+    # El padrón nombra algunas comunidades de otra forma («Comunitat Valenciana», «Balears»,
+    # «Castilla León y») y el cruce por nombre se dejaba fuera Valencia, Baleares y Castilla y León.
+    alias_padron = {"valencia": ["comunitat valenciana", "comunidad valenciana"],
+                    "baleares": ["balears", "illes balears", "balears illes"],
+                    "castilla y leon": ["castilla leon y", "castilla y leon"]}
+
+    def busca_padron(tabla, nom):
+        clave = normaliza(nom)
+        if clave in tabla:
+            return tabla[clave]
+        for a in alias_padron.get(clave, []):
+            if a in tabla:
+                return tabla[a]
+        return None
+
+    prov = {cod: busca_padron(prov_nom, nom) for cod, (nom, _) in PROVINCIAS.items()}
+    com = {cod: busca_padron(com_nom, nom) for cod, (nom, _) in CCAA.items()}
     prov = {k: v for k, v in prov.items() if v}
     com = {k: v for k, v in com.items() if v}
     print("  provincias con dato: %d · comunidades con dato: %d" % (len(prov), len(com)))
@@ -273,6 +375,25 @@ def main():
     except Exception as e:
         print("  EPA no disponible:", str(e)[:60])
 
+    # PIB y precio de la vivienda por comunidad, de datos/ine/indicadores.json (API Tempus3).
+    # Son campos del mismo GeoJSON: el visor los pinta con color_pib_pc / color_ipv_var y la ficha
+    # los enseña con su periodo. Si el fichero no está, el padrón se publica igual.
+    ind = indicadores_territoriales()
+    pib = (ind.get("pib-ccaa") or {}).get("valores") or {}
+    ipv = (ind.get("ipv-ccaa") or {}).get("valores") or {}
+    if pib:
+        print("  PIB: %d comunidades, dato de %s" % (len(pib), ind["pib-ccaa"]["periodo"]))
+        aplica_pib("nuts2_es.geojson", pib, "comunidades")
+    else:
+        print("  PIB: sin datos (falta datos/ine/indicadores.json)")
+    if ipv:
+        print("  IPV: %d comunidades, dato de %s" % (len(ipv), ind["ipv-ccaa"]["periodo"]))
+        aplica_campo("nuts2_es.geojson", ipv, "ipv_var",
+                     ["#fefce8", "#fde047", "#f59e0b", "#b45309"],
+                     ["bajo", "medio-bajo", "medio-alto", "alto"], "comunidades")
+    else:
+        print("  IPV: sin datos")
+
     # cortes de los tramos, para que la leyenda del visor muestre RANGOS y no solo etiquetas
     cortes = {}
     for fichero, clave in (("nuts3_es.geojson", "provincias"), ("nuts2_es.geojson", "comunidades")):
@@ -281,9 +402,9 @@ def main():
             continue
         d = json.load(open(ruta, encoding="utf-8"))
         for campo, nombre in (("poblacion", "poblacion"), ("densidad", "densidad"),
-                              ("paro_pct", "paro")):
+                              ("paro_pct", "paro"), ("pib_pc", "pib_pc"), ("ipv_var", "ipv_var")):
             vals = sorted(f["properties"][campo] for f in d["features"]
-                          if f["properties"].get(campo))
+                          if f["properties"].get(campo) is not None)
             if len(vals) > 3:
                 cortes[clave + "_" + nombre] = [round(vals[int(len(vals) * q)], 1)
                                                 for q in (0.25, 0.5, 0.75)]
@@ -299,6 +420,15 @@ def main():
         "total_nacional": prov.get("__total__"),
         "provincias_con_dato": len([k for k in prov if k != "__total__"]),
         "nota": "Cruce por nombre normalizado; el INE no da código de municipio en esta tabla.",
+        "enriquecido": {
+            "pib": {"fuente": "INE · Contabilidad Regional (tabla 80109)",
+                    "periodo": (ind.get("pib-ccaa") or {}).get("periodo"),
+                    "campos": ["pib_eur", "pib_pc"] if pib else []},
+            "ipv": {"fuente": "INE · IPV (tabla 79540)",
+                    "periodo": (ind.get("ipv-ccaa") or {}).get("periodo"),
+                    "campos": ["ipv_var"] if ipv else []},
+            "como_citar": "INE · Contabilidad Regional de España e IPV · API Tempus3 · CC BY 4.0",
+        },
     }
     json.dump(recibo, open(os.path.join(DATOS, "ine_recibo.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
