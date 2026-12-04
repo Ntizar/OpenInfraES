@@ -2,7 +2,7 @@
 
 <!-- GENERADO por scripts/indice_datos.py — no editar a mano. -->
 
-**260 capas de datos · 708.959 objetos · 22 grupos · 7 capas WMS · actualizado el 2026-12-04.**
+**260 capas de datos · 708.963 objetos · 22 grupos · 7 capas WMS · actualizado el 2026-12-04.**
 
 Cada fila dice **qué información aporta la capa** (título y campos con los que se consulta), cuántos objetos tiene, **quién publica el dato**, con qué licencia, de cuándo es el dato y la URL exacta de la fuente. Las capas WMS y los intermedios del pipeline van en secciones aparte: no son capas de datos.
 
@@ -20,7 +20,7 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 | [Ciudad](#ciudad) | 8 | 56.752 |
 | [Servicios](#servicios) | 7 | 51.618 |
 | [Gas](#gas) | 6 | 843 |
-| [DGT · Tráfico](#dgt-tráfico) | 6 | 16.523 |
+| [DGT · Tráfico](#dgt-tráfico) | 6 | 16.527 |
 | [Tiempo real](#tiempo-real) | 5 | 12.848 |
 | [Riesgo](#riesgo) | 5 | 10.300 |
 | [Red eléctrica](#red-eléctrica) | 4 | 5.593 |
@@ -32,7 +32,7 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 | [Riesgo de inundación](#riesgo-de-inundación) | 2 | 3.115 |
 | [Vivienda](#vivienda) | 1 | 8.111 |
 | [Patrimonio](#patrimonio) | 1 | 20.116 |
-| **Total** | **260** | **708.959** |
+| **Total** | **260** | **708.963** |
 
 ## Agua
 
@@ -314,8 +314,8 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 | `sct-camaras` | **Cámaras de tráfico (Cataluña · SCT).** Provincia. | 38 | DGT · NAP de Tráfico | reutilización con atribución | — | 2026-12-04 | [https://nap.dgt.es](https://nap.dgt.es) | DATEX II v3 (XML) del NAP de Tráfico · Càmeres de trànsit · Generalitat de Catalunya |
 | `dgt-camaras` | **Cámaras de tráfico (DGT).** Provincia. | 1.977 | DGT · NAP de Tráfico | reutilización con atribución | — | 2026-12-04 | [https://nap.dgt.es](https://nap.dgt.es) | DATEX II v3 (XML) del NAP de Tráfico · Cámaras DGT DATEX2 v3.7 |
 | `euskadi-camaras` | **Cámaras de tráfico (País Vasco).** Provincia. | 131 | DGT · NAP de Tráfico | reutilización con atribución | — | 2026-12-04 | [https://nap.dgt.es](https://nap.dgt.es) | DATEX II v3 (XML) del NAP de Tráfico · Cámaras de tráfico de Euskadi · Open Data Euskadi |
-| `dgt-incidencias` | **Incidencias en tiempo real.** Provincia, Estado. | 1.325 | DGT · NAP de Tráfico | reutilización con atribución | — | 2026-12-04 | [https://nap.dgt.es](https://nap.dgt.es) | DATEX II v3 (XML) del NAP de Tráfico · Incidencias DGT DATEX2 v3.7 |
-| `dgt-paneles` | **Paneles de mensaje variable.** Provincia. | 908 | DGT · NAP de Tráfico | reutilización con atribución | — | 2026-12-04 | [https://nap.dgt.es](https://nap.dgt.es) | DATEX II v3 (XML) del NAP de Tráfico · Paneles DGT DATEX2 v3.7 |
+| `dgt-incidencias` | **Incidencias en tiempo real.** Provincia, Estado. | 1.328 | DGT · NAP de Tráfico | reutilización con atribución | — | 2026-12-04 | [https://nap.dgt.es](https://nap.dgt.es) | DATEX II v3 (XML) del NAP de Tráfico · Incidencias DGT DATEX2 v3.7 |
+| `dgt-paneles` | **Paneles de mensaje variable.** Provincia. | 909 | DGT · NAP de Tráfico | reutilización con atribución | — | 2026-12-04 | [https://nap.dgt.es](https://nap.dgt.es) | DATEX II v3 (XML) del NAP de Tráfico · Paneles DGT DATEX2 v3.7 |
 | `dgt-electrolineras` | **Puntos de recarga eléctrica.** Municipio, Potencia máx. (kW), Población del municipio, Año del padrón, Provincia del municipio. | 12.144 | DGT · NAP de Tráfico | reutilización con atribución | — | 2026-12-04 | [https://nap.dgt.es](https://nap.dgt.es) | DATEX II v3 (XML) del NAP de Tráfico · Puntos de recarga eléctrica para vehículos |
 
 ## Tiempo real
@@ -333,7 +333,7 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 | Capa | Aporta | Objetos | Editor | Licencia | Fecha dato | Descargado | URL | Método |
 |---|---|---:|---|---|---|---|---|---|
 | `alertas-gdacs` | **Alertas de desastre (120 días).** Tipo de evento, Nivel de alerta. | 1 | GDACS (JRC) | abierta con atribución | 2026-11-17T07:43 | 2026-12-04 | [https://www.gdacs.org/xml/rss.xml](https://www.gdacs.org/xml/rss.xml) | RSS público acumulativo, bbox de España, ventana de 120 días |
-| `aemet-zonas` | **Avisos AEMET (zonas).** Provincia, Zona, Nivel de alerta, Nivel de aviso, Estado. | 36 | AEMET · Meteoalerta | © AEMET, citar como autora | 20261203 | 2026-12-04T09:13:37 | [https://www.aemet.es/es/eltiempo/prediccion/avisos](https://www.aemet.es/es/eltiempo/prediccion/avisos) | tar.gz de GeoJSON de la pagina de avisos (sin clave) |
+| `aemet-zonas` | **Avisos AEMET (zonas).** Provincia, Zona, Nivel de alerta, Nivel de aviso, Estado. | 36 | AEMET · Meteoalerta | © AEMET, citar como autora | 20261203 | 2026-12-04T09:18:29 | [https://www.aemet.es/es/eltiempo/prediccion/avisos](https://www.aemet.es/es/eltiempo/prediccion/avisos) | tar.gz de GeoJSON de la pagina de avisos (sin clave) |
 | `fallas-qafi` | **Fallas activas del Cuaternario (QAFI v4).** Nombre. | 201 | IGME-CSIC · Quaternary Active Faults Database of Iberia (QAFI v4) | CC BY-SA 4.0 · compartir igual (atribuir a IGME-CSIC / QAFI) | 2026-11-25T21:52:28Z | 2026-11-25T21:52:28Z | [https://mapas.igme.es/gis/rest/services/BasesDatos/IGME_QAFI_…](https://mapas.igme.es/gis/rest/services/BasesDatos/IGME_QAFI_v4/MapServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson) | GeoJSON directo del MapServer (f=geojson). Sin WFS en el IGME: el WFSServer devuelve 400. Códigos numéricos traducidos con QAFI_v4_Guide.pdf |
 | `incendios-effis` | **Incendios forestales · superficie quemada (EFFIS).** Provincia, Superficie. | 9.952 | European Commission JRC · WFS mapserver EFFIS (capa MODIS burned area) | Copernicus: reutilización libre con atribución (© Unión Europea, Copernicus EMS · EFFIS) | 2026-11-25T21:08:59Z | 2026-11-25T21:08:59Z | [https://maps.effis.emergency.copernicus.eu/effis?service=WFS&…](https://maps.effis.emergency.copernicus.eu/effis?service=WFS&version=1.1.0&request=GetFeature&typeName=ms:modis.ba.poly&bbox=-18.5,27.5,4.6,44.0) | WFS 1.1.0 GML paginado por startIndex (el servidor no admite GeoJSON) → anillo exterior, redondeo a 4 decimales, decimado a 250 vértices |
 | `sismos` | **Sismos.** Tipo de magnitud sísmica, Profundidad. | 110 | seismicportal.eu | abierta con atribución | 2026-11-27 | 2026-12-04 | [https://www.seismicportal.eu/fdsnws/event/1/query](https://www.seismicportal.eu/fdsnws/event/1/query) | FDSN query con bbox de Espana |
