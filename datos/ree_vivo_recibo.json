@@ -2,7 +2,7 @@
  "fuente": "REE · ESIOS",
  "url": "https://api.esios.ree.es/indicators",
  "fecha": "2026-12-04",
- "descargado": "2026-12-04T00:58:01",
+ "descargado": "2026-12-04T01:01:24",
  "indicadores_ok": 27,
  "indicadores_probados": 27,
  "series": {
@@ -14,7 +14,7 @@
   },
   "demanda_gen": {
    "id": 10004,
-   "puntos": 22,
+   "puntos": 23,
    "ultimo": 28001.0,
    "hora": "01:45"
   },
@@ -104,7 +104,7 @@
   },
   "co2": {
    "id": 10355,
-   "puntos": 22,
+   "puntos": 23,
    "ultimo": 0.22,
    "hora": "01:45"
   },
