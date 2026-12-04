@@ -4007,8 +4007,12 @@ function abrirPanelDato(p, c, latlng) {
                  (p.mensaje ? p.mensaje + (p.carretera ? " — " + p.carretera : "") : null) ||
                  p.lugar || "Sin nombre";
 
-  // atributos: los declarados por la capa primero, luego el resto
-  const preferidos = (c.campos || []).concat(Object.keys(ETIQUETA));
+  // atributos: los declarados por la capa primero, luego el resto.
+  // `campos` llega del catálogo de DOS formas: lista de campos (las capas nuevas) u objeto
+  // campo→campo (las 132 antiguas, escritas por el generador). Con objeto, `.concat` revienta
+  // y la ficha se quedaba vacía — se pinchaba un punto y no pasaba nada. Se normaliza aquí.
+  const declarados = Array.isArray(c.campos) ? c.campos : Object.keys(c.campos || {});
+  const preferidos = declarados.concat(Object.keys(ETIQUETA));
   const claves = [];
   for (const k of preferidos) {
     if (!(k in p) || CAMPOS_OCULTOS.has(k) || claves.includes(k)) continue;
