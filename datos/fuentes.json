@@ -981,15 +981,15 @@
    "fuente": "EMSC-CSEM",
    "editor": "seismicportal.eu",
    "licencia": "abierta con atribución",
-   "actualizado": "2026-11-26",
+   "actualizado": "2026-11-27",
    "descargado": "2026-12-04",
-   "features": 118,
+   "features": 106,
    "url": "https://www.seismicportal.eu/fdsnws/event/1/query",
    "metodo": "FDSN query con bbox de Espana",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 38771
+   "bytes": 34910
   },
   "paradas-autobus": {
    "capa": "paradas-autobus",
@@ -1048,7 +1048,7 @@
    "fuente": "NASA FIRMS",
    "editor": "NASA LANCE / EOSDIS",
    "licencia": "Datos abiertos NASA (FIRMS/LANCE) · atribución «NASA FIRMS»",
-   "actualizado": "2026-12-03T23:42:41Z",
+   "actualizado": "2026-12-04T00:42:41Z",
    "descargado": "2026-12-04",
    "features": 32,
    "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/",
@@ -1065,16 +1065,16 @@
    "fuente": "MITECO",
    "editor": "MITECO · Índice Nacional de Calidad del Aire",
    "licencia": "Reutilización libre con atribución (© MITECO)",
-   "actualizado": "2026-12-03T22:00:00",
+   "actualizado": "2026-12-03T23:00:00",
    "descargado": "2026-12-04",
-   "features": 540,
+   "features": 541,
    "url": "https://ica.miteco.es/datos/ica-ultima-hora.csv",
    "metodo": "CSV nacional de la última hora; índice ≥10 se divide entre 10 y se marca parcial",
    "aviso": "Datos provisionales y no validados, y el índice es el peor de los contaminantes de esa estación (PM10, PM2,5, O3, NO2, SO2). Una estación «parcial» midió menos contaminantes de los que puede medir.",
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "Fichero descargado del organismo",
-   "bytes": 172511
+   "bytes": 172485
   },
   "peajes": {
    "capa": "peajes",
@@ -1492,7 +1492,7 @@
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 159510
+   "bytes": 159501
   },
   "dgt-incidencias": {
    "capa": "dgt-incidencias",
@@ -1502,13 +1502,13 @@
    "licencia": "reutilización con atribución",
    "actualizado": null,
    "descargado": "2026-12-04",
-   "features": 777,
+   "features": 764,
    "url": "https://nap.dgt.es",
    "metodo": "DATEX II v3 (XML) del NAP de Tráfico · Incidencias DGT DATEX2 v3.7",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 342754
+   "bytes": 338072
   },
   "dgt-electrolineras": {
    "capa": "dgt-electrolineras",
@@ -1532,15 +1532,15 @@
    "fuente": "Operadores (Renfe)",
    "editor": "GTFS-Realtime",
    "licencia": "condiciones del editor",
-   "actualizado": "2026-12-03T23:42:42",
-   "descargado": "2026-12-03T23:42:41",
-   "features": 8,
+   "actualizado": "2026-12-04T00:42:42",
+   "descargado": "2026-12-04T00:42:42",
+   "features": 5,
    "url": "https://gtfsrt.renfe.com/vehicle_positions.pb",
    "metodo": "protobuf GTFS-RT, refresco continuo",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 2313
+   "bytes": 1491
   },
   "aemet-zonas": {
    "capa": "aemet-zonas",
@@ -1549,7 +1549,7 @@
    "editor": "AEMET · Meteoalerta",
    "licencia": "© AEMET, citar como autora",
    "actualizado": "20261203",
-   "descargado": "2026-12-04T00:47:20",
+   "descargado": "2026-12-04T00:58:12",
    "features": 36,
    "url": "https://www.aemet.es/es/eltiempo/prediccion/avisos",
    "metodo": "tar.gz de GeoJSON de la pagina de avisos (sin clave)",
