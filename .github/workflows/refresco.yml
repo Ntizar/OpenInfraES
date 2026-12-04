@@ -83,6 +83,11 @@ jobs:
           python scripts/agregados.py || true
           python scripts/fuentes_visor.py || true
           python scripts/catalogo.py || true
+          # El indice de capas se genera ANTES de cifras: cifras reescribe la cabecera y la
+          # tabla del README, e indice_datos reescribe el bloque INDICE:INICIO con las capas.
+          python scripts/catalogo_ia.py || true
+          python scripts/indice_datos.py || true
+          python scripts/catalogo_html.py || true
           python scripts/cifras.py || true
           python scripts/snapshot.py || true
           # burbujas nacionales de las capas de puntos (50-100 KB por capa): el visor las pinta
@@ -121,7 +126,7 @@ jobs:
           # 'PROYECTO.md' did not match any files") y el `|| true` lo tapaba: los datos se
           # refrescaban y nunca se commiteaban. Se añade fichero a fichero, solo si existe.
           git add -A datos/
-          for f in README.md docs/BIBLIOTECA.md PROYECTO.md GUIA.md; do
+          for f in README.md docs/BIBLIOTECA.md docs/INDICE-DATOS.md PROYECTO.md GUIA.md catalogo.html; do
             if [ -e "$f" ]; then git add "$f"; fi
           done
           if git diff --cached --quiet; then

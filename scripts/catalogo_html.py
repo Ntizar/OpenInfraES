@@ -136,7 +136,7 @@ let texto = "";
 // Capas, campos y organismos: tres cosas que no cambian entre refrescos. Los objetos cambian con
 // las series vivas (focos de calor, terremotos), así que se cuentan por filtro, no en la cabecera.
 $("#cifras").innerHTML = "<b>" + CAPAS.length + "</b> capas · <b>" +
-  CAPAS.reduce((s, c) => s + c.campos.length, 0) + "</b> campos · <b>" +
+  new Set(CAPAS.flatMap(c => c.campos.map(x => x.k))).size + "</b> campos distintos · <b>" +
   new Set(CAPAS.map(c => c.organismo).filter(Boolean)).size + "</b> organismos";
 
 const cont = $("#grupos");

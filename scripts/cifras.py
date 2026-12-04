@@ -115,7 +115,8 @@ def medidas():
     # Las capas `wms` son imagen servida por otro: se pintan, pero no tienen objetos ni entran
     # en el recuento de capas con datos (si no, «104 capas» pasaría a 107 y el desglose por
     # grupo tendría filas con 0 objetos).
-    capas = [c for c in leer_array_capas(html) if c.get("tipo") != "wms"]
+    todas = leer_array_capas(html)
+    capas = [c for c in todas if c.get("tipo") != "wms"]
 
     fuentes = json.load(open(os.path.join(DATOS, "fuentes.json"), encoding="utf-8"))
     cat = fuentes.get("capas", {})
@@ -126,12 +127,31 @@ def medidas():
         c = json.load(open(ruta_cat, encoding="utf-8"))
         organismos = len({v["organismo"] for v in c.get("capas", {}).values() if v.get("organismo")})
 
+    campos = 0
+    ruta_esq = os.path.join(DATOS, "esquema.json")
+    if os.path.exists(ruta_esq):
+        e = json.load(open(ruta_esq, encoding="utf-8"))
+        campos = len({k for c in e.get("capas", []) for k in (c.get("campos") or {})})
+
+    tamano = 0
+    for raiz, _, ficheros in os.walk(DATOS):
+        for f in ficheros:
+            try:
+                tamano += os.path.getsize(os.path.join(raiz, f))
+            except OSError:
+                pass
+
+    detalle = objetos_por_grupo(capas, cat)
     return {
         "capas": len(capas),
         "grupos": len({c["grupo"] for c in capas}),
         "entradas": len(cat),
         "organismos": organismos,
-        "detalle": objetos_por_grupo(capas, cat),
+        "wms": len(todas) - len(capas),
+        "objetos": sum(o for _, _, o in detalle),
+        "campos": campos,
+        "tamano_mb": int(round(tamano / (1024 * 1024))),
+        "detalle": detalle,
     }
 
 
@@ -150,6 +170,11 @@ def tabla_grupos(v):
 # cada patrón tiene que casar con lo que hay escrito; el grupo 2 es la cifra vieja y el 3 lo que
 # viene detrás (para no comerse la frase)
 PATRONES = [
+    # README, cabecera completa: capas, grupos, objetos, campos y organismos
+    (r"(\*\*)(\d+)( capas en \d+ grupos temáticos\*\* · )([\d.]+)( objetos · )([\d.]+)( campos distintos · )(\d+)( organismos)",
+     lambda m, v: f"**{v['capas']} capas en {v['grupos']} grupos temáticos** · "
+                  f"{_miles(v['objetos'])} objetos · {_miles(v['campos'])} campos distintos · "
+                  f"{v['organismos']} organismos"),
     # README, cabecera de capas
     (r"(\*\*)(\d+)( capas en \d+ grupos temáticos\*\*)",
      lambda m, v: f"{m.group(1)}{v['capas']} capas en {v['grupos']} grupos temáticos**"),
@@ -157,6 +182,16 @@ PATRONES = [
     # tablas de estado
     (r"(\| Capas en el visor \| \*\*)(\d+)(\*\* \|)",
      lambda m, v: f"{m.group(1)}{v['capas']}{m.group(3)}"),
+    (r"(\| Objetos \| \*\*)([\d.]+)(\*\* \|)",
+     lambda m, v: f"{m.group(1)}{_miles(v['objetos'])}{m.group(3)}"),
+    (r"(\| Campos distintos documentados \| \*\*)([\d.]+)(\*\* \|)",
+     lambda m, v: f"{m.group(1)}{_miles(v['campos'])}{m.group(3)}"),
+    (r"(\| Entradas en el catálogo \| \*\*)(\d+)(\*\* \|)",
+     lambda m, v: f"{m.group(1)}{v['entradas']}{m.group(3)}"),
+    (r"(\| Capas servidas por WMS \(imagen\) \| )(\d+)( \|)",
+     lambda m, v: f"{m.group(1)}{v['wms']}{m.group(3)}"),
+    (r"(\| Tamaño de `datos/` \| )([\d.]+)( MB \|)",
+     lambda m, v: f"{m.group(1)}{v['tamano_mb']}{m.group(3)}"),
     # README, el catálogo citado en prosa: «—N entradas, incluidas las que no son capa—»
     (r"(—)(\d+)( entradas, incluidas)", lambda m, v: f"{m.group(1)}{v['entradas']}{m.group(3)}"),
     (r"(\| Grupos temáticos \| \*\*)(\d+)(\*\*)",
@@ -165,6 +200,22 @@ PATRONES = [
      lambda m, v: f"{m.group(1)}{v['entradas']}{m.group(3)}"),
     (r"(\| Organismos citados \| \*\*)(\d+)(\*\*)",
      lambda m, v: f"{m.group(1)}{v['organismos']}{m.group(3)}"),
+    # README, inventario y catálogo en las tablas de ficheros
+    (r"(\| `datos/` \| )([\d.]+)( MB de GeoJSON)",
+     lambda m, v: f"{m.group(1)}{v['tamano_mb']}{m.group(3)}"),
+    (r"(\| `datos/catalogo.json` \|.*\| )(\d+)( entradas \|)",
+     lambda m, v: f"{m.group(1)}{v['entradas']}{m.group(3)}"),
+    (r"(\| `datos/capas.json` \|.*\| )(\d+)( capas \|)",
+     lambda m, v: f"{m.group(1)}{v['capas']}{m.group(3)}"),
+    (r"(Recorrer )(\d+)( ficheros)", lambda m, v: f"{m.group(1)}{v['capas']}{m.group(3)}"),
+    # README, catálogo navegable y chat
+    (r"(las )(\d+)( capas, sus )([\d.]+)( campos)",
+     lambda m, v: f"{m.group(1)}{v['capas']}{m.group(3)}{_miles(v['campos'])}{m.group(5)}"),
+    (r"(las )(\d+)( capas con su grupo)",
+     lambda m, v: f"{m.group(1)}{v['capas']}{m.group(3)}"),
+    (r"(sin descargar )(\d+)( MB)", lambda m, v: f"{m.group(1)}{v['tamano_mb']}{m.group(3)}"),
+    (r"(comprueban: )(\d+)( capas en el visor)",
+     lambda m, v: f"{m.group(1)}{v['capas']}{m.group(3)}"),
     # PROYECTO, titular: «**99 capas en 17 grupos.**»
     (r"(\*\*)(\d+)( capas en \d+ grupos\.\*\*)",
      lambda m, v: f"{m.group(1)}{v['capas']} capas en {v['grupos']} grupos.**"),
