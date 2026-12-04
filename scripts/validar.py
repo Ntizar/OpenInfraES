@@ -315,7 +315,11 @@ def main():
 
     # (c) el mismo fichero en dos capas solo vale si cada una lo filtra de otra forma
     bloque = html[html.index("const CAPAS = ["):]
-    trozos = re.split(r"\n  \{ id:\"", bloque)[1:]
+    # Un `*/` seguido de coma deja una elisión: `CAPAS` tiene un elemento menos de los que
+    # parece y `for...of` entrega undefined. El visor arranca en negro sin error visible.
+    if re.search(r"\*/\s*,", bloque):
+        error("coma tras comentario en CAPAS: crea un hueco y deja el visor en negro")
+    trozos = re.split(r"\n\s*\{\s*id:\"", bloque)[1:]
     usa = {}
     for t in trozos:
         cid = t.split('"')[0]

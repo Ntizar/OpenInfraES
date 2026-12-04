@@ -51,6 +51,10 @@ def main():
         return
     trozos = [objeto(c) for c in nuevas]
     html = html[:fin] + ",\n" + ",\n".join(trozos) + html[fin:]
+    # Una coma tras un comentario de bloque (`*/,`) no separa objetos: crea un hueco en el
+    # array. `CAPAS.length` sube, pero `for (const c of CAPAS)` recibe `undefined` y el visor
+    # se queda en negro antes de pintar la base. Ocurrió con el bloque de ráster.
+    html = re.sub(r"(\*/\s*),", r"\1", html)
     with open(INDEX, "w", encoding="utf-8") as fh:
         fh.write(html)
     print("insertadas %d; CAPAS ahora %d" % (len(nuevas), len(existentes) + len(nuevas)))
