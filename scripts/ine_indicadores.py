@@ -93,6 +93,10 @@ NACIONAL = [
      "Movimientos Turísticos en Fronteras (FRONTUR)", 23981),
     ("empresas", "Empresas activas (DIRCE)", "DIR1", "empresas", "anual",
      "Directorio Central de Empresas (DIRCE)", 39375),
+    ("coste-laboral", "Coste laboral por trabajador (ETCL)", "ETCL13720", "euros", "trimestral",
+     "Encuesta Trimestral de Coste Laboral (ETCL)", 11221),
+    ("nacimientos", "Nacimientos", "MNP80475153", "personas", "anual",
+     "Estadística de Nacimientos", 58929),
 ]
 
 # ---------------------------------------------------------------------------
