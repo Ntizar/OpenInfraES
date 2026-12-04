@@ -6,8 +6,8 @@
 
 No es un mapa con datos pegados detrás: es **un dato ordenado que además se puede mirar**. Cada capa
 con ficha declara de qué organismo sale, de cuándo es, qué licencia tiene y qué significa cada uno de
-sus campos. Las **10 capas antiguas que aún no tienen ficha completa** aparecen marcadas al final del
-índice; es deuda declarada, no un dato inventado. Cualquier cifra que se lea aquí
+sus campos. Las **10 entradas sin ficha completa** (5 capas de datos y 5 de teselas del NAP) aparecen
+marcadas al final del índice; es deuda declarada, no un dato inventado. Cualquier cifra que se lea aquí
 se puede volver a contar con un script, y cualquier número que se sirva en el visor viene de un
 fichero que sigue en el repositorio.
 

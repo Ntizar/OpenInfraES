@@ -321,12 +321,14 @@ def main() -> int:
         out.append("")
 
     if sin_ficha:
+        teselas = [cid for cid in sin_ficha if (capas.get(cid) or {}).get("tipo") == "tm"]
         out += [
             "## Capas sin ficha de procedencia",
             "",
-            f"**{len(sin_ficha)} de las {len(filas)} capas** no tienen ficha en "
-            "`datos/fuentes.json`. Cuando existe recibo, la fila muestra editor, licencia y fecha "
-            "de descarga; cuando no, «—». Es deuda declarada, no un dato inventado.",
+            f"**{len(sin_ficha)} entradas** ({len(sin_ficha) - len(teselas)} capas de datos y "
+            f"{len(teselas)} teselas del NAP) no tienen ficha en `datos/fuentes.json`. Cuando "
+            "existe recibo, la fila muestra editor, licencia y fecha de descarga; cuando no, «—». "
+            "Es deuda declarada, no un dato inventado.",
             "",
             "| Capa | Grupo | Etiqueta |",
             "|---|---|---|",

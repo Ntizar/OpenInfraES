@@ -23,7 +23,7 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 | [DGT · Tráfico](#dgt-tráfico) | 6 | 15.812 |
 | [Tiempo real](#tiempo-real) | 5 | 12.451 |
 | [Riesgo](#riesgo) | 5 | 10.308 |
-| [Red eléctrica](#red-electrica) | 4 | 5.593 |
+| [Red eléctrica](#red-eléctrica) | 4 | 5.593 |
 | [Clima](#clima) | 4 | 3.318 |
 | [Economía](#economía) | 3 | 10.984 |
 | [Sanidad](#sanidad) | 2 | 3.951 |
@@ -452,7 +452,7 @@ Alimentan a otras capas o son agregados de análisis. No están en el visor y no
 
 ## Capas sin ficha de procedencia
 
-**10 de las 260 capas** no tienen ficha en `datos/fuentes.json`. Cuando existe recibo, la fila muestra editor, licencia y fecha de descarga; cuando no, «—». Es deuda declarada, no un dato inventado.
+**10 entradas** (5 capas de datos y 5 teselas del NAP) no tienen ficha en `datos/fuentes.json`. Cuando existe recibo, la fila muestra editor, licencia y fecha de descarga; cuando no, «—». Es deuda declarada, no un dato inventado.
 
 | Capa | Grupo | Etiqueta |
 |---|---|---|
