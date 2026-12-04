@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-04T21:28:25Z",
+"generado": "2026-12-04T21:33:46Z",
 "regla": "nacional si >= 20 provincias o bbox > 45% de España; ccaa si una sola comunidad; provincia si una sola; el resto, parcial",
 "capas": {
 "l400": {
@@ -3253,6 +3253,7 @@
 "22",
 "23",
 "24",
+"25",
 "26",
 "27",
 "28",
@@ -3281,6 +3282,7 @@
 "Cantabria",
 "Castilla y León",
 "Castilla-La Mancha",
+"Cataluña",
 "Comunidad Valenciana",
 "Comunidad de Madrid",
 "Extremadura",
@@ -3290,7 +3292,7 @@
 "Principado de Asturias",
 "Región de Murcia"
 ],
-"features": 1328,
+"features": 1321,
 "bbox": [
 -8.6858,
 36.4669,
@@ -3306,7 +3308,6 @@
 "02",
 "03",
 "04",
-"05",
 "06",
 "07",
 "08",
@@ -3320,7 +3321,6 @@
 "16",
 "17",
 "18",
-"19",
 "21",
 "22",
 "23",
@@ -3343,7 +3343,6 @@
 "40",
 "41",
 "42",
-"43",
 "44",
 "45",
 "46",
@@ -3369,12 +3368,12 @@
 "Principado de Asturias",
 "Región de Murcia"
 ],
-"features": 853,
+"features": 831,
 "bbox": [
--17.9,
-27.9183,
-3.2984,
-43.6822
+-17.8168,
+28.1941,
+3.2924,
+43.7023
 ]
 },
 "dgt-electrolineras": {
@@ -7248,7 +7247,7 @@
 "bbox": [
 -18.35,
 27.47,
-3.83,
+3.85,
 43.72
 ]
 },
