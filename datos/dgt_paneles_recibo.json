@@ -4,53 +4,53 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 1039,
+ "features": 1331,
  "paneles_localizados": 2541,
- "descargado": "2026-12-04T14:17:24",
+ "descargado": "2026-12-04T15:16:44",
  "mensajes_top": [
+  {
+   "texto": "CINTURON PASAJEROS POR FAVOR · CINTO PASAXEIROS POR FAVOR",
+   "paneles": 82
+  },
+  {
+   "texto": "TU UNICA TAREA ES CONDUCIR",
+   "paneles": 77
+  },
+  {
+   "texto": "LAS MANOS EN EL VOLANTE · EVITA DISTRACCION",
+   "paneles": 77
+  },
+  {
+   "texto": "SI BEBES NO CONDUZCAS",
+   "paneles": 71
+  },
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
    "paneles": 67
   },
   {
    "texto": "SI BEBES NO CONDUZCAS · SE BEBES NON CONDUZAS",
-   "paneles": 61
-  },
-  {
-   "texto": "LAS MANOS EN EL VOLANTE · EVITA DISTRACCION",
-   "paneles": 53
-  },
-  {
-   "texto": "@H @F",
-   "paneles": 43
-  },
-  {
-   "texto": "TU UNICA TAREA ES CONDUCIR",
-   "paneles": 33
-  },
-  {
-   "texto": "BANCOS DE NIEBLA",
-   "paneles": 30
-  },
-  {
-   "texto": "CON NIEBLA MODERE VELOCIDAD",
-   "paneles": 28
+   "paneles": 59
   },
   {
    "texto": "BALIZA V16 POR TU SEGURIDAD",
-   "paneles": 28
+   "paneles": 55
   },
   {
-   "texto": "SI BEBES NO CONDUZCAS",
-   "paneles": 28
+   "texto": "OBLIGATORIO CONDUCTOR Y PASAJEROS",
+   "paneles": 35
   },
   {
-   "texto": "CONTROL MOVIL DE VELOCIDAD",
-   "paneles": 28
+   "texto": "SOL BAJO MODERE VELOCIDAD",
+   "paneles": 32
+  },
+  {
+   "texto": "CINTURON PASAJEROS POR FAVOR",
+   "paneles": 30
   }
  ],
- "sha256": "d11fca46e673ad7fe241eb09db6583aa3e42fbb16a404845c82dfe76fff80c07",
- "bytes": 225968,
+ "sha256": "03ae4551d78e687c944d814b6a280da868155a4941cfd59800a5d93f469f0764",
+ "bytes": 292450,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-04T14:17:40+00:00"
+ "sellado": "2026-12-04T15:16:59+00:00"
 }
