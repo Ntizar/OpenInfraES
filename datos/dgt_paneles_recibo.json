@@ -4,17 +4,21 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 1346,
+ "features": 1343,
  "paneles_localizados": 2541,
- "descargado": "2026-12-04T19:13:58",
+ "descargado": "2026-12-04T20:16:56",
  "mensajes_top": [
   {
    "texto": "SI BEBES NO CONDUZCAS",
+   "paneles": 116
+  },
+  {
+   "texto": "LAS MANOS EN EL VOLANTE · EVITA DISTRACCION",
    "paneles": 96
   },
   {
    "texto": "TU UNICA TAREA ES CONDUCIR",
-   "paneles": 86
+   "paneles": 88
   },
   {
    "texto": "CON NIEBLA MODERE VELOCIDAD",
@@ -25,12 +29,8 @@
    "paneles": 79
   },
   {
-   "texto": "LAS MANOS EN EL VOLANTE · EVITA DISTRACCION",
-   "paneles": 77
-  },
-  {
    "texto": "BALIZA V16 POR TU SEGURIDAD",
-   "paneles": 66
+   "paneles": 78
   },
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
@@ -38,19 +38,19 @@
   },
   {
    "texto": "SI BEBES NO CONDUZCAS · SE BEBES NON CONDUZAS",
-   "paneles": 58
+   "paneles": 59
   },
   {
    "texto": "CINTURON PASAJEROS POR FAVOR",
-   "paneles": 39
+   "paneles": 44
   },
   {
-   "texto": "OBLIGATORIO CONDUCTOR Y PASAJEROS",
-   "paneles": 33
+   "texto": "MAS RIESGO EN CARRETERA SECUNDARIA",
+   "paneles": 38
   }
  ],
- "sha256": "363b799d699d4ade53f388aee4d7b04323203317551024bfbb1b29f557f84d3b",
- "bytes": 295193,
+ "sha256": "536085a89bc273eff40dcd549eb9931b617b1b2aefb18efbb791cdf2d3e32ef5",
+ "bytes": 294868,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-04T19:14:09+00:00"
+ "sellado": "2026-12-04T20:17:07+00:00"
 }
