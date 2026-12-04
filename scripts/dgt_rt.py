@@ -81,6 +81,12 @@ def incidencias(ruta):
                 tipo = n.replace("Type", "")
                 subtipo = hijo.text.strip()
                 break
+        # Un accidente NO llega como tipo de afección: cuelga de <cause><causeType>accident</causeType>
+        # y el tipo del registro suele ser laneClosures. Si no se mira la causa, el visor pinta los
+        # accidentes como cortes de carril (medido 04-12-2026: 37 accidentes en el feed, 0 en el geojson).
+        if texto(el, "causeType") == "accident":
+            tipo = "accident"
+            subtipo = texto(el, "accidentType") or "accident"
         if not tipo:
             nombre = texto(el, "genericSituationRecordName")
             tipo = "otra"
