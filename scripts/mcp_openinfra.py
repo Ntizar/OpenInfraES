@@ -3431,9 +3431,11 @@ def t_ine_lista(args: dict) -> dict:
                          f"({_periodo(x['periodo'])})" for x in filas)
              + "\n\nPor comunidad: " + "; ".join(f"{f['id']} ({f['territorios']} territorios)"
                                                  for f in fams)
-             + (f"\n\nAdemás hay {len((_ine_descubiertas() or {}).get('series') or [])} series del "
-                f"barrido completo del INE (166 operaciones): búscalas con es.ine.buscar."
-                if _ine_descubiertas() else "")
+             + (f"\n\nAdemás hay {(desc or {}).get('resumen', {}).get('buscables', len(desc.get('series') or []))} "
+                f"series del barrido completo del INE (166 operaciones) buscables con es.ine.buscar, "
+                f"de {(desc or {}).get('resumen', {}).get('series', len(desc.get('series') or []))} "
+                f"recogidas (las demás son ponderaciones, duplicados o series caducadas)."
+                if (desc := _ine_descubiertas()) else "")
              + "\n\nPide una con es.ine.indicador (nacional) o es.ine.territorio (por comunidad).")
     return responder("es.ine.lista", texto,
                      {"nacional": filas, "territorial": fams, "generado": d.get("generado")},
@@ -3474,6 +3476,11 @@ def _sin_acentos(s: str) -> str:
                    if unicodedata.category(c) != "Mn").lower()
 
 
+def _etiqueta_tipo(x: dict) -> str:
+    """Marca la serie cuando no es un total: «[índice]» o «[desglose]» delante del nombre."""
+    return {"indice": "[índice]  ", "desglose": "[desglose]"}.get(x.get("tipo") or "", "          ")
+
+
 def t_ine_buscar(args: dict) -> dict:
     """Busca en TODO el INE: la serie cuya operación o nombre case con lo que se pide."""
     t0 = time.time()
@@ -3484,6 +3491,7 @@ def t_ine_buscar(args: dict) -> dict:
     limite = max(3, min(int(args.get("limite") or 12), 40))
     filtro_per = _sin_acentos(args.get("periodicidad") or "")
     filtro_op = _sin_acentos(args.get("operacion") or "")
+    incluir_todo = _sin_acentos(args.get("incluir") or "") in ("todo", "todos", "all")
     tokens = [t for t in re.split(r"[\s,]+", _sin_acentos(texto)) if len(t) >= 2]
 
     d = _ine_datos() or {}
@@ -3517,11 +3525,16 @@ def t_ine_buscar(args: dict) -> dict:
                 continue
             if filtro_op and filtro_op not in _sin_acentos(s.get("operacion")):
                 continue
+            # Por defecto no se buscan ponderaciones, duplicados ni series caducadas: están
+            # etiquetadas en el fichero y solo salen si se pide expresamente incluir=todo.
+            if not incluir_todo and s.get("buscable") is False:
+                continue
             u = s.get("ultimo") or {}
             filas.append({"origen": "barrido", "id": s["serie"], "titulo": s.get("nombre"),
                           "operacion": s.get("operacion"), "serie": s["serie"],
                           "unidad": s.get("unidad"), "periodicidad": s.get("periodicidad"),
-                          "periodo": u.get("p"), "valor": u.get("v"), "tabla": s.get("tabla")})
+                          "periodo": u.get("p"), "valor": u.get("v"), "tabla": s.get("tabla"),
+                          "tipo": s.get("tipo")})
         if filas:
             break
 
@@ -3540,6 +3553,9 @@ def t_ine_buscar(args: dict) -> dict:
         if "ponderacion" in n or "peso relativo" in n:
             p -= 45
         p += 8 * sum(1 for t in tokens if t in op)
+        # Un total vale más que un desglose, y un desglose más que un índice: si se pide «paro»,
+        # primero la tasa de paro y no «mujeres de 25 a 54 años».
+        p += {"total": 14, "desglose": 0, "indice": -10}.get(x.get("tipo") or "total", 0)
         p -= max(0, len(n.split()) - 7) * 4
         return (-p + len(n.split()), 0 if x["origen"] == "curado" else 1)
 
@@ -3558,7 +3574,7 @@ def t_ine_buscar(args: dict) -> dict:
     texto_out = (f"{len(filas)} series del INE casan con «{texto}»"
                  + (f" (se enseñan {min(limite, len(filas))})" if len(filas) > limite else "")
                  + ":\n"
-                 + "\n".join(f"  {x['serie']:14s} {str(x['titulo'])[:96]}\n"
+                 + "\n".join(f"  {x['serie']:14s} {_etiqueta_tipo(x)} {str(x['titulo'])[:92]}\n"
                              f"  {'':14s} {_cifra(x.get('valor'), x.get('unidad'))} "
                              f"({_periodo(x.get('periodo'))}) · {x.get('operacion')}"
                              for x in filas[:limite])
@@ -3715,6 +3731,9 @@ HERRAMIENTAS = [
             "limite": {"type": "integer", "description": "Cuántas series devolver (3-40, por defecto 12)"},
             "periodicidad": {"type": "string", "description": "Filtro: mensual, trimestral, anual"},
             "operacion": {"type": "string", "description": "Filtro por nombre de operación"},
+            "incluir": {"type": "string",
+                        "description": "«todo» para incluir también ponderaciones, duplicados y "
+                                       "series caducadas (por defecto no se buscan)"},
         }, "required": ["texto"]},
     },
 

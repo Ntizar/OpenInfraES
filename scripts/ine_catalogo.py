@@ -248,6 +248,15 @@ def main():
           % (len(series), tablas_vistas, len(ops), descartes), flush=True)
     print("-> datos/ine/descubiertas.json", flush=True)
 
+    # El barrido elige por reglas; quien decide qué se puede buscar es el clasificador: quita
+    # ponderaciones y duplicados y marca índices y desgloses. Sin esto, «alquiler» devuelve un peso.
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import ine_limpia
+        ine_limpia.main()
+    except Exception as e:  # noqa: BLE001
+        print("aviso: no se pudo clasificar el barrido (%s)" % e, flush=True)
+
 
 if __name__ == "__main__":
     main()

@@ -63,8 +63,13 @@ def main():
         f["geometry"]["coordinates"] = [round(c[0], DECIMALES), round(c[1], DECIMALES)]
         tipo = (f.get("properties") or {}).get("TIPO_ELEM")
         # todos vienen como 'other': se descarta el campo en vez de publicar un dato falso
+        # La fuente no da más que un identificador (TIPO_ELEM viene a «other» en los 2.301). Para
+        # que la ficha no salga con un número pelado, se añade lo que sí se sabe del conjunto:
+        # de dónde sale y qué es. Es metadato del dato, no un atributo inventado.
         f["properties"] = {k: v for k, v in {"id": (f.get("properties") or {}).get("OBJECTID"),
-                                            "tipo": tipo if tipo not in (None, "", "other") else None}.items()
+                                            "tipo": tipo if tipo not in (None, "", "other") else None,
+                                            "clase": "Cabeza de semáforo",
+                                            "municipio": "Madrid"}.items()
                            if v is not None}
         salida.append(f)
 
