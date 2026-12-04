@@ -1,26 +1,66 @@
 {
  "paso": 0.05,
- "generado": "2026-12-04T13:42:42Z",
+ "generado": "2026-12-04T14:17:39Z",
  "capas": {
-  "gtfsrt": {
-   "total": 461,
-   "celdas": 228,
-   "bytes": 3425
+  "residuos": {
+   "total": 14,
+   "celdas": 11,
+   "bytes": 211
   },
-  "calidad-aire-vivo": {
-   "total": 541,
-   "celdas": 416,
-   "bytes": 6259
+  "petrolifero": {
+   "total": 133,
+   "celdas": 99,
+   "bytes": 1539
   },
-  "incendios-activos": {
-   "total": 23,
-   "celdas": 23,
-   "bytes": 400
+  "embalses": {
+   "total": 402,
+   "celdas": 390,
+   "bytes": 5857
+  },
+  "vivienda-turistica": {
+   "total": 8111,
+   "celdas": 7034,
+   "bytes": 104674
+  },
+  "tejido-productivo": {
+   "total": 4143,
+   "celdas": 3766,
+   "bytes": 56026
+  },
+  "vertidos": {
+   "total": 2453,
+   "celdas": 2210,
+   "bytes": 32903
+  },
+  "trafico-estaciones": {
+   "total": 1074,
+   "celdas": 538,
+   "bytes": 7772
+  },
+  "sct-camaras": {
+   "total": 38,
+   "celdas": 24,
+   "bytes": 391
+  },
+  "dgt-paneles": {
+   "total": 1039,
+   "celdas": 601,
+   "bytes": 9063
+  },
+  "dgt-incidencias": {
+   "total": 1120,
+   "celdas": 718,
+   "bytes": 10807
   },
   "sismos": {
    "total": 111,
    "celdas": 92,
    "bytes": 1436
+  },
+  "sanidad-ign": {
+   "total": 3531,
+   "celdas": 2171,
+   "bytes": 32517
   }
  }
 }

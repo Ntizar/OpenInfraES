@@ -6,85 +6,85 @@
   "generacion": [
    {
     "titulo": "Hidráulica",
-    "valor": 129353.3,
+    "valor": 145895.7,
     "tipo": "Renovable",
     "color": "#0090d1"
    },
    {
     "titulo": "Nuclear",
-    "valor": 146074.8,
+    "valor": 145975.5,
     "tipo": "No-Renovable",
     "color": "#464394"
    },
    {
     "titulo": "Motor combustión interna",
-    "valor": 7046.1,
+    "valor": 7303.0,
     "tipo": "No-Renovable",
     "color": "#8DA69F"
    },
    {
     "titulo": "Turbina de gas",
-    "valor": 1553.8,
+    "valor": 1865.1,
     "tipo": "No-Renovable",
     "color": "#BA0F16"
    },
    {
     "titulo": "Turbina de vapor",
-    "valor": 10733.1,
+    "valor": 11695.1,
     "tipo": "No-Renovable",
     "color": "#AF8E00"
    },
    {
     "titulo": "Ciclo combinado",
-    "valor": 313506.7,
+    "valor": 344859.7,
     "tipo": "No-Renovable",
     "color": "#ffcc66"
    },
    {
     "titulo": "Eólica",
-    "valor": 43349.9,
+    "valor": 44438.7,
     "tipo": "Renovable",
     "color": "#6fb114"
    },
    {
     "titulo": "Solar fotovoltaica",
-    "valor": 105757.8,
+    "valor": 91807.5,
     "tipo": "Renovable",
     "color": "#e48500"
    },
    {
     "titulo": "Solar térmica",
-    "valor": 5540.7,
+    "valor": 4619.7,
     "tipo": "Renovable",
     "color": "#ff0000"
    },
    {
     "titulo": "Biocombustibles",
-    "valor": 13451.2,
+    "valor": 12797.6,
     "tipo": "Renovable",
     "color": "#9a5cbc"
    },
    {
     "titulo": "Cogeneración",
-    "valor": 47228.5,
+    "valor": 47176.5,
     "tipo": "No-Renovable",
     "color": "#cfa2ca"
    },
    {
     "titulo": "Residuos no renovables",
-    "valor": 3519.3,
+    "valor": 3583.7,
     "tipo": "No-Renovable",
     "color": "#666666"
    },
    {
     "titulo": "Residuos renovables",
-    "valor": 2301.2,
+    "valor": 2451.8,
     "tipo": "Renovable",
     "color": "#a0a0a0"
    },
    {
     "titulo": "Generación total",
-    "valor": 829416.4,
+    "valor": 864469.8,
     "tipo": "total",
     "color": "#2b2e34"
    }
@@ -92,7 +92,7 @@
   "demanda": [
    {
     "titulo": "Demanda",
-    "valor": 770886.7,
+    "valor": 802090.8,
     "tipo": null,
     "color": "#ffea00"
    }
