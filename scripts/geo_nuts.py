@@ -161,8 +161,36 @@ def main():
             f["properties"]["superficie_km2"] = round(
                 sum(area_km2(p[0]) for p in anillos if p))
 
-        salida = {"type": "FeatureCollection", "features": list(agrupado.values())}
+        # Refrescar la geometría NO puede borrar los datos que cuelgan de ella: poblacion, paro,
+        # PIB, IPV, IPC y sus tramos los pone scripts/ine.py sobre este mismo fichero. Si se
+        # reescribe a pelo, las capas del visor se quedan sin su campo y el mapa sale en gris hasta
+        # que vuelva a pasar la ingesta. Se conservan los campos que ya estaban, por nombre y código.
         ruta = os.path.join(DATOS, fichero)
+        previos = {}
+        if os.path.exists(ruta):
+            try:
+                with open(ruta, encoding="utf-8") as fh:
+                    viejo = json.load(fh)
+                for ft in viejo.get("features", []):
+                    p = ft.get("properties") or {}
+                    for clave in (p.get("codigo"), p.get("cod_ine")):
+                        if clave not in (None, ""):
+                            previos[str(clave)] = p
+            except Exception:  # noqa: BLE001
+                previos = {}
+        conservados = 0
+        for clave, f in agrupado.items():
+            p = previos.get(str(clave)) or previos.get(str(f["properties"].get("cod_ine")))
+            if not p:
+                continue
+            for k, v in p.items():
+                if k not in f["properties"]:
+                    f["properties"][k] = v
+                    conservados += 1
+        if conservados:
+            print("     campos del INE conservados: %d" % conservados)
+
+        salida = {"type": "FeatureCollection", "features": list(agrupado.values())}
         json.dump(salida, open(ruta, "w", encoding="utf-8"), ensure_ascii=False)
         print("  %-12s %2d objetos · %d KB" % (etiqueta, len(agrupado),
                                                os.path.getsize(ruta) // 1024))
