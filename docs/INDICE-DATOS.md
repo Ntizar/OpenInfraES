@@ -2,7 +2,7 @@
 
 <!-- GENERADO por scripts/indice_datos.py — no editar a mano. -->
 
-**263 capas de datos · 708.501 objetos · 22 grupos · 7 capas WMS · actualizado el 2026-12-04.**
+**263 capas de datos · 708.499 objetos · 22 grupos · 7 capas WMS · actualizado el 2026-12-04.**
 
 Cada fila dice **qué información aporta la capa** (título y campos con los que se consulta), cuántos objetos tiene, **quién publica el dato**, con qué licencia, de cuándo es el dato y la URL exacta de la fuente. Las capas WMS y los intermedios del pipeline van en secciones aparte: no son capas de datos.
 
@@ -20,7 +20,7 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 | [Ciudad](#ciudad) | 8 | 56.752 |
 | [Servicios](#servicios) | 7 | 51.618 |
 | [Gas](#gas) | 6 | 843 |
-| [DGT · Tráfico](#dgt-tráfico) | 6 | 16.325 |
+| [DGT · Tráfico](#dgt-tráfico) | 6 | 16.323 |
 | [Economía](#economía) | 5 | 11.003 |
 | [Tiempo real](#tiempo-real) | 5 | 12.545 |
 | [Riesgo](#riesgo) | 5 | 10.305 |
@@ -32,7 +32,7 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 | [Relieve](#relieve) | 2 | 19.739 |
 | [Riesgo de inundación](#riesgo-de-inundación) | 2 | 3.115 |
 | [Patrimonio](#patrimonio) | 1 | 20.116 |
-| **Total** | **263** | **708.501** |
+| **Total** | **263** | **708.499** |
 
 ## Agua
 
@@ -315,7 +315,7 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 | `dgt-camaras` | **Cámaras de tráfico (DGT).** Provincia. | 1.977 | DGT · NAP de Tráfico | reutilización con atribución | — | 2026-12-04 | [https://nap.dgt.es](https://nap.dgt.es) | DATEX II v3 (XML) del NAP de Tráfico · Cámaras DGT DATEX2 v3.7 |
 | `euskadi-camaras` | **Cámaras de tráfico (País Vasco).** Provincia. | 131 | DGT · NAP de Tráfico | reutilización con atribución | — | 2026-12-04 | [https://nap.dgt.es](https://nap.dgt.es) | DATEX II v3 (XML) del NAP de Tráfico · Cámaras de tráfico de Euskadi · Open Data Euskadi |
 | `dgt-incidencias` | **Incidencias en tiempo real.** Provincia, Estado. | 697 | DGT · NAP de Tráfico | reutilización con atribución | — | 2026-12-04 | [https://nap.dgt.es](https://nap.dgt.es) | DATEX II v3 (XML) del NAP de Tráfico · Incidencias DGT DATEX2 v3.7 |
-| `dgt-paneles` | **Paneles de mensaje variable.** Provincia. | 1.338 | DGT · NAP de Tráfico | reutilización con atribución | — | 2026-12-04 | [https://nap.dgt.es](https://nap.dgt.es) | DATEX II v3 (XML) del NAP de Tráfico · Paneles DGT DATEX2 v3.7 |
+| `dgt-paneles` | **Paneles de mensaje variable.** Provincia. | 1.336 | DGT · NAP de Tráfico | reutilización con atribución | — | 2026-12-04 | [https://nap.dgt.es](https://nap.dgt.es) | DATEX II v3 (XML) del NAP de Tráfico · Paneles DGT DATEX2 v3.7 |
 | `dgt-electrolineras` | **Puntos de recarga eléctrica.** Municipio, Potencia máx. (kW), Población del municipio, Año del padrón, Provincia del municipio. | 12.144 | DGT · NAP de Tráfico | reutilización con atribución | — | 2026-12-04 | [https://nap.dgt.es](https://nap.dgt.es) | DATEX II v3 (XML) del NAP de Tráfico · Puntos de recarga eléctrica para vehículos |
 
 ## Economía
@@ -323,7 +323,7 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 | Capa | Aporta | Objetos | Editor | Licencia | Fecha dato | Descargado | URL | Método |
 |---|---|---:|---|---|---|---|---|---|
 | `denominaciones-origen` | **Denominaciones de origen e IGP (MITECO).** Nombre, Tipo de figura, Zona. | 301 | MITECO · OGC API Features (GeoServer) | Reutilización Ley 37/2007 con atribución | — | 2026-12-03 | [https://wmts.mapama.gob.es/sig-api/ogc/features/v1/collection…](https://wmts.mapama.gob.es/sig-api/ogc/features/v1/collections/alimentacion%3ACDZ_CalidadDiferenciada) | OGC API Features, coleccion alimentacion:CDZ_CalidadDiferenciada, simplificado a ~220 m |
-| `ine-ipc` | **IPC general (variación anual).** | 19 | INE (padrón y EPA) + Eurostat (geometrías NUTS 2021) | datos abiertos INE · Eurostat CC BY 4.0 | 2026-12-04 | 2026-12-04 | [https://www.ine.es/jaxiT3/Tabla.htm?t=24078](https://www.ine.es/jaxiT3/Tabla.htm?t=24078) | IPC general del INE (tabla 24078), variación anual calculada contra el mismo mes del año anterior, sobre NUTS 2021 |
+| `ine-ipc` | **IPC general (variación anual).** Nombre, Superficie, Población, Tramo de población, Tramo de densidad, Tramo de PIB. | 19 | INE (padrón y EPA) + Eurostat (geometrías NUTS 2021) | datos abiertos INE · Eurostat CC BY 4.0 | 2026-12-04 | 2026-12-04 | [https://www.ine.es/jaxiT3/Tabla.htm?t=24078](https://www.ine.es/jaxiT3/Tabla.htm?t=24078) | IPC general del INE (tabla 24078), variación anual calculada contra el mismo mes del año anterior, sobre NUTS 2021 |
 | `tejido-productivo` | **Ocupados por rama de actividad (Censo 2024).** Provincia, Año del dato de ocupación. | 4.143 | INE | datos abiertos INE · reutilización con atribución | 2024 | 2026-12-01 | [https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/69995.csv](https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/69995.csv) | CSV de jaxiT3 (tabla 69995), filtrado a 16+ años y ambos sexos; el municipio sale del código de la primera columna, sin cruce por nombre; punto en el centro del bbox municipal |
 | `paro-registrado` | **Paro registrado por municipio (10/2026).** Provincia, Año del dato de paro. | 6.540 | Servicio Público de Empleo Estatal | datos abiertos SEPE · reutilización con atribución | 2026-10 | 2026-12-01 | [https://sede.sepe.gob.es/es/portaltrabaja/resources/sede/dato…](https://sede.sepe.gob.es/es/portaltrabaja/resources/sede/datos_abiertos/datos/Paro_por_municipios_2026_csv.csv) | CSV mensual del SEPE (Paro_por_municipios) leído por código de municipio de 5 dígitos; los valores «<5» son secreto estadístico y se dejan sin dato; punto en el centro del bbox municipal, que solo sirve para dibujar |
 | `ine-pib` | **PIB por habitante.** Nombre, Superficie, Población, Tramo de población, Tramo de densidad, Tramo de PIB. | 19 | INE (padrón y EPA) + Eurostat (geometrías NUTS 2021) | datos abiertos INE · Eurostat CC BY 4.0 | 2026-12-04 | 2026-12-04 | [https://www.ine.es/jaxiT3/Tabla.htm?t=80109](https://www.ine.es/jaxiT3/Tabla.htm?t=80109) | Contabilidad Regional del INE (tabla 80109) entre el padrón, sobre polígonos NUTS 2021 |
@@ -343,7 +343,7 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 | Capa | Aporta | Objetos | Editor | Licencia | Fecha dato | Descargado | URL | Método |
 |---|---|---:|---|---|---|---|---|---|
 | `alertas-gdacs` | **Alertas de desastre (120 días).** Tipo de evento, Nivel de alerta. | 1 | GDACS (JRC) | abierta con atribución | 2026-11-17T07:43 | 2026-12-04 | [https://www.gdacs.org/xml/rss.xml](https://www.gdacs.org/xml/rss.xml) | RSS público acumulativo, bbox de España, ventana de 120 días |
-| `aemet-zonas` | **Avisos AEMET (zonas).** Provincia, Zona, Nivel de alerta, Nivel de aviso, Estado. | 36 | AEMET · Meteoalerta | © AEMET, citar como autora | 20261204 | 2026-12-04T22:48:49 | [https://www.aemet.es/es/eltiempo/prediccion/avisos](https://www.aemet.es/es/eltiempo/prediccion/avisos) | tar.gz de GeoJSON de la pagina de avisos (sin clave) |
+| `aemet-zonas` | **Avisos AEMET (zonas).** Provincia, Zona, Nivel de alerta, Nivel de aviso, Estado. | 36 | AEMET · Meteoalerta | © AEMET, citar como autora | 20261204 | 2026-12-04T22:56:14 | [https://www.aemet.es/es/eltiempo/prediccion/avisos](https://www.aemet.es/es/eltiempo/prediccion/avisos) | tar.gz de GeoJSON de la pagina de avisos (sin clave) |
 | `fallas-qafi` | **Fallas activas del Cuaternario (QAFI v4).** Nombre. | 201 | IGME-CSIC · Quaternary Active Faults Database of Iberia (QAFI v4) | CC BY-SA 4.0 · compartir igual (atribuir a IGME-CSIC / QAFI) | 2026-11-25T21:52:28Z | 2026-11-25T21:52:28Z | [https://mapas.igme.es/gis/rest/services/BasesDatos/IGME_QAFI_…](https://mapas.igme.es/gis/rest/services/BasesDatos/IGME_QAFI_v4/MapServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson) | GeoJSON directo del MapServer (f=geojson). Sin WFS en el IGME: el WFSServer devuelve 400. Códigos numéricos traducidos con QAFI_v4_Guide.pdf |
 | `incendios-effis` | **Incendios forestales · superficie quemada (EFFIS).** Provincia, Superficie. | 9.952 | European Commission JRC · WFS mapserver EFFIS (capa MODIS burned area) | Copernicus: reutilización libre con atribución (© Unión Europea, Copernicus EMS · EFFIS) | 2026-11-25T21:08:59Z | 2026-11-25T21:08:59Z | [https://maps.effis.emergency.copernicus.eu/effis?service=WFS&…](https://maps.effis.emergency.copernicus.eu/effis?service=WFS&version=1.1.0&request=GetFeature&typeName=ms:modis.ba.poly&bbox=-18.5,27.5,4.6,44.0) | WFS 1.1.0 GML paginado por startIndex (el servidor no admite GeoJSON) → anillo exterior, redondeo a 4 decimales, decimado a 250 vértices |
 | `sismos` | **Sismos.** Tipo de magnitud sísmica, Profundidad. | 115 | seismicportal.eu | abierta con atribución | 2026-11-27 | 2026-12-04 | [https://www.seismicportal.eu/fdsnws/event/1/query](https://www.seismicportal.eu/fdsnws/event/1/query) | FDSN query con bbox de Espana |
@@ -363,8 +363,8 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 |---|---|---:|---|---|---|---|---|---|
 | `miteco-aemet-estaciones-auto` | **Estaciones Automáticas (AEMET).** | 852 | MITECO · GeoServidor OGC API | Reutilización Ley 37/2007 con atribución | — | 2026-12-03 | [https://gis.miteco.gob.es/geoserver/ogc/features/v1/collectio…](https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/aemet:estaciones_auto) | OGC API Features (GeoJSON), paginado con startIndex |
 | `miteco-aemet-estaciones-pluv` | **Estaciones Pluviométricas (AEMET).** | 2.362 | MITECO · GeoServidor OGC API | Reutilización Ley 37/2007 con atribución | — | 2026-12-03 | [https://gis.miteco.gob.es/geoserver/ogc/features/v1/collectio…](https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/aemet:estaciones_pluv) | OGC API Features (GeoJSON), paginado con startIndex |
-| `clima-temperatura` | **Temperatura ahora (provincia).** Nombre, Temperatura (°C), Estado del cielo, Tramo, Tramo de viento. | 52 | Open-Meteo (modelos ICON del DWD y GFS de la NOAA) | CC BY 4.0 | 2026-12-04T23:45 | 2026-12-04T22:48:56Z | [https://open-meteo.com/](https://open-meteo.com/) | modelo ICON/GFS por provincia sobre el shape de nuts3_es.geojson (consulta en el centroide, pintado en el poligono), paso 15 min |
-| `clima-viento` | **Viento ahora (campo interpolado).** Tramo. | 52 | Open-Meteo (modelos ICON del DWD y GFS de la NOAA) | CC BY 4.0 | 2026-12-04T23:45 | 2026-12-04T22:48:56Z | [https://open-meteo.com/](https://open-meteo.com/) | interpolacion IDW vectorial sobre rejilla propia, barbas de 2 vertices; rejilla aparte para Canarias |
+| `clima-temperatura` | **Temperatura ahora (provincia).** Nombre, Temperatura (°C), Estado del cielo, Tramo, Tramo de viento. | 52 | Open-Meteo (modelos ICON del DWD y GFS de la NOAA) | CC BY 4.0 | 2026-12-04T23:45 | 2026-12-04T22:56:22Z | [https://open-meteo.com/](https://open-meteo.com/) | modelo ICON/GFS por provincia sobre el shape de nuts3_es.geojson (consulta en el centroide, pintado en el poligono), paso 15 min |
+| `clima-viento` | **Viento ahora (campo interpolado).** Tramo. | 52 | Open-Meteo (modelos ICON del DWD y GFS de la NOAA) | CC BY 4.0 | 2026-12-04T23:45 | 2026-12-04T22:56:22Z | [https://open-meteo.com/](https://open-meteo.com/) | interpolacion IDW vectorial sobre rejilla propia, barbas de 2 vertices; rejilla aparte para Canarias |
 
 ## Vivienda
 
