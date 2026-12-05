@@ -2,7 +2,7 @@
 
 **Visor:** <https://openinfraes-ntizar-ntizar.apps.nan.builders> · **Copia estática:** <https://ntizar.github.io/OpenInfraES/>
 
-**263 capas en 22 grupos temáticos** · 708.420 objetos · 1.407 campos distintos · 27 organismos · sin clave de API
+**263 capas en 22 grupos temáticos** · 708.398 objetos · 1.407 campos distintos · 27 organismos · sin clave de API
 
 No es un mapa con datos pegados detrás: es **un dato ordenado que además se puede mirar**. Cada capa
 con ficha declara de qué organismo sale, de cuándo es, qué licencia tiene y qué significa cada uno de
@@ -101,10 +101,13 @@ El producto (visor, chat, API, MCP) no inventa nada: lee esos ficheros.
 | Ruta | Qué es |
 |---|---|
 | `index.html` | El visor entero: un solo fichero con Leaflet, el array `CAPAS` y los paneles. Sin build, sin bundler. |
-| `catalogo.html` | **El catálogo navegable**: las 267 capas del catálogo (260 de datos + 7 WMS), sus 1.395 campos distintos con su significado, su organismo y su licencia, con buscador. Generado por `scripts/catalogo_html.py`; no carga ni un vértice. |
+| `catalogo.html` | **El catálogo navegable**: todas las capas, el significado de cada campo, su organismo y su licencia, con buscador y filtro de fuente oficial. Generado por `scripts/catalogo_html.py`; no carga ni un vértice. |
 | `docs/INDICE-DATOS.md` | **El índice completo, capa por capa**: qué aporta cada una, objetos, editor, licencia, fecha del dato, fecha de descarga, URL y método. Generado por `scripts/indice_datos.py`. |
 | `scripts/` | **Un conector por fuente**. Cada uno con `--probar` (cuenta sin escribir) y `--tope N`. |
-| `datos/` | 636 MB de GeoJSON, recibos, índices, agregados y series. Es la base de datos. |
+| `scripts/ine_catalogo.py` | **El barrido del INE**: pregunta al servicio qué operaciones tiene, cuáles son sus tablas y qué serie es el total de cada una. Semanal, con caché fuera del repo. |
+| `scripts/ine_limpia.py` | Clasifica ese barrido —total, desglose, índice, ponderación, duplicado, caducada— y decide qué se puede buscar. |
+| `scripts/auditar_fichas.py` | Dice qué capa no puede enseñar nada al pinchar, con el listón puesto según el tipo: un punto se conforma con su nombre, un polígono tiene que traer número. |
+| `datos/` | GeoJSON, recibos, índices, agregados y series. Es la base de datos. |
 | `tp/` | Motor de transporte público: índice GTFS (paradas, líneas, horarios) y planificador. |
 | `chat_openinfra.py` | Frase en castellano → `{verbo, texto, acciones}`. Reglas deterministas primero; modelo solo si no reconoce. |
 | `servidor_nan.py` | El servidor de producción: estáticos + `/api/chat`, `/api/parada`, `/api/horarios`, `/api/salud`, `/api/transcribir`. |
@@ -139,11 +142,11 @@ flowchart TD
 | `datos/esquema.json` | **Qué es cada campo**: etiqueta legible, unidad, cobertura, valores posibles, si sirve para cruzar. Sin esto, un `imd` es un número mudo. | `imd` → «Intensidad media diaria (veh/día)» |
 | `datos/vocabulario.json` | **Qué significa cada código**, por (capa, campo) y nunca global: `yes` no es lo mismo en un puente que en una vía. Traduce, conserva siglas y declara lo que no se puede traducir. | `dismount` → «desmonte» |
 | `datos/fuentes.json` | La ficha de cada fuente: título, editor, licencia, actualización, número de objetos y URL. | `paradas-autobus` → NAP/MITMA, 207.881 |
-| `datos/catalogo.json` | El contrato normalizado que audita la CI: capa, organismo, oficial sí/no, licencia. | 278 entradas |
-| `datos/capas.json` | El inventario que lee el agente: etiqueta, grupo, tipo, campos, clave territorial, verbos. | 263 capas |
+| `datos/catalogo.json` | El contrato normalizado que audita la CI: capa, organismo, oficial sí/no, licencia. | `paradas-autobus` → NAP, oficial |
+| `datos/capas.json` | El inventario que lee el agente: etiqueta, grupo, tipo, campos, clave territorial, verbos. | una entrada por capa |
 | `datos/simplificado/` | Copia con menos vértices de las capas gordas (Douglas-Peucker). Es lo que baja el navegador. | ríos: 11,3 → 1,1 MB |
 | `datos/<capa>/` | Trozos por provincia o comunidad de las capas enormes: se carga solo el que se mira. | `paradas-autobus/` — 53 trozos |
-| `datos/indice_municipios.json` | Índice precalculado capa → municipio. Recorrer 263 ficheros tardaba más de 500 s; el índice tarda 0,2 s. | 32 capas con municipio |
+| `datos/indice_municipios.json` | Índice precalculado capa → municipio. Recorrer todas las capas tardaba más de 500 s; el índice tarda 0,2 s. | 32 capas con municipio |
 | `datos/agregado_*.csv` | Tablas agregadas para análisis rápido sin abrir el GeoJSON. | generación por comunidad |
 | `datos/store/`, `datos/oficial/` | Intermedios del pipeline. **No se sirven**: no son capas. | — |
 
@@ -174,7 +177,7 @@ flowchart TD
 | **Ciudad** | 8 | 56.752 |
 | **Servicios** | 7 | 51.618 |
 | **Gas** | 6 | 843 |
-| **DGT · Tráfico** | 6 | 16.345 |
+| **DGT · Tráfico** | 6 | 16.326 |
 | **Economía** | 5 | 11.003 |
 | **Tiempo real** | 5 | 12.444 |
 | **Riesgo** | 5 | 10.305 |
@@ -186,7 +189,7 @@ flowchart TD
 | **Relieve** | 2 | 19.739 |
 | **Riesgo de inundación** | 2 | 3.115 |
 | **Patrimonio** | 1 | 20.116 |
-| **Total** | **263** | **708.420** |
+| **Total** | **263** | **708.401** |
 <!-- INDICE:FIN -->
 
 **Transporte** — paradas de autobús del NAP, metro y cercanías, red de Adif y AVE, puertos y
@@ -231,6 +234,14 @@ estaciones de cercanías.
 **Relieve, patrimonio, vivienda y sanidad** — sombreado y curvas de nivel, patrimonio del IGN,
 vivienda y equipamientos sanitarios.
 
+**El INE, entero.** Además de las capas, hay un catálogo de series del INE levantado preguntando al
+propio servicio: qué operaciones tiene (166), cuáles son sus tablas y, dentro de cada tabla, qué
+serie es cuál. De ahí salen **1.201 series buscables** de 1.412 recogidas —totales, desgloses por sexo
+y edad, e índices—, cada una con su último dato, su unidad y su periodo. Se entra por
+`es.ine.buscar` («hipotecas», «salarios», «alquiler», «ocupación hotelera») y el histórico se baja
+con `es.ine.serie`. Las ponderaciones, los duplicados entre tablas y las series que el INE dejó de
+publicar se quedan fuera de la búsqueda: siguen en el fichero, pero no salen a la primera pantalla.
+
 Cada fila del [índice de capas](docs/INDICE-DATOS.md) dice qué capa lo aporta, con qué organismo,
 licencia, fecha y URL.
 
@@ -247,7 +258,7 @@ Estas no son estilo: cada una sale de un error que ya se cometió.
   la otra se retira del visor; y la ficha (`fuentes.json`) no puede contradecir al recibo, porque es
   lo que se lee para decidir qué es oficial.
 - **Nada repetido, todo accesible.** `scripts/duplicados.py` y `scripts/auditar_capas.py` lo
-  comprueban: 263 capas en el visor, 0 identificadores y 0 etiquetas repetidas.
+  comprueban: todas las capas en el visor, 0 identificadores y 0 etiquetas repetidas.
 - **No se reinterpretan siglas.** `Mg`, `Co` y `Gnl` de Puertos se conservan y se explican.
 - **Los códigos se traducen por (capa, campo).** `yes` en un puente no significa lo mismo que `yes`
   en una vía ciclista.
@@ -263,10 +274,9 @@ procedencia y «qué hay a menos de 30 km». La base cartográfica es del IGN (W
 defecto.
 
 **Sin saber qué hay.** Antes de encender nada, el botón **▦ Catálogo** abre
-[`catalogo.html`](catalogo.html): las 267 capas del catálogo (260 de datos + 7 WMS), su organismo,
-su licencia, cuántos objetos tienen y **qué significa cada uno de sus 1.395 campos distintos**, con
-buscador y filtro `solo fuente oficial`. Es la respuesta a «¿esto lo tenéis?» en un segundo y sin
-descargar 624 MB.
+[`catalogo.html`](catalogo.html): todas las capas, su organismo, su licencia, cuántos objetos
+tienen y **qué significa cada uno de sus campos**, con buscador y filtro `solo fuente oficial`. Es
+la respuesta a «¿esto lo tenéis?» en un segundo y sin descargar los GeoJSON.
 
 **En el chat** (botón 🗣 del visor, o `POST /api/chat`):
 
@@ -302,7 +312,8 @@ Si no hay regla, se dice; no se improvisa una cifra.
 (JSON-RPC 2.0, Streamable HTTP, sin clave ni registro) y su página con las instrucciones para Claude,
 ChatGPT, Gemini, Claude Code, Cursor y VS Code en `GET /mcp`. 34 herramientas sobre las mismas capas
 que ve el visor, más seis del INE: resumen coyuntural, indicador, territorio, lista, `es.ine.buscar`
-—que busca en las 166 operaciones del INE— y `es.ine.serie`, el histórico de una serie por su código.
+—que busca en las 166 operaciones del INE: **1.201 series buscables** de 1.412 recogidas— y
+`es.ine.serie`, el histórico de una serie por su código.
 Cada respuesta trae la fuente, la licencia, la fecha del dato y el enlace a su ficha
 (`meta.como_citar`). Cómo se añadió y qué patrón sigue: `docs/MCP-FEDERADO.md`.
 
@@ -322,7 +333,7 @@ Las puertas que no se saltan:
 
 - `scripts/validar.py` — procedencia, esquema, vocabulario, cifras de prosa, ámbito medido.
 - `scripts/cifras.py` — reescribe toda cifra del README y de las fichas desde los ficheros.
-- `scripts/probar_chat.py` — **32 preguntas reales** antes de tocar el chat.
+- `scripts/probar_chat.py` — las preguntas reales del chat, antes de tocar nada.
 - `.github/workflows/validar.yml` — lo mismo en la CI: si no sale verde, no se publica.
 
 ## Estado
@@ -333,12 +344,12 @@ Las puertas que no se saltan:
 |---|---|
 | Capas en el visor | **263** |
 | Grupos temáticos | **22** |
-| Objetos | **708.420** |
+| Objetos | **708.398** |
 | Campos distintos documentados | **1.407** |
 | Entradas en el catálogo | **278** |
 | Organismos citados | **27** |
 | Capas servidas por WMS (imagen) | 7 |
-| Tamaño de `datos/` | 636 MB |
+| Tamaño de `datos/` | 713 MB |
 
 **Lo que se actualiza solo** (basta relanzar el script): demanda y mix de REE cada 5 minutos,
 tráfico en vivo (incidencias y paneles de la DGT), posición de los trenes, precio del día siguiente

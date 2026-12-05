@@ -19,6 +19,7 @@ No arregla nada: mide y ordena el trabajo por gravedad.
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 
@@ -26,12 +27,28 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIMITE = 12 * 1024 * 1024
 
 
+def _node():
+    """El primer node que arranque. En la VM el del PATH puede no tener libatomic y el bueno es
+    el de ~/.hermes/node; probar `node` a secas revienta según cómo venga el PATH."""
+    candidatos = [shutil.which("node"), os.path.expanduser("~/.hermes/node/bin/node"),
+                  os.path.expanduser("~/.local/bin/node")]
+    for c in candidatos:
+        if not c or not os.path.exists(c):
+            continue
+        try:
+            if subprocess.run([c, "--version"], capture_output=True, timeout=30).returncode == 0:
+                return c
+        except Exception:  # noqa: BLE001
+            continue
+    raise SystemExit("no hay ningún node que arranque (falta libatomic?)")
+
+
 def capas_del_visor():
     """Las capas de index.html. Se evalúan con node: son un literal de JS con funciones dentro."""
     js = ("const fs=require('fs');const s=fs.readFileSync(process.argv[1],'utf8');"
           "const i=s.indexOf('const CAPAS = [');const j=s.indexOf('\\n];', i);"
           "const CAPAS=eval(s.slice(i+14, j+2));process.stdout.write(JSON.stringify(CAPAS));")
-    r = subprocess.run(["node", "-e", js, os.path.join(RAIZ, "index.html")],
+    r = subprocess.run([_node(), "-e", js, os.path.join(RAIZ, "index.html")],
                        capture_output=True, text=True, timeout=120)
     if r.returncode != 0:
         raise SystemExit("no se pudo leer CAPAS de index.html: " + r.stderr[:200])

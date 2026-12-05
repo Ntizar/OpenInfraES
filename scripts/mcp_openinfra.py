@@ -3497,68 +3497,99 @@ def t_ine_buscar(args: dict) -> dict:
     d = _ine_datos() or {}
     desc = _ine_descubiertas() or {}
 
-    def casa(nombre, exacto):
-        """Exacto primero; si no hay nada, por raíz («salarios» -> «salarial», 5 letras)."""
-        if exacto:
-            return all(t in nombre for t in tokens)
-        # por raíz, pero solo al principio de palabra: «salarios» -> «Salarial» sí, «asalariados» no
-        return all(t in nombre or (len(t) >= 5 and re.search(r"\b" + re.escape(t[:5]), nombre))
-                   for t in tokens)
+    def _nivel(tok, en_titulo, en_op):
+        """Cuánto casa una palabra: 3 exacta en el título, 2 por raíz, 1 en la operación, 0 nada.
+
+        La raíz solo vale al principio de palabra: «salarios» encuentra «salarial» y no «asalariados».
+        """
+        if tok in en_titulo:
+            return 3
+        if len(tok) >= 5 and re.search(r"\b" + re.escape(tok[:5]), en_titulo):
+            return 2
+        if tok in en_op:
+            return 1
+        if len(tok) >= 5 and re.search(r"\b" + re.escape(tok[:5]), en_op):
+            return 1
+        return 0
 
     filas = []
-    for exacto in (True, False):
-        filas = []
-        for clave, ind in (d.get("indicadores") or {}).items():
-            if not casa(_sin_acentos(ind.get("titulo") + " " + ind.get("operacion", "")), exacto):
-                continue
-            u = ind.get("ultimo") or {}
-            filas.append({"origen": "curado", "id": clave, "titulo": ind["titulo"],
-                          "operacion": ind.get("operacion"), "serie": ind.get("serie"),
-                          "unidad": ind.get("unidad"), "periodicidad": ind.get("periodicidad"),
-                          "periodo": u.get("p"), "valor": u.get("v"), "tabla": ind.get("tabla")})
-        for s in (desc.get("series") or []):
-            nombre = _sin_acentos(" ".join(str(s.get(k) or "") for k in
-                                           ("nombre", "operacion", "tabla_nombre")))
-            if not casa(nombre, exacto):
-                continue
-            if filtro_per and filtro_per not in _sin_acentos(s.get("periodicidad")):
-                continue
-            if filtro_op and filtro_op not in _sin_acentos(s.get("operacion")):
-                continue
-            # Por defecto no se buscan ponderaciones, duplicados ni series caducadas: están
-            # etiquetadas en el fichero y solo salen si se pide expresamente incluir=todo.
-            if not incluir_todo and s.get("buscable") is False:
-                continue
-            u = s.get("ultimo") or {}
-            filas.append({"origen": "barrido", "id": s["serie"], "titulo": s.get("nombre"),
-                          "operacion": s.get("operacion"), "serie": s["serie"],
-                          "unidad": s.get("unidad"), "periodicidad": s.get("periodicidad"),
-                          "periodo": u.get("p"), "valor": u.get("v"), "tabla": s.get("tabla"),
-                          "tipo": s.get("tipo")})
-        if filas:
-            break
+    for clave, ind in (d.get("indicadores") or {}).items():
+        nt = _sin_acentos(ind.get("titulo") or "")
+        no = _sin_acentos(ind.get("operacion") or "")
+        niv = [_nivel(t, nt, no) for t in tokens]
+        if not any(niv):
+            continue
+        u = ind.get("ultimo") or {}
+        filas.append({"origen": "curado", "id": clave, "titulo": ind["titulo"],
+                      "operacion": ind.get("operacion"), "serie": ind.get("serie"),
+                      "unidad": ind.get("unidad"), "periodicidad": ind.get("periodicidad"),
+                      "periodo": u.get("p"), "valor": u.get("v"), "tabla": ind.get("tabla"),
+                      "_niv": niv, "_nt": nt})
+    for s in (desc.get("series") or []):
+        nt = _sin_acentos(s.get("nombre") or "")
+        no = _sin_acentos(" ".join(str(s.get(k) or "") for k in ("operacion", "tabla_nombre")))
+        niv = [_nivel(t, nt, no) for t in tokens]
+        if not any(niv):
+            continue
+        if filtro_per and filtro_per not in _sin_acentos(s.get("periodicidad")):
+            continue
+        if filtro_op and filtro_op not in _sin_acentos(s.get("operacion")):
+            continue
+        # Por defecto no se buscan ponderaciones, duplicados ni series caducadas: están etiquetadas
+        # en el fichero y solo salen si se pide expresamente incluir=todo.
+        if not incluir_todo and s.get("buscable") is False:
+            continue
+        u = s.get("ultimo") or {}
+        filas.append({"origen": "barrido", "id": s["serie"], "titulo": s.get("nombre"),
+                      "operacion": s.get("operacion"), "serie": s["serie"],
+                      "unidad": s.get("unidad"), "periodicidad": s.get("periodicidad"),
+                      "periodo": u.get("p"), "valor": u.get("v"), "tabla": s.get("tabla"),
+                      "tipo": s.get("tipo"), "_niv": niv, "_nt": nt})
 
-    # «Total Nacional» manda; una serie municipal (código de 5 cifras) no es el total de nada; una
-    # ponderación no es un precio; y el concepto en el nombre de la OPERACIÓN es buena señal.
+    # El volumen obliga a ordenar con cuidado: con 1.400 series, «turismo» devolvía «Turistas.
+    # Afganistán» y «salarios» una rama de intermediarios del comercio. Ahora manda cuántas
+    # palabras de la consulta casan y cuánto del título se explica con ellas: un título corto que
+    # contiene lo pedido gana a uno largo que lo menciona de pasada. Y no hace falta que casen
+    # todas las palabras: si «deuda pública» no existe como tal, sale lo que casa con «deuda».
     def _peso(x):
-        n = _sin_acentos(x["titulo"] or "")
+        niv = x.pop("_niv")
+        n = x.pop("_nt")
         op = _sin_acentos(x.get("operacion") or "")
-        p = 0
+        limpio = n.replace("dato base", "").replace("base nueva", "").strip()
+        palabras = max(1, len(limpio.split()))
+        cubre = sum(1 for v in niv if v) / max(1, len(niv))
+        en_titulo = sum(1 for v in niv if v >= 2)
+        p = 260 * cubre + 16 * sum(niv) + 55 * (en_titulo / palabras)
+        # Dónde aparece lo pedido: «Salario medio anual» es el concepto; «Sueldos y salarios.
+        # Intermediarios del comercio» lo menciona al final, como una rama de un cruce.
+        raiz = tokens[0][:5]
+        pos = next((i for i, w in enumerate(limpio.split())
+                    if w.startswith(raiz) or tokens[0] in w), None)
+        if pos is not None:
+            p += max(0, 44 - 9 * pos)
+        # Un desglose se delata por el nombre aunque el tipo no lo haya pillado.
+        if re.search(r"\b(hombres|mujeres|varones|ambos sexos|nacionalidad|grupo de edad)\b", limpio):
+            p -= 26
+        if "proyeccion" in limpio or "prevision" in limpio or "indice de confianza" in limpio:
+            p -= 30                      # una proyección no es un dato observado
+        if "poblacion" in limpio and "proyeccion" in n:
+            p -= 10
         if "total nacional" in n:
             p += 30
         elif n.startswith("nacional"):
             p += 10
-        if re.search(r"\b\d{4,5}\s*-", n):
-            p -= 60
+        if re.search(r"\b\d{4,5}\s*-\s", n):
+            p -= 80                      # serie municipal disfrazada de total
         if "ponderacion" in n or "peso relativo" in n:
-            p -= 45
-        p += 8 * sum(1 for t in tokens if t in op)
-        # Un total vale más que un desglose, y un desglose más que un índice: si se pide «paro»,
-        # primero la tasa de paro y no «mujeres de 25 a 54 años».
-        p += {"total": 14, "desglose": 0, "indice": -10}.get(x.get("tipo") or "total", 0)
-        p -= max(0, len(n.split()) - 7) * 4
-        return (-p + len(n.split()), 0 if x["origen"] == "curado" else 1)
+            p -= 90
+        # Un total vale más que un desglose, y un desglose más que un índice.
+        p += {"total": 16, "desglose": 0, "indice": -12}.get(x.get("tipo") or "total", 0)
+        p -= max(0, palabras - 7) * 5    # un título larguísimo es un cruce de cruces
+        return (-p, 0 if x["origen"] == "curado" else 1)
 
+    # ¿Alguna serie contiene TODAS las palabras? Si no, se dice: devolver «Gasto en consumo
+    # final» a quien pide «deuda pública» sin avisar es peor que no devolver nada.
+    completa = any(all(v for v in x["_niv"]) for x in filas)
     filas.sort(key=_peso)
     if not filas:
         hay = len((desc.get("series") or []))
@@ -3571,7 +3602,10 @@ def t_ine_buscar(args: dict) -> dict:
         if x["operacion"] and x["operacion"] not in vistos:
             vistos.add(x["operacion"])
             ops.append(x["operacion"])
-    texto_out = (f"{len(filas)} series del INE casan con «{texto}»"
+    aviso = ("" if completa or len(tokens) < 2 else
+             "Ninguna serie del INE lleva todas las palabras juntas; esto es lo que casa con parte "
+             "de la consulta.\n")
+    texto_out = (aviso + f"{len(filas)} series del INE casan con «{texto}»"
                  + (f" (se enseñan {min(limite, len(filas))})" if len(filas) > limite else "")
                  + ":\n"
                  + "\n".join(f"  {x['serie']:14s} {_etiqueta_tipo(x)} {str(x['titulo'])[:92]}\n"

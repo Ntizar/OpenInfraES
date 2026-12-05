@@ -146,6 +146,25 @@ def medidas():
             except OSError:
                 pass
 
+    # Las herramientas del MCP se cuentan en su propio fichero: el README las cita y no puede
+    # quedarse con un número viejo cuando se añade una.
+    herramientas = 0
+    ruta_mcp = os.path.join(RAIZ, "scripts", "mcp_openinfra.py")
+    if os.path.exists(ruta_mcp):
+        fuente = open(ruta_mcp, encoding="utf-8").read()
+        trozo = fuente.split("HERRAMIENTAS = [", 1)[-1]
+        herramientas = len(re.findall(r'^\s{8}"name":\s*"[a-z0-9._]+",', trozo, re.M))
+
+    # El barrido del INE: cuántas series se recogieron y cuántas son buscables de verdad.
+    ine = {"series": 0, "buscables": 0, "operaciones": 0}
+    ruta_ine = os.path.join(DATOS, "ine", "descubiertas.json")
+    if os.path.exists(ruta_ine):
+        d = json.load(open(ruta_ine, encoding="utf-8"))
+        r = d.get("resumen") or {}
+        ine = {"series": r.get("series") or len(d.get("series") or []),
+               "buscables": r.get("buscables") or len(d.get("series") or []),
+               "operaciones": d.get("operaciones") or 0}
+
     detalle = objetos_por_grupo(capas, cat)
     return {
         "capas": len(capas),
@@ -156,6 +175,8 @@ def medidas():
         "objetos": sum(o for _, _, o in detalle),
         "campos": campos,
         "tamano_mb": int(round(tamano / (1024 * 1024))),
+        "herramientas": herramientas,
+        "ine": ine,
         "detalle": detalle,
     }
 
@@ -199,6 +220,14 @@ PATRONES = [
      lambda m, v: f"{m.group(1)}{v['tamano_mb']}{m.group(3)}"),
     # README, el catálogo citado en prosa: «—N entradas, incluidas las que no son capa—»
     (r"(—)(\d+)( entradas, incluidas)", lambda m, v: f"{m.group(1)}{v['entradas']}{m.group(3)}"),
+    # README, el MCP y el barrido del INE: las herramientas se cuentan del propio servidor y las
+    # series del fichero del barrido, para que añadir una no obligue a acordarse del README.
+    (r"(\b)(\d+)( herramientas sobre las mismas capas)",
+     lambda m, v: f"{m.group(1)}{v['herramientas']}{m.group(3)}"),
+    (r"(busca en las )(\d+)( operaciones del INE)",
+     lambda m, v: f"{m.group(1)}{v['ine']['operaciones']}{m.group(3)}"),
+    (r"(\*\*)([\d.]+)( series buscables\*\* de )([\d.]+)",
+     lambda m, v: f"{m.group(1)}{_miles(v['ine']['buscables'])}{m.group(3)}{_miles(v['ine']['series'])}"),
     (r"(\| Grupos temáticos \| \*\*)(\d+)(\*\*)",
      lambda m, v: f"{m.group(1)}{v['grupos']}{m.group(3)}"),
     (r"(\| Capas documentadas en `fuentes.json` \| \*\*)(\d+)(\*\* \|)",

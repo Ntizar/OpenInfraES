@@ -24,6 +24,7 @@ import time
 import unicodedata
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATOS = os.path.join(RAIZ, "datos", "ine")
@@ -33,6 +34,10 @@ CACHE = os.environ.get("INE_CACHE") or os.path.expanduser("~/.cache/openinfraes-
 API = "https://servicios.ine.es/wstempus/js/ES/"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; OpenInfraES/1.0)", "Accept": "application/json"}
 ESPERA = 0.12          # cortesía con el INE: ~8 peticiones/s como mucho
+# Las series de una misma tabla se piden en paralelo: en serie, un barrido amplio se va a dos horas
+# y el INE aguanta cinco peticiones a la vez sin despeinarse. La cache es un fichero por serie, así
+# que no se pisan entre hilos.
+HILOS = 5
 REFRESCAR = "--refrescar" in sys.argv
 
 # Marcas de que una serie NO es el total sino un desglose. Si el nombre las lleva y hay otra
@@ -75,6 +80,17 @@ def pide(ruta, cache=None):
             ultimo = e
             time.sleep(1.5 * (intento + 1))
     raise ultimo
+
+
+def _trae_varias(codigos):
+    """Pide varias series a la vez y devuelve [(cod, datos, error)] en el mismo orden."""
+    def una(cod):
+        try:
+            return cod, pide("DATOS_SERIE/%s?nult=40" % cod, "datos_%s" % cod), None
+        except Exception as e:  # noqa: BLE001
+            return cod, None, e
+    with ThreadPoolExecutor(max_workers=HILOS) as ex:
+        return list(ex.map(una, codigos))
 
 
 def puntua(nombre):
@@ -174,8 +190,8 @@ def main():
                        key=lambda par: (0 if "total nacional" in normaliza(par[1].get("Nombre"))
                                         else 1, par[0]))
         cogidas = 0
-        for _pos, t in orden[:8]:
-            if cogidas >= 3:
+        for _pos, t in orden[:12]:
+            if cogidas >= 5:
                 break
             tid = t["Id"]
             tablas_vistas += 1
@@ -191,14 +207,17 @@ def main():
                 descartes["sin_total"] = descartes.get("sin_total", 0) + 1
                 continue
             totales.sort(key=lambda x: puntua(x.get("Nombre")), reverse=True)
+            # El total manda, pero detrás entran hasta tres desgloses (sexo, edad, nacionalidad):
+            # son la mitad del valor del INE y el clasificador ya los marca como tales para que no
+            # salgan los primeros al buscar.
+            resto = [x for x in ss if x not in totales]
+            resto.sort(key=lambda x: (len(str(x.get("Nombre") or "")), x.get("COD") or ""))
+            elegidas = totales[:3] + resto[:3]
             puestas = 0
-            for cand in totales[:3]:
-                cod = cand.get("COD")
-                if not cod or any(x["serie"] == cod for x in series):
-                    continue
-                try:
-                    d = pide("DATOS_SERIE/%s?nult=40" % cod, "datos_%s" % cod)
-                except Exception:  # noqa: BLE001
+            pend = [c for c in elegidas
+                    if c.get("COD") and not any(x["serie"] == c["COD"] for x in series)]
+            for cand, (cod, d, err) in zip(pend, _trae_varias([c["COD"] for c in pend])):
+                if err is not None:
                     descartes["datos_error"] = descartes.get("datos_error", 0) + 1
                     continue
                 datos = [x for x in (d.get("Data") or []) if x.get("Valor") is not None]
