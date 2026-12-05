@@ -8,6 +8,12 @@ on:
 permissions:
   contents: read
 
+# El cron comitea cada hora y cada push lanza esto: sin concurrencia se acumulan ejecuciones que
+# ya no le importan a nadie (y un correo por cada rojo). Se queda la última de la rama.
+concurrency:
+  group: validar-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validador:
     runs-on: ubuntu-latest

@@ -349,7 +349,7 @@ Las puertas que no se saltan:
 | Entradas en el catálogo | **278** |
 | Organismos citados | **27** |
 | Capas servidas por WMS (imagen) | 7 |
-| Tamaño de `datos/` | 637 MB |
+| Tamaño de `datos/` | 625 MB |
 
 **Lo que se actualiza solo** (basta relanzar el script): demanda y mix de REE cada 5 minutos,
 tráfico en vivo (incidencias y paneles de la DGT), posición de los trenes, precio del día siguiente

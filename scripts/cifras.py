@@ -22,6 +22,7 @@ Universos que se miden, y no se mezclan (la auditoría los separa a propósito):
 import json
 import os
 import re
+import subprocess
 import sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -138,13 +139,33 @@ def medidas():
         e = json.load(open(ruta_esq, encoding="utf-8"))
         campos = len({k for c in e.get("capas", []) for k in (c.get("campos") or {})})
 
+    # El tamaño se mide SOLO sobre lo que está en git. Medido con os.walk entra lo que cada
+    # máquina tenga sin comitear (cachés, temporales, recibos a medias) y el número deja de
+    # cuadrar en la CI: el README decía 637 MB y allí había 625, así que validar.py se ponía
+    # rojo en cada refresco automático y GitHub mandaba un correo por hora. Lo comiteado es
+    # igual en todas partes.
     tamano = 0
-    for raiz, _, ficheros in os.walk(DATOS):
-        for f in ficheros:
-            try:
-                tamano += os.path.getsize(os.path.join(raiz, f))
-            except OSError:
-                pass
+    try:
+        listado = subprocess.run(["git", "-C", RAIZ, "ls-files", "-z", "datos"],
+                                 capture_output=True, timeout=120)
+        rutas = [x for x in listado.stdout.split(b"\0") if x]
+        if listado.returncode == 0 and rutas:
+            for rel in rutas:
+                f = os.path.join(RAIZ, rel.decode("utf-8"))
+                try:
+                    tamano += os.path.getsize(f)
+                except OSError:
+                    pass
+        else:
+            raise OSError("git no devuelve la lista")
+    except Exception:  # noqa: BLE001
+        tamano = 0
+        for raiz, _, ficheros in os.walk(DATOS):
+            for f in ficheros:
+                try:
+                    tamano += os.path.getsize(os.path.join(raiz, f))
+                except OSError:
+                    pass
 
     # Las herramientas del MCP se cuentan en su propio fichero: el README las cita y no puede
     # quedarse con un número viejo cuando se añade una.
