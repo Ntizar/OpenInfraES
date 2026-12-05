@@ -4,33 +4,33 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 1447,
+ "features": 1443,
  "paneles_localizados": 2541,
- "descargado": "2026-12-05T20:14:36",
+ "descargado": "2026-12-05T21:13:51",
  "mensajes_top": [
   {
    "texto": "PRECAUCION BANCOS DE NIEBLA",
-   "paneles": 237
+   "paneles": 244
   },
   {
    "texto": "LAS MANOS EN EL VOLANTE · EVITA DISTRACCION",
-   "paneles": 129
+   "paneles": 123
   },
   {
    "texto": "SI BEBES NO CONDUZCAS",
-   "paneles": 107
-  },
-  {
-   "texto": "BALIZA V16 POR TU SEGURIDAD",
-   "paneles": 94
+   "paneles": 106
   },
   {
    "texto": "CINTURON PASAJEROS POR FAVOR · CINTO PASAXEIROS POR FAVOR",
-   "paneles": 86
+   "paneles": 97
+  },
+  {
+   "texto": "BALIZA V16 POR TU SEGURIDAD",
+   "paneles": 92
   },
   {
    "texto": "TU UNICA TAREA ES CONDUCIR",
-   "paneles": 82
+   "paneles": 81
   },
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
@@ -38,19 +38,19 @@
   },
   {
    "texto": "CON NIEBLA MODERE VELOCIDAD",
-   "paneles": 62
+   "paneles": 75
+  },
+  {
+   "texto": "SI BEBES NO CONDUZCAS · SE BEBES NON CONDUZAS",
+   "paneles": 66
   },
   {
    "texto": "CINTURON PASAJEROS POR FAVOR",
    "paneles": 59
-  },
-  {
-   "texto": "SI BEBES NO CONDUZCAS · SE BEBES NON CONDUZAS",
-   "paneles": 57
   }
  ],
- "sha256": "4501e2d385890cb7174c43167c9437b41f77921603a9bfc520d6623cefe179cc",
- "bytes": 318049,
+ "sha256": "5eb077f11f7224e254dcaaaeca743b966792d22f28c50518a490c05ad7bf4521",
+ "bytes": 316521,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-05T20:14:49+00:00"
+ "sellado": "2026-12-05T21:14:02+00:00"
 }
