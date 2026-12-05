@@ -4,17 +4,17 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 1489,
+ "features": 1491,
  "paneles_localizados": 2541,
- "descargado": "2026-12-05T09:10:25",
+ "descargado": "2026-12-05T09:12:04",
  "mensajes_top": [
   {
    "texto": "PRECAUCION BANCOS DE NIEBLA",
-   "paneles": 132
+   "paneles": 131
   },
   {
    "texto": "SI BEBES NO CONDUZCAS",
-   "paneles": 103
+   "paneles": 104
   },
   {
    "texto": "CON NIEBLA MODERE VELOCIDAD",
@@ -34,7 +34,7 @@
   },
   {
    "texto": "BALIZA V16 POR TU SEGURIDAD",
-   "paneles": 75
+   "paneles": 74
   },
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
@@ -42,15 +42,15 @@
   },
   {
    "texto": "CINTURON PASAJEROS POR FAVOR",
-   "paneles": 53
+   "paneles": 54
   },
   {
    "texto": "SI BEBES NO CONDUZCAS · SE BEBES NON CONDUZAS",
    "paneles": 47
   }
  ],
- "sha256": "a13fd513e2047985ab579837d00dd3ea0ab99492e7aaa3895cde29b23f7f45e5",
- "bytes": 328594,
+ "sha256": "59cbfb04bf4085122e04493c9820196f716535bc9818d96c5a2bdccec228a85d",
+ "bytes": 328993,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-05T09:10:36+00:00"
+ "sellado": "2026-12-05T09:12:15+00:00"
 }
