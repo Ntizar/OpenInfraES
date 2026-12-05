@@ -146,7 +146,11 @@ def medidas():
     # igual en todas partes.
     tamano = 0
     try:
-        listado = subprocess.run(["git", "-C", RAIZ, "ls-files", "-z", "datos"],
+        # --others --exclude-standard: lo que `git add -A` metería en el commit aunque todavía no
+        # esté indexado. Sin esto, el refresco que crea un fichero nuevo mide sin él y el README
+        # nace desfasado; con esto, la cifra es la que tendrá el commit.
+        listado = subprocess.run(["git", "-C", RAIZ, "ls-files", "-z", "--cached", "--others",
+                                  "--exclude-standard", "datos"],
                                  capture_output=True, timeout=120)
         rutas = [x for x in listado.stdout.split(b"\0") if x]
         if listado.returncode == 0 and rutas:
