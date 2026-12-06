@@ -1313,10 +1313,81 @@ def _sid(x) -> str:
     return s[:-2] if s.endswith(".0") else s
 
 
+_FREC_METRO: dict = {"datos": None, "mtime": 0.0}
+
+
+def _sin_tildes(s) -> str:
+    s = unicodedata.normalize("NFD", (s or "").strip().upper())
+    return "".join(c for c in s if unicodedata.category(c) != "Mn")
+
+
+def _frecuencias_metro() -> dict | None:
+    """Franjas de frecuencia del CRTM (las escribe scripts/horarios_frecuencia.py).
+
+    Se cachea por mtime: son ~480 KB y un job horario las reescribe."""
+    ruta = os.path.join(DATOS, "horarios", "metro-madrid.json")
+    try:
+        marca = os.path.getmtime(ruta)
+    except OSError:
+        return None
+    if _FREC_METRO["datos"] is None or _FREC_METRO["mtime"] != marca:
+        try:
+            with open(ruta, encoding="utf-8") as f:
+                _FREC_METRO["datos"] = json.load(f)
+            _FREC_METRO["mtime"] = marca
+        except Exception:  # noqa: BLE001
+            return None
+    return _FREC_METRO["datos"]
+
+
+def _filas_frecuencia(cid, nombre, dia) -> list:
+    """Horario de una estación de metro en la forma del índice del NAP:
+    [[linea, modo, [perfil_LV, perfil_sabado, perfil_domingo]]].
+
+    Hace falta porque el índice del NAP no trae domingo en NINGUNA estación de Madrid (el
+    servicio dominical viaja en calendar_dates, no en calendar): sin esto, el domingo el chat
+    decía «no hay ninguna parada de metro en 600 m» en la Puerta del Sol. La fuente buena es
+    frequencies.txt del CRTM, que sí trae el patrón de domingo.
+    """
+    if str(cid) != "933" or not nombre:
+        return []
+    d = _frecuencias_metro()
+    if not d:
+        return []
+    estacion = (d.get("paradas") or {}).get(_sin_tildes(nombre)) or {}
+    perfil = 0 if dia <= 4 else (1 if dia == 5 else 2)
+    fuera: dict[str, dict] = {}
+    for v in estacion.values():
+        if (v.get("dia") or "")[dia:dia + 1] != "1":
+            continue
+        fr = [f for f in (v.get("franjas") or []) if len(f) >= 3 and f[2]]
+        if not fr:
+            continue
+        off = int(v.get("offset") or 0)
+        g = fuera.setdefault(str(v.get("linea") or ""), {"ini": 10 ** 9, "fin": 0, "cada": [],
+                                                         "n": 0})
+        g["ini"] = min(g["ini"], min(f[0] for f in fr) + off)
+        g["fin"] = max(g["fin"], max(f[1] for f in fr) + off)
+        g["cada"] += [f[2] for f in fr]
+        g["n"] += 1
+    filas = []
+    for linea, g in fuera.items():
+        if not linea or not g["cada"]:
+            continue
+        cada = max(1, round(sum(g["cada"]) / len(g["cada"]) / 60))
+        # las franjas vienen en SEGUNDOS; el índice del NAP habla en minutos ("25:00" = 01:00 +1d)
+        ini, fin = int(round(g["ini"] / 60)), int(round(g["fin"] / 60))
+        perfiles = [None, None, None]
+        perfiles[perfil] = [g["n"], "%02d:%02d" % (ini // 60, ini % 60),
+                            "%02d:%02d" % (fin // 60, fin % 60), cada]
+        filas.append([linea, 1, perfiles])
+    return filas
+
+
 def parada_cerca(lat, lon, radio=400, tope=3, modo=None):
     """Paradas junto a un punto, con sus líneas y frecuencias.
 
-    horarios/<cid>.json es {sid: [[linea, modo, [7 días]]]}, y cada día es
+    horarios/<cid>.json es {sid: [[linea, modo, [3 perfiles]]]}, y cada perfil es
     [id, "HH:MM", "HH:MM", cada_cuantos_minutos] o null. El índice solo trae los días laborables
     para muchas redes: si hoy no hay dato se enseña el laborable y se dice.
 
@@ -1334,14 +1405,19 @@ def parada_cerca(lat, lon, radio=400, tope=3, modo=None):
     grupos = {}
     for d, nodo, nom, la, lo in cerca:
         red = p.red(nodo[0])
-        if not red or not red.hor.get(nodo[1]):
+        if not red:
+            continue
+        # El índice del NAP no publica el domingo de Madrid: si no hay fila para hoy se lee la
+        # frecuencia oficial del CRTM (_filas_frecuencia) antes de dar la parada por vacía.
+        filas = red.hor.get(nodo[1]) or _filas_frecuencia(nodo[0], nom, dia_hoy)
+        if not filas:
             continue
         # El filtro de modo va AQUÍ, no después de recortar: en Moyúa (Bilbao) las cuatro paradas
         # más cercanas son de Bizkaibus y Bilbobus, así que pedir «metro» devolvía «no hay nada»
         # con la boca del metro a 500 m.
         if modo is not None and not any(
                 isinstance(L, list) and len(L) > 1 and L[1] == modo
-                for L in (red.hor.get(nodo[1]) or [])):
+                for L in filas):
             continue
         clave = (_norm(nom) or nom).strip()
         g = grupos.get(clave)
@@ -1350,7 +1426,7 @@ def parada_cerca(lat, lon, radio=400, tope=3, modo=None):
                                  "red": nodo[0], "id": _sid(nodo[1]), "lineas": {}, "dias": set()}
         elif d < g["metros"]:
             g.update({"lat": la, "lon": lo, "metros": round(d), "red": nodo[0], "id": _sid(nodo[1])})
-        for L in (red.hor.get(nodo[1]) or []):
+        for L in filas:
             if not isinstance(L, list) or len(L) < 3:
                 continue
             periodos = L[2] or []
