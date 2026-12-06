@@ -133,6 +133,92 @@ def _firma(cid):
     return "|".join(trozos)
 
 
+_MODULO = os.path.dirname(os.path.abspath(__file__))
+_FREC = {"datos": None, "mtime": 0.0}
+
+
+def _sin_tildes(s):
+    import unicodedata
+    s = unicodedata.normalize("NFD", (s or "").strip().upper())
+    return "".join(c for c in s if unicodedata.category(c) != "Mn")
+
+
+def _frecuencias_crtm():
+    """Frecuencias oficiales del metro (las escribe `scripts/horarios_frecuencia.py`).
+
+    Se leen del repo/despliegue, no de la carpeta de índices (que se extrae en caché)."""
+    ruta = (os.environ.get("OPENINFRAES_METRO_FREC")
+            or os.path.join(os.environ.get("OPENINFRAES_DATOS")
+                            or os.path.dirname(_MODULO), "datos", "horarios", "metro-madrid.json"))
+    try:
+        marca = os.path.getmtime(ruta)
+    except OSError:
+        return None
+    if _FREC["datos"] is None or _FREC["mtime"] != marca:
+        try:
+            with open(ruta, encoding="utf-8") as f:
+                _FREC["datos"] = json.load(f)
+            _FREC["mtime"] = marca
+        except Exception:  # noqa: BLE001
+            return None
+    return _FREC["datos"]
+
+
+def _parche_metro(red):
+    """Rellena el día que el índice del NAP no trae, con las frecuencias del CRTM.
+
+    El NAP publica el servicio dominical de Madrid por `calendar_dates`, no por `calendar`, y el
+    índice se quedó sin el tercer perfil: los domingos NADIE podía subirse al metro (ni el chat,
+    ni una ruta). Se rellena solo lo que falta: lo que el índice ya dice no se toca."""
+    if str(red.cid) != "933":
+        return
+    d = _frecuencias_crtm()
+    if not d:
+        return
+    paradas = d.get("paradas") or {}
+    for sid, v in red.pm.items():
+        est = paradas.get(_sin_tildes(v[0] if isinstance(v, (list, tuple)) else v))
+        if not est:
+            continue
+        acum = {}   # (línea, perfil) -> [inicio_seg, fin_seg, [cada...], n]
+        for f in est.values():
+            dia = f.get("dia") or ""
+            fr = [x for x in (f.get("franjas") or []) if len(x) >= 3 and x[2]]
+            if not fr:
+                continue
+            off = int(f.get("offset") or 0)
+            for perfil in (0, 1, 2):
+                if perfil == 0:
+                    hoy = any(dia[i] == "1" for i in range(min(5, len(dia))))
+                else:
+                    hoy = len(dia) > perfil + 4 and dia[perfil + 4] == "1"
+                if not hoy:
+                    continue
+                g = acum.setdefault((str(f.get("linea") or ""), perfil), [10 ** 9, 0, [], 0])
+                g[0] = min(g[0], min(x[0] for x in fr) + off)
+                g[1] = max(g[1], max(x[1] for x in fr) + off)
+                g[2] += [x[2] for x in fr]
+                g[3] += 1
+        if not acum:
+            continue
+        hor = red.hor.setdefault(sid, [])
+        for (linea, perfil), g in acum.items():
+            if not linea:
+                continue
+            cada = max(1, round(sum(g[2]) / len(g[2]) / 60))
+            # formato del índice: minutos desde medianoche, con 25:00 para el búho (fmt() lo
+            # daría la vuelta a 01:00 y el planificador leería un fin anterior al inicio)
+            ini, fin = int(round(g[0] / 60)), int(round(g[1] / 60))
+            per = [g[3], "%02d:%02d" % (ini // 60, ini % 60), "%02d:%02d" % (fin // 60, fin % 60), cada]
+            fila = next((L for L in hor if isinstance(L, list) and L and L[0] == linea), None)
+            if fila is None:
+                perfiles = [None, None, None]
+                perfiles[perfil] = per
+                hor.append([linea, 1, perfiles])
+            elif isinstance(fila[2], list) and len(fila[2]) > perfil and not fila[2][perfil]:
+                fila[2][perfil] = per
+
+
 class Red:
     def __init__(self, cid):
         self.cid = cid
@@ -152,6 +238,7 @@ class Red:
                     self._cache_dist = {}
                     self._largo = {}
                     self._lineas = {}
+                    _parche_metro(self)
                     return
             except Exception:
                 pass
@@ -183,6 +270,9 @@ class Red:
             os.replace(tmp, copia)
         except Exception:
             pass
+        # después de la copia rápida a propósito: la copia es el índice tal cual, y el parche del
+        # domingo se recalcula al cargar (las frecuencias del CRTM cambian sin tocar el índice)
+        _parche_metro(self)
 
     def lineas_de(self, sid, dia=None):
         """Líneas que paran en `sid` con servicio ese día. `dia` = 0 lunes … 6 domingo."""

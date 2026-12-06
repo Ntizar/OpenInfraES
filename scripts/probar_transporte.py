@@ -129,8 +129,30 @@ def popup() -> int:
     return 0 if ok else 1
 
 
+def metro_domingo() -> int:
+    """El metro de Madrid tiene que tener domingo, en la parada y en la ruta.
+
+    El índice del NAP no lo trae (el servicio dominical va por `calendar_dates`), así que lo rellena
+    `planifica._parche_metro` con `datos/horarios/metro-madrid.json`. Si esa fuente falta, un
+    domingo el chat decía «no hay ninguna parada de metro en 600 m» en Sol y el planificador no
+    podía subir a nadie al metro.
+    """
+    import planifica
+    try:
+        red = planifica.Red("933")
+        dom = red.lineas_de("par_4_35", 6)      # SOL, domingo
+    except Exception as e:
+        print(f"  FALLA metro domingo: {type(e).__name__}: {e}")
+        return 1
+    if not dom:
+        print("  FALLA metro domingo: SOL se queda sin líneas (¿falta datos/horarios/metro-madrid.json?)")
+        return 1
+    print(f"  metro domingo: SOL con las líneas {', '.join(sorted(dom))} → OK")
+    return 0
+
+
 def main() -> int:
-    fallos = perfil() + excepciones() + dias_distintos() + popup()
+    fallos = perfil() + excepciones() + dias_distintos() + popup() + metro_domingo()
     print("\nOK" if not fallos else f"\n{fallos} fallo(s)")
     return 0 if not fallos else 1
 
