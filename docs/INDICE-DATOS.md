@@ -2,7 +2,7 @@
 
 <!-- GENERADO por scripts/indice_datos.py — no editar a mano. -->
 
-**263 capas de datos · 708.674 objetos · 22 grupos · 7 capas WMS · actualizado el 2026-12-06.**
+**263 capas de datos · 708.557 objetos · 22 grupos · 7 capas WMS · actualizado el 2026-12-06.**
 
 Cada fila dice **qué información aporta la capa** (título y campos con los que se consulta), cuántos objetos tiene, **quién publica el dato**, con qué licencia, de cuándo es el dato y la URL exacta de la fuente. Las capas WMS y los intermedios del pipeline van en secciones aparte: no son capas de datos.
 
@@ -20,9 +20,9 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 | [Ciudad](#ciudad) | 8 | 56.752 |
 | [Servicios](#servicios) | 7 | 51.618 |
 | [Gas](#gas) | 6 | 843 |
-| [DGT · Tráfico](#dgt-tráfico) | 6 | 16.366 |
+| [DGT · Tráfico](#dgt-tráfico) | 6 | 16.315 |
 | [Economía](#economía) | 5 | 11.003 |
-| [Tiempo real](#tiempo-real) | 5 | 12.730 |
+| [Tiempo real](#tiempo-real) | 5 | 12.664 |
 | [Riesgo](#riesgo) | 5 | 10.252 |
 | [Red eléctrica](#red-eléctrica) | 4 | 5.593 |
 | [Clima](#clima) | 4 | 3.318 |
@@ -32,7 +32,7 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 | [Relieve](#relieve) | 2 | 19.739 |
 | [Riesgo de inundación](#riesgo-de-inundación) | 2 | 3.115 |
 | [Patrimonio](#patrimonio) | 1 | 20.116 |
-| **Total** | **263** | **708.674** |
+| **Total** | **263** | **708.557** |
 
 ## Agua
 
@@ -314,7 +314,7 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 | `sct-camaras` | **Cámaras de tráfico (Cataluña · SCT).** Provincia. | 38 | DGT · NAP de Tráfico | reutilización con atribución | — | 2026-12-06 | [https://nap.dgt.es](https://nap.dgt.es) | DATEX II v3 (XML) del NAP de Tráfico · Càmeres de trànsit · Generalitat de Catalunya |
 | `dgt-camaras` | **Cámaras de tráfico (DGT).** Provincia. | 1.977 | DGT · NAP de Tráfico | reutilización con atribución | — | 2026-12-06 | [https://nap.dgt.es](https://nap.dgt.es) | DATEX II v3 (XML) del NAP de Tráfico · Cámaras DGT DATEX2 v3.7 |
 | `euskadi-camaras` | **Cámaras de tráfico (País Vasco).** Provincia. | 131 | DGT · NAP de Tráfico | reutilización con atribución | — | 2026-12-06 | [https://nap.dgt.es](https://nap.dgt.es) | DATEX II v3 (XML) del NAP de Tráfico · Cámaras de tráfico de Euskadi · Open Data Euskadi |
-| `dgt-incidencias` | **Incidencias en tiempo real.** Provincia, Estado. | 730 | DGT · NAP de Tráfico | reutilización con atribución | — | 2026-12-06 | [https://nap.dgt.es](https://nap.dgt.es) | DATEX II v3 (XML) del NAP de Tráfico · Incidencias DGT DATEX2 v3.7 |
+| `dgt-incidencias` | **Incidencias en tiempo real.** Provincia, Estado. | 679 | DGT · NAP de Tráfico | reutilización con atribución | — | 2026-12-06 | [https://nap.dgt.es](https://nap.dgt.es) | DATEX II v3 (XML) del NAP de Tráfico · Incidencias DGT DATEX2 v3.7 |
 | `dgt-paneles` | **Paneles de mensaje variable.** Provincia. | 1.346 | DGT · NAP de Tráfico | reutilización con atribución | — | 2026-12-06 | [https://nap.dgt.es](https://nap.dgt.es) | DATEX II v3 (XML) del NAP de Tráfico · Paneles DGT DATEX2 v3.7 |
 | `dgt-electrolineras` | **Puntos de recarga eléctrica.** Municipio, Potencia máx. (kW), Población del municipio, Año del padrón, Provincia del municipio. | 12.144 | DGT · NAP de Tráfico | reutilización con atribución | — | 2026-12-06 | [https://nap.dgt.es](https://nap.dgt.es) | DATEX II v3 (XML) del NAP de Tráfico · Puntos de recarga eléctrica para vehículos |
 
@@ -332,18 +332,18 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 
 | Capa | Aporta | Objetos | Editor | Licencia | Fecha dato | Descargado | URL | Método |
 |---|---|---:|---|---|---|---|---|---|
-| `calidad-aire-vivo` | **Calidad del aire · ICA última hora.** Estación, Tipo de estación (tráfico, industrial o fondo), Categoría de calidad del aire. | 530 | MITECO · Índice Nacional de Calidad del Aire | Reutilización libre con atribución (© MITECO) | 2026-12-06T19:00:00 | 2026-12-06 | [https://ica.miteco.es/datos/ica-ultima-hora.csv](https://ica.miteco.es/datos/ica-ultima-hora.csv) | CSV nacional de la última hora; índice ≥10 se divide entre 10 y se marca parcial |
+| `calidad-aire-vivo` | **Calidad del aire · ICA última hora.** Estación, Tipo de estación (tráfico, industrial o fondo), Categoría de calidad del aire. | 530 | MITECO · Índice Nacional de Calidad del Aire | Reutilización libre con atribución (© MITECO) | 2026-12-06T20:00:00 | 2026-12-06 | [https://ica.miteco.es/datos/ica-ultima-hora.csv](https://ica.miteco.es/datos/ica-ultima-hora.csv) | CSV nacional de la última hora; índice ≥10 se divide entre 10 y se marca parcial |
 | `carburantes` | **Carburantes.** Provincia, Tipo de venta. | 11.466 | Secretaría de Estado de Energía | Reutilización con atribución (Ley 37/2007) | 02/12/2026 7:20:30 | 2026-12-06 | [https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburan…](https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/) | GET al JSON de estaciones terrestres; coma decimal |
 | `estaciones-cercanias` | **Estaciones de Cercanías.** Nombre. | 405 | Ministerio de Transportes (NAP) | Ley 37/2007 · reutilización | 2026-12-06 | 2026-12-06 | [https://nap.transportes.gob.es](https://nap.transportes.gob.es) | GTFS de Renfe Cercanías, tabla stops.txt |
-| `incendios-activos` | **Focos de calor activos (NASA FIRMS).** Potencia radiativa del fuego · píxel más intenso, Potencia radiativa del fuego · suma del foco, Zona. | 33 | NASA LANCE / EOSDIS | Datos abiertos NASA (FIRMS/LANCE) · atribución «NASA FIRMS» | 2026-12-06T20:42:40Z | 2026-12-06 | [https://firms.modaps.eosdis.nasa.gov/data/active_fire/](https://firms.modaps.eosdis.nasa.gov/data/active_fire/) | CSV por región de 24 h (MODIS C6.1 y VIIRS NOAA-20), sin clave; píxeles agrupados a 3 km |
-| `gtfsrt` | **Vehículos en vivo (GTFS-RT).** Velocidad. | 296 | GTFS-Realtime | condiciones del editor | 2026-12-06T20:42:43 | 2026-12-06T20:42:41 | [https://gtfsrt.renfe.com/vehicle_positions.pb](https://gtfsrt.renfe.com/vehicle_positions.pb) | protobuf GTFS-RT, refresco continuo |
+| `incendios-activos` | **Focos de calor activos (NASA FIRMS).** Potencia radiativa del fuego · píxel más intenso, Potencia radiativa del fuego · suma del foco, Zona. | 33 | NASA LANCE / EOSDIS | Datos abiertos NASA (FIRMS/LANCE) · atribución «NASA FIRMS» | 2026-12-06T21:42:40Z | 2026-12-06 | [https://firms.modaps.eosdis.nasa.gov/data/active_fire/](https://firms.modaps.eosdis.nasa.gov/data/active_fire/) | CSV por región de 24 h (MODIS C6.1 y VIIRS NOAA-20), sin clave; píxeles agrupados a 3 km |
+| `gtfsrt` | **Vehículos en vivo (GTFS-RT).** Velocidad. | 230 | GTFS-Realtime | condiciones del editor | 2026-12-06T21:42:43 | 2026-12-06T21:42:42 | [https://gtfsrt.renfe.com/vehicle_positions.pb](https://gtfsrt.renfe.com/vehicle_positions.pb) | protobuf GTFS-RT, refresco continuo |
 
 ## Riesgo
 
 | Capa | Aporta | Objetos | Editor | Licencia | Fecha dato | Descargado | URL | Método |
 |---|---|---:|---|---|---|---|---|---|
 | `alertas-gdacs` | **Alertas de desastre (120 días).** Tipo de evento, Nivel de alerta. | 1 | GDACS (JRC) | abierta con atribución | 2026-11-17T07:43 | 2026-12-06 | [https://www.gdacs.org/xml/rss.xml](https://www.gdacs.org/xml/rss.xml) | RSS público acumulativo, bbox de España, ventana de 120 días |
-| `aemet-zonas` | **Avisos AEMET (zonas).** Provincia, Zona, Nivel de alerta, Nivel de aviso, Estado. | 8 | AEMET · Meteoalerta | © AEMET, citar como autora | 20261206 | 2026-12-06T21:14:28 | [https://www.aemet.es/es/eltiempo/prediccion/avisos](https://www.aemet.es/es/eltiempo/prediccion/avisos) | tar.gz de GeoJSON de la pagina de avisos (sin clave) |
+| `aemet-zonas` | **Avisos AEMET (zonas).** Provincia, Zona, Nivel de alerta, Nivel de aviso, Estado. | 8 | AEMET · Meteoalerta | © AEMET, citar como autora | 20261206 | 2026-12-06T22:13:58 | [https://www.aemet.es/es/eltiempo/prediccion/avisos](https://www.aemet.es/es/eltiempo/prediccion/avisos) | tar.gz de GeoJSON de la pagina de avisos (sin clave) |
 | `fallas-qafi` | **Fallas activas del Cuaternario (QAFI v4).** Nombre. | 201 | IGME-CSIC · Quaternary Active Faults Database of Iberia (QAFI v4) | CC BY-SA 4.0 · compartir igual (atribuir a IGME-CSIC / QAFI) | 2026-11-25T21:52:28Z | 2026-11-25T21:52:28Z | [https://mapas.igme.es/gis/rest/services/BasesDatos/IGME_QAFI_…](https://mapas.igme.es/gis/rest/services/BasesDatos/IGME_QAFI_v4/MapServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson) | GeoJSON directo del MapServer (f=geojson). Sin WFS en el IGME: el WFSServer devuelve 400. Códigos numéricos traducidos con QAFI_v4_Guide.pdf |
 | `incendios-effis` | **Incendios forestales · superficie quemada (EFFIS).** Provincia, Superficie. | 9.952 | European Commission JRC · WFS mapserver EFFIS (capa MODIS burned area) | Copernicus: reutilización libre con atribución (© Unión Europea, Copernicus EMS · EFFIS) | 2026-11-25T21:08:59Z | 2026-11-25T21:08:59Z | [https://maps.effis.emergency.copernicus.eu/effis?service=WFS&…](https://maps.effis.emergency.copernicus.eu/effis?service=WFS&version=1.1.0&request=GetFeature&typeName=ms:modis.ba.poly&bbox=-18.5,27.5,4.6,44.0) | WFS 1.1.0 GML paginado por startIndex (el servidor no admite GeoJSON) → anillo exterior, redondeo a 4 decimales, decimado a 250 vértices |
 | `sismos` | **Sismos.** Tipo de magnitud sísmica, Profundidad. | 90 | seismicportal.eu | abierta con atribución | 2026-11-29 | 2026-12-06 | [https://www.seismicportal.eu/fdsnws/event/1/query](https://www.seismicportal.eu/fdsnws/event/1/query) | FDSN query con bbox de Espana |
@@ -363,8 +363,8 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 |---|---|---:|---|---|---|---|---|---|
 | `miteco-aemet-estaciones-auto` | **Estaciones Automáticas (AEMET).** | 852 | MITECO · GeoServidor OGC API | Reutilización Ley 37/2007 con atribución | — | 2026-12-03 | [https://gis.miteco.gob.es/geoserver/ogc/features/v1/collectio…](https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/aemet:estaciones_auto) | OGC API Features (GeoJSON), paginado con startIndex |
 | `miteco-aemet-estaciones-pluv` | **Estaciones Pluviométricas (AEMET).** | 2.362 | MITECO · GeoServidor OGC API | Reutilización Ley 37/2007 con atribución | — | 2026-12-03 | [https://gis.miteco.gob.es/geoserver/ogc/features/v1/collectio…](https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/aemet:estaciones_pluv) | OGC API Features (GeoJSON), paginado con startIndex |
-| `clima-temperatura` | **Temperatura ahora (provincia).** Nombre, Temperatura (°C), Estado del cielo, Tramo, Tramo de viento. | 52 | Open-Meteo (modelos ICON del DWD y GFS de la NOAA) | CC BY 4.0 | 2026-12-06T21:30 | 2026-12-06T20:42:42Z | [https://open-meteo.com/](https://open-meteo.com/) | modelo ICON/GFS por provincia sobre el shape de nuts3_es.geojson (consulta en el centroide, pintado en el poligono), paso 15 min |
-| `clima-viento` | **Viento ahora (campo interpolado).** Tramo. | 52 | Open-Meteo (modelos ICON del DWD y GFS de la NOAA) | CC BY 4.0 | 2026-12-06T21:30 | 2026-12-06T20:42:42Z | [https://open-meteo.com/](https://open-meteo.com/) | interpolacion IDW vectorial sobre rejilla propia, barbas de 2 vertices; rejilla aparte para Canarias |
+| `clima-temperatura` | **Temperatura ahora (provincia).** Nombre, Temperatura (°C), Estado del cielo, Tramo, Tramo de viento. | 52 | Open-Meteo (modelos ICON del DWD y GFS de la NOAA) | CC BY 4.0 | 2026-12-06T23:00 | 2026-12-06T22:14:03Z | [https://open-meteo.com/](https://open-meteo.com/) | modelo ICON/GFS por provincia sobre el shape de nuts3_es.geojson (consulta en el centroide, pintado en el poligono), paso 15 min |
+| `clima-viento` | **Viento ahora (campo interpolado).** Tramo. | 52 | Open-Meteo (modelos ICON del DWD y GFS de la NOAA) | CC BY 4.0 | 2026-12-06T23:00 | 2026-12-06T22:14:03Z | [https://open-meteo.com/](https://open-meteo.com/) | interpolacion IDW vectorial sobre rejilla propia, barbas de 2 vertices; rejilla aparte para Canarias |
 
 ## Vivienda
 
