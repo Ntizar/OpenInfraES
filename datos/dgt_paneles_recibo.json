@@ -4,41 +4,41 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 1458,
+ "features": 1453,
  "paneles_localizados": 2541,
- "descargado": "2026-12-06T09:15:44",
+ "descargado": "2026-12-06T09:57:13",
  "mensajes_top": [
   {
    "texto": "PRECAUCION BANCOS DE NIEBLA",
-   "paneles": 148
+   "paneles": 131
   },
   {
    "texto": "LAS MANOS EN EL VOLANTE · EVITA DISTRACCION",
-   "paneles": 114
+   "paneles": 118
   },
   {
    "texto": "CON LLUVIA MODERE VELOCIDAD · AMB PLUJA MODERE VELOCITAT",
-   "paneles": 114
+   "paneles": 108
   },
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
-   "paneles": 86
+   "paneles": 87
   },
   {
    "texto": "BALIZA V16 POR TU SEGURIDAD",
-   "paneles": 78
+   "paneles": 79
   },
   {
    "texto": "SI BEBES NO CONDUZCAS",
-   "paneles": 74
+   "paneles": 78
+  },
+  {
+   "texto": "TU UNICA TAREA ES CONDUCIR",
+   "paneles": 76
   },
   {
    "texto": "CINTURON PASAJEROS POR FAVOR · CINTO PASAXEIROS POR FAVOR",
    "paneles": 71
-  },
-  {
-   "texto": "TU UNICA TAREA ES CONDUCIR",
-   "paneles": 70
   },
   {
    "texto": "CINTURON PASAJEROS POR FAVOR",
@@ -46,11 +46,11 @@
   },
   {
    "texto": "CONTROL MOVIL DE VELOCIDAD",
-   "paneles": 51
+   "paneles": 50
   }
  ],
- "sha256": "a2f67a9fdb5e62de16c5048de3ac3eba242919fed3b0519a932c497fe2603de7",
- "bytes": 324266,
+ "sha256": "e05d78fd5e5e6da4bbfa892d85c04f1e3fbf8b63134775de81c30d09fd8bcd94",
+ "bytes": 323455,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-06T09:15:56+00:00"
+ "sellado": "2026-12-06T09:57:28+00:00"
 }
