@@ -4,53 +4,53 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 1466,
+ "features": 1447,
  "paneles_localizados": 2541,
- "descargado": "2026-12-06T05:15:54",
+ "descargado": "2026-12-06T06:23:02",
  "mensajes_top": [
   {
    "texto": "PRECAUCION BANCOS DE NIEBLA",
-   "paneles": 253
+   "paneles": 225
   },
   {
    "texto": "LAS MANOS EN EL VOLANTE · EVITA DISTRACCION",
-   "paneles": 124
+   "paneles": 127
   },
   {
    "texto": "SI BEBES NO CONDUZCAS",
-   "paneles": 90
+   "paneles": 89
   },
   {
    "texto": "BALIZA V16 POR TU SEGURIDAD",
-   "paneles": 85
+   "paneles": 87
   },
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
-   "paneles": 79
+   "paneles": 80
   },
   {
    "texto": "TU UNICA TAREA ES CONDUCIR",
-   "paneles": 70
+   "paneles": 72
   },
   {
    "texto": "CINTURON PASAJEROS POR FAVOR · CINTO PASAXEIROS POR FAVOR",
    "paneles": 70
   },
   {
-   "texto": "PRECAUCION BANCOS DE NIEBLA · PRECAUCION BANCOS DE NEBOA",
-   "paneles": 56
+   "texto": "CINTURON PASAJEROS POR FAVOR",
+   "paneles": 54
   },
   {
-   "texto": "CINTURON PASAJEROS POR FAVOR",
-   "paneles": 53
+   "texto": "PRECAUCION BANCOS DE NIEBLA · PRECAUCION BANCOS DE NEBOA",
+   "paneles": 52
   },
   {
    "texto": "CON NIEBLA MODERE VELOCIDAD",
-   "paneles": 50
+   "paneles": 51
   }
  ],
- "sha256": "4a48203ed6a54d022bcf47b06d2b95d566e2fe266fe26c0cd7bcdbfd07aca64b",
- "bytes": 322997,
+ "sha256": "ed58807c1a6139067165a2b88622937226aa8f42362e45873a18be06a4e8a50e",
+ "bytes": 318955,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-06T05:16:06+00:00"
+ "sellado": "2026-12-06T06:23:14+00:00"
 }
