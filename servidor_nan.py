@@ -179,7 +179,11 @@ def relevar(pregunta: str, intencion: dict, historial: list | None = None,
     3. Si el modelo no está o falla, se devuelve la respuesta de reglas tal cual: nunca un error.
     """
     historial = historial or []
-    if RE_ORDEN.match(pregunta) and intencion.get("confianza") == "alta" and intencion.get("acciones"):
+    # El viaje barato es determinista y se sostiene solo (precios reales): gana al
+    # modelo aunque no haya opciones que dibujar, igual que una orden de visor.
+    barato = (intencion.get("dato") or {}).get("viaje_barato")
+    if RE_ORDEN.match(pregunta) and intencion.get("confianza") == "alta" \
+            and (intencion.get("acciones") or barato):
         intencion["via"] = "reglas"
         return intencion
     r = pensar(pregunta, historial, lat, lon)
@@ -251,7 +255,10 @@ def normaliza_historial(crudo) -> list:
 
 # Orden pura de visor: aquí la regla gana al modelo por precio y por precisión.
 RE_ORDEN = re.compile(r"^\s*(?:ll[eé]vame|lleva|ve a|ir a|vamos a|ens[ée][ñn]ame|mu[eé]strame|"
-                      r"muestra|abre|enciende|apaga|quita|a[ñn]ade|pon|km \d|foto)\b", re.I)
+                      r"muestra|abre|enciende|apaga|quita|a[ñn]ade|pon|km \d|foto|"
+                      r"c[oó]mo (?:ir|viajar|llegar) m[aá]s barat[oa]|"
+                      r"cu[aá]nto cuesta (?:ir|viajar|llegar)|viaje m[aá]s barat[oa]|"
+                      r"m[aá]s barat[oa] de .+ a )\b", re.I)
 
 
 def transcribe(audio, tipo):

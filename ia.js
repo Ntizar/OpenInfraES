@@ -104,6 +104,10 @@
   #ia-log .ia-op.on{border-color:#3b82f6;background:rgba(59,130,246,.13)}
   #ia-log .ia-op.on b{color:#7dd3fc}
   #ia-log .ia-nota{font-size:10.5px;color:#5f6d86;margin-top:7px;line-height:1.35}
+  #ia-log .ia-precio{color:#4ade80;font-weight:700}
+  #ia-log .ia-enlaces{display:flex;flex-wrap:wrap;gap:8px;margin-top:7px}
+  #ia-log .ia-enlaces a{font-size:11.5px;color:#7dd3fc;text-decoration:none;border:1px solid rgba(125,211,252,.35);border-radius:7px;padding:3px 8px}
+  #ia-log .ia-enlaces a:hover{background:rgba(125,211,252,.12)}
   body.hud-abierto #ia-btn,body.hud-abierto #ia-caja{display:none!important}
   @media(max-width:720px){ #ia-q{font-size:16px !important} }
   .ia-pin-ruta{display:flex;align-items:center;justify-content:center;border-radius:50%;
@@ -351,6 +355,14 @@
     document.querySelectorAll("#ia-log .ia-op").forEach((b, k) => {
       b.classList.toggle("on", k === i);
     });
+    const cont = window.__iaRutaEnlaces;
+    if (cont) {
+      const a = ops[i].a;
+      const links = a.enlaces || [];
+      cont.innerHTML = links.map((e) =>
+        `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.titulo)} ↗</a>`).join("");
+      cont.style.display = links.length ? "" : "none";
+    }
   }
 
   // Cada opción se dibuja en su capa. Las de coche/bici/pie son una polilínea; las de
@@ -364,7 +376,8 @@
         const l = L.polyline(t.geom.map((c) => [c[1], c[0]]), {
           color: t.color || a.color || "#3b82f6", weight: 5, opacity: 0.95,
         }).addTo(g);
-        l.bindTooltip(`${esc(t.linea)}: ${esc(t.de)} → ${esc(t.a)} · ${esc(t.salida)}–${esc(t.llega)}`, { sticky: true });
+        l.bindTooltip(`${esc(t.linea)}: ${esc(t.de)} → ${esc(t.a)} · ${esc(t.salida)}–${esc(t.llega)}`
+          + (t.precio_eur != null ? ` · ${String(t.precio_eur).replace(".", ",")} €` : ""), { sticky: true });
         lineas.push(l);
       });
       if (!lineas.length && a.geom && a.geom.length > 1) {
@@ -382,7 +395,9 @@
 
   function etiquetaRuta(a) {
     if (a.tipo === "ruta_tp") {
-      return `<b>${esc(a.salida)} → ${esc(a.llega)}</b><span>${durTxt(a.min)} · ${esc((a.lineas || []).join(" + "))}</span>`;
+      const precio = (a.precio_eur != null)
+        ? ` · <span class="ia-precio">${String(a.precio_eur).replace(".", ",")} €</span>` : "";
+      return `<b>${esc(a.salida)} → ${esc(a.llega)}${precio}</b><span>${durTxt(a.min)} · ${esc((a.lineas || []).join(" + "))}</span>`;
     }
     const nombre = { coche: "en coche", bici: "en bici", pie: "andando" };
     return `<b>${esc(nombre[a.modo] || a.modo)}</b><span>${esc(String(a.km).replace(".", ","))} km · ${durTxt(a.min)}</span>`;
@@ -416,10 +431,17 @@
     const b = burbuja(ops[0].origen.nombre + " → " + ops[0].destino.nombre, "el");
     const sel = document.createElement("div");
     sel.className = "ia-ops";
+    const notaTxt = (ops[0] && ops[0].fuente) ? ops[0].fuente
+      : "Coche y bici: OSRM, sin tráfico. Transporte público: horarios del GTFS del NAP.";
     sel.innerHTML = window.__iaRutaOps.map((o, i) =>
       `<button class="ia-op${i === 0 ? " on" : ""}" data-op="${i}">${etiquetaRuta(o.a)}</button>`).join("")
-      + `<div class="ia-nota">Coche y bici: OSRM, sin tráfico. Transporte público: horarios del GTFS del NAP.</div>`;
+      + `<div class="ia-nota">${esc(notaTxt)}</div>`;
     b.appendChild(sel);
+    // Enlaces de compra del viaje barato: se refrescan con la opción activa.
+    const enlaces = document.createElement("div");
+    enlaces.className = "ia-enlaces";
+    b.appendChild(enlaces);
+    window.__iaRutaEnlaces = enlaces;
     sel.querySelectorAll(".ia-op").forEach((btn) => {
       btn.onclick = () => activaRuta(Number(btn.dataset.op));
     });

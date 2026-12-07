@@ -310,10 +310,13 @@ Si no hay regla, se dice; no se improvisa una cifra.
 
 **Como MCP.** El servidor MCP se sirve en producción: `POST https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp`
 (JSON-RPC 2.0, Streamable HTTP, sin clave ni registro) y su página con las instrucciones para Claude,
-ChatGPT, Gemini, Claude Code, Cursor y VS Code en `GET /mcp`. 34 herramientas sobre las mismas capas
+ChatGPT, Gemini, Claude Code, Cursor y VS Code en `GET /mcp`. 35 herramientas sobre las mismas capas
 que ve el visor, más seis del INE: resumen coyuntural, indicador, territorio, lista, `es.ine.buscar`
 —que busca en las 166 operaciones del INE: **1.201 series buscables** de 1.412 recogidas— y
 `es.ine.serie`, el histórico de una serie por su código.
+La herramienta `es.viaje.barato` busca el viaje más barato en tren+vuelo con **precios reales** de
+Renfe y Ryanair para una fecha (aeropuertos alternativos incluidos); vive en `viaje_barato.py`,
+port a biblioteca estándar de `tripes` y `renfe-cli` (MIT). Detalle y límites: `docs/viaje-barato.md`.
 Cada respuesta trae la fuente, la licencia, la fecha del dato y el enlace a su ficha
 (`meta.como_citar`). Cómo se añadió y qué patrón sigue: `docs/MCP-FEDERADO.md`.
 

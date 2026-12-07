@@ -1645,6 +1645,102 @@ def _pide_ruta(modo, o, d):
             "km": round(rt["distance"] / 1000.0, 1), "min": round(rt["duration"] / 60.0)}
 
 
+_MESES_VIAJE = {"enero": 1, "febrero": 2, "marzo": 3, "abril": 4, "mayo": 5, "junio": 6,
+                "julio": 7, "agosto": 8, "septiembre": 9, "setiembre": 9, "octubre": 10,
+                "noviembre": 11, "diciembre": 12}
+_DIAS_VIAJE = {"lunes": 0, "martes": 1, "miercoles": 2, "jueves": 3, "viernes": 4,
+               "sabado": 5, "domingo": 6}
+
+
+def _fecha_viaje(t):
+    """Fecha de un viaje en texto YA normalizado (_norm: sin acentos, / y - son espacios).
+
+    Devuelve (date|None, texto_sin_la_fecha). Formas: «2026 12 21» (ISO), «21 12»
+    (día/mes), «el 21 de diciembre [de 2026]», «mañana», «pasado mañana», «hoy»,
+    «el viernes». Una fecha implícita que ya pasó se lee del año que viene.
+    """
+    import datetime
+    hoy = _fecha_madrid()
+    m = re.search(r"\b(20\d{2}) (\d{1,2}) (\d{1,2})\b", t)
+    if m:
+        try:
+            d = datetime.date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+            return d, t.replace(m.group(0), " ")
+        except ValueError:
+            pass
+    m = re.search(r"\b(?:el\s+)?(\d{1,2}) de (" + "|".join(_MESES_VIAJE) + r")(?: de (20\d{2}))?\b", t)
+    if m:
+        yy = int(m.group(3)) if m.group(3) else hoy.year
+        try:
+            d = datetime.date(yy, _MESES_VIAJE[m.group(2)], int(m.group(1)))
+            if not m.group(3) and d < hoy:
+                d = datetime.date(hoy.year + 1, d.month, d.day)
+            return d, t.replace(m.group(0), " ")
+        except ValueError:
+            pass
+    m = re.search(r"\b(\d{1,2}) (\d{1,2})(?: (\d{2,4}))?\b", t)
+    if m and 1 <= int(m.group(2)) <= 12 and 1 <= int(m.group(1)) <= 31:
+        yy = int(m.group(3)) if m.group(3) else None
+        if yy and yy < 100:
+            yy += 2000
+        try:
+            d = datetime.date(yy or hoy.year, int(m.group(2)), int(m.group(1)))
+            if not yy and d < hoy:
+                d = datetime.date(hoy.year + 1, d.month, d.day)
+            return d, t.replace(m.group(0), " ")
+        except ValueError:
+            pass
+    for pat, delta in (("pasado manana", 2), ("manana", 1), ("hoy", 0)):
+        if re.search(r"\b" + pat + r"\b", t):
+            return hoy + datetime.timedelta(days=delta), re.sub(r"\b" + pat + r"\b", " ", t)
+    m = re.search(r"\bel (" + "|".join(_DIAS_VIAJE) + r")\b", t)
+    if m:
+        delta = (_DIAS_VIAJE[m.group(1)] - hoy.weekday()) % 7
+        return hoy + datetime.timedelta(days=delta), t.replace(m.group(0), " ")
+    return None, t
+
+
+def accion_viaje_barato(texto):
+    """«cómo ir más barato de X a Y el 21 de diciembre» → tren+vuelo con precios reales.
+
+    El motor (viaje_barato.py, port stdlib de tripes/renfe-cli MIT) busca Ryanair y
+    Renfe en vivo, combina aeropuertos alternativos y poda por precio. Tarda 10-25 s
+    en frío y <1 s con la caché de 6 h. Si un proveedor falla, lo dice: no inventa.
+    """
+    t = _norm(texto)
+    fecha, t = _fecha_viaje(t)
+    m = re.search(r"(?:de|desde)\s+(.+?)\s+(?:a|hasta|hacia)\s+(.+?)"
+                  r"(?:\s+(?:en|con)\s+[a-z ]+)?$", t)
+    if not m:
+        return None
+    o_txt, d_txt = m.group(1).strip(), m.group(2).strip()
+    if not o_txt or not d_txt:
+        return None
+    try:
+        import viaje_barato as VB
+    except ImportError:
+        return None
+    o, d = _lugar(o_txt), _lugar(d_txt)
+    coords_o = (o["lat"], o["lon"]) if o else None
+    coords_d = (d["lat"], d["lon"]) if d else None
+    try:
+        r = VB.busca(o_txt, d_txt, fecha.isoformat() if fecha else None, tope=5,
+                     coords_o=coords_o, coords_d=coords_d)
+    except Exception as e:  # noqa: BLE001
+        return {"verbo": "ruta", "texto": "El buscador de viajes falló (%s). Prueba más tarde."
+                % type(e).__name__, "acciones": [], "dato": {"viaje_barato": True}}
+    if r.get("error"):
+        return {"verbo": "ruta", "texto": r["error"], "acciones": [],
+                "dato": {"viaje_barato": True}}
+    p = VB.presenta(r, o_txt, d_txt)
+    if not fecha and r.get("opciones"):
+        import datetime
+        manana = (_fecha_madrid() + datetime.timedelta(days=1)).strftime("%d %b").lstrip("0")
+        p["texto"] = "Sin fecha, busco para mañana (%s). " % manana + p["texto"]
+    p.setdefault("dato", {})["viaje_barato"] = True
+    return p
+
+
 def accion_ruta(texto):
     """«ruta de Madrid a Santander en coche» -> geometría real por carretera."""
     t = _norm(texto)
@@ -3275,6 +3371,16 @@ def intencion_local(frase, lat=None, lon=None):
 
     if re.search(r"\bmix\b|mezcla|cruza|combina|correlacion", t):
         r = accion_mezclar(f)
+        if r:
+            return r
+
+    # Viaje más barato (tren+vuelo con precios reales) ANTES que la ruta a secas:
+    # «más barato de X a Y» también casa el patrón de…a… de accion_ruta, y aquí
+    # manda el precio, no el tiempo.
+    if re.search(r"\bmas barat[oa]\b|\bviaje barat[oa]\b|\bcuanto cuesta (?:ir|viajar|llegar)\b|"
+                 r"\bprecio de (?:ir|viajar|llegar|un viaje)\b|\bvuelos? barat[oa]\b", t) and \
+            re.search(r"\b(?:de|desde) .+ (?:a|hasta|hacia) .+", t):
+        r = accion_viaje_barato(f)
         if r:
             return r
 

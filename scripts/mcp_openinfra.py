@@ -2387,6 +2387,11 @@ INTENCIONES = [
      "es.agua.embalses", "reserva embalsada por cuenca"),
     (("depuradora", "edar", "saneamiento", "depuracion", "depuración"),
      "es.metricas", "capacidad declarada de las EDAR y su cobertura"),
+    (("ir más barato", "ir mas barato", "viaje más barato", "viaje mas barato",
+      "cuánto cuesta ir", "cuanto cuesta ir", "vuelos baratos", "vuelo barato",
+      "tren más barato", "tren mas barato", "precio de ir", "precio del viaje"),
+     "es.viaje.barato", "el viaje más barato en tren+vuelo con PRECIOS REALES de Renfe y Ryanair "
+                        "para una fecha (aeropuertos alternativos incluidos)"),
     (("vuelo", "vuelos", "avión", "avion", "aeropuerto", "volar", "vuela", "billete de avión",
       "como ir", "cómo ir", "como llego", "cómo llego", "mejor forma de ir"),
      "es.transporte.ruta", "plan de viaje con horarios reales: tren, bus, metro, cercanías y AVIÓN "
@@ -3063,6 +3068,69 @@ def t_transporte_ruta(args: dict) -> dict:
                       "a_pie_min": andando, "bici_min": bici, "km": round(km, 1),
                       "acciones_debug": [a["tipo"] for a in acciones]},
                      [], t0=t0)
+
+
+def t_viaje_barato(args: dict) -> dict:
+    """El viaje MÁS BARATO de una ciudad a otra en una fecha: tren + vuelo con precios reales.
+
+    Es la herramienta de «cuánto cuesta ir de Madrid a Palma el viernes», «cómo ir más
+    barato a Tenerife», «vuelos baratos a Sevilla». Busca Ryanair (tarifa mínima por
+    destino) y Renfe (tarifa básica) EN VIVO, combina aeropuertos alternativos con tren
+    (tren→vuelo, vuelo→tren, tren→vuelo→tren) y poda por precio. Devuelve las opciones
+    con el precio TOTAL, las horas de cada tramo y los enlaces de compra, y manda al
+    visor la orden de pintarlas. Alsa y Vueling NO están (exigen huella TLS de navegador).
+    Si un proveedor se cae, lo dice: nunca inventa un precio.
+    """
+    t0 = time.time()
+    origen = (args.get("origen") or "").strip()
+    destino = (args.get("destino") or "").strip()
+    if not origen or not destino:
+        return error("es.viaje.barato", "faltan origen y destino",
+                     "Por ejemplo: origen «Alicante», destino «Tenerife», fecha «2026-12-21».")
+    fecha = (args.get("fecha") or "").strip() or None
+    if fecha and not re.match(r"^\d{4}-\d{2}-\d{2}$", fecha):
+        return error("es.viaje.barato", "fecha inválida «%s»" % fecha,
+                     "Usa YYYY-MM-DD, p. ej. 2026-12-21. Sin fecha se busca para mañana.")
+    try:
+        if str(RAIZ) not in sys.path:
+            sys.path.insert(0, str(RAIZ))
+        import viaje_barato as VB
+    except ImportError:
+        return error("es.viaje.barato", "el motor de viajes no está disponible")
+    lat, lon = args.get("lat"), args.get("lon")
+    coords_o = None
+    if lat is not None and lon is not None and origen.lower() in ("aquí", "aqui", "mi ubicación", "donde estoy"):
+        coords_o = (float(lat), float(lon))
+    ahora = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    vivos = [
+        {"flujo": "ryanair-farfnd", "titulo": "Ryanair · tarifa mínima por destino (farfnd, no oficial)",
+         "organismo": "Ryanair", "url": "https://www.ryanair.com", "actualizado": ahora, "edad_dias": 0},
+        {"flujo": "renfe-venta", "titulo": "Renfe · venta online (tarifa básica de adulto)",
+         "organismo": "Renfe", "url": "https://www.renfe.com", "actualizado": ahora, "edad_dias": 0},
+    ]
+    try:
+        r = VB.busca(origen, destino, fecha, tope=5, coords_o=coords_o)
+    except Exception as e:  # noqa: BLE001
+        return error("es.viaje.barato", "el buscador falló: %s: %s" % (type(e).__name__, e))
+    if r.get("error"):
+        if r.get("proveedor"):
+            # caída de proveedor: respuesta honesta SIN isError, con su fuente, para que
+            # el framing sobreviva (y el autochequeo no dependa de que Ryanair conteste).
+            return responder("es.viaje.barato", r["error"],
+                             {"verbo": "ruta", "acciones": [], "viaje_barato": True,
+                              "origen": origen, "destino": destino, "opciones": [],
+                              "avisos": [r["error"]]}, [], vivos=vivos, t0=t0)
+        return error("es.viaje.barato", r["error"])
+    p = VB.presenta(r, origen, destino)
+    if not fecha and r.get("opciones"):
+        p["texto"] = "Sin fecha, busco para mañana. " + p["texto"]
+    return responder("es.viaje.barato", p["texto"],
+                     {"verbo": "ruta", "acciones": p["acciones"], "viaje_barato": True,
+                      "origen": origen, "destino": destino,
+                      "fecha": (r.get("meta") or {}).get("fecha"),
+                      "opciones": p["dato"]["opciones"], "avisos": p["dato"]["avisos"],
+                      "acciones_debug": [a["tipo"] for a in p["acciones"]]},
+                     [], vivos=vivos, t0=t0)
 
 
 def t_ayuda_preguntas(args: dict) -> dict:
@@ -3809,6 +3877,34 @@ HERRAMIENTAS = [
                 "lon": {"type": "number", "description": "Longitud del usuario (viene en el contexto)"},
             },
             "required": ["destino"],
+        },
+    },
+    {
+        "name": "es.viaje.barato",
+        "ejemplo": {"origen": "Madrid", "destino": "Palma"},
+        "fn": t_viaje_barato,
+        "description": "EL VIAJE MÁS BARATO DE UNA CIUDAD A OTRA EN UNA FECHA, con PRECIOS REALES "
+                       "de Renfe (tarifa básica) y Ryanair (tarifa mínima). Es la herramienta de "
+                       "«cuánto cuesta ir de Madrid a Palma el viernes», «cómo ir más barato a "
+                       "Tenerife», «vuelos baratos a Sevilla», «precio de ir a Barcelona en tren». "
+                       "Combina aeropuertos alternativos con tren (tren→vuelo, vuelo→tren, "
+                       "tren→vuelo→tren) con un colchón de 150 min, y devuelve las opciones "
+                       "ordenadas por precio TOTAL con las horas de cada tramo y los enlaces de "
+                       "compra; manda al visor la orden de pintarlas. Sin fecha busca para mañana. "
+                       "OJO: son billetes SEPARADOS (self-transfer) y los precios son del momento "
+                       "(caché 6 h): dilo. Alsa y Vueling NO están integrados (su web exige huella "
+                       "de navegador); si Ryanair no vuela una ruta, dilo y sugiere Vueling, no "
+                       "invente un precio. Para horarios sin precio usa es.transporte.ruta.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "origen": {"type": "string", "description": "Ciudad de origen (p. ej. «Alicante»)"},
+                "destino": {"type": "string", "description": "Ciudad de destino (p. ej. «Tenerife»)"},
+                "fecha": {"type": "string", "description": "Fecha del viaje YYYY-MM-DD; si falta, mañana"},
+                "lat": {"type": "number", "description": "Latitud del usuario (solo si el origen es «aquí»)"},
+                "lon": {"type": "number", "description": "Longitud del usuario (solo si el origen es «aquí»)"},
+            },
+            "required": ["origen", "destino"],
         },
     },
     {
