@@ -4,53 +4,53 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 1343,
+ "features": 1371,
  "paneles_localizados": 2541,
- "descargado": "2026-12-07T13:18:32",
+ "descargado": "2026-12-07T14:18:19",
  "mensajes_top": [
   {
    "texto": "LAS MANOS EN EL VOLANTE · EVITA DISTRACCION",
-   "paneles": 153
+   "paneles": 168
   },
   {
    "texto": "SI BEBES NO CONDUZCAS",
-   "paneles": 103
+   "paneles": 118
   },
   {
    "texto": "BALIZA V16 POR TU SEGURIDAD",
-   "paneles": 99
+   "paneles": 109
   },
   {
    "texto": "TU UNICA TAREA ES CONDUCIR",
-   "paneles": 94
+   "paneles": 102
   },
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
-   "paneles": 92
+   "paneles": 91
   },
   {
    "texto": "CINTURON PASAJEROS POR FAVOR · CINTO PASAXEIROS POR FAVOR",
-   "paneles": 81
+   "paneles": 88
   },
   {
    "texto": "SI BEBES NO CONDUZCAS · SE BEBES NON CONDUZAS",
+   "paneles": 58
+  },
+  {
+   "texto": "MAS RIESGO EN CARRETERA SECUNDARIA",
    "paneles": 55
   },
   {
    "texto": "CINTURON PASAJEROS POR FAVOR",
-   "paneles": 53
-  },
-  {
-   "texto": "MAS RIESGO EN CARRETERA SECUNDARIA",
    "paneles": 52
   },
   {
-   "texto": "CON LLUVIA MODERE VELOCIDAD",
-   "paneles": 38
+   "texto": "CONTROL MOVIL DE VELOCIDAD",
+   "paneles": 43
   }
  ],
- "sha256": "1ce87177b84fefe29205e50613d66a444715d32e8d155d69b6ad8657d3229d0c",
- "bytes": 297238,
+ "sha256": "8039b22ff34d6da0e1af1c2d27069ef34a9557eeca36d063a9295ec9e186f956",
+ "bytes": 303933,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-07T13:18:50+00:00"
+ "sellado": "2026-12-07T14:18:31+00:00"
 }
