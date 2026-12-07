@@ -4,53 +4,53 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 1324,
+ "features": 1293,
  "paneles_localizados": 2541,
- "descargado": "2026-12-06T23:14:38",
+ "descargado": "2026-12-07T00:38:30",
  "mensajes_top": [
   {
    "texto": "LAS MANOS EN EL VOLANTE · EVITA DISTRACCION",
-   "paneles": 125
+   "paneles": 138
   },
   {
    "texto": "SI BEBES NO CONDUZCAS",
-   "paneles": 93
-  },
-  {
-   "texto": "CON LLUVIA MODERE VELOCIDAD · AMB PLUJA MODERE VELOCITAT",
-   "paneles": 90
+   "paneles": 99
   },
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
-   "paneles": 86
+   "paneles": 88
+  },
+  {
+   "texto": "TU UNICA TAREA ES CONDUCIR",
+   "paneles": 88
+  },
+  {
+   "texto": "BALIZA V16 POR TU SEGURIDAD",
+   "paneles": 88
   },
   {
    "texto": "CINTURON PASAJEROS POR FAVOR · CINTO PASAXEIROS POR FAVOR",
    "paneles": 86
   },
   {
-   "texto": "TU UNICA TAREA ES CONDUCIR",
-   "paneles": 84
-  },
-  {
-   "texto": "BALIZA V16 POR TU SEGURIDAD",
-   "paneles": 83
-  },
-  {
-   "texto": "CON LLUVIA MODERE VELOCIDAD",
-   "paneles": 65
-  },
-  {
    "texto": "MAQUINAS EN TRATAMIENTO INVERNAL",
-   "paneles": 60
+   "paneles": 64
+  },
+  {
+   "texto": "CON LLUVIA MODERE VELOCIDAD · AMB PLUJA MODERE VELOCITAT",
+   "paneles": 59
+  },
+  {
+   "texto": "CINTURON PASAJEROS POR FAVOR",
+   "paneles": 54
   },
   {
    "texto": "SI BEBES NO CONDUZCAS · SE BEBES NON CONDUZAS",
    "paneles": 52
   }
  ],
- "sha256": "610ff1f101c755fa82b493e8cc14feeb5542a1f26134a992a170fa6eb9b3c62d",
- "bytes": 294153,
+ "sha256": "77f43394189262210cbb0898d05eab08dd6880d7fdd810c53839b518d37f05aa",
+ "bytes": 286979,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-06T23:14:50+00:00"
+ "sellado": "2026-12-07T00:39:51+00:00"
 }
