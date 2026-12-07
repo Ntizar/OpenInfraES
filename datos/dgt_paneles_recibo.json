@@ -4,17 +4,17 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 1272,
+ "features": 1274,
  "paneles_localizados": 2541,
- "descargado": "2026-12-07T01:18:19",
+ "descargado": "2026-12-07T02:22:23",
  "mensajes_top": [
   {
    "texto": "LAS MANOS EN EL VOLANTE · EVITA DISTRACCION",
-   "paneles": 139
+   "paneles": 137
   },
   {
    "texto": "SI BEBES NO CONDUZCAS",
-   "paneles": 96
+   "paneles": 98
   },
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
@@ -22,10 +22,6 @@
   },
   {
    "texto": "TU UNICA TAREA ES CONDUCIR",
-   "paneles": 87
-  },
-  {
-   "texto": "CINTURON PASAJEROS POR FAVOR · CINTO PASAXEIROS POR FAVOR",
    "paneles": 86
   },
   {
@@ -33,8 +29,12 @@
    "paneles": 85
   },
   {
+   "texto": "CINTURON PASAJEROS POR FAVOR · CINTO PASAXEIROS POR FAVOR",
+   "paneles": 84
+  },
+  {
    "texto": "MAQUINAS EN TRATAMIENTO INVERNAL",
-   "paneles": 73
+   "paneles": 72
   },
   {
    "texto": "CON LLUVIA MODERE VELOCIDAD · AMB PLUJA MODERE VELOCITAT",
@@ -42,15 +42,15 @@
   },
   {
    "texto": "SI BEBES NO CONDUZCAS · SE BEBES NON CONDUZAS",
-   "paneles": 52
+   "paneles": 55
   },
   {
    "texto": "CINTURON PASAJEROS POR FAVOR",
-   "paneles": 51
+   "paneles": 50
   }
  ],
- "sha256": "e8ebcbe994396155a8212a9d374e0e644a1d1b7fe5bbb52308e904f04cae3418",
- "bytes": 282168,
+ "sha256": "920d3efb974bcbf8751dd6c2cde96b76830144f822b58487482e9fb224da3a2c",
+ "bytes": 282801,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-07T01:18:33+00:00"
+ "sellado": "2026-12-07T02:22:34+00:00"
 }
