@@ -1,21 +1,91 @@
 {
  "paso": 0.05,
- "generado": "2026-12-07T05:18:37Z",
+ "generado": "2026-12-07T05:42:50Z",
  "capas": {
+  "interelec": {
+   "total": 5,
+   "celdas": 5,
+   "bytes": 128
+  },
+  "plantas": {
+   "total": 5797,
+   "celdas": 3718,
+   "bytes": 55433
+  },
+  "hidro": {
+   "total": 5797,
+   "celdas": 3718,
+   "bytes": 55431
+  },
   "residuos": {
    "total": 14,
    "celdas": 11,
    "bytes": 211
+  },
+  "nuclear": {
+   "total": 7,
+   "celdas": 5,
+   "bytes": 123
+  },
+  "gasgen": {
+   "total": 5797,
+   "celdas": 3718,
+   "bytes": 55432
+  },
+  "resto": {
+   "total": 5797,
+   "celdas": 3718,
+   "bytes": 55431
   },
   "petrolifero": {
    "total": 133,
    "celdas": 99,
    "bytes": 1539
   },
+  "regas": {
+   "total": 7,
+   "celdas": 7,
+   "bytes": 152
+  },
+  "gasalm": {
+   "total": 5,
+   "celdas": 5,
+   "bytes": 125
+  },
+  "refinerias": {
+   "total": 10,
+   "celdas": 10,
+   "bytes": 202
+  },
   "embalses": {
    "total": 402,
    "celdas": 390,
    "bytes": 5857
+  },
+  "desaladoras": {
+   "total": 28,
+   "celdas": 25,
+   "bytes": 419
+  },
+  "nucleos": {
+   "total": 37469,
+   "celdas": 12203,
+   "bytes": 182563
+  },
+  "edar": {
+   "total": 4784,
+   "celdas": 3563,
+   "bytes": 53022
+  },
+  "etap": {
+   "total": 1552,
+   "celdas": 735,
+   "bytes": 11127
+  },
+  "perfil-municipal": {
+   "total": 8128,
+   "celdas": 7027,
+   "bytes": 104601
   },
   "vivienda-turistica": {
    "total": 8111,
@@ -27,40 +97,465 @@
    "celdas": 3766,
    "bytes": 56026
   },
+  "paro-registrado": {
+   "total": 6540,
+   "celdas": 5836,
+   "bytes": 86847
+  },
+  "nitratos": {
+   "total": 5005,
+   "celdas": 3306,
+   "bytes": 48811
+  },
   "vertidos": {
    "total": 2453,
    "celdas": 2210,
    "bytes": 32903
+  },
+  "h2": {
+   "total": 7,
+   "celdas": 7,
+   "bytes": 148
   },
   "trafico-estaciones": {
    "total": 1074,
    "celdas": 538,
    "bytes": 7772
   },
+  "puertos": {
+   "total": 44,
+   "celdas": 44,
+   "bytes": 711
+  },
+  "navarra-eolicos": {
+   "total": 1422,
+   "celdas": 79,
+   "bytes": 1304
+  },
+  "madrid-semaforos": {
+   "total": 2301,
+   "celdas": 21,
+   "bytes": 402
+  },
+  "faros": {
+   "total": 278,
+   "celdas": 243,
+   "bytes": 3659
+  },
+  "intermodales": {
+   "total": 383,
+   "celdas": 307,
+   "bytes": 4643
+  },
+  "dgt-camaras": {
+   "total": 1977,
+   "celdas": 1056,
+   "bytes": 15852
+  },
   "sct-camaras": {
    "total": 38,
    "celdas": 24,
    "bytes": 391
   },
-  "dgt-paneles": {
-   "total": 1267,
-   "celdas": 720,
-   "bytes": 10855
+  "euskadi-camaras": {
+   "total": 131,
+   "celdas": 53,
+   "bytes": 860
   },
-  "dgt-incidencias": {
-   "total": 548,
-   "celdas": 354,
-   "bytes": 5339
+  "dgt-electrolineras": {
+   "total": 12144,
+   "celdas": 2793,
+   "bytes": 41705
+  },
+  "paradas-autobus": {
+   "total": 207881,
+   "celdas": 8934,
+   "bytes": 134875
+  },
+  "estaciones-autobus": {
+   "total": 213,
+   "celdas": 175,
+   "bytes": 2664
+  },
+  "carburantes": {
+   "total": 11466,
+   "celdas": 4328,
+   "bytes": 64656
+  },
+  "nap-metro": {
+   "total": 1050,
+   "celdas": 30,
+   "bytes": 528
+  },
+  "nap-cercanias": {
+   "total": 1167,
+   "celdas": 748,
+   "bytes": 11119
+  },
+  "nap-ave": {
+   "total": 1006,
+   "celdas": 825,
+   "bytes": 12330
+  },
+  "estaciones-cercanias": {
+   "total": 405,
+   "celdas": 242,
+   "bytes": 3683
+  },
+  "gtfsrt": {
+   "total": 361,
+   "celdas": 179,
+   "bytes": 2687
+  },
+  "calidad-aire-vivo": {
+   "total": 524,
+   "celdas": 410,
+   "bytes": 6177
+  },
+  "incendios-activos": {
+   "total": 32,
+   "celdas": 30,
+   "bytes": 500
   },
   "sismos": {
    "total": 83,
    "celdas": 70,
    "bytes": 1100
   },
+  "estaciones-gas": {
+   "total": 11484,
+   "celdas": 4329,
+   "bytes": 64714
+  },
+  "peajes-cabinas": {
+   "total": 238,
+   "celdas": 176,
+   "bytes": 2704
+  },
+  "aeropuertos": {
+   "total": 553,
+   "celdas": 531,
+   "bytes": 7942
+  },
+  "aforos": {
+   "total": 2191,
+   "celdas": 1558,
+   "bytes": 23279
+  },
+  "calidad-aire-estaciones": {
+   "total": 783,
+   "celdas": 544,
+   "bytes": 8182
+  },
+  "puentes-rce": {
+   "total": 10946,
+   "celdas": 4148,
+   "bytes": 61969
+  },
+  "caminos-naturales-poi": {
+   "total": 4792,
+   "celdas": 1790,
+   "bytes": 26870
+  },
+  "aviacion-ligera": {
+   "total": 1748,
+   "celdas": 1564,
+   "bytes": 23398
+  },
+  "patrimonio-ign": {
+   "total": 20116,
+   "celdas": 8157,
+   "bytes": 121286
+  },
   "sanidad-ign": {
    "total": 3531,
    "celdas": 2171,
    "bytes": 32517
+  },
+  "residencias-ign": {
+   "total": 420,
+   "celdas": 339,
+   "bytes": 5096
+  },
+  "depositos-ign": {
+   "total": 423,
+   "celdas": 196,
+   "bytes": 3064
+  },
+  "ciudad-aparcamientos": {
+   "total": 12679,
+   "celdas": 3159,
+   "bytes": 47154
+  },
+  "ciudad-cementerios": {
+   "total": 19242,
+   "celdas": 10468,
+   "bytes": 155952
+  },
+  "ciudad-recreo": {
+   "total": 915,
+   "celdas": 813,
+   "bytes": 12257
+  },
+  "ciudad-docencia": {
+   "total": 33232,
+   "celdas": 5452,
+   "bytes": 81906
+  },
+  "ciudad-antenas": {
+   "total": 16361,
+   "celdas": 7956,
+   "bytes": 118810
+  },
+  "ciudad-mineria": {
+   "total": 1490,
+   "celdas": 783,
+   "bytes": 11761
+  },
+  "ciudad-singulares": {
+   "total": 134,
+   "celdas": 116,
+   "bytes": 1796
+  },
+  "alojamiento-ign": {
+   "total": 2703,
+   "celdas": 1952,
+   "bytes": 28975
+  },
+  "ocio-ign": {
+   "total": 837,
+   "celdas": 733,
+   "bytes": 10965
+  },
+  "cimas-ign": {
+   "total": 14793,
+   "celdas": 6370,
+   "bytes": 94694
+  },
+  "miteco-aemet-estaciones-auto": {
+   "total": 852,
+   "celdas": 818,
+   "bytes": 12237
+  },
+  "miteco-agua-zi-presasdemolidas": {
+   "total": 1050,
+   "celdas": 607,
+   "bytes": 9125
+  },
+  "miteco-agua-aprov-hidro-toma": {
+   "total": 995,
+   "celdas": 729,
+   "bytes": 10907
+  },
+  "miteco-agua-manantiales": {
+   "total": 908,
+   "celdas": 636,
+   "bytes": 9537
+  },
+  "miteco-agua-aprov-hidro-central": {
+   "total": 876,
+   "celdas": 691,
+   "bytes": 10349
+  },
+  "miteco-agua-aprov-hidro-restitucion": {
+   "total": 801,
+   "celdas": 632,
+   "bytes": 9496
+  },
+  "miteco-agua-zi-constescalapeces": {
+   "total": 522,
+   "celdas": 345,
+   "bytes": 5209
+  },
+  "miteco-agua-uudd-urbana-2027-p": {
+   "total": 414,
+   "celdas": 370,
+   "bytes": 5638
+  },
+  "miteco-agua-pertigas-erhin": {
+   "total": 282,
+   "celdas": 220,
+   "bytes": 3294
+  },
+  "miteco-agua-iasup-fosforo-total-2024": {
+   "total": 153,
+   "celdas": 130,
+   "bytes": 2017
+  },
+  "miteco-agua-rns-decl-manantial": {
+   "total": 22,
+   "celdas": 22,
+   "bytes": 406
+  },
+  "miteco-costas-estaciones-seguimiento": {
+   "total": 1475,
+   "celdas": 600,
+   "bytes": 8893
+  },
+  "miteco-ea-re-inst-gst-industrias-extr": {
+   "total": 1261,
+   "celdas": 643,
+   "bytes": 9651
+  },
+  "miteco-ea-re-poblacion-aislada": {
+   "total": 1003,
+   "celdas": 748,
+   "bytes": 11279
+  },
+  "miteco-ea-ca-red-estaciones": {
+   "total": 783,
+   "celdas": 544,
+   "bytes": 8186
+  },
+  "miteco-ea-ei-gp-combustion": {
+   "total": 758,
+   "celdas": 166,
+   "bytes": 2554
+  },
+  "miteco-ea-re-vertedero": {
+   "total": 259,
+   "celdas": 225,
+   "bytes": 3443
+  },
+  "miteco-ea-ei-incineracion": {
+   "total": 68,
+   "celdas": 61,
+   "bytes": 955
+  },
+  "miteco-ea-ca-red-seguimiento-cont-atm": {
+   "total": 46,
+   "celdas": 45,
+   "bytes": 752
+  },
+  "miteco-reto-proyectossingulares": {
+   "total": 494,
+   "celdas": 456,
+   "bytes": 6882
+  },
+  "miteco-aemet-estaciones-pluv": {
+   "total": 2362,
+   "celdas": 2127,
+   "bytes": 31716
+  },
+  "miteco-agua-concmedia-no3-aguasup-2023": {
+   "total": 5203,
+   "celdas": 3915,
+   "bytes": 58252
+  },
+  "miteco-agua-esttrofico-no3-aguasup-2023": {
+   "total": 5203,
+   "celdas": 3915,
+   "bytes": 58253
+  },
+  "miteco-agua-redcontrol-no3-aguasup-2023": {
+   "total": 5203,
+   "celdas": 3915,
+   "bytes": 58253
+  },
+  "miteco-agua-grado-eutrofizacion-2019": {
+   "total": 4606,
+   "celdas": 3691,
+   "bytes": 54913
+  },
+  "miteco-agua-iasub-intrusion-salina-2022": {
+   "total": 3602,
+   "celdas": 2530,
+   "bytes": 37302
+  },
+  "miteco-agua-iasub-intrusion-salina-2020": {
+   "total": 3459,
+   "celdas": 2503,
+   "bytes": 37070
+  },
+  "miteco-costas-zim-ptos-esp-import-q100": {
+   "total": 1325,
+   "celdas": 363,
+   "bytes": 5581
+  },
+  "miteco-agua-iasub-plaguicidas-2020": {
+   "total": 1173,
+   "celdas": 1004,
+   "bytes": 15032
+  },
+  "miteco-agua-iasup-grado-trofico-2020": {
+   "total": 533,
+   "celdas": 474,
+   "bytes": 7164
+  },
+  "miteco-agua-iasup-amonio-2024": {
+   "total": 3047,
+   "celdas": 2717,
+   "bytes": 40583
+  },
+  "miteco-agua-iasup-fosfatos-2024": {
+   "total": 3047,
+   "celdas": 2717,
+   "bytes": 40585
+  },
+  "miteco-agua-iasup-plaguicidas-2022": {
+   "total": 2994,
+   "celdas": 2718,
+   "bytes": 40572
+  },
+  "miteco-agua-aguasbanio24": {
+   "total": 2310,
+   "celdas": 974,
+   "bytes": 14558
+  },
+  "miteco-agua-iasup-fitobentos-2022": {
+   "total": 1997,
+   "celdas": 1812,
+   "bytes": 27054
+  },
+  "miteco-agua-iasup-macroinvertebrados-2022": {
+   "total": 1960,
+   "celdas": 1805,
+   "bytes": 26971
+  },
+  "miteco-agua-iasub-plaguicidas-2022": {
+   "total": 1644,
+   "celdas": 1350,
+   "bytes": 20121
+  },
+  "miteco-agua-iasup-fosforo-total-2020": {
+   "total": 132,
+   "celdas": 110,
+   "bytes": 1734
+  },
+  "miteco-agua-iasup-fosforo-total-2021": {
+   "total": 142,
+   "celdas": 126,
+   "bytes": 1960
+  },
+  "miteco-agua-iasup-fosforo-total-2022": {
+   "total": 133,
+   "celdas": 117,
+   "bytes": 1834
+  },
+  "miteco-agua-iasup-grado-trofico-2021": {
+   "total": 549,
+   "celdas": 525,
+   "bytes": 7911
+  },
+  "miteco-agua-iasup-grado-trofico-2022": {
+   "total": 547,
+   "celdas": 520,
+   "bytes": 7836
+  },
+  "miteco-agua-iasup-macroinvertebrados-2023": {
+   "total": 1464,
+   "celdas": 1360,
+   "bytes": 20352
+  },
+  "miteco-cc-mc-inst-com-der-emision": {
+   "total": 1438,
+   "celdas": 799,
+   "bytes": 11919
+  },
+  "miteco-agua-iasub-plaguicidas-2021": {
+   "total": 1310,
+   "celdas": 1127,
+   "bytes": 16851
   }
  }
 }
