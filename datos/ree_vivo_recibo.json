@@ -2,171 +2,171 @@
  "fuente": "REE · ESIOS",
  "url": "https://api.esios.ree.es/indicators",
  "fecha": "2026-12-07",
- "descargado": "2026-12-07T15:16:29",
+ "descargado": "2026-12-07T16:17:08",
  "indicadores_ok": 27,
  "indicadores_probados": 27,
  "series": {
   "demanda": {
    "id": 2037,
    "puntos": 72,
-   "ultimo": 33741.0,
-   "hora": "16:05"
+   "ultimo": 32850.0,
+   "hora": "17:00"
   },
   "demanda_gen": {
    "id": 10004,
    "puntos": 72,
-   "ultimo": 47241.0,
-   "hora": "16:05"
+   "ultimo": 39257.0,
+   "hora": "17:00"
   },
   "eolica": {
    "id": 2038,
    "puntos": 72,
-   "ultimo": 1838.0,
-   "hora": "16:05"
+   "ultimo": 1897.0,
+   "hora": "17:00"
   },
   "nuclear": {
    "id": 2039,
    "puntos": 72,
-   "ultimo": 6104.0,
-   "hora": "16:05"
+   "ultimo": 6103.0,
+   "hora": "17:00"
   },
   "carbon": {
    "id": 2040,
    "puntos": 72,
    "ultimo": 250.0,
-   "hora": "16:05"
+   "hora": "17:00"
   },
   "ciclo": {
    "id": 2041,
    "puntos": 72,
-   "ultimo": 7175.0,
-   "hora": "16:05"
+   "ultimo": 12677.0,
+   "hora": "17:00"
   },
   "hidro": {
    "id": 2042,
    "puntos": 72,
-   "ultimo": 3029.0,
-   "hora": "16:05"
+   "ultimo": 4653.0,
+   "hora": "17:00"
   },
   "solar_fv": {
    "id": 2044,
    "puntos": 72,
-   "ultimo": 15422.0,
-   "hora": "16:05"
+   "ultimo": 6638.0,
+   "hora": "17:00"
   },
   "solar_ter": {
    "id": 2045,
    "puntos": 72,
-   "ultimo": 790.0,
-   "hora": "16:05"
+   "ultimo": 786.0,
+   "hora": "17:00"
   },
   "termica_renovable": {
    "id": 2046,
    "puntos": 72,
-   "ultimo": 520.0,
-   "hora": "16:05"
+   "ultimo": 536.0,
+   "hora": "17:00"
   },
   "diesel": {
    "id": 2047,
    "puntos": 72,
-   "ultimo": 265.0,
-   "hora": "16:05"
+   "ultimo": 289.0,
+   "hora": "17:00"
   },
   "turbina_gas": {
    "id": 2048,
    "puntos": 72,
-   "ultimo": 77.0,
-   "hora": "16:05"
+   "ultimo": 99.0,
+   "hora": "17:00"
   },
   "turbina_vapor": {
    "id": 2049,
    "puntos": 72,
    "ultimo": 445.0,
-   "hora": "16:05"
+   "hora": "17:00"
   },
   "auxiliar": {
    "id": 2050,
    "puntos": 72,
    "ultimo": 0.0,
-   "hora": "16:05"
+   "hora": "17:00"
   },
   "cogen_residuos": {
    "id": 2051,
    "puntos": 72,
-   "ultimo": 2032.0,
-   "hora": "16:05"
+   "ultimo": 2039.0,
+   "hora": "17:00"
   },
   "intercambios": {
    "id": 2043,
    "puntos": 72,
-   "ultimo": -4355.0,
-   "hora": "16:05"
+   "ultimo": -3515.0,
+   "hora": "17:00"
   },
   "co2": {
    "id": 10355,
    "puntos": 72,
-   "ultimo": 0.1,
-   "hora": "16:05"
+   "ultimo": 0.17,
+   "hora": "17:00"
   },
   "exp_andorra": {
    "id": 2068,
    "puntos": 72,
    "ultimo": 0.0,
-   "hora": "16:05"
+   "hora": "17:00"
   },
   "imp_andorra": {
    "id": 2073,
    "puntos": 72,
-   "ultimo": 79.0,
-   "hora": "16:05"
+   "ultimo": 80.0,
+   "hora": "17:00"
   },
   "exp_marruecos": {
    "id": 2069,
    "puntos": 72,
-   "ultimo": -348.0,
-   "hora": "16:05"
+   "ultimo": -517.0,
+   "hora": "17:00"
   },
   "imp_marruecos": {
    "id": 2074,
    "puntos": 72,
    "ultimo": 0.0,
-   "hora": "16:05"
+   "hora": "17:00"
   },
   "exp_portugal": {
    "id": 2070,
    "puntos": 72,
-   "ultimo": -2030.0,
-   "hora": "16:05"
+   "ultimo": -986.0,
+   "hora": "17:00"
   },
   "imp_portugal": {
    "id": 2075,
    "puntos": 72,
    "ultimo": 0.0,
-   "hora": "16:05"
+   "hora": "17:00"
   },
   "exp_francia": {
    "id": 2071,
    "puntos": 72,
-   "ultimo": -1848.0,
-   "hora": "16:05"
+   "ultimo": -1975.0,
+   "hora": "17:00"
   },
   "imp_francia": {
    "id": 2076,
    "puntos": 72,
    "ultimo": 0.0,
-   "hora": "16:05"
+   "hora": "17:00"
   },
   "bombeo_cons": {
    "id": 2078,
    "puntos": 72,
-   "ultimo": -206.0,
-   "hora": "16:05"
+   "ultimo": -53.0,
+   "hora": "17:00"
   },
   "bombeo_turb": {
    "id": 2079,
    "puntos": 72,
-   "ultimo": 379.0,
-   "hora": "16:05"
+   "ultimo": 1163.0,
+   "hora": "17:00"
   }
  },
  "fallos": []
