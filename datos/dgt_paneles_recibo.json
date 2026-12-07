@@ -4,9 +4,9 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 1277,
+ "features": 1278,
  "paneles_localizados": 2541,
- "descargado": "2026-12-07T22:14:15",
+ "descargado": "2026-12-07T22:15:55",
  "mensajes_top": [
   {
    "texto": "LAS MANOS EN EL VOLANTE · EVITA DISTRACCION",
@@ -25,11 +25,11 @@
    "paneles": 91
   },
   {
-   "texto": "TU UNICA TAREA ES CONDUCIR",
-   "paneles": 77
+   "texto": "MAQUINAS EN TRATAMIENTO INVERNAL",
+   "paneles": 78
   },
   {
-   "texto": "MAQUINAS EN TRATAMIENTO INVERNAL",
+   "texto": "TU UNICA TAREA ES CONDUCIR",
    "paneles": 77
   },
   {
@@ -49,8 +49,8 @@
    "paneles": 50
   }
  ],
- "sha256": "b82241d2e4a18ee9f98bc433d2621bcf3e8b80f7dd4c365762f0219cf9b647ff",
- "bytes": 282115,
+ "sha256": "bf4b0923e8a13cfe31cf16d57f3f3985db84c0337ebeb842c8be15a243773b37",
+ "bytes": 282230,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-07T22:14:28+00:00"
+ "sellado": "2026-12-07T22:16:04+00:00"
 }
