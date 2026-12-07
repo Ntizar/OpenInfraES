@@ -2,7 +2,7 @@
 
 **Visor:** <https://openinfraes-ntizar-ntizar.apps.nan.builders> · **Copia estática:** <https://ntizar.github.io/OpenInfraES/>
 
-**263 capas en 22 grupos temáticos** · 708.207 objetos · 1.407 campos distintos · 27 organismos · sin clave de API
+**263 capas en 22 grupos temáticos** · 708.245 objetos · 1.407 campos distintos · 27 organismos · sin clave de API
 
 No es un mapa con datos pegados detrás: es **un dato ordenado que además se puede mirar**. Cada capa
 con ficha declara de qué organismo sale, de cuándo es, qué licencia tiene y qué significa cada uno de
@@ -167,7 +167,7 @@ flowchart TD
 <!-- INDICE:INICIO (lo reescribe scripts/indice_datos.py) -->
 | Grupo | Capas | Objetos |
 |---|---:|---:|
-| **Agua** | 53 | 50.911 |
+| **Agua** | 53 | 50.812 |
 | **Costas** | 40 | 13.541 |
 | **Transporte** | 37 | 275.923 |
 | **Calidad del agua** | 32 | 52.477 |
@@ -177,10 +177,10 @@ flowchart TD
 | **Ciudad** | 8 | 56.752 |
 | **Servicios** | 7 | 51.618 |
 | **Gas** | 6 | 843 |
-| **DGT · Tráfico** | 6 | 16.068 |
+| **DGT · Tráfico** | 6 | 16.105 |
 | **Economía** | 5 | 11.003 |
-| **Tiempo real** | 5 | 12.489 |
-| **Riesgo** | 5 | 10.242 |
+| **Tiempo real** | 5 | 12.667 |
+| **Riesgo** | 5 | 10.246 |
 | **Red eléctrica** | 4 | 5.593 |
 | **Clima** | 4 | 3.318 |
 | **Vivienda** | 2 | 8.130 |
@@ -189,7 +189,7 @@ flowchart TD
 | **Relieve** | 2 | 19.739 |
 | **Riesgo de inundación** | 2 | 3.115 |
 | **Patrimonio** | 1 | 20.116 |
-| **Total** | **263** | **708.125** |
+| **Total** | **263** | **708.245** |
 <!-- INDICE:FIN -->
 
 **Transporte** — paradas de autobús del NAP, metro y cercanías, red de Adif y AVE, puertos y
@@ -344,12 +344,12 @@ Las puertas que no se saltan:
 |---|---|
 | Capas en el visor | **263** |
 | Grupos temáticos | **22** |
-| Objetos | **708.207** |
+| Objetos | **708.245** |
 | Campos distintos documentados | **1.407** |
 | Entradas en el catálogo | **278** |
 | Organismos citados | **27** |
 | Capas servidas por WMS (imagen) | 7 |
-| Tamaño de `datos/` | 622 MB |
+| Tamaño de `datos/` | 623 MB |
 
 **Lo que se actualiza solo** (basta relanzar el script): demanda y mix de REE cada 5 minutos,
 tráfico en vivo (incidencias y paneles de la DGT), posición de los trenes, precio del día siguiente

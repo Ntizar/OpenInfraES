@@ -1,16 +1,21 @@
 {
  "paso": 0.05,
- "generado": "2026-12-07T04:42:51Z",
+ "generado": "2026-12-07T05:18:37Z",
  "capas": {
-  "edar": {
-   "total": 4784,
-   "celdas": 3563,
-   "bytes": 53022
+  "residuos": {
+   "total": 14,
+   "celdas": 11,
+   "bytes": 211
   },
-  "etap": {
-   "total": 1552,
-   "celdas": 735,
-   "bytes": 11127
+  "petrolifero": {
+   "total": 133,
+   "celdas": 99,
+   "bytes": 1539
+  },
+  "embalses": {
+   "total": 402,
+   "celdas": 390,
+   "bytes": 5857
   },
   "vivienda-turistica": {
    "total": 8111,
@@ -22,130 +27,40 @@
    "celdas": 3766,
    "bytes": 56026
   },
-  "nitratos": {
-   "total": 5005,
-   "celdas": 3306,
-   "bytes": 48811
-  },
   "vertidos": {
    "total": 2453,
    "celdas": 2210,
    "bytes": 32903
   },
-  "puertos": {
-   "total": 44,
-   "celdas": 44,
-   "bytes": 711
+  "trafico-estaciones": {
+   "total": 1074,
+   "celdas": 538,
+   "bytes": 7772
   },
-  "navarra-eolicos": {
-   "total": 1422,
-   "celdas": 79,
-   "bytes": 1304
+  "sct-camaras": {
+   "total": 38,
+   "celdas": 24,
+   "bytes": 391
   },
-  "intermodales": {
-   "total": 383,
-   "celdas": 307,
-   "bytes": 4643
+  "dgt-paneles": {
+   "total": 1267,
+   "celdas": 720,
+   "bytes": 10855
   },
-  "estaciones-cercanias": {
-   "total": 405,
-   "celdas": 242,
-   "bytes": 3683
-  },
-  "gtfsrt": {
-   "total": 237,
-   "celdas": 102,
-   "bytes": 1551
-  },
-  "calidad-aire-vivo": {
-   "total": 526,
-   "celdas": 411,
-   "bytes": 6191
-  },
-  "incendios-activos": {
-   "total": 33,
-   "celdas": 33,
-   "bytes": 546
+  "dgt-incidencias": {
+   "total": 548,
+   "celdas": 354,
+   "bytes": 5339
   },
   "sismos": {
    "total": 83,
    "celdas": 70,
    "bytes": 1100
   },
-  "estaciones-gas": {
-   "total": 11484,
-   "celdas": 4329,
-   "bytes": 64714
-  },
-  "aeropuertos": {
-   "total": 553,
-   "celdas": 531,
-   "bytes": 7942
-  },
-  "alertas-gdacs": {
-   "total": 1,
-   "celdas": 1,
-   "bytes": 73
-  },
-  "puentes-rce": {
-   "total": 10946,
-   "celdas": 4148,
-   "bytes": 61969
-  },
-  "aviacion-ligera": {
-   "total": 1748,
-   "celdas": 1564,
-   "bytes": 23398
-  },
   "sanidad-ign": {
    "total": 3531,
    "celdas": 2171,
    "bytes": 32517
-  },
-  "residencias-ign": {
-   "total": 420,
-   "celdas": 339,
-   "bytes": 5096
-  },
-  "depositos-ign": {
-   "total": 423,
-   "celdas": 196,
-   "bytes": 3064
-  },
-  "ciudad-aparcamientos": {
-   "total": 12679,
-   "celdas": 3159,
-   "bytes": 47154
-  },
-  "ciudad-recreo": {
-   "total": 915,
-   "celdas": 813,
-   "bytes": 12257
-  },
-  "ciudad-antenas": {
-   "total": 16361,
-   "celdas": 7956,
-   "bytes": 118810
-  },
-  "ciudad-mineria": {
-   "total": 1490,
-   "celdas": 783,
-   "bytes": 11761
-  },
-  "ciudad-singulares": {
-   "total": 134,
-   "celdas": 116,
-   "bytes": 1796
-  },
-  "alojamiento-ign": {
-   "total": 2703,
-   "celdas": 1952,
-   "bytes": 28975
-  },
-  "ocio-ign": {
-   "total": 837,
-   "celdas": 733,
-   "bytes": 10965
   }
  }
 }

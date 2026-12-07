@@ -13,5 +13,9 @@
  "metodo": "query ArcGIS REST paginada con resultOffset (el servicio corta en 2000); coordenadas a 5 decimales",
  "ambito": "Madrid",
  "nota": "El campo TIPO_ELEM viene a 'other' en todos los objetos: se descarta antes que publicar un tipo inventado. La capa dice dónde hay semáforo, no de qué clase.",
- "fichero": "madrid_semaforos.geojson"
+ "fichero": "madrid_semaforos.geojson",
+ "sha256": "074995db955292bbb8495b8399d85276641bbc630ee89c7cb011ccc36dfc47af",
+ "bytes": 389567,
+ "huella_de": "madrid_semaforos.geojson",
+ "sellado": "2026-12-07T05:18:38+00:00"
 }

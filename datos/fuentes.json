@@ -1045,7 +1045,7 @@
    "fuente": "OpenStreetMap · Overpass",
    "editor": "OpenStreetMap contributors",
    "licencia": "ODbL 1.0",
-   "actualizado": "2026-11-29T15:49:16Z",
+   "actualizado": "2026-12-07T04:45:16Z",
    "descargado": "2026-12-07",
    "features": 207881,
    "url": "https://nap.transportes.gob.es/",
@@ -1054,7 +1054,7 @@
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "Fichero descargado del organismo",
-   "bytes": 42614837
+   "bytes": 46494666
   },
   "estaciones-autobus": {
    "capa": "estaciones-autobus",
@@ -1062,7 +1062,7 @@
    "fuente": "OpenStreetMap · Overpass",
    "editor": "OpenStreetMap contributors",
    "licencia": "ODbL 1.0",
-   "actualizado": "2026-11-29T15:49:16Z",
+   "actualizado": "2026-12-07T04:45:16Z",
    "descargado": "2026-12-07",
    "features": 213,
    "url": "https://nap.transportes.gob.es/",
@@ -1130,7 +1130,7 @@
    "fuente": "OpenStreetMap (red)",
    "editor": "Colaboradores de OpenStreetMap",
    "licencia": "ODbL 1.0 · comparte igual",
-   "actualizado": "2026-11-29",
+   "actualizado": "2026-12-07",
    "descargado": "2026-12-07",
    "features": null,
    "url": "https://overpass-api.de/api/interpreter",
@@ -1139,7 +1139,7 @@
    "origen": "osm",
    "origen_txt": "OSM",
    "origen_detalle": "OpenStreetMap (Overpass API)",
-   "bytes": 1796883
+   "bytes": 1970286
   },
   "peajes-cabinas": {
    "capa": "peajes-cabinas",
@@ -1147,7 +1147,7 @@
    "fuente": "OpenStreetMap (red)",
    "editor": "Colaboradores de OpenStreetMap",
    "licencia": "ODbL 1.0 · comparte igual",
-   "actualizado": "2026-11-29",
+   "actualizado": "2026-12-07",
    "descargado": "2026-12-07",
    "features": 238,
    "url": "https://overpass-api.de/api/interpreter",
@@ -1156,7 +1156,7 @@
    "origen": "osm",
    "origen_txt": "OSM",
    "origen_detalle": "OpenStreetMap (Overpass API)",
-   "bytes": 43916
+   "bytes": 48440
   },
   "aeropuertos": {
    "capa": "aeropuertos",
@@ -1534,13 +1534,13 @@
    "licencia": "reutilización con atribución",
    "actualizado": null,
    "descargado": "2026-12-07",
-   "features": 1233,
+   "features": 1267,
    "url": "https://nap.dgt.es",
    "metodo": "DATEX II v3 (XML) del NAP de Tráfico · Paneles DGT DATEX2 v3.7",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 249987
+   "bytes": 280528
   },
   "dgt-incidencias": {
    "capa": "dgt-incidencias",
@@ -1550,13 +1550,13 @@
    "licencia": "reutilización con atribución",
    "actualizado": null,
    "descargado": "2026-12-07",
-   "features": 545,
+   "features": 548,
    "url": "https://nap.dgt.es",
    "metodo": "DATEX II v3 (XML) del NAP de Tráfico · Incidencias DGT DATEX2 v3.7",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 221490
+   "bytes": 242688
   },
   "dgt-electrolineras": {
    "capa": "dgt-electrolineras",
@@ -1597,14 +1597,14 @@
    "editor": "AEMET · Meteoalerta",
    "licencia": "© AEMET, citar como autora",
    "actualizado": "20261206",
-   "descargado": "2026-12-07T04:20:12",
-   "features": 8,
+   "descargado": "2026-12-07T05:18:22",
+   "features": 9,
    "url": "https://www.aemet.es/es/eltiempo/prediccion/avisos",
    "metodo": "tar.gz de GeoJSON de la pagina de avisos (sin clave)",
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "Fichero descargado del organismo",
-   "bytes": 23809
+   "bytes": 48696
   },
   "municipios": {
    "capa": "municipios",
@@ -1628,15 +1628,15 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-07T05:30",
-   "descargado": "2026-12-07T04:42:50Z",
+   "actualizado": "2026-12-07T06:15",
+   "descargado": "2026-12-07T05:18:28Z",
    "features": 52,
    "url": "https://open-meteo.com/",
    "metodo": "modelo ICON/GFS por provincia sobre el shape de nuts3_es.geojson (consulta en el centroide, pintado en el poligono), paso 15 min",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Interpolación IDW sobre Open-Meteo",
-   "bytes": 48887
+   "bytes": 48903
   },
   "clima-viento": {
    "capa": "clima-viento",
@@ -1644,15 +1644,15 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-07T05:30",
-   "descargado": "2026-12-07T04:42:50Z",
+   "actualizado": "2026-12-07T06:15",
+   "descargado": "2026-12-07T05:18:28Z",
    "features": 52,
    "url": "https://open-meteo.com/",
    "metodo": "interpolacion IDW vectorial sobre rejilla propia, barbas de 2 vertices; rejilla aparte para Canarias",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes",
-   "bytes": 54146
+   "bytes": 54156
   },
   "alojamiento-ign": {
    "capa": "alojamiento-ign",
@@ -1983,8 +1983,8 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-07T05:30",
-   "descargado": "2026-12-07T04:42:50Z",
+   "actualizado": "2026-12-07T06:15",
+   "descargado": "2026-12-07T05:18:28Z",
    "features": 52,
    "fecha_dato": null,
    "url": "https://open-meteo.com/",
@@ -1999,8 +1999,8 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-07T05:30",
-   "descargado": "2026-12-07T04:42:50Z",
+   "actualizado": "2026-12-07T06:15",
+   "descargado": "2026-12-07T05:18:28Z",
    "features": 52,
    "fecha_dato": null,
    "url": "https://open-meteo.com/",
@@ -4413,7 +4413,7 @@
    "editor": "Servicio Público de Empleo Estatal",
    "licencia": "datos abiertos SEPE · reutilización con atribución",
    "actualizado": "2026-10",
-   "descargado": "2026-12-01",
+   "descargado": "2026-12-07",
    "features": 6540,
    "fecha_dato": null,
    "url": "https://sede.sepe.gob.es/es/portaltrabaja/resources/sede/datos_abiertos/datos/Paro_por_municipios_2026_csv.csv",

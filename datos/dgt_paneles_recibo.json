@@ -4,37 +4,33 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 1233,
+ "features": 1267,
  "paneles_localizados": 2541,
- "descargado": "2026-12-07T04:20:14",
+ "descargado": "2026-12-07T05:18:24",
  "mensajes_top": [
   {
    "texto": "LAS MANOS EN EL VOLANTE · EVITA DISTRACCION",
-   "paneles": 147
+   "paneles": 156
   },
   {
    "texto": "SI BEBES NO CONDUZCAS",
-   "paneles": 106
-  },
-  {
-   "texto": "BALIZA V16 POR TU SEGURIDAD",
    "paneles": 102
   },
   {
    "texto": "TU UNICA TAREA ES CONDUCIR",
-   "paneles": 94
+   "paneles": 91
+  },
+  {
+   "texto": "BALIZA V16 POR TU SEGURIDAD",
+   "paneles": 90
   },
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
-   "paneles": 89
+   "paneles": 88
   },
   {
    "texto": "CINTURON PASAJEROS POR FAVOR · CINTO PASAXEIROS POR FAVOR",
    "paneles": 84
-  },
-  {
-   "texto": "CINTURON PASAJEROS POR FAVOR",
-   "paneles": 55
   },
   {
    "texto": "SI BEBES NO CONDUZCAS · SE BEBES NON CONDUZAS",
@@ -45,12 +41,16 @@
    "paneles": 51
   },
   {
-   "texto": "MAQUINAS EN TRATAMIENTO INVERNAL",
-   "paneles": 45
+   "texto": "CINTURON PASAJEROS POR FAVOR",
+   "paneles": 50
+  },
+  {
+   "texto": "CONTROL MOVIL DE VELOCIDAD",
+   "paneles": 43
   }
  ],
- "sha256": "c0a097d0bc17143bbbf4a5a9150c6c2d758de94ce9ef8cdc54bc1c299807f0bc",
- "bytes": 273112,
+ "sha256": "7b89acd811498e3a67281785e27dc0899402bd3f0d800696c6fa91dd854b7edd",
+ "bytes": 280528,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-07T04:20:26+00:00"
+ "sellado": "2026-12-07T05:18:38+00:00"
 }

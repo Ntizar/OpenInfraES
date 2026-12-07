@@ -119,5 +119,25 @@
    "ahorro_pct": 75.0,
    "kb": 6
   }
- ]
+ ],
+ "huellas": {
+  "agua-conducciones.geojson": "630d1a45a0d9f75a9fc9cd9671c3fd11b0b2e957840aa504375f59ee6c762eb1",
+  "agua-embalsada.geojson": "301a983ae3da28ba7ebbbdfa6a4fc89e1dcfc53ef449a9e5c162df3e850a760e",
+  "almacenamiento-petrolifero.geojson": "2c142d065dc5095766fb608f2a03bcb5a65039cc899b0a6a118fb84eb0fcdb9d",
+  "conducciones-combustible.geojson": "6d62600f48df1a2af1e33b8ef0ba45afcaa8ed3b11b0443e8b9ef503e6244889",
+  "edar.geojson": "b6994e794b67bb847be28c4b164554e1b14d826744685819fc4fff2c79d89992",
+  "etap.geojson": "2b3183b31a16b7542c6eb4534ec3a93af99117923d9ccf4c2bf438c67e916ea4",
+  "gasoductos.geojson": "4d5ef6e3aae6e727efe1906d7b48bcc1c70e3b946036ad27bbfcf8b960207be7",
+  "generacion-electrica-provincia.geojson": "d774287e91ff45feb49f690aa2e69cde9bb26ff22621e871c0509713cee7823e",
+  "hidrogeno-red.geojson": "7d14025311bf502e46ff618e0046705ef7b42b99bb48dfea94327157079a074b",
+  "lineas_hv.geojson": "acadfb7823a71d01a64d08bf7496f912825c10bfb99a66d47dfe9876d5c02ba4",
+  "parques-eolicos.geojson": "d3dbe72aef602f02e928bd77d164a6e274e683b3b218c2e030e15a0d19fd5bcb",
+  "plantas-solares.geojson": "504d339268a919838d0d0c39c7dbd581ecf6e1636412aa66476cec7301b40e55",
+  "red-electrica.geojson": "c8230b1646136f3d52d525788179b24ca8b914a5354fc759e37bd51d50268e0a",
+  "residuos-radiactivos.geojson": "6478b420a73bcd1feda6f0ef75ddbbf1f9ec943f70486dae55a9778bbaba1634",
+  "rios.geojson": "1e020914e5845f04ef24cc1c9e47231ef44b8df95d39f62efcc62340d60ad030",
+  "trasvases-union.geojson": "f7d1a6d561bd5e28d24abb75f885c8aaac191eb2bd8f685b55b97cb455455ed9"
+ },
+ "huellas_bytes": 15126072,
+ "sellado": "2026-12-07T05:18:38+00:00"
 }
