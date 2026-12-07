@@ -2,15 +2,15 @@
  "capa": "vocabulario",
  "titulo": "Vocabulario de códigos de las fuentes",
  "fuente": "datos/vocabulario.json (a mano) medido sobre los GeoJSON publicados",
- "generado": "2026-12-03T06:20:54Z",
+ "generado": "2026-12-07T04:45:11Z",
  "campos_declarados": 18,
  "codigos_comunes": 9,
  "sin_diccionario": 7,
- "campos_enumerados": 60,
- "campos_con_diccionario": 39,
- "campos_con_huecos": 22,
- "valores": 108083,
- "cobertura_pct": 99.81,
+ "campos_enumerados": 279,
+ "campos_con_diccionario": 58,
+ "campos_con_huecos": 224,
+ "valores": 234975,
+ "cobertura_pct": 57.7,
  "huecos": {
   "aforos.sensor": {
    "CAUDALIMETRO": 1,
@@ -42,6 +42,13 @@
    "JCU": 1,
    "AEI": 1
   },
+  "caminos-naturales-poi.tipologia": {
+   "MUNICIPIO": 1211,
+   "CULTURA": 1038,
+   "INFRAESTRUCTURA": 838,
+   "PASAPORTE": 225,
+   "PARADOR": 90
+  },
   "ciclismo_madrid.highway": {
    "tertiary_link": 8
   },
@@ -60,15 +67,14 @@
    "FUERTEVENTURA": 1
   },
   "dgt_incidencias.subtipo": {
-   "visibilityReduced": 46,
+   "visibilityReduced": 17,
    "driveCarefully": 4,
-   "badWeather": 2,
-   "vehicleWithOverwideLoad": 1,
-   "noOvertaking": 1
+   "noOvertaking": 3,
+   "vehicleWithOverwideLoad": 1
   },
   "dgt_incidencias.carril": {
-   "carPoolLane": 7,
-   "middleLane": 2
+   "carPoolLane": 2,
+   "middleLane": 1
   },
   "dgt_incidencias.carretera": {
    "RM": 1
@@ -128,8 +134,1038 @@
   "lineas_hv.name": {
    "MAT": 1
   },
+  "miteco-aemet-estaciones-auto.amt_ds_datum": {
+   "ETRS89": 757,
+   "REGCAN95": 95
+  },
+  "miteco-aemet-estaciones-auto.amt_ds_tipo": {
+   "AUTOMATICAS": 852
+  },
+  "miteco-aemet-estaciones-auto.amt_ds_var_observadas": {
+   "V": 2
+  },
+  "miteco-aemet-estaciones-pluv.amt_ds_datum": {
+   "ETRS89": 2359,
+   "REGCAN95": 3
+  },
+  "miteco-aemet-estaciones-pluv.amt_ds_tipo": {
+   "PLUVIOMETRICAS": 2362
+  },
+  "miteco-aemet-estaciones-pluv.amt_ds_var_observadas": {
+   "mtMp": 718,
+   "emtMp": 381,
+   "mMp": 26,
+   "smtMp": 21,
+   "eEmtMp": 11,
+   "semtMp": 7,
+   "eImtMp": 5,
+   "sMp": 4,
+   "eVmtMp": 1
+  },
+  "miteco-agua-aguasbanio24.thema_id_sch": {
+   "euProtectedAreaCode": 2310
+  },
+  "miteco-agua-aguasbanio24.w_evolution": {
+   "noChange": 2255,
+   "changeCode": 7
+  },
+  "miteco-agua-aguasbanio24.zone_type": {
+   "bathingWaters": 2310
+  },
+  "miteco-agua-aguasbanio24.sp_zone_type": {
+   "coastalBathingWater": 1928,
+   "riverBathingWater": 178,
+   "lakeBathingWater": 110,
+   "transitionalBathingWater": 94
+  },
+  "miteco-agua-aguasbanio24.r_zone_id_sch": {
+   "euSurfaceWaterBodyCode": 2282
+  },
+  "miteco-agua-aguasbanio24.version_id": {
+   "BWD2024": 55
+  },
+  "miteco-agua-aguasbanio24.predeces_id": {
+   "ES111M01125": 1,
+   "ES111M03687": 1,
+   "ES522M032978": 1,
+   "ES522M0322315": 1,
+   "ES523M2201053": 1,
+   "ES523M2201054": 1,
+   "ES611M0641311": 1
+  },
+  "miteco-agua-aguasbanio24.prede_id_sch": {
+   "euProtectedAreaCode": 7
+  },
+  "miteco-agua-concmedia-no3-aguasup-2023.causa_inact": {
+   "changeCode": 561,
+   "other": 33
+  },
+  "miteco-agua-cuencashidro-rnf-decl.nom_dh": {
+   "TAJO": 42,
+   "EBRO": 25,
+   "DUERO": 24,
+   "JUCAR": 17,
+   "GUADALQUIVIR": 11,
+   "SEGURA": 8,
+   "GUADIANA": 7
+  },
+  "miteco-agua-dph-deslindado.hidrologia": {
+   "ISOCRONAS": 3
+  },
+  "miteco-agua-dph-deslindado.hidraul": {
+   "IBER": 6,
+   "GUAD2D": 3
+  },
+  "miteco-agua-estado-cuant-masas-aguasub-2021.dh_nom": {
+   "EBRO": 105,
+   "GUADALQUIVIR": 86,
+   "DUERO": 64,
+   "SEGURA": 63,
+   "TAJO": 24,
+   "GUADIANA": 20,
+   "TENERIFE": 4,
+   "FUERTEVENTURA": 4,
+   "MELILLA": 3,
+   "LANZAROTE": 2,
+   "CEUTA": 1
+  },
+  "miteco-agua-estado-cuant-masas-aguasub-2021.estqu_cod": {
+   "U": 1
+  },
+  "miteco-agua-estado-eco-masas-aguaspf-2021-a.categoria": {
+   "RW": 422,
+   "LW": 326,
+   "CW": 260,
+   "TW": 186
+  },
+  "miteco-agua-estado-eco-masas-aguaspf-2021-a.estqu_cod": {
+   "U": 161
+  },
+  "miteco-agua-estado-eco-masas-aguaspf-2021-a.dh_nom": {
+   "EBRO": 185,
+   "GUADIANA": 117,
+   "GUADALQUIVIR": 108,
+   "TAJO": 74,
+   "DUERO": 61,
+   "SEGURA": 37,
+   "TENERIFE": 8,
+   "LANZAROTE": 6,
+   "FUERTEVENTURA": 6,
+   "CEUTA": 3,
+   "MELILLA": 3
+  },
+  "miteco-agua-estado-masas-aguasub-2027-global.nom_demarc": {
+   "EBRO": 105,
+   "GUADALQUIVIR": 86,
+   "DUERO": 64,
+   "SEGURA": 63,
+   "TAJO": 26,
+   "GUADIANA": 20,
+   "FUERTEVENTURA": 4,
+   "TENERIFE": 4,
+   "MELILLA": 3,
+   "LANZAROTE": 2,
+   "CEUTA": 1
+  },
+  "miteco-agua-estado-masas-aguasub-2027-qui.nom_demarc": {
+   "EBRO": 105,
+   "GUADALQUIVIR": 86,
+   "DUERO": 64,
+   "SEGURA": 63,
+   "TAJO": 26,
+   "GUADIANA": 20,
+   "FUERTEVENTURA": 4,
+   "TENERIFE": 4,
+   "MELILLA": 3,
+   "LANZAROTE": 2,
+   "CEUTA": 1
+  },
+  "miteco-agua-estado-masas-aguasub-2027.nom_demarc": {
+   "EBRO": 105,
+   "GUADALQUIVIR": 86,
+   "DUERO": 64,
+   "SEGURA": 63,
+   "TAJO": 26,
+   "GUADIANA": 20,
+   "FUERTEVENTURA": 4,
+   "TENERIFE": 4,
+   "MELILLA": 3,
+   "LANZAROTE": 2,
+   "CEUTA": 1
+  },
+  "miteco-agua-estado-quim-masas-aguaspf-2021-a.categoria": {
+   "RW": 422,
+   "LW": 326,
+   "CW": 260,
+   "TW": 186
+  },
+  "miteco-agua-estado-quim-masas-aguaspf-2021-a.estqu_cod": {
+   "U": 161
+  },
+  "miteco-agua-estado-quim-masas-aguaspf-2021-a.dh_nom": {
+   "EBRO": 185,
+   "GUADIANA": 117,
+   "GUADALQUIVIR": 108,
+   "TAJO": 74,
+   "DUERO": 61,
+   "SEGURA": 37,
+   "TENERIFE": 8,
+   "LANZAROTE": 6,
+   "FUERTEVENTURA": 6,
+   "CEUTA": 3,
+   "MELILLA": 3
+  },
+  "miteco-agua-estado-quim-masas-aguasub-2021.dh_nom": {
+   "EBRO": 105,
+   "GUADALQUIVIR": 86,
+   "DUERO": 64,
+   "SEGURA": 63,
+   "TAJO": 24,
+   "GUADIANA": 20,
+   "TENERIFE": 4,
+   "FUERTEVENTURA": 4,
+   "MELILLA": 3,
+   "LANZAROTE": 2,
+   "CEUTA": 1
+  },
+  "miteco-agua-estado-quim-masas-aguasub-2021.estqu_cod": {
+   "U": 1
+  },
+  "miteco-agua-esttrofico-no3-aguasup-2023.causa_inact": {
+   "changeCode": 561,
+   "other": 33
+  },
+  "miteco-agua-excepcion-masas-aguaspf-a-oma.categoria": {
+   "RW": 412,
+   "LW": 329,
+   "CW": 220,
+   "TW": 180
+  },
+  "miteco-agua-excepcion-masas-aguaspf-a-oma.est_o_pot": {
+   "P": 617,
+   "S": 524
+  },
+  "miteco-agua-excepcion-masas-aguaspf-a-oma.esteco_cod": {
+   "U": 268
+  },
+  "miteco-agua-excepcion-masas-aguaspf-a-oma.estqui_cod": {
+   "U": 522
+  },
+  "miteco-agua-excepcion-masas-aguaspf-a-oma.excepcs": {
+   "N": 824,
+   "S": 317
+  },
+  "miteco-agua-excepcion-masas-aguaspf-a-oma.presiones": {
+   "S": 614,
+   "N": 527
+  },
+  "miteco-agua-excepcion-masas-aguaspf-a-oma.impactos": {
+   "N": 751,
+   "S": 390
+  },
+  "miteco-agua-excepcion-masas-aguaspf-a-oma.zonasprot": {
+   "S": 1055,
+   "N": 86
+  },
+  "miteco-agua-excepcion-masas-aguaspf-a-oma.zp_bano": {
+   "N": 861,
+   "S": 280
+  },
+  "miteco-agua-excepcion-masas-aguaspf-a-oma.zp_aves": {
+   "N": 630,
+   "S": 511
+  },
+  "miteco-agua-excepcion-masas-aguaspf-a-oma.zp_peces": {
+   "N": 1120,
+   "S": 21
+  },
+  "miteco-agua-excepcion-masas-aguaspf-a-oma.zp_molusc": {
+   "N": 910,
+   "S": 231
+  },
+  "miteco-agua-excepcion-masas-aguaspf-a-oma.zp_habitat": {
+   "S": 678,
+   "N": 463
+  },
+  "miteco-agua-excepcion-masas-aguaspf-a-oma.zp_nitrat": {
+   "N": 998,
+   "S": 143
+  },
+  "miteco-agua-excepcion-masas-aguaspf-a-oma.zp_aguapot": {
+   "N": 862,
+   "S": 279
+  },
+  "miteco-agua-excepcion-masas-aguaspf-a-oma.zp_otraeur": {
+   "N": 722,
+   "S": 419
+  },
+  "miteco-agua-excepcion-masas-aguaspf-a-oma.zp_nac": {
+   "N": 935,
+   "S": 206
+  },
+  "miteco-agua-excepcion-masas-aguaspf-a-oma.zp_local": {
+   "N": 895,
+   "S": 246
+  },
+  "miteco-agua-excepcion-masas-aguaspf-a-oma.nom_masa": {
+   "ALIA": 1,
+   "GUADALUPE": 1
+  },
+  "miteco-agua-excepcion-masas-aguasub.excepcs": {
+   "N": 478,
+   "S": 238
+  },
+  "miteco-agua-excepcion-masas-aguasub.presiones": {
+   "S": 437,
+   "N": 279
+  },
+  "miteco-agua-excepcion-masas-aguasub.impactos": {
+   "N": 396,
+   "S": 320
+  },
+  "miteco-agua-excepcion-masas-aguasub.zonasprot": {
+   "S": 685,
+   "N": 31
+  },
+  "miteco-agua-excepcion-masas-aguasub.zp_aves": {
+   "N": 484,
+   "S": 232
+  },
+  "miteco-agua-excepcion-masas-aguasub.zp_habitat": {
+   "S": 384,
+   "N": 332
+  },
+  "miteco-agua-excepcion-masas-aguasub.zp_nitrat": {
+   "N": 480,
+   "S": 236
+  },
+  "miteco-agua-excepcion-masas-aguasub.zp_aguapot": {
+   "S": 618,
+   "N": 98
+  },
+  "miteco-agua-excepcion-masas-aguasub.zp_otraeur": {
+   "N": 677,
+   "S": 39
+  },
+  "miteco-agua-excepcion-masas-aguasub.zp_nac": {
+   "N": 473,
+   "S": 243
+  },
+  "miteco-agua-excepcion-masas-aguasub.zp_local": {
+   "N": 639,
+   "S": 77
+  },
+  "miteco-agua-excepcion-masas-aguasub.estcnt_cod": {
+   "U": 10
+  },
+  "miteco-agua-excepcion-masas-aguasub.estqui_cod": {
+   "U": 3
+  },
+  "miteco-agua-grado-eutrofizacion-2019.waterbase": {
+   "FOMC081": 1
+  },
+  "miteco-agua-horizontes-masas-aguasub-2027.thema_id_sch": {
+   "euGroundWaterBodyCode": 74
+  },
+  "miteco-agua-iasub-intrusion-salina-2020.cod_parame": {
+   "CL": 3459
+  },
+  "miteco-agua-iasub-intrusion-salina-2022.cod_parame": {
+   "CL": 3602
+  },
+  "miteco-agua-iasup-amonio-2024.cod_parame": {
+   "NH4": 3047
+  },
+  "miteco-agua-iasup-fosfatos-2024.cod_parame": {
+   "PO4": 3047
+  },
+  "miteco-agua-iasup-fosforo-total-2020.cod_parame": {
+   "PTOTAL": 132
+  },
+  "miteco-agua-iasup-fosforo-total-2021.cod_parame": {
+   "PTOTAL": 142
+  },
+  "miteco-agua-iasup-fosforo-total-2022.cod_parame": {
+   "PTOTAL": 133
+  },
+  "miteco-agua-iasup-fosforo-total-2024.cod_parame": {
+   "PTOTAL": 153
+  },
+  "miteco-agua-iasup-grado-trofico-2020.cod_parame": {
+   "CLOROFILA": 533
+  },
+  "miteco-agua-manantiales.cod_dem_id": {
+   "ES020": 181,
+   "ES080": 180,
+   "ES070": 158,
+   "ES091": 120,
+   "ES050": 113,
+   "ES018": 45,
+   "ES030": 32,
+   "ES010": 25,
+   "ES017": 16,
+   "ES040": 15,
+   "ES064": 12,
+   "ES063": 11
+  },
+  "miteco-agua-manantiales.datum": {
+   "ETRS89": 907,
+   "ERTS89": 1
+  },
+  "miteco-agua-masas-aguaspf-2015-a.categoria": {
+   "RW": 412,
+   "LW": 329,
+   "CW": 220,
+   "TW": 180
+  },
+  "miteco-agua-masas-aguaspf-2015-a.nom_masa": {
+   "ALIA": 1,
+   "GUADALUPE": 1
+  },
+  "miteco-agua-masas-aguasub-nbec-2027.nomdemarc": {
+   "SEGURA": 38,
+   "GUADALQUIVIR": 33,
+   "EBRO": 12,
+   "GUADIANA": 11,
+   "DUERO": 4,
+   "FUERTEVENTURA": 4,
+   "TENERIFE": 4,
+   "MELILLA": 2,
+   "TAJO": 1
+  },
+  "miteco-agua-masas-aguasub-nbec-2027.nommasa": {
+   "AGUAS": 1,
+   "PINO": 1,
+   "ONTUR": 1,
+   "CINGLA": 1,
+   "MORATILLA": 1,
+   "BULLAS": 1,
+   "ALEDO": 1,
+   "SALIENTE": 1,
+   "PRIORATO": 1,
+   "ES70FV001": 1,
+   "ES70FV002": 1,
+   "ES70FV003": 1,
+   "ES70FV004": 1
+  },
+  "miteco-agua-pertigas-erhin.cuenca": {
+   "EBRO": 115,
+   "DUERO": 60,
+   "TAJO": 16,
+   "ANDALUZAS": 13,
+   "GUADALQUIVIR": 8,
+   "ACA": 3
+  },
+  "miteco-agua-redcontrol-no3-aguasup-2023.causa_inact": {
+   "changeCode": 561,
+   "other": 33
+  },
+  "miteco-agua-rns-decl-manantial.cod_msbt": {
+   "ES050MSBT000050200": 2,
+   "ES050MSBT000053100": 2,
+   "ES020MSBT000400003": 1,
+   "ES020MSBT000400002": 1,
+   "ES050MSBT000054200": 1,
+   "ES050MSBT000054500": 1,
+   "ES070MSBT000000014": 1,
+   "ES091MSBT033": 1,
+   "ES091MSBT018": 1
+  },
+  "miteco-agua-subcuencas-nivales.tipocuenca": {
+   "ASTER": 73
+  },
+  "miteco-agua-uudd-urbana-2027-p.cod_eudh": {
+   "ES010": 200,
+   "ES018": 139,
+   "ES017": 75
+  },
+  "miteco-agua-zi-arpsi.crit_selec": {
+   "POTENCIAL": 579
+  },
+  "miteco-agua-zi-arpsi.estado": {
+   "APROBADA": 2726
+  },
+  "miteco-agua-zi-constescalapeces.administracion": {
+   "DFG": 37
+  },
+  "miteco-agua-zi-dana-dph-propuesto.hidraulica": {
+   "INFOWORKS": 17
+  },
+  "miteco-agua-zi-dana-dph-propuesto.id_zona": {
+   "arps0021_dph": 2,
+   "arps0014_dph": 1
+  },
+  "miteco-agua-zi-dana-dph-propuesto.hidrologia": {
+   "TETIS": 2
+  },
+  "miteco-agua-zi-dana-dph-propuesto.estudio": {
+   "SNCZI": 3
+  },
+  "miteco-agua-zi-presasdemolidas.construccion": {
+   "unknown": 7
+  },
+  "miteco-agua-zi-pryrestauracionrios.financiacion": {
+   "PRTR": 273,
+   "LIFE": 22
+  },
+  "miteco-agua-zi-pryrestauracionrios.pres_arpsi": {
+   "S": 154
+  },
+  "miteco-agua-zi-pryrestauracionrios.adjudicata": {
+   "INECO": 2
+  },
+  "miteco-agua-zi-pryrestauracionrios.nom_rn2000": {
+   "ES2430081": 2
+  },
+  "miteco-agua-zonas-sensibles-q2011-a.tipo_zsen": {
+   "CA": 141,
+   "LK": 39,
+   "TW": 1
+  },
+  "miteco-agua-zonas-sensibles-q2011-a.nom_zsen": {
+   "ALBUFERA": 1
+  },
+  "miteco-agua-zonas-sensibles-q2023-a.ztype": {
+   "UWWRISA": 178,
+   "UWWCASA": 164,
+   "UWWLKSA": 53
+  },
+  "miteco-agua-zonas-sensibles-q2023-a.spztyp": {
+   "A523": 395
+  },
+  "miteco-agua-zonas-vulnerables-2011.nom_zvulne": {
+   "CONDADO": 1,
+   "PORCUNA": 1,
+   "CIUTADELLA": 1,
+   "LLUBI": 1,
+   "INCA": 1,
+   "NAVARRA": 1,
+   "CRESTATX": 1,
+   "MARESME": 1,
+   "OSONA": 1,
+   "GARROTXA": 1,
+   "SALAMANCA": 1,
+   "TORDESILLAS": 1,
+   "MENDAVIA": 1
+  },
+  "miteco-agua-zonas-vulnerables-2015.nom_zvul": {
+   "MARESME": 1,
+   "OSONA": 1,
+   "GARROTXA": 1
+  },
+  "miteco-agua-zonas-vulnerables-2021.nom_zv": {
+   "CERDANYA": 1,
+   "MARESME": 1,
+   "OSONA": 1,
+   "GARROTXA": 1
+  },
+  "miteco-agua-zonas-vulnerables-2021.cod_zv": {
+   "ES70GC001": 1,
+   "ES70GC002": 1,
+   "ES70GC003": 1,
+   "ES70GC004": 1,
+   "ES70GC005": 1,
+   "ES70GC007": 1,
+   "ES70GC008": 1,
+   "ES70LG004": 1,
+   "ES70LG005": 1,
+   "ES70LP005": 1,
+   "ES70TF004": 1
+  },
+  "miteco-agua-zonprot-moluscos-2015.nom_schtema": {
+   "euProtectedAreaCode": 218
+  },
+  "miteco-agua-zonprot-moluscos-2015.tipo_zona": {
+   "designatedWaters": 218
+  },
+  "miteco-agua-zonprot-moluscos-2015.nom_zona": {
+   "BALDAIO": 1
+  },
+  "miteco-agua-zonprot-moluscos-2027.esq_cod_zona": {
+   "euProtectedAreaCode": 247
+  },
+  "miteco-agua-zonprot-moluscos-2027.cod_demarc": {
+   "ES014": 143,
+   "ES018": 22,
+   "ES100": 18,
+   "ES060": 16,
+   "ES050": 6,
+   "ES064": 6,
+   "ES080": 6,
+   "ES091": 6,
+   "ES040": 5,
+   "ES070": 5,
+   "ES017": 4,
+   "ES063": 4,
+   "ES110": 2,
+   "ES150": 1
+  },
+  "miteco-agua-zonprot-moluscos-2027.tipo_zona": {
+   "designatedWaters": 247
+  },
+  "miteco-agua-zonprot-moluscos-2027.tipo_zon_esp": {
+   "shellfishDesignatedWater": 247
+  },
+  "miteco-agua-zonprot-moluscos-2027.nombre_int": {
+   "MAZAGON": 2,
+   "MATALASCANAS": 2,
+   "BALDAIO": 1,
+   "SAMIEIRA": 1,
+   "ESTRECHO": 1,
+   "PALMONES": 1
+  },
+  "miteco-agua-zonprot-moluscos-2027.esq_prede_id": {
+   "euProtectedAreaCode": 47
+  },
+  "miteco-agua-zonprot-moluscos-2027.evolucion": {
+   "changeReducedArea": 12,
+   "changeExtendedArea": 5,
+   "changeCode": 3
+  },
+  "miteco-agua-zonprot-moluscos-2027.predeces_id": {
+   "ESAND20": 1,
+   "ESAND32": 1,
+   "ESAND33": 1,
+   "ESAND35": 1,
+   "ESAND39": 1,
+   "ESAND34": 1,
+   "ESAND18": 1,
+   "ESAND14": 1,
+   "ESAND16": 1,
+   "ESAND06": 1,
+   "ESAND07": 1
+  },
+  "miteco-agua-zonprot-potables-2015-l.nom_schtema": {
+   "euProtectedAreaCode": 975
+  },
+  "miteco-cc-mc-inst-com-der-emision.localidad": {
+   "ZARAGOZA": 1,
+   "VOTO": 1,
+   "TRAPAGARAN": 1,
+   "SEVARES": 1,
+   "ESPINARDO": 1,
+   "ZIERBENA": 1,
+   "BILBAO": 1,
+   "BADAJOZ": 1,
+   "MIRALCAMP": 1
+  },
+  "miteco-cc-mc-inst-com-der-emision.direccion": {
+   "ALBIXOI": 1
+  },
+  "miteco-cc-mc-inst-com-der-emision.id_instalacion": {
+   "NA": 24
+  },
+  "miteco-costas-dpmt-terrenos-incluidos.estado": {
+   "A": 184,
+   "T": 2
+  },
+  "miteco-costas-estaciones-seguimiento.proposito": {
+   "BWD": 350,
+   "ECO": 187,
+   "OPE": 99,
+   "CONT": 88,
+   "SUR": 9,
+   "TRE": 5,
+   "CLIMA": 2,
+   "RIV": 1,
+   "DWD": 1,
+   "UWW": 1
+  },
+  "miteco-costas-estaciones-seguimiento.dm": {
+   "LEBA": 953,
+   "NOR": 307,
+   "ESAL": 142,
+   "SUD": 62,
+   "CAN": 11
+  },
+  "miteco-costas-estaciones-seguimiento.autoridad": {
+   "GENCAT_ACA": 521,
+   "MINECO_IEO": 88,
+   "CSIC_IMEDEA": 6,
+   "SOCIB": 4,
+   "CSIC_ICMAN": 3,
+   "CSIC_CEAB": 2,
+   "CSIC_IIM": 2,
+   "MAPAMA_DGRPA": 1
+  },
+  "miteco-costas-poem-alto-pot-act-por-zapap.tipo": {
+   "ZAPAP_A": 37,
+   "ZAPAP_B": 16
+  },
+  "miteco-costas-poem-alto-pot-act-por-zapap.dm": {
+   "LEBA": 24,
+   "ESAL": 12,
+   "NOR": 9,
+   "SUD": 6,
+   "CAN": 2
+  },
+  "miteco-costas-poem-alto-pot-aridos-zapea.tipo": {
+   "ZAPEA": 374
+  },
+  "miteco-costas-poem-alto-pot-aridos-zapea.dm": {
+   "LEBA": 156,
+   "ESAL": 132,
+   "NOR": 66,
+   "SUD": 13,
+   "CAN": 7
+  },
+  "miteco-costas-poem-uso-prio-aridos-zupea.tipo": {
+   "ZUPEA": 38
+  },
+  "miteco-costas-poem-uso-prio-aridos-zupea.dm": {
+   "LEBA": 12,
+   "SUD": 10,
+   "ESAL": 10,
+   "NOR": 6
+  },
+  "miteco-costas-poem-uso-prio-pat-cul-zuppc.tipo": {
+   "ZUPPC": 34
+  },
+  "miteco-costas-poem-uso-prio-pat-cul-zuppc.subtipo": {
+   "A": 29,
+   "B": 5
+  },
+  "miteco-costas-poem-uso-prio-pat-cul-zuppc.dm": {
+   "ESAL": 15,
+   "SUD": 14,
+   "NOR": 5
+  },
+  "miteco-costas-transectos-de-seguimiento.proposito": {
+   "BM": 52,
+   "ECO": 29
+  },
+  "miteco-costas-transectos-de-seguimiento.dh": {
+   "ES060": 33,
+   "ES014": 10,
+   "ES080": 7,
+   "ES017": 4,
+   "ES018": 4,
+   "ES063": 4,
+   "ES070": 4,
+   "ES100": 4,
+   "ES110": 4,
+   "ES050": 2,
+   "ES091": 2,
+   "ES123": 2,
+   "ES124": 1
+  },
+  "miteco-costas-transectos-de-seguimiento.autoridad": {
+   "MAPAMA_DGSCM": 52
+  },
+  "miteco-costas-zim-area-imp-medamb-q100.cod_ma_dma": {
+   "ES014MSPF14": 5,
+   "ES014MSPF11": 4,
+   "ES014MSPF10": 2,
+   "ES014MSPF19C": 2,
+   "ES014MSPF3": 1,
+   "ES014MSPF15B": 1,
+   "ES014MSPF18": 1,
+   "ES014NC045": 1,
+   "ES160MSPF417050004": 1,
+   "ES150MSPF404900001": 1,
+   "ES150MSPF404900002": 1
+  },
+  "miteco-costas-zim-area-imp-medamb-q100.afe_ma_dma": {
+   "LEVE": 1
+  },
+  "miteco-costas-zim-ptos-esp-import-q100.clasi_afec": {
+   "LEVE": 261,
+   "GRAVE": 80
+  },
+  "miteco-costas-zim-ptos-esp-import-q100.tipo_afecc": {
+   "EDAR": 27,
+   "IPPC": 22
+  },
+  "miteco-costas-zim-ptos-esp-import-q100.nombr_inst": {
+   "ASTANDER": 1,
+   "VAQUERIZAS": 1,
+   "LONJA": 1
+  },
+  "miteco-costas-zim-ptos-esp-import-q100.nom_elto": {
+   "EDAR": 2,
+   "BP": 1,
+   "VAQUERIZAS": 1,
+   "TORRECILLA": 1,
+   "GALLINERAS": 1,
+   "LAVACULOS": 1,
+   "LONJA": 1,
+   "EVORA": 1
+  },
+  "miteco-costas-zim-ptos-esp-import-q100.cod_edar": {
+   "ES18520010000000E": 1,
+   "ES1110280003010E": 1,
+   "ES1110150006010E": 1,
+   "ES1110150004010E": 1,
+   "ES1110120001010E": 1,
+   "ES1110070001010E": 1,
+   "ES1210050005010E": 1,
+   "ES1110370001010E": 1,
+   "ES1410790005020E": 1
+  },
+  "miteco-ea-ca-red-seguimiento-cont-atm.monitoring": {
+   "WFD": 25,
+   "EMEP": 6
+  },
+  "miteco-ea-ca-red-seguimiento-cont-atm.site_name": {
+   "NIEMBRO": 1,
+   "NOIA": 1
+  },
+  "miteco-ea-ei-gp-combustion.combustionplantcategory": {
+   "NA": 110
+  },
+  "miteco-ea-ei-gp-combustion.withinrefinery": {
+   "FALSE": 530,
+   "NA": 132,
+   "TRUE": 96
+  },
+  "miteco-ea-ei-gp-combustion.totalratedthermalinput": {
+   "NA": 106
+  },
+  "miteco-ea-ei-gp-combustion.dateofstartofoperation": {
+   "NA": 4
+  },
+  "miteco-ea-ei-gp-combustion.exceptionlcp_art42y43_rd815": {
+   "FALSE": 656,
+   "TRUE": 102
+  },
+  "miteco-ea-ei-gp-combustion.derogations": {
+   "NA": 574
+  },
+  "miteco-ea-ei-gp-combustion.remarks": {
+   "NA": 590
+  },
+  "miteco-ea-ei-gp-combustion.numberofoperatinghours": {
+   "NA": 203
+  },
+  "miteco-ea-ei-gp-combustion.proportionofusefulheatproductio": {
+   "NA": 758
+  },
+  "miteco-ea-ei-gp-combustion.desulphurisationrate_annualaver": {
+   "NA": 739
+  },
+  "miteco-ea-ei-gp-combustion.sulphurcontent_annualaverage": {
+   "NA": 739
+  },
+  "miteco-ea-ei-gp-combustion.status": {
+   "decommissioned": 56,
+   "notRegulated": 16
+  },
+  "miteco-ea-ei-gp-combustion.nameoffeature": {
+   "UFICSA": 2,
+   "ENERCRISA": 2
+  },
+  "miteco-ea-ei-incineracion.nameoffeature": {
+   "ZABALGARBI": 1,
+   "ECONOVA": 1
+  },
+  "miteco-ea-ei-incineracion.planttype": {
+   "WI": 36
+  },
+  "miteco-ea-ei-incineracion.dateofstartofoperation": {
+   "NA": 68
+  },
+  "miteco-ea-ei-incineracion.specificconditions": {
+   "NA": 67
+  },
+  "miteco-ea-ei-incineracion.conditionsinformation": {
+   "NA": 68
+  },
+  "miteco-ea-ei-incineracion.specificconditionspermiturl": {
+   "NA": 68
+  },
+  "miteco-ea-ei-incineracion.remarks": {
+   "NA": 64
+  },
+  "miteco-ea-ei-incineracion.untreatedmunicipalwaste": {
+   "NA": 59,
+   "FALSE": 9
+  },
+  "miteco-ea-ei-incineracion.heatreleasehazardouswaste": {
+   "NA": 58,
+   "FALSE": 10
+  },
+  "miteco-ea-ei-incineracion.publicdisclosureurl": {
+   "NA": 63
+  },
+  "miteco-ea-ei-incineracion.totalnominalcapacityanywastetyp": {
+   "NA": 20
+  },
+  "miteco-ea-ei-incineracion.permittedcapacityhazardous": {
+   "NA": 20
+  },
+  "miteco-ea-ei-incineracion.permittedcapacitynonhazardous": {
+   "NA": 25
+  },
+  "miteco-ea-ei-incineracion.status": {
+   "decommissioned": 2,
+   "notRegulated": 1
+  },
+  "miteco-ea-mer-aeropuerto-ld.tipo_ume": {
+   "AEROPUERTO": 72
+  },
+  "miteco-ea-mer-aeropuerto-ld.sourceiden": {
+   "A_GCRR": 9,
+   "A_GCTS": 9,
+   "A_LEMG": 9,
+   "A_LEPA": 9,
+   "A_GCLP": 6,
+   "A_LEBL": 5,
+   "A_LEMD": 5,
+   "A_GCXO": 5,
+   "A_LEAL": 5,
+   "A_LEIB": 5,
+   "A_LEVC": 5
+  },
+  "miteco-ea-mer-aeropuerto-lden.tipo_ume": {
+   "AEROPUERTO": 89
+  },
+  "miteco-ea-mer-aeropuerto-lden.sourceiden": {
+   "A_LEMG": 15,
+   "A_GCLP": 10,
+   "A_LEPA": 9,
+   "A_GCRR": 6,
+   "A_GCXO": 6,
+   "A_LEAL": 6,
+   "A_LEIB": 6,
+   "A_LEVC": 6,
+   "A_LEBL": 5,
+   "A_LEMD": 5,
+   "A_GCTS": 5,
+   "A_LEZL": 5,
+   "A_LEBB": 5
+  },
+  "miteco-ea-mer-aeropuerto-le.tipo_ume": {
+   "AEROPUERTO": 66
+  },
+  "miteco-ea-mer-aeropuerto-le.sourceiden": {
+   "A_GCLP": 11,
+   "A_LEPA": 9,
+   "A_GCTS": 6,
+   "A_GCRR": 5,
+   "A_GCXO": 5,
+   "A_LEAL": 5,
+   "A_LEIB": 5,
+   "A_LEMG": 5,
+   "A_LEVC": 5,
+   "A_LEMD": 5,
+   "A_LEBL": 5
+  },
+  "miteco-ea-mer-aeropuerto-ln.tipo_ume": {
+   "AEROPUERTO": 87
+  },
+  "miteco-ea-mer-aeropuerto-ln.sourceiden": {
+   "A_GCRR": 17,
+   "A_LEPA": 13,
+   "A_GCLP": 11,
+   "A_LEMG": 6,
+   "A_GCTS": 5,
+   "A_LEAL": 5,
+   "A_LEIB": 5,
+   "A_LEVC": 5,
+   "A_LEMD": 5,
+   "A_LEBL": 5,
+   "A_LEZL": 5,
+   "A_LEBB": 5
+  },
+  "miteco-ea-mer-ferrocarril-ld.tipo_ume": {
+   "FERROCARRIL": 91
+  },
+  "miteco-ea-mer-ferrocarril-lden.tipo_ume": {
+   "FERROCARRIL": 978
+  },
+  "miteco-ea-mer-ferrocarril-le.tipo_ume": {
+   "FERROCARRIL": 88
+  },
+  "miteco-ea-mer-ferrocarril-ln.tipo_ume": {
+   "FERROCARRIL": 628
+  },
+  "miteco-ea-re-inst-gst-industrias-extr.cod_region": {
+   "ES61": 243,
+   "ES11": 237,
+   "ES24": 181,
+   "ES43": 178,
+   "ES41": 118,
+   "ES21": 71,
+   "ES62": 57,
+   "ES30": 52,
+   "ES51": 49,
+   "ES22": 26,
+   "ES13": 19,
+   "ES12": 17,
+   "ES42": 12,
+   "ES52": 1
+  },
+  "miteco-ea-re-inst-gst-industrias-extr.otras_autorizaciones1": {
+   "AAU": 2
+  },
+  "miteco-ea-re-inst-gst-industrias-extr.material_extraido": {
+   "CALIZA": 1
+  },
+  "miteco-ea-re-inst-gst-industrias-extr.nom_operador": {
+   "IROSA": 8,
+   "ECESA": 4,
+   "MYTA": 3,
+   "HUNOSA": 3,
+   "HORMAVASA": 2,
+   "INTRASA": 1,
+   "PROMINDSA": 1,
+   "PROMSA": 1,
+   "CUMESA": 1
+  },
+  "miteco-ea-re-inst-gst-industrias-extr.tipo_inst_residuos": {
+   "ESCOMBRERA": 2,
+   "BALSA": 2
+  },
+  "miteco-ea-re-poblacion-aislada.origen_alt": {
+   "MDT5": 998
+  },
+  "miteco-ea-re-vertedero.tipo_coor": {
+   "R": 251,
+   "C": 8
+  },
+  "miteco-ea-re-vertedero.ccaa": {
+   "MURCIA": 20,
+   "GALICIA": 16,
+   "ASTURIAS": 14,
+   "CANARIAS": 9,
+   "EXTREMADURA": 8,
+   "MADRID": 8,
+   "NAVARRA": 6,
+   "CANTABRIA": 2
+  },
+  "miteco-ea-re-vertedero.direccion": {
+   "DAIMIEL": 1
+  },
+  "miteco-ea-ume-aglomeracion.codig_icao": {
+   "LECO": 1,
+   "LEPP": 1,
+   "LEMG": 1,
+   "LEVT": 1
+  },
+  "miteco-ea-ume-carretera.tipo_ume": {
+   "CARRETERA": 614
+  },
+  "miteco-ea-ume-carretera.organismo_": {
+   "MURCIA": 26,
+   "GRANADA": 7
+  },
+  "miteco-ea-ume-ferrocarril.tipo_ume": {
+   "FERROCARRIL": 30
+  },
+  "miteco-ea-ume-ferrocarril.organismo_": {
+   "AOPJA": 8,
+   "ETS": 6
+  },
+  "miteco-ea-ume-ferrocarril.name": {
+   "METROBILBAO": 3,
+   "ML2": 1,
+   "ML3": 1
+  },
   "nap_lineas_metro-madrid.linea": {
    "R": 2
+  },
+  "sismos.region": {
+   "FRANCE": 2
   },
   "trafico_estaciones.tipo": {
    "CHIO": 1
@@ -138,5 +1174,5 @@
    "VL": 1
   }
  },
- "texto": "60 campos enumerados · 99.8% de los valores con etiqueta · 22 campos con códigos sin traducir"
+ "texto": "279 campos enumerados · 57.7% de los valores con etiqueta · 224 campos con códigos sin traducir"
 }

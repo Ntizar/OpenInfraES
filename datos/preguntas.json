@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-01",
+ "generado": "2026-12-07",
  "regla": "Solo entran las frases que el visor resuelve sin modelo, comprobadas una a una con chat_openinfra.intencion_local(). Si una deja de resolverse, datos/preguntas.json no se regenera: un ejemplo que no funciona es peor que no tener ejemplo.",
  "verificadas": 29,
  "grupos": [

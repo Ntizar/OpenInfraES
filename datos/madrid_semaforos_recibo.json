@@ -9,13 +9,9 @@
  "url_terminos": "https://sigma.madrid.es/",
  "crs": "EPSG:4326 (pedido con outSR)",
  "features": 2301,
- "descargado": "2026-12-04T23:43:36Z",
+ "descargado": "2026-12-07T04:43:00Z",
  "metodo": "query ArcGIS REST paginada con resultOffset (el servicio corta en 2000); coordenadas a 5 decimales",
  "ambito": "Madrid",
  "nota": "El campo TIPO_ELEM viene a 'other' en todos los objetos: se descarta antes que publicar un tipo inventado. La capa dice dónde hay semáforo, no de qué clase.",
- "fichero": "madrid_semaforos.geojson",
- "sha256": "074995db955292bbb8495b8399d85276641bbc630ee89c7cb011ccc36dfc47af",
- "bytes": 389567,
- "huella_de": "madrid_semaforos.geojson",
- "sellado": "2026-12-04T23:44:09+00:00"
+ "fichero": "madrid_semaforos.geojson"
 }

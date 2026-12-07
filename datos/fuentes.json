@@ -563,7 +563,7 @@
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes",
-   "bytes": 49808
+   "bytes": 45330
   },
   "ine-ccaa": {
    "capa": "ine-ccaa",
@@ -579,7 +579,7 @@
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes",
-   "bytes": 33677
+   "bytes": 30694
   },
   "ine-densidad": {
    "capa": "ine-densidad",
@@ -595,7 +595,7 @@
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Elaborado desde tablas del INE",
-   "bytes": 49808
+   "bytes": 45330
   },
   "ine-paro": {
    "capa": "ine-paro",
@@ -611,7 +611,7 @@
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes",
-   "bytes": 33677
+   "bytes": 30694
   },
   "ine-pib": {
    "capa": "ine-pib",
@@ -627,7 +627,7 @@
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "Contabilidad Regional del INE cruzada con NUTS de Eurostat",
-   "bytes": 33677
+   "bytes": 30694
   },
   "ine-ipv": {
    "capa": "ine-ipv",
@@ -643,7 +643,7 @@
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "IPV del INE cruzado con NUTS de Eurostat",
-   "bytes": 33677
+   "bytes": 30694
   },
   "ine-ipc": {
    "capa": "ine-ipc",
@@ -659,7 +659,7 @@
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "IPC del INE (índice → tasa anual) cruzado con NUTS de Eurostat",
-   "bytes": 33677
+   "bytes": 30694
   },
   "l400": {
    "capa": "l400",
@@ -675,7 +675,7 @@
    "origen": "osm",
    "origen_txt": "OSM",
    "origen_detalle": "OpenStreetMap (Overpass API)",
-   "bytes": 1375546
+   "bytes": 1375595
   },
   "l220": {
    "capa": "l220",
@@ -691,7 +691,7 @@
    "origen": "osm",
    "origen_txt": "OSM",
    "origen_detalle": "OpenStreetMap (Overpass API)",
-   "bytes": 1375546
+   "bytes": 1375595
   },
   "gasoductos": {
    "capa": "gasoductos",
@@ -707,7 +707,7 @@
    "origen": "osm",
    "origen_txt": "OSM",
    "origen_detalle": "OpenStreetMap (Overpass API)",
-   "bytes": 305771
+   "bytes": 305912
   },
   "hidro": {
    "capa": "hidro",
@@ -958,7 +958,7 @@
    "origen": "osm",
    "origen_txt": "OSM",
    "origen_detalle": "Trazado propio sobre OpenStreetMap",
-   "bytes": 5673
+   "bytes": 5653
   },
   "canales": {
    "capa": "canales",
@@ -989,7 +989,7 @@
    "origen": "osm",
    "origen_txt": "OSM",
    "origen_detalle": "OpenStreetMap (Overpass API)",
-   "bytes": 1111499
+   "bytes": 952947
   },
   "carburantes": {
    "capa": "carburantes",
@@ -1005,7 +1005,7 @@
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 4833477
+   "bytes": 4473051
   },
   "demarcaciones": {
    "capa": "demarcaciones",
@@ -1031,13 +1031,13 @@
    "licencia": "abierta con atribución",
    "actualizado": "2026-11-30",
    "descargado": "2026-12-07",
-   "features": 80,
+   "features": 83,
    "url": "https://www.seismicportal.eu/fdsnws/event/1/query",
    "metodo": "FDSN query con bbox de Espana",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 26252
+   "bytes": 25196
   },
   "paradas-autobus": {
    "capa": "paradas-autobus",
@@ -1054,7 +1054,7 @@
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "Fichero descargado del organismo",
-   "bytes": 46494666
+   "bytes": 42614837
   },
   "estaciones-autobus": {
    "capa": "estaciones-autobus",
@@ -1071,7 +1071,7 @@
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "Fichero descargado del organismo",
-   "bytes": 39961
+   "bytes": 36792
   },
   "humedales": {
    "capa": "humedales",
@@ -1088,7 +1088,7 @@
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 6846204
+   "bytes": 5715474
   },
   "incendios-activos": {
    "capa": "incendios-activos",
@@ -1096,7 +1096,7 @@
    "fuente": "NASA FIRMS",
    "editor": "NASA LANCE / EOSDIS",
    "licencia": "Datos abiertos NASA (FIRMS/LANCE) · atribución «NASA FIRMS»",
-   "actualizado": "2026-12-07T03:42:48Z",
+   "actualizado": "2026-12-07T04:42:48Z",
    "descargado": "2026-12-07",
    "features": 33,
    "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/",
@@ -1105,7 +1105,7 @@
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes",
-   "bytes": 9360
+   "bytes": 8467
   },
   "calidad-aire-vivo": {
    "capa": "calidad-aire-vivo",
@@ -1113,7 +1113,7 @@
    "fuente": "MITECO",
    "editor": "MITECO · Índice Nacional de Calidad del Aire",
    "licencia": "Reutilización libre con atribución (© MITECO)",
-   "actualizado": "2026-12-07T02:00:00",
+   "actualizado": "2026-12-07T03:00:00",
    "descargado": "2026-12-07",
    "features": 526,
    "url": "https://ica.miteco.es/datos/ica-ultima-hora.csv",
@@ -1122,7 +1122,7 @@
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "Fichero descargado del organismo",
-   "bytes": 166830
+   "bytes": 152659
   },
   "peajes": {
    "capa": "peajes",
@@ -1139,7 +1139,7 @@
    "origen": "osm",
    "origen_txt": "OSM",
    "origen_detalle": "OpenStreetMap (Overpass API)",
-   "bytes": 1970285
+   "bytes": 1796883
   },
   "peajes-cabinas": {
    "capa": "peajes-cabinas",
@@ -1156,7 +1156,7 @@
    "origen": "osm",
    "origen_txt": "OSM",
    "origen_detalle": "OpenStreetMap (Overpass API)",
-   "bytes": 48440
+   "bytes": 43916
   },
   "aeropuertos": {
    "capa": "aeropuertos",
@@ -1508,7 +1508,7 @@
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 12618
+   "bytes": 11433
   },
   "euskadi-camaras": {
    "capa": "euskadi-camaras",
@@ -1524,7 +1524,7 @@
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 42627
+   "bytes": 39169
   },
   "dgt-paneles": {
    "capa": "dgt-paneles",
@@ -1540,7 +1540,7 @@
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 273112
+   "bytes": 249987
   },
   "dgt-incidencias": {
    "capa": "dgt-incidencias",
@@ -1556,7 +1556,7 @@
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 240774
+   "bytes": 221490
   },
   "dgt-electrolineras": {
    "capa": "dgt-electrolineras",
@@ -1580,15 +1580,15 @@
    "fuente": "Operadores (Renfe)",
    "editor": "GTFS-Realtime",
    "licencia": "condiciones del editor",
-   "actualizado": "2026-12-07T03:42:42",
-   "descargado": "2026-12-07T03:42:49",
-   "features": 59,
+   "actualizado": "2026-12-07T04:42:42",
+   "descargado": "2026-12-07T04:42:50",
+   "features": 237,
    "url": "https://gtfsrt.renfe.com/vehicle_positions.pb",
    "metodo": "protobuf GTFS-RT, refresco continuo",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 16857
+   "bytes": 61311
   },
   "aemet-zonas": {
    "capa": "aemet-zonas",
@@ -1604,7 +1604,7 @@
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "Fichero descargado del organismo",
-   "bytes": 45663
+   "bytes": 23809
   },
   "municipios": {
    "capa": "municipios",
@@ -1628,15 +1628,15 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-07T05:15",
-   "descargado": "2026-12-07T04:20:18Z",
+   "actualizado": "2026-12-07T05:30",
+   "descargado": "2026-12-07T04:42:50Z",
    "features": 52,
    "url": "https://open-meteo.com/",
    "metodo": "modelo ICON/GFS por provincia sobre el shape de nuts3_es.geojson (consulta en el centroide, pintado en el poligono), paso 15 min",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Interpolación IDW sobre Open-Meteo",
-   "bytes": 48882
+   "bytes": 48887
   },
   "clima-viento": {
    "capa": "clima-viento",
@@ -1644,15 +1644,15 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-07T05:15",
-   "descargado": "2026-12-07T04:20:18Z",
+   "actualizado": "2026-12-07T05:30",
+   "descargado": "2026-12-07T04:42:50Z",
    "features": 52,
    "url": "https://open-meteo.com/",
    "metodo": "interpolacion IDW vectorial sobre rejilla propia, barbas de 2 vertices; rejilla aparte para Canarias",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes",
-   "bytes": 54133
+   "bytes": 54146
   },
   "alojamiento-ign": {
    "capa": "alojamiento-ign",
@@ -1983,8 +1983,8 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-07T05:15",
-   "descargado": "2026-12-07T04:20:18Z",
+   "actualizado": "2026-12-07T05:30",
+   "descargado": "2026-12-07T04:42:50Z",
    "features": 52,
    "fecha_dato": null,
    "url": "https://open-meteo.com/",
@@ -1999,8 +1999,8 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-07T05:15",
-   "descargado": "2026-12-07T04:20:18Z",
+   "actualizado": "2026-12-07T05:30",
+   "descargado": "2026-12-07T04:42:50Z",
    "features": 52,
    "fecha_dato": null,
    "url": "https://open-meteo.com/",
@@ -2100,8 +2100,8 @@
    "fuente": "Ayuntamiento de Madrid · sigma.madrid.es",
    "editor": "Ayuntamiento de Madrid · Servicio de Información Geográfica (sigma)",
    "licencia": "Reutilización Ley 37/2007 con atribución",
-   "actualizado": "2026-12-04T23:43:36Z",
-   "descargado": "2026-12-04T23:43:36Z",
+   "actualizado": "2026-12-07T04:43:00Z",
+   "descargado": "2026-12-07T04:43:00Z",
    "features": 2301,
    "fecha_dato": null,
    "url": "https://sigma.madrid.es/hosted/rest/services/MOVILIDAD/SEMAFOROS/MapServer/4/query",
@@ -4634,18 +4634,18 @@
    "tolerancia": 0.0008,
    "features": 4929,
    "vertices_antes": 94045,
-   "vertices_despues": 19452,
+   "vertices_despues": 19455,
    "ahorro_pct": 79.3,
-   "kb": 1549
+   "kb": 1473
   },
   "gasoductos.geojson": {
    "id": "gasoductos.geojson",
    "tolerancia": 0.0008,
    "features": 678,
    "vertices_antes": 36399,
-   "vertices_despues": 9310,
+   "vertices_despues": 9317,
    "ahorro_pct": 74.4,
-   "kb": 364
+   "kb": 328
   },
   "residuos-radiactivos.geojson": {
    "id": "oficial/residuos-radiactivos.geojson",
@@ -4706,9 +4706,9 @@
    "tolerancia": 0.0008,
    "features": 2829,
    "vertices_antes": 26767,
-   "vertices_despues": 7300,
+   "vertices_despues": 7306,
    "ahorro_pct": 72.7,
-   "kb": 750
+   "kb": 721
   },
   "edar.geojson": {
    "id": "edar.geojson",
@@ -4717,7 +4717,7 @@
    "vertices_antes": 3040,
    "vertices_despues": 3040,
    "ahorro_pct": 0.0,
-   "kb": 629
+   "kb": 618
   },
   "etap.geojson": {
    "id": "etap.geojson",
@@ -4726,7 +4726,7 @@
    "vertices_antes": 1552,
    "vertices_despues": 1552,
    "ahorro_pct": 0.0,
-   "kb": 317
+   "kb": 311
   },
   "rios.geojson": {
    "id": "rios.geojson",
@@ -4742,9 +4742,9 @@
    "tolerancia": 0.0006,
    "features": 3,
    "vertices_antes": 863,
-   "vertices_despues": 217,
-   "ahorro_pct": 74.9,
-   "kb": 7
+   "vertices_despues": 216,
+   "ahorro_pct": 75.0,
+   "kb": 6
   }
  },
  "total_capas": 278
