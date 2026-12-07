@@ -4,9 +4,9 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 1223,
+ "features": 1233,
  "paneles_localizados": 2541,
- "descargado": "2026-12-07T03:21:03",
+ "descargado": "2026-12-07T04:20:14",
  "mensajes_top": [
   {
    "texto": "LAS MANOS EN EL VOLANTE · EVITA DISTRACCION",
@@ -17,16 +17,16 @@
    "paneles": 106
   },
   {
+   "texto": "BALIZA V16 POR TU SEGURIDAD",
+   "paneles": 102
+  },
+  {
    "texto": "TU UNICA TAREA ES CONDUCIR",
    "paneles": 94
   },
   {
-   "texto": "BALIZA V16 POR TU SEGURIDAD",
-   "paneles": 92
-  },
-  {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
-   "paneles": 88
+   "paneles": 89
   },
   {
    "texto": "CINTURON PASAJEROS POR FAVOR · CINTO PASAXEIROS POR FAVOR",
@@ -49,8 +49,8 @@
    "paneles": 45
   }
  ],
- "sha256": "6bb26f5bdc3e514f6a2c67187f64ce74087231fcdc81fb49b84795cb771311d9",
- "bytes": 270947,
+ "sha256": "c0a097d0bc17143bbbf4a5a9150c6c2d758de94ce9ef8cdc54bc1c299807f0bc",
+ "bytes": 273112,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-07T03:21:17+00:00"
+ "sellado": "2026-12-07T04:20:26+00:00"
 }
