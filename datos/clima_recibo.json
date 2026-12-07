@@ -3,19 +3,19 @@
  "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
  "url": "https://open-meteo.com/",
  "licencia": "CC BY 4.0",
- "descargado": "2026-12-07T02:22:28Z",
- "actualizado": "2026-12-07T03:15",
+ "descargado": "2026-12-07T02:42:49Z",
+ "actualizado": "2026-12-07T03:30",
  "features": 52,
  "barbas": 242,
  "provincias": 52,
  "temperatura_media": 5.5,
  "mas_caliente": {
   "provincia": "Las Palmas",
-  "temperatura": 16.1
+  "temperatura": 16.2
  },
  "mas_frio": {
-  "provincia": "Segovia",
-  "temperatura": -0.0
+  "provincia": "Burgos",
+  "temperatura": -0.5
  },
  "nota": "Modelo interpolado, no estación oficial. Los avisos oficiales son la capa aemet-zonas.",
  "metodo": "una llamada por lotes a /v1/forecast (current) y rejilla IDW vectorial propia"
