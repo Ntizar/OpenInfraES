@@ -3,19 +3,19 @@
  "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
  "url": "https://open-meteo.com/",
  "licencia": "CC BY 4.0",
- "descargado": "2026-12-07T22:42:49Z",
- "actualizado": "2026-12-07T23:30",
+ "descargado": "2026-12-07T23:14:57Z",
+ "actualizado": "2026-12-08T00:00",
  "features": 52,
  "barbas": 242,
  "provincias": 52,
- "temperatura_media": 5.7,
+ "temperatura_media": 5.6,
  "mas_caliente": {
-  "provincia": "Las Palmas",
+  "provincia": "Melilla",
   "temperatura": 16.6
  },
  "mas_frio": {
   "provincia": "Teruel",
-  "temperatura": -1.8
+  "temperatura": -2.5
  },
  "nota": "Modelo interpolado, no estación oficial. Los avisos oficiales son la capa aemet-zonas.",
  "metodo": "una llamada por lotes a /v1/forecast (current) y rejilla IDW vectorial propia"

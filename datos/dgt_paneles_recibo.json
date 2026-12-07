@@ -4,29 +4,29 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 1278,
+ "features": 1320,
  "paneles_localizados": 2541,
- "descargado": "2026-12-07T22:15:55",
+ "descargado": "2026-12-07T23:14:52",
  "mensajes_top": [
   {
+   "texto": "MAQUINAS EN TRATAMIENTO INVERNAL",
+   "paneles": 172
+  },
+  {
    "texto": "LAS MANOS EN EL VOLANTE · EVITA DISTRACCION",
-   "paneles": 164
+   "paneles": 143
   },
   {
    "texto": "SI BEBES NO CONDUZCAS",
-   "paneles": 110
-  },
-  {
-   "texto": "BALIZA V16 POR TU SEGURIDAD",
-   "paneles": 102
+   "paneles": 105
   },
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
-   "paneles": 91
+   "paneles": 90
   },
   {
-   "texto": "MAQUINAS EN TRATAMIENTO INVERNAL",
-   "paneles": 78
+   "texto": "BALIZA V16 POR TU SEGURIDAD",
+   "paneles": 87
   },
   {
    "texto": "TU UNICA TAREA ES CONDUCIR",
@@ -38,19 +38,19 @@
   },
   {
    "texto": "CINTURON PASAJEROS POR FAVOR",
-   "paneles": 54
+   "paneles": 52
   },
   {
    "texto": "SI BEBES NO CONDUZCAS · SE BEBES NON CONDUZAS",
-   "paneles": 51
+   "paneles": 49
   },
   {
    "texto": "MAS RIESGO EN CARRETERA SECUNDARIA",
-   "paneles": 50
+   "paneles": 48
   }
  ],
- "sha256": "bf4b0923e8a13cfe31cf16d57f3f3985db84c0337ebeb842c8be15a243773b37",
- "bytes": 282230,
+ "sha256": "7ee52b5f0f597d2935045554b8dc799b1e16ddb7c213e2755903a773d074754a",
+ "bytes": 291109,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-07T22:16:04+00:00"
+ "sellado": "2026-12-07T23:15:04+00:00"
 }
