@@ -766,7 +766,13 @@ def main():
     INTERMEDIOS = {"depuradoras_ign", "edar", "irewater_hib_edar",
                    # su ficha se declara aparte como `edar` (bloque de abajo): si se listara
                    # además como `edar-unificado`, el catálogo tendría dos fichas del mismo dato
-                   "edar_unificado"}
+                   "edar_unificado",
+                   # fusionados en otra capa (2026-12-07): misma geometría, mismo dato, distinto atributo
+                   "miteco-agua-canales",          # -> canales-miteco (mismos 792 canales)
+                   "miteco-agua-estado-quim-masas-aguaspf-2021-a",  # -> ...estado-eco-... (eco+quim)
+                   "miteco-agua-estado-quim-masas-aguasub-2021",    # -> ...estado-cuant-... (cuant+quim)
+                   "miteco-agua-estado-masas-aguasub-2027-global",  # -> ...estado-masas-aguasub-2027
+                   "miteco-agua-estado-masas-aguasub-2027-qui"}     # -> ...estado-masas-aguasub-2027
     # El nombre del fichero no siempre da el id de la capa (`vias_verdes_ign` -> `vias-verdes`).
     # Se declara aquí y no se adivina: si no, la capa sale como «SIN DECLARAR» en Salud.
     ALIAS_FICHERO = {"vias_verdes_ign": "vias-verdes",

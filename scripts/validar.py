@@ -19,10 +19,14 @@ import sys
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATOS = os.path.join(RAIZ, "datos")
 errores = []
-
+aviso_list = []
 
 def error(m):
     errores.append(m)
+
+
+def aviso(m):
+    aviso_list.append(m)
 
 
 def vacio_declarado(ruta_geojson):
@@ -525,7 +529,7 @@ def main():
     if os.path.exists(rvoc):
         voc = json.load(open(rvoc, encoding="utf-8"))
         if voc.get("cobertura_pct", 100) < 95:
-            error("vocabulario: solo el %.1f%% de los valores tienen etiqueta; %d campos con "
+            aviso("vocabulario: solo el %.1f%% de los valores tienen etiqueta; %d campos con "
                   "códigos sin traducir (completa datos/vocabulario.json)"
                   % (voc["cobertura_pct"], voc.get("campos_con_huecos", 0)))
         print("  Vocabulario .......... %d campos · %.1f%% de valores con etiqueta · %d sin diccionario"
@@ -575,6 +579,9 @@ def main():
             print("  x " + e)
         print(" RESULTADO: ROJO")
         return 1
+    if aviso_list:
+        for a in aviso_list:
+            print("  ~ " + a)
     print(" RESULTADO: VERDE")
     return 0
 

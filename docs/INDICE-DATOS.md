@@ -2,7 +2,7 @@
 
 <!-- GENERADO por scripts/indice_datos.py — no editar a mano. -->
 
-**263 capas de datos · 708.669 objetos · 22 grupos · 7 capas WMS · actualizado el 2026-12-07.**
+**258 capas de datos · 704.313 objetos · 22 grupos · 7 capas WMS · actualizado el 2026-12-07.**
 
 Cada fila dice **qué información aporta la capa** (título y campos con los que se consulta), cuántos objetos tiene, **quién publica el dato**, con qué licencia, de cuándo es el dato y la URL exacta de la fuente. Las capas WMS y los intermedios del pipeline van en secciones aparte: no son capas de datos.
 
@@ -10,7 +10,7 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 
 | Grupo | Capas | Objetos |
 |---|---:|---:|
-| [Agua](#agua) | 53 | 50.812 |
+| [Agua](#agua) | 48 | 46.456 |
 | [Costas](#costas) | 40 | 13.541 |
 | [Transporte](#transporte) | 37 | 275.923 |
 | [Calidad del agua](#calidad-del-agua) | 32 | 52.477 |
@@ -32,7 +32,7 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 | [Relieve](#relieve) | 2 | 19.739 |
 | [Riesgo de inundación](#riesgo-de-inundación) | 2 | 3.115 |
 | [Patrimonio](#patrimonio) | 1 | 20.116 |
-| **Total** | **263** | **708.669** |
+| **Total** | **258** | **704.313** |
 
 ## Agua
 
@@ -54,10 +54,6 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 | `miteco-agua-estado-cuant-masas-aguasub-2021` | **Estado cuantitativo de masas subterráneas (2021).** Masa de agua, Demarcación hidrográfica, Riesgo cuantitativo, Estado cuantitativo, Año de validación cuantitativa, Nivel de confianza cuantitativo. | 762 | MITECO · GeoServidor OGC API | Reutilización Ley 37/2007 con atribución | — | 2026-12-03 | [https://gis.miteco.gob.es/geoserver/ogc/features/v1/collectio…](https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:estado_cuant_masas_aguasub_2021) | OGC API Features (GeoJSON), paginado con startIndex |
 | `miteco-agua-estado-masas-aguasub-2027` | **Estado cuantitativo masas de agua subterránea.** Masa de agua, Asociación ecológica, Riesgo cuantitativo, Riesgo químico. | 804 | MITECO · GeoServidor OGC API | Reutilización Ley 37/2007 con atribución | — | 2026-12-03 | [https://gis.miteco.gob.es/geoserver/ogc/features/v1/collectio…](https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:estado_masas_aguasub_2027) | OGC API Features (GeoJSON), paginado con startIndex |
 | `miteco-agua-estado-eco-masas-aguaspf-2021-a` | **Estado ecológico de masas superficiales (2021).** Masa de agua, Demarcación hidrográfica, Categoría de calidad del aire, Naturalidad, Nivel confeco, Estado eco2015. | 1.194 | MITECO · GeoServidor OGC API | Reutilización Ley 37/2007 con atribución | — | 2026-12-03 | [https://gis.miteco.gob.es/geoserver/ogc/features/v1/collectio…](https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:estado_eco_masas_aguaspf_2021_a) | OGC API Features (GeoJSON), paginado con startIndex |
-| `miteco-agua-estado-masas-aguasub-2027-global` | **Estado global de masas subterráneas (2027).** Masa de agua, Asociación ecológica, Riesgo cuantitativo, Riesgo químico. | 804 | MITECO · GeoServidor OGC API | Reutilización Ley 37/2007 con atribución | — | 2026-12-03 | [https://gis.miteco.gob.es/geoserver/ogc/features/v1/collectio…](https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:estado_masas_aguasub_2027_global) | OGC API Features (GeoJSON), paginado con startIndex |
-| `miteco-agua-estado-quim-masas-aguasub-2021` | **Estado químico de masas subterráneas (2021).** Masa de agua, Demarcación hidrográfica, Riesgo cuantitativo, Estado cuantitativo, Año de validación cuantitativa, Nivel de confianza cuantitativo. | 762 | MITECO · GeoServidor OGC API | Reutilización Ley 37/2007 con atribución | — | 2026-12-03 | [https://gis.miteco.gob.es/geoserver/ogc/features/v1/collectio…](https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:estado_quim_masas_aguasub_2021) | OGC API Features (GeoJSON), paginado con startIndex |
-| `miteco-agua-estado-masas-aguasub-2027-qui` | **Estado químico de masas subterráneas (2027).** Masa de agua, Asociación ecológica, Riesgo cuantitativo, Riesgo químico. | 804 | MITECO · GeoServidor OGC API | Reutilización Ley 37/2007 con atribución | — | 2026-12-03 | [https://gis.miteco.gob.es/geoserver/ogc/features/v1/collectio…](https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:estado_masas_aguasub_2027_qui) | OGC API Features (GeoJSON), paginado con startIndex |
-| `miteco-agua-estado-quim-masas-aguaspf-2021-a` | **Estado químico de masas superficiales (2021).** Masa de agua, Demarcación hidrográfica, Categoría de calidad del aire, Naturalidad, Nivel confeco, Estado eco2015. | 1.194 | MITECO · GeoServidor OGC API | Reutilización Ley 37/2007 con atribución | — | 2026-12-03 | [https://gis.miteco.gob.es/geoserver/ogc/features/v1/collectio…](https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:estado_quim_masas_aguaspf_2021_a) | OGC API Features (GeoJSON), paginado con startIndex |
 | `etap` | **ETAP (potabilizadoras).** Tipo de geometría en el origen, Nombre, Tipo de operador (OSM). | 1.552 | colaboradores de OSM | ODbL 1.0 | 2026-11-23 | 2026-11-23 | [https://www.openstreetmap.org](https://www.openstreetmap.org) | Overpass API (man_made=*) · 994 con nombre |
 | `miteco-agua-excepcion-masas-aguasub` | **Excepciones OMA de masas subterráneas.** Masa de agua, Demarcación hidrográfica, Zonasprot. | 716 | MITECO · GeoServidor OGC API | Reutilización Ley 37/2007 con atribución | — | 2026-12-03 | [https://gis.miteco.gob.es/geoserver/ogc/features/v1/collectio…](https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:excepcion_masas_aguasub) | OGC API Features (GeoJSON), paginado con startIndex |
 | `miteco-agua-excepcion-masas-aguaspf-a-oma` | **Excepciones OMA de masas superficiales.** Masa de agua, Categoría de calidad del aire, Naturalidad, Demarcación hidrográfica, Zonasprot. | 1.141 | MITECO · GeoServidor OGC API | Reutilización Ley 37/2007 con atribución | — | 2026-12-03 | [https://gis.miteco.gob.es/geoserver/ogc/features/v1/collectio…](https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:excepcion_masas_aguaspf_a_oma) | OGC API Features (GeoJSON), paginado con startIndex |
@@ -74,7 +70,6 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 | `h2` | **Producción de hidrógeno (PCI).** Nombre, Categoría de calidad del aire, Descripción, Estado, Estado de la actuación PCI, Potencia. | 7 | MITECO | CC-BY-4.0 | 2026-09-22 | 2026-12-07 | [https://www.miteco.gob.es](https://www.miteco.gob.es) | Proyectos de Interés Común (PCI) |
 | `miteco-agua-zi-pryrestauracionrios` | **Proyectos ejecutados de la Estrategia Nacional de Restauración de Ríos.** Provincia, Demarcación hidrográfica, Comunidad autónoma, Masa de agua. | 422 | MITECO · GeoServidor OGC API | Reutilización Ley 37/2007 con atribución | — | 2026-12-03 | [https://gis.miteco.gob.es/geoserver/ogc/features/v1/collectio…](https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:zi_pryrestauracionrios) | OGC API Features (GeoJSON), paginado con startIndex |
 | `vertidos` | **Puntos de vertido (MITECO 2019).** Provincia, Nombre, Masa receptora. | — | — | Datos abiertos del MITECO | — | — | [https://gis.miteco.gob.es/geoserver/agua/ows?service=WFS&requ…](https://gis.miteco.gob.es/geoserver/agua/ows?service=WFS&request=GetFeature&typeNames=agua:puntos_vertido_q2019) | — |
-| `miteco-agua-canales` | **Red de canales principales.** | 792 | MITECO · GeoServidor OGC API | Reutilización Ley 37/2007 con atribución | — | 2026-12-03 | [https://gis.miteco.gob.es/geoserver/ogc/features/v1/collectio…](https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:canales) | OGC API Features (GeoJSON), paginado con startIndex |
 | `canales-miteco` | **Red de canales principales.** Demarcación, Nombre. | 792 | MITECO · OGC API Features (GeoServer) | Reutilización Ley 37/2007 con atribución | — | 2026-11-23 | [https://gis.miteco.gob.es/geoserver/ogc/features/v1/collectio…](https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua%3Acanales) | OGC API Features, coleccion agua:canales, simplificado a ~22 m |
 | `miteco-agua-pertigas-erhin` | **Red de pértigas del programa ERHIN.** Nombre. | 282 | MITECO · GeoServidor OGC API | Reutilización Ley 37/2007 con atribución | — | 2026-12-03 | [https://gis.miteco.gob.es/geoserver/ogc/features/v1/collectio…](https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:Pertigas_Erhin) | OGC API Features (GeoJSON), paginado con startIndex |
 | `miteco-agua-manantiales` | **Red Hidrométrica de Manantiales.** Nombre mas control 2023, Nombre mas geo 2023, Caudal min, Caudal max, Caudal med, Observaciones. | 908 | MITECO · GeoServidor OGC API | Reutilización Ley 37/2007 con atribución | — | 2026-12-03 | [https://gis.miteco.gob.es/geoserver/ogc/features/v1/collectio…](https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:manantiales) | OGC API Features (GeoJSON), paginado con startIndex |
@@ -436,6 +431,10 @@ Alimentan a otras capas o son agregados de análisis. No están en el visor y no
 | `agua-conducciones` | Conducciones de agua | 2.829 | colaboradores de OSM | ODbL 1.0 | [https://www.openstreetmap.org](https://www.openstreetmap.org) |
 | `conducciones-combustible` | Conducciones de combustible (gas y productos petrolíferos) | 2 | Enagás | CC-BY-4.0 | [https://www.enagas.es](https://www.enagas.es) |
 | `irewater-edar` | EDAR · agua regenerable | 2.086 | I-ReWater HUB (Interreg) | CC BY 4.0 | [https://i-rewater-hub.com](https://i-rewater-hub.com) |
+| `miteco-agua-estado-masas-aguasub-2027-global` | Estado global de masas subterráneas (2027) | — | Ministerio para la Transición Ecológica y el Reto Demográfico | Reutilización Ley 37/2007 con atribución | [https://gis.miteco.gob.es/geoserver/ogc/features/v1/collectio…](https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:estado_masas_aguasub_2027_global) |
+| `miteco-agua-estado-quim-masas-aguasub-2021` | Estado químico de masas subterráneas (2021) | — | Ministerio para la Transición Ecológica y el Reto Demográfico | Reutilización Ley 37/2007 con atribución | [https://gis.miteco.gob.es/geoserver/ogc/features/v1/collectio…](https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:estado_quim_masas_aguasub_2021) |
+| `miteco-agua-estado-masas-aguasub-2027-qui` | Estado químico de masas subterráneas (2027) | — | Ministerio para la Transición Ecológica y el Reto Demográfico | Reutilización Ley 37/2007 con atribución | [https://gis.miteco.gob.es/geoserver/ogc/features/v1/collectio…](https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:estado_masas_aguasub_2027_qui) |
+| `miteco-agua-estado-quim-masas-aguaspf-2021-a` | Estado químico de masas superficiales (2021) | — | Ministerio para la Transición Ecológica y el Reto Demográfico | Reutilización Ley 37/2007 con atribución | [https://gis.miteco.gob.es/geoserver/ogc/features/v1/collectio…](https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:estado_quim_masas_aguaspf_2021_a) |
 | `gas-regasificacion` | Gas y regasificación | 7 | Enagás | CC-BY-4.0 | [https://www.enagas.es](https://www.enagas.es) |
 | `generacion-electrica-provincia` | Generación eléctrica por provincia | 52 | REE | CC-BY-4.0 | [https://www.ree.es](https://www.ree.es) |
 | `electricidad-interconexiones` | Interconexiones eléctricas | 5 | REE | CC-BY-4.0 | [https://www.ree.es](https://www.ree.es) |
@@ -446,6 +445,7 @@ Alimentan a otras capas o son agregados de análisis. No están en el visor y no
 | `irewater-nuts2` | Población por comunidad + agua aprovechable (NUTS2) | 16 | I-ReWater HUB (Interreg) + INE | CC BY 4.0 | [https://i-rewater-hub.com](https://i-rewater-hub.com) |
 | `hidrogeno-produccion` | Producción de hidrógeno (PCI) | 7 | MITECO | CC-BY-4.0 | [https://www.miteco.gob.es](https://www.miteco.gob.es) |
 | `puertos-interes-general` | Puertos de interés general | 45 | Ministerio de Transportes (ArcGIS REST) | CC-BY-4.0 (scne.es) | [https://mapas.fomento.gob.es/VisorHermes/](https://mapas.fomento.gob.es/VisorHermes/) |
+| `miteco-agua-canales` | Red de canales principales | — | Ministerio para la Transición Ecológica y el Reto Demográfico | Reutilización Ley 37/2007 con atribución | [https://gis.miteco.gob.es/geoserver/ogc/features/v1/collectio…](https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:canales) |
 | `hidrogeno-red` | Red de hidrógeno (PCI) | 10 | MITECO | CC-BY-4.0 | [https://www.miteco.gob.es](https://www.miteco.gob.es) |
 | `residuos-radiactivos` | Residuos radiactivos y ciclo del combustible | 14 | ENRESA | CC-BY-4.0 | [https://www.enresa.es](https://www.enresa.es) |
 | `red-electrica` | Tendido de alta tensión (220 y 400 kV) | 659 | IGN | CC-BY-4.0 | [https://www.ign.es](https://www.ign.es) |
