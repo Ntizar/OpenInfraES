@@ -34,6 +34,8 @@ datos/rios.geojson
 
 # Restos de pruebas en la raiz
 *.csv
+# Los CSV vendorizados (datos MIT de terceros) SÍ se versionan: el contenedor los necesita.
+!vendor/**/*.csv
 sism.json
 r.json
 w.txt
