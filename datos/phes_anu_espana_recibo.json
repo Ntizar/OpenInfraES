@@ -1,0 +1,59 @@
+{
+ "capa": "phes_anu_espana",
+ "titulo": "PHES · potencial hidroeléctrico de bombeo (ANU RE100)",
+ "generado": "2026-12-08T17:17:39+00:00",
+ "fuente": "ANU RE100",
+ "editor": "Australian National University (RE100)",
+ "licencia": "Pendiente de confirmar con ANU; el código PHES_Searching es GPL-3.0",
+ "url": "https://re100.eng.anu.edu.au/pumped_hydro_atlas/",
+ "metodo": "WFS GetFeature country='Spain'; normalización, FOM propio y cruces con capas de OpenInfraES",
+ "descargado": "2026-12-08",
+ "features": 901,
+ "registros": 48143,
+ "detalle_fuente": {
+  "nombre": "ANU RE100 · Global Atlas of Pumped Hydro Energy Storage",
+  "url": "https://re100.eng.anu.edu.au/pumped_hydro_atlas/",
+  "wfs": "https://re100.anu.edu.au/geoserver/{workspace}/wfs",
+  "metodo": "PHES_Searching (Stocks et al.) · FABDEM v1.2 · WDPA · HydroLAKES"
+ },
+ "por_workspace": {
+  "greenfield": 23803,
+  "bluefield": 18933,
+  "brownfield": 576,
+  "ocean": 1823,
+  "turkey": 3008
+ },
+ "por_tamano": {
+  "2gwh_6h": 8435,
+  "5gwh_18h": 14551,
+  "15gwh_18h": 13265,
+  "50gwh_18h": 8183,
+  "150gwh_50h": 3243,
+  "500gwh_50h": 435,
+  "1500gwh_60h": 29,
+  "5000gwh_200h": 2
+ },
+ "por_clase": {
+  "E": 13548,
+  "D": 12564,
+  "B": 7053,
+  "C": 10046,
+  "A": 3935,
+  "AA": 959,
+  "AAA": 38
+ },
+ "lista_corta": 901,
+ "lista_corta_por_atlas": {
+  "greenfield": 378,
+  "bluefield": 431,
+  "ocean": 75,
+  "turkey": 15,
+  "brownfield": 2
+ },
+ "lista_corta_en_protegido": 190,
+ "fecha_datos": "2026-06 (WFS en vivo)",
+ "sha256": "5a1bc885083e7c4d597a07923dd5fbe530a8ce10a27cf9e04d0fb819d0992bca",
+ "bytes": 657022,
+ "huella_de": "phes_anu_espana.geojson",
+ "sellado": "2026-12-08T18:05:42+00:00"
+}

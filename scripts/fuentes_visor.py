@@ -777,7 +777,8 @@ def main():
     # Se declara aquí y no se adivina: si no, la capa sale como «SIN DECLARAR» en Salud.
     ALIAS_FICHERO = {"vias_verdes_ign": "vias-verdes",
              "caminos_santiago_ign": "caminos-santiago",
-             "aviacion_ligera_ign": "aviacion-ligera"}
+             "aviacion_ligera_ign": "aviacion-ligera",
+             "phes_anu_espana": "phes"}
     for fich in sorted(os.listdir(DATOS)):
         if not fich.endswith("_recibo.json"):
             continue
@@ -800,6 +801,25 @@ def main():
             "fecha_dato": r.get("fecha_dato"),   # el año del aforo, no la fecha de descarga
             "url": r.get("url"), "metodo": r.get("metodo"),
         }
+
+    # PHES: un recibo, dos lecturas de la misma capa. La limpia ya entra por el alias; la de
+    # exclusión protegida declara su propio recuento en el mismo recibo (190 de 901).
+    r = leer("phes_anu_espana_recibo.json", {})
+    if r.get("features") is not None:
+        for capa, titulo, feats in (
+            ("phes", "PHES · sitios viables", r.get("features")),
+            ("phes-protegidos", "PHES · excluidos por protección",
+             r.get("lista_corta_en_protegido") or 0),
+        ):
+            fuentes[capa] = {
+                "capa": capa, "titulo": titulo,
+                "fuente": r.get("fuente"), "editor": r.get("editor") or r.get("fuente"),
+                "licencia": r.get("licencia"),
+                "actualizado": r.get("actualizado") or r.get("descargado"),
+                "descargado": r.get("descargado"),
+                "features": feats,
+                "url": r.get("url"), "metodo": r.get("metodo"),
+            }
 
     # EDAR: una sola capa con las tres fuentes fundidas; su ficha manda sobre la de OSM a secas.
     r = leer("edar_unificado_recibo.json", {})

@@ -43,6 +43,7 @@ ORGANISMO = {
     "Ministerio de Transportes (ArcGIS REST)": "MITMA",
     # Open-Meteo no produce el dato: agrega los modelos ICON (DWD) y GFS (NOAA). Jerarquía 2.
     "Open-Meteo": "Open-Meteo",
+    "ANU RE100": "ANU RE100",
 }
 
 # --- licencia en tres estados (P3) ---
@@ -109,6 +110,11 @@ LICENCIA = {
     "Copernicus EMS": ("si", "Copernicus: reutilización libre con atribución (© Unión Europea, "
                              "Copernicus EMS · EFFIS)",
                        "https://www.copernicus.eu/en/legal-notice"),
+    # ANU RE100: el código PHES_Searching es GPL-3.0, pero el dataset del atlas no publica
+    # licencia de reutilización. Se declara pendiente hasta que ANU responda; no entra en MCP público.
+    "ANU RE100": ("pendiente", "Sin licencia de reutilización publicada para el dataset; "
+                              "el código PHES_Searching es GPL-3.0. Confirmar con ANU.",
+                  "https://re100.eng.anu.edu.au/pumped_hydro_atlas/"),
 }
 
 # --- frescura (P2): el TTL lo define la fuente, no la comodidad del servidor ---
@@ -232,7 +238,7 @@ JERARQUIA = {
     "Copernicus EMS": 1,
     "MITMA": 2, "EMODnet": 2, "IGME · QAFI": 1, "IGME": 1, "OpenStreetMap": 3, "Open-Meteo": 2,
     "Puertos del Estado": 1,
-    "IDENA": 1, "Ayuntamiento de Madrid": 1,
+    "IDENA": 1, "Ayuntamiento de Madrid": 1, "ANU RE100": 1,
 }
 ETIQUETA_JERARQUIA = {1: "organismo productor", 2: "organismo agregador", 3: "fuente comunitaria"}
 
