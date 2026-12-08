@@ -3,19 +3,19 @@
  "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
  "url": "https://open-meteo.com/",
  "licencia": "CC BY 4.0",
- "descargado": "2026-12-08T22:14:34Z",
- "actualizado": "2026-12-08T23:00",
+ "descargado": "2026-12-08T22:43:07Z",
+ "actualizado": "2026-12-08T23:30",
  "features": 52,
  "barbas": 242,
  "provincias": 52,
- "temperatura_media": 4.9,
+ "temperatura_media": 4.7,
  "mas_caliente": {
   "provincia": "Las Palmas",
   "temperatura": 16.3
  },
  "mas_frio": {
   "provincia": "Ávila",
-  "temperatura": 0.1
+  "temperatura": -0.6
  },
  "nota": "Modelo interpolado, no estación oficial. Los avisos oficiales son la capa aemet-zonas.",
  "metodo": "una llamada por lotes a /v1/forecast (current) y rejilla IDW vectorial propia"
