@@ -4,9 +4,9 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 1368,
+ "features": 1378,
  "paneles_localizados": 2541,
- "descargado": "2026-12-08T18:08:03",
+ "descargado": "2026-12-08T18:19:26",
  "mensajes_top": [
   {
    "texto": "LAS MANOS EN EL VOLANTE · EVITA DISTRACCION",
@@ -17,28 +17,28 @@
    "paneles": 102
   },
   {
-   "texto": "VELOCIDAD CONTROLADA POR RADAR",
+   "texto": "TU UNICA TAREA ES CONDUCIR",
    "paneles": 80
   },
   {
-   "texto": "TU UNICA TAREA ES CONDUCIR",
+   "texto": "VELOCIDAD CONTROLADA POR RADAR",
    "paneles": 79
   },
   {
    "texto": "BALIZA V16 POR TU SEGURIDAD",
-   "paneles": 78
+   "paneles": 77
   },
   {
    "texto": "CINTURON PASAJEROS POR FAVOR · CINTO PASAXEIROS POR FAVOR",
    "paneles": 77
   },
   {
-   "texto": "MAS RIESGO EN CARRETERA SECUNDARIA",
-   "paneles": 53
+   "texto": "CINTURON PASAJEROS POR FAVOR",
+   "paneles": 52
   },
   {
-   "texto": "CINTURON PASAJEROS POR FAVOR",
-   "paneles": 51
+   "texto": "MAS RIESGO EN CARRETERA SECUNDARIA",
+   "paneles": 52
   },
   {
    "texto": "SI BEBES NO CONDUZCAS · SE BEBES NON CONDUZAS",
@@ -49,8 +49,8 @@
    "paneles": 31
   }
  ],
- "sha256": "7ef39643a023f6e81811ea7cd696e26ce9c3eecd9e7ae93e891a5d030398f8bf",
- "bytes": 304470,
+ "sha256": "26156c020030e0be7c4384c02bd36ed879ae1f71b1bc06c04d548a9193b3a905",
+ "bytes": 306860,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-08T18:08:16+00:00"
+ "sellado": "2026-12-08T18:19:39+00:00"
 }
