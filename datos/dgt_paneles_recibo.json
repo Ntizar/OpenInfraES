@@ -4,13 +4,13 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 1353,
+ "features": 1354,
  "paneles_localizados": 2541,
- "descargado": "2026-12-08T19:08:16",
+ "descargado": "2026-12-08T19:14:09",
  "mensajes_top": [
   {
    "texto": "LAS MANOS EN EL VOLANTE · EVITA DISTRACCION",
-   "paneles": 156
+   "paneles": 155
   },
   {
    "texto": "SI BEBES NO CONDUZCAS",
@@ -26,7 +26,7 @@
   },
   {
    "texto": "BALIZA V16 POR TU SEGURIDAD",
-   "paneles": 76
+   "paneles": 77
   },
   {
    "texto": "CINTURON PASAJEROS POR FAVOR · CINTO PASAXEIROS POR FAVOR",
@@ -49,8 +49,8 @@
    "paneles": 30
   }
  ],
- "sha256": "79d3723af9cef8dcd7442ec5ac6f9c96e4fd781ee93eec232326ee2163481fb2",
- "bytes": 301225,
+ "sha256": "e9dce3c394b2d67ad54cd79677fc697fc9cae4571f85a23dbed8510d3b58e64e",
+ "bytes": 301453,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-08T19:08:33+00:00"
+ "sellado": "2026-12-08T19:14:22+00:00"
 }

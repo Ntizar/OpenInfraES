@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-08T19:08:23",
+ "generado": "2026-12-08T19:14:15",
  "esquema": 1,
  "nota": "Contrato machine-readable del catálogo. La licencia va en tres estados: «pendiente» NO se expone en un MCP público hasta evaluarla.",
  "total": 284,
@@ -16,7 +16,7 @@
    "3": 21
   },
   "descargables_ligeros": 165,
-  "kb_total": 437642.3
+  "kb_total": 437631.7
  },
  "avisos": {
   "pendiente": [
@@ -127,7 +127,7 @@
    "bytes": 130866,
    "kb": 127.8,
    "fecha_dato": "20261208",
-   "fecha_descarga": "2026-12-08T19:08:14",
+   "fecha_descarga": "2026-12-08T19:14:07",
    "edad_dias": 0,
    "caducado": false
   },
@@ -1181,7 +1181,7 @@
    "bytes": null,
    "kb": null,
    "fecha_dato": "2026-12-08T20:00",
-   "fecha_descarga": "2026-12-08T19:08:23Z",
+   "fecha_descarga": "2026-12-08T19:14:15Z",
    "edad_dias": 0,
    "caducado": false
   },
@@ -1212,7 +1212,7 @@
    "bytes": 48857,
    "kb": 47.7,
    "fecha_dato": "2026-12-08T20:00",
-   "fecha_descarga": "2026-12-08T19:08:23Z",
+   "fecha_descarga": "2026-12-08T19:14:15Z",
    "edad_dias": 0,
    "caducado": false
   },
@@ -1243,7 +1243,7 @@
    "bytes": 48857,
    "kb": 47.7,
    "fecha_dato": "2026-12-08T20:00",
-   "fecha_descarga": "2026-12-08T19:08:23Z",
+   "fecha_descarga": "2026-12-08T19:14:15Z",
    "edad_dias": 0,
    "caducado": false
   },
@@ -1274,7 +1274,7 @@
    "bytes": 54032,
    "kb": 52.8,
    "fecha_dato": "2026-12-08T20:00",
-   "fecha_descarga": "2026-12-08T19:08:23Z",
+   "fecha_descarga": "2026-12-08T19:14:15Z",
    "edad_dias": 0,
    "caducado": false
   },
@@ -1518,9 +1518,9 @@
    "ttl_segundos": 300,
    "ultima_verificacion": "2026-12-08",
    "crs": "EPSG:4326",
-   "features": 854,
-   "bytes": 359536,
-   "kb": 351.1,
+   "features": 825,
+   "bytes": 348492,
+   "kb": 340.3,
    "fecha_dato": "2026-12-08",
    "fecha_descarga": "2026-12-08",
    "edad_dias": 0,
@@ -1549,9 +1549,9 @@
    "ttl_segundos": 2592000,
    "ultima_verificacion": "2026-12-08",
    "crs": "EPSG:4326",
-   "features": 1353,
-   "bytes": 301225,
-   "kb": 294.2,
+   "features": 1354,
+   "bytes": 301453,
+   "kb": 294.4,
    "fecha_dato": "2026-12-08",
    "fecha_descarga": "2026-12-08",
    "edad_dias": 0,
