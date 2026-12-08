@@ -4,13 +4,13 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 1393,
+ "features": 1366,
  "paneles_localizados": 2541,
- "descargado": "2026-12-08T16:17:51",
+ "descargado": "2026-12-08T17:14:55",
  "mensajes_top": [
   {
    "texto": "LAS MANOS EN EL VOLANTE · EVITA DISTRACCION",
-   "paneles": 156
+   "paneles": 153
   },
   {
    "texto": "SI BEBES NO CONDUZCAS",
@@ -30,27 +30,27 @@
   },
   {
    "texto": "CINTURON PASAJEROS POR FAVOR · CINTO PASAXEIROS POR FAVOR",
-   "paneles": 70
-  },
-  {
-   "texto": "CINTURON PASAJEROS POR FAVOR",
-   "paneles": 53
+   "paneles": 67
   },
   {
    "texto": "MAS RIESGO EN CARRETERA SECUNDARIA",
    "paneles": 53
   },
   {
+   "texto": "CINTURON PASAJEROS POR FAVOR",
+   "paneles": 51
+  },
+  {
    "texto": "SI BEBES NO CONDUZCAS · SE BEBES NON CONDUZAS",
    "paneles": 46
   },
   {
-   "texto": "SOL BAJO MODERE VELOCIDAD",
-   "paneles": 36
+   "texto": "OBLIGATORIO CONDUCTOR Y PASAJEROS",
+   "paneles": 31
   }
  ],
- "sha256": "6b9e8b0568bb848a742d44f768b3b1d7e5c853124de4f8f0f0ee210ba45a8290",
- "bytes": 309221,
+ "sha256": "2b7063ad9f7c4f3c156b89acb504b17f1820a600c864e3d311fd101b6c0bfa7d",
+ "bytes": 303950,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-08T16:18:05+00:00"
+ "sellado": "2026-12-08T17:15:07+00:00"
 }
