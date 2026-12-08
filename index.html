@@ -1266,31 +1266,40 @@ function activarZoomRueda(map) {
     else frame = requestAnimationFrame(avanzar);
   }
 
+  /* La rueda se mide en PÍXELES acumulados, no en eventos. Un ratón clásico manda ~120 px
+     por muesca en UN evento, pero Chrome en Windows con desplazamiento suave, las ruedas de
+     alta resolución y los trackpads reparten una muesca en muchos eventos pequeños. Contar
+     cada evento como una muesca entera (0,5 fijo por evento) multiplicaba el zoom: una vuelta
+     lenta de 200 px se llevaba el mapa de 6,5 a 16,5 — medido en producción con eventos CDP
+     reales el 08/12/2026. Ahora 120 px acumulados = un paso de la rejilla, lleguen en 1 evento
+     o en 30. El resto se descarta al invertir el sentido o tras 250 ms sin rueda, y el tope
+     por evento impide que la inercia del trackpad guarde niveles por delante. */
+  let pixeles = 0, ultimaRueda = 0;
+  const PX_PASO = 120;
   nodo.addEventListener("wheel", e => {
-    const delta = L.DomEvent.getWheelDelta(e);
-    if (!delta) return;
     e.preventDefault();
     if (map._animatingZoom || map.touchZoom?._zooming) return;
-    /* Una muesca = un paso de `zoomDelta` (0,75 niveles), siempre redondeado a cuartos, y como
-       mucho uno cada 70 ms para que un trackpad que manda veinte eventos seguidos no se lleve el
-       mapa a zoom 18. Antes el destino era `base + delta/220` redondeado: con rueda de 120 se
-       saltaba medio nivel y con trackpad (deltas de 4-8) casi todos redondeaban a cero, así que
-       el zoom parecía muerto a ratos. */
+    let d = e.deltaY;
+    if (e.deltaMode === 1) d *= 40;        // líneas (Firefox): ~3 por muesca
+    else if (e.deltaMode === 2) d *= 800;  // páginas
+    if (!d) return;
     const ahora = performance.now();
-    if (ahora - ultimoPaso < 80) return;
+    if (ahora - ultimaRueda > 250) pixeles = 0;             // gesto nuevo: sin resto viejo
+    ultimaRueda = ahora;
+    if (pixeles && (d > 0) !== (pixeles > 0)) pixeles = 0;  // invertir el sentido responde ya
+    d = Math.max(-PX_PASO, Math.min(PX_PASO, d));
+    pixeles = Math.max(-PX_PASO, Math.min(PX_PASO, pixeles + d));
+    if (Math.abs(pixeles) < PX_PASO) return;
+    if (ahora - ultimoPaso < 80) return;   // como mucho un paso cada 80 ms (rueda libre)
     ultimoPaso = ahora;
+    /* deltaY negativo = rueda hacia arriba = acercar. Se cuenta SIEMPRE desde el zoom que se
+       VE (no desde el destino pendiente) y se pega a la rejilla del paso: 14 → 14,5 → 15,
+       sin saltarse ninguno. Ctrl = paso fino de 0,25. */
+    const haciaDentro = pixeles < 0;
+    pixeles = 0;
     const actual = map.getZoom();
     const cursor = gesto && e.clientX === gesto.x && e.clientY === gesto.y
       ? gesto.cursor : map.mouseEventToContainerPoint(e);
-    // Al invertir el sentido, descartar el recorrido que aún quedaba por animar.
-    /* `getWheelDelta` de Leaflet ya devuelve POSITIVO al girar la rueda hacia arriba («negative if
-       scrolling down», dice su propio comentario), o sea que arriba es acercarse. Estaba al revés:
-       la rueda hacia arriba alejaba y con trackpad parecía que el mapa hacía lo contrario que el dedo. */
-    const haciaDentro = delta > 0;
-    /* Se cuenta SIEMPRE desde el zoom que se ve, no desde el destino pendiente. Sumando sobre el
-       destino, girar rápido acumulaba 1,5 niveles por delante y el mapa se saltaba el 15, que es
-       justo el nivel bueno. Ahora cada muesca es medio nivel desde lo que hay en pantalla y el
-       resultado se pega a la rejilla de medio: 14 → 14,5 → 15 → 15,5, sin saltarse ninguno. */
     const paso = e.ctrlKey ? 0.25 : 0.5;
     const crudo = actual + (haciaDentro ? 1 : -1) * paso;
     const destino = Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(),
