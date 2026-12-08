@@ -4,53 +4,53 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 1384,
+ "features": 1356,
  "paneles_localizados": 2541,
- "descargado": "2026-12-08T10:16:47",
+ "descargado": "2026-12-08T11:15:07",
  "mensajes_top": [
   {
    "texto": "LAS MANOS EN EL VOLANTE · EVITA DISTRACCION",
-   "paneles": 138
+   "paneles": 139
   },
   {
    "texto": "SI BEBES NO CONDUZCAS",
    "paneles": 105
   },
   {
-   "texto": "PRECAUCION BANCOS DE NIEBLA",
-   "paneles": 84
+   "texto": "VELOCIDAD CONTROLADA POR RADAR",
+   "paneles": 82
   },
   {
-   "texto": "VELOCIDAD CONTROLADA POR RADAR",
-   "paneles": 80
+   "texto": "BALIZA V16 POR TU SEGURIDAD",
+   "paneles": 78
   },
   {
    "texto": "TU UNICA TAREA ES CONDUCIR",
    "paneles": 77
   },
   {
-   "texto": "BALIZA V16 POR TU SEGURIDAD",
-   "paneles": 73
-  },
-  {
    "texto": "CINTURON PASAJEROS POR FAVOR · CINTO PASAXEIROS POR FAVOR",
    "paneles": 70
   },
   {
-   "texto": "CON NIEBLA MODERE VELOCIDAD",
-   "paneles": 59
+   "texto": "PRECAUCION BANCOS DE NIEBLA",
+   "paneles": 61
   },
   {
-   "texto": "MAS RIESGO EN CARRETERA SECUNDARIA",
+   "texto": "CONTROL MOVIL DE VELOCIDAD",
    "paneles": 58
   },
   {
    "texto": "CINTURON PASAJEROS POR FAVOR",
-   "paneles": 57
+   "paneles": 56
+  },
+  {
+   "texto": "MAS RIESGO EN CARRETERA SECUNDARIA",
+   "paneles": 54
   }
  ],
- "sha256": "e6a37ede10d8b5257f905fa3bfe1dc1b7977d36398673d498261bd1a5e0a57ab",
- "bytes": 305261,
+ "sha256": "f2d4bc6d1305a1f27c6700ff7afe3f2876f5c19c6c3b47a977417a398eb51904",
+ "bytes": 299580,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-08T10:16:59+00:00"
+ "sellado": "2026-12-08T11:15:21+00:00"
 }
