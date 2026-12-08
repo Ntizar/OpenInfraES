@@ -1272,9 +1272,12 @@ function activarZoomRueda(map) {
      cada evento como una muesca entera (0,5 fijo por evento) multiplicaba el zoom: una vuelta
      lenta de 200 px se llevaba el mapa de 6,5 a 16,5 — medido en producción con eventos CDP
      reales el 08/12/2026. Ahora 120 px acumulados = un paso de la rejilla, lleguen en 1 evento
-     o en 30. El resto se descarta al invertir el sentido o tras 250 ms sin rueda, y el tope
-     por evento impide que la inercia del trackpad guarde niveles por delante. */
-  let pixeles = 0, ultimaRueda = 0;
+     o en 30. El resto se descarta SOLO al invertir el sentido; el tope de ±120 px por evento y
+     de resto impide que la inercia del trackpad guarde niveles por delante. NO hay reset por
+     inactividad: con él, una rueda de alta resolución girada despacio (huecos >250 ms entre
+     eventos) descartaba la acumulación y el zoom quedaba muerto — medido. El tope de resto ya
+     garantiza que nunca hay más de un paso pendiente, así que el reset por tiempo sobraba. */
+  let pixeles = 0;
   const PX_PASO = 120;
   nodo.addEventListener("wheel", e => {
     e.preventDefault();
@@ -1284,8 +1287,6 @@ function activarZoomRueda(map) {
     else if (e.deltaMode === 2) d *= 800;  // páginas
     if (!d) return;
     const ahora = performance.now();
-    if (ahora - ultimaRueda > 250) pixeles = 0;             // gesto nuevo: sin resto viejo
-    ultimaRueda = ahora;
     if (pixeles && (d > 0) !== (pixeles > 0)) pixeles = 0;  // invertir el sentido responde ya
     d = Math.max(-PX_PASO, Math.min(PX_PASO, d));
     pixeles = Math.max(-PX_PASO, Math.min(PX_PASO, pixeles + d));
