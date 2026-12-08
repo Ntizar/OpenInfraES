@@ -778,7 +778,11 @@ def main():
     ALIAS_FICHERO = {"vias_verdes_ign": "vias-verdes",
              "caminos_santiago_ign": "caminos-santiago",
              "aviacion_ligera_ign": "aviacion-ligera",
-             "phes_anu_espana": "phes"}
+             "phes_anu_espana": "phes",
+             "phes_sup": "phes-sup",
+             "phes_inf": "phes-inf",
+             "phes_presa": "phes-presa",
+             "phes_tunel": "phes-tunel"}
     for fich in sorted(os.listdir(DATOS)):
         if not fich.endswith("_recibo.json"):
             continue

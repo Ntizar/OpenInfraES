@@ -2,7 +2,7 @@
 
 **Visor:** <https://openinfraes-ntizar-ntizar.apps.nan.builders> · **Copia estática:** <https://ntizar.github.io/OpenInfraES/>
 
-**260 capas en 23 grupos temáticos** · 705.338 objetos · 1.426 campos distintos · 28 organismos · sin clave de API
+**264 capas en 23 grupos temáticos** · 709.148 objetos · 1.432 campos distintos · 28 organismos · sin clave de API
 
 No es un mapa con datos pegados detrás: es **un dato ordenado que además se puede mirar**. Cada capa
 con ficha declara de qué organismo sale, de cuándo es, qué licencia tiene y qué significa cada uno de
@@ -176,21 +176,21 @@ flowchart TD
 | **Demografía** | 8 | 54.290 |
 | **Ciudad** | 8 | 56.752 |
 | **Servicios** | 7 | 51.618 |
+| **Almacenamiento** | 6 | 4.721 |
 | **Gas** | 6 | 843 |
 | **DGT · Tráfico** | 6 | 16.496 |
 | **Economía** | 5 | 11.003 |
-| **Tiempo real** | 5 | 12.803 |
+| **Tiempo real** | 5 | 12.793 |
 | **Riesgo** | 5 | 10.267 |
 | **Red eléctrica** | 4 | 5.593 |
 | **Clima** | 4 | 3.318 |
-| **Almacenamiento** | 2 | 901 |
 | **Vivienda** | 2 | 8.130 |
 | **Sanidad** | 2 | 3.951 |
 | **Equipamientos** | 2 | 3.540 |
 | **Relieve** | 2 | 19.739 |
 | **Riesgo de inundación** | 2 | 3.115 |
 | **Patrimonio** | 1 | 20.116 |
-| **Total** | **260** | **705.338** |
+| **Total** | **264** | **709.148** |
 <!-- INDICE:FIN -->
 
 **Transporte** — paradas de autobús del NAP, metro y cercanías, red de Adif y AVE, puertos y
@@ -346,14 +346,14 @@ Las puertas que no se saltan:
 
 | | |
 |---|---|
-| Capas en el visor | **260** |
+| Capas en el visor | **264** |
 | Grupos temáticos | **23** |
-| Objetos | **705.338** |
-| Campos distintos documentados | **1.426** |
-| Entradas en el catálogo | **280** |
+| Objetos | **709.148** |
+| Campos distintos documentados | **1.432** |
+| Entradas en el catálogo | **284** |
 | Organismos citados | **28** |
 | Capas servidas por WMS (imagen) | 7 |
-| Tamaño de `datos/` | 624 MB |
+| Tamaño de `datos/` | 634 MB |
 
 **Lo que se actualiza solo** (basta relanzar el script): demanda y mix de REE cada 5 minutos,
 tráfico en vivo (incidencias y paneles de la DGT), posición de los trenes, precio del día siguiente

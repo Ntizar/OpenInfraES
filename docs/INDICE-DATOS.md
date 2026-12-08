@@ -2,7 +2,7 @@
 
 <!-- GENERADO por scripts/indice_datos.py — no editar a mano. -->
 
-**260 capas de datos · 705.338 objetos · 23 grupos · 7 capas WMS · actualizado el 2026-12-08.**
+**264 capas de datos · 709.148 objetos · 23 grupos · 7 capas WMS · actualizado el 2026-12-08.**
 
 Cada fila dice **qué información aporta la capa** (título y campos con los que se consulta), cuántos objetos tiene, **quién publica el dato**, con qué licencia, de cuándo es el dato y la URL exacta de la fuente. Las capas WMS y los intermedios del pipeline van en secciones aparte: no son capas de datos.
 
@@ -19,21 +19,21 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 | [Demografía](#demografía) | 8 | 54.290 |
 | [Ciudad](#ciudad) | 8 | 56.752 |
 | [Servicios](#servicios) | 7 | 51.618 |
+| [Almacenamiento](#almacenamiento) | 6 | 4.721 |
 | [Gas](#gas) | 6 | 843 |
 | [DGT · Tráfico](#dgt-tráfico) | 6 | 16.496 |
 | [Economía](#economía) | 5 | 11.003 |
-| [Tiempo real](#tiempo-real) | 5 | 12.803 |
+| [Tiempo real](#tiempo-real) | 5 | 12.793 |
 | [Riesgo](#riesgo) | 5 | 10.267 |
 | [Red eléctrica](#red-eléctrica) | 4 | 5.593 |
 | [Clima](#clima) | 4 | 3.318 |
-| [Almacenamiento](#almacenamiento) | 2 | 901 |
 | [Vivienda](#vivienda) | 2 | 8.130 |
 | [Sanidad](#sanidad) | 2 | 3.951 |
 | [Equipamientos](#equipamientos) | 2 | 3.540 |
 | [Relieve](#relieve) | 2 | 19.739 |
 | [Riesgo de inundación](#riesgo-de-inundación) | 2 | 3.115 |
 | [Patrimonio](#patrimonio) | 1 | 20.116 |
-| **Total** | **260** | **705.338** |
+| **Total** | **264** | **709.148** |
 
 ## Agua
 
@@ -292,6 +292,17 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 | `ciudad-acuicultura` | **Instalaciones de acuicultura (IGN).** Superficie (m²), Nombre. | 285 | Instituto Geográfico Nacional | CC BY 4.0 | 2026-11-25 | 2026-11-25 | [https://signa.ign.es/](https://signa.ign.es/) | Capa 41 de 05_servicios_industria, contorno simplificado a ~13 m |
 | `ciudad-ciencia` | **Parques científicos y tecnológicos (IGN).** Nombre, Superficie (m²). | 75 | Instituto Geográfico Nacional | CC BY 4.0 | 2026-11-25 | 2026-11-25 | [https://signa.ign.es/](https://signa.ign.es/) | Capa 45 de 05_servicios_industria, contorno simplificado a ~13 m |
 
+## Almacenamiento
+
+| Capa | Aporta | Objetos | Editor | Licencia | Fecha dato | Descargado | URL | Método |
+|---|---|---:|---|---|---|---|---|---|
+| `phes-tunel` | **PHES · conducción.** Provincia, Nombre. | 884 | ANU RE100 · Global PHES Atlas (Shortlisting Tool) | pendiente | 2026-12-08T18:58:47Z | 2026-12-08T18:58:47Z | [https://re100.anu.edu.au/shortlisting/](https://re100.anu.edu.au/shortlisting/) | KML del Shortlisting Tool (embalse superior/inferior, presas y conducción) convertido a GeoJSON |
+| `phes-inf` | **PHES · embalse inferior.** Provincia, Nombre, Volumen (hm³), Longitud presa (m). | 804 | ANU RE100 · Global PHES Atlas (Shortlisting Tool) | pendiente | 2026-12-08T18:58:47Z | 2026-12-08T18:58:47Z | [https://re100.anu.edu.au/shortlisting/](https://re100.anu.edu.au/shortlisting/) | KML del Shortlisting Tool (embalse superior/inferior, presas y conducción) convertido a GeoJSON |
+| `phes-sup` | **PHES · embalse superior.** Provincia, Nombre, Volumen (hm³), Longitud presa (m). | 884 | ANU RE100 · Global PHES Atlas (Shortlisting Tool) | pendiente | 2026-12-08T18:58:47Z | 2026-12-08T18:58:47Z | [https://re100.anu.edu.au/shortlisting/](https://re100.anu.edu.au/shortlisting/) | KML del Shortlisting Tool (embalse superior/inferior, presas y conducción) convertido a GeoJSON |
+| `phes-protegidos` | **PHES · excluidos por protección.** Provincia, Nombre, Volumen (hm³). | 190 | Australian National University (RE100) | Pendiente de confirmar con ANU; el código PHES_Searching es GPL-3.0 | 2026-12-08 | 2026-12-08 | [https://re100.eng.anu.edu.au/pumped_hydro_atlas/](https://re100.eng.anu.edu.au/pumped_hydro_atlas/) | WFS GetFeature country='Spain'; normalización, FOM propio y cruces con capas de OpenInfraES |
+| `phes-presa` | **PHES · presas.** Provincia, Nombre, Longitud presa (m). | 1.248 | ANU RE100 · Global PHES Atlas (Shortlisting Tool) | pendiente | 2026-12-08T18:58:47Z | 2026-12-08T18:58:47Z | [https://re100.anu.edu.au/shortlisting/](https://re100.anu.edu.au/shortlisting/) | KML del Shortlisting Tool (embalse superior/inferior, presas y conducción) convertido a GeoJSON |
+| `phes` | **PHES · sitios viables.** Provincia, Nombre, Volumen (hm³). | 901 | Australian National University (RE100) | Pendiente de confirmar con ANU; el código PHES_Searching es GPL-3.0 | 2026-12-08 | 2026-12-08 | [https://re100.eng.anu.edu.au/pumped_hydro_atlas/](https://re100.eng.anu.edu.au/pumped_hydro_atlas/) | WFS GetFeature country='Spain'; normalización, FOM propio y cruces con capas de OpenInfraES |
+
 ## Gas
 
 | Capa | Aporta | Objetos | Editor | Licencia | Fecha dato | Descargado | URL | Método |
@@ -328,11 +339,11 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 
 | Capa | Aporta | Objetos | Editor | Licencia | Fecha dato | Descargado | URL | Método |
 |---|---|---:|---|---|---|---|---|---|
-| `calidad-aire-vivo` | **Calidad del aire · ICA última hora.** Estación, Tipo de estación (tráfico, industrial o fondo), Categoría de calidad del aire. | 535 | MITECO · Índice Nacional de Calidad del Aire | Reutilización libre con atribución (© MITECO) | 2026-12-08T15:00:00 | 2026-12-08 | [https://ica.miteco.es/datos/ica-ultima-hora.csv](https://ica.miteco.es/datos/ica-ultima-hora.csv) | CSV nacional de la última hora; índice ≥10 se divide entre 10 y se marca parcial |
+| `calidad-aire-vivo` | **Calidad del aire · ICA última hora.** Estación, Tipo de estación (tráfico, industrial o fondo), Categoría de calidad del aire. | 524 | MITECO · Índice Nacional de Calidad del Aire | Reutilización libre con atribución (© MITECO) | 2026-12-08T17:00:00 | 2026-12-08 | [https://ica.miteco.es/datos/ica-ultima-hora.csv](https://ica.miteco.es/datos/ica-ultima-hora.csv) | CSV nacional de la última hora; índice ≥10 se divide entre 10 y se marca parcial |
 | `carburantes` | **Carburantes.** Provincia, Tipo de venta. | 11.466 | Secretaría de Estado de Energía | Reutilización con atribución (Ley 37/2007) | 02/12/2026 7:20:30 | 2026-12-08 | [https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburan…](https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/) | GET al JSON de estaciones terrestres; coma decimal |
 | `estaciones-cercanias` | **Estaciones de Cercanías.** Nombre. | 405 | Ministerio de Transportes (NAP) | Ley 37/2007 · reutilización | 2026-12-08 | 2026-12-08 | [https://nap.transportes.gob.es](https://nap.transportes.gob.es) | GTFS de Renfe Cercanías, tabla stops.txt |
-| `incendios-activos` | **Focos de calor activos (NASA FIRMS).** Potencia radiativa del fuego · píxel más intenso, Potencia radiativa del fuego · suma del foco, Zona. | 46 | NASA LANCE / EOSDIS | Datos abiertos NASA (FIRMS/LANCE) · atribución «NASA FIRMS» | 2026-12-08T16:42:48Z | 2026-12-08 | [https://firms.modaps.eosdis.nasa.gov/data/active_fire/](https://firms.modaps.eosdis.nasa.gov/data/active_fire/) | CSV por región de 24 h (MODIS C6.1 y VIIRS NOAA-20), sin clave; píxeles agrupados a 3 km |
-| `gtfsrt` | **Vehículos en vivo (GTFS-RT).** Velocidad. | 351 | GTFS-Realtime | condiciones del editor | 2026-12-08T16:42:43 | 2026-12-08T16:42:50 | [https://gtfsrt.renfe.com/vehicle_positions.pb](https://gtfsrt.renfe.com/vehicle_positions.pb) | protobuf GTFS-RT, refresco continuo |
+| `incendios-activos` | **Focos de calor activos (NASA FIRMS).** Potencia radiativa del fuego · píxel más intenso, Potencia radiativa del fuego · suma del foco, Zona. | 48 | NASA LANCE / EOSDIS | Datos abiertos NASA (FIRMS/LANCE) · atribución «NASA FIRMS» | 2026-12-08T18:43:06Z | 2026-12-08 | [https://firms.modaps.eosdis.nasa.gov/data/active_fire/](https://firms.modaps.eosdis.nasa.gov/data/active_fire/) | CSV por región de 24 h (MODIS C6.1 y VIIRS NOAA-20), sin clave; píxeles agrupados a 3 km |
+| `gtfsrt` | **Vehículos en vivo (GTFS-RT).** Velocidad. | 350 | GTFS-Realtime | condiciones del editor | 2026-12-08T18:43:04 | 2026-12-08T18:43:06 | [https://gtfsrt.renfe.com/vehicle_positions.pb](https://gtfsrt.renfe.com/vehicle_positions.pb) | protobuf GTFS-RT, refresco continuo |
 
 ## Riesgo
 
@@ -359,15 +370,8 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 |---|---|---:|---|---|---|---|---|---|
 | `miteco-aemet-estaciones-auto` | **Estaciones Automáticas (AEMET).** | 852 | MITECO · GeoServidor OGC API | Reutilización Ley 37/2007 con atribución | — | 2026-12-03 | [https://gis.miteco.gob.es/geoserver/ogc/features/v1/collectio…](https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/aemet:estaciones_auto) | OGC API Features (GeoJSON), paginado con startIndex |
 | `miteco-aemet-estaciones-pluv` | **Estaciones Pluviométricas (AEMET).** | 2.362 | MITECO · GeoServidor OGC API | Reutilización Ley 37/2007 con atribución | — | 2026-12-03 | [https://gis.miteco.gob.es/geoserver/ogc/features/v1/collectio…](https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/aemet:estaciones_pluv) | OGC API Features (GeoJSON), paginado con startIndex |
-| `clima-temperatura` | **Temperatura ahora (provincia).** Nombre, Temperatura (°C), Estado del cielo, Tramo, Tramo de viento. | 52 | Open-Meteo (modelos ICON del DWD y GFS de la NOAA) | CC BY 4.0 | 2026-12-08T19:15 | 2026-12-08T18:19:30Z | [https://open-meteo.com/](https://open-meteo.com/) | modelo ICON/GFS por provincia sobre el shape de nuts3_es.geojson (consulta en el centroide, pintado en el poligono), paso 15 min |
-| `clima-viento` | **Viento ahora (campo interpolado).** Tramo. | 52 | Open-Meteo (modelos ICON del DWD y GFS de la NOAA) | CC BY 4.0 | 2026-12-08T19:15 | 2026-12-08T18:19:30Z | [https://open-meteo.com/](https://open-meteo.com/) | interpolacion IDW vectorial sobre rejilla propia, barbas de 2 vertices; rejilla aparte para Canarias |
-
-## Almacenamiento
-
-| Capa | Aporta | Objetos | Editor | Licencia | Fecha dato | Descargado | URL | Método |
-|---|---|---:|---|---|---|---|---|---|
-| `phes-protegidos` | **PHES · excluidos por protección.** Provincia, Nombre, Volumen (hm³). | 190 | Australian National University (RE100) | Pendiente de confirmar con ANU; el código PHES_Searching es GPL-3.0 | 2026-12-08 | 2026-12-08 | [https://re100.eng.anu.edu.au/pumped_hydro_atlas/](https://re100.eng.anu.edu.au/pumped_hydro_atlas/) | WFS GetFeature country='Spain'; normalización, FOM propio y cruces con capas de OpenInfraES |
-| `phes` | **PHES · sitios viables.** Provincia, Nombre, Volumen (hm³). | 901 | Australian National University (RE100) | Pendiente de confirmar con ANU; el código PHES_Searching es GPL-3.0 | 2026-12-08 | 2026-12-08 | [https://re100.eng.anu.edu.au/pumped_hydro_atlas/](https://re100.eng.anu.edu.au/pumped_hydro_atlas/) | WFS GetFeature country='Spain'; normalización, FOM propio y cruces con capas de OpenInfraES |
+| `clima-temperatura` | **Temperatura ahora (provincia).** Nombre, Temperatura (°C), Estado del cielo, Tramo, Tramo de viento. | 52 | Open-Meteo (modelos ICON del DWD y GFS de la NOAA) | CC BY 4.0 | 2026-12-08T19:30 | 2026-12-08T18:43:07Z | [https://open-meteo.com/](https://open-meteo.com/) | modelo ICON/GFS por provincia sobre el shape de nuts3_es.geojson (consulta en el centroide, pintado en el poligono), paso 15 min |
+| `clima-viento` | **Viento ahora (campo interpolado).** Tramo. | 52 | Open-Meteo (modelos ICON del DWD y GFS de la NOAA) | CC BY 4.0 | 2026-12-08T19:30 | 2026-12-08T18:43:07Z | [https://open-meteo.com/](https://open-meteo.com/) | interpolacion IDW vectorial sobre rejilla propia, barbas de 2 vertices; rejilla aparte para Canarias |
 
 ## Vivienda
 
