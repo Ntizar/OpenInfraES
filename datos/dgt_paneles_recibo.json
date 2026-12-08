@@ -4,53 +4,53 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 1193,
+ "features": 677,
  "paneles_localizados": 2541,
- "descargado": "2026-12-08T22:14:29",
+ "descargado": "2026-12-08T23:14:31",
  "mensajes_top": [
   {
-   "texto": "LAS MANOS EN EL VOLANTE · EVITA DISTRACCION",
-   "paneles": 139
-  },
-  {
-   "texto": "SI BEBES NO CONDUZCAS",
-   "paneles": 97
+   "texto": "MAQUINAS EN TRATAMIENTO INVERNAL",
+   "paneles": 115
   },
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
-   "paneles": 90
+   "paneles": 92
+  },
+  {
+   "texto": "@H @F",
+   "paneles": 61
+  },
+  {
+   "texto": "MAQUINA SAL EN CALZADA",
+   "paneles": 38
+  },
+  {
+   "texto": "LAS MANOS EN EL VOLANTE · EVITA DISTRACCION",
+   "paneles": 15
   },
   {
    "texto": "BALIZA V16 POR TU SEGURIDAD",
-   "paneles": 80
+   "paneles": 14
   },
   {
-   "texto": "TU UNICA TAREA ES CONDUCIR",
-   "paneles": 72
+   "texto": "PRECAUCION BANCOS DE NIEBLA",
+   "paneles": 14
   },
   {
-   "texto": "CINTURON PASAJEROS POR FAVOR · CINTO PASAXEIROS POR FAVOR",
-   "paneles": 72
+   "texto": "MAQUINA EN TRATAMIENTO INVERNAL",
+   "paneles": 14
   },
   {
-   "texto": "MAQUINAS EN TRATAMIENTO INVERNAL",
-   "paneles": 63
+   "texto": "PRECAUCION BANCOS DE NIEBLA · PRECAUCION BANCOS DE NEBOA",
+   "paneles": 9
   },
   {
-   "texto": "CINTURON PASAJEROS POR FAVOR",
-   "paneles": 53
-  },
-  {
-   "texto": "MAS RIESGO EN CARRETERA SECUNDARIA",
-   "paneles": 47
-  },
-  {
-   "texto": "SI BEBES NO CONDUZCAS · SE BEBES NON CONDUZAS",
-   "paneles": 44
+   "texto": "MAQUINAS TRATAMIENTO INVERNAL",
+   "paneles": 9
   }
  ],
- "sha256": "55ac81239df05b16b7a0876ee17af9a1cd809fe6b04047b27d534fb9e2a0316e",
- "bytes": 263638,
+ "sha256": "71d65b89bc57fc110dc61c5acd7ed19b06e77d7b1a35e123ef1d760152a239d5",
+ "bytes": 145157,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-08T22:14:41+00:00"
+ "sellado": "2026-12-08T23:14:43+00:00"
 }
