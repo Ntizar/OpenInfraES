@@ -4,25 +4,25 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 1410,
+ "features": 1412,
  "paneles_localizados": 2541,
- "descargado": "2026-12-08T15:16:12",
+ "descargado": "2026-12-08T15:32:14",
  "mensajes_top": [
   {
    "texto": "LAS MANOS EN EL VOLANTE · EVITA DISTRACCION",
-   "paneles": 154
+   "paneles": 156
   },
   {
    "texto": "SI BEBES NO CONDUZCAS",
-   "paneles": 106
+   "paneles": 105
   },
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
-   "paneles": 82
+   "paneles": 80
   },
   {
    "texto": "TU UNICA TAREA ES CONDUCIR",
-   "paneles": 76
+   "paneles": 77
   },
   {
    "texto": "BALIZA V16 POR TU SEGURIDAD",
@@ -30,27 +30,27 @@
   },
   {
    "texto": "CINTURON PASAJEROS POR FAVOR · CINTO PASAXEIROS POR FAVOR",
-   "paneles": 68
+   "paneles": 71
   },
   {
    "texto": "CINTURON PASAJEROS POR FAVOR",
-   "paneles": 52
+   "paneles": 53
   },
   {
    "texto": "MAS RIESGO EN CARRETERA SECUNDARIA",
-   "paneles": 49
+   "paneles": 51
   },
   {
    "texto": "SI BEBES NO CONDUZCAS · SE BEBES NON CONDUZAS",
-   "paneles": 45
+   "paneles": 46
   },
   {
-   "texto": "CONTROL MOVIL DE VELOCIDAD · CONTROL MOBIL DE VELOCIDADE",
-   "paneles": 38
+   "texto": "SOL BAJO MODERE VELOCIDAD",
+   "paneles": 37
   }
  ],
- "sha256": "86ec42c6a6b26e7a4d59b98bd5af34bb3a074504ea7fe6452e26581304cd071c",
- "bytes": 313372,
+ "sha256": "a4cd09a375c1421973f577fcbbd629d8959a00777186f15035badba615e711d1",
+ "bytes": 313864,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-08T15:16:25+00:00"
+ "sellado": "2026-12-08T15:32:27+00:00"
 }
