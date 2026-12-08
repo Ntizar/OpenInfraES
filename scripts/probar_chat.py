@@ -75,7 +75,7 @@ CASOS = [
     # perfil municipal (MITECO): preguntas que antes eran «no tengo»
     ("cuántas farmacias hay en Santander", "responder", "92 farmacias"),
     ("cuántos colegios de primaria hay en Sevilla", "responder", "colegios de primaria"),
-    ("cuál es el paro en Madrid", "responder", "parados por mil"),
+    ("cuál es el paro en Madrid", "responder", "parados registrados"),
     ("densidad de Barcelona", "responder", "habitantes por km"),
     ("renta media de Madrid", "responder", "renta neta media"),
     ("cuánta gente mayor de 65 hay en Santander", "responder", "mayores de 65"),
