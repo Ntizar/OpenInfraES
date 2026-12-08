@@ -2,7 +2,7 @@
 
 **Visor:** <https://openinfraes-ntizar-ntizar.apps.nan.builders> · **Copia estática:** <https://ntizar.github.io/OpenInfraES/>
 
-**258 capas en 22 grupos temáticos** · 703.902 objetos · 1.407 campos distintos · 27 organismos · sin clave de API
+**258 capas en 22 grupos temáticos** · 703.785 objetos · 1.407 campos distintos · 27 organismos · sin clave de API
 
 No es un mapa con datos pegados detrás: es **un dato ordenado que además se puede mirar**. Cada capa
 con ficha declara de qué organismo sale, de cuándo es, qué licencia tiene y qué significa cada uno de
@@ -177,10 +177,10 @@ flowchart TD
 | **Ciudad** | 8 | 56.752 |
 | **Servicios** | 7 | 51.618 |
 | **Gas** | 6 | 843 |
-| **DGT · Tráfico** | 6 | 16.217 |
+| **DGT · Tráfico** | 6 | 16.191 |
 | **Economía** | 5 | 11.003 |
-| **Tiempo real** | 5 | 12.555 |
-| **Riesgo** | 5 | 10.259 |
+| **Tiempo real** | 5 | 12.463 |
+| **Riesgo** | 5 | 10.260 |
 | **Red eléctrica** | 4 | 5.593 |
 | **Clima** | 4 | 3.318 |
 | **Vivienda** | 2 | 8.130 |
@@ -189,7 +189,7 @@ flowchart TD
 | **Relieve** | 2 | 19.739 |
 | **Riesgo de inundación** | 2 | 3.115 |
 | **Patrimonio** | 1 | 20.116 |
-| **Total** | **258** | **703.902** |
+| **Total** | **258** | **703.785** |
 <!-- INDICE:FIN -->
 
 **Transporte** — paradas de autobús del NAP, metro y cercanías, red de Adif y AVE, puertos y
@@ -347,12 +347,12 @@ Las puertas que no se saltan:
 |---|---|
 | Capas en el visor | **258** |
 | Grupos temáticos | **22** |
-| Objetos | **703.902** |
+| Objetos | **703.785** |
 | Campos distintos documentados | **1.407** |
 | Entradas en el catálogo | **278** |
 | Organismos citados | **27** |
 | Capas servidas por WMS (imagen) | 7 |
-| Tamaño de `datos/` | 623 MB |
+| Tamaño de `datos/` | 622 MB |
 
 **Lo que se actualiza solo** (basta relanzar el script): demanda y mix de REE cada 5 minutos,
 tráfico en vivo (incidencias y paneles de la DGT), posición de los trenes, precio del día siguiente
