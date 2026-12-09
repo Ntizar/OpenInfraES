@@ -1,13 +1,13 @@
 {
  "fuente": "GTFS-Realtime (protobuf)",
- "descargado": "2026-12-08T23:43:08",
+ "descargado": "2026-12-09T00:43:08",
  "feeds": {
   "renfe": {
    "operador": "Renfe",
    "url": "https://gtfsrt.renfe.com/vehicle_positions.pb",
-   "vehiculos": 13,
-   "lineas": 8,
-   "timestamp_feed": "2026-12-08T23:43:04+00:00"
+   "vehiculos": 1,
+   "lineas": 1,
+   "timestamp_feed": "2026-12-09T00:43:02+00:00"
   }
  }
 }
