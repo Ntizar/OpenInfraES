@@ -141,15 +141,49 @@ def area_ha(geom: dict) -> float:
     return round(m2 / 10000.0, 2)
 
 
+def _motivo(ex) -> str:
+    """Motivo corto del fallo de red para el recibo heredado."""
+    if isinstance(ex, urllib.error.HTTPError):
+        return "HTTP %s" % ex.code
+    if isinstance(ex, urllib.error.URLError):
+        return "red (%s)" % (getattr(ex, "reason", ex) or ex)
+    return type(ex).__name__
+
+
+def heredar(motivo: str) -> int:
+    """Fuente caída = dato heredado, no rojo: se conserva el GeoJSON anterior y el
+    recibo lo declara. El semanal ya sabe contar los `estado: heredado`."""
+    try:
+        with open(RECIBO, encoding="utf-8") as f:
+            r = json.load(f)
+    except (OSError, json.JSONDecodeError):
+        print(f"  x humedales: {motivo} y sin recibo previo que heredar")
+        return 1
+    r["estado"] = "heredado"
+    r["heredado_motivo"] = motivo
+    r["heredado_en"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    with open(RECIBO, "w", encoding="utf-8") as f:
+        json.dump(r, f, ensure_ascii=False, indent=1)
+    print(f"  aviso: IDeE {motivo} · se conservan los {r.get('features')} humedales anteriores")
+    return 0
+
+
 def main() -> int:
     probar = "--probar" in sys.argv
     print("IDeE · Inventario Español de Zonas Húmedas (WFS hidrografía)")
     feats: list[dict] = []
-    total = hits()
+    try:
+        total = hits()
+    except (urllib.error.URLError, ET.ParseError, OSError) as ex:
+        return heredar(_motivo(ex))
     print(f"  la fuente declara {total} humedales")
     start = 0
     while True:
-        crudo = pide(start)
+        try:
+            crudo = pide(start)
+        except (urllib.error.URLError, ET.ParseError, OSError) as ex:
+            # Las páginas ya bajadas no se publican a medias: mejor el dato entero anterior.
+            return heredar(_motivo(ex))
         raiz = ET.fromstring(crudo)
         miembros = raiz.findall("wfs:member", NS)
         if not miembros:
