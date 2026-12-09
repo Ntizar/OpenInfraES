@@ -4,9 +4,9 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 677,
+ "features": 689,
  "paneles_localizados": 2541,
- "descargado": "2026-12-08T23:14:31",
+ "descargado": "2026-12-09T00:35:22",
  "mensajes_top": [
   {
    "texto": "MAQUINAS EN TRATAMIENTO INVERNAL",
@@ -14,15 +14,23 @@
   },
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
-   "paneles": 92
+   "paneles": 91
   },
   {
    "texto": "@H @F",
-   "paneles": 61
+   "paneles": 46
   },
   {
    "texto": "MAQUINA SAL EN CALZADA",
-   "paneles": 38
+   "paneles": 35
+  },
+  {
+   "texto": "PRECAUCION BANCOS DE NIEBLA",
+   "paneles": 21
+  },
+  {
+   "texto": "PRECAUCION BANCOS DE NIEBLA · PRECAUCION BANCOS DE NEBOA",
+   "paneles": 15
   },
   {
    "texto": "LAS MANOS EN EL VOLANTE · EVITA DISTRACCION",
@@ -33,24 +41,16 @@
    "paneles": 14
   },
   {
-   "texto": "PRECAUCION BANCOS DE NIEBLA",
-   "paneles": 14
-  },
-  {
    "texto": "MAQUINA EN TRATAMIENTO INVERNAL",
    "paneles": 14
   },
   {
-   "texto": "PRECAUCION BANCOS DE NIEBLA · PRECAUCION BANCOS DE NEBOA",
-   "paneles": 9
-  },
-  {
-   "texto": "MAQUINAS TRATAMIENTO INVERNAL",
-   "paneles": 9
+   "texto": "VELOCIDAD CONTROLADA POR RADAR · VELOCITAT CONTROLADA PER RADAR",
+   "paneles": 8
   }
  ],
- "sha256": "71d65b89bc57fc110dc61c5acd7ed19b06e77d7b1a35e123ef1d760152a239d5",
- "bytes": 145157,
+ "sha256": "bf6be8a6d2a0e5ca54b5ab0236d3512acadac39e66a5308e245d2b0ff879e7cc",
+ "bytes": 148302,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-08T23:14:43+00:00"
+ "sellado": "2026-12-09T00:36:58+00:00"
 }
