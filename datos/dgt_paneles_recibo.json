@@ -4,9 +4,9 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 563,
+ "features": 593,
  "paneles_localizados": 2543,
- "descargado": "2026-12-09T20:18:30",
+ "descargado": "2026-12-09T21:17:40",
  "mensajes_top": [
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
@@ -14,15 +14,19 @@
   },
   {
    "texto": "@H @F",
-   "paneles": 86
+   "paneles": 84
   },
   {
-   "texto": "CONTROL MOVIL DE VELOCIDAD · CONTROL MOBIL DE VELOCIDADE",
-   "paneles": 23
+   "texto": "MAQUINAS EN TRATAMIENTO INVERNAL",
+   "paneles": 18
   },
   {
    "texto": "CON NIEBLA MODERE VELOCIDAD",
    "paneles": 17
+  },
+  {
+   "texto": "CONTROL MOVIL DE VELOCIDAD · CONTROL MOBIL DE VELOCIDADE",
+   "paneles": 16
   },
   {
    "texto": "CONTROL MOVIL DE VELOCIDAD",
@@ -37,11 +41,7 @@
    "paneles": 10
   },
   {
-   "texto": "CONTROL DE VELOCIDAD POR RADAR · CONTROL DE VELOCIDADE POR RADAR",
-   "paneles": 10
-  },
-  {
-   "texto": "EN SE-20 ALTERNATIVO SE30 Y SE31",
+   "texto": "MAQUINA EN TRATAMIENTO INVERNAL",
    "paneles": 9
   },
   {
@@ -49,8 +49,8 @@
    "paneles": 8
   }
  ],
- "sha256": "efa52b662e881f849118a5aee2507d700f39abb6cec14be33598095cb55ece6d",
- "bytes": 121576,
+ "sha256": "c1326466f94639e8f3fb04009a3d132cbe0a248430eae8410e47306c0bead8dc",
+ "bytes": 127810,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-09T20:18:41+00:00"
+ "sellado": "2026-12-09T21:17:53+00:00"
 }
