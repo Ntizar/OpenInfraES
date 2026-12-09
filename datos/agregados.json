@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-09T14:20:21Z",
+ "generado": "2026-12-09T14:43:08Z",
  "nota": "Agregados calculados de los GeoJSON de datos/. No se edita a mano.",
  "agua": {
   "capacidad_hm3": 56486,
@@ -10,7 +10,7 @@
   "fuente": "MITECO · Boletín Hidrológico"
  },
  "sismos": {
-  "n": 78,
+  "n": 79,
   "max": 3.2,
   "dias": 7,
   "fuente": "EMSC-CSEM (seismicportal.eu)"
@@ -21,7 +21,7 @@
   "fuente": "DGT · NAP de Tráfico (DATEX II)"
  },
  "trenes": {
-  "vehiculos": 470,
+  "vehiculos": 423,
   "operadores": [
    "Renfe"
   ],
@@ -49,9 +49,9 @@
   },
   "mas_frio": {
    "provincia": "Segovia",
-   "temperatura": 1.2
+   "temperatura": 1.1
   },
-  "actualizado": "2026-12-09T15:15",
+  "actualizado": "2026-12-09T15:30",
   "provincias": 52,
   "fuente": "Open-Meteo",
   "nota": "Modelo interpolado, no estación oficial. Los avisos oficiales son la capa aemet-zonas."
@@ -64,5 +64,5 @@
   "agregado_plantas_tecnologia.csv": "a93f148e9c115591fc770e26a6e37ce0cca1126ce9e7ce316928e319bc666382"
  },
  "huellas_bytes": 4874,
- "sellado": "2026-12-09T14:20:28+00:00"
+ "sellado": "2026-12-09T14:43:08+00:00"
 }
