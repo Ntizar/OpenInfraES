@@ -4,53 +4,53 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 540,
+ "features": 536,
  "paneles_localizados": 2541,
- "descargado": "2026-12-09T04:21:46",
+ "descargado": "2026-12-09T05:19:15",
  "mensajes_top": [
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
-   "paneles": 91
+   "paneles": 90
   },
   {
    "texto": "@H @F",
-   "paneles": 65
+   "paneles": 63
   },
   {
-   "texto": "MAQUINAS EN TRATAMIENTO INVERNAL",
-   "paneles": 47
+   "texto": "PRECAUCION BANCOS DE NIEBLA",
+   "paneles": 28
   },
   {
    "texto": "PRECAUCION BANCOS DE NIEBLA · PRECAUCION BANCOS DE NEBOA",
    "paneles": 25
   },
   {
-   "texto": "PRECAUCION BANCOS DE NIEBLA",
-   "paneles": 23
+   "texto": "VELOCIDAD CONTROLADA POR RADAR · VELOCITAT CONTROLADA PER RADAR",
+   "paneles": 9
+  },
+  {
+   "texto": "LAS MANOS EN EL VOLANTE · EVITA DISTRACCION",
+   "paneles": 9
   },
   {
    "texto": "CON NIEBLA MODERE VELOCIDAD",
-   "paneles": 9
-  },
-  {
-   "texto": "VELOCIDAD CONTROLADA POR RADAR · VELOCITAT CONTROLADA PER RADAR",
-   "paneles": 9
+   "paneles": 8
   },
   {
    "texto": "CARRIL IZQUIERDO BUS-VAO · CARRIL ESQUERRE BUS-VAO",
    "paneles": 7
   },
   {
-   "texto": "LAS MANOS EN EL VOLANTE · EVITA DISTRACCION",
+   "texto": "AUMENTE DISTANCIA DE SEGURIDAD",
    "paneles": 7
   },
   {
-   "texto": "AUMENTE DISTANCIA DE SEGURIDAD",
+   "texto": "CON NIEBLA MODERE LA VELOCIDAD · CON NEBOA MODERE A VELOCIDADE",
    "paneles": 7
   }
  ],
- "sha256": "f9efaaed571d02f2cb2bffc405274002d177422952b18bb4a38476af305123fd",
- "bytes": 116540,
+ "sha256": "0c2009e1fd6710dc9f41096a10ff4758935df0bc77b8a703e69234af70995e1a",
+ "bytes": 116252,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-09T04:22:00+00:00"
+ "sellado": "2026-12-09T05:19:27+00:00"
 }
