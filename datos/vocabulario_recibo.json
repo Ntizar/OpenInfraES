@@ -2,15 +2,15 @@
  "capa": "vocabulario",
  "titulo": "Vocabulario de códigos de las fuentes",
  "fuente": "datos/vocabulario.json (a mano) medido sobre los GeoJSON publicados",
- "generado": "2026-12-08T06:21:26Z",
+ "generado": "2026-12-09T06:21:48Z",
  "campos_declarados": 18,
  "codigos_comunes": 9,
  "sin_diccionario": 7,
- "campos_enumerados": 279,
- "campos_con_diccionario": 58,
- "campos_con_huecos": 224,
- "valores": 235013,
- "cobertura_pct": 57.7,
+ "campos_enumerados": 286,
+ "campos_con_diccionario": 59,
+ "campos_con_huecos": 230,
+ "valores": 239875,
+ "cobertura_pct": 56.57,
  "huecos": {
   "aforos.sensor": {
    "CAUDALIMETRO": 1,
@@ -67,16 +67,15 @@
    "FUERTEVENTURA": 1
   },
   "dgt_incidencias.subtipo": {
-   "visibilityReduced": 29,
+   "visibilityReduced": 11,
    "driveCarefully": 4,
    "noOvertaking": 2,
    "slipperyRoad": 2,
-   "vehicleWithOverwideLoad": 1,
-   "badWeather": 1
+   "vehicleWithOverwideLoad": 1
   },
   "dgt_incidencias.carril": {
-   "carPoolLane": 2,
-   "middleLane": 1
+   "carPoolLane": 6,
+   "middleLane": 2
   },
   "dgt_incidencias.carretera": {
    "RM": 1
@@ -1166,6 +1165,43 @@
   "nap_lineas_metro-madrid.linea": {
    "R": 2
   },
+  "phes_anu_espana.cls": {
+   "A": 764,
+   "AA": 136,
+   "AAA": 1
+  },
+  "phes_inf.cls": {
+   "A": 688,
+   "AA": 115,
+   "AAA": 1
+  },
+  "phes_presa.cls": {
+   "A": 1064,
+   "AA": 183,
+   "AAA": 1
+  },
+  "phes_sup.cls": {
+   "A": 749,
+   "AA": 134,
+   "AAA": 1
+  },
+  "phes_sup.reservoir_id": {
+   "RES_146686": 21,
+   "RES_148467": 5,
+   "RES_146707": 4,
+   "RES_147561": 3,
+   "RES_146668": 3,
+   "RES_13383": 3,
+   "RES_146678": 2,
+   "RES_148495": 2,
+   "RES_146745": 1,
+   "RES_1095888": 1
+  },
+  "phes_tunel.cls": {
+   "A": 749,
+   "AA": 134,
+   "AAA": 1
+  },
   "sismos.region": {
    "FRANCE": 2
   },
@@ -1176,5 +1212,5 @@
    "VL": 1
   }
  },
- "texto": "279 campos enumerados · 57.7% de los valores con etiqueta · 224 campos con códigos sin traducir"
+ "texto": "286 campos enumerados · 56.6% de los valores con etiqueta · 230 campos con códigos sin traducir"
 }
