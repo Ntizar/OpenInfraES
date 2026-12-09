@@ -4,37 +4,33 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 776,
+ "features": 755,
  "paneles_localizados": 2543,
- "descargado": "2026-12-09T16:21:10",
+ "descargado": "2026-12-09T17:16:39",
  "mensajes_top": [
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
-   "paneles": 82
+   "paneles": 84
   },
   {
    "texto": "@H @F",
-   "paneles": 80
+   "paneles": 82
   },
   {
    "texto": "CONTROL MOVIL DE VELOCIDAD",
-   "paneles": 34
+   "paneles": 48
   },
   {
-   "texto": "SOL BAJO MODERE VELOCIDAD",
-   "paneles": 34
+   "texto": "CONTROL MOVIL DE VELOCIDAD · CONTROL MOBIL DE VELOCIDADE",
+   "paneles": 21
   },
   {
    "texto": "PRECAUCION BANCOS DE NIEBLA",
    "paneles": 19
   },
   {
-   "texto": "CONTROL MOVIL DE VELOCIDAD · CONTROL MOBIL DE VELOCIDADE",
-   "paneles": 17
-  },
-  {
    "texto": "VELOCIDAD CONTROLADA POR RADAR · VELOCITAT CONTROLADA PER RADAR",
-   "paneles": 11
+   "paneles": 10
   },
   {
    "texto": "CONTROL DE VELOCIDAD POR RADAR · CONTROL DE VELOCIDADE POR RADAR",
@@ -47,10 +43,14 @@
   {
    "texto": "ENTRADA PROHIBIDA · CARRIL CERRADO",
    "paneles": 8
+  },
+  {
+   "texto": "DIAS 10 Y 14 OBRAS ENLACE N601 Y VA-30 · INFORMESE Y PLANIFIQUE SU VIAJE",
+   "paneles": 7
   }
  ],
- "sha256": "bad61fadae37611046864cb37688e8ced07feeeee29980ba16b5109e62439509",
- "bytes": 166784,
+ "sha256": "f4498587022c1d8db533e644155b8030fa31ba10a3a0b4ed9cd1d98f43511a32",
+ "bytes": 162952,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-09T16:21:25+00:00"
+ "sellado": "2026-12-09T17:16:52+00:00"
 }
