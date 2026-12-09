@@ -1,66 +1,71 @@
 {
  "paso": 0.05,
- "generado": "2026-12-09T06:30:04Z",
+ "generado": "2026-12-09T06:43:08Z",
  "capas": {
-  "residuos": {
-   "total": 14,
-   "celdas": 11,
-   "bytes": 211
-  },
-  "petrolifero": {
-   "total": 133,
-   "celdas": 99,
-   "bytes": 1539
-  },
-  "embalses": {
-   "total": 402,
-   "celdas": 390,
-   "bytes": 5857
-  },
-  "vivienda-turistica": {
-   "total": 8111,
-   "celdas": 7034,
-   "bytes": 104674
-  },
-  "tejido-productivo": {
-   "total": 4143,
-   "celdas": 3766,
-   "bytes": 56026
-  },
-  "vertidos": {
-   "total": 2453,
-   "celdas": 2210,
-   "bytes": 32903
+  "nucleos": {
+   "total": 37469,
+   "celdas": 12203,
+   "bytes": 182563
   },
   "trafico-estaciones": {
    "total": 1074,
    "celdas": 538,
    "bytes": 7772
   },
-  "sct-camaras": {
-   "total": 38,
-   "celdas": 24,
-   "bytes": 391
+  "dgt-electrolineras": {
+   "total": 12144,
+   "celdas": 2793,
+   "bytes": 41705
   },
-  "dgt-paneles": {
-   "total": 735,
-   "celdas": 431,
-   "bytes": 6494
+  "paradas-autobus": {
+   "total": 207881,
+   "celdas": 8934,
+   "bytes": 134875
   },
-  "dgt-incidencias": {
-   "total": 798,
-   "celdas": 522,
-   "bytes": 7849
+  "carburantes": {
+   "total": 11466,
+   "celdas": 4328,
+   "bytes": 64656
+  },
+  "gtfsrt": {
+   "total": 502,
+   "celdas": 234,
+   "bytes": 3506
+  },
+  "calidad-aire-vivo": {
+   "total": 496,
+   "celdas": 382,
+   "bytes": 5754
+  },
+  "incendios-activos": {
+   "total": 34,
+   "celdas": 34,
+   "bytes": 563
   },
   "sismos": {
-   "total": 74,
-   "celdas": 69,
-   "bytes": 1091
+   "total": 75,
+   "celdas": 70,
+   "bytes": 1107
   },
-  "sanidad-ign": {
-   "total": 3531,
-   "celdas": 2171,
-   "bytes": 32517
+  "patrimonio-ign": {
+   "total": 20116,
+   "celdas": 8157,
+   "bytes": 121286
+  },
+  "ciudad-cementerios": {
+   "total": 19242,
+   "celdas": 10468,
+   "bytes": 155952
+  },
+  "ciudad-docencia": {
+   "total": 33232,
+   "celdas": 5452,
+   "bytes": 81906
+  },
+  "cimas-ign": {
+   "total": 14793,
+   "celdas": 6370,
+   "bytes": 94694
   }
  }
 }
