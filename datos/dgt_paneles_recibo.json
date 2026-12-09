@@ -4,53 +4,53 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 593,
+ "features": 686,
  "paneles_localizados": 2543,
- "descargado": "2026-12-09T21:17:40",
+ "descargado": "2026-12-09T22:17:24",
  "mensajes_top": [
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
-   "paneles": 91
+   "paneles": 90
   },
   {
    "texto": "@H @F",
-   "paneles": 84
+   "paneles": 82
   },
   {
    "texto": "MAQUINAS EN TRATAMIENTO INVERNAL",
-   "paneles": 18
+   "paneles": 68
   },
   {
    "texto": "CON NIEBLA MODERE VELOCIDAD",
-   "paneles": 17
+   "paneles": 19
   },
   {
-   "texto": "CONTROL MOVIL DE VELOCIDAD · CONTROL MOBIL DE VELOCIDADE",
+   "texto": "MAQUINA SAL EN CALZADA",
    "paneles": 16
+  },
+  {
+   "texto": "PRECAUCION BANCOS DE NIEBLA",
+   "paneles": 15
   },
   {
    "texto": "CONTROL MOVIL DE VELOCIDAD",
    "paneles": 14
   },
   {
-   "texto": "PRECAUCION BANCOS DE NIEBLA",
-   "paneles": 14
-  },
-  {
    "texto": "VELOCIDAD CONTROLADA POR RADAR · VELOCITAT CONTROLADA PER RADAR",
-   "paneles": 10
+   "paneles": 9
   },
   {
    "texto": "MAQUINA EN TRATAMIENTO INVERNAL",
    "paneles": 9
   },
   {
-   "texto": "ENTRADA PROHIBIDA · CARRIL CERRADO",
+   "texto": "MAQUINA EN TRATAMIENTO INVERNAL · KM 30-> 124",
    "paneles": 8
   }
  ],
- "sha256": "c1326466f94639e8f3fb04009a3d132cbe0a248430eae8410e47306c0bead8dc",
- "bytes": 127810,
+ "sha256": "b043e09287e0990e5ab688d67ea39b3bf5dc1b7fffce95ca54769b9451ea40e2",
+ "bytes": 146935,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-09T21:17:53+00:00"
+ "sellado": "2026-12-09T22:17:35+00:00"
 }
