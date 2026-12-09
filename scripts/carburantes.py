@@ -12,6 +12,9 @@ llevan espacios y tildes («Precio Gasoleo A», «Longitud (WGS84)»).
 import json
 import os
 import subprocess
+import sys
+import time
+import datetime
 import tempfile
 
 UA = {"User-Agent": "OpenInfraES/1.0", "Accept": "application/json"}
@@ -46,14 +49,62 @@ def num(v):
         return None
 
 
+def descargar(tmp, intentos=2, tope=150):
+    """Baja el JSON del MITECO. Devuelve (datos, motivo_de_fallo).
+
+    El servidor corta el handshake TLS con urllib (SSLEOFError), asi que se baja
+    con curl y se parsea aqui. Y desde el 7-dic-2026 responde HTTP 503 con una
+    pagina de error en HTML: sin esta comprobacion, `json.loads` reventaba en la
+    primera linea y el refresco diario salia rojo siete dias seguidos (el dato
+    servido seguia siendo bueno, pero el rojo escondia cualquier fallo real).
+    """
+    motivo = "sin respuesta"
+    for intento in range(intentos):
+        try:
+            r = subprocess.run(
+                ["curl", "-s", "-L", "--max-time", str(tope), "-A", UA["User-Agent"],
+                 "-w", "%{http_code}", "-o", tmp, URL],
+                capture_output=True, text=True, timeout=tope + 30)
+            codigo = (r.stdout or "").strip()[-3:]
+            motivo = "HTTP %s" % (codigo or r.returncode)
+            if codigo == "200" and os.path.exists(tmp) and os.path.getsize(tmp) > 1000:
+                with open(tmp, "rb") as fh:
+                    d = json.loads(fh.read().decode("utf-8-sig"))
+                if d.get("ListaEESSPrecio"):
+                    return d, None
+                motivo = "JSON sin estaciones"
+        except (subprocess.TimeoutExpired, json.JSONDecodeError, UnicodeDecodeError) as ex:
+            motivo = type(ex).__name__
+        if intento + 1 < intentos:
+            time.sleep(15)
+    return None, motivo
+
+
+def heredar(motivo):
+    """Fuente caida = dato heredado, no rojo. Conserva el ultimo GeoJSON bueno y
+    marca el recibo (`estado: heredado`), que es lo que leen `cerrar` y el visor."""
+    rec = DEST.replace(".geojson", "_recibo.json")
+    try:
+        with open(rec, encoding="utf-8") as fh:
+            r = json.load(fh)
+    except (OSError, json.JSONDecodeError):
+        print("  x carburantes: %s y sin recibo previo que heredar" % motivo)
+        return 1
+    r["estado"] = "heredado"
+    r["heredado_motivo"] = motivo
+    r["heredado_en"] = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+    with open(rec, "w", encoding="utf-8") as fh:
+        json.dump(r, fh, ensure_ascii=False, indent=1)
+    print("  aviso: MITECO %s · se conserva el dato anterior (%s estaciones, fecha %s)"
+          % (motivo, r.get("features"), r.get("fecha_dato")))
+    return 0
+
+
 def main():
-    # el servidor del MITECO corta el handshake TLS con urllib (SSLEOFError);
-    # curl negocia bien, asi que se descarga con curl y se parsea aqui
     tmp = os.path.join(tempfile.gettempdir(), "carburantes_miteco.json")
-    subprocess.run(["curl", "-s", "-L", "--max-time", "300", "-A", UA["User-Agent"],
-                    "-o", tmp, URL], check=True)
-    with open(tmp, "rb") as fh:
-        d = json.loads(fh.read().decode("utf-8-sig"))
+    d, motivo = descargar(tmp)
+    if d is None:
+        return heredar(motivo)
 
     fecha = d.get("Fecha")
     ests = d.get("ListaEESSPrecio", [])
@@ -129,7 +180,8 @@ def main():
     print("  GLP %d · GNC %d · GNL %d · H2 %d" % (
         recibo["con_glp"], recibo["con_gnc"], recibo["con_gnl"], recibo["con_hidrogeno"]))
     print("  -> datos/carburantes.geojson (%.0f KB)" % kb)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
