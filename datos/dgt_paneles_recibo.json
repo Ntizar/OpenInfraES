@@ -4,13 +4,13 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 755,
+ "features": 697,
  "paneles_localizados": 2543,
- "descargado": "2026-12-09T17:16:39",
+ "descargado": "2026-12-09T18:20:21",
  "mensajes_top": [
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
-   "paneles": 84
+   "paneles": 86
   },
   {
    "texto": "@H @F",
@@ -18,26 +18,26 @@
   },
   {
    "texto": "CONTROL MOVIL DE VELOCIDAD",
-   "paneles": 48
+   "paneles": 46
   },
   {
    "texto": "CONTROL MOVIL DE VELOCIDAD · CONTROL MOBIL DE VELOCIDADE",
-   "paneles": 21
+   "paneles": 24
   },
   {
    "texto": "PRECAUCION BANCOS DE NIEBLA",
-   "paneles": 19
+   "paneles": 17
   },
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR · VELOCITAT CONTROLADA PER RADAR",
-   "paneles": 10
+   "paneles": 11
   },
   {
    "texto": "CONTROL DE VELOCIDAD POR RADAR · CONTROL DE VELOCIDADE POR RADAR",
    "paneles": 10
   },
   {
-   "texto": "MODERE VELOCIDAD · MODERE VELOCITAT",
+   "texto": "EN SE-20 ALTERNATIVO SE30 Y SE31",
    "paneles": 9
   },
   {
@@ -45,12 +45,12 @@
    "paneles": 8
   },
   {
-   "texto": "DIAS 10 Y 14 OBRAS ENLACE N601 Y VA-30 · INFORMESE Y PLANIFIQUE SU VIAJE",
-   "paneles": 7
+   "texto": "NIEBLA MODERE VELOCIDAD",
+   "paneles": 8
   }
  ],
- "sha256": "f4498587022c1d8db533e644155b8030fa31ba10a3a0b4ed9cd1d98f43511a32",
- "bytes": 162952,
+ "sha256": "5b8c24987bc835d21dda2b0b4e1080aed63462f301e9301a10d6dc8e159c9247",
+ "bytes": 150355,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-09T17:16:52+00:00"
+ "sellado": "2026-12-09T18:20:31+00:00"
 }
