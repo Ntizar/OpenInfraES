@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-10T22:18:26",
+ "generado": "2026-12-10T23:18:17",
  "esquema": 1,
  "nota": "Contrato machine-readable del catálogo. La licencia va en tres estados: «pendiente» NO se expone en un MCP público hasta evaluarla.",
  "total": 284,
@@ -16,7 +16,7 @@
    "3": 21
   },
   "descargables_ligeros": 165,
-  "kb_total": 437591.0
+  "kb_total": 437613.0
  },
  "avisos": {
   "pendiente": [
@@ -124,10 +124,10 @@
    "ultima_verificacion": "2026-12-10",
    "crs": "EPSG:4326",
    "features": 43,
-   "bytes": 217362,
+   "bytes": 217353,
    "kb": 212.3,
    "fecha_dato": "20261210",
-   "fecha_descarga": "2026-12-10T22:18:19",
+   "fecha_descarga": "2026-12-10T23:18:09",
    "edad_dias": 0,
    "caducado": false
   },
@@ -1180,9 +1180,9 @@
    "features": 52,
    "bytes": null,
    "kb": null,
-   "fecha_dato": "2026-12-10T23:15",
-   "fecha_descarga": "2026-12-10T22:18:25Z",
-   "edad_dias": 0,
+   "fecha_dato": "2026-12-11T00:15",
+   "fecha_descarga": "2026-12-10T23:18:16Z",
+   "edad_dias": -1,
    "caducado": false
   },
   "clima-provincias": {
@@ -1209,11 +1209,11 @@
    "ultima_verificacion": "2026-12-10",
    "crs": "EPSG:4326",
    "features": 52,
-   "bytes": 48778,
-   "kb": 47.6,
-   "fecha_dato": "2026-12-10T23:15",
-   "fecha_descarga": "2026-12-10T22:18:25Z",
-   "edad_dias": 0,
+   "bytes": 48839,
+   "kb": 47.7,
+   "fecha_dato": "2026-12-11T00:15",
+   "fecha_descarga": "2026-12-10T23:18:16Z",
+   "edad_dias": -1,
    "caducado": false
   },
   "clima-temperatura": {
@@ -1240,11 +1240,11 @@
    "ultima_verificacion": "2026-12-10",
    "crs": "EPSG:4326",
    "features": 52,
-   "bytes": 48778,
-   "kb": 47.6,
-   "fecha_dato": "2026-12-10T23:15",
-   "fecha_descarga": "2026-12-10T22:18:25Z",
-   "edad_dias": 0,
+   "bytes": 48839,
+   "kb": 47.7,
+   "fecha_dato": "2026-12-11T00:15",
+   "fecha_descarga": "2026-12-10T23:18:16Z",
+   "edad_dias": -1,
    "caducado": false
   },
   "clima-viento": {
@@ -1271,11 +1271,11 @@
    "ultima_verificacion": "2026-12-10",
    "crs": "EPSG:4326",
    "features": 52,
-   "bytes": 54171,
-   "kb": 52.9,
-   "fecha_dato": "2026-12-10T23:15",
-   "fecha_descarga": "2026-12-10T22:18:25Z",
-   "edad_dias": 0,
+   "bytes": 54251,
+   "kb": 53.0,
+   "fecha_dato": "2026-12-11T00:15",
+   "fecha_descarga": "2026-12-10T23:18:16Z",
+   "edad_dias": -1,
    "caducado": false
   },
   "conducciones-combustible": {
@@ -1518,9 +1518,9 @@
    "ttl_segundos": 300,
    "ultima_verificacion": "2026-12-10",
    "crs": "EPSG:4326",
-   "features": 800,
-   "bytes": 349272,
-   "kb": 341.1,
+   "features": 785,
+   "bytes": 344867,
+   "kb": 336.8,
    "fecha_dato": "2026-12-10",
    "fecha_descarga": "2026-12-10",
    "edad_dias": 0,
@@ -1549,9 +1549,9 @@
    "ttl_segundos": 2592000,
    "ultima_verificacion": "2026-12-10",
    "crs": "EPSG:4326",
-   "features": 687,
-   "bytes": 146489,
-   "kb": 143.1,
+   "features": 812,
+   "bytes": 173124,
+   "kb": 169.1,
    "fecha_dato": "2026-12-10",
    "fecha_descarga": "2026-12-10",
    "edad_dias": 0,
