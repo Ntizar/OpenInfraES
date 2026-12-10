@@ -3,19 +3,19 @@
  "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
  "url": "https://open-meteo.com/",
  "licencia": "CC BY 4.0",
- "descargado": "2026-12-10T07:43:12Z",
- "actualizado": "2026-12-10T08:30",
+ "descargado": "2026-12-10T08:25:03Z",
+ "actualizado": "2026-12-10T09:15",
  "features": 52,
  "barbas": 242,
  "provincias": 52,
- "temperatura_media": 3.1,
+ "temperatura_media": 3.5,
  "mas_caliente": {
   "provincia": "Las Palmas",
-  "temperatura": 15.8
+  "temperatura": 16.0
  },
  "mas_frio": {
-  "provincia": "Teruel",
-  "temperatura": -3.6
+  "provincia": "Soria",
+  "temperatura": -2.6
  },
  "nota": "Modelo interpolado, no estación oficial. Los avisos oficiales son la capa aemet-zonas.",
  "metodo": "una llamada por lotes a /v1/forecast (current) y rejilla IDW vectorial propia"
