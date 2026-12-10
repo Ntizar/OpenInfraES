@@ -4,53 +4,53 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 767,
+ "features": 749,
  "paneles_localizados": 2543,
- "descargado": "2026-12-10T11:18:57",
+ "descargado": "2026-12-10T12:26:59",
  "mensajes_top": [
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
-   "paneles": 79
+   "paneles": 81
   },
   {
    "texto": "@H @F",
-   "paneles": 72
-  },
-  {
-   "texto": "CON NIEBLA MODERE VELOCIDAD",
-   "paneles": 33
+   "paneles": 76
   },
   {
    "texto": "CONTROLES MOVILES DE VELOCIDAD",
    "paneles": 32
   },
   {
-   "texto": "PRECAUCION BANCOS DE NIEBLA",
-   "paneles": 23
+   "texto": "CON NIEBLA MODERE VELOCIDAD",
+   "paneles": 28
   },
   {
    "texto": "CONTROL DE VELOCIDAD POR RADAR · CONTROL DE VELOCIDADE POR RADAR",
    "paneles": 23
   },
   {
-   "texto": "CONTROL MOVIL DE VELOCIDAD",
-   "paneles": 12
+   "texto": "PRECAUCION BANCOS DE NIEBLA",
+   "paneles": 16
   },
   {
-   "texto": "MODERE VELOCIDAD",
-   "paneles": 9
+   "texto": "CONTROL MOVIL DE VELOCIDAD",
+   "paneles": 14
+  },
+  {
+   "texto": "HASTA KM 73 ARCEN DERECHO",
+   "paneles": 10
   },
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR · VELOCITAT CONTROLADA PER RADAR",
    "paneles": 9
   },
   {
-   "texto": "PRECAUCION BANCOS DE NEBOA · PRECAUCION BANCOS DE NIEBLA",
-   "paneles": 8
+   "texto": "CONTROLES MOVILES DE VELOCIDAD · CONTROLS MOBILS DE VELOCITAT",
+   "paneles": 9
   }
  ],
- "sha256": "0bb2f124bd888aa6559d0c28b9c3c1cbd95e54ea0ef1a1bc360aad33549090b7",
- "bytes": 164396,
+ "sha256": "901e74fcb4bf2fc73ec6a0cda5cd111841d8ce7fba68655b8814e94d821163f8",
+ "bytes": 160984,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-10T11:19:09+00:00"
+ "sellado": "2026-12-10T12:27:16+00:00"
 }
