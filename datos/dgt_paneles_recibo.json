@@ -4,25 +4,21 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 749,
+ "features": 722,
  "paneles_localizados": 2543,
- "descargado": "2026-12-10T12:26:59",
+ "descargado": "2026-12-10T13:20:27",
  "mensajes_top": [
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
-   "paneles": 81
+   "paneles": 83
   },
   {
    "texto": "@H @F",
-   "paneles": 76
+   "paneles": 79
   },
   {
    "texto": "CONTROLES MOVILES DE VELOCIDAD",
-   "paneles": 32
-  },
-  {
-   "texto": "CON NIEBLA MODERE VELOCIDAD",
-   "paneles": 28
+   "paneles": 31
   },
   {
    "texto": "CONTROL DE VELOCIDAD POR RADAR · CONTROL DE VELOCIDADE POR RADAR",
@@ -33,24 +29,28 @@
    "paneles": 16
   },
   {
-   "texto": "CONTROL MOVIL DE VELOCIDAD",
+   "texto": "CON NIEBLA MODERE VELOCIDAD",
    "paneles": 14
+  },
+  {
+   "texto": "VELOCIDAD CONTROLADA POR RADAR · VELOCITAT CONTROLADA PER RADAR",
+   "paneles": 10
   },
   {
    "texto": "HASTA KM 73 ARCEN DERECHO",
    "paneles": 10
   },
   {
-   "texto": "VELOCIDAD CONTROLADA POR RADAR · VELOCITAT CONTROLADA PER RADAR",
-   "paneles": 9
+   "texto": "ENTRADA PROHIBIDA · CARRIL CERRADO",
+   "paneles": 8
   },
   {
-   "texto": "CONTROLES MOVILES DE VELOCIDAD · CONTROLS MOBILS DE VELOCITAT",
-   "paneles": 9
+   "texto": "MODERE VELOCIDAD",
+   "paneles": 7
   }
  ],
- "sha256": "901e74fcb4bf2fc73ec6a0cda5cd111841d8ce7fba68655b8814e94d821163f8",
- "bytes": 160984,
+ "sha256": "02f045cc84681919807e73a03b40a5e837eae49a1604e40480adfa6df94e47b3",
+ "bytes": 154832,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-10T12:27:16+00:00"
+ "sellado": "2026-12-10T13:20:39+00:00"
 }
