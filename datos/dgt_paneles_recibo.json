@@ -4,9 +4,9 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 722,
+ "features": 703,
  "paneles_localizados": 2543,
- "descargado": "2026-12-10T13:20:27",
+ "descargado": "2026-12-10T14:20:44",
  "mensajes_top": [
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
@@ -14,19 +14,15 @@
   },
   {
    "texto": "@H @F",
-   "paneles": 79
+   "paneles": 78
   },
   {
    "texto": "CONTROLES MOVILES DE VELOCIDAD",
-   "paneles": 31
+   "paneles": 28
   },
   {
    "texto": "CONTROL DE VELOCIDAD POR RADAR · CONTROL DE VELOCIDADE POR RADAR",
-   "paneles": 23
-  },
-  {
-   "texto": "PRECAUCION BANCOS DE NIEBLA",
-   "paneles": 16
+   "paneles": 22
   },
   {
    "texto": "CON NIEBLA MODERE VELOCIDAD",
@@ -34,23 +30,27 @@
   },
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR · VELOCITAT CONTROLADA PER RADAR",
-   "paneles": 10
+   "paneles": 9
   },
   {
    "texto": "HASTA KM 73 ARCEN DERECHO",
-   "paneles": 10
+   "paneles": 9
+  },
+  {
+   "texto": "MODERE VELOCIDAD",
+   "paneles": 8
   },
   {
    "texto": "ENTRADA PROHIBIDA · CARRIL CERRADO",
    "paneles": 8
   },
   {
-   "texto": "MODERE VELOCIDAD",
+   "texto": "CARRIL IZQUIERDO BUS-VAO · CARRIL ESQUERRE BUS-VAO",
    "paneles": 7
   }
  ],
- "sha256": "02f045cc84681919807e73a03b40a5e837eae49a1604e40480adfa6df94e47b3",
- "bytes": 154832,
+ "sha256": "5ed9bc4577045a697810a8e3c428f229aff803748da07c719e109f6160646c79",
+ "bytes": 150973,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-10T13:20:39+00:00"
+ "sellado": "2026-12-10T14:20:57+00:00"
 }
