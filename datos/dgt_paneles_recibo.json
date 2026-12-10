@@ -4,33 +4,41 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 786,
+ "features": 778,
  "paneles_localizados": 2543,
- "descargado": "2026-12-09T23:16:07",
+ "descargado": "2026-12-10T00:41:07",
  "mensajes_top": [
   {
    "texto": "MAQUINAS EN TRATAMIENTO INVERNAL",
-   "paneles": 156
+   "paneles": 153
   },
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
-   "paneles": 86
+   "paneles": 84
   },
   {
    "texto": "@H @F",
-   "paneles": 78
-  },
-  {
-   "texto": "MAQUINA SAL EN CALZADA",
-   "paneles": 47
+   "paneles": 80
   },
   {
    "texto": "CON NIEBLA MODERE VELOCIDAD",
+   "paneles": 44
+  },
+  {
+   "texto": "MAQUINA SAL EN CALZADA",
    "paneles": 38
   },
   {
    "texto": "MAQUINA EN TRATAMIENTO INVERNAL",
    "paneles": 19
+  },
+  {
+   "texto": "OBRA MOVIL HASTA KM 6",
+   "paneles": 9
+  },
+  {
+   "texto": "PRECAUCION BANCOS DE NEBOA · PRECAUCION BANCOS DE NIEBLA",
+   "paneles": 9
   },
   {
    "texto": "MAQUINA EN TRATAMIENTO INVERNAL · KM 30-> 124",
@@ -39,18 +47,10 @@
   {
    "texto": "CARRIL IZQUIERDO BUS-VAO · CARRIL ESQUERRE BUS-VAO",
    "paneles": 7
-  },
-  {
-   "texto": "VELOCIDAD CONTROLADA POR RADAR · VELOCITAT CONTROLADA PER RADAR",
-   "paneles": 7
-  },
-  {
-   "texto": "PRECAUCION BANCOS DE NEBOA · PRECAUCION BANCOS DE NIEBLA",
-   "paneles": 7
   }
  ],
- "sha256": "b761cb5de39c5fba582decfd9baf1b1919ff885dea83d1046f95d5ffb43721e1",
- "bytes": 168070,
+ "sha256": "adafeb3ddcad0c2f8ec245ccfe180aa5bcc198b9dd940469e0ebcc7d2e3e5f06",
+ "bytes": 166454,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-09T23:16:20+00:00"
+ "sellado": "2026-12-10T00:41:29+00:00"
 }
