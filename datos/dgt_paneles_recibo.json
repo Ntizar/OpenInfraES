@@ -4,13 +4,13 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 778,
+ "features": 794,
  "paneles_localizados": 2543,
- "descargado": "2026-12-10T00:41:07",
+ "descargado": "2026-12-10T01:24:10",
  "mensajes_top": [
   {
    "texto": "MAQUINAS EN TRATAMIENTO INVERNAL",
-   "paneles": 153
+   "paneles": 163
   },
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
@@ -18,7 +18,7 @@
   },
   {
    "texto": "@H @F",
-   "paneles": 80
+   "paneles": 81
   },
   {
    "texto": "CON NIEBLA MODERE VELOCIDAD",
@@ -26,19 +26,19 @@
   },
   {
    "texto": "MAQUINA SAL EN CALZADA",
-   "paneles": 38
+   "paneles": 32
   },
   {
    "texto": "MAQUINA EN TRATAMIENTO INVERNAL",
    "paneles": 19
   },
   {
-   "texto": "OBRA MOVIL HASTA KM 6",
-   "paneles": 9
+   "texto": "PRECAUCION BANCOS DE NEBOA · PRECAUCION BANCOS DE NIEBLA",
+   "paneles": 10
   },
   {
-   "texto": "PRECAUCION BANCOS DE NEBOA · PRECAUCION BANCOS DE NIEBLA",
-   "paneles": 9
+   "texto": "OBRA MOVIL HASTA KM 6",
+   "paneles": 8
   },
   {
    "texto": "MAQUINA EN TRATAMIENTO INVERNAL · KM 30-> 124",
@@ -49,8 +49,8 @@
    "paneles": 7
   }
  ],
- "sha256": "adafeb3ddcad0c2f8ec245ccfe180aa5bcc198b9dd940469e0ebcc7d2e3e5f06",
- "bytes": 166454,
+ "sha256": "08b6d7237783299fa9e43b52a232d734eb8c63d3b64b7713e999e91f5ff94d0a",
+ "bytes": 169738,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-10T00:41:29+00:00"
+ "sellado": "2026-12-10T01:24:30+00:00"
 }
