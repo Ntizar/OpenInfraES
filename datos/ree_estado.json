@@ -2,6 +2,106 @@
  "fecha": "2026-12-10",
  "fuente": "REE apidatos (público, sin clave)",
  "formato": "JSON:API — los valores van en included[]",
- "series": {},
- "urls": {}
+ "series": {
+  "generacion": [
+   {
+    "titulo": "Hidráulica",
+    "valor": 68802.3,
+    "tipo": "Renovable",
+    "color": "#0090d1"
+   },
+   {
+    "titulo": "Nuclear",
+    "valor": 145990.8,
+    "tipo": "No-Renovable",
+    "color": "#464394"
+   },
+   {
+    "titulo": "Motor combustión interna",
+    "valor": 5444.3,
+    "tipo": "No-Renovable",
+    "color": "#8DA69F"
+   },
+   {
+    "titulo": "Turbina de gas",
+    "valor": 1483.7,
+    "tipo": "No-Renovable",
+    "color": "#BA0F16"
+   },
+   {
+    "titulo": "Turbina de vapor",
+    "valor": 9813.4,
+    "tipo": "No-Renovable",
+    "color": "#AF8E00"
+   },
+   {
+    "titulo": "Ciclo combinado",
+    "valor": 256511.3,
+    "tipo": "No-Renovable",
+    "color": "#ffcc66"
+   },
+   {
+    "titulo": "Eólica",
+    "valor": 181287.3,
+    "tipo": "Renovable",
+    "color": "#6fb114"
+   },
+   {
+    "titulo": "Solar fotovoltaica",
+    "valor": 147146.8,
+    "tipo": "Renovable",
+    "color": "#e48500"
+   },
+   {
+    "titulo": "Solar térmica",
+    "valor": 6015.1,
+    "tipo": "Renovable",
+    "color": "#ff0000"
+   },
+   {
+    "titulo": "Biocombustibles",
+    "valor": 11175.2,
+    "tipo": "Renovable",
+    "color": "#9a5cbc"
+   },
+   {
+    "titulo": "Cogeneración",
+    "valor": 47445.6,
+    "tipo": "No-Renovable",
+    "color": "#cfa2ca"
+   },
+   {
+    "titulo": "Residuos no renovables",
+    "valor": 3702.3,
+    "tipo": "No-Renovable",
+    "color": "#666666"
+   },
+   {
+    "titulo": "Residuos renovables",
+    "valor": 2664.9,
+    "tipo": "Renovable",
+    "color": "#a0a0a0"
+   },
+   {
+    "titulo": "Generación total",
+    "valor": 887483.1,
+    "tipo": "total",
+    "color": "#2b2e34"
+   }
+  ],
+  "demanda": [
+   {
+    "titulo": "Demanda",
+    "valor": 809706.8,
+    "tipo": null,
+    "color": "#ffea00"
+   }
+  ],
+  "balance": []
+ },
+ "urls": {
+  "generacion": "https://apidatos.ree.es/es/datos/generacion/estructura-generacion?start_date=2026-12-10T00:00&end_date=2026-12-10T23:59&time_trunc=day",
+  "demanda": "https://apidatos.ree.es/es/datos/demanda/evolucion?start_date=2026-12-10T00:00&end_date=2026-12-10T23:59&time_trunc=day",
+  "balance": "https://apidatos.ree.es/es/datos/balance/balance-electrico?start_date=2026-12-10T00:00&end_date=2026-12-10T23:59&time_trunc=day"
+ }
 }
