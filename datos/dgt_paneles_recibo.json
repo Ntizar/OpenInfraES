@@ -4,13 +4,13 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 812,
+ "features": 786,
  "paneles_localizados": 2543,
- "descargado": "2026-12-10T23:18:12",
+ "descargado": "2026-12-11T00:40:54",
  "mensajes_top": [
   {
    "texto": "MAQUINAS EN TRATAMIENTO INVERNAL",
-   "paneles": 180
+   "paneles": 190
   },
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
@@ -18,39 +18,39 @@
   },
   {
    "texto": "@H @F",
-   "paneles": 82
+   "paneles": 81
   },
   {
    "texto": "CON NIEBLA MODERE VELOCIDAD",
-   "paneles": 52
+   "paneles": 53
   },
   {
    "texto": "CONTROLES MOVILES DE VELOCIDAD",
    "paneles": 19
   },
   {
-   "texto": "MAQUINA SAL EN CALZADA",
-   "paneles": 16
-  },
-  {
-   "texto": "CONTROL MOVIL DE VELOCIDAD",
-   "paneles": 14
-  },
-  {
    "texto": "MODERE VELOCIDAD · MODERE VELOCITAT",
    "paneles": 14
   },
   {
+   "texto": "CONTROL MOVIL DE VELOCIDAD",
+   "paneles": 13
+  },
+  {
    "texto": "VELOCIDAD CONTROLADA POR RADAR · VELOCITAT CONTROLADA PER RADAR",
-   "paneles": 9
+   "paneles": 10
   },
   {
    "texto": "KM 30-> 124 · MAQUINA EN TRATAMIENTO INVERNAL",
    "paneles": 9
+  },
+  {
+   "texto": "CARRIL IZQUIERDO BUS-VAO · CARRIL ESQUERRE BUS-VAO",
+   "paneles": 7
   }
  ],
- "sha256": "14a850a75daa083b050304c25f90c0808562f80ba27abf8cd1f936ca426b2ab0",
- "bytes": 173124,
+ "sha256": "e59e16b4ab34e5139af50a662a48caef52e7e9a0b607525167426d214d19a37f",
+ "bytes": 167711,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-10T23:18:23+00:00"
+ "sellado": "2026-12-11T00:42:52+00:00"
 }
