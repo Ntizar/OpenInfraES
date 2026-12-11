@@ -4,21 +4,21 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 675,
+ "features": 659,
  "paneles_localizados": 2543,
- "descargado": "2026-12-11T18:21:59",
+ "descargado": "2026-12-11T19:16:49",
  "mensajes_top": [
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
-   "paneles": 85
+   "paneles": 86
   },
   {
    "texto": "@H @F",
-   "paneles": 80
+   "paneles": 85
   },
   {
    "texto": "CON NIEBLA MODERE VELOCIDAD",
-   "paneles": 61
+   "paneles": 60
   },
   {
    "texto": "CONTROL MOVIL DE VELOCIDAD · CONTROL MOBIL DE VELOCIDADE",
@@ -26,7 +26,7 @@
   },
   {
    "texto": "MODERE VELOCIDAD · MODERE VELOCITAT",
-   "paneles": 23
+   "paneles": 17
   },
   {
    "texto": "CONTROLES MOVILES DE VELOCIDAD",
@@ -45,12 +45,12 @@
    "paneles": 8
   },
   {
-   "texto": "4 EJES O MAS",
-   "paneles": 6
+   "texto": "CARRIL IZQUIERDO BUS-VAO · CARRIL ESQUERRE BUS-VAO",
+   "paneles": 7
   }
  ],
- "sha256": "239ac41cfd98694b5fd9da6175697d47104b11e418550ce45dd82e87dcca6a40",
- "bytes": 145633,
+ "sha256": "83befa1aeccfc42f67642787e4027e27ef036b2fcece4af796ba8e400560e84d",
+ "bytes": 142008,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-11T18:22:10+00:00"
+ "sellado": "2026-12-11T19:17:06+00:00"
 }
