@@ -1,14 +1,14 @@
 {
  "fichero": "datos/clima_viento.geojson",
  "features": 242,
- "descargado": "2026-12-11T10:19:04Z",
- "actualizado": "2026-12-11T11:15",
+ "descargado": "2026-12-11T11:18:20Z",
+ "actualizado": "2026-12-11T12:15",
  "fuente": "Open-Meteo",
  "url": "https://open-meteo.com/",
  "licencia": "CC BY 4.0",
  "metodo": "interpolacion IDW vectorial sobre rejilla de 0,90° x 0,70°, barbas de 2 vertices",
- "sha256": "d98ad2995b2d89a0cdf39a85eec6d0a736f85038e2400664275c2e1ff30f2a64",
- "bytes": 54344,
+ "sha256": "2c67305165b3c56f47cd24603222fa9ae8326dec9db9dc630698d42cf362b5d0",
+ "bytes": 54371,
  "huella_de": "clima_viento.geojson",
- "sellado": "2026-12-11T10:19:11+00:00"
+ "sellado": "2026-12-11T11:18:26+00:00"
 }
