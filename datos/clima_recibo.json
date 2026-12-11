@@ -3,19 +3,19 @@
  "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
  "url": "https://open-meteo.com/",
  "licencia": "CC BY 4.0",
- "descargado": "2026-12-11T09:20:54Z",
- "actualizado": "2026-12-11T10:15",
+ "descargado": "2026-12-11T10:19:04Z",
+ "actualizado": "2026-12-11T11:15",
  "features": 52,
  "barbas": 242,
  "provincias": 52,
- "temperatura_media": 6.7,
+ "temperatura_media": 8.5,
  "mas_caliente": {
   "provincia": "Las Palmas",
-  "temperatura": 17.2
+  "temperatura": 18.3
  },
  "mas_frio": {
   "provincia": "León",
-  "temperatura": -1.7
+  "temperatura": -0.1
  },
  "nota": "Modelo interpolado, no estación oficial. Los avisos oficiales son la capa aemet-zonas.",
  "metodo": "una llamada por lotes a /v1/forecast (current) y rejilla IDW vectorial propia"
