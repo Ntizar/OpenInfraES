@@ -80,6 +80,7 @@ def _parsea_visor() -> dict[str, dict]:
             continue
         out[cid] = {
             "grupo": _campo(b, "grupo"),
+            "subgrupo": _campo(b, "subgrupo"),
             "etiqueta": _campo(b, "label"),
             "tipo": _campo(b, "tipo"),
             "fichero": _campo(b, "fichero"),
@@ -137,6 +138,7 @@ def construir() -> dict:
             "id": cid,
             "etiqueta": v.get("etiqueta") or base.get("titulo") or cid,
             "grupo": v.get("grupo") or "otros",
+            "subgrupo": v.get("subgrupo"),
             "tipo": v.get("tipo") or "punto",
             "color": v.get("color"),
             "fichero": v.get("fichero"),

@@ -28,7 +28,7 @@ def main():
         if not rec.get("features"):
             continue
         capa = {
-            "id": c["id"], "grupo": c["grupo"], "label": c["label"], "tipo": c["tipo"],
+            "id": c["id"], "grupo": c["grupo"], **({"subgrupo": c["subgrupo"]} if c.get("subgrupo") else {}), "label": c["label"], "tipo": c["tipo"],
             "color": c["color"], "fichero": "datos/%s.geojson" % c["id"],
             "popupTitulo": rec.get("popupTitulo") or "tituloFijo", "tituloFijo": c["label"],
             "campos": rec.get("campos") or {}, "etiquetas": rec.get("etiquetas") or {},

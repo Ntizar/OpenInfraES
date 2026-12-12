@@ -1588,7 +1588,7 @@ def _capas_visor() -> list[dict]:
     for i, (pos, cid) in enumerate(marcas):
         trozo = bloque[pos: marcas[i + 1][0] if i + 1 < len(marcas) else len(bloque)]
         c = {"id": cid, "grupo": None, "etiqueta": None, "fichero": None, "tipo": None}
-        for campo in ("grupo", "label", "fichero", "tipo"):
+        for campo in ("grupo", "subgrupo", "label", "fichero", "tipo"):
             m = re.search(campo + r':\s*"([^"]+)"', trozo[:900])
             if m:
                 c["etiqueta" if campo == "label" else campo] = m.group(1)
@@ -1682,10 +1682,10 @@ def t_capa_lista(args: dict) -> dict:
     capas = _capas_visor()
     filtro = _norm(args.get("filtro") or "")
     grupo = _norm(args.get("grupo") or "")
-    candidatas = [c for c in capas if not grupo or grupo == _norm(c.get("grupo"))]
+    candidatas = [c for c in capas if not grupo or grupo in (_norm(c.get("grupo")), _norm(c.get("subgrupo") or ""))]
     devueltas = []
     textos = {c["id"]: _norm(" ".join(str(c.get(k) or "") for k in
-                                      ("id", "etiqueta", "titulo", "grupo", "organismo")))
+                                      ("id", "etiqueta", "titulo", "grupo", "subgrupo", "organismo")))
               for c in candidatas}
     for c in candidatas:
         if filtro and filtro not in textos[c["id"]]:
@@ -1715,7 +1715,7 @@ def t_capa_lista(args: dict) -> dict:
     filas = []
     for c in devueltas[:limite]:
         dic = _esquema_de(c["id"])
-        fila = {"id": c["id"], "grupo": c.get("grupo"), "etiqueta": c.get("etiqueta"),
+        fila = {"id": c["id"], "grupo": c.get("grupo"), "subgrupo": c.get("subgrupo"), "etiqueta": c.get("etiqueta"),
                 "fichero": c.get("rel"), "objetos": c.get("objetos"),
                 "organismo": c.get("organismo"), "caducado": c.get("caducado"),
                 "fecha_dato": c.get("fecha_dato"),

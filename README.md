@@ -2,7 +2,7 @@
 
 **Visor:** <https://openinfraes-ntizar-ntizar.apps.nan.builders> · **Copia estática:** <https://ntizar.github.io/OpenInfraES/>
 
-**264 capas en 23 grupos temáticos** · 708.491 objetos · 1.432 campos distintos · 28 organismos · sin clave de API
+**264 capas en 22 grupos temáticos** · 708.500 objetos · 1.432 campos distintos · 28 organismos · sin clave de API
 
 No es un mapa con datos pegados detrás: es **un dato ordenado que además se puede mirar**. Cada capa
 con ficha declara de qué organismo sale, de cuándo es, qué licencia tiene y qué significa cada uno de
@@ -157,6 +157,12 @@ flowchart TD
    objetos). Hoy 7, como el ruido del MITECO o el relieve del IGN.
 3. **No lo tengo** — se dice. Nunca se pone un cero.
 
+## Comparar dos capas
+
+En **Explorar**, busca y activa una capa. Cambia la búsqueda para añadir otra de cualquier grupo. En **Activas**, elige dos y pulsa **Comparar**. Alterna A, B y Ambas sin mover el mapa. **Salir** recupera la selección previa. Las series de calidad del agua están dentro de Agua.
+
+Consulta las [doce colecciones candidatas con muestras oficiales](docs/DATOS-CANDIDATOS.md).
+
 ## Los datos que hay
 
 > **Índice completo, capa por capa: [`docs/INDICE-DATOS.md`](docs/INDICE-DATOS.md)** — qué es cada capa, cuántos
@@ -167,10 +173,9 @@ flowchart TD
 <!-- INDICE:INICIO (lo reescribe scripts/indice_datos.py) -->
 | Grupo | Capas | Objetos |
 |---|---:|---:|
-| **Agua** | 48 | 46.456 |
+| **Agua** | 80 | 98.933 |
 | **Costas** | 40 | 13.541 |
 | **Transporte** | 37 | 275.923 |
-| **Calidad del agua** | 32 | 52.477 |
 | **Medio ambiente** | 23 | 24.514 |
 | **Generación** | 9 | 9.952 |
 | **Demografía** | 8 | 54.290 |
@@ -180,8 +185,8 @@ flowchart TD
 | **Gas** | 6 | 843 |
 | **DGT · Tráfico** | 6 | 15.854 |
 | **Economía** | 5 | 11.003 |
-| **Tiempo real** | 5 | 12.780 |
-| **Riesgo** | 5 | 10.265 |
+| **Tiempo real** | 5 | 12.788 |
+| **Riesgo** | 5 | 10.266 |
 | **Red eléctrica** | 4 | 5.593 |
 | **Clima** | 4 | 3.318 |
 | **Vivienda** | 2 | 8.130 |
@@ -190,7 +195,7 @@ flowchart TD
 | **Relieve** | 2 | 19.739 |
 | **Riesgo de inundación** | 2 | 3.115 |
 | **Patrimonio** | 1 | 20.116 |
-| **Total** | **264** | **708.491** |
+| **Total** | **264** | **708.500** |
 <!-- INDICE:FIN -->
 
 **Transporte** — paradas de autobús del NAP, metro y cercanías, red de Adif y AVE, puertos y
@@ -347,8 +352,8 @@ Las puertas que no se saltan:
 | | |
 |---|---|
 | Capas en el visor | **264** |
-| Grupos temáticos | **23** |
-| Objetos | **708.491** |
+| Grupos temáticos | **22** |
+| Objetos | **708.500** |
 | Campos distintos documentados | **1.432** |
 | Entradas en el catálogo | **284** |
 | Organismos citados | **28** |

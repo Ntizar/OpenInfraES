@@ -72,7 +72,8 @@ def main():
         tipo = "punto" if g.startswith("Point") else ("linea" if g.startswith("Line") else "poligono")
         n = d.get("n") or 0
         sel.append({
-            "id": slug(cid), "coleccion": cid, "grupo": grupo, "label": label, "tipo": tipo,
+            "id": slug(cid), "coleccion": cid, "grupo": "Agua" if grupo == "Calidad del agua" else grupo,
+            **({"subgrupo": grupo} if grupo == "Calidad del agua" else {}), "label": label, "tipo": tipo,
             "color": COLOR[grupo], "n": n, "geom": g, "ttl": 31536000,
             "simplificar": 0 if tipo == "punto" else 0.001,
             "zoomMin": 7 if tipo != "punto" else 8,

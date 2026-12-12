@@ -784,6 +784,44 @@
     /* la leyenda sí se queda: es lo único que explica los colores. Compacta, no oculta. */
     #leyenda { display:block; max-height:24vh; font-size:10px; }
   }
+  #explorar, #mesa, #comparador { font:13px var(--sans,system-ui); color:var(--tinta) }
+  #explorar, .herramientas, #comparador { display:flex; gap:5px; align-items:center }
+  #explorar { padding:2px 12px 10px }
+  #explorar button,#mesa button,#comparador button,#capas .grupo-t button {
+    background:transparent; color:var(--suave); border:1px solid var(--borde);
+    cursor:pointer; padding:7px 9px; font:inherit; border-radius:6px; min-height:32px }
+  #explorar button { flex:1 }
+  #explorar button[aria-pressed=true], #comparador button[aria-pressed=true],#mesa button.principal {
+    background:var(--cian); color:var(--fondo); border-color:var(--cian); font-weight:650 }
+  #mesa button:disabled { opacity:.5; cursor:default }
+  #hud [hidden],#comparador[hidden] {display:none!important}
+  #capas,.lista-activa { min-height:0; overflow:auto; overscroll-behavior:contain }
+  #capas { padding:0 12px 12px }
+  #capas .grupo { margin:0; border-top:1px solid var(--borde) }
+  #capas .grupo-t { margin:0; text-transform:none; letter-spacing:0; font:600 13px system-ui }
+  #capas .grupo-t:after { display:none }
+  #capas .grupo-t button { border:0; padding:5px; color:inherit }
+  #capas .grupo-t .carpeta { flex:1; display:flex; align-items:center; gap:9px; min-height:41px; text-align:left }
+  #capas .grupo-t .cuenta { font-size:11px; letter-spacing:0 }
+  #capas .grupo-t:hover,#mesa button:hover { color:var(--cian) }
+  #capas .fila { padding:8px 4px; min-height:36px; border-radius:6px }
+  #capas .fila:has(:checked) { background:rgba(34,211,238,.10) }
+  #capas .fila input { width:16px; height:16px; border-radius:4px }
+  #capas .fila input:checked:after { inset:2px 5px 4px 5px; background:none; border:solid var(--fondo); border-width:0 2px 2px 0; transform:rotate(45deg) }
+  #capas .cerrado details { display:none }
+  #capas details { margin-left:9px; border-left:1px solid var(--borde); padding-left:7px }
+  #capas summary { cursor:pointer; padding:11px 0; color:var(--cian); font-size:13px }
+  #mesa { display:flex; flex-direction:column; padding:0 12px 12px; min-height:0 }
+  #mesa p,#sin-capas { margin:8px 0; line-height:1.45; color:var(--suave); font-size:12px }
+  #mesa .activa-item { display:flex; align-items:center; gap:7px; border-bottom:1px solid var(--borde); padding:7px 0 }
+  #mesa label { display:flex; gap:8px; align-items:center; flex:1; cursor:pointer }
+  #mesa input { accent-color:var(--cian); width:17px; height:17px; flex:none }
+  #mesa small { display:block; color:var(--suave); margin-top:3px }
+  #comparador { position:absolute; z-index:1050; bottom:60px; left:50%; transform:translateX(-50%);
+    padding:7px; background:var(--panel-solido); border:1px solid var(--borde); border-radius:10px; box-shadow:0 4px 20px #0004; max-width:94vw }
+  #comparador button { white-space:nowrap; max-width:21vw; overflow:hidden; text-overflow:ellipsis }
+  @media(max-width:820px) { #comparador {bottom:100px} #comparador button {padding:7px} #buscar-capa input {font-size:16px} }
+  body.comparando #hud,body.comparando #btn-hud {display:none!important}
 </style>
 </head>
 <body>
@@ -791,6 +829,9 @@
 
 
 <button id="btn-hud" aria-label="Capas y controles" title="Capas y controles">☰</button>
+<div id="comparador" hidden role="group" aria-label="Comparar capas">
+  <button data-modo="0">A</button><button data-modo="ambas">Ambas</button><button data-modo="1">B</button><button data-modo="salir">Salir</button>
+</div>
 <div id="hud">
   <div id="asa-hud" title="Tocar para agrandar o encoger"></div>
   <div id="cabeza">
@@ -810,12 +851,15 @@
     <button id="btn-proyecto" title="Qué es este proyecto y de dónde sale cada dato"><b>◈</b>Proyecto</button>
     <button id="btn-tema" title="Cambiar tema"><b>◐</b>Tema</button>
   </div>
-  <div id="buscar"><input id="q" type="search" placeholder="Buscar instalación…" autocomplete="off"></div>
+  <div id="buscar"><input id="q" type="search" placeholder="Lugar, dirección o instalación…" autocomplete="off"></div>
   <div id="resultados"></div>
-  <div id="vista-aviso"></div>
-  <div id="presets"></div>
-  <div id="buscar-capa"><input id="qc" type="search" placeholder="Filtrar capas…" autocomplete="off"><b id="qc-n"></b><button id="qc-amb" class="chip on" type="button">◉ aquí</button></div>
-  <div id="capas"></div>
+  <div id="explorar"><button id="ver-catalogo" aria-pressed="true">Explorar</button><button id="ver-activas" aria-pressed="false">Activas · 0</button></div>
+  <div id="buscar-capa"><input id="qc" type="search" aria-label="Buscar capas" placeholder="Capa, tema u organismo…" autocomplete="off"><b id="qc-n" aria-live="polite"></b><button id="qc-amb" class="chip on" type="button">En zona</button></div>
+  <div id="capas"><p id="sin-capas" hidden>Sin coincidencias. Prueba otro término o desactiva «En zona».</p></div>
+  <section id="mesa" hidden>
+    <div class="herramientas"><button id="comparar" class="principal">Comparar</button><button id="vaciar">Quitar todas</button></div>
+    <p id="instruccion"></p><div id="lista-activa" class="lista-activa"></div>
+  </section>
   <div id="filtro-capa" hidden></div>
   <div id="opacidad"><label>Datos</label><input id="op" type="range" min="30" max="100" value="100"><b id="opv">100%</b></div>
   <div id="pie"><select id="base"></select></div>
@@ -2447,13 +2491,13 @@ const CAPAS = [
 {id:"miteco-agua-zi-constescalapeces",grupo:"Agua",label:"Escalas y otras estructuras construidas para el paso de peces",tipo:"punto",color:"#0ea5e9",fichero:"datos/miteco-agua-zi-constescalapeces.geojson",popupTitulo:"nombre",tituloFijo:"Escalas y otras estructuras construidas para el paso de peces",campos:{nombre:"nombre",codigo:"codigo",provincia:"provincia",municipio:"municipio",rio:"rio",dh:"dh",huso:"huso",coordx_etrs89:"coordx_etrs89"},etiquetas:{nombre:"Nombre",codigo:"Código",provincia:"Provincia",municipio:"Municipio",rio:"Río",dh:"Dh",huso:"Huso",coordx_etrs89:"Coordx etrs89"},zoomMin:8,on:false},
 {id:"miteco-agua-zi-pryrestauracionrios",grupo:"Agua",label:"Proyectos ejecutados de la Estrategia Nacional de Restauración de Ríos",tipo:"linea",color:"#0ea5e9",fichero:"datos/miteco-agua-zi-pryrestauracionrios.geojson",popupTitulo:"titulo_act",tituloFijo:"Proyectos ejecutados de la Estrategia Nacional de Restauración de Ríos",campos:{titulo_act:"titulo_act",tipologia:"tipologia",anio_inici:"anio_inici",anio_fin:"anio_fin",cod_masa:"cod_masa",cod_arpsi:"cod_arpsi",ccaa:"ccaa",provincia:"provincia"},etiquetas:{titulo_act:"Titulo act",tipologia:"Tipologia",anio_inici:"Anio inici",anio_fin:"Anio fin",cod_masa:"Código de masa",cod_arpsi:"ARPSI",ccaa:"Comunidad autónoma",provincia:"Provincia"},zoomMin:7,on:false},
 {id:"miteco-agua-uudd-urbana-2027-p",grupo:"Agua",label:"Unidades de demanda urbana (puntos)",tipo:"punto",color:"#0ea5e9",fichero:"datos/miteco-agua-uudd-urbana-2027-p.geojson",popupTitulo:"tituloFijo",tituloFijo:"Unidades de demanda urbana (puntos)",campos:{cod_euud:"cod_euud",cod_eudh:"cod_eudh",cod_ud:"cod_ud",cod_se:"cod_se",nom_ud:"nom_ud",observaciones:"observaciones"},etiquetas:{cod_euud:"Cod euud",cod_eudh:"Cod eudh",cod_ud:"Cod ud",cod_se:"Cod se",nom_ud:"Nom ud",observaciones:"Observaciones"},zoomMin:8,on:false},
-{id:"miteco-agua-zonas-sensibles-q2023-a",grupo:"Calidad del agua",label:"Zonas sensibles identificadas por polígonos (Q2023. Dir 91/271/CEE)",tipo:"poligono",color:"#14b8a6",fichero:"datos/miteco-agua-zonas-sensibles-q2023-a.geojson",popupTitulo:"nombre",tituloFijo:"Zonas sensibles identificadas por polígonos (Q2023. Dir 91/271/CEE)",campos:{nombre:"nombre",cod_zse:"cod_zse",ztype:"ztype",spztyp:"spztyp",paramn:"paramn",paramp:"paramp",paramm:"paramm",paramoth:"paramoth"},etiquetas:{nombre:"Nombre",cod_zse:"Cod zse",ztype:"Ztype",spztyp:"Spztyp",paramn:"Paramn",paramp:"Paramp",paramm:"Paramm",paramoth:"Paramoth"},zoomMin:7,on:false},
+{id:"miteco-agua-zonas-sensibles-q2023-a",grupo:"Agua",subgrupo:"Calidad del agua",label:"Zonas sensibles identificadas por polígonos (Q2023. Dir 91/271/CEE)",tipo:"poligono",color:"#14b8a6",fichero:"datos/miteco-agua-zonas-sensibles-q2023-a.geojson",popupTitulo:"nombre",tituloFijo:"Zonas sensibles identificadas por polígonos (Q2023. Dir 91/271/CEE)",campos:{nombre:"nombre",cod_zse:"cod_zse",ztype:"ztype",spztyp:"spztyp",paramn:"paramn",paramp:"paramp",paramm:"paramm",paramoth:"paramoth"},etiquetas:{nombre:"Nombre",cod_zse:"Cod zse",ztype:"Ztype",spztyp:"Spztyp",paramn:"Paramn",paramp:"Paramp",paramm:"Paramm",paramoth:"Paramoth"},zoomMin:7,on:false},
 {id:"miteco-agua-rios-princ",grupo:"Agua",label:"Ríos principales (superficie de cuenca mayor de 500 km2)",tipo:"linea",color:"#0ea5e9",fichero:"datos/miteco-agua-rios-princ.geojson",popupTitulo:"tituloFijo",tituloFijo:"Ríos principales (superficie de cuenca mayor de 500 km2)",campos:{cod_rio:"cod_rio",cod_cuenca:"cod_cuenca",cod_demar:"cod_demar",nom_rio:"nom_rio",long_rio:"long_rio"},etiquetas:{cod_rio:"Cod rio",cod_cuenca:"Cod cuenca",cod_demar:"Cod demar",nom_rio:"Nom rio",long_rio:"Long rio"},zoomMin:7,on:false},
 {id:"miteco-agua-pertigas-erhin",grupo:"Agua",label:"Red de pértigas del programa ERHIN",tipo:"punto",color:"#0ea5e9",fichero:"datos/miteco-agua-pertigas-erhin.geojson",popupTitulo:"nombre",tituloFijo:"Red de pértigas del programa ERHIN",campos:{nombre:"nombre",cordillera:"cordillera",cuenca:"cuenca",subcuenca:"subcuenca",numero:"numero",cota:"cota"},etiquetas:{nombre:"Nombre",cordillera:"Cordillera",cuenca:"Cuenca",subcuenca:"Subcuenca",numero:"Numero",cota:"Cota"},zoomMin:8,on:false},
 {id:"miteco-agua-zonprot-moluscos-2027",grupo:"Agua",label:"Zonas protegidas especies acuáticas: moluscos",tipo:"poligono",color:"#0ea5e9",fichero:"datos/miteco-agua-zonprot-moluscos-2027.geojson",popupTitulo:"namespace",tituloFijo:"Zonas protegidas especies acuáticas: moluscos",campos:{namespace:"namespace",nombre:"nombre",nombre_int:"nombre_int",cod_zona:"cod_zona",esq_cod_zona:"esq_cod_zona",fecha_ini:"fecha_ini",fecha_fin:"fecha_fin",cod_demarc:"cod_demarc"},etiquetas:{namespace:"Namespace",nombre:"Nombre",nombre_int:"Nombre int",cod_zona:"Zona",esq_cod_zona:"Esq cod zona",fecha_ini:"Fecha ini",fecha_fin:"Fecha fin",cod_demarc:"Demarcación"},zoomMin:7,on:false},
 {id:"miteco-agua-masas-aguasub-nbec-2027",grupo:"Agua",label:"Masas de agua subterráneas que no alcanzan el buen estado por razones ",tipo:"poligono",color:"#0ea5e9",fichero:"datos/miteco-agua-masas-aguasub-nbec-2027.geojson",popupTitulo:"tituloFijo",tituloFijo:"Masas de agua subterráneas que no alcanzan el buen estado por razones ",campos:{codmasa:"codmasa",nommasa:"nommasa",coddemarc:"coddemarc",nomdemarc:"nomdemarc",riesgocu:"riesgocu",riescuoba:"riescuoba",estcucod:"estcucod",estcudesc:"estcudesc"},etiquetas:{codmasa:"Codmasa",nommasa:"Nommasa",coddemarc:"Coddemarc",nomdemarc:"Nomdemarc",riesgocu:"Riesgocu",riescuoba:"Riescuoba",estcucod:"Estcucod",estcudesc:"Estcudesc"},zoomMin:7,on:false},
 {id:"miteco-agua-cuencashidro-rnf-decl",grupo:"Agua",label:"Cuencas hidrográficas de las Reservas Naturales Fluviales declaradas",tipo:"poligono",color:"#0ea5e9",fichero:"datos/miteco-agua-cuencashidro-rnf-decl.geojson",popupTitulo:"tituloFijo",tituloFijo:"Cuencas hidrográficas de las Reservas Naturales Fluviales declaradas",campos:{cod_rnf:"cod_rnf",cod_dh:"cod_dh",nom_ccaa:"nom_ccaa",superficie:"superficie",fecha_decl:"fecha_decl",nom_rnf:"nom_rnf",nom_dh:"nom_dh",sit_admin:"sit_admin"},etiquetas:{cod_rnf:"Cod rnf",cod_dh:"Cod dh",nom_ccaa:"Nom ccaa",superficie:"Superficie",fecha_decl:"Fecha decl",nom_rnf:"Nom rnf",nom_dh:"Nom dh",sit_admin:"Sit admin"},zoomMin:7,on:false},
-{id:"miteco-agua-iasup-fosforo-total-2024",grupo:"Calidad del agua",label:"Contenido de fósforo total en lagos (2024)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasup-fosforo-total-2024.geojson",popupTitulo:"tituloFijo",tituloFijo:"Contenido de fósforo total en lagos (2024)",campos:{cod_estacion:"cod_estacion",cod_parame:"cod_parame",valoracion:"valoracion",promediode:"promediode",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_estacion:"Estación",cod_parame:"Cod parame",valoracion:"Valoración",promediode:"Promedio",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:8,on:false},
+{id:"miteco-agua-iasup-fosforo-total-2024",grupo:"Agua",subgrupo:"Calidad del agua",label:"Contenido de fósforo total en lagos (2024)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasup-fosforo-total-2024.geojson",popupTitulo:"tituloFijo",tituloFijo:"Contenido de fósforo total en lagos (2024)",campos:{cod_estacion:"cod_estacion",cod_parame:"cod_parame",valoracion:"valoracion",promediode:"promediode",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_estacion:"Estación",cod_parame:"Cod parame",valoracion:"Valoración",promediode:"Promedio",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:8,on:false},
 {id:"miteco-agua-horizontes-masas-aguasub-2027",grupo:"Agua",label:"Horizontes de las masas de agua subterránea",tipo:"poligono",color:"#0ea5e9",fichero:"datos/miteco-agua-horizontes-masas-aguasub-2027.geojson",popupTitulo:"tituloFijo",tituloFijo:"Horizontes de las masas de agua subterránea",campos:{thematic_id:"thematic_id",thema_id_sch:"thema_id_sch",horizon:"horizon"},etiquetas:{thematic_id:"Thematic id",thema_id_sch:"Thema id sch",horizon:"Horizon"},zoomMin:7,on:false},
 {id:"miteco-agua-subcuencas-nivales",grupo:"Agua",label:"Subcuencas nivales de las cuencas hidrográficas",tipo:"poligono",color:"#0ea5e9",fichero:"datos/miteco-agua-subcuencas-nivales.geojson",popupTitulo:"nombre",tituloFijo:"Subcuencas nivales de las cuencas hidrográficas",campos:{nombre:"nombre",tipocuenca:"tipocuenca",codigo:"codigo",chidrograf:"chidrograf",area_sub:"area_sub",etiqueta:"etiqueta"},etiquetas:{nombre:"Nombre",tipocuenca:"Tipocuenca",codigo:"Código",chidrograf:"Chidrograf",area_sub:"Area sub",etiqueta:"Etiqueta"},zoomMin:7,on:false},
 {id:"miteco-agua-sectorizacion-riparia",grupo:"Agua",label:"Caracterización de la vegetación de ribera",tipo:"poligono",color:"#0ea5e9",fichero:"datos/miteco-agua-sectorizacion-riparia.geojson",popupTitulo:"tituloFijo",tituloFijo:"Caracterización de la vegetación de ribera",campos:{sector:"sector",situacion:"situacion",clima:"clima",comunid:"comunid",otras_com:"otras_com",hidro:"hidro",suelo:"suelo"},etiquetas:{sector:"Sector",situacion:"Situacion",clima:"Clima",comunid:"Comunid",otras_com:"Otras com",hidro:"Hidro",suelo:"Suelo"},zoomMin:7,on:false},
@@ -2513,13 +2557,13 @@ const CAPAS = [
 {id:"miteco-ea-ume-aglomeracion",grupo:"Medio ambiente",label:"Aglomeraciones",tipo:"poligono",color:"#22c55e",fichero:"datos/miteco-ea-ume-aglomeracion.geojson",popupTitulo:"name",tituloFijo:"Aglomeraciones",campos:{name:"name",denominaci:"denominaci",tipo_ume:"tipo_ume",tipo_emiso:"tipo_emiso",nationalco:"nationalco",road_eucod:"road_eucod",inspireid:"inspireid",competenta:"competenta"},etiquetas:{name:"Nombre",denominaci:"Denominaci",tipo_ume:"Tipo ume",tipo_emiso:"Tipo emiso",nationalco:"Nationalco",road_eucod:"Road eucod",inspireid:"Inspireid",competenta:"Competenta"},zoomMin:7,on:false},
 {id:"miteco-reto-proyectossingulares",grupo:"Demografía",label:"Distribución proyectos singulares",tipo:"punto",color:"#a855f7",fichero:"datos/miteco-reto-proyectossingulares.geojson",popupTitulo:"tituloFijo",tituloFijo:"Distribución proyectos singulares",campos:{municipio:"municipio",ccaa:"ccaa",provincia:"provincia",codmun:"codmun",proyecto:"proyecto"},etiquetas:{municipio:"Municipio",ccaa:"Comunidad autónoma",provincia:"Provincia",codmun:"Codmun",proyecto:"Proyecto"},zoomMin:8,on:false},
 {id:"miteco-aemet-estaciones-pluv",grupo:"Clima",label:"Estaciones Pluviométricas (AEMET)",tipo:"punto",color:"#38bdf8",fichero:"datos/miteco-aemet-estaciones-pluv.geojson",popupTitulo:"tituloFijo",tituloFijo:"Estaciones Pluviométricas (AEMET)",campos:{amt_ds_provincia:"amt_ds_provincia",amt_ds_tipo:"amt_ds_tipo",amt_ds_indicativo:"amt_ds_indicativo",amt_ds_nom_estacion:"amt_ds_nom_estacion",amt_nm_altitud:"amt_nm_altitud",amt_nm_coordenada_x:"amt_nm_coordenada_x",amt_nm_coordenada_y:"amt_nm_coordenada_y",amt_ds_var_observadas:"amt_ds_var_observadas"},etiquetas:{amt_ds_provincia:"Amt ds provincia",amt_ds_tipo:"Amt ds tipo",amt_ds_indicativo:"Amt ds indicativo",amt_ds_nom_estacion:"Amt ds nom estacion",amt_nm_altitud:"Amt nm altitud",amt_nm_coordenada_x:"Amt nm coordenada x",amt_nm_coordenada_y:"Amt nm coordenada y",amt_ds_var_observadas:"Amt ds var observadas"},zoomMin:8,on:false},
-{id:"miteco-agua-concmedia-no3-aguasup-2023",grupo:"Calidad del agua",label:"Concentración media de nitratos en aguas superficiales para el período",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-concmedia-no3-aguasup-2023.geojson",popupTitulo:"tituloFijo",tituloFijo:"Concentración media de nitratos en aguas superficiales para el período",campos:{cod_pto:"cod_pto",tipo_pto:"tipo_pto",nom_tipo_pto:"nom_tipo_pto",cod_masa:"cod_masa",nom_pto:"nom_pto",nom_masa:"nom_masa",lat_etrs89:"lat_etrs89",lon_etrs89:"lon_etrs89"},etiquetas:{cod_pto:"Punto",tipo_pto:"Tipo de punto",nom_tipo_pto:"Tipo de punto",cod_masa:"Código de masa",nom_pto:"Nom pto",nom_masa:"Masa de agua",lat_etrs89:"Lat etrs89",lon_etrs89:"Lon etrs89"},zoomMin:9,on:false,zoomDetalle:10},
-{id:"miteco-agua-esttrofico-no3-aguasup-2023",grupo:"Calidad del agua",label:"Estado trófico de aguas superficiales para el período 2020-2023",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-esttrofico-no3-aguasup-2023.geojson",popupTitulo:"tituloFijo",tituloFijo:"Estado trófico de aguas superficiales para el período 2020-2023",campos:{cod_pto:"cod_pto",tipo_pto:"tipo_pto",nom_tipo_pto:"nom_tipo_pto",cod_masa:"cod_masa",nom_pto:"nom_pto",nom_masa:"nom_masa",lat_etrs89:"lat_etrs89",lon_etrs89:"lon_etrs89"},etiquetas:{cod_pto:"Punto",tipo_pto:"Tipo de punto",nom_tipo_pto:"Tipo de punto",cod_masa:"Código de masa",nom_pto:"Nom pto",nom_masa:"Masa de agua",lat_etrs89:"Lat etrs89",lon_etrs89:"Lon etrs89"},zoomMin:9,on:false,zoomDetalle:10},
-{id:"miteco-agua-redcontrol-no3-aguasup-2023",grupo:"Calidad del agua",label:"Red de control de nitratos en aguas superficiales (Informe cuatrienio ",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-redcontrol-no3-aguasup-2023.geojson",popupTitulo:"tituloFijo",tituloFijo:"Red de control de nitratos en aguas superficiales (Informe cuatrienio ",campos:{cod_pto:"cod_pto",tipo_pto:"tipo_pto",nom_tipo_pto:"nom_tipo_pto",cod_masa:"cod_masa",nom_pto:"nom_pto",nom_masa:"nom_masa",lat_etrs89:"lat_etrs89",lon_etrs89:"lon_etrs89"},etiquetas:{cod_pto:"Punto",tipo_pto:"Tipo de punto",nom_tipo_pto:"Tipo de punto",cod_masa:"Código de masa",nom_pto:"Nom pto",nom_masa:"Masa de agua",lat_etrs89:"Lat etrs89",lon_etrs89:"Lon etrs89"},zoomMin:9,on:false,zoomDetalle:10},
-{id:"miteco-agua-grado-eutrofizacion-2019",grupo:"Calidad del agua",label:"Evaluación del grado de eutrofización durante el periodo 2016-2019",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-grado-eutrofizacion-2019.geojson",popupTitulo:"stat_name",tituloFijo:"Evaluación del grado de eutrofización durante el periodo 2016-2019",campos:{stat_name:"stat_name",wat_ent_name:"wat_ent_name",stat_code:"stat_code",cod_masa:"cod_masa",country:"country",stat_type:"stat_type",removed:"removed",nom_masa:"nom_masa"},etiquetas:{stat_name:"Stat name",wat_ent_name:"Wat ent name",stat_code:"Stat code",cod_masa:"Código de masa",country:"Country",stat_type:"Stat type",removed:"Removed",nom_masa:"Masa de agua"},zoomMin:8,on:false},
+{id:"miteco-agua-concmedia-no3-aguasup-2023",grupo:"Agua",subgrupo:"Calidad del agua",label:"Concentración media de nitratos en aguas superficiales para el período",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-concmedia-no3-aguasup-2023.geojson",popupTitulo:"tituloFijo",tituloFijo:"Concentración media de nitratos en aguas superficiales para el período",campos:{cod_pto:"cod_pto",tipo_pto:"tipo_pto",nom_tipo_pto:"nom_tipo_pto",cod_masa:"cod_masa",nom_pto:"nom_pto",nom_masa:"nom_masa",lat_etrs89:"lat_etrs89",lon_etrs89:"lon_etrs89"},etiquetas:{cod_pto:"Punto",tipo_pto:"Tipo de punto",nom_tipo_pto:"Tipo de punto",cod_masa:"Código de masa",nom_pto:"Nom pto",nom_masa:"Masa de agua",lat_etrs89:"Lat etrs89",lon_etrs89:"Lon etrs89"},zoomMin:9,on:false,zoomDetalle:10},
+{id:"miteco-agua-esttrofico-no3-aguasup-2023",grupo:"Agua",subgrupo:"Calidad del agua",label:"Estado trófico de aguas superficiales para el período 2020-2023",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-esttrofico-no3-aguasup-2023.geojson",popupTitulo:"tituloFijo",tituloFijo:"Estado trófico de aguas superficiales para el período 2020-2023",campos:{cod_pto:"cod_pto",tipo_pto:"tipo_pto",nom_tipo_pto:"nom_tipo_pto",cod_masa:"cod_masa",nom_pto:"nom_pto",nom_masa:"nom_masa",lat_etrs89:"lat_etrs89",lon_etrs89:"lon_etrs89"},etiquetas:{cod_pto:"Punto",tipo_pto:"Tipo de punto",nom_tipo_pto:"Tipo de punto",cod_masa:"Código de masa",nom_pto:"Nom pto",nom_masa:"Masa de agua",lat_etrs89:"Lat etrs89",lon_etrs89:"Lon etrs89"},zoomMin:9,on:false,zoomDetalle:10},
+{id:"miteco-agua-redcontrol-no3-aguasup-2023",grupo:"Agua",subgrupo:"Calidad del agua",label:"Red de control de nitratos en aguas superficiales (Informe cuatrienio ",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-redcontrol-no3-aguasup-2023.geojson",popupTitulo:"tituloFijo",tituloFijo:"Red de control de nitratos en aguas superficiales (Informe cuatrienio ",campos:{cod_pto:"cod_pto",tipo_pto:"tipo_pto",nom_tipo_pto:"nom_tipo_pto",cod_masa:"cod_masa",nom_pto:"nom_pto",nom_masa:"nom_masa",lat_etrs89:"lat_etrs89",lon_etrs89:"lon_etrs89"},etiquetas:{cod_pto:"Punto",tipo_pto:"Tipo de punto",nom_tipo_pto:"Tipo de punto",cod_masa:"Código de masa",nom_pto:"Nom pto",nom_masa:"Masa de agua",lat_etrs89:"Lat etrs89",lon_etrs89:"Lon etrs89"},zoomMin:9,on:false,zoomDetalle:10},
+{id:"miteco-agua-grado-eutrofizacion-2019",grupo:"Agua",subgrupo:"Calidad del agua",label:"Evaluación del grado de eutrofización durante el periodo 2016-2019",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-grado-eutrofizacion-2019.geojson",popupTitulo:"stat_name",tituloFijo:"Evaluación del grado de eutrofización durante el periodo 2016-2019",campos:{stat_name:"stat_name",wat_ent_name:"wat_ent_name",stat_code:"stat_code",cod_masa:"cod_masa",country:"country",stat_type:"stat_type",removed:"removed",nom_masa:"nom_masa"},etiquetas:{stat_name:"Stat name",wat_ent_name:"Wat ent name",stat_code:"Stat code",cod_masa:"Código de masa",country:"Country",stat_type:"Stat type",removed:"Removed",nom_masa:"Masa de agua"},zoomMin:8,on:false},
 {id:"miteco-agua-subcuencas-mspf",grupo:"Agua",label:"Subcuencas de las masas de agua superficiales de la DMA",tipo:"poligono",color:"#0ea5e9",fichero:"datos/miteco-agua-subcuencas-mspf.geojson",popupTitulo:"tituloFijo",tituloFijo:"Subcuencas de las masas de agua superficiales de la DMA",campos:{cod_massup:"cod_massup",area_cmspf:"area_cmspf"},etiquetas:{cod_massup:"Cod massup",area_cmspf:"Area cmspf"},zoomMin:7,on:false},
-{id:"miteco-agua-iasub-intrusion-salina-2022",grupo:"Calidad del agua",label:"dentificación de la intrusión salina en aguas subterráneas (2022)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasub-intrusion-salina-2022.geojson",popupTitulo:"tituloFijo",tituloFijo:"dentificación de la intrusión salina en aguas subterráneas (2022)",campos:{cod_punto:"cod_punto",valoracion:"valoracion",cod_parame:"cod_parame",promediode:"promediode",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_punto:"Punto",valoracion:"Valoración",cod_parame:"Cod parame",promediode:"Promedio",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:8,on:false},
-{id:"miteco-agua-iasub-intrusion-salina-2020",grupo:"Calidad del agua",label:"Identificación de la intrusión salina en aguas subterráneas (2020)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasub-intrusion-salina-2020.geojson",popupTitulo:"tituloFijo",tituloFijo:"Identificación de la intrusión salina en aguas subterráneas (2020)",campos:{cod_punto:"cod_punto",valoracion:"valoracion",cod_parame:"cod_parame",promediode:"promediode",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_punto:"Punto",valoracion:"Valoración",cod_parame:"Cod parame",promediode:"Promedio",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:8,on:false},
+{id:"miteco-agua-iasub-intrusion-salina-2022",grupo:"Agua",subgrupo:"Calidad del agua",label:"dentificación de la intrusión salina en aguas subterráneas (2022)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasub-intrusion-salina-2022.geojson",popupTitulo:"tituloFijo",tituloFijo:"dentificación de la intrusión salina en aguas subterráneas (2022)",campos:{cod_punto:"cod_punto",valoracion:"valoracion",cod_parame:"cod_parame",promediode:"promediode",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_punto:"Punto",valoracion:"Valoración",cod_parame:"Cod parame",promediode:"Promedio",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:8,on:false},
+{id:"miteco-agua-iasub-intrusion-salina-2020",grupo:"Agua",subgrupo:"Calidad del agua",label:"Identificación de la intrusión salina en aguas subterráneas (2020)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasub-intrusion-salina-2020.geojson",popupTitulo:"tituloFijo",tituloFijo:"Identificación de la intrusión salina en aguas subterráneas (2020)",campos:{cod_punto:"cod_punto",valoracion:"valoracion",cod_parame:"cod_parame",promediode:"promediode",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_punto:"Punto",valoracion:"Valoración",cod_parame:"Cod parame",promediode:"Promedio",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:8,on:false},
 {id:"miteco-costas-pr-sde-crudo-canarias",grupo:"Costas",label:"Daños ecológicos por crudo · Canarias",tipo:"linea",color:"#06b6d4",fichero:"datos/miteco-costas-pr-sde-crudo-canarias.geojson",popupTitulo:"nombre",tituloFijo:"Daños ecológicos por crudo · Canarias",campos:{nombre:"nombre",ccaa:"ccaa",longitud:"longitud",tramo:"tramo",codine:"codine",cr_f9d:"cr_f9d",ambito:"ambito"},etiquetas:{nombre:"Nombre",ccaa:"Comunidad autónoma",longitud:"Longitud",tramo:"Tramo",codine:"Codine",cr_f9d:"Cr f9d",ambito:"Ambito"},zoomMin:7,on:false},
 {id:"miteco-costas-pr-sds-crudo-canarias",grupo:"Costas",label:"Daños socioeconómicos por crudo · Canarias",tipo:"linea",color:"#06b6d4",fichero:"datos/miteco-costas-pr-sds-crudo-canarias.geojson",popupTitulo:"nombre",tituloFijo:"Daños socioeconómicos por crudo · Canarias",campos:{nombre:"nombre",ccaa:"ccaa",longitud:"longitud",tramo:"tramo",codine:"codine",cr_f9ds:"cr_f9ds",ambito:"ambito"},etiquetas:{nombre:"Nombre",ccaa:"Comunidad autónoma",longitud:"Longitud",tramo:"Tramo",codine:"Codine",cr_f9ds:"Cr f9ds",ambito:"Ambito"},zoomMin:7,on:false},
 {id:"miteco-costas-pr-sev-crudo-canarias",grupo:"Costas",label:"Severidad de contaminación por crudo · Canarias",tipo:"linea",color:"#06b6d4",fichero:"datos/miteco-costas-pr-sev-crudo-canarias.geojson",popupTitulo:"nombre",tituloFijo:"Severidad de contaminación por crudo · Canarias",campos:{nombre:"nombre",ccaa:"ccaa",longitud:"longitud",tramo:"tramo",codine:"codine",cr_f9s:"cr_f9s",ambito:"ambito"},etiquetas:{nombre:"Nombre",ccaa:"Comunidad autónoma",longitud:"Longitud",tramo:"Tramo",codine:"Codine",cr_f9s:"Cr f9s",ambito:"Ambito"},zoomMin:7,on:false},
@@ -2527,43 +2571,43 @@ const CAPAS = [
 {id:"miteco-costas-zim-area-imp-medamb-q100",grupo:"Costas",label:"Áreas de importancia ambiental marina · T=100",tipo:"poligono",color:"#06b6d4",fichero:"datos/miteco-costas-zim-area-imp-medamb-q100.geojson",popupTitulo:"tituloFijo",tituloFijo:"Áreas de importancia ambiental marina · T=100",campos:{cod_arpsi:"cod_arpsi",cod_ma_dma:"cod_ma_dma",id_zopr:"id_zopr",afe_ma_dma:"afe_ma_dma",z_p_recrea:"z_p_recrea",afe_recrea:"afe_recrea",z_p_habita:"z_p_habita",afe_habita:"afe_habita"},etiquetas:{cod_arpsi:"ARPSI",cod_ma_dma:"Cod ma dma",id_zopr:"Id zopr",afe_ma_dma:"Afe ma dma",z_p_recrea:"Z p recrea",afe_recrea:"Afe recrea",z_p_habita:"Z p habita",afe_habita:"Afe habita"},zoomMin:7,on:false},
 {id:"miteco-costas-zim-poblacion-afect-q100",grupo:"Costas",label:"Riesgo a la población de origen marino · T=100",tipo:"poligono",color:"#06b6d4",fichero:"datos/miteco-costas-zim-poblacion-afect-q100.geojson",popupTitulo:"tituloFijo",tituloFijo:"Riesgo a la población de origen marino · T=100",campos:{cod_arpsi:"cod_arpsi",superficie:"superficie",id_poblaci:"id_poblaci",id_municip:"id_municip",nom_munici:"nom_munici",n_hab_muni:"n_hab_muni",num_hab_zi:"num_hab_zi",victim_ori:"victim_ori"},etiquetas:{cod_arpsi:"ARPSI",superficie:"Superficie",id_poblaci:"Id poblaci",id_municip:"Id municip",nom_munici:"Nom munici",n_hab_muni:"N hab muni",num_hab_zi:"Num hab zi",victim_ori:"Victim ori"},zoomMin:7,on:false},
 {id:"miteco-costas-zim-ptos-esp-import-q100",grupo:"Costas",label:"Riesgo en puntos de importancia marina · T=100",tipo:"punto",color:"#06b6d4",fichero:"datos/miteco-costas-zim-ptos-esp-import-q100.geojson",popupTitulo:"tituloFijo",tituloFijo:"Riesgo en puntos de importancia marina · T=100",campos:{cod_arpsi:"cod_arpsi",tipo_afecc:"tipo_afecc",cod_prtr:"cod_prtr",cod_edar:"cod_edar",cod_elto:"cod_elto",id_medamb:"id_medamb",nombr_inst:"nombr_inst",cnae_2009:"cnae_2009"},etiquetas:{cod_arpsi:"ARPSI",tipo_afecc:"Tipo afecc",cod_prtr:"Cod prtr",cod_edar:"Cod edar",cod_elto:"Cod elto",id_medamb:"Id medamb",nombr_inst:"Nombr inst",cnae_2009:"Cnae 2009"},zoomMin:8,on:false},
-{id:"miteco-agua-iasub-plaguicidas-2020",grupo:"Calidad del agua",label:"Plaguicidas en aguas subterráneas (2020)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasub-plaguicidas-2020.geojson",popupTitulo:"tituloFijo",tituloFijo:"Plaguicidas en aguas subterráneas (2020)",campos:{cod_punto:"cod_punto",valoracion:"valoracion",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_punto:"Punto",valoracion:"Valoración",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:8,on:false},
-{id:"miteco-agua-iasup-grado-trofico-2020",grupo:"Calidad del agua",label:"Grado trófico de aguas lénticas (2020)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasup-grado-trofico-2020.geojson",popupTitulo:"tituloFijo",tituloFijo:"Grado trófico de aguas lénticas (2020)",campos:{cod_estacion:"cod_estacion",valoracion:"valoracion",cod_parame:"cod_parame",promediode:"promediode",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_estacion:"Estación",valoracion:"Valoración",cod_parame:"Cod parame",promediode:"Promedio",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:8,on:false},
+{id:"miteco-agua-iasub-plaguicidas-2020",grupo:"Agua",subgrupo:"Calidad del agua",label:"Plaguicidas en aguas subterráneas (2020)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasub-plaguicidas-2020.geojson",popupTitulo:"tituloFijo",tituloFijo:"Plaguicidas en aguas subterráneas (2020)",campos:{cod_punto:"cod_punto",valoracion:"valoracion",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_punto:"Punto",valoracion:"Valoración",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:8,on:false},
+{id:"miteco-agua-iasup-grado-trofico-2020",grupo:"Agua",subgrupo:"Calidad del agua",label:"Grado trófico de aguas lénticas (2020)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasup-grado-trofico-2020.geojson",popupTitulo:"tituloFijo",tituloFijo:"Grado trófico de aguas lénticas (2020)",campos:{cod_estacion:"cod_estacion",valoracion:"valoracion",cod_parame:"cod_parame",promediode:"promediode",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_estacion:"Estación",valoracion:"Valoración",cod_parame:"Cod parame",promediode:"Promedio",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:8,on:false},
 {id:"miteco-agua-masas-aguaspf-a",grupo:"Agua",label:"Masas de agua superficial (DMA 2005)",tipo:"poligono",color:"#0ea5e9",fichero:"datos/miteco-agua-masas-aguaspf-a.geojson",popupTitulo:"tituloFijo",tituloFijo:"Masas de agua superficial (DMA 2005)",campos:{cod_massup:"cod_massup",tipol_id:"tipol_id",categ_id:"categ_id",nom_massup:"nom_massup",ntz_id:"ntz_id"},etiquetas:{cod_massup:"Cod massup",tipol_id:"Tipol id",categ_id:"Categ id",nom_massup:"Nom massup",ntz_id:"Ntz id"},zoomMin:7,on:false},
 {id:"miteco-agua-zi-arpsi",grupo:"Riesgo de inundación",label:"Áreas de riesgo potencial significativo de inundación (ARPSI)",tipo:"linea",color:"#3b82f6",fichero:"datos/miteco-agua-zi-arpsi.geojson",popupTitulo:"apsf_name",tituloFijo:"Áreas de riesgo potencial significativo de inundación (ARPSI)",campos:{apsf_name:"apsf_name",nombre_sub:"nombre_sub",euuom_code:"euuom_code",apsfr_code:"apsfr_code",longitud_ap:"longitud_ap",fecha_ulti:"fecha_ulti",codigo_sub:"codigo_sub",longitud_s:"longitud_s"},etiquetas:{apsf_name:"Apsf name",nombre_sub:"Nombre sub",euuom_code:"Euuom code",apsfr_code:"Apsfr code",longitud_ap:"Longitud ap",fecha_ulti:"Fecha ulti",codigo_sub:"Codigo sub",longitud_s:"Longitud s"},zoomMin:7,on:false},
-{id:"miteco-agua-iasup-amonio-2024",grupo:"Calidad del agua",label:"Contenido de amonio en ríos (2024)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasup-amonio-2024.geojson",popupTitulo:"tituloFijo",tituloFijo:"Contenido de amonio en ríos (2024)",campos:{cod_estacion:"cod_estacion",valoracion:"valoracion",cod_parame:"cod_parame",promediode:"promediode",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_estacion:"Estación",valoracion:"Valoración",cod_parame:"Cod parame",promediode:"Promedio",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:8,on:false},
-{id:"miteco-agua-iasup-fosfatos-2024",grupo:"Calidad del agua",label:"Contenido de fosfatos en ríos (2024)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasup-fosfatos-2024.geojson",popupTitulo:"tituloFijo",tituloFijo:"Contenido de fosfatos en ríos (2024)",campos:{cod_estacion:"cod_estacion",cod_parame:"cod_parame",valoracion:"valoracion",promediode:"promediode",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_estacion:"Estación",cod_parame:"Cod parame",valoracion:"Valoración",promediode:"Promedio",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:8,on:false},
-{id:"miteco-agua-iasup-plaguicidas-2022",grupo:"Calidad del agua",label:"Detección de plaguicidas en las aguas superficiales (2022)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasup-plaguicidas-2022.geojson",popupTitulo:"tituloFijo",tituloFijo:"Detección de plaguicidas en las aguas superficiales (2022)",campos:{cod_estacion:"cod_estacion",valoracion:"valoracion",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_estacion:"Estación",valoracion:"Valoración",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:8,on:false},
-{id:"miteco-agua-aguasbanio24",grupo:"Calidad del agua",label:"Censo de zonas de aguas de baño 2024",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-aguasbanio24.geojson",popupTitulo:"namespace",tituloFijo:"Censo de zonas de aguas de baño 2024",campos:{namespace:"namespace",name_txt_int:"name_txt_int",name_text:"name_text",name_txt_lan:"name_txt_lan",legis_name:"legis_name",local_id:"local_id",version_id:"version_id",thematic_id:"thematic_id"},etiquetas:{namespace:"Namespace",name_txt_int:"Name txt int",name_text:"Name text",name_txt_lan:"Name txt lan",legis_name:"Legis name",local_id:"Local id",version_id:"Version id",thematic_id:"Thematic id"},zoomMin:8,on:false},
-{id:"miteco-agua-iasup-fitobentos-2022",grupo:"Calidad del agua",label:"Fitobentos en ríos (2022)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasup-fitobentos-2022.geojson",popupTitulo:"tituloFijo",tituloFijo:"Fitobentos en ríos (2022)",campos:{cod_estacion:"cod_estacion",valoracion:"valoracion",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_estacion:"Estación",valoracion:"Valoración",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:8,on:false},
-{id:"miteco-agua-iasup-macroinvertebrados-2022",grupo:"Calidad del agua",label:"Macroinvertebrados bentónicos en ríos (2022)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasup-macroinvertebrados-2022.geojson",popupTitulo:"tituloFijo",tituloFijo:"Macroinvertebrados bentónicos en ríos (2022)",campos:{cod_estacion:"cod_estacion",valoracion:"valoracion",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_estacion:"Estación",valoracion:"Valoración",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:8,on:false},
+{id:"miteco-agua-iasup-amonio-2024",grupo:"Agua",subgrupo:"Calidad del agua",label:"Contenido de amonio en ríos (2024)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasup-amonio-2024.geojson",popupTitulo:"tituloFijo",tituloFijo:"Contenido de amonio en ríos (2024)",campos:{cod_estacion:"cod_estacion",valoracion:"valoracion",cod_parame:"cod_parame",promediode:"promediode",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_estacion:"Estación",valoracion:"Valoración",cod_parame:"Cod parame",promediode:"Promedio",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:8,on:false},
+{id:"miteco-agua-iasup-fosfatos-2024",grupo:"Agua",subgrupo:"Calidad del agua",label:"Contenido de fosfatos en ríos (2024)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasup-fosfatos-2024.geojson",popupTitulo:"tituloFijo",tituloFijo:"Contenido de fosfatos en ríos (2024)",campos:{cod_estacion:"cod_estacion",cod_parame:"cod_parame",valoracion:"valoracion",promediode:"promediode",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_estacion:"Estación",cod_parame:"Cod parame",valoracion:"Valoración",promediode:"Promedio",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:8,on:false},
+{id:"miteco-agua-iasup-plaguicidas-2022",grupo:"Agua",subgrupo:"Calidad del agua",label:"Detección de plaguicidas en las aguas superficiales (2022)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasup-plaguicidas-2022.geojson",popupTitulo:"tituloFijo",tituloFijo:"Detección de plaguicidas en las aguas superficiales (2022)",campos:{cod_estacion:"cod_estacion",valoracion:"valoracion",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_estacion:"Estación",valoracion:"Valoración",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:8,on:false},
+{id:"miteco-agua-aguasbanio24",grupo:"Agua",subgrupo:"Calidad del agua",label:"Censo de zonas de aguas de baño 2024",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-aguasbanio24.geojson",popupTitulo:"namespace",tituloFijo:"Censo de zonas de aguas de baño 2024",campos:{namespace:"namespace",name_txt_int:"name_txt_int",name_text:"name_text",name_txt_lan:"name_txt_lan",legis_name:"legis_name",local_id:"local_id",version_id:"version_id",thematic_id:"thematic_id"},etiquetas:{namespace:"Namespace",name_txt_int:"Name txt int",name_text:"Name text",name_txt_lan:"Name txt lan",legis_name:"Legis name",local_id:"Local id",version_id:"Version id",thematic_id:"Thematic id"},zoomMin:8,on:false},
+{id:"miteco-agua-iasup-fitobentos-2022",grupo:"Agua",subgrupo:"Calidad del agua",label:"Fitobentos en ríos (2022)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasup-fitobentos-2022.geojson",popupTitulo:"tituloFijo",tituloFijo:"Fitobentos en ríos (2022)",campos:{cod_estacion:"cod_estacion",valoracion:"valoracion",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_estacion:"Estación",valoracion:"Valoración",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:8,on:false},
+{id:"miteco-agua-iasup-macroinvertebrados-2022",grupo:"Agua",subgrupo:"Calidad del agua",label:"Macroinvertebrados bentónicos en ríos (2022)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasup-macroinvertebrados-2022.geojson",popupTitulo:"tituloFijo",tituloFijo:"Macroinvertebrados bentónicos en ríos (2022)",campos:{cod_estacion:"cod_estacion",valoracion:"valoracion",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_estacion:"Estación",valoracion:"Valoración",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:8,on:false},
 {id:"miteco-agua-afloramientos",grupo:"Agua",label:"Afloramientos Permeables",tipo:"poligono",color:"#0ea5e9",fichero:"datos/miteco-agua-afloramientos.geojson",popupTitulo:"tituloFijo",tituloFijo:"Afloramientos Permeables",campos:{lito:"lito",desc_lito:"desc_lito"},etiquetas:{lito:"Lito",desc_lito:"Desc lito"},zoomMin:7,on:false},
-{id:"miteco-agua-iasub-plaguicidas-2022",grupo:"Calidad del agua",label:"Detección de plaguicidas en las aguas subterráneas (2022)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasub-plaguicidas-2022.geojson",popupTitulo:"tituloFijo",tituloFijo:"Detección de plaguicidas en las aguas subterráneas (2022)",campos:{cod_punto:"cod_punto",valoracion:"valoracion",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_punto:"Punto",valoracion:"Valoración",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:8,on:false},
+{id:"miteco-agua-iasub-plaguicidas-2022",grupo:"Agua",subgrupo:"Calidad del agua",label:"Detección de plaguicidas en las aguas subterráneas (2022)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasub-plaguicidas-2022.geojson",popupTitulo:"tituloFijo",tituloFijo:"Detección de plaguicidas en las aguas subterráneas (2022)",campos:{cod_punto:"cod_punto",valoracion:"valoracion",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_punto:"Punto",valoracion:"Valoración",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:8,on:false},
 {id:"miteco-agua-estado-masas-aguasub-2027",grupo:"Agua",label:"Estado de masas subterráneas (2027) · global, cuantitativo y químico",tipo:"poligono",color:"#0ea5e9",fichero:"datos/miteco-agua-estado-masas-aguasub-2027.geojson",popupTitulo:"tituloFijo",tituloFijo:"Estado cuantitativo masas de agua subterránea",campos:{cod_masa:"cod_masa",cod_demarc:"cod_demarc",nom_masa:"nom_masa",nom_demarc:"nom_demarc",zp_ave_hab:"zp_ave_hab",zp_nitra:"zp_nitra",zp_abast:"zp_abast",zp_otras:"zp_otras"},etiquetas:{cod_masa:"Código de masa",cod_demarc:"Demarcación",nom_masa:"Masa de agua",nom_demarc:"Nom demarc",zp_ave_hab:"Zp ave hab",zp_nitra:"Zp nitra",zp_abast:"Zp abast",zp_otras:"Zp otras"},zoomMin:7,on:false},
 {id:"miteco-agua-estado-cuant-masas-aguasub-2021",grupo:"Agua",label:"Estado cuantitativo y químico de masas subterráneas (2021)",tipo:"poligono",color:"#0ea5e9",fichero:"datos/miteco-agua-estado-cuant-masas-aguasub-2021.geojson",popupTitulo:"tituloFijo",tituloFijo:"Estado cuantitativo de masas subterráneas (2021)",campos:{cod_masa:"cod_masa",anio_valcu:"anio_valcu",estado_cu2015:"estado_cu2015",fecha_buestcu:"fecha_buestcu",anio_valqu:"anio_valqu",estado_qu2015:"estado_qu2015",fecha_buestqu:"fecha_buestqu",nom_masa:"nom_masa"},etiquetas:{cod_masa:"Código de masa",anio_valcu:"Anio valcu",estado_cu2015:"Estado cu2015",fecha_buestcu:"Fecha buestcu",anio_valqu:"Anio valqu",estado_qu2015:"Estado qu2015",fecha_buestqu:"Fecha buestqu",nom_masa:"Masa de agua"},zoomMin:7,on:false},
 {id:"miteco-agua-masas-aguaspf-2015-a",grupo:"Agua",label:"Masas de agua superficial (2015)",tipo:"poligono",color:"#0ea5e9",fichero:"datos/miteco-agua-masas-aguaspf-2015-a.geojson",popupTitulo:"tituloFijo",tituloFijo:"Masas de agua superficial (2015)",campos:{cod_masa:"cod_masa",tipo_cod:"tipo_cod",tipo_nom:"tipo_nom",nom_masa:"nom_masa",categoria:"categoria",naturalidad:"naturalidad",dh_cod:"dh_cod",dh_nom:"dh_nom"},etiquetas:{cod_masa:"Código de masa",tipo_cod:"Tipo cod",tipo_nom:"Tipo nom",nom_masa:"Masa de agua",categoria:"Categoría",naturalidad:"Naturalidad",dh_cod:"Dh cod",dh_nom:"Dh nom"},zoomMin:7,on:false},
 {id:"miteco-agua-excepcion-masas-aguaspf-a-oma",grupo:"Agua",label:"Excepciones OMA de masas superficiales",tipo:"poligono",color:"#0ea5e9",fichero:"datos/miteco-agua-excepcion-masas-aguaspf-a-oma.geojson",popupTitulo:"tituloFijo",tituloFijo:"Excepciones OMA de masas superficiales",campos:{cod_masa:"cod_masa",tipo_cod:"tipo_cod",tipo_nom:"tipo_nom",nom_masa:"nom_masa",categoria:"categoria",naturalidad:"naturalidad",dh_cod:"dh_cod",dh_nom:"dh_nom"},etiquetas:{cod_masa:"Código de masa",tipo_cod:"Tipo cod",tipo_nom:"Tipo nom",nom_masa:"Masa de agua",categoria:"Categoría",naturalidad:"Naturalidad",dh_cod:"Dh cod",dh_nom:"Dh nom"},zoomMin:7,on:false},
 {id:"miteco-agua-excepcion-masas-aguasub",grupo:"Agua",label:"Excepciones OMA de masas subterráneas",tipo:"poligono",color:"#0ea5e9",fichero:"datos/miteco-agua-excepcion-masas-aguasub.geojson",popupTitulo:"tituloFijo",tituloFijo:"Excepciones OMA de masas subterráneas",campos:{cod_masa:"cod_masa",nom_masa:"nom_masa",horizonte:"horizonte",dh_cod:"dh_cod",dh_nom:"dh_nom",superf_ha:"superf_ha",estcnt_cod:"estcnt_cod",estcnt_nom:"estcnt_nom"},etiquetas:{cod_masa:"Código de masa",nom_masa:"Masa de agua",horizonte:"Horizonte",dh_cod:"Dh cod",dh_nom:"Dh nom",superf_ha:"Superf ha",estcnt_cod:"Estcnt cod",estcnt_nom:"Estcnt nom"},zoomMin:7,on:false},
-{id:"miteco-agua-iasup-fosforo-total-2020",grupo:"Calidad del agua",label:"Fósforo total en lagos (2020)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasup-fosforo-total-2020.geojson",popupTitulo:"tituloFijo",tituloFijo:"Fósforo total en lagos (2020)",campos:{cod_estacion:"cod_estacion",cod_parame:"cod_parame",valoracion:"valoracion",promediode:"promediode",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_estacion:"Estación",cod_parame:"Cod parame",valoracion:"Valoración",promediode:"Promedio",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:8,on:false},
-{id:"miteco-agua-iasup-fosforo-total-2021",grupo:"Calidad del agua",label:"Fósforo total en lagos (2021)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasup-fosforo-total-2021.geojson",popupTitulo:"tituloFijo",tituloFijo:"Fósforo total en lagos (2021)",campos:{cod_estacion:"cod_estacion",cod_parame:"cod_parame",valoracion:"valoracion",promediode:"promediode",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_estacion:"Estación",cod_parame:"Cod parame",valoracion:"Valoración",promediode:"Promedio",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:8,on:false},
-{id:"miteco-agua-iasup-fosforo-total-2022",grupo:"Calidad del agua",label:"Fósforo total en lagos (2022)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasup-fosforo-total-2022.geojson",popupTitulo:"tituloFijo",tituloFijo:"Fósforo total en lagos (2022)",campos:{cod_estacion:"cod_estacion",cod_parame:"cod_parame",valoracion:"valoracion",promediode:"promediode",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_estacion:"Estación",cod_parame:"Cod parame",valoracion:"Valoración",promediode:"Promedio",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:8,on:false},
-{id:"miteco-agua-iasup-grado-trofico-2021",grupo:"Calidad del agua",label:"Grado trófico de aguas lénticas (2021)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasup-grado-trofico-2021.geojson",popupTitulo:"tituloFijo",tituloFijo:"Grado trófico de aguas lénticas (2021)",campos:{cod_estacion:"cod_estacion",valoracion:"valoracion",cod_parame:"cod_parame",promediode:"promediode",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_estacion:"Estación",valoracion:"Valoración",cod_parame:"Cod parame",promediode:"Promedio",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:8,on:false},
-{id:"miteco-agua-iasup-grado-trofico-2022",grupo:"Calidad del agua",label:"Grado trófico de aguas lénticas (2022)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasup-grado-trofico-2022.geojson",popupTitulo:"tituloFijo",tituloFijo:"Grado trófico de aguas lénticas (2022)",campos:{cod_estacion:"cod_estacion",valoracion:"valoracion",cod_parame:"cod_parame",promediode:"promediode",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_estacion:"Estación",valoracion:"Valoración",cod_parame:"Cod parame",promediode:"Promedio",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:8,on:false},
-{id:"miteco-agua-iasup-macroinvertebrados-2023",grupo:"Calidad del agua",label:"Macroinvertebrados en ríos (2023)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasup-macroinvertebrados-2023.geojson",popupTitulo:"tituloFijo",tituloFijo:"Macroinvertebrados en ríos (2023)",campos:{cod_estacion:"cod_estacion",valoracion:"valoracion",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_estacion:"Estación",valoracion:"Valoración",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:8,on:false},
+{id:"miteco-agua-iasup-fosforo-total-2020",grupo:"Agua",subgrupo:"Calidad del agua",label:"Fósforo total en lagos (2020)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasup-fosforo-total-2020.geojson",popupTitulo:"tituloFijo",tituloFijo:"Fósforo total en lagos (2020)",campos:{cod_estacion:"cod_estacion",cod_parame:"cod_parame",valoracion:"valoracion",promediode:"promediode",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_estacion:"Estación",cod_parame:"Cod parame",valoracion:"Valoración",promediode:"Promedio",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:8,on:false},
+{id:"miteco-agua-iasup-fosforo-total-2021",grupo:"Agua",subgrupo:"Calidad del agua",label:"Fósforo total en lagos (2021)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasup-fosforo-total-2021.geojson",popupTitulo:"tituloFijo",tituloFijo:"Fósforo total en lagos (2021)",campos:{cod_estacion:"cod_estacion",cod_parame:"cod_parame",valoracion:"valoracion",promediode:"promediode",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_estacion:"Estación",cod_parame:"Cod parame",valoracion:"Valoración",promediode:"Promedio",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:8,on:false},
+{id:"miteco-agua-iasup-fosforo-total-2022",grupo:"Agua",subgrupo:"Calidad del agua",label:"Fósforo total en lagos (2022)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasup-fosforo-total-2022.geojson",popupTitulo:"tituloFijo",tituloFijo:"Fósforo total en lagos (2022)",campos:{cod_estacion:"cod_estacion",cod_parame:"cod_parame",valoracion:"valoracion",promediode:"promediode",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_estacion:"Estación",cod_parame:"Cod parame",valoracion:"Valoración",promediode:"Promedio",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:8,on:false},
+{id:"miteco-agua-iasup-grado-trofico-2021",grupo:"Agua",subgrupo:"Calidad del agua",label:"Grado trófico de aguas lénticas (2021)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasup-grado-trofico-2021.geojson",popupTitulo:"tituloFijo",tituloFijo:"Grado trófico de aguas lénticas (2021)",campos:{cod_estacion:"cod_estacion",valoracion:"valoracion",cod_parame:"cod_parame",promediode:"promediode",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_estacion:"Estación",valoracion:"Valoración",cod_parame:"Cod parame",promediode:"Promedio",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:8,on:false},
+{id:"miteco-agua-iasup-grado-trofico-2022",grupo:"Agua",subgrupo:"Calidad del agua",label:"Grado trófico de aguas lénticas (2022)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasup-grado-trofico-2022.geojson",popupTitulo:"tituloFijo",tituloFijo:"Grado trófico de aguas lénticas (2022)",campos:{cod_estacion:"cod_estacion",valoracion:"valoracion",cod_parame:"cod_parame",promediode:"promediode",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_estacion:"Estación",valoracion:"Valoración",cod_parame:"Cod parame",promediode:"Promedio",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:8,on:false},
+{id:"miteco-agua-iasup-macroinvertebrados-2023",grupo:"Agua",subgrupo:"Calidad del agua",label:"Macroinvertebrados en ríos (2023)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasup-macroinvertebrados-2023.geojson",popupTitulo:"tituloFijo",tituloFijo:"Macroinvertebrados en ríos (2023)",campos:{cod_estacion:"cod_estacion",valoracion:"valoracion",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_estacion:"Estación",valoracion:"Valoración",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:8,on:false},
 {id:"miteco-agua-masas-aguasub-2005",grupo:"Agua",label:"Masas de agua subterránea DMA 2005",tipo:"poligono",color:"#0ea5e9",fichero:"datos/miteco-agua-masas-aguasub-2005.geojson",popupTitulo:"tituloFijo",tituloFijo:"Masas de agua subterránea DMA 2005",campos:{cod_massub:"cod_massub",nom_massub:"nom_massub",presion:"presion",impacto:"impacto",riesgo_ue:"riesgo_ue",area_msbt:"area_msbt"},etiquetas:{cod_massub:"Cod massub",nom_massub:"Nom massub",presion:"Presion",impacto:"Impacto",riesgo_ue:"Riesgo ue",area_msbt:"Area msbt"},zoomMin:7,on:false},
 {id:"miteco-cc-mc-inst-com-der-emision",grupo:"Medio ambiente",label:"Instalaciones sujetas a comercio de derechos de emisión",tipo:"punto",color:"#22c55e",fichero:"datos/miteco-cc-mc-inst-com-der-emision.geojson",popupTitulo:"nombre_instalacion",tituloFijo:"Instalaciones sujetas a comercio de derechos de emisión",campos:{nombre_instalacion:"nombre_instalacion",codigo_postal:"codigo_postal",provincia:"provincia",longitud:"longitud",renade:"renade",id_instalacion:"id_instalacion",direccion:"direccion",localidad:"localidad"},etiquetas:{nombre_instalacion:"Nombre instalacion",codigo_postal:"Codigo postal",provincia:"Provincia",longitud:"Longitud",renade:"Renade",id_instalacion:"Id instalacion",direccion:"Direccion",localidad:"Localidad"},zoomMin:8,on:false},
 {id:"miteco-agua-estado-eco-masas-aguaspf-2021-a",grupo:"Agua",label:"Estado ecológico y químico de masas superficiales (2021)",tipo:"poligono",color:"#0ea5e9",fichero:"datos/miteco-agua-estado-eco-masas-aguaspf-2021-a.geojson",popupTitulo:"tituloFijo",tituloFijo:"Estado ecológico de masas superficiales (2021)",campos:{cod_masa:"cod_masa",anio_valeco:"anio_valeco",estado_eco2015:"estado_eco2015",fecha_buesteco:"fecha_buesteco",anio_valqu:"anio_valqu",estado_qu2015:"estado_qu2015",fecha_buestqu:"fecha_buestqu",nom_masa:"nom_masa"},etiquetas:{cod_masa:"Código de masa",anio_valeco:"Anio valeco",estado_eco2015:"Estado eco2015",fecha_buesteco:"Fecha buesteco",anio_valqu:"Anio valqu",estado_qu2015:"Estado qu2015",fecha_buestqu:"Fecha buestqu",nom_masa:"Masa de agua"},zoomMin:7,on:false},
-{id:"miteco-agua-zonas-sensibles-inter-2019-a",grupo:"Calidad del agua",label:"Zonas sensibles (2019)",tipo:"poligono",color:"#14b8a6",fichero:"datos/miteco-agua-zonas-sensibles-inter-2019-a.geojson",popupTitulo:"tituloFijo",tituloFijo:"Zonas sensibles (2019)",campos:{cod_zsen:"cod_zsen",cod_czsen:"cod_czsen",nom_zsen:"nom_zsen",dt_desig:"dt_desig",superf_km2:"superf_km2"},etiquetas:{cod_zsen:"Cod zsen",cod_czsen:"Cod czsen",nom_zsen:"Nom zsen",dt_desig:"Dt desig",superf_km2:"Superf km2"},zoomMin:7,on:false},
-{id:"miteco-agua-zonas-sensibles-inter-2023-a",grupo:"Calidad del agua",label:"Zonas sensibles (2023)",tipo:"poligono",color:"#14b8a6",fichero:"datos/miteco-agua-zonas-sensibles-inter-2023-a.geojson",popupTitulo:"tituloFijo",tituloFijo:"Zonas sensibles (2023)",campos:{cod_zsen:"cod_zsen",cod_czsen:"cod_czsen",nom_zsen:"nom_zsen",superf_km2:"superf_km2",dt_desig:"dt_desig"},etiquetas:{cod_zsen:"Cod zsen",cod_czsen:"Cod czsen",nom_zsen:"Nom zsen",superf_km2:"Superf km2",dt_desig:"Dt desig"},zoomMin:7,on:false},
-{id:"miteco-agua-zonas-sensibles-q2011-a",grupo:"Calidad del agua",label:"Zonas sensibles (2011)",tipo:"poligono",color:"#14b8a6",fichero:"datos/miteco-agua-zonas-sensibles-q2011-a.geojson",popupTitulo:"tituloFijo",tituloFijo:"Zonas sensibles (2011)",campos:{tipo_zsen:"tipo_zsen",cod_zsen:"cod_zsen",nom_zsen:"nom_zsen"},etiquetas:{tipo_zsen:"Tipo zsen",cod_zsen:"Cod zsen",nom_zsen:"Nom zsen"},zoomMin:7,on:false},
-{id:"miteco-agua-zonas-vulnerables-2011",grupo:"Calidad del agua",label:"Zonas vulnerables a nitratos (2011)",tipo:"poligono",color:"#14b8a6",fichero:"datos/miteco-agua-zonas-vulnerables-2011.geojson",popupTitulo:"tituloFijo",tituloFijo:"Zonas vulnerables a nitratos (2011)",campos:{cod_zvulne:"cod_zvulne",nom_zvulne:"nom_zvulne"},etiquetas:{cod_zvulne:"Cod zvulne",nom_zvulne:"Nom zvulne"},zoomMin:7,on:false},
-{id:"miteco-agua-zonas-vulnerables-2015",grupo:"Calidad del agua",label:"Zonas vulnerables a nitratos (2015)",tipo:"poligono",color:"#14b8a6",fichero:"datos/miteco-agua-zonas-vulnerables-2015.geojson",popupTitulo:"tituloFijo",tituloFijo:"Zonas vulnerables a nitratos (2015)",campos:{cod_zvul:"cod_zvul",nom_zvul:"nom_zvul",dt_design:"dt_design",superf_decl:"superf_decl",superf_km2:"superf_km2"},etiquetas:{cod_zvul:"Cod zvul",nom_zvul:"Nom zvul",dt_design:"Dt design",superf_decl:"Superf decl",superf_km2:"Superf km2"},zoomMin:7,on:false},
-{id:"miteco-agua-zonas-vulnerables-2021",grupo:"Calidad del agua",label:"Zonas vulnerables a nitratos (2021)",tipo:"poligono",color:"#14b8a6",fichero:"datos/miteco-agua-zonas-vulnerables-2021.geojson",popupTitulo:"tituloFijo",tituloFijo:"Zonas vulnerables a nitratos (2021)",campos:{cod_zv:"cod_zv",nom_zv:"nom_zv",f_design:"f_design",sup_km2:"sup_km2"},etiquetas:{cod_zv:"Cod zv",nom_zv:"Nom zv",f_design:"F design",sup_km2:"Sup km2"},zoomMin:7,on:false},
+{id:"miteco-agua-zonas-sensibles-inter-2019-a",grupo:"Agua",subgrupo:"Calidad del agua",label:"Zonas sensibles (2019)",tipo:"poligono",color:"#14b8a6",fichero:"datos/miteco-agua-zonas-sensibles-inter-2019-a.geojson",popupTitulo:"tituloFijo",tituloFijo:"Zonas sensibles (2019)",campos:{cod_zsen:"cod_zsen",cod_czsen:"cod_czsen",nom_zsen:"nom_zsen",dt_desig:"dt_desig",superf_km2:"superf_km2"},etiquetas:{cod_zsen:"Cod zsen",cod_czsen:"Cod czsen",nom_zsen:"Nom zsen",dt_desig:"Dt desig",superf_km2:"Superf km2"},zoomMin:7,on:false},
+{id:"miteco-agua-zonas-sensibles-inter-2023-a",grupo:"Agua",subgrupo:"Calidad del agua",label:"Zonas sensibles (2023)",tipo:"poligono",color:"#14b8a6",fichero:"datos/miteco-agua-zonas-sensibles-inter-2023-a.geojson",popupTitulo:"tituloFijo",tituloFijo:"Zonas sensibles (2023)",campos:{cod_zsen:"cod_zsen",cod_czsen:"cod_czsen",nom_zsen:"nom_zsen",superf_km2:"superf_km2",dt_desig:"dt_desig"},etiquetas:{cod_zsen:"Cod zsen",cod_czsen:"Cod czsen",nom_zsen:"Nom zsen",superf_km2:"Superf km2",dt_desig:"Dt desig"},zoomMin:7,on:false},
+{id:"miteco-agua-zonas-sensibles-q2011-a",grupo:"Agua",subgrupo:"Calidad del agua",label:"Zonas sensibles (2011)",tipo:"poligono",color:"#14b8a6",fichero:"datos/miteco-agua-zonas-sensibles-q2011-a.geojson",popupTitulo:"tituloFijo",tituloFijo:"Zonas sensibles (2011)",campos:{tipo_zsen:"tipo_zsen",cod_zsen:"cod_zsen",nom_zsen:"nom_zsen"},etiquetas:{tipo_zsen:"Tipo zsen",cod_zsen:"Cod zsen",nom_zsen:"Nom zsen"},zoomMin:7,on:false},
+{id:"miteco-agua-zonas-vulnerables-2011",grupo:"Agua",subgrupo:"Calidad del agua",label:"Zonas vulnerables a nitratos (2011)",tipo:"poligono",color:"#14b8a6",fichero:"datos/miteco-agua-zonas-vulnerables-2011.geojson",popupTitulo:"tituloFijo",tituloFijo:"Zonas vulnerables a nitratos (2011)",campos:{cod_zvulne:"cod_zvulne",nom_zvulne:"nom_zvulne"},etiquetas:{cod_zvulne:"Cod zvulne",nom_zvulne:"Nom zvulne"},zoomMin:7,on:false},
+{id:"miteco-agua-zonas-vulnerables-2015",grupo:"Agua",subgrupo:"Calidad del agua",label:"Zonas vulnerables a nitratos (2015)",tipo:"poligono",color:"#14b8a6",fichero:"datos/miteco-agua-zonas-vulnerables-2015.geojson",popupTitulo:"tituloFijo",tituloFijo:"Zonas vulnerables a nitratos (2015)",campos:{cod_zvul:"cod_zvul",nom_zvul:"nom_zvul",dt_design:"dt_design",superf_decl:"superf_decl",superf_km2:"superf_km2"},etiquetas:{cod_zvul:"Cod zvul",nom_zvul:"Nom zvul",dt_design:"Dt design",superf_decl:"Superf decl",superf_km2:"Superf km2"},zoomMin:7,on:false},
+{id:"miteco-agua-zonas-vulnerables-2021",grupo:"Agua",subgrupo:"Calidad del agua",label:"Zonas vulnerables a nitratos (2021)",tipo:"poligono",color:"#14b8a6",fichero:"datos/miteco-agua-zonas-vulnerables-2021.geojson",popupTitulo:"tituloFijo",tituloFijo:"Zonas vulnerables a nitratos (2021)",campos:{cod_zv:"cod_zv",nom_zv:"nom_zv",f_design:"f_design",sup_km2:"sup_km2"},etiquetas:{cod_zv:"Cod zv",nom_zv:"Nom zv",f_design:"F design",sup_km2:"Sup km2"},zoomMin:7,on:false},
 {id:"miteco-agua-zonprot-moluscos-2015",grupo:"Agua",label:"Zonas protegidas de moluscos (2015)",tipo:"poligono",color:"#0ea5e9",fichero:"datos/miteco-agua-zonprot-moluscos-2015.geojson",popupTitulo:"tituloFijo",tituloFijo:"Zonas protegidas de moluscos (2015)",campos:{cod_tema:"cod_tema",tipo_zona:"tipo_zona",tamanio:"tamanio",nom_schtema:"nom_schtema",nom_zona:"nom_zona",dt_design:"dt_design",nom_legalb:"nom_legalb",link_legalb:"link_legalb"},etiquetas:{cod_tema:"Cod tema",tipo_zona:"Tipo de zona",tamanio:"Tamanio",nom_schtema:"Nom schtema",nom_zona:"Nom zona",dt_design:"Dt design",nom_legalb:"Nom legalb",link_legalb:"Link legalb"},zoomMin:7,on:false},
 {id:"miteco-agua-zonprot-potables-2015-l",grupo:"Agua",label:"Zonas protegidas de aguas potables (2015)",tipo:"poligono",color:"#0ea5e9",fichero:"datos/miteco-agua-zonprot-potables-2015-l.geojson",popupTitulo:"tituloFijo",tituloFijo:"Zonas protegidas de aguas potables (2015)",campos:{cod_tema:"cod_tema",tipo_zona:"tipo_zona",tamanio:"tamanio",nom_schtema:"nom_schtema",nom_zona:"nom_zona",nom_zona_inter:"nom_zona_inter",dt_design:"dt_design",nom_lebalb:"nom_lebalb"},etiquetas:{cod_tema:"Cod tema",tipo_zona:"Tipo de zona",tamanio:"Tamanio",nom_schtema:"Nom schtema",nom_zona:"Nom zona",nom_zona_inter:"Nom zona inter",dt_design:"Dt design",nom_lebalb:"Nom lebalb"},zoomMin:7,on:false},
-{id:"miteco-agua-zonsen-captacion-inter-2019",grupo:"Calidad del agua",label:"Captación de zonas sensibles (2019)",tipo:"poligono",color:"#14b8a6",fichero:"datos/miteco-agua-zonsen-captacion-inter-2019.geojson",popupTitulo:"tituloFijo",tituloFijo:"Captación de zonas sensibles (2019)",campos:{cod_czsen:"cod_czsen",cod_zsen:"cod_zsen"},etiquetas:{cod_czsen:"Cod czsen",cod_zsen:"Cod zsen"},zoomMin:7,on:false},
-{id:"miteco-agua-zonsen-captacion-inter-2023",grupo:"Calidad del agua",label:"Captación de zonas sensibles (2023)",tipo:"poligono",color:"#14b8a6",fichero:"datos/miteco-agua-zonsen-captacion-inter-2023.geojson",popupTitulo:"tituloFijo",tituloFijo:"Captación de zonas sensibles (2023)",campos:{cod_czsen:"cod_czsen",cod_zsen:"cod_zsen"},etiquetas:{cod_czsen:"Cod czsen",cod_zsen:"Cod zsen"},zoomMin:7,on:false},
-{id:"miteco-agua-iasub-plaguicidas-2021",grupo:"Calidad del agua",label:"Plaguicidas en aguas subterráneas (2021)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasub-plaguicidas-2021.geojson",popupTitulo:"tituloFijo",tituloFijo:"Plaguicidas en aguas subterráneas (2021)",campos:{cod_punto:"cod_punto",valoracion:"valoracion",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_punto:"Punto",valoracion:"Valoración",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:8,on:false},
+{id:"miteco-agua-zonsen-captacion-inter-2019",grupo:"Agua",subgrupo:"Calidad del agua",label:"Captación de zonas sensibles (2019)",tipo:"poligono",color:"#14b8a6",fichero:"datos/miteco-agua-zonsen-captacion-inter-2019.geojson",popupTitulo:"tituloFijo",tituloFijo:"Captación de zonas sensibles (2019)",campos:{cod_czsen:"cod_czsen",cod_zsen:"cod_zsen"},etiquetas:{cod_czsen:"Cod czsen",cod_zsen:"Cod zsen"},zoomMin:7,on:false},
+{id:"miteco-agua-zonsen-captacion-inter-2023",grupo:"Agua",subgrupo:"Calidad del agua",label:"Captación de zonas sensibles (2023)",tipo:"poligono",color:"#14b8a6",fichero:"datos/miteco-agua-zonsen-captacion-inter-2023.geojson",popupTitulo:"tituloFijo",tituloFijo:"Captación de zonas sensibles (2023)",campos:{cod_czsen:"cod_czsen",cod_zsen:"cod_zsen"},etiquetas:{cod_czsen:"Cod czsen",cod_zsen:"Cod zsen"},zoomMin:7,on:false},
+{id:"miteco-agua-iasub-plaguicidas-2021",grupo:"Agua",subgrupo:"Calidad del agua",label:"Plaguicidas en aguas subterráneas (2021)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasub-plaguicidas-2021.geojson",popupTitulo:"tituloFijo",tituloFijo:"Plaguicidas en aguas subterráneas (2021)",campos:{cod_punto:"cod_punto",valoracion:"valoracion",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_punto:"Punto",valoracion:"Valoración",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:8,on:false},
 ];
 
 /* ---------------- banda de zoom: la regla que hace fino el visor ----------------
@@ -2584,7 +2628,7 @@ for (const c of CAPAS) {
 
 // Version de los datos: se sube al regenerar los geojson. Sin ella el navegador puede seguir
 // sirviendo de cache un fichero viejo y los cambios no aparecen por mucho que recargues.
-const VER_DATOS = "2026-12-04c";
+const VER_DATOS = "2026-12-12ux1";
 
 const grupos = {}, capas = {}, conteo = {}, elementos = {}, datos = {}, INDICE = [];
 let INFO_CAPA = null;   // la capa cuyo resumen está abierto en el panel derecho (no se suelta)
@@ -2612,17 +2656,24 @@ Object.entries(grupos).forEach(([nombre, lista]) => {
   // en blanco parece roto.
   const esPrimero = panel.querySelectorAll(".grupo").length === 0;
   if (hayActivas ? !activas : !esPrimero) d.classList.add("cerrado");
-  d.innerHTML = '<div class="grupo-t"><span class="chev">▾</span>' + esc(nombre) +
-    '<span class="cuenta">' + lista.length + '</span></div>' + lista.map(c =>
+  d.innerHTML = '<div class="grupo-t"><button class="carpeta"><span class="chev">▾</span>' + esc(nombre) +
+    '<span class="cuenta">' + lista.length + '</span></button><button class="info-grupo" aria-label="Información de ' + esc(nombre) + '">ⓘ</button></div>' + lista.map(c =>
     `<label class="fila" data-fila="${esc(c.id)}"><input type="checkbox" data-capa="${esc(c.id)}" ${c.on ? "checked" : ""}>` +
     `<span class="muestra ${c.tipo === "poligono" ? "pol" : ""}" style="background:${colorSeguro(c.color, "#94a3b8")};` +
     `${c.tipo === "poligono" ? "border-color:" + colorSeguro(c.color, "#94a3b8") : ""}"></span>` +
     `<span class="txt">${esc(c.label)}</span><span class="n" id="n-${esc(c.id)}"></span>` +
     `<button class="inf" data-info="${esc(c.id)}" title="Qué es esta capa" aria-label="Qué es esta capa">i</button></label>`).join("");
-  d.querySelector(".chev").addEventListener("click", ev => {
-    ev.stopPropagation();                 // que no abra la ficha del grupo
-    d.classList.toggle("cerrado");
-  });
+  const carpeta = d.querySelector(".carpeta");
+  carpeta.setAttribute("aria-expanded", String(!d.classList.contains("cerrado")));
+  carpeta.onclick = () => carpeta.setAttribute("aria-expanded", String(!d.classList.toggle("cerrado")));
+  for (const nombreSub of new Set(lista.map(c => c.subgrupo).filter(Boolean))) {
+    const sub = document.createElement("details");
+    const miembros = lista.filter(c => c.subgrupo === nombreSub);
+    sub.innerHTML = "<summary>" + esc(nombreSub) + " · " + miembros.length + "</summary>";
+    sub.open = miembros.some(c => c.on);
+    miembros.forEach(c => sub.append(d.querySelector('[data-fila="'+c.id+'"]')));
+    d.querySelector(".grupo-t").after(sub);
+  }
   panel.appendChild(d);
 });
 
@@ -2645,16 +2696,117 @@ const btAmb = $("#qc-amb");
 /* El filtro ignoraba las tildes: escribir «cercanias» (como se escribe en el móvil) no
    encontraba «Paradas de Cercanías Renfe». Se compara sin tildes por los dos lados. */
 const sinTildes = s => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+const mesa = $("#mesa"), barraAB = $("#comparador");
+const controles = new Map([...panel.querySelectorAll("[data-capa]")].map(el => [el.dataset.capa, el]));
+const seleccionadas = () => CAPAS.filter(c => controles.get(c.id)?.checked);
+let pareja = [], respaldo = null, firmaMesa = null;
+function abrirMesa(ver) {
+  mesa.hidden = !ver;
+  panel.hidden = $("#buscar-capa").hidden = ver;
+  $("#ver-activas").setAttribute("aria-pressed", String(ver));
+  $("#ver-catalogo").setAttribute("aria-pressed", String(!ver));
+  if (ver) pintarMesa(seleccionadas());
+}
+function pintarMesa(lista) {
+  const firma = lista.map(c => c.id).join(",");
+  if (firma === firmaMesa) return;
+  firmaMesa = firma;
+  $("#ver-activas").textContent = "Activas · " + lista.length;
+  for (const [nombre, grupo] of Object.entries(grupos)) {
+    const n = grupo.filter(c => controles.get(c.id).checked).length;
+    const cuenta = controles.get(grupo[0].id).closest(".grupo").querySelector(".cuenta");
+    cuenta.textContent = n ? n + " / " + grupo.length : grupo.length;
+    cuenta.style.color = n ? "var(--cian)" : "";
+  }
+  pareja = pareja.filter(id => controles.get(id)?.checked);
+  if (lista.length <= 2) pareja = lista.map(c => c.id);
+  else if (mesa.hidden) pareja = [];
+  $("#instruccion").textContent = lista.length < 2 ? "Añade dos capas desde el catálogo para compararlas." :
+    "Marca dos capas para alternarlas o verlas juntas sobre el mapa.";
+  $("#lista-activa").innerHTML = lista.map(c =>
+    '<div class="activa-item"><label><input type="checkbox" data-par="' + esc(c.id) + '"' +
+    (pareja.includes(c.id) ? " checked" : "") + '><span>' + esc(c.label) +
+    '<small>' + esc(c.grupo) + '</small></span></label><button data-quitar="' + esc(c.id) +
+    '" aria-label="Quitar ' + esc(c.label) + '">×</button></div>').join("");
+  $("#vaciar").disabled = !lista.length;
+  actualizarPareja();
+}
+function actualizarPareja() {
+  $("#comparar").disabled = pareja.length !== 2;
+  $("#comparar").textContent = "Comparar · " + pareja.length + "/2";
+  mesa.querySelectorAll("[data-par]").forEach(el => { el.disabled = !el.checked && pareja.length === 2; });
+}
+function mostrarConjunto(ids) {
+  const conjunto = new Set(ids);
+  for (const [id, el] of controles) {
+    if (el.checked !== conjunto.has(id)) ponerCapa(id, conjunto.has(id), true);
+  }
+  aplicarBandaZoom();
+  actualizarLeyenda();
+  estado();
+}
+$("#ver-activas").onclick = () => abrirMesa(true);
+$("#ver-catalogo").onclick = () => abrirMesa(false);
+mesa.onchange = e => {
+  if (e.target.dataset.par) {
+    pareja = [...mesa.querySelectorAll("[data-par]:checked")].map(el => el.dataset.par);
+    actualizarPareja();
+  }
+};
+mesa.onclick = e => {
+  if (e.target.dataset.quitar) ponerCapa(e.target.dataset.quitar, false);
+};
+$("#vaciar").onclick = () => mostrarConjunto([]);
+function modoAB(modo) {
+  if (!respaldo) return;
+  const {ids, par} = respaldo;
+  if (modo === "salir") {
+    respaldo = null;
+    document.body.classList.remove("comparando");
+    barraAB.hidden = true;
+    mostrarConjunto(ids);
+    pareja = par;
+    firmaMesa = null;
+    pintarMesa(seleccionadas());
+    return;
+  }
+  mostrarConjunto(modo === "ambas" ? par : [par[Number(modo)]]);
+  barraAB.querySelectorAll("[data-modo]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.modo === modo)));
+}
+$("#comparar").onclick = () => {
+  if (pareja.length !== 2) return;
+  respaldo = {ids: seleccionadas().map(c => c.id), par: pareja.slice()};
+  pareja.forEach((id,i) => {
+    const b = barraAB.querySelector('[data-modo="'+i+'"]');
+    b.title = b.textContent = (i ? "B · " : "A · ") + CAPAS.find(c => c.id === id).label;
+  });
+  document.body.classList.add("comparando");
+  barraAB.hidden = false;
+  plegarHud(false);
+  modoAB("ambas");
+};
+barraAB.onclick = e => { if (e.target.dataset.modo) modoAB(e.target.dataset.modo); };
+document.addEventListener("keydown", e => { if (e.key === "Escape" && respaldo) modoAB("salir"); });
+
+const aliasCapa = {carburantes:"gasolina gasolineras diesel gasoleo", "dgt-electrolineras":"recarga coche electrico cargadores", "eolicos":"molinos viento", solares:"fotovoltaica paneles", embalses:"pantanos", "rios-mtn":"cauces hidrografia"};
+function indexarCapas() {
+  for (const c of CAPAS) {
+    const meta = window.CATALOGO?.capas[c.id];
+    TEXTO.set(c.id, sinTildes([c.id, c.grupo, c.subgrupo, c.label, aliasCapa[c.id], meta?.organismo, meta?.titulo].join(" ")).replace(/[-_]/g," "));
+  }
+}
+let buscando = false;
 const TEXTO = new Map(), A_LA_VISTA = new Map(), GRUPOS = [];
 panel.querySelectorAll(".grupo").forEach(g => {
   GRUPOS.push({ nodo: g, filas: [...g.querySelectorAll(".fila")] });
-  g.querySelectorAll(".fila").forEach(f => TEXTO.set(f.dataset.fila, sinTildes(f.querySelector(".txt")?.textContent)));
 });
+indexarCapas();
 
 /* El filtro ignoraba las tildes: escribir «cercanias» (como se escribe en el móvil) no
    encontraba «Paradas de Cercanías Renfe». Se compara sin tildes por los dos lados. */
 function aplicaAmbito() {
   const t = sinTildes((qc && qc.value || "").trim());
+  const palabras = t.split(/[\s_-]+/).filter(p => !["del","de","la","los","las","el","en"].includes(p));
   const solo = SOLO_AQUI();
   const z = mapa.getZoom();
   const b = solo ? mapa.getBounds() : null;
@@ -2665,7 +2817,7 @@ function aplicaAmbito() {
     for (const f of g.filas) {
       const id = f.dataset.fila;
       const a = AMBITOS && AMBITOS[id];
-      const casaTexto = !t || (TEXTO.get(id) || "").includes(t);
+      const casaTexto = palabras.every(p => TEXTO.get(id).includes(p));
       let casaSitio = true;
       // mundo, nacional y sin dato: siempre. Regional: solo si su caja toca la vista y ya
       // estás lo bastante cerca como para que la capa pinte algo (zoom 8). Pero si el usuario
@@ -2681,20 +2833,31 @@ function aplicaAmbito() {
     }
     const verGrupo = dentro > 0;
     if (g.oculto !== !verGrupo) { g.oculto = !verGrupo; pon.push([g.nodo, verGrupo]); }
-    if (t) g.nodo.classList.toggle("cerrado", !verGrupo);
+    if (t && !buscando) g.cerrado = g.nodo.classList.contains("cerrado");
+    if (t || buscando) g.nodo.classList.toggle("cerrado", t ? !verGrupo : g.cerrado);
+    g.nodo.querySelector(".carpeta").setAttribute("aria-expanded", String(!g.nodo.classList.contains("cerrado")));
+    for (const sub of g.nodo.querySelectorAll("details")) {
+      if (t && !buscando) sub.previo = sub.open;
+      if (t || buscando) sub.open = t ? true : sub.previo;
+      sub.hidden = ![...sub.querySelectorAll(".fila")].some(f => A_LA_VISTA.get(f.dataset.fila));
+    }
     visibles += dentro;
   }
   for (const [nodo, ver] of pon) nodo.style.display = ver ? "" : "none";
+  buscando = Boolean(t);
+  $("#sin-capas").hidden = visibles > 0;
+  btAmb.setAttribute("aria-pressed", String(solo && !t));
+  btAmb.disabled = Boolean(t);
   if (qcN) qcN.textContent = t ? visibles : (solo && ocultas ? ocultas + " fuera" : "");
   if (btAmb) {
-    btAmb.classList.toggle("on", solo);
+    btAmb.classList.toggle("on", solo && !t);
     btAmb.title = solo
       ? "Enseñando solo las capas que aplican a esta vista. Pulsa para ver todas."
       : "Enseñando todas las capas. Pulsa para ocultar las que no aplican a esta vista.";
   }
 }
 
-if (qc) qc.addEventListener("input", aplicaAmbito);
+if (qc) qc.addEventListener("input", () => { panel.scrollTop = 0; aplicaAmbito(); });
 if (btAmb) {
   btAmb.addEventListener("click", () => {
     localStorage.setItem("oi-solo-aqui", SOLO_AQUI() ? "0" : "1");
@@ -2728,35 +2891,6 @@ fetch("datos/ambitos.json?v=" + VER_DATOS)
 // al mover el mapa se recalcula qué capas aplican. Con retardo: moveend dispara en ráfaga.
 let tAmbito = 0;
 mapa.on("moveend", () => { clearTimeout(tAmbito); tAmbito = setTimeout(aplicaAmbito, 250); });
-
-/* ---------------- vistas de la parte superior ----------------
-   Un botón por GRUPO de capas, generado del propio array. La lista estaba escrita a mano y se
-   quedó corta: «Medio ambiente» existía en el panel y no tenía acceso arriba. Ahora un grupo
-   nuevo (o una capa dentro de él) sale arriba solo, sin tocar el HTML. */
-const ETIQUETA_VISTA = {
-  "Red eléctrica": "Eléctrico", "Generación": "Generación", "Gas": "Gas", "Agua": "Agua",
-  "Almacenamiento": "Bombeo",
-  "Demografía": "Población", "Transporte": "Transporte", "DGT · Tráfico": "DGT",
-  "Tiempo real": "En vivo", "Riesgo": "Riesgo", "Medio ambiente": "Medio ambiente",
-  "Clima": "Clima", "Patrimonio": "Patrimonio", "Relieve": "Relieve", "Sanidad": "Sanidad",
-  "Equipamientos": "Equipamientos", "Ciudad": "Ciudad", "Servicios": "Servicios",
-  "Costas": "Costas", "Riesgo de inundación": "Inundación", "Calidad del agua": "Calidad"
-};
-const cajaPresets = $("#presets");
-if (cajaPresets) {
-  const bTodo = document.createElement("button");
-  bTodo.dataset.preset = "todos";
-  bTodo.title = "Encender todo / apagar todo";
-  bTodo.textContent = "Todo";
-  cajaPresets.appendChild(bTodo);
-  Object.entries(grupos).forEach(([nombre, lista]) => {
-    const b = document.createElement("button");
-    b.dataset.preset = nombre;
-    b.title = lista.length + " capas · " + nombre;
-    b.textContent = ETIQUETA_VISTA[nombre] || nombre;
-    cajaPresets.appendChild(b);
-  });
-}
 
 const sel = $("#base");
 Object.entries(BASES).forEach(([k, v]) => {
@@ -3847,6 +3981,7 @@ const VALORES = {
   useOfSpecifiedLanesOrCarriagewaysAllowed: "Uso permitido de los carriles indicados",
   vehicleWithOverwideLoad: "Vehículo con carga sobredimensionada",
   weightRestrictionInOperation: "Limitación de peso",
+  peopleOnRoadway: "Personas en la calzada",
   cyclistsOnRoadway: "Ciclistas en la calzada",
   // DATEX · tráfico anómalo (la DGT añade códigos nuevos sin avisar: si aparece uno sin traducir,
   // el validador lo canta y el refresco NO se congela — el gate estricto es validar.yml)
@@ -5591,7 +5726,8 @@ function ponerCapa(id, on, silencioso) {
     c.__panel?.classList.remove("cambiando");
     if (c.__renderer) { try { mapa.removeLayer(c.__renderer); } catch (e) {} }
     // Apagar una capa es la forma más barata de liberar: se sueltan sus objetos y sus nodos.
-    soltarDatos(c);
+    // Al alternar A/B conservar el lote ya descargado, sujeto al presupuesto de memoria.
+    if (!respaldo?.par.includes(id)) soltarDatos(c);
     if (!silencioso) aplicarBandaZoom();   // su turno de dibujo pasa a otra capa de puntos
   }
   pintarFiltro();   // la caja solo aparece si hay una capa filtrable encendida
@@ -5641,7 +5777,6 @@ mapa.on("click", () => {
 document.querySelectorAll("[data-capa]").forEach(chk => {
   chk.addEventListener("change", e => {
     ponerCapa(e.target.dataset.capa, e.target.checked);
-    if (matchMedia("(max-width:820px)").matches) plegarHud(false);
   });
 });
 
@@ -5737,7 +5872,8 @@ function aplicarBandaZoom() {
 /* ---------------- estado ---------------- */
 function estado() {
   $("#s-zoom").textContent = mapa.getZoom().toFixed(2).replace(/\.00$/, "");
-  const activas = CAPAS.filter(c => document.querySelector(`[data-capa="${c.id}"]`)?.checked);
+  const activas = seleccionadas();
+  pintarMesa(activas);
   $("#s-capas").textContent = activas.length + "/" + CAPAS.length;
   /* sin capas, el boton de capas avisa con un punto: nada de cartel en mitad del mapa */
   document.getElementById("btn-hud")?.classList.toggle("sugerir", activas.length === 0);
@@ -5777,7 +5913,8 @@ const cajaQ = $("#q"), cajaR = $("#resultados");
 const capaBusqueda = L.layerGroup();
 const RE_DIRECCION = /\b(calle|cl|avenida|avda|av|plaza|pl|paseo|camino|ronda|traves[ií]a|ctra|carretera|gran v[ií]a|v[ií]a|r[uú]a|carrer|kalea|pol[ií]gono|urbanizaci[oó]n)\b|\d/;
 async function buscarDirecciones(t, token) {
-  if (!RE_DIRECCION.test(t)) {
+  if (!RE_DIRECCION.test(t) && t.length < 3) {
+    cajaR.classList.add("on");
     cajaR.innerHTML = '<div style="color:var(--tenue)">Sin resultados en las capas cargadas</div>';
     return;
   }
@@ -5788,6 +5925,7 @@ async function buscarDirecciones(t, token) {
                           encodeURIComponent(t));
     if (cajaQ.value.trim().toLowerCase() !== token) return;   // respuesta que llega tarde
     const d = await r.json();
+    if (cajaQ.value.trim().toLowerCase() !== token) return;
     const orden = { portal: 0, via: 1, municipio: 2, poblacion: 3 };
     const hit = (d || []).filter(x => x.lat && x.lng)
       .sort((a, b) => (orden[a.type] ?? 5) - (orden[b.type] ?? 5)).slice(0, 6);
@@ -5806,18 +5944,35 @@ async function buscarDirecciones(t, token) {
       L.circleMarker([x.lat, x.lng], { radius: 9, color: "#22d3ee", weight: 2, fillOpacity: .2 })
         .addTo(capaBusqueda)
         .bindPopup(esc(x.address || "") + (x.postalCode ? " · CP " + esc(x.postalCode) : "")).openPopup();
-      mapa.setView([x.lat, x.lng], 17);
+      mapa.setView([x.lat, x.lng], x.type === "municipio" ? 11 : 17);
       cajaR.classList.remove("on");
       cajaQ.value = "";
     }));
   } catch (e) {
+    if (cajaQ.value.trim().toLowerCase() !== token) return;
     cajaR.innerHTML = '<div style="color:var(--tenue)">El callejero del IGN no responde ahora mismo</div>';
   }
 }
 
+function ocultarResultados() {
+  cajaR.classList.remove("on");
+  cajaQ.value = "";
+  clearTimeout(temporizador);
+}
+cajaQ.addEventListener("keydown", e => {
+  if (e.key === "Escape") ocultarResultados();
+  if (e.key === "Enter" && cajaR.classList.contains("on")) {
+    cajaR.querySelector("[data-dir],[data-hit],[data-cp]")?.click();
+  }
+});
+cajaR.addEventListener("click", e => {
+  if (e.target.closest("[data-dir],[data-hit],[data-cp]")) plegarHud(false);
+});
 let temporizador = null;
 cajaQ.addEventListener("input", () => {
   clearTimeout(temporizador);
+  cajaR.classList.remove("on");
+  cajaR.style.top = (cajaQ.getBoundingClientRect().bottom - $("#hud").getBoundingClientRect().top + 3) + "px";
   temporizador = setTimeout(() => {
     const t = cajaQ.value.trim().toLowerCase();
     if (t.length < 2) { cajaR.classList.remove("on"); cajaR.innerHTML = ""; return; }
@@ -5838,13 +5993,13 @@ cajaQ.addEventListener("input", () => {
       return;
     }
     const vistos = new Set();
-    const hits = [];
+    const hits = [], terminos = sinTildes(t).split(/\s+/);
     for (const it of INDICE) {
       if (vistos.has(it.nombre + it.capa)) continue;
       // se busca también por el nombre normalizado (sin acentos ni artículos): «aguilas» encuentra
       // «Águilas» y «Coruna» encuentra «A Coruña», que es como la gente escribe
-      const tn = (it.alias || it.nombre).toLowerCase();
-      if (it.nombre.toLowerCase().includes(t) || tn.includes(t)) {
+      const tn = it.busqueda ??= sinTildes(it.nombre + " " + (it.alias || ""));
+      if (terminos.every(p => tn.includes(p))) {
         vistos.add(it.nombre + it.capa);
         hits.push(it);
         if (hits.length >= 9) break;
@@ -5873,7 +6028,7 @@ let FUENTES = null;
 fetch("datos/fuentes.json?v=" + VER_DATOS).then(r => r.json()).then(d => { FUENTES = d; }).catch(() => {});
 window.CATALOGO = null;
 fetch("datos/catalogo.json?v=" + VER_DATOS).then(r => r.json())
-  .then(d => { window.CATALOGO = d; }).catch(() => {});
+  .then(d => { window.CATALOGO = d; indexarCapas(); aplicaAmbito(); }).catch(() => {});
 
 function pintarFuentes() {
   const tabla = $("#fuentes-tabla");
@@ -6233,29 +6388,6 @@ function aplicarUrl() {
   return true;
 }
 
-/* ---------------- presets ---------------- */
-function pintarAvisoVista(p) {
-  const aviso = document.getElementById("vista-aviso");
-  if (!aviso) return;
-  const SOLO = {};
-  const n = (p === "todos")
-    ? CAPAS.length
-    : CAPAS.filter(c => SOLO[p] ? SOLO[p].has(c.id) : c.grupo === p).length;
-  const txt = (p === "todos")
-    ? CAPAS.length + " capas en " + Object.keys(grupos).length + " grupos"
-    : n + " capas · vista <b>" + esc(p) + "</b>";
-  aviso.innerHTML = "<span>" + txt + "</span>" +
-    (p === "todos" ? "" : '<button id="ver-todo">Ver todas</button>');
-  const b = document.getElementById("ver-todo");
-  if (b) b.onclick = () => {
-    document.querySelectorAll("#capas .grupo").forEach(g => g.style.display = "");
-    document.querySelectorAll("[data-preset]").forEach(x => x.classList.remove("on"));
-    // el aviso se reescribe sin boton: pintarAvisoVista("todos") no devuelve "Ver todas"
-    pintarAvisoVista("todos");
-    estado();
-  };
-}
-pintarAvisoVista("todos");
 pintarKPIs();
 setTimeout(pintarKPIs, 2500);   // segundo pase, ya con el catalogo
 setInterval(pintarKPIs, 5 * 60 * 1000);
@@ -6264,48 +6396,6 @@ fetch("datos/ine_recibo.json?v=" + VER_DATOS).then(r => r.json())
 // cada capa con cuartiles guarda los suyos en SU recibo; la leyenda los lee de aquí
 fetch("datos/municipios_recibo.json?v=" + VER_DATOS).then(r => r.json())
   .then(d => { window.__cortes = Object.assign(window.__cortes || {}, d.cortes || {}); }).catch(() => {});
-
-document.querySelectorAll("[data-preset]").forEach(btn => {
-  btn.addEventListener("click", () => {
-    const p = btn.dataset.preset;
-    // "Todo" es un interruptor segun el estado del propio boton, no segun los checkboxes
-    const yaActivo = btn.classList.contains("on");
-    // Un grupo tambien es interruptor, pero mirando sus capas: si ya estan todas puestas, volver a
-    // pulsarlo DESCOLOCA el grupo (las apaga). Antes solo encendia y no habia vuelta atras.
-    const delGrupo = CAPAS.filter(c => c.grupo === p);
-    const yaPuestas = p !== "todos" && delGrupo.length > 0 && delGrupo.every(c => {
-      const chk = document.querySelector('[data-capa="' + c.id + '"]');
-      return !!chk && chk.checked;
-    });
-    const apagar = p !== "todos" && yaPuestas;
-    document.querySelectorAll("[data-preset]").forEach(b =>
-      b.classList.toggle("on", b === btn && !(p === "todos" && yaActivo) && !apagar));
-    const SOLO_PRESET = {};   // sin restricciones: la vista enciende el grupo entero
-    // La vista tambien FILTRA el panel: con 46 capas, encender sin ocultar deja el mismo muro.
-    document.querySelectorAll("#capas .grupo").forEach(g => {
-      const ver = apagar || (p === "todos") || g.dataset.grupo === p;
-      g.style.display = ver ? "" : "none";
-    });
-    pintarAvisoVista(apagar ? "todos" : p);
-    CAPAS.forEach(c => {
-      // "Todo" es un interruptor: si ya estan todas, las apaga
-      let on;
-      if (p === "todos") {
-        on = !yaActivo;
-      } else if (apagar) {
-        on = false;
-      } else {
-        on = SOLO_PRESET[p] ? SOLO_PRESET[p].has(c.id) : (c.grupo === p);
-      }
-      const chk = document.querySelector('[data-capa="' + c.id + '"]');
-      if (!chk || chk.checked === on) return;
-      ponerCapa(c.id, on, true);   // en lote: la leyenda y el estado se refrescan una vez al final
-    });
-    aplicarBandaZoom();            // y una sola pasada decide qué se dibuja con este zoom
-    actualizarLeyenda();
-    estado();
-  });
-});
 
 aplicarUrl();
 
@@ -6425,7 +6515,7 @@ window.OpenInfraES = {
 
 /* enganchar los clics del panel de capas */
 document.querySelectorAll("#capas .grupo").forEach(g => {
-  const titulo = g.querySelector(".grupo-t");
+  const titulo = g.querySelector(".info-grupo");
   const lista = [...g.querySelectorAll("[data-capa]")].map(i => i.dataset.capa);
   const capasGrupo = CAPAS.filter(c => lista.includes(c.id));
   if (titulo) titulo.addEventListener("click", () => abrirInfoGrupo(g.dataset.grupo, capasGrupo));

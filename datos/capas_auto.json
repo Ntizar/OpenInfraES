@@ -65,7 +65,7 @@
  },
  {
   "id": "miteco-agua-concmedia-no3-aguasup-2023",
-  "grupo": "Calidad del agua",
+  "grupo": "Agua", "subgrupo": "Calidad del agua",
   "label": "Concentración media de nitratos en aguas superficiales para el período",
   "tipo": "punto",
   "color": "#14b8a6",
@@ -98,7 +98,7 @@
  },
  {
   "id": "miteco-agua-esttrofico-no3-aguasup-2023",
-  "grupo": "Calidad del agua",
+  "grupo": "Agua", "subgrupo": "Calidad del agua",
   "label": "Estado trófico de aguas superficiales para el período 2020-2023",
   "tipo": "punto",
   "color": "#14b8a6",
@@ -131,7 +131,7 @@
  },
  {
   "id": "miteco-agua-redcontrol-no3-aguasup-2023",
-  "grupo": "Calidad del agua",
+  "grupo": "Agua", "subgrupo": "Calidad del agua",
   "label": "Red de control de nitratos en aguas superficiales (Informe cuatrienio ",
   "tipo": "punto",
   "color": "#14b8a6",
@@ -164,7 +164,7 @@
  },
  {
   "id": "miteco-agua-grado-eutrofizacion-2019",
-  "grupo": "Calidad del agua",
+  "grupo": "Agua", "subgrupo": "Calidad del agua",
   "label": "Evaluación del grado de eutrofización durante el periodo 2016-2019",
   "tipo": "punto",
   "color": "#14b8a6",
@@ -216,7 +216,7 @@
  },
  {
   "id": "miteco-agua-iasub-intrusion-salina-2022",
-  "grupo": "Calidad del agua",
+  "grupo": "Agua", "subgrupo": "Calidad del agua",
   "label": "dentificación de la intrusión salina en aguas subterráneas (2022)",
   "tipo": "punto",
   "color": "#14b8a6",
@@ -248,7 +248,7 @@
  },
  {
   "id": "miteco-agua-iasub-intrusion-salina-2020",
-  "grupo": "Calidad del agua",
+  "grupo": "Agua", "subgrupo": "Calidad del agua",
   "label": "Identificación de la intrusión salina en aguas subterráneas (2020)",
   "tipo": "punto",
   "color": "#14b8a6",
@@ -312,7 +312,7 @@
  },
  {
   "id": "miteco-agua-iasup-amonio-2024",
-  "grupo": "Calidad del agua",
+  "grupo": "Agua", "subgrupo": "Calidad del agua",
   "label": "Contenido de amonio en ríos (2024)",
   "tipo": "punto",
   "color": "#14b8a6",
@@ -344,7 +344,7 @@
  },
  {
   "id": "miteco-agua-iasup-fosfatos-2024",
-  "grupo": "Calidad del agua",
+  "grupo": "Agua", "subgrupo": "Calidad del agua",
   "label": "Contenido de fosfatos en ríos (2024)",
   "tipo": "punto",
   "color": "#14b8a6",
@@ -376,7 +376,7 @@
  },
  {
   "id": "miteco-agua-iasup-plaguicidas-2022",
-  "grupo": "Calidad del agua",
+  "grupo": "Agua", "subgrupo": "Calidad del agua",
   "label": "Detección de plaguicidas en las aguas superficiales (2022)",
   "tipo": "punto",
   "color": "#14b8a6",
@@ -404,7 +404,7 @@
  },
  {
   "id": "miteco-agua-aguasbanio24",
-  "grupo": "Calidad del agua",
+  "grupo": "Agua", "subgrupo": "Calidad del agua",
   "label": "Censo de zonas de aguas de baño 2024",
   "tipo": "punto",
   "color": "#14b8a6",
@@ -436,7 +436,7 @@
  },
  {
   "id": "miteco-agua-iasup-fitobentos-2022",
-  "grupo": "Calidad del agua",
+  "grupo": "Agua", "subgrupo": "Calidad del agua",
   "label": "Fitobentos en ríos (2022)",
   "tipo": "punto",
   "color": "#14b8a6",
@@ -464,7 +464,7 @@
  },
  {
   "id": "miteco-agua-iasup-macroinvertebrados-2022",
-  "grupo": "Calidad del agua",
+  "grupo": "Agua", "subgrupo": "Calidad del agua",
   "label": "Macroinvertebrados bentónicos en ríos (2022)",
   "tipo": "punto",
   "color": "#14b8a6",
@@ -512,7 +512,7 @@
  },
  {
   "id": "miteco-agua-iasub-plaguicidas-2022",
-  "grupo": "Calidad del agua",
+  "grupo": "Agua", "subgrupo": "Calidad del agua",
   "label": "Detección de plaguicidas en las aguas subterráneas (2022)",
   "tipo": "punto",
   "color": "#14b8a6",
@@ -910,7 +910,7 @@
  },
  {
   "id": "miteco-agua-zonas-sensibles-q2023-a",
-  "grupo": "Calidad del agua",
+  "grupo": "Agua", "subgrupo": "Calidad del agua",
   "label": "Zonas sensibles identificadas por polígonos (Q2023. Dir 91/271/CEE)",
   "tipo": "poligono",
   "color": "#14b8a6",
@@ -1092,7 +1092,7 @@
  },
  {
   "id": "miteco-agua-iasup-fosforo-total-2024",
-  "grupo": "Calidad del agua",
+  "grupo": "Agua", "subgrupo": "Calidad del agua",
   "label": "Contenido de fósforo total en lagos (2024)",
   "tipo": "punto",
   "color": "#14b8a6",
@@ -3168,7 +3168,7 @@
  },
  {
   "id": "miteco-agua-iasub-plaguicidas-2020",
-  "grupo": "Calidad del agua",
+  "grupo": "Agua", "subgrupo": "Calidad del agua",
   "label": "Plaguicidas en aguas subterráneas (2020)",
   "tipo": "punto",
   "color": "#14b8a6",
@@ -3196,7 +3196,7 @@
  },
  {
   "id": "miteco-agua-iasup-grado-trofico-2020",
-  "grupo": "Calidad del agua",
+  "grupo": "Agua", "subgrupo": "Calidad del agua",
   "label": "Grado trófico de aguas lénticas (2020)",
   "tipo": "punto",
   "color": "#14b8a6",
@@ -3478,7 +3478,7 @@
  },
  {
   "id": "miteco-agua-iasup-fosforo-total-2020",
-  "grupo": "Calidad del agua",
+  "grupo": "Agua", "subgrupo": "Calidad del agua",
   "label": "Fósforo total en lagos (2020)",
   "tipo": "punto",
   "color": "#14b8a6",
@@ -3510,7 +3510,7 @@
  },
  {
   "id": "miteco-agua-iasup-fosforo-total-2021",
-  "grupo": "Calidad del agua",
+  "grupo": "Agua", "subgrupo": "Calidad del agua",
   "label": "Fósforo total en lagos (2021)",
   "tipo": "punto",
   "color": "#14b8a6",
@@ -3542,7 +3542,7 @@
  },
  {
   "id": "miteco-agua-iasup-fosforo-total-2022",
-  "grupo": "Calidad del agua",
+  "grupo": "Agua", "subgrupo": "Calidad del agua",
   "label": "Fósforo total en lagos (2022)",
   "tipo": "punto",
   "color": "#14b8a6",
@@ -3574,7 +3574,7 @@
  },
  {
   "id": "miteco-agua-iasup-grado-trofico-2021",
-  "grupo": "Calidad del agua",
+  "grupo": "Agua", "subgrupo": "Calidad del agua",
   "label": "Grado trófico de aguas lénticas (2021)",
   "tipo": "punto",
   "color": "#14b8a6",
@@ -3606,7 +3606,7 @@
  },
  {
   "id": "miteco-agua-iasup-grado-trofico-2022",
-  "grupo": "Calidad del agua",
+  "grupo": "Agua", "subgrupo": "Calidad del agua",
   "label": "Grado trófico de aguas lénticas (2022)",
   "tipo": "punto",
   "color": "#14b8a6",
@@ -3638,7 +3638,7 @@
  },
  {
   "id": "miteco-agua-iasup-macroinvertebrados-2023",
-  "grupo": "Calidad del agua",
+  "grupo": "Agua", "subgrupo": "Calidad del agua",
   "label": "Macroinvertebrados en ríos (2023)",
   "tipo": "punto",
   "color": "#14b8a6",
@@ -3666,7 +3666,7 @@
  },
  {
   "id": "miteco-agua-zonas-sensibles-inter-2019-a",
-  "grupo": "Calidad del agua",
+  "grupo": "Agua", "subgrupo": "Calidad del agua",
   "label": "Zonas sensibles (2019)",
   "tipo": "poligono",
   "color": "#14b8a6",
@@ -3692,7 +3692,7 @@
  },
  {
   "id": "miteco-agua-zonas-sensibles-inter-2023-a",
-  "grupo": "Calidad del agua",
+  "grupo": "Agua", "subgrupo": "Calidad del agua",
   "label": "Zonas sensibles (2023)",
   "tipo": "poligono",
   "color": "#14b8a6",
@@ -3718,7 +3718,7 @@
  },
  {
   "id": "miteco-agua-zonas-sensibles-q2011-a",
-  "grupo": "Calidad del agua",
+  "grupo": "Agua", "subgrupo": "Calidad del agua",
   "label": "Zonas sensibles (2011)",
   "tipo": "poligono",
   "color": "#14b8a6",
@@ -3740,7 +3740,7 @@
  },
  {
   "id": "miteco-agua-zonas-vulnerables-2011",
-  "grupo": "Calidad del agua",
+  "grupo": "Agua", "subgrupo": "Calidad del agua",
   "label": "Zonas vulnerables a nitratos (2011)",
   "tipo": "poligono",
   "color": "#14b8a6",
@@ -3760,7 +3760,7 @@
  },
  {
   "id": "miteco-agua-zonas-vulnerables-2015",
-  "grupo": "Calidad del agua",
+  "grupo": "Agua", "subgrupo": "Calidad del agua",
   "label": "Zonas vulnerables a nitratos (2015)",
   "tipo": "poligono",
   "color": "#14b8a6",
@@ -3786,7 +3786,7 @@
  },
  {
   "id": "miteco-agua-zonas-vulnerables-2021",
-  "grupo": "Calidad del agua",
+  "grupo": "Agua", "subgrupo": "Calidad del agua",
   "label": "Zonas vulnerables a nitratos (2021)",
   "tipo": "poligono",
   "color": "#14b8a6",
@@ -3874,7 +3874,7 @@
  },
  {
   "id": "miteco-agua-zonsen-captacion-inter-2019",
-  "grupo": "Calidad del agua",
+  "grupo": "Agua", "subgrupo": "Calidad del agua",
   "label": "Captación de zonas sensibles (2019)",
   "tipo": "poligono",
   "color": "#14b8a6",
@@ -3894,7 +3894,7 @@
  },
  {
   "id": "miteco-agua-zonsen-captacion-inter-2023",
-  "grupo": "Calidad del agua",
+  "grupo": "Agua", "subgrupo": "Calidad del agua",
   "label": "Captación de zonas sensibles (2023)",
   "tipo": "poligono",
   "color": "#14b8a6",
@@ -3914,7 +3914,7 @@
  },
  {
   "id": "miteco-agua-iasub-plaguicidas-2021",
-  "grupo": "Calidad del agua",
+  "grupo": "Agua", "subgrupo": "Calidad del agua",
   "label": "Plaguicidas en aguas subterráneas (2021)",
   "tipo": "punto",
   "color": "#14b8a6",
