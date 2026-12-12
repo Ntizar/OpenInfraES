@@ -6,19 +6,19 @@
  "licencia": "reutilización con atribución",
  "features": 626,
  "paneles_localizados": 2543,
- "descargado": "2026-12-12T17:15:39",
+ "descargado": "2026-12-12T17:49:04",
  "mensajes_top": [
   {
    "texto": "@H @F",
-   "paneles": 84
-  },
-  {
-   "texto": "VELOCIDAD CONTROLADA POR RADAR",
    "paneles": 83
   },
   {
+   "texto": "VELOCIDAD CONTROLADA POR RADAR",
+   "paneles": 82
+  },
+  {
    "texto": "CON NIEBLA MODERE VELOCIDAD",
-   "paneles": 70
+   "paneles": 78
   },
   {
    "texto": "CONTROL MOVIL DE VELOCIDAD · CONTROL MOBIL DE VELOCIDADE",
@@ -29,12 +29,12 @@
    "paneles": 16
   },
   {
-   "texto": "PRECAUCION BANCOS DE NIEBLA",
-   "paneles": 15
+   "texto": "CONTROLES MOVILES DE VELOCIDAD",
+   "paneles": 11
   },
   {
-   "texto": "CONTROLES MOVILES DE VELOCIDAD",
-   "paneles": 12
+   "texto": "PRECAUCION BANCOS DE NIEBLA",
+   "paneles": 11
   },
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR · VELOCITAT CONTROLADA PER RADAR",
@@ -45,12 +45,12 @@
    "paneles": 6
   },
   {
-   "texto": "CON NIEBLA MODERE LA VELOCIDAD · CON NEBOA MODERE A VELOCIDADE",
+   "texto": "CARRIL IZQUIERDO BUS-VAO · CARRIL ESQUERRE BUS-VAO",
    "paneles": 6
   }
  ],
- "sha256": "f5bbd7ad1738cac7e4ff53b399526cf798995d009c169302c1018dcd12792cd1",
- "bytes": 135235,
+ "sha256": "a2924c7684a371a54431fb413b511a37da722d37505916cf0c1b0677a15bc176",
+ "bytes": 134813,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-12T17:15:52+00:00"
+ "sellado": "2026-12-12T17:49:16+00:00"
 }

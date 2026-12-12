@@ -1,71 +1,66 @@
 {
  "paso": 0.05,
- "generado": "2026-12-12T17:42:14Z",
+ "generado": "2026-12-12T17:49:16Z",
  "capas": {
-  "gtfsrt": {
-   "total": 342,
-   "celdas": 181,
-   "bytes": 2712
+  "residuos": {
+   "total": 14,
+   "celdas": 11,
+   "bytes": 211
   },
-  "calidad-aire-vivo": {
-   "total": 532,
-   "celdas": 409,
-   "bytes": 6156
+  "petrolifero": {
+   "total": 133,
+   "celdas": 99,
+   "bytes": 1539
   },
-  "incendios-activos": {
-   "total": 53,
-   "celdas": 53,
-   "bytes": 842
+  "embalses": {
+   "total": 402,
+   "celdas": 390,
+   "bytes": 5857
+  },
+  "vivienda-turistica": {
+   "total": 8111,
+   "celdas": 7034,
+   "bytes": 104674
+  },
+  "tejido-productivo": {
+   "total": 4143,
+   "celdas": 3766,
+   "bytes": 56026
+  },
+  "vertidos": {
+   "total": 2453,
+   "celdas": 2210,
+   "bytes": 32903
+  },
+  "trafico-estaciones": {
+   "total": 1074,
+   "celdas": 538,
+   "bytes": 7772
+  },
+  "sct-camaras": {
+   "total": 38,
+   "celdas": 24,
+   "bytes": 391
+  },
+  "dgt-paneles": {
+   "total": 626,
+   "celdas": 377,
+   "bytes": 5713
+  },
+  "dgt-incidencias": {
+   "total": 832,
+   "celdas": 558,
+   "bytes": 8410
   },
   "sismos": {
    "total": 83,
    "celdas": 78,
    "bytes": 1236
   },
-  "miteco-agua-aguasbanio25": {
-   "total": 2304,
-   "celdas": 966,
-   "bytes": 14440
-  },
-  "miteco-agua-iasub-intrusion-salina-2024": {
-   "total": 3259,
-   "celdas": 2283,
-   "bytes": 33672
-  },
-  "miteco-agua-iasub-nitratos-2024": {
-   "total": 2928,
-   "celdas": 2157,
-   "bytes": 31807
-  },
-  "miteco-agua-iasub-plaguicidas-2024": {
-   "total": 1582,
-   "celdas": 1257,
-   "bytes": 18714
-  },
-  "miteco-agua-iasup-fitobentos-2024": {
-   "total": 1890,
-   "celdas": 1715,
-   "bytes": 25583
-  },
-  "miteco-agua-iasup-grado-trofico-2024": {
-   "total": 514,
-   "celdas": 489,
-   "bytes": 7387
-  },
-  "miteco-agua-iasup-macroinvertebrados-2024": {
-   "total": 1911,
-   "celdas": 1771,
-   "bytes": 26439
-  },
-  "miteco-agua-iasup-nitratos-2024": {
-   "total": 2984,
-   "celdas": 2684,
-   "bytes": 40081
-  },
-  "miteco-agua-iasup-plaguicidas-2024": {
-   "total": 2689,
-   "celdas": 2376,
-   "bytes": 35540
+  "sanidad-ign": {
+   "total": 3531,
+   "celdas": 2171,
+   "bytes": 32517
   }
  }
 }
