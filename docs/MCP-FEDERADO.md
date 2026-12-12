@@ -245,7 +245,7 @@ Y por HTTP: `GET /api/state` responde en 14 ms con KPIs, mix, precio y agua; `PO
 La misma superficie tiene un tercer consumidor: una persona preguntando en lenguaje natural.
 
 ```
-navegador  ──POST /chat──▶  chat_web.py  ──tools──▶  qwen3.6 (NaN)  ──▶ elige herramienta
+navegador  ──POST /chat──▶  chat_web.py  ──tools──▶  qwen4-35b-a3b (NaN)  ──▶ elige herramienta
    ▲                             │                                        │
    └────── respuesta + traza ────┴────────── ejecuta el MCP en proceso ◀──┘
 ```

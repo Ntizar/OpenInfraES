@@ -3320,9 +3320,9 @@ function capasUnicas(cat) {
   const g = new Map();
   Object.keys(cat || {}).forEach(k => {
     const v = cat[k];
-    const clave = [v.titulo, v.features, String(v.fecha_dato || "").slice(0, 10), v.organismo].join("|");
-    if (!g.has(clave)) g.set(clave, { id: k, v: v, alias: [] });
-    else g.get(clave).alias.push(k);
+    const clave = v.alias_de && Object.hasOwn(cat, v.alias_de) ? v.alias_de : k;
+    if (!g.has(clave)) g.set(clave, { id: clave, v: cat[clave], alias: [] });
+    if (k !== clave) g.get(clave).alias.push(k);
   });
   return Array.from(g.values());
 }
@@ -4400,6 +4400,63 @@ const COS_LAT_ES = Math.cos(40 * Math.PI / 180);   // 1° de longitud son 0,77°
 
 function pxPorGrado(z) { return (256 * Math.pow(2, z)) / 360; }
 
+// Cada lote (resumen, descarga o filtro) tiene su propio índice y se libera con él.
+const indicesPuntos = new WeakMap();
+function candidatosPuntos(feats, s, n, o, e) {
+  if (feats.length < 1500) return feats;
+  const sur = Math.floor(s * 4), norte = Math.floor(n * 4);
+  const oeste = Math.floor(o * 4), este = Math.floor(e * 4);
+  if ((norte-sur+1)*(este-oeste+1) > feats.length / 4) return feats;
+  let indice = indicesPuntos.get(feats);
+  if (!indice || indice.total !== feats.length) {
+    indice = { filas: new Map(), total: feats.length, i: 0 };
+    indicesPuntos.set(feats, indice);
+    // Sin bloquear un fotograma al cargar una capa grande. Mientras se construye,
+    // conservar el recorrido completo para que nunca falten objetos.
+    const diferir = typeof window !== "undefined" && feats.length > 10000;
+    function avanzar() {
+      if (indicesPuntos.get(feats) !== indice) return;
+      const inicio = performance.now();
+      const filas = indice.filas;
+      while (indice.i < indice.total) {
+        const i = indice.i++;
+        const p = puntoDe(feats[i].geometry);
+        if (p) {
+          const y = Math.floor(p[1]*4), x = Math.floor(p[0]*4);
+          if (!filas.has(y)) filas.set(y, new Map());
+          const fila = filas.get(y);
+          if (!fila.has(x)) fila.set(x, []);
+          fila.get(x).push(i);
+        }
+        if (diferir && !(indice.i % 512) && performance.now()-inicio >= 4) {
+          programar();
+          return;
+        }
+      }
+    }
+    function programar() {
+      if (window.requestIdleCallback) window.requestIdleCallback(avanzar, {timeout: 100});
+      else setTimeout(avanzar, 16);
+    }
+    if (diferir) programar();
+    else avanzar();
+  }
+  if (indice.i < indice.total) return feats;
+  const ids = [];
+  for (let y = sur; y <= norte; y++) {
+    const fila = indice.filas.get(y);
+    if (!fila) continue;
+    for (let x = oeste; x <= este; x++) {
+      const lote = fila.get(x);
+      if (!lote) continue;
+      if (ids.length + lote.length > feats.length / 4) return feats;
+      for (const i of lote) ids.push(i);
+    }
+  }
+  // Conservar el orden de selección, los empates de color y las fichas.
+  return ids.sort((a,b) => a-b).map(i => feats[i]);
+}
+
 function pasoPuntos(c, z, vista) {
   /* La agregación va por NIVELES ENTEROS: con zoom a cuartos, 6,25 y 6,75 tienen la misma rejilla,
      así que no se reagrupa ni se repinta hasta cruzar el nivel. Antes cada cuarto de zoom
@@ -4414,8 +4471,9 @@ function pasoPuntos(c, z, vista) {
   /* Una pasada (con salida temprana): cuántos puntos caen en la vista. Si caben sueltos sin
      taparse, no se agrupa — una capa de 7 nucleares o 45 puertos se dibuja entera y se lee mejor
      que en burbujas de 3. */
+  const candidatos = candidatosPuntos(feats, s, n, o, e);
   let dentro = 0;
-  for (const f of feats) {
+  for (const f of candidatos) {
     const p = puntoDe(f.geometry);
     if (p && p[1] >= s && p[1] <= n && p[0] >= o && p[0] <= e && ++dentro > objetivo) break;
   }
@@ -4429,7 +4487,7 @@ function pasoPuntos(c, z, vista) {
      que se leen: se engorda hasta que quepan. Lo que manda es que el mapa se lea. */
   for (let intento = 0; intento < 4; intento++) {
     const celdas = new Set();
-    for (const f of feats) {
+    for (const f of candidatos) {
       const p = puntoDe(f.geometry);
       if (!p || p[1] < s || p[1] > n || p[0] < o || p[0] > e) continue;
       celdas.add(Math.floor(p[1] / paso) + ":" + Math.floor(p[0] / paso));
@@ -4553,34 +4611,40 @@ function pintarPuntos(c) {
     });
   }
   /* El paso puede haber cambiado por el tope de marcas: se rehace la agrupación si toca. */
-  const cambiaPaso = c.__paso !== paso;
-  if (!individual && cambiaPaso) {
+  const margen = vista.pad(0.25);
+  if (individual) {
+    c.__grupos = null;
+    c.__zonaGrupos = null;
+  } else if (c.__paso !== paso || !c.__zonaGrupos?.contains(margen)) {
+    const zona = c.__zonaGrupos = margen.pad(0.25);
+    // Una celda completa alrededor conserva los centroides y las fichas del borde.
+    const lote = candidatosPuntos(feats, zona.getSouth()-paso, zona.getNorth()+paso,
+                                  zona.getWest()-paso, zona.getEast()+paso);
     const celdas = new Map();
-    for (const f of feats) {
-      const pto = puntoDe(f.geometry);
-      if (!pto) continue;
-      const [lng, lat] = pto;
-      const k = Math.floor(lat / paso) + ":" + Math.floor(lng / paso);
-      if (!celdas.has(k)) celdas.set(k, []);
-      celdas.get(k).push(f);
-    }
-    // Centroide con `puntoDe`: los nucleos del IGN son MultiPoint y leer `coordinates[1]`
-    // directo daba NaN en todas las burbujas de esas capas.
-    c.__grupos = Array.from(celdas.values(), items => {
-      let slat = 0, slng = 0, n = 0;
-      for (const f of items) {
-        const p = puntoDe(f.geometry);
-        if (!p) continue;
-        slng += p[0]; slat += p[1]; n++;
+    for (const f of lote) {
+      const p = puntoDe(f.geometry);
+      if (!p) continue;
+      const k = Math.floor(p[1] / paso) + ":" + Math.floor(p[0] / paso);
+      let g = celdas.get(k);
+      if (!g) {
+        g = { items: [], lat: 0, lng: 0 };
+        celdas.set(k, g);
       }
-      return { items, lat: slat / (n || 1), lng: slng / (n || 1) };
-    });
+      g.items.push(f);
+      g.lat += p[1];
+      g.lng += p[0];
+    }
+    c.__grupos = Array.from(celdas.values());
+    for (const g of c.__grupos) {
+      g.lat /= g.items.length;
+      g.lng /= g.items.length;
+    }
   }
 
   c.__paso = paso;
   c.__zoom = z;
   c.__nivel = nivel;
-  c.__vista = vista.pad(0.25);
+  c.__vista = margen;
   if (z < c.zoomMin) c.__tenue = undefined;
   const anteriores = c.__marcas || new Map();
   const marcas = new Map();
@@ -4659,7 +4723,7 @@ function pintarPuntos(c) {
     marcas.set(clave, m);
   }
   if (individual) {
-    for (const f of feats) {
+    for (const f of candidatosPuntos(feats, vS, vN, vO, vE)) {
       const pto = puntoDe(f.geometry);
       if (!pto) continue;
       mostrar(f, pto[1], pto[0]);
@@ -5073,6 +5137,7 @@ function soltarDatos(c) {
   }
   c.__renderer = c.__dibujo = c.__panel = c.__marcas = c.__grupos = null;
   c.__feats = null; c.__idx = null; c.__pedidas = null; c.__bbox = null;
+  indicesPuntos.delete(datos[c.id]);
   datos[c.id] = null; elementos[c.id] = [];
   c.__paso = undefined; c.__zoom = undefined; c.__vista = null; c.__claveVista = null;
   c.__pintadoEn = null; c.__ms = 0;
@@ -5290,7 +5355,7 @@ function dibujarPartes(c) {
   conteo[c.id] = sub.length;
   /* Al final de la cola, no aquí: `pintarVector` de una capa grande monta miles de objetos y
      congela el hilo; la cola los reparte en trozos de 8 ms. */
-  if (c.tipo === "punto") { c.__nivel = undefined; c.__vista = null; }
+  if (c.tipo === "punto") { c.__nivel = undefined; c.__vista = c.__zonaGrupos = null; }
   else { c.__claveVista = null; c.__pintadoEn = null; }
   encolarPintado();
   const el = document.getElementById("n-" + c.id);
@@ -5463,7 +5528,7 @@ function cargar(c) {
       /* La pintura va a la cola (8 ms por turno) en vez de aquí: `pintarVector` de una capa de
          miles de tramos tarda más de un segundo y este es el momento en que llegan varias a la
          vez. */
-      if (c.tipo === "punto") { c.__nivel = undefined; c.__vista = null; }
+      if (c.tipo === "punto") { c.__nivel = undefined; c.__vista = c.__zonaGrupos = null; }
       else { c.__claveVista = null; c.__pintadoEn = null; }
       encolarPintado();
       atenuarCapa(c);
@@ -5813,10 +5878,12 @@ fetch("datos/catalogo.json?v=" + VER_DATOS).then(r => r.json())
 function pintarFuentes() {
   const tabla = $("#fuentes-tabla");
   if (!FUENTES) { $("#fuentes-nota").textContent = "No se pudo cargar datos/fuentes.json."; return; }
-  const filas = CAPAS.map(c => {
+  const orden = new Map((window.CATALOGO?.orden_prioridad || []).map((id, i) => [id, i]));
+  const directas = new Set(window.CATALOGO?.con_enlace_productor || []);
+  const filas = [...CAPAS].sort((a,b) => (orden.get(a.id) ?? Infinity) - (orden.get(b.id) ?? Infinity)).map(c => {
     const f = FUENTES.capas[c.id] || {};
     const n = conteo[c.id] || f.features;
-    const act = f.actualizado || "—";
+    const act = f.fecha_dato || f.actualizado || "—";
     return `<tr class="fila-f" data-f="${esc(c.id)}"><td><b>${esc(c.label)}</b><br><span class="lic">${esc(c.grupo)}</span></td>
       <td><b>${esc(f.organismo || f.fuente || "—")}</b>${
         (f.publica_via && !String(f.organismo || "").includes(String(f.publica_via)))
@@ -5838,16 +5905,24 @@ function pintarFuentes() {
       const fila = document.createElement("tr");
       fila.className = "det";
       fila.innerHTML = "<td colspan='6'><div class='cadena'>" +
-        "<b>Produce el dato:</b> " + esc(cd.productor || "—") + "<br>" +
-        "<b>Lo publica:</b> " + esc(cd.publica || "—") + "<br>" +
-        "<b>Lo descarga:</b> " + esc(cd.consume || "—") + "<br>" +
+        "<b>Produce el dato:</b> " + esc(cd.productor || f.organismo || "Sin confirmar") + "<br>" +
+        "<b>Lo publica:</b> " + esc(cd.publica || f.editor || f.fuente || "—") + "<br>" +
+        "<b>Lo descarga:</b> " + esc(cd.consume || "OpenInfraES") + "<br>" +
         "<b>Cómo llega:</b> " + esc(f.origen_detalle || f.metodo || "—") +
-        (f.metodo && f.origen_detalle ? " · " + esc(f.metodo) : "") + "<br>" +
-        "<span class='fl'>Fecha del dato:</span> " + esc(f.fecha_dato || "no la declara") +
+        (f.metodo && f.origen_detalle && f.metodo !== f.origen_detalle ? " · " + esc(f.metodo) : "") + "<br>" +
+        "<span class='fl'>Fecha del dato:</span> " + esc(f.fecha_dato || f.actualizado || "no la declara") +
         " · <span class='fl'>publicación:</span> " + esc(f.fecha_publicacion || "—") +
-        " · <span class='fl'>descarga:</span> " + esc(f.fecha_descarga || "—") +
+        " · <span class='fl'>descarga:</span> " + esc(f.fecha_descarga || f.descargado || "—") +
         (cd.nota ? "<span class='nota'>" + esc(cd.nota) + "</span>" : "") +
         "</div></td>";
+      if (/^https?:\/\//i.test(f.url || "")) {
+        const enlace = document.createElement("a");
+        enlace.href = f.url;
+        enlace.target = "_blank";
+        enlace.rel = "noopener noreferrer";
+        enlace.textContent = directas.has(id) ? "Abrir servicio del productor" : "Abrir fuente declarada · origen directo sin confirmar";
+        fila.querySelector(".cadena").append(document.createElement("br"), enlace);
+      }
       tr.after(fila);
     });
   });
@@ -5881,7 +5956,7 @@ function pintarProyecto() {
   if (nc) nc.textContent = CAPAS.length;                    // se cuenta del propio visor, no del catalogo
   fetch("datos/fuentes.json?v=" + VER_DATOS).then(r => r.json()).then(d => {
     const capasCat = d.capas || {};
-    const obj = Object.values(capasCat).reduce((a, c) => a + (c.features || 0), 0);
+    const obj = capasUnicas(capasCat).reduce((a, c) => a + (c.v.features || 0), 0);
     const ncat = document.getElementById("n-catalogo");
     if (ncat) ncat.textContent = Object.keys(capasCat).length;
     if (no) no.textContent = obj > 9999 ? Math.round(obj / 1000) + "k" : obj;
@@ -6514,7 +6589,7 @@ setTimeout(estado, 200);
 </script>
 <script src="transporte/vendor/pmtiles.js?v=2026-11-29a"></script>
 <script src="vendor/protomaps-leaflet.js?v=2026-11-29a"></script>
-<script src="ia.js?v=2026-12-07a"></script>
+<script src="ia.js?v=2026-12-12b"></script>
 <script src="transporte-mapa.js?v=2026-11-29a"></script>
 <script>
 /* Fusión: familias de capas que describen la misma entidad. Se carga aparte para no bloquear el mapa. */

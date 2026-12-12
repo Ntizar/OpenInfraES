@@ -60,7 +60,7 @@ def clave_nan():
 # objetos y, cuando no entienden, sueltan el inventario del catálogo o dejan que un LLM sin
 # herramientas improvise («no tengo acceso a datos en tiempo real» sobre la luz, que está en el
 # visor). Cuando una respuesta se marca `confianza: baja`, se releva con `scripts/chat_web.py`:
-# qwen3.6 con las herramientas del MCP federado, que sí suma, ordena y cita la frescura.
+# qwen4-35b-a3b con las herramientas del MCP federado, que sí suma, ordena y cita la frescura.
 # El mapa lo sigue moviendo la regla: las acciones se conservan.
 _CEREBRO = {"mod": None, "fallo": False}
 _CACHE: dict[str, dict] = {}
@@ -174,7 +174,7 @@ def relevar(pregunta: str, intencion: dict, historial: list | None = None,
 
     1. Orden pura de visor («llévame a Bilbao», «km 12 de la A-2, foto»): la regla la resuelve en
        milisegundos y ya trae la acción. No se gasta el turno de un modelo.
-    2. Todo lo demás: qwen3.6 con las herramientas del MCP (datos + es.visor.*), con el hilo de la
+    2. Todo lo demás: qwen4-35b-a3b con las herramientas del MCP (datos + es.visor.*), con el hilo de la
        conversación. Entiende la pregunta, elige herramienta y mueve el mapa.
     3. Si el modelo no está o falla, se devuelve la respuesta de reglas tal cual: nunca un error.
     """
@@ -201,16 +201,6 @@ def pensar(pregunta: str, historial: list, lat: float | None = None,
     mod = cerebro()
     if mod is None:
         return None
-    clave = re.sub(r"\s+", " ", pregunta.strip().lower())
-    if historial:
-        clave += " | " + re.sub(r"\s+", " ", str(historial[-1].get("content", ""))[:80].lower())
-    if lat is not None and lon is not None:
-        clave += f" | @{lat:.3f},{lon:.3f}"
-    # Con TTL: sin él, «¿cuánto cuesta la luz ahora?» contestaba con el precio de hace horas y las
-    # salidas de metro de la mañana. Dos minutos de gracia bastan para las repeticiones de verdad.
-    guardado = _CACHE.get(clave)
-    if guardado and time.time() - guardado.get("_t", 0) < _CACHE_TTL:
-        return dict(guardado)
     mensajes = [{"role": m["role"], "content": m["content"]} for m in historial][-6:]
     mensajes.append({"role": "user", "content": pregunta})
     contexto = ""
@@ -220,22 +210,29 @@ def pensar(pregunta: str, historial: list, lat: float | None = None,
         contexto = (f"Ubicación del usuario ahora mismo: lat {lat:.5f}, lon {lon:.5f}. "
                     "Cuando pregunte por lo que hay cerca, «aquí», «a mi alrededor» o «cómo llego», "
                     "usa esas coordenadas con es.visor.cerca o es.transporte.ruta. No se las pidas.")
-    try:
-        with _LOCK:
+    # Misma entrada efectiva, incluidos los seis mensajes, roles y posición exacta.
+    clave = json.dumps([getattr(mod, "MODELO", ""), mensajes, lat, lon], ensure_ascii=False)
+    with _LOCK:
+        # Revisar después de esperar evita inferencias duplicadas simultáneas.
+        guardado = _CACHE.get(clave)
+        if guardado and time.monotonic() - guardado["_t"] < _CACHE_TTL:
+            return dict(guardado)
+        try:
             d = mod.responder(mensajes, contexto=contexto, lat=lat, lon=lon)
-    except Exception:
-        return None
-    texto = (d.get("answer") or "").strip()
-    if len(texto) < 15:
-        return None
-    r = {"verbo": "responder", "texto": texto, "confianza": "alta", "via": "llm",
-         "acciones": d.get("acciones") or [], "traza": (d.get("traza") or [])[:6],
-         "avisos": d.get("avisos") or [], "uso": d.get("uso") or {}}
-    if len(_CACHE) >= _CACHE_MAX:
-        _CACHE.pop(next(iter(_CACHE)))
-    r["_t"] = time.time()
-    _CACHE[clave] = r
-    return r
+        except Exception:
+            return None
+        texto = (d.get("answer") or "").strip()
+        if len(texto) < 15:
+            return None
+        r = {"verbo": "responder", "texto": texto, "confianza": "alta", "via": "llm",
+             "acciones": d.get("acciones") or [], "traza": (d.get("traza") or [])[:6],
+             "fuentes": d.get("fuentes") or [], "avisos": d.get("avisos") or [], "uso": d.get("uso") or {}}
+        _CACHE.pop(clave, None)
+        if len(_CACHE) >= _CACHE_MAX:
+            _CACHE.pop(next(iter(_CACHE)))
+        r["_t"] = time.monotonic()
+        _CACHE[clave] = r
+        return dict(r)
 
 
 def normaliza_historial(crudo) -> list:
@@ -604,7 +601,7 @@ class Handler(BaseHTTPRequestHandler):
             CI = None
         if CI is not None:
             try:
-                intencion = CI.resolver(pregunta, lat, lon)
+                intencion = CI.resolver(pregunta, lat, lon, usar_modelo=False)
             except Exception as e:
                 return self._json({"error": "el asistente falló: %s" % e}, 500)
             intencion["pregunta"] = pregunta

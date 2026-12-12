@@ -58,7 +58,8 @@ El chat necesita la clave del modelo. Se pone en NaN CLOUD, en las variables de 
 | Variable | Valor |
 |---|---|
 | `NAN_API_KEY` | clave de `api.nan.builders` (la misma que usa Hermes) |
-| `NAN_MODELO` | opcional, por defecto `qwen3.6` |
+| `OPENINFRA_MODEL` | Modelo del chat. Por defecto `qwen4-35b-a3b`. Tiene prioridad sobre `NAN_MODELO`. |
+| `NAN_MODELO` | Alternativa si no se define `OPENINFRA_MODEL`. |
 | `NAN_API_URL` | opcional, por defecto `https://api.nan.builders/v1/chat/completions` |
 
 Alternativa sin panel: dejar la clave en `/data/nan.key` (volumen persistente, permisos 600).

@@ -573,6 +573,20 @@
       if (env) env.disabled = false;
       if (d.error) { burbuja("El asistente no está disponible: " + d.error, "el"); return; }
       const b = burbuja(d.texto || "(sin texto)", "el");
+      for (const f of d.fuentes || []) {
+        const url = f.enlace_productor || f.url || "";
+        const enlace = /^https?:\/\//i.test(url);
+        const el = document.createElement(enlace ? "a" : "small");
+        el.style.display = "block";
+        el.textContent = [f.organismo, f.capa, f.fecha_dato || "sin fecha",
+          f.caducado && "caducado", !f.enlace_productor && "origen directo sin confirmar"].filter(Boolean).join(" · ");
+        if (enlace) {
+          el.href = url;
+          el.target = "_blank";
+          el.rel = "noopener noreferrer";
+        }
+        b.appendChild(el);
+      }
       hilo.push({ role: "user", content: texto },
                 { role: "assistant", content: d.texto || "" });
       while (hilo.length > 12) hilo.shift();

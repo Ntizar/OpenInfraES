@@ -45,6 +45,11 @@ import time
 import unicodedata
 import urllib.request
 from datetime import datetime, timezone
+
+if __package__:
+    from .prioridad import enlace_productor, prioridad
+else:
+    from prioridad import enlace_productor, prioridad
 from pathlib import Path
 
 VERSION = "1.5.0"
@@ -142,6 +147,7 @@ def frescura(capa_id: str) -> dict:
         "licencia": lic.get("nombre"),
         "licencia_url": lic.get("url_terminos"),
         "url": c.get("endpoint"),
+        "enlace_productor": enlace_productor(c),
         "enlace": enlace_de(capa_id),
         "features": c.get("features"),
     }
@@ -435,7 +441,12 @@ def t_datos_catalogo(args: dict) -> dict:
         capas = [x for x in capas if x.get("caducado")]
     if args.get("licencia_pendiente"):
         capas = [x for x in capas if (x.get("licencia") or {}).get("estado") != "si"]
-    capas.sort(key=lambda x: (-(x.get("features") or 0)))
+    unicas = {}
+    for x in capas:
+        destino = x.get("alias_de")
+        original = c["capas"].get(destino) or x
+        unicas.setdefault(original["id"], original)
+    capas = sorted(unicas.values(), key=prioridad)
     limite = int(args.get("limit") or 40)
     filas = [
         {
@@ -443,6 +454,7 @@ def t_datos_catalogo(args: dict) -> dict:
             "titulo": x.get("titulo"),
             "organismo": x.get("organismo"),
             "url": x.get("endpoint"),
+            "enlace_productor": enlace_productor(x),
             "licencia_url": (x.get("licencia") or {}).get("url_terminos"),
             "jerarquia": x.get("jerarquia_txt"),
             "licencia": (x.get("licencia") or {}).get("estado"),
@@ -1670,33 +1682,34 @@ def t_capa_lista(args: dict) -> dict:
     capas = _capas_visor()
     filtro = _norm(args.get("filtro") or "")
     grupo = _norm(args.get("grupo") or "")
+    candidatas = [c for c in capas if not grupo or grupo == _norm(c.get("grupo"))]
     devueltas = []
     textos = {c["id"]: _norm(" ".join(str(c.get(k) or "") for k in
                                       ("id", "etiqueta", "titulo", "grupo", "organismo")))
-              for c in capas}
-    for c in capas:
+              for c in candidatas}
+    for c in candidatas:
         if filtro and filtro not in textos[c["id"]]:
-            continue
-        if grupo and grupo != _norm(c.get("grupo")):
             continue
         devueltas.append(c)
     if not devueltas and filtro:
         # «carga vehiculos electricos» no aparece literal en ningún nombre, pero «carga» sí.
         # Antes de decir que la capa no existe se prueba palabra a palabra: el modelo pedía
         # «recarga de coche» y concluía que no había capa, habiendo 12.144 electrolineras.
-        for palabra in sorted({p for p in filtro.split() if len(p) >= 4}, key=len, reverse=True):
-            devueltas = [c for c in capas if palabra in textos[c["id"]]]
+        for palabra in sorted({p for p in filtro.split() if len(p) >= 4}, key=lambda p: (-len(p), p)):
+            devueltas = [c for c in candidatas if palabra in textos[c["id"]]]
             if devueltas:
                 break
     if not devueltas and filtro:
         # Y si la palabra de la calle no es la del catálogo («gasolinera» → «carburantes»).
         for palabra in filtro.split():
             for sino in _SINONIMOS.get(palabra, ()):
-                devueltas = [c for c in capas if sino in textos[c["id"]]]
+                devueltas = [c for c in candidatas if sino in textos[c["id"]]]
                 if devueltas:
                     break
             if devueltas:
                 break
+    cat = catalogo()["capas"]
+    devueltas.sort(key=lambda c: prioridad(cat.get(c["id"], c)))
     limite = max(1, min(int(args.get("limit") or 25), len(capas)))
     con_campos = args.get("campos") is not False
     filas = []
@@ -2292,7 +2305,8 @@ def _capas_que_encajan(pregunta: str) -> list[dict]:
         puntuadas.append((fuerte + len(palabras & debil), c))
     if not puntuadas:
         return []
-    puntuadas.sort(key=lambda x: (-x[0], x[1]["id"]))
+    cat = catalogo()["capas"]
+    puntuadas.sort(key=lambda x: (-x[0], prioridad(cat.get(x[1]["id"], x[1]))))
     corte = max(3, puntuadas[0][0] * 0.5)
     return [c for p, c in puntuadas if p >= corte]
 

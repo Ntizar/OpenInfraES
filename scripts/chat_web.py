@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""chat_web.py — «Pregunta a los datos» de OpenInfraES con Qwen 3.6 (NaN).
+"""chat_web.py — «Pregunta a los datos» de OpenInfraES con Qwen 4 (NaN).
 
 Un chat que no inventa: el modelo NO calcula. Elige una de las herramientas del
 MCP federado (`mcp_openinfra.py`), la ejecuta aquí dentro, y redacta con lo que
@@ -19,7 +19,7 @@ proxy. El navegador solo habla con /chat.
 Variables de entorno (todas opcionales, con valor por defecto):
     OPENINFRA_LLM_URL    http://127.0.0.1:4000/v1   (gateway LiteLLM de Hermes)
     OPENINFRA_LLM_KEY    se lee de .env: LITELLM_MASTER_KEY o NAN_API_KEY
-    OPENINFRA_MODEL      qwen3.6
+    OPENINFRA_MODEL      qwen4-35b-a3b
 """
 
 from __future__ import annotations
@@ -43,13 +43,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import mcp_openinfra as mcp  # noqa: E402  (el MCP federado, en el mismo directorio)
 
 VERSION = "1.0.0"
-MODELO = os.environ.get("OPENINFRA_MODEL", "qwen3.6")
+MODELO = os.environ.get("OPENINFRA_MODEL") or os.environ.get("NAN_MODELO") or "qwen4-35b-a3b"
 URL_LLM = os.environ.get("OPENINFRA_LLM_URL", "http://127.0.0.1:4000/v1").rstrip("/")
 URL_LLM_ALT = os.environ.get("OPENINFRA_LLM_URL_ALT", "https://api.nan.builders/v1").rstrip("/")
 URLES_LLM = [u for u in (URL_LLM, URL_LLM_ALT) if u]
 MAX_SALTOS = 5          # llamadas al modelo por pregunta como máximo (4 con herramientas + cierre)
 MAX_ENTRADA = 1200      # caracteres de la pregunta
-MAX_TOOL_CHARS = 6000   # recorte del structuredData que se le devuelve al modelo
+MAX_TOOL_CHARS = 12000   # recorte del structuredData que se le devuelve al modelo
 TIMEOUT_LLM = 50
 
 SISTEMA = """Eres el asistente de OpenInfraES, una federación de datos abiertos de \
@@ -74,6 +74,9 @@ Reglas, sin excepciones:
     ni siquiera los pocos objetos que vienen en una muestra.
 11. Si es.capa.agregado devuelve 0, mira «valores que sí existen en la capa» antes de decir que no hay.
 12. Al dar una cifra de capa, di la capa, el filtro aplicado y la fecha del dato que trae la fuente.
+    Entre datos equivalentes usa el producto oficial vigente más reciente. Nunca sumes alias.
+    Si falta el enlace del productor, advierte que el origen directo está sin confirmar.
+    No confundas descarga con medición ni presentes un dato caducado como actual.
 13. PUEDES MOVER EL VISOR. Si el usuario dice «llévame», «ve a», «enséñame», «pon», «quita», «cómo llego»,
     usa es.visor.volar, es.visor.capa, es.visor.ruta o es.visor.camara: devuelven la acción y el mapa la
     ejecuta solo. Nunca contestes que no puedes mover el mapa ni describas lo que se vería: muévelo, y
@@ -174,19 +177,12 @@ for h in mcp.HERRAMIENTAS:
 
 
 def llamar_modelo(mensajes: list, con_herramientas: bool = True,
-                  forzar_herramienta: bool = False, max_tokens: int = 1600) -> dict:
+                  forzar_herramienta: bool = False, max_tokens: int = 4096) -> dict:
     cuerpo = {
         "model": MODELO,
         "messages": mensajes,
         "temperature": 0.15,
         "max_tokens": max_tokens,
-        # qwen3.6 es un modelo pensante: sin este interruptor gasta el presupuesto en el
-        # razonamiento y devuelve content vacío con finish_reason="length" (medido: 1.552
-        # tokens de razonamiento y cero respuesta). Medido sobre 3 preguntas difíciles:
-        #   reasoning_effort=low .......... 2/3 aciertos (hasta 20 s)
-        #   enable_thinking=false ......... 2/3 aciertos (~0,8 s)
-        #   enable_thinking=false+required  3/3 (~0,7 s)  ← esta
-        #   low + off + required .......... 1/3 (se estorban)
     }
     # El interruptor de razonamiento es de qwen: a deepseek/glm se les manda tal cual y lo
     # ignoran o protestan. Se activa solo cuando el modelo es qwen.
@@ -195,30 +191,29 @@ def llamar_modelo(mensajes: list, con_herramientas: bool = True,
     if con_herramientas:
         cuerpo["tools"] = HERRAMIENTAS_API
         cuerpo["tool_choice"] = "required" if forzar_herramienta else "auto"
-    datos = json.dumps(cuerpo, ensure_ascii=False).encode("utf-8")
-    # Dentro del contenedor, 127.0.0.1:4000 (el gateway de la VM) no existe: si el primer host
-    # no contesta, se prueba la API pública con la misma clave. Sin esto, en producción el chat
-    # se quedaría siempre en las reglas y parecería que el modelo «no está».
     ultimo: Exception | None = None
     for url in URLES_LLM:
-        pet = urllib.request.Request(
-            url + "/chat/completions", data=datos,
-            headers={"Content-Type": "application/json", "Authorization": f"Bearer {CLAVE}"},
-        )
-        try:
-            with urllib.request.urlopen(pet, timeout=TIMEOUT_LLM) as resp:
-                return json.loads(resp.read().decode("utf-8"))
-        except urllib.error.HTTPError as exc:
-            # 400 con tool_choice/extra_body: el modelo no acepta ese parámetro. Se reintenta una
-            # vez sin los aderezos antes de dar la pregunta por perdida.
-            if exc.code == 400 and ("tool_choice" in cuerpo or "extra_body" in cuerpo):
-                cuerpo.pop("tool_choice", None)
-                cuerpo.pop("extra_body", None)
-                datos = json.dumps(cuerpo, ensure_ascii=False).encode("utf-8")
-                continue
-            ultimo = exc
-        except Exception as exc:  # noqa: BLE001
-            ultimo = exc
+        parametros = dict(cuerpo)
+        for intento in range(2):
+            pet = urllib.request.Request(
+                url + "/chat/completions",
+                data=json.dumps(parametros, ensure_ascii=False).encode("utf-8"),
+                headers={"Content-Type": "application/json", "Authorization": f"Bearer {CLAVE}"},
+            )
+            try:
+                with urllib.request.urlopen(pet, timeout=TIMEOUT_LLM) as resp:
+                    return json.loads(resp.read().decode("utf-8"))
+            except urllib.error.HTTPError as exc:
+                ultimo = exc
+                # Algunos proveedores no implementan las extensiones de Qwen.
+                if exc.code == 400 and not intento and ("tool_choice" in parametros or "extra_body" in parametros):
+                    parametros.pop("tool_choice", None)
+                    parametros.pop("extra_body", None)
+                    continue
+                break
+            except (OSError, ValueError) as exc:
+                ultimo = exc
+                break
     raise ultimo if ultimo else RuntimeError("sin host de modelo")
 
 
@@ -234,6 +229,18 @@ def ejecutar_herramienta(nombre_api: str, argumentos: dict) -> tuple[dict, int, 
     except Exception as exc:  # noqa: BLE001
         res = mcp.error(real, f"Fallo al ejecutar: {exc}")
     return res, int((time.time() - t0) * 1000), real
+
+
+def fuentes_turno(res):
+    for f in (res.get("meta") or {}).get("frescura") or []:
+        cid = f.get("capa") or f.get("flujo")
+        if not cid or cid == "catalogo":
+            continue
+        yield {"capa": cid, "organismo": f.get("organismo"),
+               "fecha_dato": f.get("fecha_dato") or f.get("actualizado"),
+               "caducado": f.get("caducado"),
+               "enlace_productor": f.get("enlace_productor"),
+               "url": f.get("url")}
 
 
 def texto_para_el_modelo(res: dict) -> str:
@@ -252,6 +259,8 @@ def texto_para_el_modelo(res: dict) -> str:
             crudo = crudo[:MAX_TOOL_CHARS] + f"… [recortado: {len(crudo)} caracteres en total]"
         partes.append("DATOS: " + crudo)
     meta = res.get("meta") or {}
+    for f in list(fuentes_turno(res))[:5]:
+        partes.append("FUENTE: " + json.dumps(f, ensure_ascii=False))
     if meta.get("aviso"):
         partes.append("AVISO: " + "; ".join(meta["aviso"]))
     if res.get("isError"):
@@ -314,6 +323,8 @@ def responder(mensajes_usuario: list, contexto: str = "",
     mensajes = [{"role": "system", "content": sistema}] + mensajes_usuario
     trazas: list[dict] = []
     citados: list[str] = []
+    fuentes = {}
+    consultas = {}
     avisos: list[str] = []
     acciones: list[dict] = []
     uso = {"prompt_tokens": 0, "completion_tokens": 0}
@@ -321,14 +332,14 @@ def responder(mensajes_usuario: list, contexto: str = "",
 
     for salto in range(MAX_SALTOS):
         llm = llamar_modelo(mensajes, con_herramientas=(salto < MAX_SALTOS - 1))
-        # Caso medido: qwen3.6 a veces contesta de memoria sin abrir ninguna herramienta
+        # Caso medido con Qwen 3.6: el modelo a veces contesta de memoria sin abrir ninguna herramienta
         # (o se queda en blanco). Se le obliga a usar una y se reintenta una sola vez.
         primera = (llm.get("choices") or [{}])[0].get("message") or {}
         if salto == 0 and not primera.get("tool_calls") and not _es_saludo(mensajes[-1]["content"]):
             u0 = llm.get("usage") or {}
             uso["prompt_tokens"] += u0.get("prompt_tokens") or 0
             uso["completion_tokens"] += u0.get("completion_tokens") or 0
-            llm = llamar_modelo(mensajes, forzar_herramienta=True, max_tokens=1600)
+            llm = llamar_modelo(mensajes, forzar_herramienta=True)
         u = llm.get("usage") or {}
         uso["prompt_tokens"] += u.get("prompt_tokens") or 0
         uso["completion_tokens"] += u.get("completion_tokens") or 0
@@ -369,12 +380,23 @@ def responder(mensajes_usuario: list, contexto: str = "",
                     and fn.get("name") in _herramientas_con_lat()):
                 args.setdefault("lat", lat)
                 args.setdefault("lon", lon)
-            res, ms, real = ejecutar_herramienta(fn.get("name"), args)
+            clave = (fn.get("name"), json.dumps(args, sort_keys=True))
+            if clave in consultas:
+                res, real = consultas[clave]
+                ms = 0
+            else:
+                res, ms, real = ejecutar_herramienta(fn.get("name"), args)
+                if not res.get("isError"):
+                    consultas[clave] = res, real
+            for f in fuentes_turno(res):
+                fuentes[f["capa"]] = f
             citados += (res.get("meta") or {}).get("citedIds") or []
             avisos += (res.get("meta") or {}).get("aviso") or []
             # Las herramientas es.visor.* devuelven la orden que ejecuta ia.js. Se acumulan y
             # salen en la respuesta: el modelo decide, el mapa obedece.
-            acciones += ((res.get("structuredData") or {}).get("acciones") or [])
+            for accion in (res.get("structuredData") or {}).get("acciones") or []:
+                if not acciones or acciones[-1] != accion:
+                    acciones.append(accion)
             trazas.append({
                 "herramienta": real,
                 "argumentos": args,
@@ -397,6 +419,7 @@ def responder(mensajes_usuario: list, contexto: str = "",
         "answer": respuesta_texto or "No he obtenido respuesta del modelo.",
         "traza": trazas,
         "acciones": acciones,
+        "fuentes": list(fuentes.values())[:8],
         "citados": list(dict.fromkeys(citados))[:12],
         "avisos": list(dict.fromkeys(avisos))[:5],
         "uso": uso,

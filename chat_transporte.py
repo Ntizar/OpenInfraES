@@ -13,7 +13,7 @@ import re
 import urllib.request
 
 API = os.environ.get("NAN_API_URL", "https://api.nan.builders/v1/chat/completions")
-MODELO = os.environ.get("NAN_MODELO", "qwen3.6")
+MODELO = os.environ.get("OPENINFRA_MODEL") or os.environ.get("NAN_MODELO") or "qwen4-35b-a3b"
 
 SISTEMA = """Eres el asistente de un visor del transporte público de España (GTFS del NAP).
 
@@ -69,7 +69,7 @@ def interpreta(pregunta, ctx=""):
         "model": MODELO,
         "reasoning_effort": "minimal",
         "temperature": 0.1,
-        "max_tokens": 300,
+        "max_tokens": 1024,
         "messages": [
             {"role": "system", "content": SISTEMA + (("\n\nContexto: " + ctx) if ctx else "")},
             {"role": "user", "content": pregunta},

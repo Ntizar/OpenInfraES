@@ -217,6 +217,27 @@ ORIGEN = {
 }
 
 
+def producto_ign(cid, ficha):
+    """Resolver solo recibos de SignA con servicio identificable, sin adivinar la capa."""
+    url = ficha.get("url") or ""
+    if not url.startswith("https://signa.ign.es/"):
+        return url
+    base = "https://serviciosgis.ign.es/servicios/rest/services/Signa/"
+    metodo = ficha.get("metodo") or ""
+    if cid == "red-natura":
+        return base + "Espacios_Protegidos/MapServer"
+    simple = re.search(r"(?:Signa/|sobre )([a-zA-Z0-9_]+)/(\d+)(?=, | |$)", metodo)
+    if simple:
+        return base + simple[1] + "/MapServer/" + simple[2]
+    capa = re.match(r"Capa (\d+) de (\w+)", metodo)
+    if capa:
+        return base + capa[2] + "/MapServer/" + capa[1]
+    varias = re.match(r"Capas [\d ,y-]+ de (\w+)", metodo)
+    if varias:
+        return base + varias[1] + "/MapServer"
+    return url
+
+
 def main():
     fuentes = {}
     oficial = leer("oficial/_recibo_oficial.json", {})
@@ -882,6 +903,15 @@ def main():
             v.setdefault("organismo", "MITECO")
             v.setdefault("origen_txt", "API OGC")
             fuentes.setdefault(k, v)
+
+    for cid, ficha in fuentes.items():
+        producto = producto_ign(cid, ficha)
+        if producto and producto != ficha.get("url"):
+            ficha["url"] = producto
+            ficha["origen"] = "api"
+            ficha["origen_txt"] = "API REST del IGN"
+            ficha["origen_detalle"] = ficha["metodo"]
+            ficha["actualizado"] = None
 
     salida = {
         "generado": HOY,

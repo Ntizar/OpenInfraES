@@ -44,7 +44,7 @@ RAIZ = os.path.dirname(os.path.abspath(__file__))
 DATOS = os.path.join(RAIZ, "datos")
 
 API = os.environ.get("NAN_API_URL", "https://api.nan.builders/v1/chat/completions")
-MODELO = os.environ.get("NAN_MODELO", "qwen3.6")
+MODELO = os.environ.get("OPENINFRA_MODEL") or os.environ.get("NAN_MODELO") or "qwen4-35b-a3b"
 
 SISTEMA = """Eres el asistente de OpenInfraES, un visor de infraestructura de España.
 
@@ -3339,9 +3339,38 @@ def accion_inventario(texto):
                      "capas": [c.get("id") for c in dentro]}}
 
 
+def rios_del_municipio(texto):
+    """El punto medio de un río largo puede quedar a cientos de km del municipio."""
+    nombre, geom, _, tipo = _zona_de(texto)
+    if tipo != "municipio" or not geom:
+        return None
+    oeste, sur, este, norte = _bbox(geom)
+    rios = _carga("rios_mtn.geojson") or {}
+    nombres = set()
+    for f in rios.get("features", []):
+        rio = f["properties"].get("nombre")
+        if not rio or rio in nombres or f["geometry"]["type"] != "LineString":
+            continue
+        if any(oeste <= x <= este and sur <= y <= norte and _en_geometria(x, y, geom)
+               for x, y, *_ in f["geometry"]["coordinates"]):
+            nombres.add(rio)
+    if not nombres:
+        return None
+    return {"verbo": "responder",
+            "texto": f"Cursos con vértices dentro del término de {nombre} según el MTN del IGN: "
+                     + ", ".join(sorted(nombres)) + ". La capa recoge cursos de más de 15 km "
+                     "y puede omitir cruces entre vértices.",
+            "acciones": [{"tipo": "capa", "id": "rios-mtn", "visible": True}]}
+
+
 def intencion_local(frase, lat=None, lon=None):
     f = frase.strip()
     t = _norm(f)
+
+    if re.search(r"^que rios? (?:pasan? por|atraviesan?) ", t):
+        r = rios_del_municipio(f)
+        if r:
+            return r
 
     r = accion_informe(f)
     if r:
@@ -3474,7 +3503,7 @@ def interpreta_llm(frase, ctx=""):
                     pass
     if not clave:
         return None
-    cuerpo = {"model": MODELO, "reasoning_effort": "minimal", "temperature": 0.1, "max_tokens": 300,
+    cuerpo = {"model": MODELO, "reasoning_effort": "minimal", "temperature": 0.1, "max_tokens": 1024,
               "messages": [{"role": "system", "content": SISTEMA + (("\n\nContexto: " + ctx) if ctx else "")},
                            {"role": "user", "content": frase}]}
     req = urllib.request.Request(
@@ -3510,19 +3539,19 @@ def _confianza(frase, r):
     return "alta"
 
 
-def resolver(frase, lat=None, lon=None):
-    r = _resolver(frase, lat, lon)
+def resolver(frase, lat=None, lon=None, *, usar_modelo=True):
+    r = _resolver(frase, lat, lon, usar_modelo=usar_modelo)
     r["confianza"] = _confianza(frase, r)
     return r
 
 
-def _resolver(frase, lat=None, lon=None):
+def _resolver(frase, lat=None, lon=None, *, usar_modelo=True):
     r = intencion_local(frase, lat, lon)
     if r:
         r["pregunta"] = frase
         return r
 
-    it = interpreta_llm(frase, f"El usuario está en {lat}, {lon}." if lat is not None else "")
+    it = interpreta_llm(frase, f"El usuario está en {lat}, {lon}." if lat is not None else "") if usar_modelo else None
     if it:
         verbo, entidad = (it.get("verbo") or "").lower(), it.get("entidad") or ""
         for fn, verbos in ((accion_volar, ("volar",)), (accion_encender, ("encender", "capa")),

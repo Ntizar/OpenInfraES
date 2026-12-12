@@ -5,7 +5,7 @@ Cada pregunta tiene un patrón: si la respuesta no lo cumple, es un fallo, aunqu
 Así «no acierta» deja de ser una impresión y pasa a ser un número.
 
 Uso:
-    python3 scripts/bateria_chat.py                 # qwen3.6 (o OPENINFRA_MODEL)
+    python3 scripts/bateria_chat.py                 # qwen4-35b-a3b (o OPENINFRA_MODEL)
     python3 scripts/bateria_chat.py --modelo glm5.3-flash
     python3 scripts/bateria_chat.py --solo 3        # solo las tres primeras
 
@@ -59,7 +59,7 @@ PREGUNTAS = [
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--modelo", default=os.environ.get("OPENINFRA_MODEL", "qwen3.6"),
+    ap.add_argument("--modelo", default=os.environ.get("OPENINFRA_MODEL", "qwen4-35b-a3b"),
                     help="modelo del gateway (por defecto, el del entorno)")
     ap.add_argument("--solo", type=int, default=0, help="limita a las N primeras")
     ap.add_argument("--verbose", action="store_true", help="imprime la respuesta entera")

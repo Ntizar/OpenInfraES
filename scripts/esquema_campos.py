@@ -273,7 +273,7 @@ ALIAS_CAPA: dict[str, list[str]] = {
                           "firms", "satelite incendio"],
     "incendios-effis": ["incendio", "incendios", "fuego", "incendio forestal"],
     "espacios-protegidos": ["espacio protegido", "parque natural", "parques naturales",
-                            "proteccion ambiental"],
+                            "superficie protegida", "proteccion ambiental"],
     "red-natura": ["red natura", "natura 2000", "zepa", "lic", "espacio natural"],
     "patrimonio-ign": ["patrimonio", "monumento", "monumentos", "castillo", "iglesia", "bic"],
     "sanidad-ign": ["hospital", "hospitales", "sanidad", "centro de salud", "ambulatorio"],

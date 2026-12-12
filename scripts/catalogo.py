@@ -22,6 +22,11 @@ import json
 import re
 import os
 
+if __package__:
+    from .prioridad import enlace_productor, prioridad
+else:
+    from prioridad import enlace_productor, prioridad
+
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATOS = os.path.join(RAIZ, "datos")
 
@@ -335,7 +340,7 @@ def main():
             ttl, frecuencia, modo = 31536000, "anual", "foto"
 
         # fecha del dato y fecha de descarga son cosas distintas (P2)
-        fecha_dato = f.get("actualizado") or f.get("descargado")
+        fecha_dato = f.get("fecha_dato") or f.get("actualizado")
         fecha_desc = f.get("descargado")
         if cid in VENTANA:
             # la capa es una ventana de los N últimos días: su dato es de hoy, no del evento
@@ -347,11 +352,14 @@ def main():
         # bajado hoy puede contener un dato de hace tres dias, y eso es lo que ve el lector.
         caducado = False
         edad_dias = None
-        if fecha_dato:
+        # La edad de la copia fija un mínimo si el productor no publica fecha.
+        referencia = fecha_dato or fecha_desc
+        if referencia:
             try:
-                d = datetime.date.fromisoformat(str(fecha_dato)[:10])
-                edad_dias = (hoy - d).days
-                caducado = edad_dias * 86400 > ttl
+                d = datetime.date.fromisoformat(str(referencia)[:10])
+                dias = (hoy - d).days
+                edad_dias = dias if fecha_dato else None
+                caducado = dias * 86400 > ttl
             except ValueError:
                 pass
 
@@ -400,7 +408,10 @@ def main():
         if caducado:
             avisos["caducado"].append(cid)
 
+    orden = sorted(catalogo.values(), key=prioridad)
     salida = {
+        "orden_prioridad": [v["id"] for v in orden],
+        "con_enlace_productor": [v["id"] for v in orden if enlace_productor(v)],
         "generado": datetime.datetime.now().isoformat(timespec="seconds"),
         "esquema": 1,
         "nota": ("Contrato machine-readable del catálogo. La licencia va en tres estados: "
