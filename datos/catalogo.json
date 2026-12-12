@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-12T09:18:51",
+ "generado": "2026-12-12T10:17:17",
  "esquema": 1,
  "nota": "Contrato machine-readable del catálogo. La licencia va en tres estados: «pendiente» NO se expone en un MCP público hasta evaluarla.",
  "total": 284,
@@ -7,7 +7,7 @@
   "licencia_si": 274,
   "licencia_pendiente": 6,
   "licencia_vetada": 4,
-  "caducados": 36,
+  "caducados": 35,
   "oficiales": 263,
   "comunitarias": 21,
   "por_jerarquia": {
@@ -16,7 +16,7 @@
    "3": 21
   },
   "descargables_ligeros": 165,
-  "kb_total": 437504.2
+  "kb_total": 437528.6
  },
  "avisos": {
   "pendiente": [
@@ -29,7 +29,6 @@
   ],
   "sin_organismo": [],
   "caducado": [
-   "aemet-zonas",
    "aeropuertos",
    "agua-embalsada",
    "almacenamiento-petrolifero",
@@ -131,10 +130,10 @@
    "features": 30,
    "bytes": 155814,
    "kb": 152.2,
-   "fecha_dato": "20261211",
-   "fecha_descarga": "2026-12-12T09:18:39",
-   "edad_dias": 1,
-   "caducado": true
+   "fecha_dato": "20261212",
+   "fecha_descarga": "2026-12-12T10:17:11",
+   "edad_dias": 0,
+   "caducado": false
   },
   "aeropuertos": {
    "id": "aeropuertos",
@@ -1185,8 +1184,8 @@
    "features": 52,
    "bytes": null,
    "kb": null,
-   "fecha_dato": "2026-12-12T10:15",
-   "fecha_descarga": "2026-12-12T09:18:51Z",
+   "fecha_dato": "2026-12-12T11:15",
+   "fecha_descarga": "2026-12-12T10:17:17Z",
    "edad_dias": 0,
    "caducado": false
   },
@@ -1214,10 +1213,10 @@
    "ultima_verificacion": "2026-12-12",
    "crs": "EPSG:4326",
    "features": 52,
-   "bytes": 48889,
+   "bytes": 48853,
    "kb": 47.7,
-   "fecha_dato": "2026-12-12T10:15",
-   "fecha_descarga": "2026-12-12T09:18:51Z",
+   "fecha_dato": "2026-12-12T11:15",
+   "fecha_descarga": "2026-12-12T10:17:17Z",
    "edad_dias": 0,
    "caducado": false
   },
@@ -1245,10 +1244,10 @@
    "ultima_verificacion": "2026-12-12",
    "crs": "EPSG:4326",
    "features": 52,
-   "bytes": 48889,
+   "bytes": 48853,
    "kb": 47.7,
-   "fecha_dato": "2026-12-12T10:15",
-   "fecha_descarga": "2026-12-12T09:18:51Z",
+   "fecha_dato": "2026-12-12T11:15",
+   "fecha_descarga": "2026-12-12T10:17:17Z",
    "edad_dias": 0,
    "caducado": false
   },
@@ -1276,10 +1275,10 @@
    "ultima_verificacion": "2026-12-12",
    "crs": "EPSG:4326",
    "features": 52,
-   "bytes": 54109,
-   "kb": 52.8,
-   "fecha_dato": "2026-12-12T10:15",
-   "fecha_descarga": "2026-12-12T09:18:51Z",
+   "bytes": 54149,
+   "kb": 52.9,
+   "fecha_dato": "2026-12-12T11:15",
+   "fecha_descarga": "2026-12-12T10:17:17Z",
    "edad_dias": 0,
    "caducado": false
   },
@@ -1523,9 +1522,9 @@
    "ttl_segundos": 300,
    "ultima_verificacion": "2026-12-12",
    "crs": "EPSG:4326",
-   "features": 720,
-   "bytes": 309609,
-   "kb": 302.4,
+   "features": 791,
+   "bytes": 336431,
+   "kb": 328.5,
    "fecha_dato": "2026-12-12",
    "fecha_descarga": "2026-12-12",
    "edad_dias": 0,
@@ -1554,9 +1553,9 @@
    "ttl_segundos": 2592000,
    "ultima_verificacion": "2026-12-12",
    "crs": "EPSG:4326",
-   "features": 742,
-   "bytes": 158741,
-   "kb": 155.0,
+   "features": 727,
+   "bytes": 156893,
+   "kb": 153.2,
    "fecha_dato": "2026-12-12",
    "fecha_descarga": "2026-12-12",
    "edad_dias": 0,
