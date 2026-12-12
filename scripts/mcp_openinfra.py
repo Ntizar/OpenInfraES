@@ -2434,8 +2434,8 @@ MAPA_WMS = {
     "inundacion": {
         "temas": ("inundacion", "inundación", "inundable", "crecida", "avenida", "arpsi",
                   "snczi", "riada", "desbord", "zona inundable"),
-        "capas": ["inundacion-t100", "inundacion-t500", "inundacion-costera"],
-        "que": "peligrosidad por inundación del SNCZI (zonas fluviales T=100 y T=500, y marina T=100)",
+        "capas": ['inundacion-t10', 'inundacion-t50', 'inundacion-t100', 'inundacion-t500', 'inundacion-costera', 'inundacion-costera-t500'],
+        "que": "peligrosidad por inundación del SNCZI (zonas fluviales T=10, 50, 100 y 500 años, marinas T=100 y 500 años)",
     },
 }
 

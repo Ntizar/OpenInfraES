@@ -311,7 +311,7 @@
   const MODOS = { 0: "Tranvía", 1: "Metro", 2: "Tren", 3: "Bus", 4: "Ferri", 7: "Funicular",
     200: "Bus", 704: "Bus", 715: "Bus", 900: "Tranvía", "-1": "Avión" };
 
-  function popupParada(json) {
+  function popupParada(json, indice = 0, perfil = null) {
     const m = mapa();
     if (!m) return;
     const paradas = (json.paradas || []);
@@ -323,41 +323,58 @@
         .openOn(m);
       return;
     }
-    const p = paradas[0];
-    const filas = (p.lineas || []).map((l) => {
+    const p = paradas[indice];
+    const hoy = p.perfil ?? Math.max(0, ((new Date().getDay()+6)%7)-4);
+    const dia = perfil ?? hoy;
+    const filas = (p.semana?.[dia] || p.lineas || []).map((l) => {
       const modo = MODOS[l.modo] || MODOS[String(l.modo)] || "Línea";
       return '<li><b>' + esc(l.linea) + "</b><span>" + esc(modo) + " · " + esc(l.desde) + "–" + esc(l.hasta) + "</span>"
         + (l.cada ? "<em> · cada " + esc(l.cada) + " min</em>" : "") + "</li>";
     }).join("");
-    // el día se nombra según el reloj del navegador: el índice ya trae laborable, sábado y domingo
-    const diaNum = (new Date().getDay() + 6) % 7;   // 0 lunes … 6 domingo
-    const NOMBRE_DIA = ["laborable", "laborable", "laborable", "laborable", "laborable",
-                        "sábado", "domingo"][diaNum];
-    const sinHoy = !!(p.dias && p.dias.indexOf("sin servicio hoy") >= 0);
-    const nota = filas
-      ? '<div class="tp-pop-n">Horas del GTFS del NAP · ' + NOMBRE_DIA
-        + (sinHoy ? " · algunas líneas no circulan hoy" : "") + "</div>"
-      : '<div class="tp-pop-n">Esta parada no tiene horarios en el índice.</div>';
-    // las horas de paso reales del stop_times: hora, línea y destino. Si la parada más cercana
-    // no las tiene (algunos feeds del NAP no publican horarios de paso), se usan las de la
-    // siguiente que sí, diciendo cuál es y a qué distancia.
-    const ps = paradas.find((x) => (x.salidas || []).length) || null;
+    const nombres = ["Laborable", "Sábado", "Domingo"];
+    const nota = '<div class="tp-pop-n">GTFS · NAP · ' + nombres[dia]
+      + (filas ? " · Frecuencias orientativas" : " · Sin franjas publicadas para este perfil") + "</div>";
+    // Cada parada conserva sus propias salidas programadas.
+    const ps = dia === hoy && p.salidas?.length ? p : null;
     const salidas = (ps ? ps.salidas : []).map((x) =>
       '<div class="tp-sal"><b>' + esc(x.hora) + "</b><span>" + esc(x.linea) + "</span><em>"
       + esc(x.destino || "") + "</em></div>").join("");
-    L.popup({ className: "tp-pop", maxWidth: 310 })
-      .setLatLng([p.lat, p.lon])
-      .setContent('<div class="tp-pop-h">' + esc(p.nombre) + "</div>"
+    const el = document.createElement("div");
+    el.style.maxWidth = Math.min(290, innerWidth-68) + "px";
+    el.innerHTML = '<div class="tp-pop-h">' + esc(p.nombre) + "</div>"
         + '<div class="tp-pop-d">a ' + esc(p.metros) + " m</div>"
-        + (salidas ? '<div class="tp-pop-sh">Próximas salidas'
-          + (ps !== p ? " · " + esc(ps.nombre) + " (" + esc(ps.metros) + " m)" : "") + "</div>"
+        + (salidas ? '<div class="tp-pop-sh">Salidas programadas · GTFS</div>'
           + '<div class="tp-pop-s">' + salidas + "</div>"
-          : (p.salidas_motivo ? '<div class="tp-pop-n">Sin horas de paso: '
+          : (dia === hoy && p.salidas_motivo ? '<div class="tp-pop-n">Sin horas de paso: '
             + esc(p.salidas_motivo) + "</div>" : ""))
-        + (filas ? '<ul class="tp-pop-l">' + filas + "</ul>" : "") + nota)
-      .openOn(m);
-    const el = document.querySelector(".leaflet-popup-content");
-    if (el) el.dataset.parada = p.nombre;
+        + (filas ? '<ul class="tp-pop-l">' + filas + "</ul>" : "") + (filas || !salidas ? nota : "");
+    el.dataset.parada = p.nombre;
+    if (p.semana) {
+      const tabs = document.createElement("div");
+      tabs.style.cssText = "display:flex;gap:4px;margin:6px 0";
+      nombres.forEach((nombre,j) => {
+        const b = document.createElement("button");
+        b.textContent = nombre + (j === hoy ? " · hoy" : "");
+        b.style.cssText = "padding:4px;flex:1;min-height:40px;border:0;border-radius:6px;font-size:12px;cursor:pointer;" +
+          (j === dia ? "color:#071325;background:#22d3ee" : "color:#fff;background:#243345");
+        b.setAttribute("aria-pressed", String(j === dia));
+        b.onclick = () => popupParada(json,indice,j);
+        tabs.append(b);
+      });
+      el.prepend(tabs);
+    }
+    if (paradas.length > 1) {
+      const lista = document.createElement("select");
+      lista.style.cssText = "width:100%;padding:10px;font-size:16px;margin-bottom:8px;color:#102031;background:#fff";
+      lista.setAttribute("aria-label", "Paradas cercanas");
+      paradas.forEach((x,i) => lista.add(new Option(x.nombre + " · " + x.metros + " m · " +
+        (x.salidas?.length || 0) + " salidas", i)));
+      lista.selectedIndex = indice;
+      lista.onchange = () => popupParada(json,lista.selectedIndex,perfil);
+      el.prepend(lista);
+    }
+    L.popup({className: "tp-pop", maxWidth: Math.min(310, innerWidth-52), maxHeight: Math.floor(innerHeight * .48)})
+      .setLatLng([p.lat, p.lon]).setContent(el).openOn(m);
     window.__tpParada = paradas;
   }
 

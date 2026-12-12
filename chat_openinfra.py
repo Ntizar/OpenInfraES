@@ -1384,7 +1384,7 @@ def _filas_frecuencia(cid, nombre, dia) -> list:
     return filas
 
 
-def parada_cerca(lat, lon, radio=400, tope=3, modo=None):
+def parada_cerca(lat, lon, radio=400, tope=3, modo=None, num_salidas=5, semana=False):
     """Paradas junto a un punto, con sus líneas y frecuencias.
 
     horarios/<cid>.json es {sid: [[linea, modo, [3 perfiles]]]}, y cada perfil es
@@ -1409,7 +1409,12 @@ def parada_cerca(lat, lon, radio=400, tope=3, modo=None):
             continue
         # El índice del NAP no publica el domingo de Madrid: si no hay fila para hoy se lee la
         # frecuencia oficial del CRTM (_filas_frecuencia) antes de dar la parada por vacía.
-        filas = red.hor.get(nodo[1]) or _filas_frecuencia(nodo[0], nom, dia_hoy)
+        filas = list(red.hor.get(nodo[1]) or [])
+        if semana and str(nodo[0]) == "933":
+            for dia_ref in (dia_hoy if dia_hoy < 5 else 0, 5, 6):
+                filas.extend(_filas_frecuencia(nodo[0], nom, dia_ref))
+        elif not filas:
+            filas = _filas_frecuencia(nodo[0], nom, dia_hoy)
         if not filas:
             continue
         # El filtro de modo va AQUÍ, no después de recortar: en Moyúa (Bilbao) las cuatro paradas
@@ -1429,6 +1434,14 @@ def parada_cerca(lat, lon, radio=400, tope=3, modo=None):
         for L in filas:
             if not isinstance(L, list) or len(L) < 3:
                 continue
+            if semana and str(L[0] or "").strip():
+                for j, tramo in enumerate((L[2] or [])[:3]):
+                    if not tramo or len(tramo) < 4:
+                        continue
+                    franjas = g.setdefault("semana", [{}, {}, {}])
+                    franjas[j].setdefault((str(L[0]), L[1]), {
+                        "linea": str(L[0]), "modo": L[1], "desde": tramo[1],
+                        "hasta": tramo[2], "cada": tramo[3]})
             periodos = L[2] or []
             # `periodos` tiene TRES entradas (laborable, sábado, domingo), no siete: comparar el
             # día de la semana (0-6) contra su longitud mandaba sábado y domingo al `else` y
@@ -1436,6 +1449,8 @@ def parada_cerca(lat, lon, radio=400, tope=3, modo=None):
             perfil = 0 if dia_hoy <= 4 else (1 if dia_hoy == 5 else 2)
             dia = perfil if (perfil < len(periodos) and periodos[perfil]) else None
             if dia is None:
+                if semana:
+                    continue
                 # ese día no hay servicio: se dice, no se enseña el horario de un martes
                 g["dias"].add("sin servicio hoy")
                 continue
@@ -1454,12 +1469,14 @@ def parada_cerca(lat, lon, radio=400, tope=3, modo=None):
                               "cada": per[3] if len(per) > 3 else None}
     out = []
     for g in sorted(grupos.values(), key=lambda x: x["metros"])[:tope]:
+        if semana and g["metros"] > radio:
+            continue
         lineas = sorted(g["lineas"].values(),
                         key=lambda x: (x["modo"] if isinstance(x["modo"], int) else 99, x["linea"]))
         salidas = []
         clave_sal = (str(g["red"]), str(g["id"]), _fecha_madrid().isoformat())
         try:
-            salidas = salidas_parada(g["red"], g["id"], 5, descargar=(len(out) < 2))
+            salidas = salidas_parada(g["red"], g["id"], num_salidas, descargar=(len(out) < 2))
         except Exception as e:
             salidas = []
             _SALIDAS_MOTIVO[clave_sal] = f"error leyendo stop_times: {type(e).__name__}"
@@ -1469,6 +1486,9 @@ def parada_cerca(lat, lon, radio=400, tope=3, modo=None):
                     "metros": g["metros"], "red": g["red"], "id": g["id"],
                     "lineas": lineas[:14], "salidas": salidas, "dias": sorted(g["dias"]),
                     "salidas_motivo": _SALIDAS_MOTIVO.get(clave_sal) if not salidas else None})
+        if semana:
+            out[-1]["semana"] = [list(v.values()) for v in g.get("semana", [{}, {}, {}])]
+            out[-1]["perfil"] = min(2, max(0, dia_hoy - 4))
     return out
 
 

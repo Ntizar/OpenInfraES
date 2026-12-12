@@ -742,7 +742,7 @@ class Handler(BaseHTTPRequestHandler):
         except ValueError:
             radio = 400
         import chat_openinfra as ia
-        paradas = ia.parada_cerca(lat, lon, radio, 3)
+        paradas = ia.parada_cerca(lat, lon, radio, 5, num_salidas=15, semana=True)
         if not paradas and not ia._TP.get("motor"):
             return self._json({"paradas": [], "motivo": ia._TP.get("error") or "motor sin cargar"})
         return self._json({"lat": lat, "lon": lon, "paradas": paradas})

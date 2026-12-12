@@ -2,7 +2,11 @@
 
 Consulta del 12 de diciembre de 2026 al [catálogo OGC del MITECO](https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections?f=application%2Fjson). De 534 colecciones se seleccionaron ediciones sin ese identificador en las fichas del visor. En las doce siguientes se comprobó la respuesta GeoJSON de una muestra, su geometría y los campos disponibles. El recuento corresponde a `numberMatched` del servidor. No certifica que sean objetos únicos ni que la cobertura sea completa.
 
-## Orden de incorporación
+## Estado de incorporación
+
+Se incorporaron 20.061 registros en nueve capas dentro de Agua → Calidad del agua. El censo de zonas de baño de 2025 y los ocho indicadores de 2024 conservan sus identificadores originales y su edición en el nombre. Se comprobó el número de registros frente al servicio OGC y el rango de coordenadas. Las zonas vulnerables de 2026, estaciones completas y parcelas agrícolas siguen en evaluación.
+
+## Criterios de incorporación
 
 1. **Agua → Calidad del agua**. Priorizar zonas vulnerables de junio de 2026 y censo de baño 2025. El censo identifica zonas, no garantiza la aptitud sanitaria del día. Mostrar el último periodo por defecto y permitir elegir otro año sin duplicar la serie.
 2. **Agua → Calidad del agua**. Actualizar las ocho series de 2024. Unir por estación, indicador y periodo. Conservar separadas aguas superficiales y subterráneas. Comprobar unidades y límites de detección antes de comparar.

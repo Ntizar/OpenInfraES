@@ -2,7 +2,7 @@
 
 **Visor:** <https://openinfraes-ntizar-ntizar.apps.nan.builders> · **Copia estática:** <https://ntizar.github.io/OpenInfraES/>
 
-**264 capas en 22 grupos temáticos** · 708.368 objetos · 1.432 campos distintos · 28 organismos · sin clave de API
+**273 capas en 22 grupos temáticos** · 728.440 objetos · 1.435 campos distintos · 28 organismos · sin clave de API
 
 No es un mapa con datos pegados detrás: es **un dato ordenado que además se puede mirar**. Cada capa
 con ficha declara de qué organismo sale, de cuándo es, qué licencia tiene y qué significa cada uno de
@@ -161,7 +161,13 @@ flowchart TD
 
 En **Explorar**, busca y activa una capa. Cambia la búsqueda para añadir otra de cualquier grupo. En **Activas**, elige dos y pulsa **Comparar**. Alterna A, B y Ambas sin mover el mapa. **Salir** recupera la selección previa. Las series de calidad del agua están dentro de Agua.
 
-Consulta las [doce colecciones candidatas con muestras oficiales](docs/DATOS-CANDIDATOS.md).
+El engranaje permite fijar hasta cuatro indicadores y cambiar el presupuesto de capas del navegador. La cifra en MB estima el peso de los ficheros cargados. El consumo real de memoria depende también de las geometrías, el dibujo y las teselas.
+
+En móvil, **Capas** abre las carpetas, **Buscar** localiza lugares, **Energía** permite explorar el mix y la previsión y **Más** reúne las opciones del mapa. En transporte NAP, toca una parada para consultar franjas semanales y salidas programadas cuando estén disponibles en el servidor.
+
+**Riesgo de inundación** incluye áreas fluviales de 10, 50, 100 y 500 años y marinas de 100 y 500 años. T es un periodo de retorno. T=100 representa un 1 % de probabilidad anual de igualar o superar el evento de referencia. Las superficies se consultan en el WMS del MITECO. Las zonas sin color pueden carecer de estudio.
+
+Consulta las [colecciones del MITECO y su estado de incorporación](docs/DATOS-CANDIDATOS.md).
 
 ## Los datos que hay
 
@@ -173,7 +179,7 @@ Consulta las [doce colecciones candidatas con muestras oficiales](docs/DATOS-CAN
 <!-- INDICE:INICIO (lo reescribe scripts/indice_datos.py) -->
 | Grupo | Capas | Objetos |
 |---|---:|---:|
-| **Agua** | 80 | 98.933 |
+| **Agua** | 89 | 118.994 |
 | **Costas** | 40 | 13.541 |
 | **Transporte** | 37 | 275.923 |
 | **Medio ambiente** | 23 | 24.514 |
@@ -185,7 +191,7 @@ Consulta las [doce colecciones candidatas con muestras oficiales](docs/DATOS-CAN
 | **Gas** | 6 | 843 |
 | **DGT · Tráfico** | 6 | 15.722 |
 | **Economía** | 5 | 11.003 |
-| **Tiempo real** | 5 | 12.787 |
+| **Tiempo real** | 5 | 12.798 |
 | **Riesgo** | 5 | 10.267 |
 | **Red eléctrica** | 4 | 5.593 |
 | **Clima** | 4 | 3.318 |
@@ -195,7 +201,7 @@ Consulta las [doce colecciones candidatas con muestras oficiales](docs/DATOS-CAN
 | **Relieve** | 2 | 19.739 |
 | **Riesgo de inundación** | 2 | 3.115 |
 | **Patrimonio** | 1 | 20.116 |
-| **Total** | **264** | **708.368** |
+| **Total** | **273** | **728.440** |
 <!-- INDICE:FIN -->
 
 **Transporte** — paradas de autobús del NAP, metro y cercanías, red de Adif y AVE, puertos y
@@ -351,14 +357,14 @@ Las puertas que no se saltan:
 
 | | |
 |---|---|
-| Capas en el visor | **264** |
+| Capas en el visor | **273** |
 | Grupos temáticos | **22** |
-| Objetos | **708.368** |
-| Campos distintos documentados | **1.432** |
-| Entradas en el catálogo | **284** |
+| Objetos | **728.440** |
+| Campos distintos documentados | **1.435** |
+| Entradas en el catálogo | **299** |
 | Organismos citados | **28** |
-| Capas servidas por WMS (imagen) | 7 |
-| Tamaño de `datos/` | 634 MB |
+| Capas servidas por WMS (imagen) | 10 |
+| Tamaño de `datos/` | 641 MB |
 
 **Lo que se actualiza solo** (basta relanzar el script): demanda y mix de REE cada 5 minutos,
 tráfico en vivo (incidencias y paneles de la DGT), posición de los trenes, precio del día siguiente

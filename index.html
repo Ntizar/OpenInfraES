@@ -822,6 +822,85 @@
   #comparador button { white-space:nowrap; max-width:21vw; overflow:hidden; text-overflow:ellipsis }
   @media(max-width:820px) { #comparador {bottom:100px} #comparador button {padding:7px} #buscar-capa input {font-size:16px} }
   body.comparando #hud,body.comparando #btn-hud {display:none!important}
+  #movil-nav,#volver-mapa {display:none}
+  #preferencias {background:var(--panel-solido);color:var(--tinta);border:1px solid var(--borde);border-radius:16px;width:min(410px,94vw);padding:20px;max-height:88dvh;overflow:auto}
+  #preferencias::backdrop {background:#020811ad}
+  #preferencias label {display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--borde);min-height:44px;font-size:14px}
+  #preferencias input {width:18px;height:18px;accent-color:var(--cian)}
+  #preferencias footer,#sis-controles {display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 0;background:var(--panel-solido)}
+  #preferencias footer {position:sticky;bottom:-20px}
+  #preferencias button,#sis-controles button,#config-kpi,#volver-mapa {background:var(--panel-solido);color:var(--tinta);border:1px solid var(--borde);border-radius:8px;min-height:40px;padding:0 12px;cursor:pointer}
+  #preferencias #guardar-kpi, #volver-mapa {background:var(--cian);color:var(--fondo);font-weight:bold}
+  #config-kpi {pointer-events:auto;font-size:18px;flex:none;align-self:center}
+  #sis-controles {column-span:all;background:transparent}
+  #sis-controles input {flex:1;min-width:120px;padding:11px;background:var(--panel-solido);color:var(--tinta);border:1px solid var(--borde);border-radius:8px}
+  #sis .barra[hidden] {display:none}
+  #sis .barra {break-inside:avoid}
+  #sis .barra[data-mapa] {cursor:pointer}
+  #sis .barra[data-mapa] .n {color:var(--cian);text-decoration:underline;text-underline-offset:3px}
+  #sis .barra[data-mapa]:hover {background:#22d3ee19}
+  #sis .spark i:hover,#sis .spark i.elegida {background:var(--ambar)}
+  @media(max-width:820px) {
+    #btn-hud,#estado,#cabeza,#hud:not(.opciones) #acciones,#hud:not(.opciones) #pie,#hud:not(.opciones) #opacidad,
+    #hud:not(.lugares) #buscar,#hud:not(.lugares) #resultados,
+    #hud:is(.opciones,.lugares) :is(#explorar,#buscar-capa,#capas,#mesa,#filtro-capa) {display:none!important}
+    #movil-nav {position:fixed;display:flex;z-index:1100;bottom:calc(10px + env(safe-area-inset-bottom));left:10px;right:10px;background:var(--panel-solido);box-shadow:0 4px 18px #0006;border:1px solid var(--borde);border-radius:16px;padding:4px}
+    #movil-nav button {flex:1;min-width:0;min-height:52px;font:600 12px system-ui;color:var(--suave);background:none;border:0;border-radius:12px}
+    #movil-nav button b {display:block;font:20px system-ui;color:var(--cian)}
+    #movil-nav button:active {background:#22d3ee22}
+    body:is(.hud-abierto,.comparando) #movil-nav,body.comparando #ia-btn,body:has(#velo2.on) #movil-nav {display:none!important}
+    #hud {height:66dvh;border-radius:20px 20px 0 0;padding:0 4px calc(10px + env(safe-area-inset-bottom))}
+    #hud.alto {height:92dvh}
+    #hud.opciones {overflow:auto}
+    #hud #acciones {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+    #hud #acciones button {font-size:12px;padding:10px 2px;min-height:50px}
+    #hud #acciones button b {display:block;margin-bottom:4px}
+    #hud #volver-mapa {display:block;flex:none;margin:6px 10px 0;order:30;min-height:44px}
+    #hud #explorar button,#hud #mesa button,#hud #capas .carpeta,#hud #buscar-capa input,#hud #buscar input,#hud #qc-amb {min-height:44px}
+    #hud #capas .fila {min-height:46px;padding:6px}
+    #hud #capas .txt {font-size:14px}
+    #hud #capas .inf,#hud #capas .info-grupo {min-width:34px;min-height:34px}
+    #hud #capas input {width:19px;height:19px}
+    #hud #resultados {max-height:calc(100% - 135px);overflow:auto}
+    #hud #resultados div {padding:10px;font-size:14px}
+    #hud.lugares #volver-mapa {margin-top:auto}
+    #kpis {top:10px;left:8px;right:8px;pointer-events:auto}
+    #config-kpi {order:-1;position:sticky;left:0;z-index:1;min-width:42px}
+    .leaflet-top.leaflet-left {top:70px}
+    .leaflet-bottom {bottom:76px}
+    #comparador {bottom:calc(14px + env(safe-area-inset-bottom));width:95vw}
+    #comparador button {min-height:44px;flex:1}
+    #velo2.on #sis {columns:auto!important;max-height:calc(100dvh - 16px)!important;overflow:auto!important;width:100%!important;min-width:0}
+    #sis .cerrar {position:sticky;top:0;float:right;z-index:5;background:var(--panel-solido)}
+    #sis h2 {margin-right:40px}
+    #sis input[type=range] {height:32px}
+    #sis .prev .caja {min-width:0}
+    #sis .prev {display:grid}
+    #sis .spark {overflow:hidden}
+    #sis .sis-cab {flex-wrap:wrap}
+    #sis-controles {clear:both}
+    #kpis {scroll-padding-left:52px}
+    #kpis .kpi {width:min(calc(50vw - 37px),170px)}
+    #kpis .kpi em, #kpis .kpi i {display:none}
+    #kpis .kpi b {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    #kpis .kpi u {display:none}
+    #kpis .kpi span {font-size:10px}
+    #kpis .kpi {min-height:48px}
+    #hud #acciones button {white-space:normal}
+    #hud #explorar {flex:none}
+    #hud #buscar-capa {flex:none}
+    #sis-controles input {font-size:16px}
+    #sis .barra,#sis .cabecera {gap:5px;font-size:12px;min-height:31px}
+    #sis .barra .n,#sis .cabecera .n {width:36%;overflow-wrap:anywhere}
+    #sis .barra .v,#sis .cabecera .v {width:55px}
+    #sis .barra .p,#sis .cabecera .p {width:42px}
+    #sis .prev {grid-template-columns:1fr}
+    #sis .vivo-fila {flex-wrap:wrap}
+    #sis .vivo-fila>* {min-width:110px}
+    #velo2.on {padding:8px;align-items:flex-start;z-index:1700}
+    #hud:focus-within:has(input[type=search]:focus) {height:90dvh}
+  }
+  @media(max-width:820px) and (max-height:500px) { #hud {height:96dvh} #hud.opciones>* {flex-shrink:0} }
 </style>
 </head>
 <body>
@@ -832,7 +911,26 @@
 <div id="comparador" hidden role="group" aria-label="Comparar capas">
   <button data-modo="0">A</button><button data-modo="ambas">Ambas</button><button data-modo="1">B</button><button data-modo="salir">Salir</button>
 </div>
+<nav id="movil-nav" aria-label="Mapa">
+  <button data-hoja="capas"><b>▱</b>Capas</button>
+  <button data-hoja="lugares"><b>⌕</b>Buscar</button>
+  <button data-hoja="energia"><b>ϟ</b>Energía</button>
+  <button data-hoja="opciones"><b>•••</b>Más</button>
+</nav>
+<dialog id="preferencias" aria-labelledby="pref-titulo">
+  <h2 id="pref-titulo">Indicadores del mapa</h2>
+  <p>Elige hasta cuatro cifras para mantenerlas fijas en este navegador.</p>
+  <div id="opciones-kpi"></div>
+  <label>Capas en memoria
+    <select id="memoria" style="font:inherit;padding:6px">
+      <option value="">Automático</option><option>40</option><option>80</option><option>160</option><option>240</option><option>320</option>
+    </select> MB
+  </label>
+  <p>Presupuesto estimado del navegador. Automático usa 40 MB en móvil y 160 MB en escritorio. Subirlo puede ralentizar el dispositivo.</p>
+  <footer><button id="guardar-kpi">Guardar</button><button id="auto-kpi">Rotar</button><button id="cerrar-kpi">Cancelar</button></footer>
+</dialog>
 <div id="hud">
+  <button id="volver-mapa">Ver mapa</button>
   <div id="asa-hud" title="Tocar para agrandar o encoger"></div>
   <div id="cabeza">
     <div class="marca"><span class="punto-vivo"></span><h1>Infraestructura España</h1></div>
@@ -840,7 +938,7 @@
 
   </div>
   <div id="acciones">
-    <button id="btn-estado" title="Estado del sistema eléctrico: en vivo, del día y previsión"><b>⚡</b>Datos</button>
+    <button id="btn-estado" title="Estado del sistema eléctrico: en vivo, del día y previsión"><b>⚡</b>Energía</button>
 
     <button id="btn-volver" title="Volver a la vista anterior del mapa"><b>⟲</b>Volver</button>
     <button id="btn-fuentes" title="Fuentes y fecha de los datos"><b>ⓘ</b>Fuentes</button>
@@ -894,6 +992,7 @@
   <button class="cerrar" id="cerrar-sis">×</button>
   <h2>Sistema eléctrico</h2>
   <div class="nota" id="sis-nota">Cargando…</div>
+  <div id="sis-controles"><input id="tec" type="search" placeholder="Filtrar tecnología…" aria-label="Filtrar tecnología"><button id="orden-energia">Ordenar A–Z</button></div>
   <div id="sis-barras"></div>
 </div></div>
 
@@ -969,7 +1068,7 @@
   <span><b id="s-coord">—</b></span>
   <span class="sep"></span>
   <span>capas <b id="s-capas">0</b></span>
-  <span class="der"><span id="s-peso">—</span></span>
+  <span class="der"><span id="s-peso" title="Presupuesto estimado de capas en el navegador. No mide la RAM de NaN.">—</span></span>
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
@@ -1165,7 +1264,7 @@ const mapa = L.map("mapa", {
   zoomSnap: 0.5, zoomDelta: 0.5, scrollWheelZoom: false,
   zoomAnimation: true, fadeAnimation: false, inertia: true, inertiaDeceleration: 2500,
   renderer: trazos
-}).setView([40.1, -3.7], 6.5);
+}).setView([40.1, -3.7], innerWidth < 480 ? 5 : innerWidth <= 820 ? 5.5 : 6.5);
 
 // Al soltar el mapa se recalcula qué se ve en las capas grandes (ver recortar()).
 /* El repintado va en COLA, no en un bucle cerrado: con las 99 capas encendidas, un cambio de
@@ -2168,18 +2267,24 @@ const CAPAS = [
     url:"https://gis.miteco.gob.es/geoserver/evaluacionambiental/wms",
     wmsCapa:"evaluacionambiental:mer_aglomeracion_ln", version:"1.1.1", formato:"image/png",
     opacidad:.85, zoomMin:0, atribucion:"© MITECO · Mapas Estratégicos de Ruido (isófonas Ln)" },
-  { id:"inundacion-t100", grupo:"Riesgo", label:"Zona inundable · T=100 años (SNCZI)", tipo:"wms", on:false,
-    url:"https://servicios.idee.es/wms-inspire/riesgos-naturales/inundaciones",
-    wmsCapa:"NZ.Flood.FluvialT100", version:"1.1.1", formato:"image/png", opacidad:.62, zoomMin:0,
-    atribucion:"© MITECO · SNCZI / IGN·IDeE" },
-  { id:"inundacion-t500", grupo:"Riesgo", label:"Zona inundable · T=500 años (SNCZI)", tipo:"wms", on:false,
-    url:"https://servicios.idee.es/wms-inspire/riesgos-naturales/inundaciones",
-    wmsCapa:"NZ.Flood.FluvialT500", version:"1.1.1", formato:"image/png", opacidad:.62, zoomMin:0,
-    atribucion:"© MITECO · SNCZI / IGN·IDeE" },
-  { id:"inundacion-costera", grupo:"Riesgo", label:"Zona inundable marina · T=100 años (SNCZI)", tipo:"wms", on:false,
-    url:"https://servicios.idee.es/wms-inspire/riesgos-naturales/inundaciones",
-    wmsCapa:"NZ.Flood.MarinaT100", version:"1.1.1", formato:"image/png", opacidad:.62, zoomMin:0,
-    atribucion:"© MITECO · SNCZI / IGN·IDeE" },
+  { id:"inundacion-t10", grupo:"Riesgo de inundación", label:"Zona inundable fluvial · T=10 años · 10% anual", tipo:"wms", on:false,
+    url:"https://gis.miteco.gob.es/geoserver/agua/wms", wmsCapa:"agua:Zi_laminas_q10", version:"1.1.1", formato:"image/png", opacidad:.66, zoomMin:0,
+    atribucion:"© MITECO · SNCZI", nota:"Probabilidad anual de igualar o superar el evento de referencia. La ausencia de color puede indicar falta de estudio." },
+  { id:"inundacion-t50", grupo:"Riesgo de inundación", label:"Zona inundable fluvial · T=50 años · 2% anual", tipo:"wms", on:false,
+    url:"https://gis.miteco.gob.es/geoserver/agua/wms", wmsCapa:"agua:Zi_laminas_q50", version:"1.1.1", formato:"image/png", opacidad:.66, zoomMin:0,
+    atribucion:"© MITECO · SNCZI", nota:"Probabilidad anual de igualar o superar el evento de referencia. La ausencia de color puede indicar falta de estudio." },
+  { id:"inundacion-t100", grupo:"Riesgo de inundación", label:"Zona inundable fluvial · T=100 años · 1% anual", tipo:"wms", on:false,
+    url:"https://gis.miteco.gob.es/geoserver/agua/wms", wmsCapa:"agua:Zi_laminas_q100", version:"1.1.1", formato:"image/png", opacidad:.66, zoomMin:0,
+    atribucion:"© MITECO · SNCZI", nota:"Probabilidad anual de igualar o superar el evento de referencia. La ausencia de color puede indicar falta de estudio." },
+  { id:"inundacion-t500", grupo:"Riesgo de inundación", label:"Zona inundable fluvial · T=500 años · 0,2% anual", tipo:"wms", on:false,
+    url:"https://gis.miteco.gob.es/geoserver/agua/wms", wmsCapa:"agua:Zi_laminas_q500", version:"1.1.1", formato:"image/png", opacidad:.66, zoomMin:0,
+    atribucion:"© MITECO · SNCZI", nota:"Probabilidad anual de igualar o superar el evento de referencia. La ausencia de color puede indicar falta de estudio." },
+  { id:"inundacion-costera", grupo:"Riesgo de inundación", label:"Zona inundable marina · T=100 años · 1% anual", tipo:"wms", on:false,
+    url:"https://gis.miteco.gob.es/geoserver/costas/wms", wmsCapa:"costas:zim_laminas_q100", version:"1.1.1", formato:"image/png", opacidad:.66, zoomMin:0,
+    atribucion:"© MITECO · SNCZI", nota:"Probabilidad anual de igualar o superar el evento de referencia. La ausencia de color puede indicar falta de estudio." },
+  { id:"inundacion-costera-t500", grupo:"Riesgo de inundación", label:"Zona inundable marina · T=500 años · 0,2% anual", tipo:"wms", on:false,
+    url:"https://gis.miteco.gob.es/geoserver/costas/wms", wmsCapa:"costas:zim_laminas_q500", version:"1.1.1", formato:"image/png", opacidad:.66, zoomMin:0,
+    atribucion:"© MITECO · SNCZI", nota:"Probabilidad anual de igualar o superar el evento de referencia. La ausencia de color puede indicar falta de estudio." },
   { id:"aemet-zonas", grupo:"Riesgo", label:"Avisos AEMET (zonas)", tipo:"poligono", on:false,
     color:"#ef4444", fichero:"datos/aemet_zonas.geojson", opacidad:.28, peso:1.6, zoomMin:0,
     colorCampo:"nivel", colores:{1:"#facc15", 2:"#fb923c", 3:"#ef4444"},
@@ -2608,6 +2713,15 @@ const CAPAS = [
 {id:"miteco-agua-zonsen-captacion-inter-2019",grupo:"Agua",subgrupo:"Calidad del agua",label:"Captación de zonas sensibles (2019)",tipo:"poligono",color:"#14b8a6",fichero:"datos/miteco-agua-zonsen-captacion-inter-2019.geojson",popupTitulo:"tituloFijo",tituloFijo:"Captación de zonas sensibles (2019)",campos:{cod_czsen:"cod_czsen",cod_zsen:"cod_zsen"},etiquetas:{cod_czsen:"Cod czsen",cod_zsen:"Cod zsen"},zoomMin:7,on:false},
 {id:"miteco-agua-zonsen-captacion-inter-2023",grupo:"Agua",subgrupo:"Calidad del agua",label:"Captación de zonas sensibles (2023)",tipo:"poligono",color:"#14b8a6",fichero:"datos/miteco-agua-zonsen-captacion-inter-2023.geojson",popupTitulo:"tituloFijo",tituloFijo:"Captación de zonas sensibles (2023)",campos:{cod_czsen:"cod_czsen",cod_zsen:"cod_zsen"},etiquetas:{cod_czsen:"Cod czsen",cod_zsen:"Cod zsen"},zoomMin:7,on:false},
 {id:"miteco-agua-iasub-plaguicidas-2021",grupo:"Agua",subgrupo:"Calidad del agua",label:"Plaguicidas en aguas subterráneas (2021)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasub-plaguicidas-2021.geojson",popupTitulo:"tituloFijo",tituloFijo:"Plaguicidas en aguas subterráneas (2021)",campos:{cod_punto:"cod_punto",valoracion:"valoracion",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_punto:"Punto",valoracion:"Valoración",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:8,on:false},
+{id:"miteco-agua-aguasbanio25",grupo:"Agua",subgrupo:"Calidad del agua",label:"Censo de zonas de aguas de baño 2025",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-aguasbanio25.geojson",popupTitulo:"namespace",tituloFijo:"Censo de zonas de aguas de baño 2025",campos:{namespace:"namespace",name_txt_int:"name_txt_int",name_text:"name_text",name_txt_lan:"name_txt_lan",legis_name:"legis_name",c_year:"c_year",local_id:"local_id",version_id:"version_id"},etiquetas:{namespace:"Namespace",name_txt_int:"Name txt int",name_text:"Name text",name_txt_lan:"Name txt lan",legis_name:"Legis name",c_year:"C year",local_id:"Local id",version_id:"Version id"},zoomMin:7,on:false},
+{id:"miteco-agua-iasub-intrusion-salina-2024",grupo:"Agua",subgrupo:"Calidad del agua",label:"Identificación de la intrusión salina en aguas subterráneas (2024)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasub-intrusion-salina-2024.geojson",popupTitulo:"tituloFijo",tituloFijo:"Identificación de la intrusión salina en aguas subterráneas (2024)",campos:{cod_punto:"cod_punto",valoracion:"valoracion",cod_parame:"cod_parame",promediode:"promediode",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_punto:"Punto",valoracion:"Valoración",cod_parame:"Cod parame",promediode:"Promedio",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:7,on:false},
+{id:"miteco-agua-iasub-nitratos-2024",grupo:"Agua",subgrupo:"Calidad del agua",label:"Contenido de nitratos de origen agrario en las aguas subterráneas (2024)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasub-nitratos-2024.geojson",popupTitulo:"tituloFijo",tituloFijo:"Contenido de nitratos de origen agrario en las aguas subterráneas (2024)",campos:{cod_punto:"cod_punto",valoracion:"valoracion",cod_parame:"cod_parame",promediode:"promediode",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_punto:"Punto",valoracion:"Valoración",cod_parame:"Cod parame",promediode:"Promedio",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:7,on:false},
+{id:"miteco-agua-iasub-plaguicidas-2024",grupo:"Agua",subgrupo:"Calidad del agua",label:"Detección de plaguicidas en las aguas subterráneas (2024)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasub-plaguicidas-2024.geojson",popupTitulo:"tituloFijo",tituloFijo:"Detección de plaguicidas en las aguas subterráneas (2024)",campos:{cod_punto:"cod_punto",valoracion:"valoracion",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_punto:"Punto",valoracion:"Valoración",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:7,on:false},
+{id:"miteco-agua-iasup-fitobentos-2024",grupo:"Agua",subgrupo:"Calidad del agua",label:"Fitobentos en ríos (2024)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasup-fitobentos-2024.geojson",popupTitulo:"tituloFijo",tituloFijo:"Fitobentos en ríos (2024)",campos:{cod_estacion:"cod_estacion",valoracion:"valoracion",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_estacion:"Estación",valoracion:"Valoración",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:7,on:false},
+{id:"miteco-agua-iasup-grado-trofico-2024",grupo:"Agua",subgrupo:"Calidad del agua",label:"Grado trófico de las aguas lénticas superficiales (2024)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasup-grado-trofico-2024.geojson",popupTitulo:"tituloFijo",tituloFijo:"Grado trófico de las aguas lénticas superficiales (2024)",campos:{cod_estacion:"cod_estacion",valoracion:"valoracion",cod_parame:"cod_parame",promediode:"promediode",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_estacion:"Estación",valoracion:"Valoración",cod_parame:"Cod parame",promediode:"Promedio",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:7,on:false},
+{id:"miteco-agua-iasup-macroinvertebrados-2024",grupo:"Agua",subgrupo:"Calidad del agua",label:"Macroinvertebrados bentónicos en ríos (2024)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasup-macroinvertebrados-2024.geojson",popupTitulo:"tituloFijo",tituloFijo:"Macroinvertebrados bentónicos en ríos (2024)",campos:{cod_estacion:"cod_estacion",valoracion:"valoracion",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_estacion:"Estación",valoracion:"Valoración",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:7,on:false},
+{id:"miteco-agua-iasup-nitratos-2024",grupo:"Agua",subgrupo:"Calidad del agua",label:"Contenido de nitratos de origen agrario en las aguas superficiales (2024)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasup-nitratos-2024.geojson",popupTitulo:"tituloFijo",tituloFijo:"Contenido de nitratos de origen agrario en las aguas superficiales (2024)",campos:{cod_estacion:"cod_estacion",valoracion:"valoracion",cod_parame:"cod_parame",promediode:"promediode",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_estacion:"Estación",valoracion:"Valoración",cod_parame:"Cod parame",promediode:"Promedio",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:7,on:false},
+{id:"miteco-agua-iasup-plaguicidas-2024",grupo:"Agua",subgrupo:"Calidad del agua",label:"Detección de plaguicidas en las aguas superficiales (2024)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasup-plaguicidas-2024.geojson",popupTitulo:"tituloFijo",tituloFijo:"Detección de plaguicidas en las aguas superficiales (2024)",campos:{cod_estacion:"cod_estacion",valoracion:"valoracion",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_estacion:"Estación",valoracion:"Valoración",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:7,on:false}
 ];
 
 /* ---------------- banda de zoom: la regla que hace fino el visor ----------------
@@ -2628,7 +2742,7 @@ for (const c of CAPAS) {
 
 // Version de los datos: se sube al regenerar los geojson. Sin ella el navegador puede seguir
 // sirviendo de cache un fichero viejo y los cambios no aparecen por mucho que recargues.
-const VER_DATOS = "2026-12-12ux1";
+const VER_DATOS = "2026-12-12ux2";
 
 const grupos = {}, capas = {}, conteo = {}, elementos = {}, datos = {}, INDICE = [];
 let INFO_CAPA = null;   // la capa cuyo resumen está abierto en el panel derecho (no se suelta)
@@ -2646,16 +2760,11 @@ const panel = $("#capas");
 /* Con 17 grupos y 101 capas, una lista abierta son 120 líneas de scroll: en un móvil eso no se
    usa, se abandona. Cada grupo nace CERRADO (salvo los que traen capas encendidas) y se abre con
    el chevron; el nombre sigue abriendo la ficha del grupo, que es otra cosa. */
-Object.entries(grupos).forEach(([nombre, lista]) => {
+Object.entries(grupos).sort(([a],[b]) => a.localeCompare(b, "es")).forEach(([nombre, lista]) => {
   const d = document.createElement("div");
   d.className = "grupo";
   d.dataset.grupo = nombre;
-  const activas = lista.filter(c => c.on).length;
-  const hayActivas = CAPAS.some(c => c.on);
-  // Si hay capas encendidas, se abre su grupo; si no, el primero. Nunca todos cerrados: un panel
-  // en blanco parece roto.
-  const esPrimero = panel.querySelectorAll(".grupo").length === 0;
-  if (hayActivas ? !activas : !esPrimero) d.classList.add("cerrado");
+  d.classList.add("cerrado");
   d.innerHTML = '<div class="grupo-t"><button class="carpeta"><span class="chev">▾</span>' + esc(nombre) +
     '<span class="cuenta">' + lista.length + '</span></button><button class="info-grupo" aria-label="Información de ' + esc(nombre) + '">ⓘ</button></div>' + lista.map(c =>
     `<label class="fila" data-fila="${esc(c.id)}"><input type="checkbox" data-capa="${esc(c.id)}" ${c.on ? "checked" : ""}>` +
@@ -2979,6 +3088,53 @@ const RENOVABLES = ["Eólica terrestre", "Eólica marina", "Hidro embalse", "Hid
                     "Solar fotovoltaica", "Solar térmica", "Biomasa", "Geotérmica", "Marina",
                     "Otras renovables"];
 
+let fijos = [];
+try {
+  const ids = JSON.parse(localStorage.getItem("oi-indicadores"));
+  if (Array.isArray(ids)) fijos = ids.slice(0,4);
+} catch {}
+const preferencias = $("#preferencias");
+function editarIndicadores() {
+  const lista = $("#opciones-kpi");
+  lista.replaceChildren();
+  for (const x of KPI_POOL) {
+    const fila = document.createElement("label");
+    const check = document.createElement("input");
+    check.type = "checkbox";
+    check.value = x.id;
+    check.checked = fijos.includes(x.id);
+    fila.append(check, x.icono + " " + x.etiqueta);
+    lista.append(fila);
+  }
+  function limite() {
+    const n = lista.querySelectorAll(":checked").length;
+    lista.querySelectorAll("input").forEach(i => i.disabled = !i.checked && n >= 4);
+    $("#guardar-kpi").textContent = n ? "Fijar " + n + " de 4" : "Automático";
+  }
+  lista.onchange = limite;
+  limite();
+  $("#memoria").value = localStorage.getItem("oi-mb") || "";
+  preferencias.showModal();
+}
+function guardarIndicadores(ids) {
+  const memoria = $("#memoria").value;
+  if (memoria !== (localStorage.getItem("oi-mb") || "")) {
+    localStorage.setItem("oi-mb", memoria);
+    PRESUPUESTO = (Number(memoria) || (MOVIL ? 40 : 160)) * 1048576;
+    ajustarMemoria(0);
+    aplicarBandaZoom();
+    estado();
+  }
+  fijos = ids;
+  localStorage.setItem("oi-indicadores", JSON.stringify(ids));
+  KPI_VISIBLES = ids.length ? KPI_POOL.filter(x => ids.includes(x.id)) : reparteIndicadores(KPI_POOL,4);
+  pintarBarraKPIs();
+  preferencias.close();
+}
+$("#guardar-kpi").onclick = () => guardarIndicadores([...preferencias.querySelectorAll(":checked")].map(x => x.value));
+$("#auto-kpi").onclick = () => guardarIndicadores([]);
+$("#cerrar-kpi").onclick = () => preferencias.close();
+
 let KPI_POOL = [], KPI_VISIBLES = [], KPI_PAUSA = false;
 
 const numOK = n => typeof n === "number" && isFinite(n);
@@ -3208,15 +3364,22 @@ function nodoKPI(x, entrar) {
 
 function pintarBarraKPIs() {
   const barra = document.getElementById("kpis");
-  if (!barra || !KPI_VISIBLES.length) return;
+  if (!barra) return;
   barra.innerHTML = "";
   KPI_VISIBLES.forEach(x => barra.appendChild(nodoKPI(x, false)));
+  const editar = document.createElement("button");
+  editar.id = "config-kpi";
+  editar.title = "Elegir indicadores";
+  editar.setAttribute("aria-label", editar.title);
+  editar.textContent = "⚙";
+  editar.onclick = editarIndicadores;
+  barra.append(editar);
 }
 
 /* Rota UN chip por un dominio que no esté en pantalla. Si ya están los seis, cambia un chip
    por otro indicador (sin repetir el que se va). Nunca rompe la regla de un dominio por hueco. */
 function rotarKPI() {
-  if (KPI_PAUSA || document.hidden) return;
+  if (fijos.length || KPI_PAUSA || document.hidden) return;
   if (KPI_VISIBLES.length < 2 || KPI_POOL.length < 5) return;
   const barra = document.getElementById("kpis");
   if (!barra || document.getElementById("velo-salud").hidden === false) return;   // panel abierto
@@ -3261,7 +3424,7 @@ function pintarKPIs() {
         const libres = pool.filter(x => !siguientes.some(y => y.dominio === x.dominio));
         siguientes = siguientes.concat(reparteIndicadores(libres, 4 - siguientes.length));
       }
-      KPI_VISIBLES = siguientes.slice(0, 4);
+      KPI_VISIBLES = fijos.length ? pool.filter(x => fijos.includes(x.id)) : siguientes.slice(0, 4);
       pintarBarraKPIs();
     });
 }
@@ -5140,7 +5303,7 @@ const MOVIL = matchMedia("(max-width: 820px)").matches || (navigator.deviceMemor
 /* `?mb=40` fuerza el presupuesto: sirve para probar el comportamiento de un móvil desde el
    escritorio sin tener que vaciar el mapa a mano. */
 const MB_URL = parseFloat(new URLSearchParams(location.search).get("mb"));
-const PRESUPUESTO = (isFinite(MB_URL) && MB_URL > 0 ? MB_URL : (MOVIL ? 40 : 160)) * 1048576;
+let PRESUPUESTO = (isFinite(MB_URL) && MB_URL > 0 ? MB_URL : Number(localStorage.getItem("oi-mb")) || (MOVIL ? 40 : 160)) * 1048576;
 /* Cuántas capas de puntos se dibujan a la vez. Cada capa de puntos es un mapa de burbujas o de
    puntos encima del anterior: con veinte encendidas a zoom de país el mapa deja de leerse aunque
    vaya a 60 fps. Las que no entran en el turno siguen encendidas y cargadas, pero no se dibujan y
@@ -5759,6 +5922,18 @@ const ASA_HUD = document.getElementById("asa-hud");
 if (ASA_HUD && CAJON_HUD) {
   ASA_HUD.addEventListener("click", () => CAJON_HUD.classList.toggle("alto"));
 }
+$("#volver-mapa").onclick = () => plegarHud(false);
+$("#movil-nav").onclick = e => {
+  const opcion = e.target.closest("button")?.dataset.hoja;
+  if (!opcion) return;
+  if (opcion === "energia") return $("#btn-estado").click();
+  CAJON_HUD.classList.toggle("opciones", opcion === "opciones");
+  CAJON_HUD.classList.toggle("lugares", opcion === "lugares");
+  CAJON_HUD.classList.remove("alto");
+  plegarHud(true);
+  if (opcion === "lugares") cajaQ.focus();
+  if (opcion === "capas") abrirMesa(false);
+};
 const BTN_VOLVER_MENU = document.getElementById("btn-volver");
 if (BTN_VOLVER_MENU) BTN_VOLVER_MENU.addEventListener("click", () => {
   volverVista();
@@ -5874,6 +6049,7 @@ function estado() {
   $("#s-zoom").textContent = mapa.getZoom().toFixed(2).replace(/\.00$/, "");
   const activas = seleccionadas();
   pintarMesa(activas);
+  $("#volver-mapa").textContent = activas.length ? "Ver mapa · " + activas.length + " activas" : "Ver mapa";
   $("#s-capas").textContent = activas.length + "/" + CAPAS.length;
   /* sin capas, el boton de capas avisa con un punto: nada de cartel en mitad del mapa */
   document.getElementById("btn-hud")?.classList.toggle("sugerir", activas.length === 0);
@@ -6330,11 +6506,67 @@ function pintarSis() {
       h += "</div>";
     }
     $("#sis-barras").innerHTML = h;
-    $("#sis-nota").innerHTML = "<b>En vivo</b>: ESIOS·REE con clave (desde el 23-11-2026 da 403 sin ella), 5 min, " +
+    prepararEnergia();
+    $("#sis-nota").innerHTML = "Toca una tecnología subrayada para ver sus instalaciones. Desliza la previsión para consultar cada hora.<br><b>En vivo</b>: ESIOS·REE con clave (desde el 23-11-2026 da 403 sin ella), 5 min, " +
       "todas las series en el mismo minuto. " +
       "<b>Del día</b>: REE apidatos (agregado diario). " +
       "<b>Mix del día</b>: ENTSO-E A75, cuartos completados. " +
       "<b>Previsión</b>: ESIOS 460 y 541. Por planta requiere ENTSO-E.";
+  });
+}
+function prepararEnergia() {
+  const cont = $("#sis-barras"), filtro = $("#tec"), orden = $("#orden-energia");
+  const filas = [...cont.querySelectorAll(".barra")].filter(f => f.querySelector(".n"));
+  const bloques = [];
+  for (const f of filas) {
+    if (!f.previousElementSibling?.classList.contains("barra")) bloques.push([]);
+    bloques.at(-1).push(f);
+    const nombre = sinTildes(f.querySelector(".n").textContent);
+    const capa = nombre.includes("eolica") ? "eolicos" : nombre.includes("solar") ? "solares" :
+      nombre.includes("nuclear") ? "nuclear" : nombre.includes("hidraulica") ? "hidro" :
+      nombre.includes("ciclo combinado") ? "gasgen" : null;
+    if (!capa) continue;
+    f.dataset.mapa = capa;
+    f.tabIndex = 0;
+    f.setAttribute("role","button");
+    f.title = "Mostrar en el mapa · " + CAPAS.find(c => c.id === capa).label;
+    f.onclick = () => {
+      $("#cerrar-sis").click();
+      plegarHud(false);
+      ponerCapa(capa,true);
+    };
+    f.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); f.click(); } };
+  }
+  let alfabetico = false;
+  orden.textContent = "Ordenar A–Z";
+  orden.onclick = () => {
+    alfabetico = !alfabetico;
+    orden.textContent = alfabetico ? "Mayor generación" : "Ordenar A–Z";
+    for (const grupo of bloques) {
+      const ancla = grupo[0].parentNode;
+      const fin = [...ancla.children].filter(x => grupo.includes(x)).at(-1).nextSibling;
+      const lista = alfabetico ? [...grupo].sort((a,b) => a.textContent.localeCompare(b.textContent,"es")) : grupo;
+      for (const f of lista) ancla.insertBefore(f,fin);
+    }
+  };
+  filtro.oninput = () => filas.forEach(f => f.hidden = !sinTildes(f.querySelector(".n").textContent).includes(sinTildes(filtro.value)));
+  filtro.oninput();
+  cont.querySelectorAll(".spark").forEach(g => {
+    const puntos = [...g.children];
+    const deslizador = document.createElement("input");
+    deslizador.type = "range";
+    deslizador.min = 0;
+    deslizador.max = deslizador.value = puntos.length - 1;
+    deslizador.style.width = "100%";
+    deslizador.setAttribute("aria-label",g.parentElement.querySelector(".t").textContent);
+    deslizador.oninput = () => {
+      puntos.forEach((p,i) => p.classList.toggle("elegida",i === +deslizador.value));
+      const texto = puntos[deslizador.value].title;
+      g.parentElement.querySelector(".m").textContent = texto;
+      deslizador.setAttribute("aria-valuetext",texto);
+    };
+    puntos.forEach((p,i) => p.onclick = () => { deslizador.value = i; deslizador.oninput(); });
+    g.after(deslizador);
   });
 }
 $("#btn-estado").addEventListener("click", () => { pintarSis(); $("#velo2").classList.add("on"); });
@@ -6680,7 +6912,7 @@ setTimeout(estado, 200);
 <script src="transporte/vendor/pmtiles.js?v=2026-11-29a"></script>
 <script src="vendor/protomaps-leaflet.js?v=2026-11-29a"></script>
 <script src="ia.js?v=2026-12-12b"></script>
-<script src="transporte-mapa.js?v=2026-11-29a"></script>
+<script src="transporte-mapa.js?v=2026-12-12b"></script>
 <script>
 /* Fusión: familias de capas que describen la misma entidad. Se carga aparte para no bloquear el mapa. */
 window.FUSION = null;

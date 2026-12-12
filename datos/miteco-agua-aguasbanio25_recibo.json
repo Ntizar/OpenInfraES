@@ -1,0 +1,43 @@
+{
+ "capa": "miteco-agua-aguasbanio25",
+ "titulo": "Censo de zonas de aguas de baño 2025",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:AguasBanio25",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-12",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+ "features": 2304,
+ "bytes": 2575500,
+ "bbox": [
+  -17.9805,
+  27.6408,
+  4.303,
+  43.7699
+ ],
+ "simplificado": 0.0,
+ "coleccion": "agua:AguasBanio25",
+ "estado": "ok",
+ "popupTitulo": "namespace",
+ "campos": {
+  "namespace": "namespace",
+  "name_txt_int": "name_txt_int",
+  "name_text": "name_text",
+  "name_txt_lan": "name_txt_lan",
+  "legis_name": "legis_name",
+  "c_year": "c_year",
+  "local_id": "local_id",
+  "version_id": "version_id"
+ },
+ "etiquetas": {
+  "namespace": "Namespace",
+  "name_txt_int": "Name txt int",
+  "name_text": "Name text",
+  "name_txt_lan": "Name txt lan",
+  "legis_name": "Legis name",
+  "c_year": "C year",
+  "local_id": "Local id",
+  "version_id": "Version id"
+ }
+}

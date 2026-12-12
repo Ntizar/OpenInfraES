@@ -1,7 +1,7 @@
 # Revisión de fuentes
 
-Catálogo del 2026-12-12. Las 284 entradas incluyen alias.
-Hay 191 con enlace candidato al productor según organismo, dominio y ruta.
+Catálogo del 2026-12-12. Las 299 entradas incluyen alias.
+Hay 206 con enlace candidato al productor según organismo, dominio y ruta.
 La validación de dominio no certifica el contenido de cada descarga.
 Cada fila indica qué comprobar. Las fechas ausentes no se sustituyen por la descarga.
 
@@ -43,11 +43,18 @@ Cada fila indica qué comprobar. Las fechas ausentes no se sustituyen por la des
 | dpmt | MITECO | fecha del dato | [Consultar](<https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas%3Adominio_publico_maritimo_terrestre>) |
 | faros | IGN | fecha del dato | [Consultar](<https://serviciosgis.ign.es/servicios/rest/services/Signa/03_construcciones_otros/MapServer/11>) |
 | ferris-ign | IGN | fecha del dato | [Consultar](<https://serviciosgis.ign.es/servicios/rest/services/Signa/02_redes_transporte/MapServer/23>) |
+| inundacion-costera | MITECO | fecha del dato | [Consultar](<https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:zim_laminas_q100>) |
+| inundacion-costera-t500 | MITECO | fecha del dato | [Consultar](<https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:zim_laminas_q500>) |
+| inundacion-t10 | MITECO | fecha del dato | [Consultar](<https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:Zi_laminas_q10>) |
+| inundacion-t100 | MITECO | fecha del dato | [Consultar](<https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:Zi_laminas_q100>) |
+| inundacion-t50 | MITECO | fecha del dato | [Consultar](<https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:Zi_laminas_q50>) |
+| inundacion-t500 | MITECO | fecha del dato | [Consultar](<https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:Zi_laminas_q500>) |
 | masas-subterraneas | MITECO | fecha del dato | [Consultar](<https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua%3Aestado_masas_aguasub_2027_global>) |
 | miteco-aemet-estaciones-auto | MITECO | fecha del dato | [Consultar](<https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/aemet:estaciones_auto>) |
 | miteco-aemet-estaciones-pluv | MITECO | fecha del dato | [Consultar](<https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/aemet:estaciones_pluv>) |
 | miteco-agua-afloramientos | MITECO | fecha del dato | [Consultar](<https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:afloramientos>) |
 | miteco-agua-aguasbanio24 | MITECO | fecha del dato | [Consultar](<https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:AguasBanio24>) |
+| miteco-agua-aguasbanio25 | MITECO | fecha del dato | [Consultar](<https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:AguasBanio25>) |
 | miteco-agua-aprov-hidro-central | MITECO | fecha del dato | [Consultar](<https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:aprov_hidro_central>) |
 | miteco-agua-aprov-hidro-restitucion | MITECO | fecha del dato | [Consultar](<https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:aprov_hidro_restitucion>) |
 | miteco-agua-aprov-hidro-toma | MITECO | fecha del dato | [Consultar](<https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:aprov_hidro_toma>) |
@@ -64,11 +71,15 @@ Cada fila indica qué comprobar. Las fechas ausentes no se sustituyen por la des
 | miteco-agua-horizontes-masas-aguasub-2027 | MITECO | fecha del dato | [Consultar](<https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:horizontes_masas_aguasub_2027>) |
 | miteco-agua-iasub-intrusion-salina-2020 | MITECO | fecha del dato | [Consultar](<https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasub_intrusion_salina_2020>) |
 | miteco-agua-iasub-intrusion-salina-2022 | MITECO | fecha del dato | [Consultar](<https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasub_intrusion_salina_2022>) |
+| miteco-agua-iasub-intrusion-salina-2024 | MITECO | fecha del dato | [Consultar](<https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasub_intrusion_salina_2024>) |
+| miteco-agua-iasub-nitratos-2024 | MITECO | fecha del dato | [Consultar](<https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasub_nitratos_2024>) |
 | miteco-agua-iasub-plaguicidas-2020 | MITECO | fecha del dato | [Consultar](<https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasub_plaguicidas_2020>) |
 | miteco-agua-iasub-plaguicidas-2021 | MITECO | fecha del dato | [Consultar](<https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasub_plaguicidas_2021>) |
 | miteco-agua-iasub-plaguicidas-2022 | MITECO | fecha del dato | [Consultar](<https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasub_plaguicidas_2022>) |
+| miteco-agua-iasub-plaguicidas-2024 | MITECO | fecha del dato | [Consultar](<https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasub_plaguicidas_2024>) |
 | miteco-agua-iasup-amonio-2024 | MITECO | fecha del dato | [Consultar](<https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_amonio_2024>) |
 | miteco-agua-iasup-fitobentos-2022 | MITECO | fecha del dato | [Consultar](<https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_fitobentos_2022>) |
+| miteco-agua-iasup-fitobentos-2024 | MITECO | fecha del dato | [Consultar](<https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_fitobentos_2024>) |
 | miteco-agua-iasup-fosfatos-2024 | MITECO | fecha del dato | [Consultar](<https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_fosfatos_2024>) |
 | miteco-agua-iasup-fosforo-total-2020 | MITECO | fecha del dato | [Consultar](<https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_fosforo_total_2020>) |
 | miteco-agua-iasup-fosforo-total-2021 | MITECO | fecha del dato | [Consultar](<https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_fosforo_total_2021>) |
@@ -77,9 +88,13 @@ Cada fila indica qué comprobar. Las fechas ausentes no se sustituyen por la des
 | miteco-agua-iasup-grado-trofico-2020 | MITECO | fecha del dato | [Consultar](<https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_grado_trofico_2020>) |
 | miteco-agua-iasup-grado-trofico-2021 | MITECO | fecha del dato | [Consultar](<https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_grado_trofico_2021>) |
 | miteco-agua-iasup-grado-trofico-2022 | MITECO | fecha del dato | [Consultar](<https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_grado_trofico_2022>) |
+| miteco-agua-iasup-grado-trofico-2024 | MITECO | fecha del dato | [Consultar](<https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_grado_trofico_2024>) |
 | miteco-agua-iasup-macroinvertebrados-2022 | MITECO | fecha del dato | [Consultar](<https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_macroinvertebrados_2022>) |
 | miteco-agua-iasup-macroinvertebrados-2023 | MITECO | fecha del dato | [Consultar](<https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_macroinvertebrados_2023>) |
+| miteco-agua-iasup-macroinvertebrados-2024 | MITECO | fecha del dato | [Consultar](<https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_macroinvertebrados_2024>) |
+| miteco-agua-iasup-nitratos-2024 | MITECO | fecha del dato | [Consultar](<https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_nitratos_2024>) |
 | miteco-agua-iasup-plaguicidas-2022 | MITECO | fecha del dato | [Consultar](<https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_plaguicidas_2022>) |
+| miteco-agua-iasup-plaguicidas-2024 | MITECO | fecha del dato | [Consultar](<https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_plaguicidas_2024>) |
 | miteco-agua-manantiales | MITECO | fecha del dato | [Consultar](<https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:manantiales>) |
 | miteco-agua-masas-aguaspf-2015-a | MITECO | fecha del dato | [Consultar](<https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:masas_aguaspf_2015_a>) |
 | miteco-agua-masas-aguaspf-a | MITECO | fecha del dato | [Consultar](<https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:masas_aguaspf_a>) |

@@ -894,6 +894,7 @@ def main():
             if os.path.exists(ruta_fich):
                 v["bytes"] = os.path.getsize(ruta_fich)
 
+    fuentes.update(leer("inundacion_wms.json", {}))
     ruta_auto = os.path.join(DATOS, "fichas_auto.json")
     if os.path.exists(ruta_auto):
         auto = json.load(open(ruta_auto, encoding="utf-8"))
