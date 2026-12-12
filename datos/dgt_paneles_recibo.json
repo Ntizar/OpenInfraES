@@ -4,25 +4,25 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 642,
+ "features": 658,
  "paneles_localizados": 2543,
- "descargado": "2026-12-12T18:20:36",
+ "descargado": "2026-12-12T19:15:42",
  "mensajes_top": [
   {
    "texto": "CON NIEBLA MODERE VELOCIDAD",
-   "paneles": 87
+   "paneles": 108
   },
   {
    "texto": "@H @F",
-   "paneles": 83
+   "paneles": 87
   },
   {
    "texto": "VELOCIDAD CONTROLADA POR RADAR",
-   "paneles": 79
+   "paneles": 80
   },
   {
    "texto": "CONTROL MOVIL DE VELOCIDAD · CONTROL MOBIL DE VELOCIDADE",
-   "paneles": 21
+   "paneles": 20
   },
   {
    "texto": "CONTROL DE VELOCIDAD POR RADAR · CONTROL DE VELOCIDADE POR RADAR",
@@ -33,11 +33,11 @@
    "paneles": 11
   },
   {
-   "texto": "VELOCIDAD CONTROLADA POR RADAR · VELOCITAT CONTROLADA PER RADAR",
-   "paneles": 10
+   "texto": "PRECAUCION BANCOS DE NIEBLA",
+   "paneles": 11
   },
   {
-   "texto": "PRECAUCION BANCOS DE NIEBLA",
+   "texto": "VELOCIDAD CONTROLADA POR RADAR · VELOCITAT CONTROLADA PER RADAR",
    "paneles": 10
   },
   {
@@ -49,8 +49,8 @@
    "paneles": 6
   }
  ],
- "sha256": "0a8a3e4dcf926f02e5e72e185c04cf5451fa1fb9d8815053cac0bcd2b75a8207",
- "bytes": 138246,
+ "sha256": "3adc70b3794988602a5abe320d01f110d3fe18fe08428a98e7f11cd79dea360a",
+ "bytes": 141475,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-12T18:20:50+00:00"
+ "sellado": "2026-12-12T19:15:53+00:00"
 }
