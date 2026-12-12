@@ -1,90 +1,90 @@
 {
- "fecha": "2026-12-10",
+ "fecha": "2026-12-11",
  "fuente": "REE apidatos (público, sin clave)",
  "formato": "JSON:API — los valores van en included[]",
  "series": {
   "generacion": [
    {
     "titulo": "Hidráulica",
-    "valor": 68802.3,
+    "valor": 64089,
     "tipo": "Renovable",
     "color": "#0090d1"
    },
    {
     "titulo": "Nuclear",
-    "valor": 145990.8,
+    "valor": 145974.7,
     "tipo": "No-Renovable",
     "color": "#464394"
    },
    {
     "titulo": "Motor combustión interna",
-    "valor": 6136.3,
+    "valor": 5816.1,
     "tipo": "No-Renovable",
     "color": "#8DA69F"
    },
    {
     "titulo": "Turbina de gas",
-    "valor": 1483.7,
+    "valor": 1499.5,
     "tipo": "No-Renovable",
     "color": "#BA0F16"
    },
    {
     "titulo": "Turbina de vapor",
-    "valor": 9813.4,
+    "valor": 11448.2,
     "tipo": "No-Renovable",
     "color": "#AF8E00"
    },
    {
     "titulo": "Ciclo combinado",
-    "valor": 256511.3,
+    "valor": 191894.9,
     "tipo": "No-Renovable",
     "color": "#ffcc66"
    },
    {
     "titulo": "Eólica",
-    "valor": 181336.7,
+    "valor": 255663.7,
     "tipo": "Renovable",
     "color": "#6fb114"
    },
    {
     "titulo": "Solar fotovoltaica",
-    "valor": 147154.4,
+    "valor": 132096.9,
     "tipo": "Renovable",
     "color": "#e48500"
    },
    {
     "titulo": "Solar térmica",
-    "valor": 6015.1,
+    "valor": 4998.6,
     "tipo": "Renovable",
     "color": "#ff0000"
    },
    {
     "titulo": "Biocombustibles",
-    "valor": 11175.2,
+    "valor": 13034.2,
     "tipo": "Renovable",
     "color": "#9a5cbc"
    },
    {
     "titulo": "Cogeneración",
-    "valor": 47445.6,
+    "valor": 46719.9,
     "tipo": "No-Renovable",
     "color": "#cfa2ca"
    },
    {
     "titulo": "Residuos no renovables",
-    "valor": 3702.3,
+    "valor": 3778.1,
     "tipo": "No-Renovable",
     "color": "#666666"
    },
    {
     "titulo": "Residuos renovables",
-    "valor": 2664.9,
+    "valor": 2652.4,
     "tipo": "Renovable",
     "color": "#a0a0a0"
    },
    {
     "titulo": "Generación total",
-    "valor": 888231.9,
+    "valor": 880403.4,
     "tipo": "total",
     "color": "#2b2e34"
    }
@@ -92,7 +92,7 @@
   "demanda": [
    {
     "titulo": "Demanda",
-    "valor": 810455.6,
+    "valor": 787047.2,
     "tipo": null,
     "color": "#ffea00"
    }
@@ -100,8 +100,8 @@
   "balance": []
  },
  "urls": {
-  "generacion": "https://apidatos.ree.es/es/datos/generacion/estructura-generacion?start_date=2026-12-10T00:00&end_date=2026-12-10T23:59&time_trunc=day",
-  "demanda": "https://apidatos.ree.es/es/datos/demanda/evolucion?start_date=2026-12-10T00:00&end_date=2026-12-10T23:59&time_trunc=day",
-  "balance": "https://apidatos.ree.es/es/datos/balance/balance-electrico?start_date=2026-12-10T00:00&end_date=2026-12-10T23:59&time_trunc=day"
+  "generacion": "https://apidatos.ree.es/es/datos/generacion/estructura-generacion?start_date=2026-12-11T00:00&end_date=2026-12-11T23:59&time_trunc=day",
+  "demanda": "https://apidatos.ree.es/es/datos/demanda/evolucion?start_date=2026-12-11T00:00&end_date=2026-12-11T23:59&time_trunc=day",
+  "balance": "https://apidatos.ree.es/es/datos/balance/balance-electrico?start_date=2026-12-11T00:00&end_date=2026-12-11T23:59&time_trunc=day"
  }
 }
