@@ -1114,9 +1114,10 @@ def _red_completa(cid, descargar=True, limite_mb=None):
         return _META_RED[cid]
     d = os.path.join(_COMPLETO, cid)
     if not os.path.isdir(d):
+        d = os.path.join(_COMPLETO_CACHE, cid)
+    if not os.path.isdir(d):
         d = _baja_red(cid, limite_mb) if descargar else None
         if not d:
-            _META_RED[cid] = None
             return None
     try:
         serv = json.load(open(os.path.join(d, "servicio.json"), encoding="utf-8"))
@@ -1181,6 +1182,33 @@ def _activos_hoy(serv, fecha=None, cid=None):
     return act
 
 
+def _filas_emt(f, sid):
+    """EMT 896. Una fila por parada, trip_id al inicio. Lee por bloques de viajes.
+    Conserva el final de cada bloque para obtener el destino aunque el viaje
+    aparezca en varios bloques. La lectura normal decide por stop_sequence.
+    """
+    objetivo = b"," + sid.encode() + b","
+    decimal = b"," + sid.encode() + b".0,"
+    patron = re.compile(rb"(?m)^([^,\r\n]+),[^\n]*\n(?:\1,[^\n]*\n)*")
+    while True:
+        parte = f.read(1024 * 1024)
+        if not parte:
+            break
+        if not parte.endswith(b"\n"):
+            parte += f.readline()
+        if not parte.endswith(b"\n"):
+            parte += b"\n"
+        for viaje in patron.finditer(parte):
+            inicio, fin = viaje.span()
+            # En la EMT las filas están ordenadas por secuencia dentro del viaje.
+            # Cuando contiene la parada, leer todas sus filas con el lector habitual.
+            if parte.find(objetivo, inicio, fin) >= 0 or parte.find(decimal, inicio, fin) >= 0:
+                yield from parte[inicio:fin].decode("utf-8", "replace").splitlines()
+            else:
+                ultimo = parte.rfind(b"\n", inicio, fin - 1) + 1
+                yield parte[max(inicio, ultimo):fin].decode("utf-8", "replace")
+
+
 def salidas_parada(cid, sid, n=6, descargar=True):
     """Próximas salidas reales de una parada: hora, línea y destino.
 
@@ -1210,12 +1238,13 @@ def salidas_parada(cid, sid, n=6, descargar=True):
     trips = red["serv"].get("trips") or {}
     ahora = _ahora_min()
 
+    _SALIDAS_MOTIVO.pop(clave, None)
     # Una sola pasada: se recoge el terminal de cada viaje (última parada) y las apariciones de
     # esta parada. Dos pasadas sobre un stop_times de 100 MB eran 8 s por la primera consulta.
     pasan, terminal = {}, {}
     _T0_PASADA = time.time()
-    with gzip.open(st, "rt", encoding="utf-8", errors="replace") as f:
-        cab = f.readline().rstrip("\n").split(",")
+    with gzip.open(st, "rb") as f:
+        cab = f.readline().decode("utf-8-sig").strip().split(",")
         try:
             i_trip, i_dep, i_arr = cab.index("trip_id"), cab.index("departure_time"), cab.index("arrival_time")
             i_stop, i_seq = cab.index("stop_id"), cab.index("stop_sequence")
@@ -1226,7 +1255,9 @@ def salidas_parada(cid, sid, n=6, descargar=True):
         # pasada en Python se iba a 83 s. Fuera de un presupuesto así no hay dato: hay espera.
         # A los 4 s se corta, se devuelve lo encontrado y se dice en el motivo.
         tope_s, n_linea, cortado = 4.0, 0, False
-        for linea in f:
+        emt = cid == "896" and (i_trip, i_stop, i_seq) == (0, 3, 4)
+        filas = _filas_emt(f, sid) if emt else (l.decode("utf-8", "replace") for l in f)
+        for linea in filas:
             n_linea += 1
             if n_linea % 200000 == 0 and time.time() - _T0_PASADA > tope_s:
                 cortado = True
