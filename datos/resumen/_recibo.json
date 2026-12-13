@@ -1,14 +1,19 @@
 {
  "paso": 0.05,
- "generado": "2026-12-13T08:42:13Z",
+ "generado": "2026-12-13T09:42:14Z",
  "capas": {
+  "madrid-cuadricula": {
+   "total": 3255,
+   "celdas": 30,
+   "bytes": 546
+  },
   "gtfsrt": {
    "total": 334,
-   "celdas": 177,
-   "bytes": 2660
+   "celdas": 183,
+   "bytes": 2750
   },
   "calidad-aire-vivo": {
-   "total": 532,
+   "total": 531,
    "celdas": 409,
    "bytes": 6156
   },
