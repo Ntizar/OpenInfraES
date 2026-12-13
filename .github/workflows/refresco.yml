@@ -157,7 +157,7 @@ jobs:
         run: python scripts/validar.py
 
       - name: Comprobar contratos antes de publicar los datos
-        run: python -m unittest scripts.test_contratos scripts.test_canal
+        run: python -m unittest scripts.test_contratos scripts.test_canal scripts.test_capas_atlas
 
       - name: Publicar el paquete validado en datos-vivos
         run: |

@@ -31,3 +31,22 @@ La Comunidad de Madrid aporta farmacias, centros, afiliaciones y transacciones. 
 3. Obtener las veinte celdas con más expedientes compatibles con `es.madrid.trafico` y `{"limite":20}`.
 
 Para reconstruir la instantánea desde la raíz de un clon completo, instalar shapely 2, pyproj y openpyxl y ejecutar `python scripts/descarga_atlas_madrid.py` en una copia de trabajo. Requiere curl. Los servicios de origen pueden cambiar. El proceso descarga los originales en un directorio temporal, sin publicar microdatos. Verificar los resultados con `python scripts/test_atlas_madrid.py` y revisar los cambios de cobertura y fechas antes de actualizar la publicación.
+
+## Capas del grupo Madrid en el visor general
+
+El [visor general](https://openinfraes-ntizar-ntizar.apps.nan.builders/) y el MCP leen las mismas ocho colecciones. Los colores representan recuentos en cada territorio. La extensión de un municipio y el volumen de tráfico influyen en esas cifras. Para comparar riesgo se necesitarían medidas de exposición.
+
+| Id | Unidad espacial | Campo para sumar | Fuente |
+|---|---|---|---|
+| `madrid-dgt` | Municipio | `siniestros_con_victimas` | DGT, 2024 |
+| `madrid-distritos` | Distrito | `siniestros` | Policía Municipal, 2025 |
+| `madrid-barrios` | Barrio | `siniestros` | Policía Municipal, 2025 |
+| `madrid-cuadricula` | Centro de celda de 250 m | `siniestros` | Policía Municipal, 2025 |
+| `madrid-vivienda` | Municipio | `compraventas` | Comunidad de Madrid, 2025 |
+| `madrid-afiliacion` | Municipio | `afiliados` | Comunidad de Madrid, diciembre de 2025 |
+| `madrid-dea` | Municipio | `desfibriladores` | Comunidad de Madrid, registros extrahospitalarios |
+| `madrid-educacion` | Municipio | `centros` | Comunidad de Madrid, centros en alta con coordenadas |
+
+En `es.capa.agregado`, utiliza por ejemplo `{"id":"madrid-barrios","operacion":"suma","campo":"siniestros","filtros":{"distrito":"Tetuán"}}`. La operación `cuenta` devuelve el número de barrios seleccionados. Las capas de barrios y cuadrícula representan los mismos 20.574 expedientes. Cada punto representa el centro de una celda ocupada y su ficha da el total. La escala de distrito incluye 1.114 expedientes adicionales sin asignación fiable a barrio.
+
+Los límites se han simplificado para el visor. La asignación espacial se hace antes de simplificar. El script `python scripts/capas_atlas.py` regenera los GeoJSON, sus recibos y el bloque de capas en el visor a partir del Atlas. Después se deben regenerar los ámbitos, el catálogo y el diccionario con el flujo habitual.

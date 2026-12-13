@@ -43,6 +43,7 @@ ORGANISMO = {
     "Copernicus EMS · EFFIS": "Copernicus EMS", "Copernicus EMS": "Copernicus EMS",
     "Puertos del Estado": "Puertos del Estado",
     "Gobierno de Navarra · IDENA": "IDENA",
+    "Comunidad de Madrid": "Comunidad de Madrid",
     "Ayuntamiento de Madrid · sigma.madrid.es": "Ayuntamiento de Madrid",
     "EFFIS · Copernicus Emergency Management Service": "Copernicus EMS",
     "Ministerio de Transportes (ArcGIS REST)": "MITMA",
@@ -102,6 +103,7 @@ LICENCIA = {
     "Puertos del Estado": ("si", "CC BY 4.0 · Puertos del Estado",
                            "https://www.idee.es/csw-codsi-idee/srv/api/records/spa_puertos_estado"),
     "IDENA": ("si", "CC BY 4.0 · Gobierno de Navarra", "https://idena.navarra.es/"),
+    "Comunidad de Madrid": ("si", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/legalcode.es"),
     "Ayuntamiento de Madrid": ("si", "Reutilización Ley 37/2007 · Ayto. de Madrid",
                                "https://sigma.madrid.es/"),
     "Adif": ("si", "CC BY 4.0 según ficha de datos.gob.es",
@@ -243,7 +245,7 @@ JERARQUIA = {
     "Copernicus EMS": 1,
     "MITMA": 2, "EMODnet": 2, "IGME · QAFI": 1, "IGME": 1, "OpenStreetMap": 3, "Open-Meteo": 2,
     "Puertos del Estado": 1,
-    "IDENA": 1, "Ayuntamiento de Madrid": 1, "ANU RE100": 1,
+    "Comunidad de Madrid": 1, "IDENA": 1, "Ayuntamiento de Madrid": 1, "ANU RE100": 1,
 }
 ETIQUETA_JERARQUIA = {1: "organismo productor", 2: "organismo agregador", 3: "fuente comunitaria"}
 

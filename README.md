@@ -4,7 +4,7 @@
 
 **Visor:** <https://openinfraes-ntizar-ntizar.apps.nan.builders> · **Copia estática:** <https://ntizar.github.io/OpenInfraES/>
 
-**273 capas en 22 grupos temáticos** · 728.352 objetos · 1.435 campos distintos · 28 organismos · sin clave de API
+**281 capas en 23 grupos temáticos** · 732.668 objetos · 1.457 campos distintos · 29 organismos · sin clave de API
 
 OpenInfraES permite explorar infraestructuras de España, cruzar capas y consultar los datos desde un asistente. El visor muestra los objetos sobre el mapa. El servidor MCP permite contarlos, filtrarlos y recuperar su procedencia.
 
@@ -17,6 +17,10 @@ OpenInfraES permite explorar infraestructuras de España, cruzar capas y consult
 > Hecho con ❤️ por David Antizar · datos © los organismos citados y los colaboradores de OpenStreetMap (ODbL)
 
 ---
+
+## Madrid en el mapa
+
+El grupo **Madrid** reúne [ocho capas con sus fuentes y campos de consulta](docs/ATLAS-MADRID.md#capas-del-grupo-madrid-en-el-visor-general). Incluye siniestros con víctimas por municipio, expedientes de la Policía Municipal por distrito, barrio y celda de 250 m, compraventas de vivienda, afiliación, desfibriladores y centros educativos. Para contar siniestros en el MCP, suma el campo indicado en la ficha. Contar los polígonos devuelve el número de territorios.
 
 ## En imágenes
 
@@ -179,14 +183,15 @@ Consulta las [colecciones del MITECO y su estado de incorporación](docs/DATOS-C
 | **Medio ambiente** | 23 | 24.514 |
 | **Generación** | 9 | 9.952 |
 | **Demografía** | 8 | 54.290 |
+| **Madrid** | 8 | 4.302 |
 | **Ciudad** | 8 | 56.752 |
 | **Servicios** | 7 | 51.618 |
 | **Almacenamiento** | 6 | 4.721 |
 | **Gas** | 6 | 843 |
 | **DGT · Tráfico** | 6 | 15.685 |
 | **Economía** | 5 | 11.003 |
-| **Tiempo real** | 5 | 12.760 |
-| **Riesgo** | 5 | 10.254 |
+| **Tiempo real** | 5 | 12.773 |
+| **Riesgo** | 5 | 10.255 |
 | **Red eléctrica** | 4 | 5.593 |
 | **Clima** | 4 | 3.318 |
 | **Vivienda** | 2 | 8.130 |
@@ -195,7 +200,7 @@ Consulta las [colecciones del MITECO y su estado de incorporación](docs/DATOS-C
 | **Relieve** | 2 | 19.739 |
 | **Riesgo de inundación** | 2 | 3.115 |
 | **Patrimonio** | 1 | 20.116 |
-| **Total** | **273** | **728.352** |
+| **Total** | **281** | **732.668** |
 <!-- INDICE:FIN -->
 
 **Transporte** — paradas de autobús del NAP, metro y cercanías, red de Adif y AVE, puertos y
@@ -351,14 +356,14 @@ El monitor está programado dos veces por hora. Una versión inesperada, una cif
 
 | | |
 |---|---|
-| Capas en el visor | **273** |
-| Grupos temáticos | **22** |
-| Objetos | **728.352** |
-| Campos distintos documentados | **1.435** |
-| Entradas en el catálogo | **299** |
-| Organismos citados | **28** |
+| Capas en el visor | **281** |
+| Grupos temáticos | **23** |
+| Objetos | **732.668** |
+| Campos distintos documentados | **1.457** |
+| Entradas en el catálogo | **307** |
+| Organismos citados | **29** |
 | Capas servidas por WMS (imagen) | 10 |
-| Tamaño de `datos/` | 643 MB |
+| Tamaño de `datos/` | 644 MB |
 
 El refresco horario intenta actualizar las series de energía, tráfico, meteorología y horarios. Cada fuente tiene su propia frecuencia y puede fallar. La resolución de cinco minutos de una serie no implica que la copia publicada tenga cinco minutos de antigüedad. Para REE y ENTSO-E, el MCP advierte cuando la edad supera 90 minutos. El boletín de Meteoalarm y los polígonos de AEMET se comprueban por separado.
 
@@ -379,7 +384,9 @@ El refresco horario intenta actualizar las series de energía, tráfico, meteoro
 
 ## Publicar y desplegar
 
-NaN Cloud construye el contenedor desde `main` y puede devolver HTTP 503 durante un despliegue. El refresco horario incorpora las frecuencias del CRTM en el mismo commit y conserva el fichero anterior si solo cambia la hora de generación. Otros publicadores todavía escriben en `main`. El monitor detecta las interrupciones que coinciden con sus comprobaciones. La [copia estática](https://ntizar.github.io/OpenInfraES/) permite consultar ficheros, sin chat ni MCP.
+El [refresco de GitHub Actions](https://github.com/Ntizar/OpenInfraES/actions/workflows/refresco.yml) publica 46 ficheros en [datos-vivos](https://github.com/Ntizar/OpenInfraES/tree/datos-vivos). NaN Cloud comprueba si hay una revisión nueva cada dos minutos y la activa sin reiniciar el servidor. Si una descarga falla, mantiene la última copia aceptada. Comprueba la revisión en `publicacion` dentro de [salud](https://openinfraes-ntizar-ntizar.apps.nan.builders/api/salud).
+
+Los cambios de código y el publicador externo de la VM siguen escribiendo en `main`. Esos despliegues pueden devolver HTTP 503. La [copia estática](https://ntizar.github.io/OpenInfraES/) sirve los ficheros de la rama de código y puede ir por detrás del canal en vivo.
 
 [Configuración del despliegue](docs/despliegue-nan-cloud.md) · [Flujo de refresco](.github/workflows/refresco.yml)
 

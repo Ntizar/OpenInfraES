@@ -1,0 +1,20 @@
+{
+ "capa": "madrid-educacion",
+ "titulo": "Centros educativos por municipio",
+ "fuente": "Comunidad de Madrid",
+ "editor": "Comunidad de Madrid",
+ "producto": "Centros educativos por municipio",
+ "url": "https://datos.comunidad.madrid/dataset/centros_educativos",
+ "licencia": "CC BY 4.0",
+ "crs": "EPSG:4326",
+ "features": 179,
+ "descargado": "2026-12-13",
+ "fecha_dato": "2026-12-13",
+ "metodo": "Centros en alta con coordenadas. Recuento de centros, sin información sobre plazas. Elaboración OpenInfraES a partir del Atlas de Madrid.",
+ "ambito": "municipio",
+ "limites": "datos/municipios/28.geojson",
+ "sha256": "78fdb560f3c18b73cf0eab668047701fe31bfe4fa3f54c617a4a3901d3292e22",
+ "bytes": 99185,
+ "huella_de": "madrid-educacion.geojson",
+ "sellado": "2026-12-13T09:05:56+00:00"
+}

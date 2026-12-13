@@ -1,0 +1,20 @@
+{
+ "capa": "madrid-afiliacion",
+ "titulo": "Afiliación a la Seguridad Social · dic 2025",
+ "fuente": "Comunidad de Madrid",
+ "editor": "Comunidad de Madrid",
+ "producto": "Afiliación a la Seguridad Social · dic 2025",
+ "url": "https://datos.comunidad.madrid/dataset/afiliados_seg_social_ultimo_dia_mes_municipio",
+ "licencia": "CC BY 4.0",
+ "crs": "EPSG:4326",
+ "features": 179,
+ "descargado": "2026-12-13",
+ "fecha_dato": "2025",
+ "metodo": "Último día de diciembre de 2025. Afiliados por municipio. Elaboración OpenInfraES a partir del Atlas de Madrid.",
+ "ambito": "municipio",
+ "limites": "datos/municipios/28.geojson",
+ "sha256": "3dd1f5c9bf0128664e51f4ec634531576b7ea2784f50fc3e894cf242f219e22e",
+ "bytes": 100895,
+ "huella_de": "madrid-afiliacion.geojson",
+ "sellado": "2026-12-13T09:05:56+00:00"
+}

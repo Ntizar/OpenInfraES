@@ -208,6 +208,11 @@ def main():
                         ccaas.add(CCAA.get(p[0], "?"))
                 else:
                     fuera += 1
+        # En polígonos fronterizos el centroide más próximo puede ser de otra región.
+        # Cuando toda la colección declara Madrid, manda la división administrativa.
+        if (c["id"].startswith("madrid-") and feats and
+                all(f.get("properties", {}).get("provincia") == "Madrid" for f in feats)):
+            provs, ccaas = {"28"}, {CCAA["28"]}
         if not provs:
             salida[c["id"]] = {"ambito": "nacional", "etiqueta": "España",
                                "motivo": "sin geometría útil para clasificar",

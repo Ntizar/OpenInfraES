@@ -2,7 +2,7 @@
 
 <!-- GENERADO por scripts/indice_datos.py — no editar a mano. -->
 
-**273 capas de datos · 728.352 objetos · 22 grupos · 10 capas WMS · actualizado el 2026-12-13.**
+**281 capas de datos · 732.668 objetos · 23 grupos · 10 capas WMS · actualizado el 2026-12-13.**
 
 Cada fila dice **qué información aporta la capa** (título y campos con los que se consulta), cuántos objetos tiene, **quién publica el dato**, con qué licencia, de cuándo es el dato y la URL exacta de la fuente. Las capas WMS y los intermedios del pipeline van en secciones aparte: no son capas de datos.
 
@@ -16,14 +16,15 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 | [Medio ambiente](#medio-ambiente) | 23 | 24.514 |
 | [Generación](#generación) | 9 | 9.952 |
 | [Demografía](#demografía) | 8 | 54.290 |
+| [Madrid](#madrid) | 8 | 4.302 |
 | [Ciudad](#ciudad) | 8 | 56.752 |
 | [Servicios](#servicios) | 7 | 51.618 |
 | [Almacenamiento](#almacenamiento) | 6 | 4.721 |
 | [Gas](#gas) | 6 | 843 |
 | [DGT · Tráfico](#dgt-tráfico) | 6 | 15.685 |
 | [Economía](#economía) | 5 | 11.003 |
-| [Tiempo real](#tiempo-real) | 5 | 12.760 |
-| [Riesgo](#riesgo) | 5 | 10.254 |
+| [Tiempo real](#tiempo-real) | 5 | 12.773 |
+| [Riesgo](#riesgo) | 5 | 10.255 |
 | [Red eléctrica](#red-eléctrica) | 4 | 5.593 |
 | [Clima](#clima) | 4 | 3.318 |
 | [Vivienda](#vivienda) | 2 | 8.130 |
@@ -32,7 +33,7 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 | [Relieve](#relieve) | 2 | 19.739 |
 | [Riesgo de inundación](#riesgo-de-inundación) | 2 | 3.115 |
 | [Patrimonio](#patrimonio) | 1 | 20.116 |
-| **Total** | **273** | **728.352** |
+| **Total** | **281** | **732.668** |
 
 ## Agua
 
@@ -270,6 +271,19 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 | `ine-provincias` | **Población por provincia.** Nombre, Superficie, Población, Tramo de población, Tramo de densidad. | 52 | INE (padrón y EPA) + Eurostat (geometrías NUTS 2021) | datos abiertos INE · Eurostat CC BY 4.0 | 2026-12-13 | 2026-12-13 | [https://www.ine.es/jaxiT3/Tabla.htm?t=2852](https://www.ine.es/jaxiT3/Tabla.htm?t=2852) | padrón del INE cruzado por nombre con polígonos NUTS de Eurostat |
 | `ine-paro` | **Tasa de paro (EPA).** Nombre, Superficie, Población, Tramo de población, Tramo de densidad, Tramo de paro. | 19 | INE (padrón y EPA) + Eurostat (geometrías NUTS 2021) | datos abiertos INE · Eurostat CC BY 4.0 | 2026-12-13 | 2026-12-13 | [https://www.ine.es/jaxiT3/Tabla.htm?t=14506](https://www.ine.es/jaxiT3/Tabla.htm?t=14506) | EPA del INE (tabla 14506) cruzada por nombre con NUTS 2021 |
 
+## Madrid
+
+| Capa | Aporta | Objetos | Editor | Licencia | Fecha dato | Descargado | URL | Método |
+|---|---|---:|---|---|---|---|---|---|
+| `madrid-afiliacion` | **Afiliación a la Seguridad Social · dic 2025.** Provincia, Nombre, Superficie, Comunidad autónoma, Tramo. | 179 | Comunidad de Madrid | CC BY 4.0 | 2025 | 2026-12-13 | [https://datos.comunidad.madrid/dataset/afiliados_seg_social_u…](https://datos.comunidad.madrid/dataset/afiliados_seg_social_ultimo_dia_mes_municipio) | Último día de diciembre de 2025. Afiliados por municipio. Elaboración OpenInfraES a partir del Atlas de Madrid. |
+| `madrid-educacion` | **Centros educativos por municipio.** Provincia, Nombre, Superficie, Comunidad autónoma, Tramo. | 179 | Comunidad de Madrid | CC BY 4.0 | 2026-12-13 | 2026-12-13 | [https://datos.comunidad.madrid/dataset/centros_educativos](https://datos.comunidad.madrid/dataset/centros_educativos) | Centros en alta con coordenadas. Recuento de centros, sin información sobre plazas. Elaboración OpenInfraES a partir del Atlas de Madrid. |
+| `madrid-vivienda` | **Compraventas de vivienda · 2025.** Provincia, Nombre, Superficie, Comunidad autónoma, Tramo. | 179 | Comunidad de Madrid | CC BY 4.0 | 2025 | 2026-12-13 | [https://datos.comunidad.madrid/dataset/transacciones_vivienda…](https://datos.comunidad.madrid/dataset/transacciones_vivienda_nueva_usada_municipio) | Suma de los cuatro trimestres, por municipio. Elaboración OpenInfraES a partir del Atlas de Madrid. |
+| `madrid-dea` | **Desfibriladores externos por municipio.** Provincia, Nombre, Superficie, Comunidad autónoma, Tramo. | 179 | Comunidad de Madrid | CC BY 4.0 | 2026-12-13 | 2026-12-13 | [https://datos.comunidad.madrid/dataset/desfibriladores_extern…](https://datos.comunidad.madrid/dataset/desfibriladores_externos_fuera_ambito_sanitario) | Registros geolocalizados fuera del ámbito sanitario. No indica disponibilidad horaria. Elaboración OpenInfraES a partir del Atlas de Madrid. |
+| `madrid-dgt` | **Siniestros con víctimas · municipios 2024.** Provincia, Nombre, Superficie, Comunidad autónoma, Tramo. | 179 | DGT | Reutilización con atribución | 2024 | 2026-12-13 | [https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/…](https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/dgt-en-cifras/informacion_municipal/Datos-municipales-siniestralidad/DatosMunicipalesSiniestralidad_2024.xlsx) | DGT 2024. Las ausencias se conservan como nulos. Elaboración OpenInfraES a partir del Atlas de Madrid. |
+| `madrid-cuadricula` | **Siniestros en celdas de 250 m · 2025.** Provincia, Nombre, Comunidad autónoma, Tramo. | 3.255 | Ayuntamiento de Madrid | Reutilización con atribución | 2025 | 2026-12-13 | [https://datos.madrid.es/dataset/300228-0-accidentes-trafico-d…](https://datos.madrid.es/dataset/300228-0-accidentes-trafico-detalle/downloads) | Centro de celda UTM de 250 m con siniestros asignables a barrio. Posición aproximada. Elaboración OpenInfraES a partir del Atlas de Madrid. |
+| `madrid-barrios` | **Siniestros por barrio · 2025.** Provincia, Nombre, Superficie, Comunidad autónoma, Tramo. | 131 | Ayuntamiento de Madrid | Reutilización con atribución | 2025 | 2026-12-13 | [https://datos.madrid.es/dataset/300228-0-accidentes-trafico-d…](https://datos.madrid.es/dataset/300228-0-accidentes-trafico-detalle/downloads) | Solo expedientes con posición compatible con el distrito. Las categorías pueden solaparse. Elaboración OpenInfraES a partir del Atlas de Madrid. |
+| `madrid-distritos` | **Siniestros por distrito · 2025.** Provincia, Nombre, Superficie, Comunidad autónoma, Tramo. | 21 | Ayuntamiento de Madrid | Reutilización con atribución | 2025 | 2026-12-13 | [https://datos.madrid.es/dataset/300228-0-accidentes-trafico-d…](https://datos.madrid.es/dataset/300228-0-accidentes-trafico-detalle/downloads) | Policía Municipal. Distrito del expediente. Las categorías pueden solaparse. Elaboración OpenInfraES a partir del Atlas de Madrid. |
+
 ## Ciudad
 
 | Capa | Aporta | Objetos | Editor | Licencia | Fecha dato | Descargado | URL | Método |
@@ -342,11 +356,11 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 
 | Capa | Aporta | Objetos | Editor | Licencia | Fecha dato | Descargado | URL | Método |
 |---|---|---:|---|---|---|---|---|---|
-| `calidad-aire-vivo` | **Calidad del aire · ICA última hora.** Estación, Tipo de estación (tráfico, industrial o fondo), Categoría de calidad del aire. | 532 | MITECO · Índice Nacional de Calidad del Aire | Reutilización libre con atribución (© MITECO) | 2026-12-13T06:00:00 | 2026-12-13 | [https://ica.miteco.es/datos/ica-ultima-hora.csv](https://ica.miteco.es/datos/ica-ultima-hora.csv) | CSV nacional de la última hora; índice ≥10 se divide entre 10 y se marca parcial |
+| `calidad-aire-vivo` | **Calidad del aire · ICA última hora.** Estación, Tipo de estación (tráfico, industrial o fondo), Categoría de calidad del aire. | 532 | MITECO · Índice Nacional de Calidad del Aire | Reutilización libre con atribución (© MITECO) | 2026-12-13T07:00:00 | 2026-12-13 | [https://ica.miteco.es/datos/ica-ultima-hora.csv](https://ica.miteco.es/datos/ica-ultima-hora.csv) | CSV nacional de la última hora; índice ≥10 se divide entre 10 y se marca parcial |
 | `carburantes` | **Carburantes.** Provincia, Tipo de venta. | 11.466 | Secretaría de Estado de Energía | Reutilización con atribución (Ley 37/2007) | 02/12/2026 7:20:30 | 2026-12-13 | [https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburan…](https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/) | GET al JSON de estaciones terrestres; coma decimal |
 | `estaciones-cercanias` | **Estaciones de Cercanías.** Nombre. | 405 | Ministerio de Transportes (NAP) | Ley 37/2007 · reutilización | 2026-12-13 | 2026-12-13 | [https://nap.transportes.gob.es](https://nap.transportes.gob.es) | GTFS de Renfe Cercanías, tabla stops.txt |
-| `incendios-activos` | **Focos de calor activos (NASA FIRMS).** Potencia radiativa del fuego · píxel más intenso, Potencia radiativa del fuego · suma del foco, Zona. | 36 | NASA LANCE / EOSDIS | Datos abiertos NASA (FIRMS/LANCE) · atribución «NASA FIRMS» | 2026-12-13T07:42:12Z | 2026-12-13 | [https://firms.modaps.eosdis.nasa.gov/data/active_fire/](https://firms.modaps.eosdis.nasa.gov/data/active_fire/) | CSV por región de 24 h (MODIS C6.1 y VIIRS NOAA-20), sin clave; píxeles agrupados a 3 km |
-| `gtfsrt` | **Vehículos en vivo (GTFS-RT).** Velocidad. | 321 | GTFS-Realtime | condiciones del editor | 2026-12-13T07:42:00 | 2026-12-13T07:42:13 | [https://gtfsrt.renfe.com/vehicle_positions.pb](https://gtfsrt.renfe.com/vehicle_positions.pb) | protobuf GTFS-RT, refresco continuo |
+| `incendios-activos` | **Focos de calor activos (NASA FIRMS).** Potencia radiativa del fuego · píxel más intenso, Potencia radiativa del fuego · suma del foco, Zona. | 36 | NASA LANCE / EOSDIS | Datos abiertos NASA (FIRMS/LANCE) · atribución «NASA FIRMS» | 2026-12-13T08:42:11Z | 2026-12-13 | [https://firms.modaps.eosdis.nasa.gov/data/active_fire/](https://firms.modaps.eosdis.nasa.gov/data/active_fire/) | CSV por región de 24 h (MODIS C6.1 y VIIRS NOAA-20), sin clave; píxeles agrupados a 3 km |
+| `gtfsrt` | **Vehículos en vivo (GTFS-RT).** Velocidad. | 334 | GTFS-Realtime | condiciones del editor | 2026-12-13T08:42:02 | 2026-12-13T08:42:12 | [https://gtfsrt.renfe.com/vehicle_positions.pb](https://gtfsrt.renfe.com/vehicle_positions.pb) | protobuf GTFS-RT, refresco continuo |
 
 ## Riesgo
 
@@ -356,7 +370,7 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 | `aemet-zonas` | **Avisos AEMET (zonas).** Provincia, Zona, Nivel de alerta, Nivel de aviso, Estado. | 17 | AEMET · Meteoalerta | © AEMET, citar como autora | 20261213 | 2026-12-13T08:22:35 | [https://www.aemet.es/es/eltiempo/prediccion/avisos](https://www.aemet.es/es/eltiempo/prediccion/avisos) | tar.gz de GeoJSON de la pagina de avisos (sin clave) |
 | `fallas-qafi` | **Fallas activas del Cuaternario (QAFI v4).** Nombre. | 201 | IGME-CSIC · Quaternary Active Faults Database of Iberia (QAFI v4) | CC BY-SA 4.0 · compartir igual (atribuir a IGME-CSIC / QAFI) | 2026-11-25T21:52:28Z | 2026-11-25T21:52:28Z | [https://mapas.igme.es/gis/rest/services/BasesDatos/IGME_QAFI_…](https://mapas.igme.es/gis/rest/services/BasesDatos/IGME_QAFI_v4/MapServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson) | GeoJSON directo del MapServer (f=geojson). Sin WFS en el IGME: el WFSServer devuelve 400. Códigos numéricos traducidos con QAFI_v4_Guide.pdf |
 | `incendios-effis` | **Incendios forestales · superficie quemada (EFFIS).** Provincia, Superficie. | 9.952 | European Commission JRC · WFS mapserver EFFIS (capa MODIS burned area) | Copernicus: reutilización libre con atribución (© Unión Europea, Copernicus EMS · EFFIS) | 2026-11-25T21:08:59Z | 2026-11-25T21:08:59Z | [https://maps.effis.emergency.copernicus.eu/effis?service=WFS&…](https://maps.effis.emergency.copernicus.eu/effis?service=WFS&version=1.1.0&request=GetFeature&typeName=ms:modis.ba.poly&bbox=-18.5,27.5,4.6,44.0) | WFS 1.1.0 GML paginado por startIndex (el servidor no admite GeoJSON) → anillo exterior, redondeo a 4 decimales, decimado a 250 vértices |
-| `sismos` | **Sismos.** Tipo de magnitud sísmica, Profundidad. | 83 | seismicportal.eu | abierta con atribución | 2026-12-06 | 2026-12-13 | [https://www.seismicportal.eu/fdsnws/event/1/query](https://www.seismicportal.eu/fdsnws/event/1/query) | FDSN query con bbox de Espana |
+| `sismos` | **Sismos.** Tipo de magnitud sísmica, Profundidad. | 84 | seismicportal.eu | abierta con atribución | 2026-12-06 | 2026-12-13 | [https://www.seismicportal.eu/fdsnws/event/1/query](https://www.seismicportal.eu/fdsnws/event/1/query) | FDSN query con bbox de Espana |
 
 ## Red eléctrica
 
@@ -373,8 +387,8 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 |---|---|---:|---|---|---|---|---|---|
 | `miteco-aemet-estaciones-auto` | **Estaciones Automáticas (AEMET).** | 852 | MITECO · GeoServidor OGC API | Reutilización Ley 37/2007 con atribución | — | 2026-12-03 | [https://gis.miteco.gob.es/geoserver/ogc/features/v1/collectio…](https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/aemet:estaciones_auto) | OGC API Features (GeoJSON), paginado con startIndex |
 | `miteco-aemet-estaciones-pluv` | **Estaciones Pluviométricas (AEMET).** | 2.362 | MITECO · GeoServidor OGC API | Reutilización Ley 37/2007 con atribución | — | 2026-12-03 | [https://gis.miteco.gob.es/geoserver/ogc/features/v1/collectio…](https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/aemet:estaciones_pluv) | OGC API Features (GeoJSON), paginado con startIndex |
-| `clima-temperatura` | **Temperatura ahora (provincia).** Nombre, Temperatura (°C), Estado del cielo, Tramo, Tramo de viento. | 52 | Open-Meteo (modelos ICON del DWD y GFS de la NOAA) | CC BY 4.0 | 2026-12-13T09:15 | 2026-12-13T08:22:49Z | [https://open-meteo.com/](https://open-meteo.com/) | modelo ICON/GFS por provincia sobre el shape de nuts3_es.geojson (consulta en el centroide, pintado en el poligono), paso 15 min |
-| `clima-viento` | **Viento ahora (campo interpolado).** Tramo. | 52 | Open-Meteo (modelos ICON del DWD y GFS de la NOAA) | CC BY 4.0 | 2026-12-13T09:15 | 2026-12-13T08:22:49Z | [https://open-meteo.com/](https://open-meteo.com/) | interpolacion IDW vectorial sobre rejilla propia, barbas de 2 vertices; rejilla aparte para Canarias |
+| `clima-temperatura` | **Temperatura ahora (provincia).** Nombre, Temperatura (°C), Estado del cielo, Tramo, Tramo de viento. | 52 | Open-Meteo (modelos ICON del DWD y GFS de la NOAA) | CC BY 4.0 | 2026-12-13T09:30 | 2026-12-13T08:42:13Z | [https://open-meteo.com/](https://open-meteo.com/) | modelo ICON/GFS por provincia sobre el shape de nuts3_es.geojson (consulta en el centroide, pintado en el poligono), paso 15 min |
+| `clima-viento` | **Viento ahora (campo interpolado).** Tramo. | 52 | Open-Meteo (modelos ICON del DWD y GFS de la NOAA) | CC BY 4.0 | 2026-12-13T09:30 | 2026-12-13T08:42:13Z | [https://open-meteo.com/](https://open-meteo.com/) | interpolacion IDW vectorial sobre rejilla propia, barbas de 2 vertices; rejilla aparte para Canarias |
 
 ## Vivienda
 

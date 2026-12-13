@@ -66,3 +66,19 @@ Alternativa sin panel: dejar la clave en `/data/nan.key` (volumen persistente, p
 
 **La clave nunca va al repo ni al navegador.** El frontend llama a `/api/chat`; es el servidor el
 que habla con el modelo.
+
+## Actualización en caliente desde la versión 1.7
+
+El flujo `.github/workflows/refresco.yml` usa el código de `main`, recupera la publicación anterior y procesa las fuentes. El paso final genera un único `vivo.zip` en la rama [datos-vivos](https://github.com/Ntizar/OpenInfraES/tree/datos-vivos). El árbol de cada commit contiene exclusivamente ese paquete. El envío es por avance rápido y se rechaza si otro escritor ha cambiado la rama. El flujo no publica el directorio de trabajo ni las claves.
+
+El servidor comprueba la rama cada dos minutos mediante una petición condicional. Valida la lista cerrada de 46 rutas, la suma SHA-256 de cada fichero, el tamaño, el formato y las estructuras básicas. La integridad depende de los permisos de escritura del repositorio y del transporte HTTPS. La descarga puede tardar en aparecer por la caché de GitHub.
+
+La copia aceptada se conserva en `/data/publicaciones/vivo.zip`. Cada petición mantiene la misma revisión durante toda su vida. Un paquete corrupto o más antiguo no sustituye al anterior. En arranque se intenta recuperar la última copia y se utiliza la imagen si falta. Se puede desactivar el canal con `OPENINFRA_VIVOS=0` al arrancar. Para recuperar un dato anterior, corrige el capturador y vuelve a publicar un paquete con nueva fecha desde Actions.
+
+### Comprobación
+
+En [salud](https://openinfraes-ntizar-ntizar.apps.nan.builders/api/salud), revisa `publicacion.origen`, `revision`, `fecha`, `comprobado` y `error`. Las fechas del canal son segundos UTC desde la época Unix. La cabecera `X-OpenInfraES-Datos` de los ficheros del visor indica la revisión activa. La fecha de cada fuente se consulta por separado. El monitor comprueba el canal y las respuestas del MCP. La prueba `python -m unittest scripts.test_canal` simula un cambio de revisión durante una lectura y la recuperación tras un fallo.
+
+### Alcance y publicadores externos
+
+El cambio cubre el flujo de GitHub Actions y la aplicación en NaN Cloud. GitHub Pages continúa sirviendo la instantánea de la rama de código. Los índices precargados del planificador pueden conservar horarios hasta la siguiente inicialización. El proceso externo `openinfra-vivo` sigue enviando cambios a `main`. Sus ficheros exclusivos, como las posiciones GTFS-RT y los sismos, siguen dependiendo de esa vía. Para retirar esos despliegues se necesita cambiar el publicador en la VM o el disparador en NaN Cloud. No se debe desactivar esa tarea hasta tener verificada una fuente alternativa para sus ficheros.
