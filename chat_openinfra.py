@@ -3013,12 +3013,12 @@ def accion_consumo(texto):
     claves = []
     if re.search(r"\bagua\b", t):
         claves.append(("agua", "Agua del Canal", "m³", "m³"))
-    if re.search(r"electric|energi|luz", t):
+    if re.search(r"electric|energ|luz", t):
         claves.append(("luz", "Electricidad", "kWh", "MWh"))
     if not claves or re.search(r"\b(provincia|comunidad|domestico|residencial|hogares|20\d\d)\b", t):
         return None
     lugar = re.sub(r"\b(?:cuant[oa]|cual|es|el|la|de|del|en|se|y|consum\w*|factur\w*|agua|"
-                   r"energi\w*|electric\w*|luz|por|habitante|per|capita|anual|total|poblacion)\b", " ", t)
+                   r"energ\w*|electric\w*|luz|por|habitante|per|capita|anual|total|poblacion)\b", " ", t)
     lugar = " ".join(lugar.split()).removeprefix("ciudad ").removesuffix(" ciudad")
     d = _carga("consumos_locales.json")
     if not d or not lugar:
@@ -3028,10 +3028,12 @@ def accion_consumo(texto):
         return None
     cod, m = matches[0]
     lineas = [f"{m[0]} · municipio INE {cod} · {m[2]} habitantes ({m[3]}, INE)."]
+    if "luz" in [x[0] for x in claves] and "energ" in t:
+        lineas.append("Solo consta la serie eléctrica, que excluye otros combustibles.")
     for k, label, unidad, total in claves:
         v = d["consumos"].get(cod, {}).get(k)
         if not v:
-            lineas.append(f"{label} sin dato municipal integrado.")
+            lineas.append(("Agua" if k == "agua" else label) + " sin dato municipal integrado.")
             continue
         pc = str(v[1]).replace(".", ",")
         lineas.append(f"{label} ({v[0]}) · {pc} {unidad}/hab. · {v[2]:.12g} {total} facturados en el año "
@@ -3456,7 +3458,7 @@ def intencion_local(frase, lat=None, lon=None):
         if r:
             return r
 
-    r = accion_informe(f)
+    r = accion_consumo(f) or accion_informe(f)
     if r:
         return r
 
@@ -3529,7 +3531,7 @@ def intencion_local(frase, lat=None, lon=None):
     # «cuántas farmacias hay en Santander»: es un indicador del perfil municipal, no una capa que
     # contar. Va antes de contar porque `accion_contar` no devuelve None cuando no encuentra capa:
     # contesta «no tengo ninguna capa de…» y se queda con la pregunta.
-    r = accion_consumo(f) or accion_indicador(f)
+    r = accion_indicador(f)
     if r:
         return r
 
