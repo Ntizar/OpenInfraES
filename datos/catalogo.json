@@ -508,7 +508,7 @@
   "navarra-eolicos",
   "carburantes"
  ],
- "generado": "2026-12-13T04:21:22",
+ "generado": "2026-12-13T05:18:26",
  "esquema": 1,
  "nota": "Contrato machine-readable del catálogo. La licencia va en tres estados: «pendiente» NO se expone en un MCP público hasta evaluarla.",
  "total": 299,
@@ -525,7 +525,7 @@
    "3": 21
   },
   "descargables_ligeros": 174,
-  "kb_total": 444321.3
+  "kb_total": 444359.7
  },
  "avisos": {
   "pendiente": [
@@ -638,7 +638,7 @@
    "bytes": 132288,
    "kb": 129.2,
    "fecha_dato": "20261213",
-   "fecha_descarga": "2026-12-13T04:21:08",
+   "fecha_descarga": "2026-12-13T05:18:05",
    "edad_dias": 0,
    "caducado": false
   },
@@ -976,9 +976,9 @@
    "ultima_verificacion": "2026-12-13",
    "crs": "EPSG:4326",
    "features": 532,
-   "bytes": 168109,
+   "bytes": 168098,
    "kb": 164.2,
-   "fecha_dato": "2026-12-13T02:00:00",
+   "fecha_dato": "2026-12-13T03:00:00",
    "fecha_descarga": "2026-12-13",
    "edad_dias": 0,
    "caducado": true
@@ -1691,8 +1691,8 @@
    "features": 52,
    "bytes": null,
    "kb": null,
-   "fecha_dato": "2026-12-13T05:15",
-   "fecha_descarga": "2026-12-13T04:21:18Z",
+   "fecha_dato": "2026-12-13T06:15",
+   "fecha_descarga": "2026-12-13T05:18:23Z",
    "edad_dias": -1,
    "caducado": false
   },
@@ -1720,10 +1720,10 @@
    "ultima_verificacion": "2026-12-13",
    "crs": "EPSG:4326",
    "features": 52,
-   "bytes": 48872,
+   "bytes": 48866,
    "kb": 47.7,
-   "fecha_dato": "2026-12-13T05:15",
-   "fecha_descarga": "2026-12-13T04:21:18Z",
+   "fecha_dato": "2026-12-13T06:15",
+   "fecha_descarga": "2026-12-13T05:18:23Z",
    "edad_dias": -1,
    "caducado": false
   },
@@ -1751,10 +1751,10 @@
    "ultima_verificacion": "2026-12-13",
    "crs": "EPSG:4326",
    "features": 52,
-   "bytes": 48872,
+   "bytes": 48866,
    "kb": 47.7,
-   "fecha_dato": "2026-12-13T05:15",
-   "fecha_descarga": "2026-12-13T04:21:18Z",
+   "fecha_dato": "2026-12-13T06:15",
+   "fecha_descarga": "2026-12-13T05:18:23Z",
    "edad_dias": -1,
    "caducado": false
   },
@@ -1782,10 +1782,10 @@
    "ultima_verificacion": "2026-12-13",
    "crs": "EPSG:4326",
    "features": 52,
-   "bytes": 53928,
-   "kb": 52.7,
-   "fecha_dato": "2026-12-13T05:15",
-   "fecha_descarga": "2026-12-13T04:21:18Z",
+   "bytes": 53913,
+   "kb": 52.6,
+   "fecha_dato": "2026-12-13T06:15",
+   "fecha_descarga": "2026-12-13T05:18:23Z",
    "edad_dias": -1,
    "caducado": false
   },
@@ -2029,9 +2029,9 @@
    "ttl_segundos": 300,
    "ultima_verificacion": "2026-12-13",
    "crs": "EPSG:4326",
-   "features": 582,
-   "bytes": 258079,
-   "kb": 252.0,
+   "features": 589,
+   "bytes": 261301,
+   "kb": 255.2,
    "fecha_dato": null,
    "fecha_descarga": "2026-12-13",
    "edad_dias": null,
@@ -2060,9 +2060,9 @@
    "ttl_segundos": 2592000,
    "ultima_verificacion": "2026-12-13",
    "crs": "EPSG:4326",
-   "features": 629,
-   "bytes": 134674,
-   "kb": 131.5,
+   "features": 658,
+   "bytes": 140749,
+   "kb": 137.5,
    "fecha_dato": null,
    "fecha_descarga": "2026-12-13",
    "edad_dias": 0,
@@ -2282,7 +2282,7 @@
    "kb": 35.9,
    "fecha_dato": "2026-12-07T04:45:16Z",
    "fecha_descarga": "2026-12-13",
-   "edad_dias": 5,
+   "edad_dias": 6,
    "caducado": false
   },
   "estaciones-cercanias": {
@@ -2742,11 +2742,11 @@
    "ttl_segundos": 120,
    "ultima_verificacion": "2026-12-13",
    "crs": "EPSG:4326",
-   "features": 38,
-   "bytes": 10949,
-   "kb": 10.7,
-   "fecha_dato": "2026-12-13T03:42:06",
-   "fecha_descarga": "2026-12-13T03:42:13",
+   "features": 143,
+   "bytes": 40947,
+   "kb": 40.0,
+   "fecha_dato": "2026-12-13T04:41:59",
+   "fecha_descarga": "2026-12-13T04:42:12",
    "edad_dias": 0,
    "caducado": true
   },
@@ -2962,7 +2962,7 @@
    "features": 54,
    "bytes": 15321,
    "kb": 15.0,
-   "fecha_dato": "2026-12-13T03:42:12Z",
+   "fecha_dato": "2026-12-13T04:42:11Z",
    "fecha_descarga": "2026-12-13",
    "edad_dias": 0,
    "caducado": false
@@ -3615,7 +3615,7 @@
    "kb": 380.4,
    "fecha_dato": "2026-12-07T04:43:00Z",
    "fecha_descarga": "2026-12-07T04:43:00Z",
-   "edad_dias": 5,
+   "edad_dias": 6,
    "caducado": false
   },
   "masas-subterraneas": {
@@ -8358,7 +8358,7 @@
    "kb": 45404.9,
    "fecha_dato": "2026-12-07T04:45:16Z",
    "fecha_descarga": "2026-12-13",
-   "edad_dias": 5,
+   "edad_dias": 6,
    "caducado": false
   },
   "paro-registrado": {
