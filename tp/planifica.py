@@ -545,6 +545,9 @@ class Planificador:
                     # Descartar solo si el arco de meridiano ya supera el radio.
                     if abs(lat - la) * 111000 > radio:
                         continue
+                    # En la península e islas, un grado de longitud supera 65 km.
+                    if abs(lat) <= 50 and abs(lon - lo) * 65000 > radio and abs(lon - lo) <= 1:
+                        continue
                     d = hav(lat, lon, la, lo)
                     if d <= radio:
                         out.append((d, nodo, nom, la, lo))

@@ -3,6 +3,8 @@ name: Validar datos
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -22,6 +24,8 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+      - name: Contratos MCP sin conexión
+        run: python -m unittest scripts.test_contratos
       - name: Validar cuadres de datos
         # OJO: sin `run: |` YAML pliega las dos líneas en UNA y validar.py acaba siendo un
         # argumento de cifras.py (rc=0, verde, y el gate de recibos sin correr nunca).

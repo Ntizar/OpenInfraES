@@ -119,6 +119,47 @@ _mcp_peticiones: dict = {}
 _mcp_cerradura = threading.Lock()
 
 
+from concurrent.futures import ThreadPoolExecutor, TimeoutError as TiempoAgotado
+
+# Dos trabajos como máximo por motor, incluida la cola. Las peticiones repetidas
+# comparten el cálculo y pueden recogerlo una vez terminado.
+_motores = {k: ThreadPoolExecutor(max_workers=1) for k in ("es.transporte.ruta", "es.viaje.barato")}
+_trabajos = {}
+_cierre_trabajos = threading.Lock()
+
+
+def atender_viaje(nombre, args, funcion, espera=8):
+    clave = (nombre, json.dumps(args, sort_keys=True, ensure_ascii=False))
+    with _cierre_trabajos:
+        for k, (f, inicio) in list(_trabajos.items()):
+            if f.done() and time.monotonic() - inicio > 120:
+                del _trabajos[k]
+        if clave not in _trabajos:
+            if sum(k[0] == nombre and not v[0].done() for k, v in _trabajos.items()) >= 2:
+                return mcp_mod().error(nombre, "Motor ocupado. Reintenta en unos segundos.")
+            if len(_trabajos) >= 64:
+                viejo = next(k for k, v in _trabajos.items() if v[0].done())
+                del _trabajos[viejo]
+            _trabajos[clave] = (_motores[nombre].submit(funcion, args), time.monotonic())
+        futuro, _ = _trabajos[clave]
+    recoger = True
+    try:
+        return futuro.result(timeout=espera)
+    except TiempoAgotado:
+        if futuro.done():
+            return futuro.result()
+        recoger = False
+        msg = "Cálculo en curso. Repite la misma consulta en unos segundos para recoger el resultado."
+        return {"content": [{"type": "text", "text": msg}], "isError": False,
+                "structuredData": {"estado": "pendiente", "reintentar_en_s": 5},
+                "meta": {"toolName": nombre, "aviso": [msg]}}
+    finally:
+        if recoger and futuro.done():
+            with _cierre_trabajos:
+                if _trabajos.get(clave, (None,))[0] is futuro:
+                    del _trabajos[clave]
+
+
 def mcp_mod():
     """Carga perezosa del servidor MCP. Si falla, /mcp contesta 503 y el resto del sitio sigue."""
     if _MCP["mod"] is not None or _MCP["fallo"]:
@@ -128,6 +169,7 @@ def mcp_mod():
         if ruta not in sys.path:
             sys.path.insert(0, ruta)
         import mcp_openinfra  # noqa: E402
+        mcp_openinfra.ATENDER = atender_viaje
         _MCP["mod"] = mcp_openinfra
     except Exception as e:  # noqa: BLE001
         _MCP["fallo"] = f"{type(e).__name__}: {e}"
@@ -162,6 +204,7 @@ def cerebro():
         # La clave del contenedor puede estar solo en /data/nan.key: se comparte con el cerebro
         # para no tener dos lecturas distintas de la misma clave.
         chat_web.CLAVE = clave_nan() or chat_web.CLAVE
+        chat_web.mcp.ATENDER = atender_viaje
         _CEREBRO["mod"] = chat_web
     except Exception:
         _CEREBRO["fallo"] = True
@@ -235,6 +278,8 @@ def pensar(pregunta: str, historial: list, lat: float | None = None,
         r = {"verbo": "responder", "texto": texto, "confianza": "alta" if fiable else "baja", "via": "llm",
              "acciones": d.get("acciones") or [], "traza": (d.get("traza") or [])[:6],
              "fuentes": d.get("fuentes") or [], "avisos": d.get("avisos") or [], "uso": d.get("uso") or {}}
+        if not fiable:
+            return r
         _CACHE.pop(clave, None)
         if len(_CACHE) >= _CACHE_MAX:
             _CACHE.pop(next(iter(_CACHE)))

@@ -55,7 +55,7 @@ else:
     from prioridad import enlace_productor, prioridad
 from pathlib import Path
 
-VERSION = "1.5.1"
+VERSION = "1.6.0"
 SERVIDOR = "mcp-openinfra"
 PROTOCOLOS = {"2024-11-05", "2025-03-26", "2025-06-18"}
 
@@ -380,6 +380,9 @@ def centroide(geom) -> tuple | None:
 def responder(tool: str, texto: str, datos: dict, fuentes: list[str],
               citados: list[str] | None = None, t0: float | None = None,
               extra: dict | None = None, vivos: list[dict] | None = None) -> dict:
+    for v in vivos or []:
+        if v.get("flujo") in ("mix-generacion", "demanda-generacion-emisiones") and (v.get("edad_min") or 0) > 90:
+            v.update(caducado=True, aviso=f"CADUCADO · {v['flujo']} tiene {v['edad_min']} minutos (límite 90 min)")
     avisos = avisos_de(fuentes) + [v["aviso"] for v in vivos or [] if v.get("aviso")]
     procedencias = [frescura(f) for f in fuentes if f] + list(vivos or [])
     if not procedencias:
@@ -566,19 +569,34 @@ def t_datos_salud(args: dict) -> dict:
     return responder("es.datos.salud", texto, datos, [], caducadas[:10], t0)
 
 
+def _edad_actual(d, campo):
+    # La edad almacenada se midió en la descarga, no al recibir la pregunta.
+    try:
+        sello = datetime.fromisoformat(d[campo])
+        if not sello.tzinfo:
+            sello = sello.replace(tzinfo=timezone.utc)
+        minutos = max(0, int((datetime.now(timezone.utc) - sello).total_seconds() // 60))
+        return dict(d, edad_min=minutos + int(d["edad_min"]))
+    except (ValueError, KeyError, TypeError):
+        return d
+
+
 def t_energia_estado(args: dict) -> dict:
     t0 = time.time()
-    ree = cargar_json("ree_vivo.json")
+    ree = _edad_actual(cargar_json("ree_vivo.json"), "actualizado")
     e = ree["estado"]
     fuentes = []
     vivos = [frescura_viva("demanda-generacion-emisiones", "REE · ESIOS",
                            ree.get("edad_min"), ree.get("resolucion"), ree.get("actualizado"))]
     mix = None
     if (DATOS / "entsoe_mix.json").exists():
-        mix = cargar_json("entsoe_mix.json")
-        vivos.append(frescura_viva("mix-generacion", "ENTSO-E Transparency · A75",
-                                   mix.get("edad_min"), mix.get("resolucion"),
-                                   f"{mix.get('fecha')} {mix.get('hora_ultimo')}"))
+        mix = _edad_actual(cargar_json("entsoe_mix.json"), "descargado")
+        if mix.get("hora_ultimo") and mix.get("cuartos_cubiertos"):
+            vivos.append(frescura_viva("mix-generacion", "ENTSO-E Transparency · A75",
+                                       mix.get("edad_min"), mix.get("resolucion"),
+                                       f"{mix.get('fecha')} {mix.get('hora_ultimo')}"))
+        else:
+            mix = None
     renovables = {"eolica", "solar_fv", "solar_ter", "hidro"}
     gen_esios = sum(v for k, v in e.items() if k in renovables) + e.get("ciclo", 0)
     datos = {
@@ -634,8 +652,12 @@ def t_energia_estado(args: dict) -> dict:
 
 def t_energia_mix(args: dict) -> dict:
     t0 = time.time()
-    mix = cargar_json("entsoe_mix.json")
+    mix = _edad_actual(cargar_json("entsoe_mix.json"), "descargado")
     tec = (args.get("tecnologia") or "").lower()
+    if not mix.get("hora_ultimo") or not mix.get("cuartos_cubiertos"):
+        return responder("es.energia.mix_tecnologia", "ENTSO-E aún no ha publicado cuartos para esta jornada.",
+                         {"estado": "sin_publicar", "cuartos_cubiertos": 0, "tecnologias": []}, [],
+                         vivos=[frescura_viva("mix-generacion", "ENTSO-E Transparency · A75")], t0=t0)
     techs = mix["tecnologias"]
     if tec:
         techs = [t for t in techs if tec in t["codigo"].lower() or tec in t["nombre"].lower()]
@@ -1002,6 +1024,15 @@ def t_plantas_buscar(args: dict) -> dict:
 def t_clima_avisos(args: dict) -> dict:
     t0 = time.time()
     d = cargar_json("aemet_avisos.json")
+    edad, cad = vigencia(d.get("descargado"), None, 3600)
+    if cad is False and "intervalos" in d:
+        from collections import Counter
+        activo = _modulo("aemet").activo
+        ahora = datetime.now(timezone.utc)
+        actuales = [x for x in d["intervalos"] if activo(x, ahora)]
+        d = dict(d, avisos=actuales, vigentes=len(actuales),
+                 por_nivel=dict(Counter(x["nivel"] for x in actuales)),
+                 por_evento=dict(Counter(x["evento"] for x in actuales)))
     avisos = d.get("avisos", [])
     nivel = (args.get("nivel") or "").lower()
     zona = (args.get("zona") or "").lower()
@@ -1029,7 +1060,6 @@ def t_clima_avisos(args: dict) -> dict:
         f"Coincidencias con el filtro: {len(sel)}."
     )
     # El boletín de Meteoalarm y los polígonos AEMET se actualizan por separado.
-    edad, cad = vigencia(d.get("descargado"), None, 3600)
     fuente = dict(frescura("aemet-zonas"), capa="aemet-avisos", fecha_dato=d.get("descargado"),
                   fecha_descarga=d.get("descargado"), edad_dias=edad, caducado=cad,
                   url=d.get("url"), titulo="Avisos AEMET vía Meteoalarm", ttl="1 h", ttl_dias=1/24)
@@ -1077,6 +1107,7 @@ def t_transporte_vivo(args: dict) -> dict:
         texto = "Ninguna posición coincide con los filtros."
     elif not ultima:
         texto = f"{len(sel)} vehículos sin hora de posición disponible."
+    datos["estado"] = ("feed_vacio" if not d["features"] else "sin_coincidencias" if not sel else "con_posiciones")
     return responder("es.transporte.vivo", texto, datos, ["gtfsrt"], [], t0)
 
 
@@ -3103,8 +3134,8 @@ def t_transporte_ruta(args: dict) -> dict:
                      "municipio y la parada más cercana.")
 
     hora = (args.get("hora") or "").strip() or None
-    if hora and not re.match(r"^\d{1,2}:\d{2}$", hora):
-        hora = None
+    if hora and not re.fullmatch(r"(?:[01]?[0-9]|2[0-3]):[0-5][0-9]", hora):
+        return error("es.transporte.ruta", "Hora inválida. Usa HH:MM de 00:00 a 23:59")
     try:
         opciones = ci.rutas_tp(o, d, hora=hora, tope=3)
     except Exception as e:  # noqa: BLE001
@@ -3218,6 +3249,7 @@ def t_viaje_barato(args: dict) -> dict:
         return error("es.viaje.barato", "el buscador falló: %s: %s" % (type(e).__name__, e))
     if r.get("error"):
         if r.get("proveedor"):
+            vivos[0]["aviso"] = "Precios no disponibles. Fallo de proveedor."
             # caída de proveedor: respuesta honesta SIN isError, con su fuente, para que
             # el framing sobreviva (y el autochequeo no dependa de que Ryanair conteste).
             return responder("es.viaje.barato", r["error"],
@@ -3226,7 +3258,12 @@ def t_viaje_barato(args: dict) -> dict:
                               "avisos": [r["error"]]}, [], vivos=vivos, t0=t0)
         return error("es.viaje.barato", r["error"])
     p = VB.presenta(r, origen, destino)
-    if not r.get("opciones") and any(r.get("meta", {}).get(k) for k in ("fallos_renfe", "fallos_ryanair")):
+    parcial = bool(r.get("avisos")) and any(
+        r.get("meta", {}).get(k) for k in ("fallos_renfe", "fallos_ryanair"))
+    parcial = parcial or any("búsqueda parcial" in a.lower() for a in r.get("avisos", []))
+    if parcial:
+        vivos[0]["aviso"] = "Precios parciales. No se garantiza el mínimo entre proveedores."
+    if not r.get("opciones") and parcial:
         p["texto"] = "Precios incompletos por fallo de proveedor. No se puede determinar el viaje más barato. " + " ".join(r["avisos"])
     if not fecha and r.get("opciones"):
         p["texto"] = "Sin fecha, busco para mañana. " + p["texto"]
@@ -4699,6 +4736,10 @@ def lista_herramientas() -> list[dict]:
     ]
 
 
+# El servidor HTTP puede conservar trabajos entre peticiones. En stdio se espera el resultado.
+ATENDER = None
+
+
 def manejar(peticion: dict) -> dict | None:
     metodo = peticion.get("method")
     ident = peticion.get("id")
@@ -4723,7 +4764,7 @@ def manejar(peticion: dict) -> dict | None:
     if metodo == "tools/call":
         params = peticion.get("params") or {}
         nombre = params.get("name")
-        args = params.get("arguments") or {}
+        args = params.get("arguments", {})
         if nombre not in POR_NOMBRE:
             return {
                 "jsonrpc": "2.0", "id": ident,
@@ -4733,6 +4774,8 @@ def manejar(peticion: dict) -> dict | None:
         try:
             if not isinstance(args, dict) or ("filtros" in args and not isinstance(args["filtros"], dict)):
                 resultado = error(nombre, "Los argumentos y filtros deben ser objetos JSON", 'Ejemplo: {"filtros":{"provincia":"Burgos"}}')
+            elif ATENDER and nombre in ("es.transporte.ruta", "es.viaje.barato"):
+                resultado = ATENDER(nombre, args, POR_NOMBRE[nombre]["fn"])
             else:
                 resultado = POR_NOMBRE[nombre]["fn"](args)
         except FaltaFichero as exc:

@@ -79,6 +79,23 @@ def norm(s: str) -> str:
     return "".join(c for c in s if unicodedata.category(c) != "Mn")
 
 
+def guardar(salida, nuevo):
+    """El instante solo cambia cuando se publica un horario distinto."""
+    if not nuevo.get("paradas") or not nuevo["_meta"].get("franjas"):
+        raise ValueError("CRTM sin paradas o franjas, se conserva la última versión")
+    if salida.exists():
+        anterior = json.loads(salida.read_text(encoding="utf-8"))
+        def comparable(d):
+            return {**d, "_meta": {k: v for k, v in d["_meta"].items() if k != "generado"}}
+        if comparable(anterior) == comparable(nuevo):
+            return False
+    salida.parent.mkdir(parents=True, exist_ok=True)
+    temporal = salida.with_suffix(".tmp")
+    temporal.write_text(json.dumps(nuevo, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    temporal.replace(salida)
+    return True
+
+
 def main() -> int:
     probar = "--probar" in sys.argv
     t0 = time.time()
@@ -148,9 +165,7 @@ def main() -> int:
         muestra = "SOL"
         print("prueba", muestra, "->", json.dumps(paradas.get(muestra, {}), ensure_ascii=False)[:400])
         return 0
-    SALIDA.parent.mkdir(parents=True, exist_ok=True)
-    SALIDA.write_text(texto, encoding="utf-8")
-    print(f"escrito {SALIDA}")
+    print(f"escrito {SALIDA}" if guardar(SALIDA, fuera) else "horarios sin cambios")
     return 0
 
 

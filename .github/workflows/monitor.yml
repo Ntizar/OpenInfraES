@@ -1,0 +1,26 @@
+name: Comprobar MCP público
+on:
+  schedule:
+    - cron: "22,52 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: monitor-mcp
+  cancel-in-progress: false
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: scripts
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Salud, protocolo, ámbitos y vigencia
+        run: |
+          version=$(python -c 'from scripts.mcp_openinfra import VERSION; print(VERSION)')
+          python scripts/monitor_mcp.py --version "$version" --intentos 9

@@ -24,8 +24,18 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEST = os.path.join(RAIZ, "datos")
 URL = "https://feeds.meteoalarm.org/api/v1/warnings/feeds-spain"
 
-NIVEL = {"Minor": "amarillo", "Moderate": "amarillo", "Severe": "naranja",
+NIVEL = {"Minor": "verde", "Moderate": "amarillo", "Severe": "naranja",
          "Extreme": "rojo", "Unknown": "sin nivel"}
+
+
+def activo(aviso, ahora):
+    """CAP usa intervalos con desplazamiento UTC. Las horas sin zona son ambiguas."""
+    try:
+        inicio = datetime.datetime.fromisoformat(aviso.get("desde") or aviso["enviado"])
+        fin = datetime.datetime.fromisoformat(aviso["hasta"])
+        return aviso["nivel"] in ("amarillo", "naranja", "rojo") and inicio <= ahora < fin
+    except (ValueError, KeyError, TypeError):
+        return False
 
 
 def main():
@@ -34,9 +44,13 @@ def main():
     with urllib.request.urlopen(req, timeout=120) as r:
         d = json.loads(r.read())
 
+    if not isinstance(d.get("warnings"), list):
+        raise ValueError("Meteoalarm no devolvió una lista de avisos")
     avisos = []
     for w in d.get("warnings", []):
         a = w.get("alert") or {}
+        if a.get("msgType") == "Cancel" or a.get("status", "Actual") != "Actual":
+            continue
         for info in (a.get("info") or []):
             # CAP viene en varios idiomas: sin filtrar, cada aviso se cuenta dos veces
             # ("vientos de nivel amarillo" y "Moderate wind warning").
@@ -59,9 +73,8 @@ def main():
                 "emisor": info.get("senderName") or "AEMET",
             })
 
-    # solo los vigentes: hasta vacio o futuro
-    ahora = datetime.datetime.now(datetime.timezone.utc).isoformat()
-    vigentes = [x for x in avisos if not x["hasta"] or x["hasta"] > ahora]
+    ahora = datetime.datetime.now(datetime.timezone.utc)
+    vigentes = [x for x in avisos if activo(x, ahora)]
 
     # resumen por evento y nivel
     por_nivel = {}
@@ -76,8 +89,9 @@ def main():
         "fuente": "AEMET",
         "via": "Meteoalarm (EUMETNET)",
         "url": URL,
-        "descargado": datetime.datetime.now().isoformat(timespec="seconds"),
+        "descargado": ahora.isoformat(timespec="seconds"),
         "total": len(avisos),
+        "intervalos": [x for x in avisos if x["nivel"] in ("amarillo", "naranja", "rojo")],
         "vigentes": len(vigentes),
         "por_nivel": dict(sorted(por_nivel.items(), key=lambda kv: -kv[1])),
         "por_evento": dict(sorted(por_evento.items(), key=lambda kv: -kv[1])[:12]),
@@ -87,10 +101,12 @@ def main():
                            "comarcas (233 distintas). Sin geometría no se pinta en el mapa; se muestra "
                            "como lista en el panel de Riesgo."),
         "avisos": sorted(vigentes, key=lambda x: (x["nivel"] != "rojo", x["nivel"] != "naranja",
-                                                  x["desde"]))[:80],
+                                                  x["desde"])),
     }
-    json.dump(salida, open(os.path.join(DEST, "aemet_avisos.json"), "w", encoding="utf-8"),
-              ensure_ascii=False, indent=1)
+    ruta = os.path.join(DEST, "aemet_avisos.json")
+    with open(ruta + ".tmp", "w", encoding="utf-8") as f:
+        json.dump(salida, f, ensure_ascii=False, indent=1)
+    os.replace(ruta + ".tmp", ruta)
 
     print("  %d avisos · %d vigentes · %d zonas" % (len(avisos), len(vigentes), len(zonas)))
     for k, v in salida["por_nivel"].items():

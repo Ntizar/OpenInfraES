@@ -1,26 +1,18 @@
 # OpenInfraES — la infraestructura de España, en datos
 
-**[Atlas de Madrid](madrid.html)** · [Fuentes y método](docs/ATLAS-MADRID.md) · 179 municipios, 21 distritos y 131 barrios.
+**[Atlas de Madrid](https://openinfraes-ntizar-ntizar.apps.nan.builders/madrid.html)** · [Fuentes y método](docs/ATLAS-MADRID.md) · 179 municipios, 21 distritos y 131 barrios.
 
 **Visor:** <https://openinfraes-ntizar-ntizar.apps.nan.builders> · **Copia estática:** <https://ntizar.github.io/OpenInfraES/>
 
 **273 capas en 22 grupos temáticos** · 728.008 objetos · 1.435 campos distintos · 28 organismos · sin clave de API
 
-No es un mapa con datos pegados detrás: es **un dato ordenado que además se puede mirar**. Cada capa
-con ficha declara de qué organismo sale, de cuándo es, qué licencia tiene y qué significa cada uno de
-sus campos. Las **10 entradas sin ficha completa** (5 capas de datos y 5 de teselas del NAP) aparecen
-marcadas al final del índice; es deuda declarada, no un dato inventado. Cualquier cifra que se lea aquí
-se puede volver a contar con un script, y cualquier número que se sirva en el visor viene de un
-fichero que sigue en el repositorio.
+OpenInfraES permite explorar infraestructuras de España, cruzar capas y consultar los datos desde un asistente. El visor muestra los objetos sobre el mapa. El servidor MCP permite contarlos, filtrarlos y recuperar su procedencia.
 
-Lo que se puede hacer con él:
+- [Abrir el visor](https://openinfraes-ntizar-ntizar.apps.nan.builders/) y [consultar el catálogo](https://openinfraes-ntizar-ntizar.apps.nan.builders/catalogo.html).
+- [Conectar un asistente](https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp) o [probar una consulta](#consultar-el-mcp).
+- [Comprobar el servicio](https://openinfraes-ntizar-ntizar.apps.nan.builders/api/salud) y [ver el historial del monitor](https://github.com/Ntizar/OpenInfraES/actions/workflows/monitor.yml).
 
-- **Mirar** capas sobre cartografía del IGN, con ficha por elemento (atributos, procedencia y
-  qué otros datos hay a menos de 30 km).
-- **Preguntar en castellano** — «¿cuántas paradas de autobús hay en Santander?», «¿cuánto ruido hay
-  en Madrid?», «llévame a Bilbao» — y que conteste contando el dato, no describiéndolo.
-- **Consumirlo como API o como MCP**, para que otro programa (o un agente) use las mismas capas.
-- **Regenerarlo**: ningún dato está escrito a mano. Cada fichero sale de un script y lleva su recibo.
+**Antes de citar una cifra**, comprueba el ámbito, la fecha de medición, la cobertura y la licencia de la fuente. Una capa puede estar disponible aunque sus datos hayan caducado. Las entradas del catálogo incluyen productos que no se dibujan como capas independientes.
 
 > Hecho con ❤️ por David Antizar · datos © los organismos citados y los colaboradores de OpenStreetMap (ODbL)
 
@@ -292,49 +284,38 @@ defecto.
 tienen y **qué significa cada uno de sus campos**, con buscador y filtro `solo fuente oficial`. Es
 la respuesta a «¿esto lo tenéis?» en un segundo y sin descargar los GeoJSON.
 
-**En el chat** (botón 🗣 del visor, o `POST /api/chat`):
+**En el chat**, pregunta en castellano y especifica el territorio. Puedes consultar la respuesta y las herramientas utilizadas.
 
 ```bash
-curl -s -X POST https://openinfraes-ntizar-ntizar.apps.nan.builders/api/chat \
-  -H 'Content-Type: application/json' -d '{"q":"¿cuántas paradas de autobús hay en Santander?"}'
-# -> "Santander (Cantabria): 606 paradas."
+curl -sS https://openinfraes-ntizar-ntizar.apps.nan.builders/api/chat \
+  -H 'Content-Type: application/json' \
+  -d '{"q":"¿Cuántos cementerios hay en la provincia de Burgos?"}'
 ```
 
-| Le preguntas | Contesta |
-|---|---|
-| ¿cuántas paradas de autobús hay en Santander? | **606** en el término municipal · **207.881** en toda España |
-| ¿cuánto ruido hay en Madrid? | **65 dB** de día y **55** de noche a <150 m, y avisa de que son isófonas |
-| ¿cuántas farmacias hay en Santander? | **92**, del perfil municipal del MITECO |
-| ¿cuál es la renta media de Madrid? | **43.003 €** |
-| ¿cuántos embalses hay en Galicia? | **34**, contando solo los que declaran comunidad |
-| informe de Cantabria | población, paradas, embalses, humedales, nitratos, vertidos, ríos y carreteras |
-| llévame a la calle Mayor 1 de Madrid | vuela, ficha la dirección y da el código postal |
+## Consultar el MCP
 
-Lo que entiende hoy: **contar** por municipio, comunidad, provincia o España; **sumar kilómetros**;
-**informes** de un municipio o una región; **aire** (ICA y peor estación); **tráfico** (cámara, IMD,
-y aviso de lo que la DGT no publica); **ruido** (isófonas y umbrales de la OMS); **transporte**
-(ruta entre dos puntos, salidas de parada con el horario del día real); **perfil municipal**
-(farmacias, renta, paro, densidad…); **llevarme a** una dirección (CartoCiudad).
+La URL del conector es `https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp`. Con GET se abre la guía de conexión. Con POST se envían peticiones JSON-RPC 2.0. El registro incluye 39 herramientas sobre las mismas capas del visor y otros productos, incluidas las seis del INE. Consulta `tools/list` para conocer el inventario exacto y los argumentos de cada herramienta.
 
-La pieza que evita alucinaciones: **el modelo elige verbo y entidad; el código resuelve y calcula**.
-Si no hay regla, se dice; no se improvisa una cifra.
+```bash
+curl -sS https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp \
+  -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"es.capa.agregado","arguments":{"id":"ciudad-cementerios","zona":"provincia de Burgos"}}}'
+```
 
-**Como API.** `GET /api/salud` (estado), `POST /api/chat`, `GET /api/parada?lat=…&lon=…&r=400`,
-`GET /api/horarios`, `POST /api/transcribir`.
+| Pregunta | Herramienta y argumentos | Resultado de referencia del 13 de diciembre de 2026 |
+|---|---|---:|
+| Cementerios de la provincia | `es.capa.agregado` · `{"id":"ciudad-cementerios","zona":"Burgos"}` | 1.050 |
+| Cementerios del municipio | `es.capa.agregado` · `{"id":"ciudad-cementerios","zona":"municipio de Burgos"}` | 8 |
+| Núcleos de la provincia | `es.capa.agregado` · `{"id":"nucleos","zona":"provincia de Burgos"}` | 1.274 |
+| Municipios de la provincia | `es.capa.consulta` · `{"id":"municipios","filtros":{"provincia":"09"}}` | 371 |
 
-[Estudios de cobertura entre capas](docs/ESTUDIOS-MCP.md)
+En nombres compartidos, `zona` prioriza la provincia. Para una comunidad puedes escribir `C.A. de Madrid`. El argumento `filtros` debe ser un objeto JSON. En `es.capa.esquema`, la muestra determina la cobertura de cada campo. Comprueba `inventario_completo` antes de descartar un campo.
 
-**Como MCP.** El servidor MCP se sirve en producción: `POST https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp`
-(JSON-RPC 2.0, Streamable HTTP, sin clave ni registro) y su página con las instrucciones para Claude,
-ChatGPT, Gemini, Claude Code, Cursor y VS Code en `GET /mcp`. 39 herramientas sobre las mismas capas
-que ve el visor, más seis del INE: resumen coyuntural, indicador, territorio, lista, `es.ine.buscar`
-—que busca en las 166 operaciones del INE: **1.201 series buscables** de 1.412 recogidas— y
-`es.ine.serie`, el histórico de una serie por su código.
-La herramienta `es.viaje.barato` busca el viaje más barato en tren+vuelo con **precios reales** de
-Renfe y Ryanair para una fecha (aeropuertos alternativos incluidos); vive en `viaje_barato.py`,
-port a biblioteca estándar de `tripes` y `renfe-cli` (MIT). Detalle y límites: `docs/viaje-barato.md`.
-Cada respuesta trae la fuente, la licencia, la fecha del dato y el enlace a su ficha
-(`meta.como_citar`). Cómo se añadió y qué patrón sigue: `docs/MCP-FEDERADO.md`.
+En una respuesta, revisa `result.isError`, `result.structuredContent`, `result.meta.frescura` y `result.meta.aviso`. Si `parcial` es verdadero, el valor no representa un total. Una fuente caducada puede servir para un análisis histórico. Un feed vacío no permite inferir cuántos trenes circulan.
+
+**Viajes.** En HTTP, si una ruta o búsqueda de precios tarda más de ocho segundos, el servidor devuelve `estado: pendiente`. Repite la misma consulta pasados cinco segundos para recoger el cálculo en ese proceso. Un reinicio puede interrumpirlo. Los precios de Renfe y Ryanair dependen de la disponibilidad de los proveedores y pueden proceder de una caché de hasta seis horas. Vueling no está integrada. Una búsqueda parcial no garantiza el precio mínimo.
+
+[Estudios de cobertura](docs/ESTUDIOS-MCP.md) · [Viajes y límites](docs/viaje-barato.md) · [Arquitectura MCP](docs/MCP-FEDERADO.md)
 
 ## Cómo se añade o se cambia una capa
 
@@ -348,12 +329,21 @@ flowchart LR
     E -->|rojo| A
 ```
 
-Las puertas que no se saltan:
+## Comprobaciones automáticas
 
-- `scripts/validar.py` — procedencia, esquema, vocabulario, cifras de prosa, ámbito medido.
-- `scripts/cifras.py` — reescribe toda cifra del README y de las fichas desde los ficheros.
-- `scripts/probar_chat.py` — las preguntas reales del chat, antes de tocar nada.
-- `.github/workflows/validar.yml` — lo mismo en la CI: si no sale verde, no se publica.
+Desde la raíz del repositorio con Python 3.12 y los datos descargados, ejecuta las comprobaciones que necesites.
+
+| Comando | Qué comprueba |
+|---|---|
+| `python -m unittest scripts.test_contratos` | Sin red. Protocolo, provincias, códigos INE, unidades, vigencia, licencias, proveedores, caché y horarios CRTM. |
+| `python scripts/validar.py` | Integridad, procedencia y coherencia de los ficheros. |
+| `python scripts/cifras.py --check` | Correspondencia entre las cifras generadas y la documentación. |
+| `python scripts/mcp_openinfra.py --test` | Arranque por entrada estándar y una llamada por herramienta. Algunas consultan proveedores externos. |
+| `python scripts/monitor_mcp.py --intentos 9` | Salud y respuestas reales de producción. Reintenta cada 30 segundos si falla. |
+
+El conjunto sin red se ejecuta en las solicitudes de cambio a `main`, en la validación de la rama, antes del commit del refresco horario y al construir la imagen. Si falla durante la construcción, la imagen no se completa. Los recuentos de referencia se revisan contra la fuente cuando cambia un inventario. En carburantes, la prueba cuenta las estaciones de Toledo directamente en el GeoJSON.
+
+El monitor está programado dos veces por hora. Una versión inesperada, una cifra incoherente o una caída persistente hacen fallar la ejecución. Una fuente vencida con advertencia visible se registra como aviso. Consulta el [historial de validaciones](https://github.com/Ntizar/OpenInfraES/actions/workflows/validar.yml) y el [monitor público](https://github.com/Ntizar/OpenInfraES/actions/workflows/monitor.yml).
 
 ## Estado
 
@@ -370,9 +360,7 @@ Las puertas que no se saltan:
 | Capas servidas por WMS (imagen) | 10 |
 | Tamaño de `datos/` | 642 MB |
 
-**Lo que se actualiza solo** (basta relanzar el script): demanda y mix de REE cada 5 minutos,
-tráfico en vivo (incidencias y paneles de la DGT), posición de los trenes, precio del día siguiente
-de OMIE, avisos de AEMET con polígono, ICA del aire, focos de calor, precios de carburante.
+El refresco horario intenta actualizar las series de energía, tráfico, meteorología y horarios. Cada fuente tiene su propia frecuencia y puede fallar. La resolución de cinco minutos de una serie no implica que la copia publicada tenga cinco minutos de antigüedad. Para REE y ENTSO-E, el MCP advierte cuando la edad supera 90 minutos. El boletín de Meteoalarm y los polígonos de AEMET se comprueban por separado.
 
 **Límites conocidos** (declarados en `docs/`, no escondidos):
 
@@ -391,12 +379,9 @@ de OMIE, avisos de AEMET con polígono, ICA del aire, focos de calor, precios de
 
 ## Publicar y desplegar
 
-- **Repo:** `github.com/Ntizar/OpenInfraES`. `main` es producción.
-- **CI:** `validar.yml` en cada push; `refresco.yml` para las series vivas.
-- **App:** contenedor en NaN Cloud, servido por `servidor_nan.py`.
-- **Pages:** copia estática de los datos en `ntizar.github.io/OpenInfraES` (para descargar un GeoJSON
-  suelto sin levantar nada).
-- **Caché:** si cambias un asset, cambia su token de versión. Publicar no es desplegar.
+NaN Cloud construye el contenedor desde `main` y puede devolver HTTP 503 durante un despliegue. El refresco horario incorpora las frecuencias del CRTM en el mismo commit y conserva el fichero anterior si solo cambia la hora de generación. Otros publicadores todavía escriben en `main`. El monitor detecta las interrupciones que coinciden con sus comprobaciones. La [copia estática](https://ntizar.github.io/OpenInfraES/) permite consultar ficheros, sin chat ni MCP.
+
+[Configuración del despliegue](docs/despliegue-nan-cloud.md) · [Flujo de refresco](.github/workflows/refresco.yml)
 
 ## Licencia y atribución
 
