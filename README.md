@@ -4,7 +4,7 @@
 
 **Visor:** <https://openinfraes-ntizar-ntizar.apps.nan.builders> · **Copia estática:** <https://ntizar.github.io/OpenInfraES/>
 
-**273 capas en 22 grupos temáticos** · 728.231 objetos · 1.435 campos distintos · 28 organismos · sin clave de API
+**273 capas en 22 grupos temáticos** · 728.352 objetos · 1.435 campos distintos · 28 organismos · sin clave de API
 
 OpenInfraES permite explorar infraestructuras de España, cruzar capas y consultar los datos desde un asistente. El visor muestra los objetos sobre el mapa. El servidor MCP permite contarlos, filtrarlos y recuperar su procedencia.
 
@@ -183,9 +183,9 @@ Consulta las [colecciones del MITECO y su estado de incorporación](docs/DATOS-C
 | **Servicios** | 7 | 51.618 |
 | **Almacenamiento** | 6 | 4.721 |
 | **Gas** | 6 | 843 |
-| **DGT · Tráfico** | 6 | 15.586 |
+| **DGT · Tráfico** | 6 | 15.685 |
 | **Economía** | 5 | 11.003 |
-| **Tiempo real** | 5 | 12.738 |
+| **Tiempo real** | 5 | 12.760 |
 | **Riesgo** | 5 | 10.254 |
 | **Red eléctrica** | 4 | 5.593 |
 | **Clima** | 4 | 3.318 |
@@ -195,7 +195,7 @@ Consulta las [colecciones del MITECO y su estado de incorporación](docs/DATOS-C
 | **Relieve** | 2 | 19.739 |
 | **Riesgo de inundación** | 2 | 3.115 |
 | **Patrimonio** | 1 | 20.116 |
-| **Total** | **273** | **728.231** |
+| **Total** | **273** | **728.352** |
 <!-- INDICE:FIN -->
 
 **Transporte** — paradas de autobús del NAP, metro y cercanías, red de Adif y AVE, puertos y
@@ -353,12 +353,12 @@ El monitor está programado dos veces por hora. Una versión inesperada, una cif
 |---|---|
 | Capas en el visor | **273** |
 | Grupos temáticos | **22** |
-| Objetos | **728.231** |
+| Objetos | **728.352** |
 | Campos distintos documentados | **1.435** |
 | Entradas en el catálogo | **299** |
 | Organismos citados | **28** |
 | Capas servidas por WMS (imagen) | 10 |
-| Tamaño de `datos/` | 642 MB |
+| Tamaño de `datos/` | 643 MB |
 
 El refresco horario intenta actualizar las series de energía, tráfico, meteorología y horarios. Cada fuente tiene su propia frecuencia y puede fallar. La resolución de cinco minutos de una serie no implica que la copia publicada tenga cinco minutos de antigüedad. Para REE y ENTSO-E, el MCP advierte cuando la edad supera 90 minutos. El boletín de Meteoalarm y los polígonos de AEMET se comprueban por separado.
 
