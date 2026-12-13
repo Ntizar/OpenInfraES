@@ -4397,6 +4397,31 @@ function bloqueIne(p) {
     `target="_blank" rel="noopener">ver en el INE ↗</a></div>`;
 }
 
+let cargaLocal;
+function datosLocales(){
+  return cargaLocal ||= fetch("datos/consumos_locales.json?v="+VER_DATOS)
+    .then(r=>{if(!r.ok) throw Error(r.status); return r.json()})
+    .catch(()=>{cargaLocal=null;return null});
+}
+async function indicadoresLocales(cod, nodo){
+  const d=await datosLocales(), m=d?.municipios[cod];
+  if(!m || !nodo.isConnected) return;
+  const n=x=>x.toLocaleString("es-ES",{maximumFractionDigits:2});
+  const link=(url,label)=>`<a style="color:var(--acento,#22d3ee)" href="${esc(url)}" target="_blank" rel="noopener">${label} ↗</a>`;
+  let html=`<div class="pd-sec">Municipio · ${esc(m[0])} · ${esc(cod)}</div>
+    <div>${n(m[2])} habitantes · ${m[3]} · ${link("https://www.ine.es/jaxiT3/Tabla.htm?t=29005","INE")}</div>`;
+  for(const [k,label,u,total] of [["agua","Agua facturada","m³","m³"],["luz","Electricidad facturada","kWh","MWh"]]){
+    const v=d.consumos[cod]?.[k];
+    if(!v) continue;
+    const [year,pc,sum,prev]=v;
+    html+=`<div style="margin-top:10px">${label} · ${year}<br><strong>${n(pc)} ${u}/hab.</strong>
+    ${prev ? ' · '+(pc>prev?'+':'')+n((pc/prev-1)*100)+' % frente a '+(year-1):''}
+    <div class="pd-nota">${n(sum)} ${total} en total · ${link(d.fuentes[k],k==="agua"?"Canal de Isabel II · CM":"Comunidad de Madrid")}</div></div>`;
+  }
+  if(d.consumos[cod]) html+='<div class="pd-nota">Facturación anual de todos los usos por residente. La cobertura del Canal puede ser parcial.</div>';
+  nodo.innerHTML=html;
+}
+
 function abrirPanelDato(p, c, latlng) {
   cerrarPanelesDerecha("dato");
   const panel = document.getElementById("panel-dato");
@@ -4545,6 +4570,7 @@ function abrirPanelDato(p, c, latlng) {
     `<h3>${esc(titulo)}</h3>` +
     `<div class="pd-cap"><b>${esc(c.grupo)}</b> · ${esc(c.label)}</div>` +
     (resumen ? `<div class="pd-res">${esc(resumen)}</div>` : "") +
+    (codMun ? '<div data-local></div>' : "") +
     foto +
     (hl ? `<div class="pd-hl">${hl}</div>` : "") +
     (filas ? `<div class="pd-grid">${filas}</div>` : "") +
@@ -4588,6 +4614,7 @@ function abrirPanelDato(p, c, latlng) {
   };
 
   panel.hidden = false;
+  if(codMun) indicadoresLocales(codMun,cuerpo.querySelector("[data-local]"));
   panel.dataset.ine = blkIne ? codMun : "";
   const x = document.getElementById("panel-dato-x");
   if (x) x.onclick = () => { panel.hidden = true; actualizarLeyenda(); };
@@ -6138,18 +6165,18 @@ function ocultarResultados() {
 cajaQ.addEventListener("keydown", e => {
   if (e.key === "Escape") ocultarResultados();
   if (e.key === "Enter" && cajaR.classList.contains("on")) {
-    cajaR.querySelector("[data-dir],[data-hit],[data-cp]")?.click();
+    cajaR.querySelector("[data-dir],[data-hit],[data-cp],[data-mun]")?.click();
   }
 });
 cajaR.addEventListener("click", e => {
-  if (e.target.closest("[data-dir],[data-hit],[data-cp]")) plegarHud(false);
+  if (e.target.closest("[data-dir],[data-hit],[data-cp],[data-mun]")) plegarHud(false);
 });
 let temporizador = null;
 cajaQ.addEventListener("input", () => {
   clearTimeout(temporizador);
   cajaR.classList.remove("on");
   cajaR.style.top = (cajaQ.getBoundingClientRect().bottom - $("#hud").getBoundingClientRect().top + 3) + "px";
-  temporizador = setTimeout(() => {
+  temporizador = setTimeout(async () => {
     const t = cajaQ.value.trim().toLowerCase();
     if (t.length < 2) { cajaR.classList.remove("on"); cajaR.innerHTML = ""; return; }
     // un CP de 5 cifras no se busca por texto: se resuelve a su municipio
@@ -6168,6 +6195,11 @@ cajaQ.addEventListener("input", () => {
       }));
       return;
     }
+    const local=await datosLocales();
+    if(cajaQ.value.trim().toLowerCase()!==t) return;
+    const textoMun=sinTildes(t).replace(/^(municipio de |ciudad de )| ciudad$/g,"");
+    const candidatos=Object.entries(local?.municipios||{}).filter(([,m])=>sinTildes(m[0]).startsWith(textoMun))
+      .sort((a,b)=>Number(sinTildes(b[1][0])===textoMun)-Number(sinTildes(a[1][0])===textoMun)||b[1][2]-a[1][2]).slice(0,4);
     const vistos = new Set();
     const hits = [], terminos = sinTildes(t).split(/\s+/);
     for (const it of INDICE) {
@@ -6185,7 +6217,15 @@ cajaQ.addEventListener("input", () => {
       `<div data-hit="${i}">${esc(h.nombre)}<span>${esc(h.capa)}</span></div>`).join("")
       : '<div style="color:var(--tenue)">Sin resultados en las capas cargadas…</div>';
     // nada en las capas: se prueba el geocodificador del IGN, que sí sabe de calles y portales
-    if (!hits.length) { buscarDirecciones(t, t); return; }
+    if (!hits.length && !candidatos.length) { buscarDirecciones(t, t); return; }
+    if(candidatos.length){
+      if(!hits.length) cajaR.innerHTML="";
+      cajaR.insertAdjacentHTML("afterbegin",candidatos.map(([cod,m])=>
+        `<div data-mun="${cod}">${esc(m[0])}<span>Municipio · ${esc(m[1])} · ${nf(m[2])} hab.${local.consumos[cod]?" · Consumos":""}</span></div>`).join(""));
+      cajaR.querySelectorAll("[data-mun]").forEach(el=>el.onclick=()=>{
+        cajaQ.value=""; cajaR.classList.remove("on"); irAMunicipio(el.dataset.mun);
+      });
+    }
     cajaR.classList.add("on");
     cajaR.querySelectorAll("[data-hit]").forEach(d => {
       d.addEventListener("click", () => {
