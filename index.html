@@ -4512,6 +4512,7 @@ function abrirPanelDato(p, c, latlng) {
     pie += `<a href="https://www.google.com/maps?q=${la},${lo}" target="_blank" rel="noopener">Ver en mapa ↗</a>`;
   }
 
+  const atributosOriginales = Object.keys(p).length ? `<details style="margin:10px 0"><summary>Todos los atributos originales (${Object.keys(p).length})</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:360px;overflow:auto;font-size:12px">${esc(JSON.stringify(p, null, 2))}</pre></details>` : `<div class="pd-nota">La fuente no aporta atributos para este elemento.</div>`;
   const btnJson = `<a href="#" id="pd-json">Descargar este dato (JSON) ↓</a>`;
   const btnCsv = `<a href="#" id="pd-csv">Descargar la capa (CSV) ↓</a>`;
 
@@ -4560,6 +4561,7 @@ function abrirPanelDato(p, c, latlng) {
     foto +
     (hl ? `<div class="pd-hl">${hl}</div>` : "") +
     (filas ? `<div class="pd-grid">${filas}</div>` : "") +
+    atributosOriginales +
     blkIne +
     (cerca.length
       ? `<div class="pd-sec">A menos de 30 km · capas ya cargadas</div><div class="pd-cerca">` +
@@ -4590,7 +4592,8 @@ function abrirPanelDato(p, c, latlng) {
     ev.preventDefault();
     descargar(`${(c.id || "dato")}.json`,
       JSON.stringify({ capa: c.id, grupo: c.grupo, etiqueta: c.label,
-        coordenadas: latlng ? [latlng.lng, latlng.lat] : null, propiedades: p }, null, 2),
+        coordenadas: Number.isFinite(lon) && Number.isFinite(lat) ? [lon, lat] : null,
+        fuente_capa: f || null, catalogo: cat || null, propiedades: p }, null, 2),
       "application/json");
   };
   const bc = document.getElementById("pd-csv");
