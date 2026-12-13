@@ -2,7 +2,7 @@
 
 **Visor:** <https://openinfraes-ntizar-ntizar.apps.nan.builders> · **Copia estática:** <https://ntizar.github.io/OpenInfraES/>
 
-**273 capas en 22 grupos temáticos** · 728.063 objetos · 1.435 campos distintos · 28 organismos · sin clave de API
+**273 capas en 22 grupos temáticos** · 728.069 objetos · 1.435 campos distintos · 28 organismos · sin clave de API
 
 No es un mapa con datos pegados detrás: es **un dato ordenado que además se puede mirar**. Cada capa
 con ficha declara de qué organismo sale, de cuándo es, qué licencia tiene y qué significa cada uno de
@@ -189,7 +189,7 @@ Consulta las [colecciones del MITECO y su estado de incorporación](docs/DATOS-C
 | **Servicios** | 7 | 51.618 |
 | **Almacenamiento** | 6 | 4.721 |
 | **Gas** | 6 | 843 |
-| **DGT · Tráfico** | 6 | 15.676 |
+| **DGT · Tráfico** | 6 | 15.682 |
 | **Economía** | 5 | 11.003 |
 | **Tiempo real** | 5 | 12.478 |
 | **Riesgo** | 5 | 10.256 |
@@ -201,7 +201,7 @@ Consulta las [colecciones del MITECO y su estado de incorporación](docs/DATOS-C
 | **Relieve** | 2 | 19.739 |
 | **Riesgo de inundación** | 2 | 3.115 |
 | **Patrimonio** | 1 | 20.116 |
-| **Total** | **273** | **728.063** |
+| **Total** | **273** | **728.069** |
 <!-- INDICE:FIN -->
 
 **Transporte** — paradas de autobús del NAP, metro y cercanías, red de Adif y AVE, puertos y
@@ -322,7 +322,7 @@ Si no hay regla, se dice; no se improvisa una cifra.
 
 **Como MCP.** El servidor MCP se sirve en producción: `POST https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp`
 (JSON-RPC 2.0, Streamable HTTP, sin clave ni registro) y su página con las instrucciones para Claude,
-ChatGPT, Gemini, Claude Code, Cursor y VS Code en `GET /mcp`. 35 herramientas sobre las mismas capas
+ChatGPT, Gemini, Claude Code, Cursor y VS Code en `GET /mcp`. 36 herramientas sobre las mismas capas
 que ve el visor, más seis del INE: resumen coyuntural, indicador, territorio, lista, `es.ine.buscar`
 —que busca en las 166 operaciones del INE: **1.201 series buscables** de 1.412 recogidas— y
 `es.ine.serie`, el histórico de una serie por su código.
@@ -359,7 +359,7 @@ Las puertas que no se saltan:
 |---|---|
 | Capas en el visor | **273** |
 | Grupos temáticos | **22** |
-| Objetos | **728.063** |
+| Objetos | **728.069** |
 | Campos distintos documentados | **1.435** |
 | Entradas en el catálogo | **299** |
 | Organismos citados | **28** |
