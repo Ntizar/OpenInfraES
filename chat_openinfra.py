@@ -3038,7 +3038,7 @@ def accion_consumo(texto):
         pc = str(v[1]).replace(".", ",")
         lineas.append(f"{label} ({v[0]}) · {pc} {unidad}/hab. · {v[2]:.12g} {total} facturados en el año "
                       f"(todos los usos). {d['fuentes'][k]}")
-    return {"verbo":"responder", "texto":"\n".join(lineas), "acciones":[], "dato":{"cod_ine":cod}}
+    return {"verbo":"responder", "texto":"\n".join(lineas), "acciones":[], "dato":{"cod_ine":cod,"consumo_local":True}}
 
 
 def accion_dato(texto):

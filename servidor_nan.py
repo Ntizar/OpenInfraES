@@ -179,6 +179,9 @@ def relevar(pregunta: str, intencion: dict, historial: list | None = None,
     3. Si el modelo no está o falla, se devuelve la respuesta de reglas tal cual: nunca un error.
     """
     historial = historial or []
+    if (intencion.get("dato") or {}).get("consumo_local"):
+        intencion["via"] = "reglas"
+        return intencion
     # El viaje barato es determinista y se sostiene solo (precios reales): gana al
     # modelo aunque no haya opciones que dibujar, igual que una orden de visor.
     barato = (intencion.get("dato") or {}).get("viaje_barato")
