@@ -2,15 +2,15 @@
  "capa": "vocabulario",
  "titulo": "Vocabulario de códigos de las fuentes",
  "fuente": "datos/vocabulario.json (a mano) medido sobre los GeoJSON publicados",
- "generado": "2026-12-10T06:22:01Z",
+ "generado": "2026-12-13T06:20:56Z",
  "campos_declarados": 18,
  "codigos_comunes": 9,
  "sin_diccionario": 7,
- "campos_enumerados": 286,
- "campos_con_diccionario": 59,
- "campos_con_huecos": 230,
- "valores": 240171,
- "cobertura_pct": 56.62,
+ "campos_enumerados": 299,
+ "campos_con_diccionario": 61,
+ "campos_con_huecos": 241,
+ "valores": 265309,
+ "cobertura_pct": 52.93,
  "huecos": {
   "aforos.sensor": {
    "CAUDALIMETRO": 1,
@@ -67,15 +67,15 @@
    "FUERTEVENTURA": 1
   },
   "dgt_incidencias.subtipo": {
-   "visibilityReduced": 35,
+   "visibilityReduced": 34,
    "driveCarefully": 4,
    "slipperyRoad": 2,
    "vehicleWithOverwideLoad": 1,
    "noOvertaking": 1
   },
   "dgt_incidencias.carril": {
-   "carPoolLane": 6,
-   "middleLane": 3
+   "carPoolLane": 1,
+   "middleLane": 1
   },
   "dgt_incidencias.carretera": {
    "RM": 1
@@ -196,6 +196,42 @@
   },
   "miteco-agua-aguasbanio24.prede_id_sch": {
    "euProtectedAreaCode": 7
+  },
+  "miteco-agua-aguasbanio25.thema_id_sch": {
+   "euProtectedAreaCode": 2304
+  },
+  "miteco-agua-aguasbanio25.w_evolution": {
+   "noChange": 2280,
+   "changeCode": 9
+  },
+  "miteco-agua-aguasbanio25.zone_type": {
+   "bathingWaters": 2304
+  },
+  "miteco-agua-aguasbanio25.sp_zone_type": {
+   "coastalBathingWater": 1930,
+   "riverBathingWater": 167,
+   "lakeBathingWater": 110,
+   "transitionalBathingWater": 97
+  },
+  "miteco-agua-aguasbanio25.r_zone_id_sch": {
+   "euSurfaceWaterBodyCode": 2277
+  },
+  "miteco-agua-aguasbanio25.version_id": {
+   "BWD2025": 16
+  },
+  "miteco-agua-aguasbanio25.predeces_id": {
+   "ES511M194670": 1,
+   "ES514M037794": 1,
+   "ES514M037795": 1,
+   "ES514M163843": 1,
+   "ES514M163844": 1,
+   "ES111M03682": 1,
+   "ES112M019247": 1,
+   "ES213M076617": 1,
+   "ES112C0242734": 1
+  },
+  "miteco-agua-aguasbanio25.prede_id_sch": {
+   "euProtectedAreaCode": 9
   },
   "miteco-agua-concmedia-no3-aguasup-2023.causa_inact": {
    "changeCode": 561,
@@ -474,6 +510,12 @@
   "miteco-agua-iasub-intrusion-salina-2022.cod_parame": {
    "CL": 3602
   },
+  "miteco-agua-iasub-intrusion-salina-2024.cod_parame": {
+   "CL": 3259
+  },
+  "miteco-agua-iasub-nitratos-2024.cod_parame": {
+   "NO3": 2928
+  },
   "miteco-agua-iasup-amonio-2024.cod_parame": {
    "NH4": 3047
   },
@@ -494,6 +536,9 @@
   },
   "miteco-agua-iasup-grado-trofico-2020.cod_parame": {
    "CLOROFILA": 533
+  },
+  "miteco-agua-iasup-nitratos-2024.cod_parame": {
+   "NO3": 2984
   },
   "miteco-agua-manantiales.cod_dem_id": {
    "ES020": 181,
@@ -1212,5 +1257,5 @@
    "VL": 1
   }
  },
- "texto": "286 campos enumerados · 56.6% de los valores con etiqueta · 230 campos con códigos sin traducir"
+ "texto": "299 campos enumerados · 52.9% de los valores con etiqueta · 241 campos con códigos sin traducir"
 }
