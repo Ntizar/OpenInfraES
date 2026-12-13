@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenInfraES · Series históricas de lagos</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px system-ui;color:#e8f2f9;background:#101923}
+header{padding:12px 16px}h1{font-size:20px;margin:0 0 8px}a{color:inherit}main{display:grid;grid-template-columns:1fr minmax(280px,350px);height:calc(100dvh - 125px);min-height:320px}#map{height:100%;background:#cbd5e1}aside{padding:15px;overflow:auto}label{display:inline-block;margin:4px 12px 4px 0}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:7px;border-bottom:1px solid #536376}small{color:#c3d2e0}aside a{color:#67e8f9}@media(max-width:650px){main{grid-template-columns:1fr;grid-template-rows:55% 45%}header{font-size:13px}} 
+</style>
+<header><h1>OpenInfraES · Evolución de lagos</h1><label><input id="p" type="checkbox" checked> Fósforo total</label><label><input id="t" type="checkbox" checked> Grado trófico</label><small id="status" role="status">Cargando series de revisión…</small><br><small>Comparaciones 2020–2024 según años disponibles. Azul: fósforo; naranja: grado trófico. No son mediciones nuevas.</small></header>
+<main><div id="map"></div><aside id="info" aria-live="polite">Pulsa un punto del mapa para consultar la serie y los datos originales.</aside></main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+"use strict";
+const map=L.map("map").setView([40.2,-3.6],6);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap contributors"}).addTo(map);
+const el=id=>document.getElementById(id);
+function tag(name,value,parent){const n=document.createElement(name);if(value!=null)n.textContent=String(value);if(parent)parent.append(n);return n}
+function link(parent,url,label){try{const u=new URL(url);if(u.protocol!=="https:"&&u.protocol!=="http:")return;const a=tag("a",label,parent);a.href=u.href;a.target="_blank";a.rel="noopener noreferrer"}catch(e){}}
+function ficha(f,label){const p=f.properties,box=el("info");box.replaceChildren();tag("h2",p.nombre,box);tag("p",label+" · "+p.unidades,box);const table=tag("table",null,box);const head=tag("tr",null,table);["Año","Valor","Fuente"].forEach(x=>tag("th",x,head));for(const y of p.anios_disponibles.split(", ")){const row=tag("tr",null,table);tag("td",y,row);tag("td",String(p["valor_"+y])+(p["valoracion_"+y]?" · "+p["valoracion_"+y]:""),row);link(tag("td",null,row),p["url_fuente_"+y],"MITECO")}tag("p","Variación ("+p.periodo_variacion+"): "+Number(p.variacion_ultimo_primero).toLocaleString("es-ES",{maximumSignificantDigits:6})+" "+p.unidades,box);tag("small","Solo años disponibles. Cruce por estación, parámetro, unidad y coherencia espacial; sin interpolar.",box);const details=tag("details",null,box);tag("summary","Todos los atributos",details);const pre=tag("pre",JSON.stringify(p,null,2),details);pre.style.whiteSpace="pre-wrap";pre.style.overflowWrap="anywhere"}
+async function carga(id,file,label,color){const r=await fetch(file);if(!r.ok)throw Error(label+": HTTP "+r.status);const data=await r.json();const g=L.geoJSON(data,{pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:6,color,fillOpacity:.75,weight:1}),onEachFeature:(f,l)=>l.on("click",()=>ficha(f,label))});const check=el(id);const toggle=()=>check.checked?g.addTo(map):map.removeLayer(g);check.addEventListener("change",toggle);toggle();return data.features.length}
+Promise.allSettled([carga("p","series-fosforo-total.geojson","Fósforo total","#2563eb"),carga("t","series-grado-trofico.geojson","Grado trófico","#ea580c")]).then(rs=>{el("status").textContent=rs.map((r,i)=>(i?"Grado trófico":"Fósforo")+": "+(r.status==="fulfilled"?r.value+" series":"no disponible")).join(" · ")})
+</script></html>
