@@ -1,0 +1,21 @@
+{
+  "titulo": "Serie histórica fosforo-total",
+  "editor": "MITECO",
+  "fuente": "MITECO · derivación OpenInfraES",
+  "licencia": "Reutilización Ley 37/2007 con atribución",
+  "fuentes": {
+    "2020": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_fosforo_total_2020",
+    "2021": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_fosforo_total_2021",
+    "2022": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_fosforo_total_2022",
+    "2024": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_fosforo_total_2024"
+  },
+  "objetos": 139,
+  "entradas": {
+    "2020": 132,
+    "2021": 142,
+    "2022": 133,
+    "2024": 153
+  },
+  "metodo": "Cruce exacto estación, parámetro, unidad; mínimo dos años, sin duplicados por año y distancia a última coordenada <=100 m. Sin interpolación.",
+  "estado": "revisión; no registrado en visor"
+}
