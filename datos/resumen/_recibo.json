@@ -1,6 +1,6 @@
 {
  "paso": 0.05,
- "generado": "2026-12-13T01:30:15Z",
+ "generado": "2026-12-13T01:32:27Z",
  "capas": {
   "residuos": {
    "total": 14,
@@ -43,14 +43,14 @@
    "bytes": 391
   },
   "dgt-paneles": {
-   "total": 733,
+   "total": 732,
    "celdas": 435,
    "bytes": 6570
   },
   "dgt-incidencias": {
-   "total": 628,
-   "celdas": 414,
-   "bytes": 6232
+   "total": 625,
+   "celdas": 411,
+   "bytes": 6188
   },
   "sismos": {
    "total": 82,
