@@ -1,0 +1,99 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Madrid · Atlas territorial | OpenInfraES</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#142942;font:15px/1.5 system-ui}main,header{max-width:1450px;margin:auto;padding:18px 4vw}header,.row,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between;font-weight:700}header span,small{font-size:12px;color:#516579}a{color:#095b82}h1{font-size:clamp(30px,5vw,56px);letter-spacing:-.05em;line-height:1;margin:0 0 16px}button,input,select{font:inherit;max-width:100%;border:1px solid #ccd5de;border-radius:9px;background:white;padding:10px;color:inherit;min-width:0}select,input{width:100%}button,select{cursor:pointer}button.active,button:hover{background:#123658;color:white}label{flex:1 1 270px;font-size:13px;font-weight:600}label select{margin-top:5px;font-size:15px}.panel{margin-top:16px;background:white;border-radius:16px;padding:18px;border:1px solid #dae2eb}.layout{display:grid;grid-template-columns:1.45fr 1fr;gap:14px}.layout>*{min-width:0}.scroll{overflow:auto;max-height:510px}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:10px 6px;border-bottom:1px solid #e8edf2}th{position:sticky;top:0;background:white;z-index:2}th:first-child,td:first-child{text-align:left}tbody tr{cursor:pointer}tbody tr:hover,.sel{background:#e2f5f5}svg{display:block;width:100%;height:min(55vh,530px);background:#f8fafc;border-radius:12px;margin:12px auto}path{stroke:white;stroke-width:.7;vector-effect:non-scaling-stroke;cursor:pointer}path:hover,path.on{stroke:#fa5026;stroke-width:2}circle{fill:#cf391e;opacity:.72}#legend span{display:inline-block;padding:4px 8px;font-size:12px}#legend{margin-bottom:8px}#detail{border-left:4px solid #f65e39;padding-left:12px}#detail b{font-size:20px}#sources{overflow-wrap:anywhere}#notice{color:#495f73;margin:10px 0;font-size:14px}#stats{font-weight:600}h2{font-size:17px;margin:0 0 10px}.push{margin-left:auto}details{margin:16px 0}summary{cursor:pointer;font-weight:600}@media(max-width:800px){.layout{grid-template-columns:1fr}main{padding-top:6px}.panel{padding:12px}svg{height:380px}nav button{font-size:13px}header{font-size:13px}}
+</style>
+<header><a href="./">← OpenInfraES</a><span>ATLAS TERRITORIAL · 13 DIC 2026</span></header>
+<main><h1>Madrid en cifras</h1>
+<nav><button data-l="municipio">179 municipios</button><button data-l="distrito">21 distritos</button><button data-l="barrio">131 barrios</button><button id="hot">Accidentes · 250 m</button></nav>
+<section class="panel"><div class="row"><label>Indicador del mapa<select id="x"></select></label><label>Comparar con<select id="y"></select></label><label>Buscar indicadores<input id="filter" placeholder="Farmacias, peatones, paro…"></label></div>
+<div id="notice">Cargando datos…</div><div id="stats"></div></section>
+<div class="layout"><section class="panel"><div class="row"><div id="detail"></div><button id="plus" class="push" aria-label="Acercar">＋</button><button id="minus" aria-label="Alejar">−</button><button id="reset">Inicio</button></div>
+<svg id="map" role="img" aria-label="Mapa temático de Madrid"></svg><div id="legend"></div><small id="hint"></small></section>
+<section class="panel"><div class="row"><h2>Comparador</h2><button class="push" id="csv">↓ CSV</button></div><input id="find" placeholder="Buscar por nombre, distrito o código"><div class="scroll"><table><thead><tr><th>Territorio</th><th id="a">A ↓</th><th id="b">B</th></tr></thead><tbody id="list"></tbody></table></div></section></div>
+<section class="panel"><h2>Fuentes y alcance</h2><div id="sources"></div><details><summary>Cómo interpretar los resultados</summary>
+<p>Los registros geográficos se asignan por posición dentro de los límites disponibles. Las geometrías de superficie se cuentan por un punto interior. Las coordenadas ausentes y los puntos fuera de los límites quedan excluidos. Un cero en un inventario indica que no se localizó ningún registro. El guion indica dato ausente. El mapa usa geometrías simplificadas.</p>
+<p>La DGT recoge accidentes con víctimas. La Policía Municipal registra expedientes, incluidos los que no tienen lesiones consignadas. En 2025 se asignaron 20.574 de 21.688 expedientes a un barrio compatible. La cifra de distrito procede del código policial. Las categorías de vehículo se solapan. Las cifras de concentración dependen del volumen de viajes y no miden el riesgo individual.</p>
+<p>El panel municipal puede combinar años distintos. La columna de referencia indica el año declarado por el panel. Las correlaciones de Pearson usan pares completos y no prueban causalidad. Los recuentos pueden reflejar el tamaño del territorio. Los filtros de texto de la tabla solo afectan a las filas y a la descarga.</p>
+<a href="https://github.com/Ntizar/OpenInfraES/blob/main/docs/ATLAS-MADRID.md">Metodología y consultas MCP</a></details></section>
+</main><script>
+const $=id=>document.getElementById(id),fmt=n=>n==null?'—':n.toLocaleString('es-ES',{maximumFractionDigits:3}),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+const colors=['#dceef5','#9ad9db','#3caeaf','#146e87','#103461']
+let level='municipio',atlas,geo,cells,rows,sel,box,zoom=1,hot=false,order=2,asc=false,center
+const x=$('x'),y=$('y'),map=$('map'),meta=k=>atlas.meta[k]
+function options(){
+ const entries=Object.entries(atlas.meta).filter(([k,v])=>v.escalas.includes(level)).sort((a,b)=>a[1].nombre.localeCompare(b[1].nombre,'es'))
+ for(const control of [x,y]){
+ const old=control.value;control.replaceChildren()
+ if(control==y)control.add(new Option('Sin comparación',''))
+ for(const [k,v] of entries)if(control==y||norm(v.nombre+' '+k).includes(norm($('filter').value)))control.add(new Option(v.nombre,k))
+ if([...control.options].some(o=>o.value===old))control.value=old
+ }
+}
+function init(l,grid=false){
+ hot=grid;level=l;zoom=1;sel=null;center=null;order=2;asc=false
+ $('find').value=$('filter').value=''
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',grid?b.id=='hot':b.dataset.l==l))
+ options();x.value=l=='municipio'?'dgt2024_34':'pol2025_0';y.value=l=='municipio'?'poblacion':'pol2025_2';render()
+}
+function source(k){
+ if(!k)return ''
+ let v=meta(k),url=v.url
+ if(level!='municipio'&&(k.startsWith('pob')||v.nombre.includes('panel 2025')||k=='densidad'))url=atlas.paneles[+(level=='barrio')]
+ if(level=='municipio'&&['area','densidad'].includes(k))url='https://github.com/Ntizar/OpenInfraES/blob/main/datos/municipios/28.geojson'
+ return '<a target="_blank" rel="noopener" href="'+url+'">'+v.nombre+'</a> · '+v.unidad+' · '+k
+}
+function ref(r,k){return level!='municipio'&&k&&(k=='densidad'||meta(k).nombre.includes('panel'))?r['ref'+(k.startsWith('pob20')?k.slice(3):'2025')]||'':''}
+function render(){
+ if(!x.value){$('notice').textContent='Sin coincidencias. Cambia la búsqueda.';return}
+ const a=x.value,b=y.value
+ rows=Object.entries(atlas.datos[level]).map(([id,r])=>[id,r.nombre,r[a],r[b],r.distrito||'',ref(r,a),ref(r,b)])
+ const vals=rows.map(r=>r[2]).filter(v=>v!=null).sort((a,b)=>a-b),q=[.2,.4,.6,.8,1].map(f=>vals[Math.ceil(vals.length*f)-1]).filter((v,i,a)=>a.indexOf(v)==i)
+ let stats=vals.length+' de '+rows.length+' con dato · Mediana '+fmt(vals[Math.floor(vals.length/2)])
+ if(vals.length%2==0)stats=vals.length+' de '+rows.length+' con dato · Mediana '+fmt((vals[vals.length/2-1]+vals[vals.length/2])/2)
+ if(b){
+ const pairs=rows.filter(r=>r[2]!=null&&r[3]!=null),n=pairs.length,sum=f=>pairs.reduce((s,r)=>s+f(r),0),u=sum(r=>r[2])/n,v=sum(r=>r[3])/n
+ const corr=sum(r=>(r[2]-u)*(r[3]-v))/Math.sqrt(sum(r=>(r[2]-u)**2)*sum(r=>(r[3]-v)**2))
+ if(n>=3&&isFinite(corr))stats+=' · Pearson '+fmt(corr)+' ('+n+' pares)'
+ }
+ $('stats').textContent=stats
+ $('notice').textContent=hot?'Capital · 2025 · 20.574 expedientes en celdas de 250 m. Pulsa un círculo para ver el recuento.':level=='municipio'?'Toda la Comunidad. La DGT contabiliza accidentes con víctimas. Los datos ausentes se muestran en gris.':'Madrid capital. La Policía cuenta expedientes. Los barrios excluyen ubicaciones incompatibles con el distrito.'
+ $('sources').innerHTML='A · '+source(a)+(b?'<br>B · '+source(b):'')+'<br><a href="'+atlas.limites+'">Límites de la capital</a> · <a href="datos/atlas_madrid.json">Datos JSON</a>'
+ const X=v=>(v+4)*760,Y=v=>(41-v)*1000
+ let west=Infinity,east=-Infinity,north=Infinity,south=-Infinity
+ function path(arr){if(typeof arr[0][0]=='number')return 'M'+arr.map(([lon,lat])=>{let i=X(lon),j=Y(lat);west=Math.min(west,i);east=Math.max(east,i);north=Math.min(north,j);south=Math.max(south,j);return i.toFixed(3)+','+j.toFixed(3)}).join('L')+'Z';return arr.map(path).join('')}
+ map.innerHTML=rows.map(([id,n,v])=>'<path id="z'+id+'" data-id="'+id+'" fill-rule="evenodd" d="'+path(geo[id])+'" fill="'+(hot?'#dce9ef':v==null?'#c9ced3':colors[Math.round(4*q.findIndex(t=>v<=t)/Math.max(1,q.length-1))])+'"><title>'+n+' · '+fmt(v)+'</title></path>').join('')+(hot?cells.slice().sort((a,b)=>a[2]-b[2]).map(([lon,lat,n])=>'<circle cx="'+X(lon)+'" cy="'+Y(lat)+'" r="'+(.08*Math.sqrt(n))+'" data-n="'+n+'"><title>'+n+' expedientes</title></circle>').join(''):'')
+ box=[west,north,east-west,south-north];view()
+ $('legend').innerHTML=hot?'● Mayor círculo, más expedientes · 250 × 250 m':q.map((v,i)=>'<span style="background:'+colors[Math.round(4*i/Math.max(1,q.length-1))]+';color:'+(i>0.625*(q.length-1)?'white':'#102540')+'">≤ '+fmt(v)+'</span>').join('')+' <small>Cortes por quintiles</small>'
+ $('hint').textContent='Pulsa el mapa o una fila para centrar el zoom. A = '+meta(a).nombre+(b?' · B = '+meta(b).nombre:'')
+ table();choose(sel||rows.find(r=>r[2]!=null)?.[0]||rows[0][0],false)
+}
+function view(){let [a,b,w,h]=box,[i,j]=center||[a+w/2,b+h/2];w*=1.05/zoom;h*=1.05/zoom;map.setAttribute('viewBox',[i-w/2,j-h/2,w,h].join(' '))}
+function choose(id,focus=true){
+ sel=id;let r=rows.find(v=>v[0]==id);if(!r)return
+ document.querySelectorAll('.on,.sel').forEach(e=>e.classList.remove('on','sel'))
+ let el=$('z'+id);el.classList.add('on');$('r'+id)?.classList.add('sel')
+ $('detail').innerHTML='<b>'+r[1]+'</b> '+r[4]+'<br>A · '+fmt(r[2])+(r[5]?' ('+r[5]+')':'')+(y.value?' &nbsp; B · '+fmt(r[3])+(r[6]?' ('+r[6]+')':''):'')
+ if(focus){let b=el.getBBox();center=[b.x+b.width/2,b.y+b.height/2];if(zoom>1)view()}
+}
+function filtered(){return rows.filter(r=>norm(r[0]+' '+r[1]+' '+r[4]).includes(norm($('find').value)))}
+function table(){
+ rows.sort((a,b)=>a[order]==null?1:b[order]==null?-1:(asc?1:-1)*(a[order]-b[order]))
+ $('a').textContent='A'+(order==2?(asc?' ↑':' ↓'):'');$('b').textContent=y.value?'B'+(order==3?(asc?' ↑':' ↓'):''):''
+ $('list').innerHTML=filtered().map(r=>'<tr tabindex="0" id="r'+r[0]+'" data-id="'+r[0]+'" class="'+(sel==r[0]?'sel':'')+'"><td>'+r[1]+'<br><small>'+r[0]+' '+r[4]+'</small></td><td>'+fmt(r[2])+'<br><small>'+r[5]+'</small></td><td>'+(y.value?fmt(r[3]):'')+'<br><small>'+r[6]+'</small></td></tr>').join('')
+}
+Promise.all(['madrid','limites','trafico'].map(k=>fetch('datos/atlas_'+k+'.json').then(r=>r.json()))).then(d=>{
+ [atlas,geo,cells]=d
+ document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>init(b.dataset.l))
+ $('hot').onclick=()=>init('barrio',true)
+ $('find').oninput=table;$('filter').oninput=()=>{options();x.onchange()}
+ x.onchange=()=>{hot=false;$('hot').classList.remove('active');document.querySelector('[data-l="'+level+'"]').classList.add('active');order=2;asc=false;render()}
+ y.onchange=()=>{order=2;render()}
+ for(let i of [2,3])$(i==2?'a':'b').onclick=()=>{asc=order==i?!asc:false;order=i;table()}
+ $('list').onclick=e=>choose(e.target.closest('tr').dataset.id)
+ $('list').onkeydown=e=>{if(e.key=='Enter')choose(e.target.dataset.id)}
+ map.onclick=e=>{let t=e.target;if(t.dataset.id)choose(t.dataset.id);if(t.dataset.n){$('detail').textContent=t.dataset.n+' expedientes · celda de 250 m';center=[+t.getAttribute('cx'),+t.getAttribute('cy')];view()}}
+ $('plus').onclick=()=>{zoom=Math.min(32,zoom*1.7);view()};$('minus').onclick=()=>{zoom=Math.max(1,zoom/1.7);if(zoom==1)center=null;view()};$('reset').onclick=()=>{zoom=1;center=null;view()}
+ $('csv').onclick=()=>{let lines=[['Código','Territorio',meta(x.value).nombre,y.value?meta(y.value).nombre:'','Distrito','Referencia A','Referencia B'],...filtered()];let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+lines.map(row=>row.map(v=>'"'+(typeof v=='number'?String(v).replace('.',','):String(v??'')).replaceAll('"','""')+'"').join(';')).join('\n')],{type:'text/csv'}));a.download='Madrid-'+level+'-'+x.value+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+ init('municipio')
+}).catch(e=>{$('notice').textContent='Error al cargar los datos. Recarga la página.';console.error(e)})
+</script></html>

@@ -1,5 +1,7 @@
 # OpenInfraES — la infraestructura de España, en datos
 
+**[Atlas de Madrid](madrid.html)** · [Fuentes y método](docs/ATLAS-MADRID.md) · 179 municipios, 21 distritos y 131 barrios.
+
 **Visor:** <https://openinfraes-ntizar-ntizar.apps.nan.builders> · **Copia estática:** <https://ntizar.github.io/OpenInfraES/>
 
 **273 capas en 22 grupos temáticos** · 728.052 objetos · 1.435 campos distintos · 28 organismos · sin clave de API
@@ -324,7 +326,7 @@ Si no hay regla, se dice; no se improvisa una cifra.
 
 **Como MCP.** El servidor MCP se sirve en producción: `POST https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp`
 (JSON-RPC 2.0, Streamable HTTP, sin clave ni registro) y su página con las instrucciones para Claude,
-ChatGPT, Gemini, Claude Code, Cursor y VS Code en `GET /mcp`. 36 herramientas sobre las mismas capas
+ChatGPT, Gemini, Claude Code, Cursor y VS Code en `GET /mcp`. 39 herramientas sobre las mismas capas
 que ve el visor, más seis del INE: resumen coyuntural, indicador, territorio, lista, `es.ine.buscar`
 —que busca en las 166 operaciones del INE: **1.201 series buscables** de 1.412 recogidas— y
 `es.ine.serie`, el histórico de una serie por su código.

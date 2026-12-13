@@ -3860,7 +3860,113 @@ def t_estudio_cobertura(args: dict) -> dict:
     return responder(tool, texto + ". " + nota, datos, ids, ids, t0)
 
 
+def _atlas_madrid():
+    return cargar_json("atlas_madrid.json")
+
+
+def _atlas_fuente(atlas, escala, k):
+    info = dict(atlas["meta"][k])
+    if escala != "municipio" and (k.startswith("pob") or "panel 2025" in info["nombre"] or k == "densidad"):
+        info["url"] = atlas["paneles"][int(escala == "barrio")]
+    if escala == "municipio" and k in ("area", "densidad"):
+        info["url"] = "https://github.com/Ntizar/OpenInfraES/blob/main/datos/municipios/28.geojson"
+    return info
+
+
+def t_madrid_indicadores(args):
+    tool = "es.madrid.indicadores"
+    atlas = _atlas_madrid()
+    escala = args.get("escala", "municipio")
+    q = _norm(args.get("buscar", ""))
+    items = {k: _atlas_fuente(atlas, escala, k) for k, v in atlas["meta"].items()
+             if escala in v["escalas"] and q in _norm(k + " " + v["nombre"])}
+    return responder(tool, f"{len(items)} indicadores por {escala}. " +
+                     ", ".join(items), {"indicadores": items, "corte": atlas["fecha"]}, [],
+                     vivos=[{"organismo": "OpenInfraES", "url":
+                             "https://ntizar.github.io/OpenInfraES/madrid.html"}])
+
+
+def t_madrid_comparar(args):
+    import statistics
+    tool = "es.madrid.comparar"
+    atlas = _atlas_madrid()
+    escala = args["escala"]
+    keys = args["indicadores"]
+    rows = atlas["datos"].get(escala)
+    if not rows or not isinstance(keys, list) or not 1 <= len(keys) <= 8 or any(
+            escala not in atlas["meta"].get(k, {}).get("escalas", []) for k in keys):
+        return error(tool, "Indicadores o escala incorrectos", "Consulta es.madrid.indicadores")
+    wanted = {_norm(s) for s in args.get("zonas", [])}
+    values = []
+    for code, row in rows.items():
+        if wanted and _norm(code) not in wanted and _norm(row["nombre"]) not in wanted:
+            continue
+        result = {"codigo": code, "nombre": row["nombre"], **{k: row.get(k) for k in keys}}
+        if escala != "municipio":
+            result.update({k: v for k, v in row.items() if k.startswith("ref")})
+        values.append(result)
+    if not values:
+        return error(tool, "Sin coincidencias", "Prueba con códigos o nombres completos")
+    values.sort(key=lambda v: (v[keys[0]] is None, -(v[keys[0]] or 0)))
+    metrics = {k: _atlas_fuente(atlas, escala, k) for k in keys}
+    note = ("Corte " + atlas["fecha"] + ". Null indica dato ausente. refAAAA indica el año declarado "
+            "en el panel AAAA. DGT cuenta siniestros con víctimas y Policía expedientes. "
+            "Los barrios excluyen puntos sin ubicación compatible. Correlación descriptiva, sin inferir causalidad.")
+    result = {"escala": escala, "indicadores": metrics, "filas": values, "nota": note,
+              "sin_coincidencia": sorted(wanted - {_norm(v[k]) for v in values for k in ('codigo', 'nombre')})}
+    if len(keys) == 2:
+        pairs = [(r[keys[0]], r[keys[1]]) for r in values if all(r[k] is not None for k in keys)]
+        result["pares"] = len(pairs)
+        result["pearson"] = None
+        if len(pairs) >= 3 and all(len(set(col)) > 1 for col in zip(*pairs)):
+            result["pearson"] = round(statistics.correlation(*zip(*pairs)), 5)
+    sources = [{"organismo": "Atlas Madrid", "producto": m["nombre"], "url": m["url"]}
+               for m in metrics.values()]
+    return responder(tool, f"{len(values)} territorios. " + note + " " +
+                     json.dumps(values[:5], ensure_ascii=False), result, [], vivos=sources)
+
+
+def t_madrid_trafico(args):
+    tool = "es.madrid.trafico"
+    atlas = _atlas_madrid()
+    limit = args.get("limite", 20)
+    if type(limit) is not int or not 1 <= limit <= 100:
+        return error(tool, "Límite inválido", "Usa de 1 a 100")
+    cells = sorted(cargar_json("atlas_trafico.json"), key=lambda v: -v[2])
+    note = ("Madrid capital 2025. Celdas UTM de 250 m, coordenadas del centro. "
+            "Expedientes con barrio compatible. La concentración no mide riesgo por viaje.")
+    return responder(tool, note, {"columnas": ["lon", "lat", "expedientes"], "celdas": cells[:limit],
+                                 "total": atlas["control"]["2025"][0], "asignados": sum(v[2] for v in cells),
+                                 "nota": note}, [], vivos=[{"organismo": "Policía Municipal de Madrid",
+                                  "url": atlas["meta"]["pol2025_0"]["url"]}])
+
+
+_ESCALA_MADRID = {"type": "string", "enum": ["municipio", "distrito", "barrio"]}
 HERRAMIENTAS = [
+    {
+        "name": "es.madrid.indicadores",
+        "fn": t_madrid_indicadores,
+        "ejemplo": {"escala": "distrito", "buscar": "siniestros"},
+        "description": "Descubre claves, unidades y fuentes del atlas de Madrid. Municipios de la Comunidad o distritos y barrios de la capital. Para siniestros busca DGT en municipios y Policía en la capital.",
+        "inputSchema": {"type": "object", "properties": {"escala": _ESCALA_MADRID, "buscar": {"type": "string"}}},
+    },
+    {
+        "name": "es.madrid.comparar",
+        "fn": t_madrid_comparar,
+        "ejemplo": {"escala": "municipio", "indicadores": ["dgt2024_34", "poblacion"]},
+        "description": "Clasifica territorios de Madrid por el primer indicador. Usa claves de es.madrid.indicadores. Con dos indicadores calcula Pearson sobre pares completos. Zonas opcionales por código o nombre exacto.",
+        "inputSchema": {"type": "object", "required": ["escala", "indicadores"], "properties": {
+            "escala": _ESCALA_MADRID, "indicadores": {"type": "array", "items": {"type": "string"}, "minItems": 1, "maxItems": 8},
+            "zonas": {"type": "array", "items": {"type": "string"}}}},
+    },
+    {
+        "name": "es.madrid.trafico",
+        "fn": t_madrid_trafico,
+        "ejemplo": {"limite": 5},
+        "description": "Celdas de 250 metros con más accidentes registrados en Madrid capital en 2025, por expediente único de Policía Municipal.",
+        "inputSchema": {"type": "object", "properties": {"limite": {"type": "integer", "minimum": 1, "maximum": 100}}},
+    },
+
     {
         "name": "es.estudio.cobertura",
         "ejemplo": {"origen": "sanidad-ign", "destino": "estaciones-autobus"},
