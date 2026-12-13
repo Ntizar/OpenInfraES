@@ -4,9 +4,9 @@
  "url": "https://nap.dgt.es/datex2/v3/dgt/VmsPublication/datex2_v37.xml",
  "url_localizaciones": "https://nap.dgt.es/datex2/v3/dgt/DevicePublication/vms_datex2_v37.xml",
  "licencia": "reutilización con atribución",
- "features": 731,
+ "features": 734,
  "paneles_localizados": 2543,
- "descargado": "2026-12-13T01:07:52",
+ "descargado": "2026-12-13T01:23:12",
  "mensajes_top": [
   {
    "texto": "MAQUINAS EN TRATAMIENTO INVERNAL",
@@ -14,7 +14,7 @@
   },
   {
    "texto": "CON NIEBLA MODERE VELOCIDAD",
-   "paneles": 109
+   "paneles": 106
   },
   {
    "texto": "@H @F",
@@ -49,8 +49,8 @@
    "paneles": 7
   }
  ],
- "sha256": "f7d53f5507dacaedda630863817001f0336ffc42dbacdeefc6e082e49240ead6",
- "bytes": 156937,
+ "sha256": "aeb3549b8967ba3b8a6bbcf21af137a7ecb35020caa79b2bc728f861bf7df2da",
+ "bytes": 157572,
  "huella_de": "dgt_paneles.geojson",
- "sellado": "2026-12-13T01:08:07+00:00"
+ "sellado": "2026-12-13T01:23:26+00:00"
 }
