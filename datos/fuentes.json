@@ -2077,6 +2077,40 @@
    "origen_detalle": "Capa 23 de 02_redes_transporte",
    "bytes": 31393
   },
+  "gis-ccaa": {
+   "capa": "gis-ccaa",
+   "titulo": "Farmacias por 10.000 hab. y colegios · comunidad autónoma · 2023",
+   "fuente": "MITECO",
+   "editor": "MITECO",
+   "licencia": "CC BY 4.0",
+   "actualizado": "2026-11-29T18:00:39Z",
+   "descargado": "2026-11-29T18:00:39Z",
+   "features": 19,
+   "fecha_dato": "2023",
+   "url": "https://gis.miteco.gob.es/geoserver/retodemografico/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=retodemografico:id_municipios_23_farma",
+   "metodo": "Suma municipal por código INE. Tasa por 10.000 sobre la población agregada. Geometría NUTS del visor.",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 23582
+  },
+  "gis-provincia": {
+   "capa": "gis-provincia",
+   "titulo": "Farmacias por 10.000 hab. y colegios · provincia · 2023",
+   "fuente": "MITECO",
+   "editor": "MITECO",
+   "licencia": "CC BY 4.0",
+   "actualizado": "2026-11-29T18:00:39Z",
+   "descargado": "2026-11-29T18:00:39Z",
+   "features": 52,
+   "fecha_dato": "2023",
+   "url": "https://gis.miteco.gob.es/geoserver/retodemografico/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=retodemografico:id_municipios_23_farma",
+   "metodo": "Suma municipal por código INE. Tasa por 10.000 sobre la población agregada. Geometría NUTS del visor.",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 44510
+  },
   "incendios-effis": {
    "capa": "incendios-effis",
    "titulo": "Incendios forestales · superficie quemada (EFFIS)",
@@ -2212,6 +2246,23 @@
    "origen_txt": "Sin declarar",
    "origen_detalle": "Sin declarar",
    "bytes": 99185
+  },
+  "madrid-tasacion": {
+   "capa": "madrid-tasacion",
+   "titulo": "Tasación libre · municipios de Madrid · 2T 2026 (€/m²)",
+   "fuente": "Comunidad de Madrid",
+   "editor": "Comunidad de Madrid",
+   "licencia": "CC BY 4.0",
+   "actualizado": "2026-12-13",
+   "descargado": "2026-12-13",
+   "features": 179,
+   "fecha_dato": "2026T2",
+   "url": "https://datos.comunidad.madrid/dataset/valor_tasado_vivienda_municipio_antiguedad",
+   "metodo": "Vivienda libre, €/m². Municipios de más de 25.000 habitantes. Sin dato no implica precio cero.",
+   "origen": "sin",
+   "origen_txt": "Sin declarar",
+   "origen_detalle": "Sin declarar",
+   "bytes": 112723
   },
   "madrid-vivienda": {
    "capa": "madrid-vivienda",
@@ -5220,5 +5271,5 @@
    "kb": 6
   }
  },
- "total_capas": 307
+ "total_capas": 310
 }

@@ -70,7 +70,9 @@ Reglas, sin excepciones:
    es.capa.lista para encontrar el id, es.capa.esquema para los campos, es.capa.agregado para una
    cifra, es.capa.consulta para lo que cae en un recuadro y es.capa.cerca para lo que hay alrededor
    de un punto. El parámetro `zona` de es.capa.agregado acepta una provincia o una comunidad autónoma.
-10. Una cifra sobre una capa sale SIEMPRE de es.capa.agregado o de es.metricas. No cuentes ni sumes tú,
+10. Para fichas territoriales y valor tasado en €/m² usa es.gis.ficha. Especifica escala, zona y trimestre.
+    No sustituyas precios de barrio por los municipales ni confundas el IPV con precios, alquileres o tasaciones.
+    Para las demás cifras de capas usa es.capa.agregado o es.metricas. No cuentes ni sumes tú,
     ni siquiera los pocos objetos que vienen en una muestra.
 11. Si es.capa.agregado devuelve 0, mira «valores que sí existen en la capa» antes de decir que no hay.
 12. Al dar una cifra de capa, di la capa, el filtro aplicado y la fecha del dato que trae la fuente.

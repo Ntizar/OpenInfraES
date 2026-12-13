@@ -55,7 +55,7 @@ else:
     from prioridad import enlace_productor, prioridad
 from pathlib import Path
 
-VERSION = "1.7.0"
+VERSION = "1.8.0"
 SERVIDOR = "mcp-openinfra"
 PROTOCOLOS = {"2024-11-05", "2025-03-26", "2025-06-18"}
 
@@ -2097,6 +2097,10 @@ def t_capa_agregado(args: dict) -> dict:
     if op not in ("cuenta", "suma", "media", "min", "max"):
         return error("es.capa.agregado", f"operación desconocida: {args.get('operacion')}",
                      "usa cuenta, suma, media, min o max")
+    if c['id'] in ('madrid-tasacion','gis-ccaa','gis-provincia') and (
+        campo.lower() in ('eur_m2','hasta_5','mas_5','anual_pct','trimestral_pct','farmacias_10000') and op in ('suma','media')):
+        return error("es.capa.agregado","La capa incluye territorios sin dato y las tasas o precios no se suman ni se promedian directamente",
+                     "Usa es.gis.ficha con escala y zona para el valor territorial, o min/max para extremos")
     # Si el campo que piden es una medición vieja del mismo concepto, se dice antes de dar el número.
     aviso_vig = _aviso_vigencia(campo) if campo else None
     zona = (args.get("zona") or "").strip()
@@ -2124,6 +2128,7 @@ def t_capa_agregado(args: dict) -> dict:
     acc: dict[str, dict] = {}
     distintos: dict[str, int] = {}
     parcial = False
+    con_tasacion = 0
     ultimo = None
     caja_tiempo = time.time() + 25
     for f in _objetos_de(rel):
@@ -2153,6 +2158,8 @@ def t_capa_agregado(args: dict) -> dict:
             continue
         n += 1
         ultimo = props
+        if c["id"]=="madrid-tasacion" and props.get("eur_m2") is not None:
+            con_tasacion += 1
         if agrupar:
             v = props.get(agrupar)
             # Se agrupa por SIGNIFICADO, no por código: `viaduct` y `viaduct/yes` son lo mismo y
@@ -2247,6 +2254,9 @@ def t_capa_agregado(args: dict) -> dict:
                           + (f" sobre {n} objetos" if n else "")
                           + (f" en {etiqueta_zona}" if etiqueta_zona else "")
                           + f" (con dato en {cobertura} de {n})")
+    if c["id"]=="madrid-tasacion":
+        datos["municipios_con_tasacion"] = con_tasacion
+        lineas.append(f"Municipios con tasación: {con_tasacion} de {n}.")
     if orden:
         lineas.append("por " + agrupar + ": "
                       + ", ".join(f"{k} {v}" for k, v in orden[:12])
@@ -3335,7 +3345,7 @@ _INE_ALIAS = {
     "ipc": "ipc-anual", "inflacion": "ipc-anual", "precios": "ipc-anual",
     "pib": "pib-anual", "crecimiento": "pib-anual", "economia": "pib-anual",
     "pobreza": "pobreza", "pobre": "pobreza",
-    "vivienda": "ipv-anual", "alquiler": "ipv-anual", "precio de la vivienda": "ipv-anual",
+    "vivienda": "ipv-anual", "precio de la vivienda": "ipv-anual",
     "esperanza de vida": "esperanza-vida", "mortalidad": "esperanza-vida",
     "turismo": "turistas", "turistas": "turistas",
     "empresas": "empresas", "tejido empresarial": "empresas",
@@ -4027,6 +4037,92 @@ def _atlas_fuente(atlas, escala, k):
     return info
 
 
+def t_gis_ficha(args):
+    tool = "es.gis.ficha"
+    escala = args.get("escala")
+    zona = args.get("zona")
+    series = cargar_json("gis-series.json")
+    periodo = args.get("periodo", max(series))
+    if not isinstance(periodo, str) or periodo not in series:
+        return error(tool, "Trimestre no disponible", ", ".join(sorted(series)))
+    if not isinstance(zona, str) or not _norm(zona):
+        return error(tool, "Indica un nombre o código territorial como texto")
+    capas = {"municipio":"perfil_municipal", "provincia":"gis-provincia", "ccaa":"gis-ccaa",
+             "distrito":"madrid-distritos", "barrio":"madrid-barrios"}
+    if escala == "pais" and _norm(zona) in ("es", "espana"):
+        p = {"nombre":"España", "codigo":"ES"}
+    elif isinstance(escala, str) and escala in capas:
+        def coincide(r):
+            claves = {"municipio":("municipio","cod_ine"), "ccaa":("nombre","codigo","ccaa"),
+                      "provincia":("nombre","codigo","provincia")}.get(escala, ("nombre","codigo"))
+            return any(_norm(r.get(k, "")) == _norm(zona) for k in claves)
+        opciones = [f["properties"] for f in cargar_json(capas[escala]+".geojson")["features"]
+                    if coincide(f["properties"])]
+        if len(opciones) != 1:
+            return error(tool, f"{len(opciones)} coincidencias para {zona} en {escala}",
+                         "Usa el código territorial. Distritos y barrios solo en Madrid capital. " +
+                         ", ".join(r.get("cod_ine",r.get("codigo","")) for r in opciones[:10]))
+        p = opciones[0]
+    else:
+        return error(tool, "Escala desconocida o país distinto de España")
+    cod = p.get("cod_ine") or p["codigo"]
+    nombre = p.get("nombre") or p["municipio"]
+    d = {"escala":escala,"nombre":nombre,"codigo":cod,"periodo_tasacion":periodo}
+    fuentes, vivos = [], []
+    if escala in ("municipio","provincia","ccaa"):
+        d["servicios_2023"] = {k:p[k] for k in ("poblacion_2023","farmacias","colegios_primaria")}
+        d["servicios_2023"]["farmacias_10000"] = (round(p["farmacias"]*10000/p["poblacion_2023"],2)
+                                                 if p["poblacion_2023"] else None)
+        d["municipios"] = p.get("municipios",1)
+        d["ccaa"] = p["ccaa"]
+        if "provincia" in p:
+            d["provincia"] = p["provincia"]
+        if escala == "municipio":
+            d["perfil_miteco"] = p
+            nuts2,nuts3,autonomia,provincia,base = cargar_json("gis-codigos.json")[cod]
+            d["codigos"] = dict(nuts2=nuts2,nuts3=nuts3,ccaa_ine=autonomia,provincia_ine=provincia)
+            d["poblacion_2014"] = base
+            vivos.append(dict(organismo="MITECO",url=cargar_json("perfil_municipal_recibo.json")["endpoint"],fecha_dato="2023"))
+            m = next((f["properties"] for f in cargar_json("municipios/"+cod[:2]+".geojson")["features"]
+                      if f["properties"]["cod_ine"] == cod), None)
+            if m:
+                d["padron"] = {k:m.get(k) for k in ("poblacion","anio_poblacion","area_km2")}
+                fuentes.append("municipios")
+            if cod.startswith("28"):
+                for cid,k in [("madrid-vivienda","compraventas_2025"),("madrid-dgt","siniestros_2024"),
+                              ("madrid-educacion","educacion"),("madrid-dea","desfibriladores"),("madrid-afiliacion","afiliacion_dic_2025")]:
+                    r = next((f["properties"] for f in cargar_json(cid+".geojson")["features"]
+                              if f["properties"]["codigo"]==cod),None)
+                    if r:
+                        d[k] = {x:y for x,y in r.items() if isinstance(y,(int,float)) or y is None}
+                        fuentes.append(cid)
+        else:
+            fuentes.append(capas[escala])
+    elif escala in ("distrito","barrio"):
+        d["siniestros_policiales"] = p
+        d["municipio"] = "Madrid"
+        fuentes.append(capas[escala])
+    # Solo Madrid es uniprovincial con serie autonómica incluida en este producto.
+    clave = "13" if escala=="provincia" and cod=="28" else cod
+    precio = series[periodo].get(clave) if escala in ("municipio","ccaa","pais") or (escala=="provincia" and cod=="28") else None
+    d["tasacion"] = precio
+    d["unidad_tasacion"] = "€/m² de vivienda libre, salvo protegida. Variaciones en %."
+    if precio:
+        slug = "valor_tasado_vivienda_municipio_antiguedad" if escala=="municipio" else "valor_tasado_vivienda_tipo"
+        vivos.append(dict(organismo="Comunidad de Madrid",url="https://datos.comunidad.madrid/dataset/"+slug,fecha_dato=periodo))
+        d["ambito_fuente"] = "ccaa" if escala=="provincia" else escala
+    valor = (precio or {}).get("eur_m2")
+    texto = f"{nombre} ({escala}, {cod}) · {periodo}. "
+    texto += f"Valor tasado de vivienda libre: {valor} €/m²." if valor is not None else "Sin tasación disponible a esta escala."
+    if escala=="provincia" and precio:
+        texto += " Serie de la Comunidad de Madrid, territorio coincidente."
+    if "servicios_2023" in d:
+        texto += f" En 2023: {p['poblacion_2023']} habitantes, {p['farmacias']} farmacias y {p['colegios_primaria']} colegios de primaria."
+    if "siniestros_policiales" in d:
+        texto += f" Madrid capital, {p['siniestros']} siniestros asignados en 2025."
+    return responder(tool,texto,d,fuentes,vivos=vivos)
+
+
 def t_madrid_indicadores(args):
     tool = "es.madrid.indicadores"
     atlas = _atlas_madrid()
@@ -4097,6 +4193,16 @@ def t_madrid_trafico(args):
 
 _ESCALA_MADRID = {"type": "string", "enum": ["municipio", "distrito", "barrio"]}
 HERRAMIENTAS = [
+    {
+        "name": "es.gis.ficha",
+        "fn": t_gis_ficha,
+        "ejemplo": {"escala":"municipio","zona":"28079","periodo":"2026T2"},
+        "description": "Cruza por código INE población y servicios de España. Tasación de vivienda libre en €/m² para 28 municipios de Madrid, Comunidad de Madrid y España. Distritos y barrios solo de Madrid capital, sin imputar precios. La escala es obligatoria. No confundir tasación con compraventa o alquiler.",
+        "inputSchema": {"type":"object","required":["escala","zona"],"properties":{
+            "escala":{"type":"string","enum":["municipio","provincia","ccaa","pais","distrito","barrio"]},
+            "zona":{"type":"string","description":"Nombre exacto o código INE con ceros iniciales. Para país, España."},
+            "periodo":{"type":"string","description":"Trimestre para tasaciones, de 2023T1 a 2026T2. Por defecto el último."}}},
+    },
     {
         "name": "es.madrid.indicadores",
         "fn": t_madrid_indicadores,

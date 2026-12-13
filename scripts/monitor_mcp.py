@@ -43,13 +43,17 @@ def comprobar(base, version=None):
     if info["protocolVersion"] != "2025-06-18":
         raise ValueError("Negociación MCP incorrecta")
     herramientas = [h["name"] for h in pedir("tools/list")["tools"]]
-    if len(set(herramientas)) != len(herramientas) or len(herramientas) < 39:
+    if len(set(herramientas)) != len(herramientas) or len(herramientas) < 40:
         raise ValueError("Registro incompleto o duplicado")
     def llamar(nombre, **args):
         r = pedir("tools/call", name=nombre, arguments=args)
         if r.get("isError") or r["meta"]["toolName"] != nombre:
             raise ValueError(f"{nombre}: error de herramienta")
         return r["structuredContent"], r["content"][0]["text"], r["meta"]
+    for escala, valor in [("municipio",5418.4),("ccaa",4089.6),("pais",2355.0)]:
+        ficha, _, _ = llamar("es.gis.ficha", escala=escala, zona="España" if escala=="pais" else "Madrid", periodo="2026T2")
+        if ficha["escala"] != escala or ficha["tasacion"]["eur_m2"] != valor:
+            raise ValueError(f"Tasación incorrecta para {escala}")
     for nombre, zona, esperado in [("ciudad-cementerios", "Burgos", 1050),
                                     ("ciudad-cementerios", "municipio de Burgos", 8),
                                     ("nucleos", "provincia de Burgos", 1274)]:

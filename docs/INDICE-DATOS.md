@@ -2,7 +2,7 @@
 
 <!-- GENERADO por scripts/indice_datos.py — no editar a mano. -->
 
-**281 capas de datos · 732.668 objetos · 23 grupos · 10 capas WMS · actualizado el 2026-12-13.**
+**284 capas de datos · 732.918 objetos · 23 grupos · 10 capas WMS · actualizado el 2026-12-13.**
 
 Cada fila dice **qué información aporta la capa** (título y campos con los que se consulta), cuántos objetos tiene, **quién publica el dato**, con qué licencia, de cuándo es el dato y la URL exacta de la fuente. Las capas WMS y los intermedios del pipeline van en secciones aparte: no son capas de datos.
 
@@ -14,8 +14,8 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 | [Costas](#costas) | 40 | 13.541 |
 | [Transporte](#transporte) | 37 | 275.923 |
 | [Medio ambiente](#medio-ambiente) | 23 | 24.514 |
+| [Demografía](#demografía) | 10 | 54.361 |
 | [Generación](#generación) | 9 | 9.952 |
-| [Demografía](#demografía) | 8 | 54.290 |
 | [Madrid](#madrid) | 8 | 4.302 |
 | [Ciudad](#ciudad) | 8 | 56.752 |
 | [Servicios](#servicios) | 7 | 51.618 |
@@ -27,13 +27,13 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 | [Riesgo](#riesgo) | 5 | 10.255 |
 | [Red eléctrica](#red-eléctrica) | 4 | 5.593 |
 | [Clima](#clima) | 4 | 3.318 |
-| [Vivienda](#vivienda) | 2 | 8.130 |
+| [Vivienda](#vivienda) | 3 | 8.309 |
 | [Sanidad](#sanidad) | 2 | 3.951 |
 | [Equipamientos](#equipamientos) | 2 | 3.540 |
 | [Relieve](#relieve) | 2 | 19.739 |
 | [Riesgo de inundación](#riesgo-de-inundación) | 2 | 3.115 |
 | [Patrimonio](#patrimonio) | 1 | 20.116 |
-| **Total** | **281** | **732.668** |
+| **Total** | **284** | **732.918** |
 
 ## Agua
 
@@ -244,6 +244,21 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 | `red-natura` | **Red Natura 2000 (LIC y ZEPA).** Nombre, Categoría de calidad del aire. | 1.790 | IGN · SignA (SCNE), servicios GIS | CC BY 4.0 · © Instituto Geográfico Nacional de España | — | 2026-11-25 | [https://serviciosgis.ign.es/servicios/rest/services/Signa/Esp…](https://serviciosgis.ign.es/servicios/rest/services/Signa/Espacios_Protegidos/MapServer) | query ArcGIS REST f=geojson sobre Espacios_Protegidos/5 y /6 |
 | `miteco-ea-re-vertedero` | **Vertedero de Residuos.** Municipio, Provincia, Comunidad autónoma, Latitud, Longitud. | 259 | MITECO · GeoServidor OGC API | Reutilización Ley 37/2007 con atribución | — | 2026-12-03 | [https://gis.miteco.gob.es/geoserver/ogc/features/v1/collectio…](https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/evaluacionambiental:re_vertedero) | OGC API Features (GeoJSON), paginado con startIndex |
 
+## Demografía
+
+| Capa | Aporta | Objetos | Editor | Licencia | Fecha dato | Descargado | URL | Método |
+|---|---|---:|---|---|---|---|---|---|
+| `ine-densidad` | **Densidad de población.** Nombre, Superficie, Población, Tramo de población, Tramo de densidad. | 52 | INE (padrón y EPA) + Eurostat (geometrías NUTS 2021) | datos abiertos INE · Eurostat CC BY 4.0 | 2026-12-13 | 2026-12-13 | — | población / superficie del polígono |
+| `miteco-reto-proyectossingulares` | **Distribución proyectos singulares.** Municipio, Provincia, Comunidad autónoma. | 494 | MITECO · GeoServidor OGC API | Reutilización Ley 37/2007 con atribución | — | 2026-12-03 | [https://gis.miteco.gob.es/geoserver/ogc/features/v1/collectio…](https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/retodemografico:proyectossingulares) | OGC API Features (GeoJSON), paginado con startIndex |
+| `gis-ccaa` | **Farmacias por 10.000 hab. y colegios · comunidad autónoma · 2023.** Población 2023, Nombre, Municipios incluidos, Comunidad autónoma, Tramo. | 19 | MITECO | CC BY 4.0 | 2023 | 2026-11-29T18:00:39Z | [https://gis.miteco.gob.es/geoserver/retodemografico/ows?servi…](https://gis.miteco.gob.es/geoserver/retodemografico/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=retodemografico:id_municipios_23_farma) | Suma municipal por código INE. Tasa por 10.000 sobre la población agregada. Geometría NUTS del visor. |
+| `gis-provincia` | **Farmacias por 10.000 hab. y colegios · provincia · 2023.** Provincia, Población 2023, Nombre, Municipios incluidos, Comunidad autónoma, Tramo. | 52 | MITECO | CC BY 4.0 | 2023 | 2026-11-29T18:00:39Z | [https://gis.miteco.gob.es/geoserver/retodemografico/ows?servi…](https://gis.miteco.gob.es/geoserver/retodemografico/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=retodemografico:id_municipios_23_farma) | Suma municipal por código INE. Tasa por 10.000 sobre la población agregada. Geometría NUTS del visor. |
+| `municipios` | **Municipios (polígono y población).** Nombre, Nombre normalizado (búsqueda), Población, Año del padrón, Superficie, Provincia. | 8.128 | INE / Eurostat | © EuroGeographics (GISCO) · INE datos abiertos | 2025 | 2026-11-20 | [https://www.ine.es](https://www.ine.es) | polígonos LAU 1M de Eurostat GISCO cruzados POR CÓDIGO INE (LAU_ID) con las cifras oficiales del padrón (INE, tabla 29005 en CSV, columna Municipios = código + nombre) |
+| `nucleos` | **Núcleos de población (IGN).** Municipio, Provincia, Código INE, Nombre, Población. | 37.469 | Instituto Geográfico Nacional (SCNE) | CC BY 4.0 · © Instituto Geográfico Nacional de España | — | 2026-11-25T09:41:27Z | [https://serviciosgis.ign.es/servicios/rest/services/Signa/01_…](https://serviciosgis.ign.es/servicios/rest/services/Signa/01_unidades_administrativas/MapServer/12) | query f=geojson sobre Signa/01_unidades_administrativas/12, paginado de 1000 en 1000, redondeo a 5 decimales |
+| `perfil-municipal` | **Perfil socioeconómico municipal (MITECO 2023).** Provincia, Comunidad autónoma, Población 2023, Población extranjera (%). | — | — | — | — | — | — | — |
+| `ine-ccaa` | **Población por comunidad.** Nombre, Superficie, Población, Tramo de población, Tramo de densidad, Tramo de paro. | 19 | INE (padrón y EPA) + Eurostat (geometrías NUTS 2021) | datos abiertos INE · Eurostat CC BY 4.0 | 2026-12-13 | 2026-12-13 | [https://www.ine.es/jaxiT3/Tabla.htm?t=2852](https://www.ine.es/jaxiT3/Tabla.htm?t=2852) | padrón del INE cruzado por nombre con polígonos NUTS de Eurostat |
+| `ine-provincias` | **Población por provincia.** Nombre, Superficie, Población, Tramo de población, Tramo de densidad. | 52 | INE (padrón y EPA) + Eurostat (geometrías NUTS 2021) | datos abiertos INE · Eurostat CC BY 4.0 | 2026-12-13 | 2026-12-13 | [https://www.ine.es/jaxiT3/Tabla.htm?t=2852](https://www.ine.es/jaxiT3/Tabla.htm?t=2852) | padrón del INE cruzado por nombre con polígonos NUTS de Eurostat |
+| `ine-paro` | **Tasa de paro (EPA).** Nombre, Superficie, Población, Tramo de población, Tramo de densidad, Tramo de paro. | 19 | INE (padrón y EPA) + Eurostat (geometrías NUTS 2021) | datos abiertos INE · Eurostat CC BY 4.0 | 2026-12-13 | 2026-12-13 | [https://www.ine.es/jaxiT3/Tabla.htm?t=14506](https://www.ine.es/jaxiT3/Tabla.htm?t=14506) | EPA del INE (tabla 14506) cruzada por nombre con NUTS 2021 |
+
 ## Generación
 
 | Capa | Aporta | Objetos | Editor | Licencia | Fecha dato | Descargado | URL | Método |
@@ -257,19 +272,6 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 | `residuos` | **Residuos radiactivos y ciclo del combustible.** Provincia, Municipio, Nombre, Categoría de calidad del aire, Descripción, Estado. | 14 | ENRESA | CC-BY-4.0 | 2026-09-22 | 2026-12-13 | [https://www.enresa.es](https://www.enresa.es) | Instalaciones de gestión de residuos |
 | `resto` | **Resto del parque.** Provincia, Municipio, Nombre, Potencia (MW), Comunidad, Estado. | — | colaboradores de OSM | ODbL 1.0 | — | 2026-12-13 | [https://www.openstreetmap.org](https://www.openstreetmap.org) | Overpass API (power=line, pipeline, plant) · subconjunto: resto de tecnologias |
 | `plantas` | **Todas las plantas (con potencia).** Provincia, Municipio, Nombre, Potencia (MW), Comunidad, Estado. | 5.797 | REE · Registro administrativo de instalaciones de producción | condiciones del editor | — | 2026-12-13 | [https://www.ree.es](https://www.ree.es) | registro RAIPEE cruzado con ELECTRA |
-
-## Demografía
-
-| Capa | Aporta | Objetos | Editor | Licencia | Fecha dato | Descargado | URL | Método |
-|---|---|---:|---|---|---|---|---|---|
-| `ine-densidad` | **Densidad de población.** Nombre, Superficie, Población, Tramo de población, Tramo de densidad. | 52 | INE (padrón y EPA) + Eurostat (geometrías NUTS 2021) | datos abiertos INE · Eurostat CC BY 4.0 | 2026-12-13 | 2026-12-13 | — | población / superficie del polígono |
-| `miteco-reto-proyectossingulares` | **Distribución proyectos singulares.** Municipio, Provincia, Comunidad autónoma. | 494 | MITECO · GeoServidor OGC API | Reutilización Ley 37/2007 con atribución | — | 2026-12-03 | [https://gis.miteco.gob.es/geoserver/ogc/features/v1/collectio…](https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/retodemografico:proyectossingulares) | OGC API Features (GeoJSON), paginado con startIndex |
-| `municipios` | **Municipios (polígono y población).** Nombre, Nombre normalizado (búsqueda), Población, Año del padrón, Superficie, Provincia. | 8.128 | INE / Eurostat | © EuroGeographics (GISCO) · INE datos abiertos | 2025 | 2026-11-20 | [https://www.ine.es](https://www.ine.es) | polígonos LAU 1M de Eurostat GISCO cruzados POR CÓDIGO INE (LAU_ID) con las cifras oficiales del padrón (INE, tabla 29005 en CSV, columna Municipios = código + nombre) |
-| `nucleos` | **Núcleos de población (IGN).** Municipio, Provincia, Código INE, Nombre, Población. | 37.469 | Instituto Geográfico Nacional (SCNE) | CC BY 4.0 · © Instituto Geográfico Nacional de España | — | 2026-11-25T09:41:27Z | [https://serviciosgis.ign.es/servicios/rest/services/Signa/01_…](https://serviciosgis.ign.es/servicios/rest/services/Signa/01_unidades_administrativas/MapServer/12) | query f=geojson sobre Signa/01_unidades_administrativas/12, paginado de 1000 en 1000, redondeo a 5 decimales |
-| `perfil-municipal` | **Perfil socioeconómico municipal (MITECO 2023).** Provincia, Comunidad autónoma, Población 2023, Población extranjera (%). | — | — | — | — | — | — | — |
-| `ine-ccaa` | **Población por comunidad.** Nombre, Superficie, Población, Tramo de población, Tramo de densidad, Tramo de paro. | 19 | INE (padrón y EPA) + Eurostat (geometrías NUTS 2021) | datos abiertos INE · Eurostat CC BY 4.0 | 2026-12-13 | 2026-12-13 | [https://www.ine.es/jaxiT3/Tabla.htm?t=2852](https://www.ine.es/jaxiT3/Tabla.htm?t=2852) | padrón del INE cruzado por nombre con polígonos NUTS de Eurostat |
-| `ine-provincias` | **Población por provincia.** Nombre, Superficie, Población, Tramo de población, Tramo de densidad. | 52 | INE (padrón y EPA) + Eurostat (geometrías NUTS 2021) | datos abiertos INE · Eurostat CC BY 4.0 | 2026-12-13 | 2026-12-13 | [https://www.ine.es/jaxiT3/Tabla.htm?t=2852](https://www.ine.es/jaxiT3/Tabla.htm?t=2852) | padrón del INE cruzado por nombre con polígonos NUTS de Eurostat |
-| `ine-paro` | **Tasa de paro (EPA).** Nombre, Superficie, Población, Tramo de población, Tramo de densidad, Tramo de paro. | 19 | INE (padrón y EPA) + Eurostat (geometrías NUTS 2021) | datos abiertos INE · Eurostat CC BY 4.0 | 2026-12-13 | 2026-12-13 | [https://www.ine.es/jaxiT3/Tabla.htm?t=14506](https://www.ine.es/jaxiT3/Tabla.htm?t=14506) | EPA del INE (tabla 14506) cruzada por nombre con NUTS 2021 |
 
 ## Madrid
 
@@ -395,6 +397,7 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 | Capa | Aporta | Objetos | Editor | Licencia | Fecha dato | Descargado | URL | Método |
 |---|---|---:|---|---|---|---|---|---|
 | `ine-ipv` | **Precio de la vivienda (variación anual).** Nombre, Superficie, Población, Tramo de población, Tramo de densidad, Tramo de paro. | 19 | INE (padrón y EPA) + Eurostat (geometrías NUTS 2021) | datos abiertos INE · Eurostat CC BY 4.0 | 2026-12-13 | 2026-12-13 | [https://www.ine.es/jaxiT3/Tabla.htm?t=79540](https://www.ine.es/jaxiT3/Tabla.htm?t=79540) | Índice de Precios de la Vivienda del INE (tabla 79540) sobre polígonos NUTS 2021 |
+| `madrid-tasacion` | **Tasación libre · municipios de Madrid · 2T 2026 (€/m²).** Provincia, Nombre, Comunidad autónoma, Tramo. | 179 | Comunidad de Madrid | CC BY 4.0 | 2026T2 | 2026-12-13 | [https://datos.comunidad.madrid/dataset/valor_tasado_vivienda_…](https://datos.comunidad.madrid/dataset/valor_tasado_vivienda_municipio_antiguedad) | Vivienda libre, €/m². Municipios de más de 25.000 habitantes. Sin dato no implica precio cero. |
 | `vivienda-turistica` | **Viviendas turísticas por municipio (INE).** Provincia, Año del dato de vivienda turística. | 8.111 | INE | datos abiertos INE · reutilización con atribución | 2026 | 2026-12-01 | [https://www.ine.es/jaxiT3/Tabla.htm?t=39363](https://www.ine.es/jaxiT3/Tabla.htm?t=39363) | API Tempus3 (tablas 39363 y 39366) por código de municipio; punto en el centro del bbox municipal, que solo sirve para dibujar |
 
 ## Sanidad

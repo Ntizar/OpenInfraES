@@ -1988,7 +1988,19 @@ const CAPAS = [
   { id:"ine-ipc", grupo:"Economía", label:"IPC general (var. anual)", tipo:"poligono", on:false,
     color:"#3b82f6", fichero:"datos/nuts2_es.geojson", zoomMin:5, opacidad:.62,
     peso:1.1, popupTitulo:"nombre", colorCampo:"color_ipc_var", corteVar:"comunidades_ipc_var" },
-  { id:"ine-ipv", grupo:"Vivienda", label:"Precio de la vivienda (var. anual)", tipo:"poligono", on:false,
+  { id:"madrid-tasacion", grupo:"Vivienda", label:"Tasación libre · municipios de Madrid · 2T 2026 (€/m²)", tipo:"poligono", on:false,
+    color:"#0d9488", fichero:"datos/madrid-tasacion.geojson", zoomMin:8, peso:1, opacidad:.66,
+    popupTitulo:"nombre", colorCampo:"tramo", colores:{"< 2000":"#ccfbf1","2000–2999":"#5eead4","3000–3999":"#0d9488","≥ 4000":"#134e4a","Sin dato":"#94a3b8"},
+    campos:["eur_m2","hasta_5","mas_5","anual_pct","trimestral_pct","periodo","cod_ine"], etiquetas:{eur_m2:"Valor tasado libre (€/m²)",hasta_5:"Hasta 5 años (€/m²)",mas_5:"Más de 5 años (€/m²)",anual_pct:"Variación anual (%)",trimestral_pct:"Variación trimestral (%)"} },
+  { id:"gis-provincia", grupo:"Demografía", label:"Farmacias por 10.000 hab. y colegios · provincia · 2023", tipo:"poligono", on:false,
+    color:"#2563eb", fichero:"datos/gis-provincia.geojson", zoomMin:5, peso:1, opacidad:.68,
+    popupTitulo:"nombre", colorCampo:"tramo", colores:{"< 4":"#dbeafe","4 a < 5":"#93c5fd","5 a < 6":"#2563eb","≥ 6":"#1e3a8a"},
+    campos:["farmacias_10000","farmacias","colegios_primaria","poblacion_2023","municipios","codigo"], etiquetas:{farmacias_10000:"Farmacias por 10.000 hab.",colegios_primaria:"Colegios de primaria",poblacion_2023:"Población 2023",municipios:"Municipios incluidos",codigo:"Código INE"} },
+  { id:"gis-ccaa", grupo:"Demografía", label:"Farmacias por 10.000 hab. y colegios · comunidad autónoma · 2023", tipo:"poligono", on:false,
+    color:"#2563eb", fichero:"datos/gis-ccaa.geojson", zoomMin:5, peso:1, opacidad:.68,
+    popupTitulo:"nombre", colorCampo:"tramo", colores:{"< 4":"#dbeafe","4 a < 5":"#93c5fd","5 a < 6":"#2563eb","≥ 6":"#1e3a8a"},
+    campos:["farmacias_10000","farmacias","colegios_primaria","poblacion_2023","municipios","codigo"], etiquetas:{farmacias_10000:"Farmacias por 10.000 hab.",colegios_primaria:"Colegios de primaria",poblacion_2023:"Población 2023",municipios:"Municipios incluidos",codigo:"Código INE"} },
+  { id:"ine-ipv", grupo:"Vivienda", label:"Índice de precios de vivienda · CCAA (var. anual %)", tipo:"poligono", on:false,
     color:"#f59e0b", fichero:"datos/nuts2_es.geojson", zoomMin:5, opacidad:.62,
     peso:1.1, popupTitulo:"nombre", colorCampo:"color_ipv_var", corteVar:"comunidades_ipv_var" },
   { id:"ine-provincias", grupo:"Demografía", label:"Población por provincia (INE)", tipo:"poligono", on:false,
@@ -2779,7 +2791,7 @@ for (const c of CAPAS) {
 
 // Version de los datos: se sube al regenerar los geojson. Sin ella el navegador puede seguir
 // sirviendo de cache un fichero viejo y los cambios no aparecen por mucho que recargues.
-const VER_DATOS = "2026-12-13mad3";
+const VER_DATOS = "2026-12-13gis";
 
 const grupos = {}, capas = {}, conteo = {}, elementos = {}, datos = {}, INDICE = [];
 let INFO_CAPA = null;   // la capa cuyo resumen está abierto en el panel derecho (no se suelta)
@@ -4469,6 +4481,49 @@ async function indicadoresLocales(cod, nodo){
   nodo.innerHTML=html;
 }
 
+let referenciasGIS;
+async function fichaTerritorial(cod, nodo) {
+  if (!nodo || !/^\d{5}$/.test(cod)) return;
+  const cargar = async nombre => {
+    const res = await fetch("datos/" + nombre + "?v=" + VER_DATOS);
+    if (!res.ok) throw Error(nombre);
+    return res.json();
+  };
+  try {
+    referenciasGIS ??= Promise.all(["gis-codigos.json","gis-provincia.geojson","gis-ccaa.geojson","gis-series.json"].map(cargar));
+    const [claves, provincias, autonomias, precios] = await referenciasGIS;
+    if (!nodo.isConnected || !claves[cod]) return;
+    const [nuts2,nuts3,ca,pr,pob] = claves[cod];
+    const zona = (geo, id) => geo.features.find(f=>f.properties.codigo===id)?.properties;
+    const prov = zona(provincias,pr), region = zona(autonomias,ca);
+    if (!prov || !region) return;
+    const tasa = r => r.farmacias_10000.toLocaleString("es-ES",{minimumFractionDigits:2});
+    nodo.innerHTML = '<div class="pd-sec">Territorio · INE '+esc(cod)+'</div>' +
+      '<div class="pd-k"><span>Provincia · '+esc(nuts3)+'</span><span>'+esc(prov.nombre)+'</span></div>' +
+      '<div class="pd-k"><span>Comunidad · '+esc(nuts2)+'</span><span>'+esc(region.nombre)+'</span></div>' +
+      (pob ? '<div class="pd-k"><span>Población municipal 2014</span><span>'+nf(pob)+'</span></div>' : '') +
+      '<div class="pd-nota">Farmacias por 10.000 hab. en 2023 · Provincia '+tasa(prov)+' · Comunidad '+tasa(region)+
+      ' · <a target="_blank" rel="noopener" href="https://gis.miteco.gob.es/geoserver/retodemografico/ows?service=WFS&version=2.0.0&request=GetCapabilities">MITECO ↗</a></div>';
+    if (pr !== "28") return;
+    nodo.insertAdjacentHTML("beforeend", '<div class="pd-sec">Tasación de vivienda libre · €/m²</div>' +
+      '<select aria-label="Trimestre de tasación" style="background:var(--panel-solido);color:var(--tinta);border:1px solid var(--borde);padding:5px"></select><div data-precios></div>' +
+      '<div class="pd-nota"><a target="_blank" rel="noopener" href="https://datos.comunidad.madrid/dataset/valor_tasado_vivienda_municipio_antiguedad">Municipios ↗</a> · <a target="_blank" rel="noopener" href="https://datos.comunidad.madrid/dataset/valor_tasado_vivienda_tipo">Comunidad y España ↗</a></div>');
+    const sel = nodo.querySelector("select");
+    for (const t of Object.keys(precios).sort().reverse()) sel.add(new Option(t,t));
+    sel.onchange = () => {
+      const datos = precios[sel.value];
+      nodo.querySelector("[data-precios]").innerHTML = [[cod,"Municipio"],[ca,"Comunidad"],["ES","España"]].map(([id,titulo])=>{
+        const v=datos[id]?.eur_m2;
+        return '<div class="pd-k"><span>'+titulo+'</span><span>'+(Number.isFinite(v)?v.toLocaleString("es-ES",{minimumFractionDigits:1,useGrouping:"always"}):"Sin dato")+'</span></div>';
+      }).join("");
+    };
+    sel.onchange();
+  } catch (e) {
+    referenciasGIS = null;
+    nodo.textContent = "Comparación territorial no disponible.";
+  }
+}
+
 function abrirPanelDato(p, c, latlng) {
   cerrarPanelesDerecha("dato");
   const panel = document.getElementById("panel-dato");
@@ -4604,7 +4659,7 @@ function abrirPanelDato(p, c, latlng) {
   }
   /* INE: si el dato trae municipio, la ficha enseña la renta de su municipio. La primera vez los
      datos aún no están; cuando llegan se repinta la ficha (una sola vez: `dataset.ine`). */
-  const codMun = codMunicipio(p);
+  const codMun = codMunicipio(p) || (c.id.startsWith("madrid-") && /^28[0-9]{3}$/.test(p.codigo) ? p.codigo : null);
   const blkIne = bloqueIne(p);
   if (codMun && !blkIne) pedirIneMunicipio(() => {
     if (!panel.hidden && panel.dataset.ine !== codMun) abrirPanelDato(p, c, latlng);
@@ -4621,6 +4676,7 @@ function abrirPanelDato(p, c, latlng) {
     foto +
     (hl ? `<div class="pd-hl">${hl}</div>` : "") +
     (filas ? `<div class="pd-grid">${filas}</div>` : "") +
+    (codMun ? '<div data-gis></div>' : "") +
     blkIne +
     (cerca.length
       ? `<div class="pd-sec">A menos de 30 km · capas ya cargadas</div><div class="pd-cerca">` +
@@ -4661,6 +4717,7 @@ function abrirPanelDato(p, c, latlng) {
   };
 
   panel.hidden = false;
+  if(codMun) fichaTerritorial(codMun,cuerpo.querySelector("[data-gis]"));
   if(codMun) indicadoresLocales(codMun,cuerpo.querySelector("[data-local]"));
   panel.dataset.ine = blkIne ? codMun : "";
   const x = document.getElementById("panel-dato-x");

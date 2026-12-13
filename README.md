@@ -1,10 +1,12 @@
 # OpenInfraES — la infraestructura de España, en datos
 
 [Madrid en el mapa](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=8&lat=40.5&lng=-3.7&c=madrid-dgt) · **[Comparador de Madrid](https://openinfraes-ntizar-ntizar.apps.nan.builders/madrid.html)** · [Fuentes y método](docs/ATLAS-MADRID.md) · 179 municipios, 21 distritos y 131 barrios.
+[Fichas GIS por municipio, provincia y comunidad](docs/GIS.md) · [Tasación de vivienda libre en Madrid](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=9&lat=40.53&lng=-3.81&c=madrid-tasacion) · MCP `es.gis.ficha`
+
 
 **Visor:** <https://openinfraes-ntizar-ntizar.apps.nan.builders> · **Copia estática:** <https://ntizar.github.io/OpenInfraES/>
 
-**281 capas en 23 grupos temáticos** · 732.668 objetos · 1.500 campos distintos · 29 organismos · sin clave de API
+**284 capas en 23 grupos temáticos** · 732.918 objetos · 1.507 campos distintos · 29 organismos · sin clave de API
 
 OpenInfraES permite explorar infraestructuras de España, cruzar capas y consultar los datos desde un asistente. El visor muestra los objetos sobre el mapa. El servidor MCP permite contarlos, filtrarlos y recuperar su procedencia.
 
@@ -181,8 +183,8 @@ Consulta las [colecciones del MITECO y su estado de incorporación](docs/DATOS-C
 | **Costas** | 40 | 13.541 |
 | **Transporte** | 37 | 275.923 |
 | **Medio ambiente** | 23 | 24.514 |
+| **Demografía** | 10 | 54.361 |
 | **Generación** | 9 | 9.952 |
-| **Demografía** | 8 | 54.290 |
 | **Madrid** | 8 | 4.302 |
 | **Ciudad** | 8 | 56.752 |
 | **Servicios** | 7 | 51.618 |
@@ -194,13 +196,13 @@ Consulta las [colecciones del MITECO y su estado de incorporación](docs/DATOS-C
 | **Riesgo** | 5 | 10.255 |
 | **Red eléctrica** | 4 | 5.593 |
 | **Clima** | 4 | 3.318 |
-| **Vivienda** | 2 | 8.130 |
+| **Vivienda** | 3 | 8.309 |
 | **Sanidad** | 2 | 3.951 |
 | **Equipamientos** | 2 | 3.540 |
 | **Relieve** | 2 | 19.739 |
 | **Riesgo de inundación** | 2 | 3.115 |
 | **Patrimonio** | 1 | 20.116 |
-| **Total** | **281** | **732.668** |
+| **Total** | **284** | **732.918** |
 <!-- INDICE:FIN -->
 
 **Transporte** — paradas de autobús del NAP, metro y cercanías, red de Adif y AVE, puertos y
@@ -299,7 +301,7 @@ curl -sS https://openinfraes-ntizar-ntizar.apps.nan.builders/api/chat \
 
 ## Consultar el MCP
 
-La URL del conector es `https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp`. Con GET se abre la guía de conexión. Con POST se envían peticiones JSON-RPC 2.0. El registro incluye 39 herramientas sobre las mismas capas del visor y otros productos, incluidas las seis del INE. Consulta `tools/list` para conocer el inventario exacto y los argumentos de cada herramienta.
+La URL del conector es `https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp`. Con GET se abre la guía de conexión. Con POST se envían peticiones JSON-RPC 2.0. El registro incluye 40 herramientas sobre las mismas capas del visor y otros productos, incluidas las seis del INE. Consulta `tools/list` para conocer el inventario exacto y los argumentos de cada herramienta.
 
 ```bash
 curl -sS https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp \
@@ -356,14 +358,14 @@ El monitor está programado dos veces por hora. Una versión inesperada, una cif
 
 | | |
 |---|---|
-| Capas en el visor | **281** |
+| Capas en el visor | **284** |
 | Grupos temáticos | **23** |
-| Objetos | **732.668** |
-| Campos distintos documentados | **1.500** |
-| Entradas en el catálogo | **307** |
+| Objetos | **732.918** |
+| Campos distintos documentados | **1.507** |
+| Entradas en el catálogo | **310** |
 | Organismos citados | **29** |
 | Capas servidas por WMS (imagen) | 10 |
-| Tamaño de `datos/` | 644 MB |
+| Tamaño de `datos/` | 645 MB |
 
 El refresco horario intenta actualizar las series de energía, tráfico, meteorología y horarios. Cada fuente tiene su propia frecuencia y puede fallar. La resolución de cinco minutos de una serie no implica que la copia publicada tenga cinco minutos de antigüedad. Para REE y ENTSO-E, el MCP advierte cuando la edad supera 90 minutos. El boletín de Meteoalarm y los polígonos de AEMET se comprueban por separado.
 

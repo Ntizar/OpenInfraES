@@ -1,6 +1,5 @@
 {
  "orden_prioridad": [
-  "aemet-zonas",
   "phes-inf",
   "phes-presa",
   "phes-sup",
@@ -47,6 +46,8 @@
   "dpmt",
   "faros",
   "ferris-ign",
+  "gis-ccaa",
+  "gis-provincia",
   "inundacion-costera",
   "inundacion-costera-t500",
   "inundacion-t10",
@@ -204,8 +205,13 @@
   "vivienda-turistica",
   "gtfsrt",
   "calidad-aire-vivo",
+  "aemet-zonas",
   "navarra-eolicos",
   "carburantes",
+  "clima",
+  "clima-provincias",
+  "clima-temperatura",
+  "clima-viento",
   "ine-ccaa",
   "ine-densidad",
   "ine-ipc",
@@ -234,15 +240,12 @@
   "madrid-cuadricula",
   "madrid-dgt",
   "madrid-distritos",
+  "madrid-tasacion",
   "madrid-vivienda",
   "municipios",
   "plantas",
   "sct-camaras",
   "carreteras",
-  "clima",
-  "clima-provincias",
-  "clima-temperatura",
-  "clima-viento",
   "estaciones-gas",
   "intermodales",
   "nap-ave",
@@ -309,7 +312,6 @@
   "aeropuertos"
  ],
  "con_enlace_productor": [
-  "aemet-zonas",
   "phes-inf",
   "phes-presa",
   "phes-sup",
@@ -356,6 +358,8 @@
   "dpmt",
   "faros",
   "ferris-ign",
+  "gis-ccaa",
+  "gis-provincia",
   "inundacion-costera",
   "inundacion-costera-t500",
   "inundacion-t10",
@@ -513,27 +517,28 @@
   "vivienda-turistica",
   "gtfsrt",
   "calidad-aire-vivo",
+  "aemet-zonas",
   "navarra-eolicos",
   "carburantes"
  ],
- "generado": "2026-12-13T10:22:16",
+ "generado": "2026-12-13T10:39:03",
  "esquema": 1,
  "nota": "Contrato machine-readable del catálogo. La licencia va en tres estados: «pendiente» NO se expone en un MCP público hasta evaluarla.",
- "total": 307,
+ "total": 310,
  "resumen": {
-  "licencia_si": 297,
+  "licencia_si": 300,
   "licencia_pendiente": 6,
   "licencia_vetada": 4,
-  "caducados": 33,
-  "oficiales": 286,
+  "caducados": 34,
+  "oficiales": 289,
   "comunitarias": 21,
   "por_jerarquia": {
-   "1": 262,
+   "1": 265,
    "2": 24,
    "3": 21
   },
-  "descargables_ligeros": 182,
-  "kb_total": 445983.3
+  "descargables_ligeros": 185,
+  "kb_total": 446159.9
  },
  "avisos": {
   "pendiente": [
@@ -546,6 +551,7 @@
   ],
   "sin_organismo": [],
   "caducado": [
+   "aemet-zonas",
    "aeropuertos",
    "agua-embalsada",
    "almacenamiento-petrolifero",
@@ -648,7 +654,7 @@
    "fecha_dato": "20261213",
    "fecha_descarga": "2026-12-13T08:22:35",
    "edad_dias": 0,
-   "caducado": false
+   "caducado": true
   },
   "aeropuertos": {
    "id": "aeropuertos",
@@ -1701,7 +1707,7 @@
    "kb": null,
    "fecha_dato": "2026-12-13T09:30",
    "fecha_descarga": "2026-12-13T08:42:13Z",
-   "edad_dias": -1,
+   "edad_dias": 0,
    "caducado": false
   },
   "clima-provincias": {
@@ -1732,7 +1738,7 @@
    "kb": 47.7,
    "fecha_dato": "2026-12-13T09:30",
    "fecha_descarga": "2026-12-13T08:42:13Z",
-   "edad_dias": -1,
+   "edad_dias": 0,
    "caducado": false
   },
   "clima-temperatura": {
@@ -1763,7 +1769,7 @@
    "kb": 47.7,
    "fecha_dato": "2026-12-13T09:30",
    "fecha_descarga": "2026-12-13T08:42:13Z",
-   "edad_dias": -1,
+   "edad_dias": 0,
    "caducado": false
   },
   "clima-viento": {
@@ -1794,7 +1800,7 @@
    "kb": 52.7,
    "fecha_dato": "2026-12-13T09:30",
    "fecha_descarga": "2026-12-13T08:42:13Z",
-   "edad_dias": -1,
+   "edad_dias": 0,
    "caducado": false
   },
   "conducciones-combustible": {
@@ -2259,7 +2265,7 @@
    "kb": 1351.0,
    "fecha_dato": "2026-11-25T09:28:12Z",
    "fecha_descarga": "2026-11-25",
-   "edad_dias": 17,
+   "edad_dias": 18,
    "caducado": false
   },
   "estaciones-autobus": {
@@ -2726,6 +2732,68 @@
    "fecha_descarga": "2026-12-13",
    "edad_dias": 122,
    "caducado": true
+  },
+  "gis-ccaa": {
+   "id": "gis-ccaa",
+   "titulo": "Farmacias por 10.000 hab. y colegios · comunidad autónoma · 2023",
+   "organismo": "MITECO",
+   "oficial": true,
+   "jerarquia": 1,
+   "jerarquia_txt": "organismo productor",
+   "producto": "Suma municipal por código INE. Tasa por 10.000 sobre la población agregada. Geometría NUTS del visor.",
+   "alias_de": "",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "licencia": {
+    "estado": "si",
+    "nombre": "Reutilización Ley 37/2007 con atribución",
+    "url_terminos": "https://www.miteco.gob.es/es/aviso-legal"
+   },
+   "endpoint": "https://gis.miteco.gob.es/geoserver/retodemografico/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=retodemografico:id_municipios_23_farma",
+   "modo": "foto",
+   "frecuencia_fuente": "mensual o inferior",
+   "ttl_segundos": 2592000,
+   "ultima_verificacion": "2026-12-13",
+   "crs": "EPSG:4326",
+   "features": 19,
+   "bytes": 23582,
+   "kb": 23.0,
+   "fecha_dato": "2023",
+   "fecha_descarga": "2026-11-29T18:00:39Z",
+   "edad_dias": 13,
+   "caducado": false
+  },
+  "gis-provincia": {
+   "id": "gis-provincia",
+   "titulo": "Farmacias por 10.000 hab. y colegios · provincia · 2023",
+   "organismo": "MITECO",
+   "oficial": true,
+   "jerarquia": 1,
+   "jerarquia_txt": "organismo productor",
+   "producto": "Suma municipal por código INE. Tasa por 10.000 sobre la población agregada. Geometría NUTS del visor.",
+   "alias_de": "",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "licencia": {
+    "estado": "si",
+    "nombre": "Reutilización Ley 37/2007 con atribución",
+    "url_terminos": "https://www.miteco.gob.es/es/aviso-legal"
+   },
+   "endpoint": "https://gis.miteco.gob.es/geoserver/retodemografico/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=retodemografico:id_municipios_23_farma",
+   "modo": "foto",
+   "frecuencia_fuente": "mensual o inferior",
+   "ttl_segundos": 2592000,
+   "ultima_verificacion": "2026-12-13",
+   "crs": "EPSG:4326",
+   "features": 52,
+   "bytes": 44510,
+   "kb": 43.5,
+   "fecha_dato": "2023",
+   "fecha_descarga": "2026-11-29T18:00:39Z",
+   "edad_dias": 13,
+   "caducado": false
   },
   "gtfsrt": {
    "id": "gtfsrt",
@@ -3841,6 +3909,37 @@
    "fecha_dato": "2026-12-07T04:43:00Z",
    "fecha_descarga": "2026-12-07T04:43:00Z",
    "edad_dias": 6,
+   "caducado": false
+  },
+  "madrid-tasacion": {
+   "id": "madrid-tasacion",
+   "titulo": "Tasación libre · municipios de Madrid · 2T 2026 (€/m²)",
+   "organismo": "Comunidad de Madrid",
+   "oficial": true,
+   "jerarquia": 1,
+   "jerarquia_txt": "organismo productor",
+   "producto": "Vivienda libre, €/m². Municipios de más de 25.000 habitantes. Sin dato no implica precio cero.",
+   "alias_de": "",
+   "origen": "sin",
+   "origen_txt": "Sin declarar",
+   "origen_detalle": "Sin declarar",
+   "licencia": {
+    "estado": "si",
+    "nombre": "CC BY 4.0",
+    "url_terminos": "https://creativecommons.org/licenses/by/4.0/legalcode.es"
+   },
+   "endpoint": "https://datos.comunidad.madrid/dataset/valor_tasado_vivienda_municipio_antiguedad",
+   "modo": "foto",
+   "frecuencia_fuente": "mensual o inferior",
+   "ttl_segundos": 2592000,
+   "ultima_verificacion": "2026-12-13",
+   "crs": "EPSG:4326",
+   "features": 179,
+   "bytes": 112723,
+   "kb": 110.1,
+   "fecha_dato": "2026T2",
+   "fecha_descarga": "2026-12-13",
+   "edad_dias": 0,
    "caducado": false
   },
   "madrid-vivienda": {
