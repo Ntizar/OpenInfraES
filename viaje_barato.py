@@ -1013,7 +1013,7 @@ def busca(origen: str, destino: str, fecha: str | None = None, tope: int = 5,
         futuro_tren = (pool.submit(_tren_directo, o, d, dia, fallos)
                        if o["estacion"] and d["estacion"] else None)
         list(pool.map(_uno, origenes_a))
-    if not por_origen:
+    if not por_origen and not (futuro_tren and futuro_tren.result()):
         return {"error": "Ryanair no respondió para ningún aeropuerto (%s). Sin ese dato no "
                          "hay precios de vuelo; prueba más tarde." % (fallos_aire[0] if fallos_aire else "—"),
                 "proveedor": True}
@@ -1098,6 +1098,9 @@ def busca(origen: str, destino: str, fecha: str | None = None, tope: int = 5,
             avisos.append("búsqueda parcial: se agotó el presupuesto de %.0f s; "
                           "repite la pregunta para completar la caché." % presupuesto_s)
             break
+        if len(fallos) >= 3 and not ground_fwd and not ground_rev:
+            avisos.append("Búsqueda parcial. Se interrumpen las consultas a Renfe tras tres fallos.")
+            break
         suelo = jobs[i][0]
         if len(opciones) >= tope and suelo >= opciones[tope - 1]["total"]:
             break  # ningún tren restante puede mejorar el top
@@ -1119,14 +1122,14 @@ def busca(origen: str, destino: str, fecha: str | None = None, tope: int = 5,
         directos = [v for iata in o["aeropuertos"] for v in por_origen.get(iata, [])
                     if v["a"] in d["aeropuertos"]]
         alternativas = bool(vuelos_a or vuelos_b or vuelos_c)
-        if not directos:
+        if not directos and not fallos_aire:
             msg = "Ryanair no vuela directo de %s a %s esa fecha" % (o["nombre"], d["nombre"])
             if not alternativas:
                 msg += ", ni con aeropuertos alternativos y tren"
             msg += (". Vueling sí suele cubrir rutas que Ryanair no, pero no está integrada: "
                     "su web exige huella de navegador.")
             avisos.append(msg)
-        if alternativas:
+        if alternativas and not fallos:
             avisos.append("con aeropuertos alternativos hay vuelo, pero ningún tren encaja con el "
                           "colchón de %d min o llega al día siguiente." % margen)
     meta = {"fecha": dia.isoformat(), "origen": o, "destino": d,

@@ -310,18 +310,20 @@ class Red:
         v = self.lin.get(sh)
         return (v[0] if v and v[0] else str(sh))
 
-    def largo(self, sh):
-        """Longitud total del recorrido, en km. Sirve para saber si una línea es urbana o
-        interurbana: no es lo mismo un bus de barrio que un ALSA Madrid-Toledo."""
-        if sh not in self._largo:
+    def _acumuladas(self, sh):
+        """Metros desde la primera parada. Un recorrido se mide una sola vez."""
+        if sh not in self._cache_dist:
             rec = self.por_sh.get(sh) or []
-            d = 0.0
+            metros = [0.0]
             for a, b in zip(rec, rec[1:]):
                 p1, p2 = self.pm.get(a), self.pm.get(b)
-                if p1 and p2:
-                    d += hav(p1[1], p1[2], p2[1], p2[2])
-            self._largo[sh] = d / 1000.0
-        return self._largo[sh]
+                paso = hav(p1[1], p1[2], p2[1], p2[2]) if p1 and p2 else 0
+                metros.append(metros[-1] + paso)
+            self._cache_dist[sh] = metros
+        return self._cache_dist[sh]
+
+    def largo(self, sh):
+        return self._acumuladas(sh)[-1] / 1000.0
 
     def vel_de(self, sh, modo):
         """Velocidad media estimada según el modo y el largo del recorrido.
@@ -361,19 +363,11 @@ class Red:
 
     def tramo_min(self, sh, i, j, modo):
         """minutos entre dos indices del recorrido, sumando distancias reales"""
-        key = (sh, min(i, j), max(i, j))
-        if key in self._cache_dist:
-            return self._cache_dist[key]
-        rec = self.por_sh.get(sh) or []
-        a, b = key[1], key[2]
-        dist = 0.0
-        for k in range(a, b):
-            p1, p2 = self.pm.get(rec[k]), self.pm.get(rec[k + 1])
-            if p1 and p2:
-                dist += hav(p1[1], p1[2], p2[1], p2[2])
+        metros = self._acumuladas(sh)
+        a, b = min(i, j), max(i, j)
+        dist = metros[b] - metros[a]
         v = self.vel_de(sh, modo)
         mins = (dist / 1000.0) / v * 60 + (b - a) * PARADA_S / 60.0
-        self._cache_dist[key] = mins
         return mins
 
 
@@ -548,6 +542,9 @@ class Planificador:
         for dy in range(-r, r + 1):
             for dx in range(-r, r + 1):
                 for nodo, nom, la, lo in self.celda.get((cy + dy, cx + dx), ()):
+                    # Descartar solo si el arco de meridiano ya supera el radio.
+                    if abs(lat - la) * 111000 > radio:
+                        continue
                     d = hav(lat, lon, la, lo)
                     if d <= radio:
                         out.append((d, nodo, nom, la, lo))

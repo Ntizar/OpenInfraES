@@ -34,6 +34,7 @@ Reglas que este servidor cumple y que están pagadas con errores reales:
 from __future__ import annotations
 
 import argparse
+from functools import lru_cache
 import html
 import json
 import math
@@ -47,12 +48,14 @@ import urllib.request
 from datetime import datetime, timezone
 
 if __package__:
+    from .catalogo import vigencia
     from .prioridad import enlace_productor, prioridad
 else:
+    from catalogo import vigencia
     from prioridad import enlace_productor, prioridad
 from pathlib import Path
 
-VERSION = "1.5.0"
+VERSION = "1.5.1"
 SERVIDOR = "mcp-openinfra"
 PROTOCOLOS = {"2024-11-05", "2025-03-26", "2025-06-18"}
 
@@ -101,7 +104,28 @@ class FaltaFichero(RuntimeError):
 
 
 def catalogo() -> dict:
-    return cargar_json("catalogo.json")
+    base = cargar_json("catalogo.json")
+    capas = {}
+    for k, item in base["capas"].items():
+        c = dict(item)
+        if c.get("ttl_segundos"):
+            c["edad_dias"], c["caducado"] = vigencia(
+                c.get("fecha_dato"), c.get("fecha_descarga"), c["ttl_segundos"])
+        capas[k] = c
+    resumen = dict(base["resumen"], caducados=sum(bool(x.get("caducado")) for x in capas.values()),
+                   licencia_pendiente=sum(_pendiente(x) for x in capas.values()))
+    return dict(base, capas=capas, resumen=resumen)
+
+
+def _pendiente(c):
+    return not c.get("alias_de") and (c.get("licencia") or {}).get("estado") == "pendiente"
+
+
+def _duracion(seg):
+    for divisor, unidad in ((86400, "d"), (3600, "h"), (60, "min"), (1, "s")):
+        if seg and seg % divisor == 0:
+            return f"{seg // divisor} {unidad}"
+    return "desconocido"
 
 
 def capa(capa_id: str) -> dict:
@@ -142,7 +166,8 @@ def frescura(capa_id: str) -> dict:
         "fecha_dato": c.get("fecha_dato"),
         "fecha_descarga": c.get("fecha_descarga"),
         "edad_dias": c.get("edad_dias"),
-        "ttl_dias": round((c.get("ttl_segundos") or 0) / 86400, 1),
+        "ttl_dias": (c.get("ttl_segundos") or 0) / 86400,
+        "ttl": _duracion(c.get("ttl_segundos")),
         "caducado": c.get("caducado"),
         "licencia": lic.get("nombre"),
         "licencia_url": lic.get("url_terminos"),
@@ -244,7 +269,7 @@ def avisos_de(capas: list[str]) -> list[str]:
         f = frescura(cid)
         if f.get("caducado"):
             out.append(
-                f"{cid}: dato de {f.get('fecha_dato')} ({f.get('edad_dias')} días, TTL {f.get('ttl_dias')}) — CADUCADO"
+                f"{cid}: dato de {f.get('fecha_dato') or f.get('fecha_descarga')} ({f.get('edad_dias')} días, TTL {f.get('ttl')}) — CADUCADO"
             )
     return out
 
@@ -355,7 +380,7 @@ def centroide(geom) -> tuple | None:
 def responder(tool: str, texto: str, datos: dict, fuentes: list[str],
               citados: list[str] | None = None, t0: float | None = None,
               extra: dict | None = None, vivos: list[dict] | None = None) -> dict:
-    avisos = avisos_de(fuentes)
+    avisos = avisos_de(fuentes) + [v["aviso"] for v in vivos or [] if v.get("aviso")]
     procedencias = [frescura(f) for f in fuentes if f] + list(vivos or [])
     if not procedencias:
         procedencias = [dict(FUENTE_CATALOGO)]
@@ -388,7 +413,7 @@ def responder(tool: str, texto: str, datos: dict, fuentes: list[str],
     }
     if avisos:
         meta["aviso"] = avisos
-        texto += "  ·  AVISO: " + "; ".join(avisos)
+        texto = "AVISO: " + "; ".join(avisos) + "\n" + texto
     # TODO dato sale con su fuente y su enlace pegado en el texto: no se delega
     # en que el modelo se acuerde de citar.
     texto += linea_fuentes(procedencias)
@@ -440,7 +465,7 @@ def t_datos_catalogo(args: dict) -> dict:
     if args.get("solo_caducadas"):
         capas = [x for x in capas if x.get("caducado")]
     if args.get("licencia_pendiente"):
-        capas = [x for x in capas if (x.get("licencia") or {}).get("estado") != "si"]
+        capas = [x for x in capas if _pendiente(x)]
     unicas = {}
     for x in capas:
         destino = x.get("alias_de")
@@ -524,7 +549,7 @@ def t_datos_salud(args: dict) -> dict:
             "fuente": (d.get("fuente") if isinstance(d, dict) else None),
         })
     caducadas = sorted(k for k, v in capas.items() if v.get("caducado"))
-    sin_licencia = sorted(k for k, v in capas.items() if (v.get("licencia") or {}).get("estado") != "si")
+    sin_licencia = sorted(k for k, v in capas.items() if _pendiente(v))
     datos = {
         "totalCapas": len(capas),
         "caducadas": caducadas,
@@ -577,7 +602,7 @@ def t_energia_estado(args: dict) -> dict:
         },
         "mixENTSOE": None,
     }
-    if mix:
+    if mix and mix.get("hora_ultimo"):
         top = sorted(mix["tecnologias"], key=lambda t: -(t.get("ultimo_mw") or 0))[:6]
         datos["mixENTSOE"] = {
             "hora_ultimo": mix.get("hora_ultimo"),
@@ -595,10 +620,10 @@ def t_energia_estado(args: dict) -> dict:
         f"Portugal {datos['intercambios']['portugal']:+,.0f} · "
         f"Marruecos {datos['intercambios']['marruecos']:+,.0f} MW."
     )
-    if mix:
+    if mix and mix.get("hora_ultimo"):
         texto += (
             f" Mix ENTSO-E (todas las tecnologías) a las {mix.get('hora_ultimo')}, "
-            f"{mix.get('cuartos_cubiertos')} cuartos publicados: "
+            f"{mix.get('cuartos_cubiertos')} {'cuarto publicado' if mix.get('cuartos_cubiertos') == 1 else 'cuartos publicados'}: "
             + ", ".join(f"{t['tecnologia']} {t['mw']:,.0f} MW" for t in datos["mixENTSOE"]["top"][:4])
             + "."
         )
@@ -642,7 +667,7 @@ def t_energia_mix(args: dict) -> dict:
     }
     texto = (
         f"Mix de generación {mix.get('fecha')} hasta las {mix.get('hora_ultimo')} "
-        f"({mix.get('cuartos_cubiertos')} cuartos, {mix.get('total_mwh'):,.0f} MWh): "
+        f"({mix.get('cuartos_cubiertos')} {'cuarto' if mix.get('cuartos_cubiertos') == 1 else 'cuartos'}, {mix.get('total_mwh'):,.0f} MWh): "
         + ", ".join(f"{f['tecnologia']} {f['pct']}%" for f in filas[:5])
         + f". Consumo de bombeo y almacenamiento: {mix.get('consumo_total_mwh'):,.0f} MWh (se descuenta, no se suma)."
     )
@@ -1003,7 +1028,16 @@ def t_clima_avisos(args: dict) -> dict:
         f"de {d.get('total')} — {d.get('por_nivel')}. "
         f"Coincidencias con el filtro: {len(sel)}."
     )
-    return responder("es.clima.avisos", texto, datos, ["aemet-zonas"], [], t0)
+    # El boletín de Meteoalarm y los polígonos AEMET se actualizan por separado.
+    edad, cad = vigencia(d.get("descargado"), None, 3600)
+    fuente = dict(frescura("aemet-zonas"), capa="aemet-avisos", fecha_dato=d.get("descargado"),
+                  fecha_descarga=d.get("descargado"), edad_dias=edad, caducado=cad,
+                  url=d.get("url"), titulo="Avisos AEMET vía Meteoalarm", ttl="1 h", ttl_dias=1/24)
+    if cad is not False:
+        datos["vigentes_al_descargar"] = datos.pop("vigentes")
+        texto = texto.replace("avisos vigentes", "avisos en la descarga histórica")
+        fuente["aviso"] = ("CADUCADO" if cad else "Vigencia desconocida") + " · No usar como aviso actual."
+    return responder("es.clima.avisos", texto, datos, [], [], t0, vivos=[fuente])
 
 
 def t_transporte_vivo(args: dict) -> dict:
@@ -1036,6 +1070,13 @@ def t_transporte_vivo(args: dict) -> dict:
         f"{len(sel)} vehículos en vivo (última posición {ultima})"
         + (f" — líneas: {', '.join(f'{k}×{v}' for k, v in list(datos['porLinea'].items())[:6])}." if sel else ".")
     )
+    if not d["features"]:
+        fecha = d.get("descargado") or frescura("gtfsrt").get("fecha_descarga")
+        texto = "Feed vacío" + (f" (descarga {fecha})" if fecha else "") + ". Se desconoce el número de vehículos en circulación."
+    elif not sel:
+        texto = "Ninguna posición coincide con los filtros."
+    elif not ultima:
+        texto = f"{len(sel)} vehículos sin hora de posición disponible."
     return responder("es.transporte.vivo", texto, datos, ["gtfsrt"], [], t0)
 
 
@@ -1420,7 +1461,25 @@ def _cumple(valor, cond) -> bool:
 
 
 def _pasa(props: dict, filtros: dict) -> bool:
-    return all(_cumple(props.get(k), v) for k, v in (filtros or {}).items())
+    for k, v in (filtros or {}).items():
+        if isinstance(v, (str, int)) and k in ("provincia", "provincia_nombre", "ccaa", "ccaa_nombre"):
+            base = k.split("_")[0]
+            vals = (props.get(base), props.get(base + "_nombre"))
+            if any(_cumple(x, v) for x in vals if x is not None):
+                continue
+            if _norm(v) in _equivalencias(base):
+                if any(_norm(x) in _equivalencias(base)[_norm(v)] for x in vals):
+                    continue
+        if not _cumple(props.get(k), v):
+            return False
+    return True
+
+
+@lru_cache(maxsize=2)
+def _equivalencias(base):
+    tabla = _tablas_geo()[int(base == "ccaa")]
+    return {a: grupo for cod, (nom, _) in tabla.items()
+            for grupo in [_alias_de(nom, cod)] for a in grupo}
 
 
 def _modulo(nombre: str):
@@ -1481,32 +1540,34 @@ def _filtro_zona(zona: str) -> tuple[str, set, str]:
     capa lo tiene y, si no, el campo de zona genérico de la capa.
     """
     z = _norm(zona)
-    if _es_municipio(z):
-        return "municipio", {z}, str(zona)
+    pref = re.match(r"^(provincia|prov|municipio|comunidad autonoma|comunidad|c a|ca|ccaa) (?:de )?(.+)$", z)
+    tipo = ""
+    if pref:
+        tipo, z = pref.groups()
+    if tipo == "municipio":
+        return "municipio", {z}, f"{z.title()} (municipio)"
     provincias, ccaas = _tablas_geo()
-    for cod, (nombre, _nuts) in provincias.items():
-        alias = _alias_de(nombre, cod)
-        if z in alias:
-            return "provincia", alias, nombre
-    for cod, (nombre, nuts2) in ccaas.items():
-        alias = _alias_de(nombre, cod)
-        if z in alias or (len(z) >= 4 and (z in _norm(nombre) or _norm(nombre) in z)):
-            valores, nombres = set(), []
-            for pcod, (pnom, pn3) in provincias.items():
-                if pn3.startswith(nuts2):
-                    valores |= _alias_de(pnom, pcod)
-                    nombres.append(pnom)
-            if valores:
-                return "provincia", valores, f"{nombre} ({', '.join(nombres)})"
-    return "provincia", {z}, str(zona)
+    if tipo in ("", "prov", "provincia"):
+        for cod, (nombre, _) in provincias.items():
+            alias = _alias_de(nombre, cod)
+            if z in alias:
+                return "provincia", alias, f"{nombre} (provincia)"
+    if tipo not in ("prov", "provincia"):
+        for cod, (nombre, _) in ccaas.items():
+            alias = _alias_de(nombre, cod)
+            if z in alias or z == "valenciana" and nombre == "Valencia":
+                return "ccaa", alias, f"{nombre} (comunidad autónoma)"
+    if not tipo and _es_municipio(z):
+        return "municipio", {z}, f"{zona} (municipio)"
+    return "provincia" if tipo in ("", "prov", "provincia") else "ccaa", {z}, str(zona)
 
 
-_CAMPOS_ZONA = ("provincia", "provincia_nombre", "ccaa", "comunidad", "comunidad_autonoma")
+_CAMPOS_ZONA = ("provincia_nombre", "provincia", "ccaa_nombre", "ccaa", "comunidad", "comunidad_autonoma")
 
 
 def _campo_zona(props: dict) -> str | None:
     for k in _CAMPOS_ZONA:
-        if k in props:
+        if props.get(k) not in (None, ""):
             return k
     return None
 
@@ -1645,6 +1706,9 @@ def _capa_por_id(cid: str) -> dict:
     exactas = [c for c in capas if _norm(c["id"]) == q]
     if len(exactas) == 1:
         return exactas[0]
+    por_fichero = [c for c in capas if q == _norm(Path(c.get("fichero") or "").stem)]
+    if len(por_fichero) == 1:
+        return por_fichero[0]
     cand = [c for c in capas
             if q in _norm(c["id"]) or q in _norm(c["etiqueta"]) or q in _norm(c.get("titulo") or "")]
     if len(cand) == 1:
@@ -1769,9 +1833,17 @@ def t_capa_esquema(args: dict) -> dict:
     n = 0
     tope_tiempo = time.time() + 20
     tipos_geom: dict[str, int] = {}
+    inventario = set()
+    completo = True
     for f in _objetos_de(rel):
-        n += 1
+        if time.time() > tope_tiempo:
+            completo = False
+            break
         props = f.get("properties") or {}
+        inventario.update(props)
+        if n >= muestra:
+            continue
+        n += 1
         for k, v in props.items():
             d = cuenta.setdefault(k, {"con_dato": 0, "tipos": set(), "ejemplo": None})
             if v not in (None, ""):
@@ -1781,12 +1853,12 @@ def t_capa_esquema(args: dict) -> dict:
             d["tipos"].add(_tipo_valor(v))
         g = (f.get("geometry") or {}).get("type")
         tipos_geom[g] = tipos_geom.get(g, 0) + 1
-        if n >= muestra or time.time() > tope_tiempo:
-            break
 
     dic = _esquema_de(c["id"])
     dic_campos = dic.get("campos") or {}
     campos = []
+    for k in inventario | set(dic_campos):
+        cuenta.setdefault(k, {"con_dato": 0, "tipos": set(), "ejemplo": None})
     for k, d in sorted(cuenta.items()):
         limpio = {x for x in d["tipos"] if x != "nulo"}
         fila = {
@@ -1807,7 +1879,7 @@ def t_capa_esquema(args: dict) -> dict:
 
     datos = {"id": c["id"], "etiqueta": c.get("etiqueta"), "fichero": rel,
              "objetos_leidos": n, "objetos_catalogo": c.get("objetos"),
-             "geometrias": tipos_geom, "campos": campos,
+             "geometrias": tipos_geom, "campos": campos, "inventario_completo": completo,
              "clave_territorial": dic.get("clave_territorial"),
              "claves": dic.get("claves") or [],
              "preguntas": dic.get("preguntas") or [],
@@ -1821,7 +1893,7 @@ def t_capa_esquema(args: dict) -> dict:
         if x.get("etiqueta"):
             partes.append(f"«{x['etiqueta']}»")
         if x["tipo"] == "nulo":
-            partes.append("(sin dato en esta capa)")
+            partes.append("(sin dato en la muestra)")
             return " ".join(partes)
         tipo = x["tipo"] + (f" {x['unidad']}" if x.get("unidad") else "")
         partes.append(f"({tipo}, {x['cobertura']}% con dato)")
@@ -1836,6 +1908,8 @@ def t_capa_esquema(args: dict) -> dict:
              + f", geometrías {', '.join(f'{k}×{v}' for k, v in tipos_geom.items())}. "
              f"{len(campos)} campos:\n"
              + "\n".join(_describe(x) for x in campos if not x.get("interno")))
+    if not completo:
+        texto = "Inventario parcial por límite de tiempo. " + texto
     internos = sum(1 for x in campos if x.get("interno"))
     if internos:
         texto += (f"\n(+{internos} campos internos —color, ids, procedencia del fusionado— "
@@ -1991,6 +2065,14 @@ def t_capa_agregado(args: dict) -> dict:
     campo_zona = None
     if zona:
         campo_zona, alias_zona, etiqueta_zona = _filtro_zona(zona)
+    provincias_zona = set()
+    if campo_zona == "ccaa":
+        provincias, regiones = _tablas_geo()
+        for cod, (nombre, nuts) in regiones.items():
+            if alias_zona & _alias_de(nombre, cod):
+                for pc, (pn, codigo) in provincias.items():
+                    if codigo.startswith(nuts):
+                        provincias_zona.update(_alias_de(pn, pc))
     n_total = n = 0
     cobertura = 0
     suma = 0.0
@@ -2007,14 +2089,21 @@ def t_capa_agregado(args: dict) -> dict:
         props = f.get("properties") or {}
         kz = None
         if alias_zona:
-            # El campo del tipo de zona pedido (municipio/provincia) si la capa lo trae; si no,
-            # el genérico. Comparar «Yaiza» contra `provincia` es lo que devolvía 0 objetos.
-            kz = campo_zona if campo_zona in props else _campo_zona(props)
-        if alias_zona:
+            comparar = alias_zona
+            if campo_zona == "municipio":
+                kz = "municipio"
+            elif campo_zona == "ccaa":
+                kz = next((k for k in _CAMPOS_ZONA[2:] if props.get(k)), None)
+                if not kz:
+                    kz, comparar = _campo_zona(props), provincias_zona
+            else:
+                kz = _campo_zona(props)
+                if kz not in _CAMPOS_ZONA[:2]:
+                    kz = None
             kv = _norm(props.get(kz)) if kz else ""
             if kv:
                 distintos[kv] = distintos.get(kv, 0) + 1
-            if not kv or kv not in alias_zona:
+            if not kv or kv not in comparar:
                 continue
         if not _pasa(props, filtros):
             continue
@@ -2096,24 +2185,25 @@ def t_capa_agregado(args: dict) -> dict:
         # Un 0 por no encontrar la zona NO es «no hay datos»: el modelo llegó a contestar que
         # Yaiza no tenía viviendas turísticas. Se dice en `aviso` y en el texto.
         datos["aviso"] = (f"la zona «{etiqueta_zona}» no aparece en el campo «{campo_zona}» de esta "
-                          f"capa; este 0 no significa que el dato no exista. Si la capa es municipal, "
-                          f"usa es.capa.consulta con el filtro municipio o es.geo.municipio")
+                          f"capa. Comprueba los campos con es.capa.esquema y especifica el ámbito.")
     lineas = [f"{c['id']} — {c.get('etiqueta')}: "]
     if op == "cuenta":
-        # «1 objeto» en una capa municipal es «1 municipio»; decirlo con la palabra correcta
-        # evita que se lea como «1 vivienda turística» (pasó el 1-dic).
-        plural = ("municipio" if n == 1 else "municipios") if (ultimo and "municipio" in ultimo) else ("objeto" if n == 1 else "objetos")
-        lineas.append(f"{n} {plural}" + (f" con {etiqueta_zona}" if etiqueta_zona else "")
+        unidades = {"ciudad-cementerios": ("cementerio", "cementerios"),
+                    "nucleos": ("núcleo", "núcleos"), "carburantes": ("gasolinera", "gasolineras"),
+                    "municipios": ("municipio", "municipios"), "paradas-autobus": ("parada", "paradas"),
+                    "ciudad-docencia": ("centro docente", "centros docentes")}
+        plural = unidades.get(c["id"], ("registro", "registros"))[n != 1]
+        lineas.append(f"{n} {plural}" + (f" en {etiqueta_zona}" if etiqueta_zona else "")
                       + (f" y filtros {filtros}" if filtros else "")
                       + (f" (de {n_total} en la capa)" if not parcial else " (parcial)"))
     else:
         if valor is None:
             lineas.append(f"sin valores numéricos en «{campo}» para {n} objetos"
-                          + (f" con {etiqueta_zona}" if etiqueta_zona else ""))
+                          + (f" en {etiqueta_zona}" if etiqueta_zona else ""))
         else:
             lineas.append(f"{op} de «{campo}» = {valor}"
                           + (f" sobre {n} objetos" if n else "")
-                          + (f" con {etiqueta_zona}" if etiqueta_zona else "")
+                          + (f" en {etiqueta_zona}" if etiqueta_zona else "")
                           + f" (con dato en {cobertura} de {n})")
     if orden:
         lineas.append("por " + agrupar + ": "
@@ -3123,7 +3213,7 @@ def t_viaje_barato(args: dict) -> dict:
          "organismo": "Renfe", "url": "https://www.renfe.com", "actualizado": ahora, "edad_dias": 0},
     ]
     try:
-        r = VB.busca(origen, destino, fecha, tope=5, coords_o=coords_o)
+        r = VB.busca(origen, destino, fecha, tope=5, coords_o=coords_o, presupuesto_s=8)
     except Exception as e:  # noqa: BLE001
         return error("es.viaje.barato", "el buscador falló: %s: %s" % (type(e).__name__, e))
     if r.get("error"):
@@ -3136,6 +3226,8 @@ def t_viaje_barato(args: dict) -> dict:
                               "avisos": [r["error"]]}, [], vivos=vivos, t0=t0)
         return error("es.viaje.barato", r["error"])
     p = VB.presenta(r, origen, destino)
+    if not r.get("opciones") and any(r.get("meta", {}).get(k) for k in ("fallos_renfe", "fallos_ryanair")):
+        p["texto"] = "Precios incompletos por fallo de proveedor. No se puede determinar el viaje más barato. " + " ".join(r["avisos"])
     if not fecha and r.get("opciones"):
         p["texto"] = "Sin fecha, busco para mañana. " + p["texto"]
     return responder("es.viaje.barato", p["texto"],
@@ -3782,10 +3874,18 @@ def t_estudio_cobertura(args: dict) -> dict:
             or min(radios) < 0.001 or not isinstance(filtros, dict)):
         return error(tool, "Parámetros inválidos", "Usa de 1 a 8 radios entre 0,001 y 100 km y filtros de objeto")
     radios = sorted(set(radios))
-    if not all(isinstance(i, str) and i in catalogo()["capas"] for i in ids) or ids[0] == ids[1]:
-        return error(tool, "Se necesitan dos capas distintas del catálogo", "Consulta es.capa.lista")
-    capas = [_capa_por_id(i) for i in ids]
-    if any(c.get("tipo") != "punto" for c in capas) or _rel(capas[0]) == _rel(capas[1]):
+    capas = []
+    for rol, cid in zip(("origen", "destino"), ids):
+        try:
+            capas.append(_capa_por_id(cid if isinstance(cid, str) else ""))
+        except FaltaFichero as exc:
+            return error(tool, f"{rol} «{cid}»: {exc}", "Consulta es.capa.lista")
+    ids = [c["id"] for c in capas]
+    for rol, c in zip(("origen", "destino"), capas):
+        if c.get("tipo") != "punto":
+            return error(tool, f"{rol} «{c['id']}» es de tipo {c.get('tipo')}. Se necesita una capa de puntos",
+                         "Consulta es.capa.lista")
+    if _rel(capas[0]) == _rel(capas[1]):
         return error(tool, "Se necesitan dos ficheros de puntos distintos", "Consulta es.capa.lista")
 
     omitidos = [0, 0]
@@ -4297,7 +4397,7 @@ HERRAMIENTAS = [
                 "filtro": {"type": "string", "description": "Texto libre: 'gas', 'embalses', 'eólicos', 'gtfs'"},
                 "solo_oficiales": {"type": "boolean", "description": "Solo capas de organismo productor"},
                 "solo_caducadas": {"type": "boolean", "description": "Solo capas fuera de su TTL"},
-                "licencia_pendiente": {"type": "boolean", "description": "Solo capas cuya licencia no está cerrada"},
+                "licencia_pendiente": {"type": "boolean", "description": "Solo capas originales con licencia pendiente de evaluación"},
                 "limit": {"type": "number", "description": "Máximo de capas a devolver (por defecto 40)"},
             },
         },
@@ -4534,7 +4634,7 @@ HERRAMIENTAS = [
                               "description": "cuenta (por defecto si no hay campo), suma, media, min, max"},
                 "campo": {"type": "string", "description": "Campo numérico para suma/media/min/max"},
                 "zona": {"type": "string",
-                         "description": "Provincia ('Burgos') o comunidad ('Galicia'): se resuelve a sus provincias"},
+                         "description": "Burgos equivale a provincia de Burgos. Para la ciudad usa municipio de Burgos. Admite comunidad y C.A."},
                 "filtros": {"type": "object", "description": "Filtros extra por campo, admite '>500'"},
                 "bbox": {"type": "array", "items": {"type": "number"},
                          "description": "[oeste, sur, este, norte] en grados WGS84"},
@@ -4631,9 +4731,12 @@ def manejar(peticion: dict) -> dict | None:
                            "isError": True},
             }
         try:
-            resultado = POR_NOMBRE[nombre]["fn"](args)
+            if not isinstance(args, dict) or ("filtros" in args and not isinstance(args["filtros"], dict)):
+                resultado = error(nombre, "Los argumentos y filtros deben ser objetos JSON", 'Ejemplo: {"filtros":{"provincia":"Burgos"}}')
+            else:
+                resultado = POR_NOMBRE[nombre]["fn"](args)
         except FaltaFichero as exc:
-            resultado = error(nombre, str(exc), "refresca los datos con el capturador de esa capa")
+            resultado = error(nombre, str(exc), "Comprueba el identificador con es.capa.lista")
         except KeyError as exc:
             resultado = error(nombre, f"Falta el argumento obligatorio {exc}",
                               "mira inputSchema en tools/list")
@@ -4851,7 +4954,7 @@ def estado_agregado() -> dict:
         },
         "capasCaducadas": sorted(k for k, v in c["capas"].items() if v.get("caducado")),
         "capasSinLicencia": sorted(k for k, v in c["capas"].items()
-                                   if (v.get("licencia") or {}).get("estado") != "si"),
+                                   if _pendiente(v)),
     }
 
 
@@ -5029,6 +5132,31 @@ def autochequeo() -> int:
     elif not d.get("solo_mapa") and not d.get("capas"):
         fallos.append("control: «inundación» se reconoce pero no apunta a ninguna capa")
         print("  FALLO control: «inundación» no apunta a ninguna capa")
+    for cid, zona, esperado in [
+        ("ciudad-cementerios", "Burgos", 1050), ("nucleos", "Burgos", 1274),
+        ("ciudad-cementerios", "provincia de Burgos", 1050),
+        ("ciudad-cementerios", "municipio de Burgos", 8),
+        ("carburantes", "Toledo", t_capa_agregado({"id": "carburantes",
+            "filtros": {"provincia": "Toledo"}})["structuredData"]["valor"]),
+        ("municipios", None, 371),
+    ]:
+        resultado = (t_capa_agregado({"id": cid, "zona": zona}) if zona else
+                     t_capa_consulta({"id": cid, "filtros": {"provincia": "Burgos"}}))
+        actual = resultado["structuredData"]["valor" if zona else "coincidencias"]
+        if actual != esperado or not actual:
+            fallos.append(f"{cid} {zona}: {actual}, se esperaba {esperado}")
+
+    for n in (5, 5000):
+        nombres = {x["campo"] for x in t_capa_esquema({"id": "carburantes", "muestra": n})["structuredData"]["campos"]}
+        if n == 5:
+            iniciales = nombres
+        elif iniciales != nombres:
+            fallos.append("El inventario de carburantes depende de la muestra")
+    ahora = datetime.fromisoformat("2026-12-13T00:01:00+00:00")
+    for instante, esperado in [("23:59:30", False), ("23:58:59", True)]:
+        if vigencia("2026-12-12T" + instante + "Z", None, 120, ahora)[1] != esperado:
+            fallos.append("TTL incorrecto al cruzar medianoche")
+
     # Regresión 1-dic: «zona=Yaiza» se comparaba contra el campo provincia y devolvía 0 objetos;
     # el modelo lo leía como «no hay viviendas turísticas en Yaiza» con las 2.243 delante.
     r = t_capa_agregado({"id": "vivienda-turistica", "zona": "Yaiza",

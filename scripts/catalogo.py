@@ -291,6 +291,31 @@ def tamano(cid):
     return b, round(b / 1024.0, 1)
 
 
+def vigencia(dato, descarga, ttl, ahora=None):
+    """Los capturadores en UTC también escriben horas sin sufijo."""
+    utc = datetime.timezone.utc
+    ahora = ahora or datetime.datetime.now(utc)
+    for valor in (dato, descarga):
+        if not valor:
+            continue
+        try:
+            fecha = datetime.datetime.fromisoformat(str(valor))
+        except ValueError:
+            try:
+                fecha = datetime.datetime.strptime(str(valor), "%d/%m/%Y %H:%M:%S")
+            except ValueError:
+                continue
+        if not fecha.tzinfo:
+            fecha = fecha.replace(tzinfo=utc)
+        edad = ahora - fecha
+        if ttl < 86400 and len(str(valor)) <= 10:
+            if edad.days > 0 and (edad.days - 1) * 86400 >= ttl:
+                return edad.days, True
+            continue
+        return edad.days, edad.total_seconds() > ttl
+    return None, None
+
+
 def hoy_iso():
     return datetime.date.today().isoformat()
 
@@ -329,7 +354,6 @@ def main():
 
     catalogo = {}
     avisos = {"pendiente": [], "sin_organismo": [], "caducado": [], "vetada": []}
-    hoy = datetime.date.today()
 
     for cid, f in sorted(capas.items()):
         organismo = normaliza_organismo(f.get("fuente"))
@@ -350,18 +374,7 @@ def main():
         # ¿está caducado? se declara, no se oculta
         # La caducidad se mide sobre la FECHA DEL DATO, no sobre cuando se descargo: un fichero
         # bajado hoy puede contener un dato de hace tres dias, y eso es lo que ve el lector.
-        caducado = False
-        edad_dias = None
-        # La edad de la copia fija un mínimo si el productor no publica fecha.
-        referencia = fecha_dato or fecha_desc
-        if referencia:
-            try:
-                d = datetime.date.fromisoformat(str(referencia)[:10])
-                dias = (hoy - d).days
-                edad_dias = dias if fecha_dato else None
-                caducado = dias * 86400 > ttl
-            except ValueError:
-                pass
+        edad_dias, caducado = vigencia(fecha_dato, fecha_desc, ttl)
 
         nivel = JERARQUIA.get(organismo, 3)
         catalogo[cid] = {

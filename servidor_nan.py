@@ -227,7 +227,12 @@ def pensar(pregunta: str, historial: list, lat: float | None = None,
         texto = (d.get("answer") or "").strip()
         if len(texto) < 15:
             return None
-        r = {"verbo": "responder", "texto": texto, "confianza": "alta", "via": "llm",
+        avisos = d.get("avisos") or []
+        trazas = d.get("traza") or []
+        if avisos and not texto.startswith("AVISO:"):
+            texto = "AVISO: " + " · ".join(avisos) + "\n" + texto
+        fiable = bool(trazas) and not avisos and not trazas[-1].get("error")
+        r = {"verbo": "responder", "texto": texto, "confianza": "alta" if fiable else "baja", "via": "llm",
              "acciones": d.get("acciones") or [], "traza": (d.get("traza") or [])[:6],
              "fuentes": d.get("fuentes") or [], "avisos": d.get("avisos") or [], "uso": d.get("uso") or {}}
         _CACHE.pop(clave, None)

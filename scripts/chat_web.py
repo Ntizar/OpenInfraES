@@ -224,10 +224,8 @@ def ejecutar_herramienta(nombre_api: str, argumentos: dict) -> tuple[dict, int, 
         return {"content": [{"type": "text", "text": f"Herramienta desconocida: {nombre_api}"}],
                 "isError": True}, 0, f"{nombre_api} (no existe)"
     t0 = time.time()
-    try:
-        res = mcp.POR_NOMBRE[real]["fn"](argumentos or {})
-    except Exception as exc:  # noqa: BLE001
-        res = mcp.error(real, f"Fallo al ejecutar: {exc}")
+    res = mcp.manejar({"jsonrpc": "2.0", "id": 1, "method": "tools/call",
+                       "params": {"name": real, "arguments": argumentos or {}}})["result"]
     return res, int((time.time() - t0) * 1000), real
 
 
