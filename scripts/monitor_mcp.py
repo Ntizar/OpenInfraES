@@ -27,7 +27,14 @@ def comprobar(base, version=None):
             raise ValueError(f"{metodo}: respuesta JSON-RPC incorrecta")
         return obj["result"]
 
-    pedir()
+    salud = pedir()
+    canal = salud.get("publicacion", {})
+    if canal.get("error"):
+        print("::warning::Sincronización de datos interrumpida")
+    if canal.get("fecha") and time.time() - canal["fecha"] > 3 * 3600:
+        raise ValueError("No se ha incorporado una publicación en tres horas")
+    if canal.get("origen") == "imagen":
+        print("::warning::Servicio con datos de la imagen, aún sin actualización en caliente")
     info = pedir("initialize", protocolVersion="2025-06-18", capabilities={},
                  clientInfo={"name": "OpenInfraES-monitor", "version": "1"})
     actual = info["serverInfo"]["version"]
@@ -65,7 +72,7 @@ def comprobar(base, version=None):
             if "CADUCADO" not in texto.splitlines()[0] or (nombre == "es.clima.avisos" and "vigentes" in d):
                 raise ValueError(f"{nombre}: el usuario no recibe la advertencia correcta")
             advertencias.append(nombre)
-    return dict(version=actual, herramientas=len(herramientas), caducadas=advertencias,
+    return dict(version=actual, publicacion=canal, herramientas=len(herramientas), caducadas=advertencias,
                 segundos=round(time.monotonic()-inicio, 2))
 
 

@@ -55,12 +55,15 @@ else:
     from prioridad import enlace_productor, prioridad
 from pathlib import Path
 
-VERSION = "1.6.0"
+VERSION = "1.7.0"
 SERVIDOR = "mcp-openinfra"
 PROTOCOLOS = {"2024-11-05", "2025-03-26", "2025-06-18"}
 
 RAIZ = Path(__file__).resolve().parent.parent
 DATOS = RAIZ / "datos"
+if str(RAIZ) not in sys.path:
+    sys.path.insert(0, str(RAIZ))
+import canal_datos
 
 # El visor es donde se comprueba cada dato. Toda respuesta que trae datos lleva su enlace:
 # un dato sin enlace a su ficha es un dato que no se puede verificar.
@@ -88,6 +91,9 @@ def _log(msg: str) -> None:
 
 def cargar_json(relativa: str):
     """Carga un JSON del repo una sola vez por proceso."""
+    publicada = canal_datos.ruta(relativa)
+    if publicada:
+        return json.loads(publicada.read_bytes())
     if relativa in _cache:
         return _cache[relativa]
     ruta = DATOS / relativa
@@ -1320,7 +1326,7 @@ def _objetos_de(rel: str, tope: int | None = None):
     depende del objeto más grande, no del fichero. `tope` corta cuando solo se
     quiere una muestra.
     """
-    ruta = DATOS / rel
+    ruta = canal_datos.ruta(rel) or DATOS / rel
     if not ruta.exists():
         raise FaltaFichero(f"no existe datos/{rel} — esa capa no está descargada")
     dec = json.JSONDecoder()
@@ -1668,8 +1674,10 @@ def _capas_visor() -> list[dict]:
     fichero; el catálogo pone el recuento de objetos y la procedencia. Se cruzan
     por id y así no hay dos listas que se puedan desincronizar.
     """
-    if "__capas__" in _cache:
-        return _cache["__capas__"]
+    clave_visor = ("__capas__", canal_datos.revision())
+    guardado = _cache.get(clave_visor)
+    if guardado is not None:
+        return guardado
     html = (RAIZ / "index.html").read_text(encoding="utf-8")
     ini = html.index("const CAPAS = [")
     bloque = html[ini:html.index("\n];", ini)]
@@ -1696,7 +1704,10 @@ def _capas_visor() -> list[dict]:
                                  ("titulo", "titulo")):
             c[clave] = meta.get(campo_cat)
         capas.append(c)
-    _cache["__capas__"] = capas
+    for anterior in list(_cache):
+        if isinstance(anterior, tuple) and anterior[0] == "__capas__":
+            _cache.pop(anterior, None)
+    _cache[clave_visor] = capas
     return capas
 
 
@@ -2942,6 +2953,8 @@ def _frecuencias_metro():
     Metro de Madrid no publica paso a paso: publica `frequencies.txt`. Esto es lo que convierte
     «cada 7 minutos» en «el próximo a las 14:32», que es lo que pregunta la gente.
     """
+    if canal_datos.ruta("horarios/metro-madrid.json"):
+        return cargar_json("horarios/metro-madrid.json")
     ruta = os.path.join(DATOS, "horarios", "metro-madrid.json")
     try:
         marca = os.path.getmtime(ruta)
@@ -3331,6 +3344,8 @@ _INE_ALIAS = {
 
 def _ine_datos() -> dict | None:
     """Carga datos/ine/indicadores.json, releyendo si el fichero cambió en disco."""
+    if canal_datos.ruta("ine/indicadores.json"):
+        return cargar_json("ine/indicadores.json")
     ruta = DATOS / "ine" / "indicadores.json"
     try:
         mt = ruta.stat().st_mtime
@@ -3668,6 +3683,8 @@ _INE_DESC = {"mtime": None, "datos": None}
 
 def _ine_descubiertas() -> dict | None:
     """El barrido completo del INE (datos/ine/descubiertas.json), cacheado por mtime."""
+    if canal_datos.ruta("ine/descubiertas.json"):
+        return cargar_json("ine/descubiertas.json")
     ruta = str(DATOS / "ine" / "descubiertas.json")
     if not os.path.exists(ruta):
         return None

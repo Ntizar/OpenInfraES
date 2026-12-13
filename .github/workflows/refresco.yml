@@ -22,6 +22,7 @@ on:
     branches: [main]
     paths:
       - "scripts/**"
+      - "canal_datos.py"
       - ".github/workflows/refresco.yml"
 
 permissions:
@@ -34,7 +35,7 @@ concurrency:
 jobs:
   vivo:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 115
     steps:
       - uses: actions/checkout@v7
 
@@ -44,6 +45,25 @@ jobs:
 
       - name: Dependencias
         run: pip install --quiet requests
+
+      - name: Recuperar la última publicación y las series históricas
+        run: |
+          set -eu
+          git ls-remote --heads origin refs/heads/datos-vivos > "$RUNNER_TEMP/rama"
+          if test -s "$RUNNER_TEMP/rama"; then
+            git fetch --depth=1 origin refs/heads/datos-vivos
+            git rev-parse FETCH_HEAD > "$RUNNER_TEMP/padre"
+            git show FETCH_HEAD:vivo.zip > "$RUNNER_TEMP/anterior.zip"
+            python canal_datos.py restaurar "$RUNNER_TEMP/anterior.zip"
+          fi
+
+      - name: Renta municipal
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '23 5 3 * *'
+        run: python scripts/ine_municipios.py --si-caduca
+
+      - name: Caminos naturales y denominaciones de origen
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '13 4 5 * *'
+        run: python scripts/miteco_ogc.py caminos-naturales caminos-naturales-poi denominaciones-origen
 
       - name: Claves (.env)
         run: |
@@ -137,107 +157,19 @@ jobs:
         run: python scripts/validar.py
 
       - name: Comprobar contratos antes de publicar los datos
-        run: python -m unittest scripts.test_contratos
+        run: python -m unittest scripts.test_contratos scripts.test_canal
 
-      - name: Commit de los datos refrescados
+      - name: Publicar el paquete validado en datos-vivos
         run: |
+          set -eu
+          python canal_datos.py crear "$RUNNER_TEMP/vivo.zip"
           git config user.name "OpenInfraES bot"
           git config user.email "bot@users.noreply.github.com"
-          # OJO: un pathspec que no existe tumba el `git add` ENTERO ("fatal: pathspec
-          # 'PROYECTO.md' did not match any files") y el `|| true` lo tapaba: los datos se
-          # refrescaban y nunca se commiteaban. Se añade fichero a fichero, solo si existe.
-          git add -A datos/
-          for f in README.md docs/BIBLIOTECA.md docs/INDICE-DATOS.md PROYECTO.md GUIA.md catalogo.html; do
-            if [ -e "$f" ]; then git add "$f"; fi
-          done
-          if git diff --cached --quiet; then
-            echo "sin cambios"
-          else
-            git commit -m "datos: refresco automatico $(date -u +%Y-%m-%dT%H:%MZ)"
-            # La VM tambien publica en main (openinfra-vivo, cada hora). Un `git push` pelado
-            # muere con "! [rejected] main -> main (fetch first)" en cuanto los dos coinciden:
-            # era el rojo mas repetido del repo. Pull con rebase + 3 intentos; si aun asi no
-            # entra, el run queda rojo de verdad (no se tapa el fallo).
-            ok=0
-            for i in 1 2 3; do
-              git pull --rebase --autostash -X theirs origin main || { git rebase --abort || true; }
-              if git push origin HEAD:main; then ok=1; break; fi
-              echo "push rechazado (intento $i/3): reintento en $((i*5))s"
-              sleep $((i*5))
-              git fetch -q origin
-            done
-            [ "$ok" -eq 1 ] || { echo "::error title=Publicacion::no se pudo empujar tras 3 intentos"; exit 1; }
+          blob=$(git hash-object -w "$RUNNER_TEMP/vivo.zip")
+          tree=$(printf '100644 blob %s\tvivo.zip\n' "$blob" | git mktree)
+          padre=()
+          if test -s "$RUNNER_TEMP/padre"; then
+            padre=(-p "$(cat "$RUNNER_TEMP/padre")")
           fi
-
-  # Renta municipal del INE (atlas de distribución de renta): alimenta el bloque «INE» de la ficha.
-  # Es un dato anual y son 540 tablas de la API, así que va en su propio job con su propio tiempo y
-  # sólo el día 3. `--si-caduca` lo deja en unos segundos cuando ya está el año.
-  ine:
-    if: github.event_name == 'workflow_dispatch' || github.event_name == 'push' || github.event.schedule == '23 5 3 * *'
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
-
-      - name: Renta municipal (INE · atlas de renta)
-        run: python3 scripts/ine_municipios.py --si-caduca
-
-      - name: Guardar si cambió
-        run: |
-          git config user.name  "OpenInfraES bot"
-          git config user.email "bot@users.noreply.github.com"
-          git add datos/ine/municipios.json datos/ine/_recibo_municipios.json || true
-          if git diff --cached --quiet; then
-            echo "sin cambios"
-          else
-            git commit -m "datos: renta municipal del INE ($(date -u +%Y-%m-%d))"
-            git pull --rebase --autostash origin main && git push origin main
-          fi
-
-  # Caminos Naturales y denominaciones de origen / IGP (MITECO). Inventarios de planificación:
-  # no cambian cada semana y la descarga de las zonas DOP pesa 114 MB en origen. Una vez al mes
-  # sobra. El TTL de las tres capas es anual; si un mes falla, el dato sigue declarado y fechado.
-  miteco-rural:
-    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '13 4 5 * *'
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
-
-      - name: Caminos Naturales y DOP/IGP (OGC API del MITECO)
-        run: python3 scripts/miteco_ogc.py caminos-naturales caminos-naturales-poi denominaciones-origen
-
-      - name: Huellas
-        run: python3 scripts/huellas.py --sellar
-
-      - name: Validador (aviso, no congela el dato)
-        continue-on-error: true
-        run: python3 scripts/validar.py
-
-      - name: Guardar si cambió
-        run: |
-          git config user.name  "OpenInfraES bot"
-          git config user.email "bot@users.noreply.github.com"
-          git add -A datos/
-          if git diff --cached --quiet; then
-            echo "sin cambios"
-            exit 0
-          fi
-          git commit -m "datos: caminos naturales y DOP/IGP (MITECO) $(date -u +%Y-%m-%d)"
-          ok=0
-          for i in 1 2 3; do
-            git pull --rebase --autostash -X theirs origin main || { git rebase --abort || true; }
-            if git push origin HEAD:main; then ok=1; break; fi
-            echo "push rechazado (intento $i/3)"
-            sleep $((i*5))
-            git fetch -q origin
-          done
-          [ "$ok" -eq 1 ] || { echo "::error title=Publicacion::no se pudo empujar tras 3 intentos"; exit 1; }
+          commit=$(git commit-tree "$tree" "${padre[@]}" -m "Datos vivos $(date -u +%FT%TZ)")
+          git push origin "$commit:refs/heads/datos-vivos"

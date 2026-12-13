@@ -36,6 +36,7 @@ import tarfile
 import time
 import re
 import sys
+import canal_datos
 import unicodedata
 import urllib.parse
 import urllib.request
@@ -103,6 +104,9 @@ def _rel(fich) -> str:
 
 
 def _carga(nombre):
+    publicada = canal_datos.ruta(nombre)
+    if publicada:
+        return json.loads(publicada.read_bytes())
     if nombre in _CACHE:
         return _CACHE[nombre]
     d = None
@@ -1356,6 +1360,8 @@ def _frecuencias_metro() -> dict | None:
     """Franjas de frecuencia del CRTM (las escribe scripts/horarios_frecuencia.py).
 
     Se cachea por mtime: son ~480 KB y un job horario las reescribe."""
+    if canal_datos.ruta("horarios/metro-madrid.json"):
+        return _carga("horarios/metro-madrid.json")
     ruta = os.path.join(DATOS, "horarios", "metro-madrid.json")
     try:
         marca = os.path.getmtime(ruta)

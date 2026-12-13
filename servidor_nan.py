@@ -12,6 +12,8 @@ Claves:
 - Puerto 3000, que es el que espera NaN CLOUD.
 """
 import json
+import canal_datos
+import contextvars
 import html
 import os
 import re
@@ -140,7 +142,7 @@ def atender_viaje(nombre, args, funcion, espera=8):
             if len(_trabajos) >= 64:
                 viejo = next(k for k, v in _trabajos.items() if v[0].done())
                 del _trabajos[viejo]
-            _trabajos[clave] = (_motores[nombre].submit(funcion, args), time.monotonic())
+            _trabajos[clave] = (_motores[nombre].submit(contextvars.copy_context().run, funcion, args), time.monotonic())
         futuro, _ = _trabajos[clave]
     recoger = True
     try:
@@ -257,7 +259,7 @@ def pensar(pregunta: str, historial: list, lat: float | None = None,
                     "Cuando pregunte por lo que hay cerca, «aquí», «a mi alrededor» o «cómo llego», "
                     "usa esas coordenadas con es.visor.cerca o es.transporte.ruta. No se las pidas.")
     # Misma entrada efectiva, incluidos los seis mensajes, roles y posición exacta.
-    clave = json.dumps([getattr(mod, "MODELO", ""), mensajes, lat, lon], ensure_ascii=False)
+    clave = json.dumps([canal_datos.revision(), getattr(mod, "MODELO", ""), mensajes, lat, lon], ensure_ascii=False)
     with _LOCK:
         # Revisar después de esperar evita inferencias duplicadas simultáneas.
         guardado = _CACHE.get(clave)
@@ -405,6 +407,13 @@ def carga_json(relativo):
 
 
 class Handler(BaseHTTPRequestHandler):
+    def handle_one_request(self):
+        token = canal_datos.fijar()
+        try:
+            super().handle_one_request()
+        finally:
+            canal_datos.liberar(token)
+
     protocol_version = "HTTP/1.1"
 
     def log_message(self, fmt, *args):
@@ -544,9 +553,11 @@ class Handler(BaseHTTPRequestHandler):
             self.end_headers()
             return
         destino = ruta_segura(ruta)
+        if ruta.startswith("/datos/"):
+            destino = canal_datos.ruta(ruta[7:]) or destino
         if not destino or not os.path.isfile(destino):
             return self._json({"error": "no encontrado", "ruta": ruta}, 404)
-        self.sirve_fichero(destino)
+        self.sirve_fichero(str(destino))
 
     # --- estáticos con soporte de Range ---
     def sirve_fichero(self, destino):
@@ -580,8 +591,9 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(longitud))
         self.send_header("Accept-Ranges", "bytes")
+        self.send_header("X-OpenInfraES-Datos", canal_datos.revision())
         self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("Cache-Control", "public, max-age=300")
+        self.send_header("Cache-Control", "no-cache" if self.path.startswith("/datos/") else "public, max-age=300")
         if parcial:
             self.send_header("Content-Range", f"bytes {inicio}-{fin}/{tam}")
         self.end_headers()
@@ -742,6 +754,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._json({
                 "estado": "ok",
                 "sitio": "OpenInfraES",
+                "publicacion": canal_datos.estado(),
                 "datos": os.path.isdir(DATOS),
                 "vision": vision,
                 # Sin forzar la carga: dice si el cerebro con herramientas ya está dentro.
@@ -860,6 +873,7 @@ def prepara_indices():
 def main():
     os.makedirs(DATOS, exist_ok=True)
     prepara_indices()
+    canal_datos.iniciar(DATOS)
     import threading
     threading.Thread(target=precalienta_transporte, daemon=True).start()
     srv = ThreadingHTTPServer(("0.0.0.0", PUERTO), Handler)

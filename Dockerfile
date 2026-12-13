@@ -10,7 +10,7 @@ ENV PORT=3000 \
     PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1
 
-RUN mkdir -p /data && python -m unittest scripts.test_contratos
+RUN mkdir -p /data && python -m unittest scripts.test_contratos scripts.test_canal
 EXPOSE 3000
 
 HEALTHCHECK --interval=30s --timeout=4s --start-period=15s --retries=3 \
