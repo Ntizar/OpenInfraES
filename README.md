@@ -320,6 +320,8 @@ Si no hay regla, se dice; no se improvisa una cifra.
 **Como API.** `GET /api/salud` (estado), `POST /api/chat`, `GET /api/parada?lat=…&lon=…&r=400`,
 `GET /api/horarios`, `POST /api/transcribir`.
 
+[Estudios de cobertura entre capas](docs/ESTUDIOS-MCP.md)
+
 **Como MCP.** El servidor MCP se sirve en producción: `POST https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp`
 (JSON-RPC 2.0, Streamable HTTP, sin clave ni registro) y su página con las instrucciones para Claude,
 ChatGPT, Gemini, Claude Code, Cursor y VS Code en `GET /mcp`. 36 herramientas sobre las mismas capas
