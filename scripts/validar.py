@@ -37,7 +37,9 @@ def vacio_declarado(ruta_geojson):
     otra cuenta, el vacio es un fallo de descarga y se devuelve None para que salte el error.
     """
     base = ruta_geojson[:-len(".geojson")] if ruta_geojson.endswith(".geojson") else ruta_geojson
-    ruta_recibo = base + "_recibo.json"
+    es_gtfsrt = os.path.basename(base) == "gtfsrt_vehiculos"
+    ruta_recibo = (os.path.join(os.path.dirname(base), "gtfsrt_recibo.json")
+                   if es_gtfsrt else base + "_recibo.json")
     if not os.path.exists(ruta_recibo):
         return None
     try:
@@ -46,6 +48,13 @@ def vacio_declarado(ruta_geojson):
         return None
     if not isinstance(rec, dict):
         return None
+    if es_gtfsrt:
+        # El capturador documenta cada operador por separado en un recibo común.
+        feeds = rec.get("feeds")
+        if not isinstance(feeds, dict) or not feeds or any(
+                not isinstance(f, dict) or "error" in f or f.get("vehiculos") != 0
+                or not f.get("timestamp_feed") for f in feeds.values()):
+            return None
     cuenta = rec.get("features", rec.get("objetos"))
     if cuenta is not None and cuenta != 0:
         return None
