@@ -14,12 +14,13 @@ def comprobar(base, version=None):
         datos = None if not metodo else json.dumps(
             dict(jsonrpc="2.0", id=1, method=metodo, params=params)).encode()
         req = urllib.request.Request(base + ("/mcp" if metodo else "/api/salud"), data=datos,
-                                     headers={"Accept": "application/json, text/event-stream",
+                                     headers={"User-Agent": "OpenInfraES-monitor/1.0 (+https://github.com/Ntizar/OpenInfraES)",
+                                              "Accept": "application/json, text/event-stream",
                                               "Content-Type": "application/json"})
         with urllib.request.urlopen(req, timeout=15) as respuesta:
             obj = json.load(respuesta)
         if not metodo:
-            if not isinstance(obj, dict) or not obj or obj.get("ok") is False:
+            if not isinstance(obj, dict) or obj.get("estado") != "ok" or obj.get("datos") is not True:
                 raise ValueError("Salud incorrecta")
             return obj
         if obj.get("id") != 1 or obj.get("jsonrpc") != "2.0" or "result" not in obj:

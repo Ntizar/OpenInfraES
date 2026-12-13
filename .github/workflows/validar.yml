@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Contratos MCP sin conexión
-        run: python -m unittest scripts.test_contratos
+        run: python -m unittest discover -s scripts -p 'test_*.py'
       - name: Validar cuadres de datos
         # OJO: sin `run: |` YAML pliega las dos líneas en UNA y validar.py acaba siendo un
         # argumento de cifras.py (rc=0, verde, y el gate de recibos sin correr nunca).
