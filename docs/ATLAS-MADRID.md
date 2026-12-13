@@ -50,3 +50,11 @@ El [visor general](https://openinfraes-ntizar-ntizar.apps.nan.builders/) y el MC
 En `es.capa.agregado`, utiliza por ejemplo `{"id":"madrid-barrios","operacion":"suma","campo":"siniestros","filtros":{"distrito":"Tetuán"}}`. La operación `cuenta` devuelve el número de barrios seleccionados. Las capas de barrios y cuadrícula representan los mismos 20.574 expedientes. Cada punto representa el centro de una celda ocupada y su ficha da el total. La escala de distrito incluye 1.114 expedientes adicionales sin asignación fiable a barrio.
 
 Los límites se han simplificado para el visor. La asignación espacial se hace antes de simplificar. El script `python scripts/capas_atlas.py` regenera los GeoJSON, sus recibos y el bloque de capas en el visor a partir del Atlas. Después se deben regenerar los ámbitos, el catálogo y el diccionario con el flujo habitual.
+
+### Series y desgloses en las fichas
+
+En el visor, pulsa **Madrid** para centrar el mapa y abrir el grupo. La búsqueda queda en «Madrid». Bórrala para volver al catálogo completo. Desde el grupo puedes comparar indicadores y exportar CSV.
+
+- En `madrid-vivienda`, `nueva` y `usada` corresponden a 2025. Para 2020–2024 añade el año, por ejemplo `usada_2023`.
+- En `madrid-barrios` y `madrid-distritos`, compara `siniestros_2023`, `siniestros_2024` y `siniestros` (2025). La cobertura geográfica varía cada año. Las filas de personas implicadas no son personas únicas.
+- En `madrid-dgt`, los fallecidos y heridos graves o leves se desglosan en diez categorías. Por ejemplo, `bicicletas_heridos_graves` cuenta víctimas, no accidentes. Los municipios sin información conservan valores nulos.

@@ -1,8 +1,45 @@
 <!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Madrid · Atlas territorial | OpenInfraES</title>
 <style>
+  :root {
+    --fondo:#05080d; --panel:rgba(8,13,21,.88); --panel-solido:#0a1119;
+    --borde:rgba(125,155,180,.16); --borde-fuerte:rgba(34,211,238,.45);
+    --tinta:#e8f2f9; --suave:#93a9bd; --tenue:#63788c;
+    --cian:#22d3ee; --ambar:#fbbf24;
+    --mono:ui-monospace,"Cascadia Mono","SF Mono",Consolas,monospace;
+  }
+  html[data-tema="claro"] {
+    --fondo:#eef2f6; --panel:rgba(255,255,255,.95); --panel-solido:#fff;
+    --borde:rgba(15,28,46,.14); --borde-fuerte:rgba(8,145,178,.5);
+    --tinta:#0d1a29; --suave:#4a5c70; --tenue:#7b8ea3;
+  }
+
 *{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#142942;font:15px/1.5 system-ui}main,header{max-width:1450px;margin:auto;padding:18px 4vw}header,.row,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between;font-weight:700}header span,small{font-size:12px;color:#516579}a{color:#095b82}h1{font-size:clamp(30px,5vw,56px);letter-spacing:-.05em;line-height:1;margin:0 0 16px}button,input,select{font:inherit;max-width:100%;border:1px solid #ccd5de;border-radius:9px;background:white;padding:10px;color:inherit;min-width:0}select,input{width:100%}button,select{cursor:pointer}button.active,button:hover{background:#123658;color:white}label{flex:1 1 270px;font-size:13px;font-weight:600}label select{margin-top:5px;font-size:15px}.panel{margin-top:16px;background:white;border-radius:16px;padding:18px;border:1px solid #dae2eb}.layout{display:grid;grid-template-columns:1.45fr 1fr;gap:14px}.layout>*{min-width:0}.scroll{overflow:auto;max-height:510px}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:10px 6px;border-bottom:1px solid #e8edf2}th{position:sticky;top:0;background:white;z-index:2}th:first-child,td:first-child{text-align:left}tbody tr{cursor:pointer}tbody tr:hover,.sel{background:#e2f5f5}svg{display:block;width:100%;height:min(55vh,530px);background:#f8fafc;border-radius:12px;margin:12px auto}path{stroke:white;stroke-width:.7;vector-effect:non-scaling-stroke;cursor:pointer}path:hover,path.on{stroke:#fa5026;stroke-width:2}circle{fill:#cf391e;opacity:.72}#legend span{display:inline-block;padding:4px 8px;font-size:12px}#legend{margin-bottom:8px}#detail{border-left:4px solid #f65e39;padding-left:12px}#detail b{font-size:20px}#sources{overflow-wrap:anywhere}#notice{color:#495f73;margin:10px 0;font-size:14px}#stats{font-weight:600}h2{font-size:17px;margin:0 0 10px}.push{margin-left:auto}details{margin:16px 0}summary{cursor:pointer;font-weight:600}@media(max-width:800px){.layout{grid-template-columns:1fr}main{padding-top:6px}.panel{padding:12px}svg{height:380px}nav button{font-size:13px}header{font-size:13px}}
+
+body{background:var(--fondo);color:var(--tinta);font:14px/1.5 system-ui}
+header{border-bottom:1px solid var(--borde);font:600 13px var(--mono)}
+header span,small,#notice{color:var(--suave)}
+h1{font-size:23px;margin:0 0 14px;letter-spacing:-.03em}
+a,summary{color:var(--cian)}
+.panel,button,input,select,th{background:var(--panel-solido);border-color:var(--borde);border-radius:6px}
+.panel{padding:14px;margin-top:12px}
+button,input,select,label select{padding:9px;font-size:13px}
+button.active,button:hover,tbody tr:hover,.sel{background:rgba(34,211,238,.12);color:var(--cian);border-color:var(--borde-fuerte)}
+th,td{border-color:var(--borde)}
+td:not(:first-child),#stats{font:13px var(--mono)}
+svg{background:var(--fondo);border-radius:4px}
+path{stroke:var(--panel-solido)}path:hover,path.on{stroke:var(--ambar)}
+#detail{border-color:var(--cian)}
+html[data-tema="claro"]{--cian:#086780;--ambar:#bd420b}
 </style>
-<header><a href="./">← OpenInfraES</a><span>ATLAS TERRITORIAL · 13 DIC 2026</span></header>
+<header><a id="volver" href="./#z=8&lat=40.5&lng=-3.7&c=madrid-dgt">← OpenInfraES · Mapa</a><span>Madrid · Comparador territorial</span><button id="tema">◐ Tema</button></header>
+<script>
+const raiz=document.documentElement;
+raiz.dataset.tema=new URLSearchParams(location.search).get("t")==="claro"?"claro":"oscuro";
+document.getElementById("tema").onclick=()=>raiz.dataset.tema=raiz.dataset.tema==="claro"?"oscuro":"claro";
+if(document.referrer && new URL(document.referrer).origin===location.origin && history.length>1){
+  document.getElementById("volver").onclick=e=>{e.preventDefault();history.back()};
+}
+</script>
 <main><h1>Madrid en cifras</h1>
 <nav><button data-l="municipio">179 municipios</button><button data-l="distrito">21 distritos</button><button data-l="barrio">131 barrios</button><button id="hot">Accidentes · 250 m</button></nav>
 <section class="panel"><div class="row"><label>Indicador del mapa<select id="x"></select></label><label>Comparar con<select id="y"></select></label><label>Buscar indicadores<input id="filter" placeholder="Farmacias, peatones, paro…"></label></div>

@@ -1,10 +1,10 @@
 # OpenInfraES — la infraestructura de España, en datos
 
-**[Atlas de Madrid](https://openinfraes-ntizar-ntizar.apps.nan.builders/madrid.html)** · [Fuentes y método](docs/ATLAS-MADRID.md) · 179 municipios, 21 distritos y 131 barrios.
+[Madrid en el mapa](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=8&lat=40.5&lng=-3.7&c=madrid-dgt) · **[Comparador de Madrid](https://openinfraes-ntizar-ntizar.apps.nan.builders/madrid.html)** · [Fuentes y método](docs/ATLAS-MADRID.md) · 179 municipios, 21 distritos y 131 barrios.
 
 **Visor:** <https://openinfraes-ntizar-ntizar.apps.nan.builders> · **Copia estática:** <https://ntizar.github.io/OpenInfraES/>
 
-**281 capas en 23 grupos temáticos** · 732.668 objetos · 1.457 campos distintos · 29 organismos · sin clave de API
+**281 capas en 23 grupos temáticos** · 732.668 objetos · 1.500 campos distintos · 29 organismos · sin clave de API
 
 OpenInfraES permite explorar infraestructuras de España, cruzar capas y consultar los datos desde un asistente. El visor muestra los objetos sobre el mapa. El servidor MCP permite contarlos, filtrarlos y recuperar su procedencia.
 
@@ -359,7 +359,7 @@ El monitor está programado dos veces por hora. Una versión inesperada, una cif
 | Capas en el visor | **281** |
 | Grupos temáticos | **23** |
 | Objetos | **732.668** |
-| Campos distintos documentados | **1.457** |
+| Campos distintos documentados | **1.500** |
 | Entradas en el catálogo | **307** |
 | Organismos citados | **29** |
 | Capas servidas por WMS (imagen) | 10 |

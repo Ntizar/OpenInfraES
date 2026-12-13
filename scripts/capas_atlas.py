@@ -7,11 +7,17 @@ BASE = RAIZ / "datos"
 AYTO, CAM = "Ayuntamiento de Madrid", "Comunidad de Madrid"
 POL = dict(siniestros="pol2025_0", fallecidos_24h="pol2025_2", ingresos_mas_24h="pol2025_3",
            con_peaton="pol2025_4", con_bicicleta="pol2025_5", con_vmu="pol2025_6",
-           con_motocicleta="pol2025_7", positivo_alcohol="pol2025_8", nocturnos="pol2025_9")
+           con_motocicleta="pol2025_7", positivo_alcohol="pol2025_8", nocturnos="pol2025_9",
+           personas_implicadas_filas="pol2025_1", con_lesividad_1_a_7="pol2025_10",
+           siniestros_2024="pol2024_0", siniestros_2023="pol2023_0")
+DESGLOSE = {modo+"_"+tipo: f"dgt2024_{4+3*i+j}"
+            for i,modo in enumerate(("bicicletas","vmp","ciclomotores","motocicletas","turismos",
+                                     "furgonetas","camiones","autobus","otros","peatones"))
+            for j,tipo in enumerate(("fallecidos","heridos_graves","heridos_leves"))}
 CAPAS = [
     ("dgt", "Siniestros con víctimas · municipios 2024", "municipio", "DGT",
      dict(siniestros_con_victimas="dgt2024_34", fallecidos="dgt2024_35",
-          hospitalizados="dgt2024_36", no_hospitalizados="dgt2024_37", peatones_fallecidos="dgt2024_31"),
+          hospitalizados="dgt2024_36", no_hospitalizados="dgt2024_37", **DESGLOSE),
      [1, 10, 50, 200], "DGT 2024. Las ausencias se conservan como nulos."),
     ("distritos", "Siniestros por distrito · 2025", "distrito", AYTO, POL, [500, 800, 1200, 1600],
      "Policía Municipal. Distrito del expediente. Las categorías pueden solaparse."),
@@ -20,7 +26,8 @@ CAPAS = [
     ("cuadricula", "Siniestros en celdas de 250 m · 2025", "celda", AYTO, {"siniestros":"pol2025_0"},
      [2, 5, 10, 25], "Centro de celda UTM de 250 m con siniestros asignables a barrio. Posición aproximada."),
     ("vivienda", "Compraventas de vivienda · 2025", "municipio", CAM,
-     {"nueva":"nueva2025", "usada":"usada2025"}, [10, 50, 200, 1000], "Suma de los cuatro trimestres, por municipio."),
+     {"nueva":"nueva2025", "usada":"usada2025",
+      **{f"{tipo}_{y}":f"{tipo}{y}" for y in range(2024,2019,-1) for tipo in ("nueva","usada")}}, [10, 50, 200, 1000], "Suma de los cuatro trimestres, por municipio."),
     ("afiliacion", "Afiliación a la Seguridad Social · dic 2025", "municipio", CAM,
      {"afiliados":"afiliados2025"}, [500, 2000, 10000, 50000], "Último día de diciembre de 2025. Afiliados por municipio."),
     ("dea", "Desfibriladores externos por municipio", "municipio", CAM, {"desfibriladores":"dea"},
@@ -99,6 +106,11 @@ def main():
         etiquetas={k:k.replace("_"," ").capitalize() for k in claves}
         etiquetas.update(area_km2="Superficie (km²)",nocturnos="Siniestros de 22 a 6 h",con_vmu="Con VMU",
                           ingresos_mas_24h="Ingresos de más de 24 h", fallecidos_24h="Fallecidos a 24 h")
+        for k,v in campos.items():
+            if k in DESGLOSE or k.startswith(("nueva_", "usada_")):
+                etiquetas[k]=atlas["meta"][v]["nombre"].split(" · ")[-1]
+        etiquetas.update(codigo="Código",con_peaton="Con peatón",siniestros_con_victimas="Siniestros con víctimas",
+                         personas_implicadas_filas="Personas implicadas (filas)",con_lesividad_1_a_7="Siniestros con lesividad 1 a 7")
         js=lambda obj:json.dumps(obj,ensure_ascii=False,separators=(",",":"))
         bloques.append(f'''  {{ id:"{cid}", grupo:"Madrid", label:{js(titulo)}, tipo:"{"punto" if punto else "poligono"}", on:false,
     color:"{color[2]}", fichero:"datos/{cid}.geojson", zoomMin:{12 if punto else 8}, radio:4, peso:1, opacidad:0.68,
