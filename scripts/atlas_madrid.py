@@ -183,3 +183,6 @@ print(len(meta))
 save('datos/atlas_madrid.json',dict(meta=meta,datos=data,control=audit,limites=bounds,paneles=[link(23),link(35)],fecha='2026-12-13'))
 save('datos/atlas_limites.json',fig)
 save('datos/atlas_trafico.json',[[round(a,5),round(b,5),n] for (x,y),n in grid.items() for a,b in [utm(x*250+125,y*250+125)]])
+
+from madrid_series import actualizar
+actualizar()

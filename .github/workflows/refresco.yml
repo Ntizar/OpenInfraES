@@ -102,6 +102,7 @@ jobs:
           # refrescado: si no, la cifra de arriba va un ciclo por detras de su fuente
           python scripts/agregados.py || true
           python scripts/consumos_locales.py || echo "::warning::Se conserva la última serie municipal disponible"
+          python scripts/madrid_series.py || echo "::warning::Atlas sin actualizar"
           python scripts/fuentes_visor.py || true
           python scripts/catalogo.py || true
           # El indice de capas se genera ANTES de cifras: cifras reescribe la cabecera y la

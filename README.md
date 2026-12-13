@@ -1,6 +1,6 @@
 # OpenInfraES — la infraestructura de España, en datos
 
-[Madrid en el mapa](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=8&lat=40.5&lng=-3.7&c=madrid-dgt) · **[Comparador de Madrid](https://openinfraes-ntizar-ntizar.apps.nan.builders/madrid.html)** · [Fuentes y método](docs/ATLAS-MADRID.md) · 179 municipios, 21 distritos y 131 barrios.
+[Madrid en el mapa](https://openinfraes-ntizar-ntizar.apps.nan.builders/#madrid) · **[Comparador de Madrid](https://openinfraes-ntizar-ntizar.apps.nan.builders/madrid.html)** · [Fuentes y método](docs/ATLAS-MADRID.md) · 179 municipios, 21 distritos y 131 barrios.
 [Fichas GIS por municipio, provincia y comunidad](docs/GIS.md) · [Tasación de vivienda libre en Madrid](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=9&lat=40.53&lng=-3.81&c=madrid-tasacion) · MCP `es.gis.ficha`
 
 
@@ -20,7 +20,41 @@ OpenInfraES permite explorar infraestructuras de España, cruzar capas y consult
 
 ---
 
+## Madrid desde el MCP
+
+El [servidor MCP](https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp) y el mapa leen el mismo [atlas territorial](datos/atlas_madrid.json). Empieza por `es.madrid.ficha` para consultar una zona completa. Usa `es.madrid.indicadores` para descubrir variables y `es.madrid.comparar` para obtener los valores de una o varias zonas. Se pueden usar sin Qwen ni clave de modelo.
+
+| Herramienta | Argumentos de ejemplo | Resultado |
+|---|---|---|
+| `es.madrid.ficha` | `{"escala":"municipio","codigo":"28079"}` | Madrid capital por defecto. Incluye indicadores, referencias, unidades, fuentes y enlaces al mapa |
+| `es.madrid.ficha` | `{"escala":"barrio","codigo":"011"}` | Palacio. Conserva los ceros iniciales de los códigos |
+| `es.madrid.indicadores` | `{"escala":"distrito","buscar":"peatón"}` | Claves y metadatos de esa escala |
+| `es.madrid.comparar` | `{"escala":"municipio","indicadores":["agua_hab","luz_hab"],"zonas":["28079","28005"]}` | Madrid y Alcalá de Henares. Omite zonas para consultar todos los territorios. Hasta ocho indicadores |
+| `es.madrid.trafico` | `{"limite":20}` | Celdas de 250 m con más expedientes compatibles de 2025 |
+| `es.capa.lista` | `{"grupo":"Madrid"}` | Capas fijas y herramientas para explorar el atlas |
+
+Prueba directa con JSON-RPC sobre HTTP
+
+```bash
+curl -sS https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp \
+  -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"es.madrid.ficha","arguments":{"codigo":"28079"}}}'
+```
+
+En la respuesta estructurada, cada indicador de la ficha incluye `valor`, `unidad`, `url` de procedencia, `capa` y `mapa`. El identificador `atlas-<escala>-<clave>` sirve para abrir la vista temática. Para consultar esos valores desde el MCP usa la clave en `es.madrid.comparar`. Las herramientas genéricas de capas trabajan con los ficheros fijos.
+
 ## Madrid en el mapa
+
+Abre [Madrid](https://openinfraes-ntizar-ntizar.apps.nan.builders/#madrid) desde la barra del visor o desde **Más → Madrid** en móvil. También puedes desplegar **Capas → Madrid**. El mapa conserva su tema, las capas activas y los controles de comparación.
+
+1. Elige la escala. El corte actual ofrece 131 indicadores para 179 municipios, 146 para 21 distritos y 122 para 131 barrios. Son 254 claves distintas, algunas compartidas entre escalas.
+2. Busca dentro del selector y pulsa **Añadir al mapa**. Por ejemplo, abre [agua por habitante](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=8&lat=40.53&lng=-3.81&c=atlas-municipio-agua_hab) o [electricidad por habitante](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=8&lat=40.53&lng=-3.81&c=atlas-municipio-luz_hab). Cada escala reutiliza su geometría. El color representa hasta cinco grupos por cuantiles. El gris indica ausencia de dato.
+3. Pulsa un territorio para leer su valor o abre la información de la capa para consultar la fuente. Añade otra variable, entra en **Activas** para comparar y usa **Enlace** para compartir la vista. El [comparador](https://openinfraes-ntizar-ntizar.apps.nan.builders/madrid.html) ofrece tabla y CSV.
+
+**Cobertura y actualización.** Madrid capital está incluida en los municipios. Distritos y barrios son desgloses alternativos de la capital. Evita sumarlos entre sí o atribuirles consumos municipales. Cada indicador lleva su propio periodo. El agua del Canal y la electricidad incluyen todos los usos facturados. La electricidad cubre solo parte de la energía. Las claves `agua_hab`, `agua_total`, `agua_variacion` y sus equivalentes `luz_*` indican valor anual por habitante, total anual y cambio porcentual por habitante frente al año anterior. La tasación de vivienda libre distingue antigüedad y variaciones trimestral y anual. Un valor ausente se conserva como `null`.
+
+El flujo de datos ejecuta `python scripts/consumos_locales.py` y después `python scripts/madrid_series.py` desde la raíz para incorporar consumos y la última tasación local al atlas. Las demás series mantienen su corte hasta regenerar el atlas con sus fuentes. Consulta [metodología y limitaciones](docs/ATLAS-MADRID.md). Verifica la integración con `python scripts/test_atlas_madrid.py`. La copia de GitHub Pages permite consultar el mapa y el CSV. El MCP se sirve en NaN.
+
 
 El grupo **Madrid** reúne [ocho capas con sus fuentes y campos de consulta](docs/ATLAS-MADRID.md#capas-del-grupo-madrid-en-el-visor-general). Incluye siniestros con víctimas por municipio, expedientes de la Policía Municipal por distrito, barrio y celda de 250 m, compraventas de vivienda, afiliación, desfibriladores y centros educativos. Para contar siniestros en el MCP, suma el campo indicado en la ficha. Contar los polígonos devuelve el número de territorios.
 

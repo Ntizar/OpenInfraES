@@ -1857,6 +1857,10 @@ def t_capa_lista(args: dict) -> dict:
              + (f"Con «{args.get('filtro')}»: {len(devueltas)}. " if args.get("filtro") else "")
              + f"Se listan {len(filas)}:\n" + "\n".join(lineas))
     fuentes = [f["id"] for f in filas[:4]]
+    if grupo == "madrid" or "madrid" in filtro:
+        datos["atlas"] = {"catalogo":"es.madrid.indicadores","ficha":"es.madrid.ficha",
+                          "consulta":"es.madrid.comparar"}
+        texto += "\nIndicadores adicionales por escala en es.madrid.indicadores. Consulta sus valores con es.madrid.comparar."
     return responder("es.capa.lista", texto, datos, fuentes, [f["id"] for f in filas[:12]], t0)
 
 
@@ -4030,6 +4034,9 @@ def _atlas_madrid():
 
 def _atlas_fuente(atlas, escala, k):
     info = dict(atlas["meta"][k])
+    info["capa"] = f"atlas-{escala}-{k}"
+    centro = "8&lat=40.53&lng=-3.81" if escala == "municipio" else "11&lat=40.43&lng=-3.70"
+    info["mapa"] = f"https://openinfraes-ntizar-ntizar.apps.nan.builders/#z={centro}&c={info['capa']}"
     if escala != "municipio" and (k.startswith("pob") or "panel 2025" in info["nombre"] or k == "densidad"):
         info["url"] = atlas["paneles"][int(escala == "barrio")]
     if escala == "municipio" and k in ("area", "densidad"):
@@ -4123,6 +4130,33 @@ def t_gis_ficha(args):
     return responder(tool,texto,d,fuentes,vivos=vivos)
 
 
+def t_madrid_ficha(args):
+    tool = "es.madrid.ficha"
+    atlas = _atlas_madrid()
+    escala = args.get("escala", "municipio")
+    codigo = args.get("codigo", "28079")
+    row = atlas["datos"].get(escala, {}).get(codigo)
+    if not row:
+        return error(tool, "Código fuera de la escala", "Usa es.madrid.comparar para localizar el código")
+    valores = {}
+    urls = {}
+    for key, meta in atlas["meta"].items():
+        if escala not in meta["escalas"]:
+            continue
+        info = _atlas_fuente(atlas, escala, key)
+        url = info["url"]
+        urls[url] = {"titulo": info["nombre"], "url": url}
+        valores[key] = dict(valor=row.get(key), nombre=info["nombre"], unidad=info["unidad"],
+                            url=url, capa=info["capa"], mapa=info["mapa"])
+    ficha = dict(codigo=codigo, escala=escala, nombre=row["nombre"], corte=atlas["fecha"],
+                 referencias={k:v for k,v in row.items() if k.startswith("ref")},
+                 indicadores=valores)
+    texto = [f"{row['nombre']} · {escala} {codigo} · {len(valores)} indicadores"]
+    texto.extend(f"{v['nombre']} · {v['valor']} {v['unidad']}" for v in valores.values()
+                 if v["valor"] is not None)
+    return responder(tool, "\n".join(texto), ficha, [], vivos=list(urls.values()))
+
+
 def t_madrid_indicadores(args):
     tool = "es.madrid.indicadores"
     atlas = _atlas_madrid()
@@ -4202,6 +4236,13 @@ HERRAMIENTAS = [
             "escala":{"type":"string","enum":["municipio","provincia","ccaa","pais","distrito","barrio"]},
             "zona":{"type":"string","description":"Nombre exacto o código INE con ceros iniciales. Para país, España."},
             "periodo":{"type":"string","description":"Trimestre para tasaciones, de 2023T1 a 2026T2. Por defecto el último."}}},
+    },
+    {
+        "name": "es.madrid.ficha",
+        "fn": t_madrid_ficha,
+        "ejemplo": {"codigo":"28079"},
+        "description": "Ficha completa del atlas con fuentes, unidades y capas. Por defecto Madrid capital. Códigos de municipio, distrito o barrio conservando ceros iniciales.",
+        "inputSchema": {"type":"object","properties":{"escala":_ESCALA_MADRID,"codigo":{"type":"string"}}},
     },
     {
         "name": "es.madrid.indicadores",
@@ -4726,7 +4767,7 @@ HERRAMIENTAS = [
     {
         "name": "es.capa.lista",
         "fn": t_capa_lista,
-        "description": "Lista las capas del visor (104) con su id, grupo, etiqueta, fichero, número de objetos y "
+        "description": "Lista las capas del visor con su id, grupo, etiqueta, fichero, número de objetos y "
                        "campos. Es el punto de entrada cuando no se sabe cómo se llama una capa: «cementerios», "
                        "«incendios», «patrimonio», «centros de salud»... Filtra por texto con `filtro`.",
         "inputSchema": {
