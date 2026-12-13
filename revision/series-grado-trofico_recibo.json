@@ -1,0 +1,21 @@
+{
+  "titulo": "Serie histórica grado-trofico",
+  "editor": "MITECO",
+  "fuente": "MITECO · derivación OpenInfraES",
+  "licencia": "Reutilización Ley 37/2007 con atribución",
+  "fuentes": {
+    "2020": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_grado_trofico_2020",
+    "2021": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_grado_trofico_2021",
+    "2022": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_grado_trofico_2022",
+    "2024": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:iasup_grado_trofico_2024"
+  },
+  "objetos": 478,
+  "entradas": {
+    "2020": 533,
+    "2021": 549,
+    "2022": 547,
+    "2024": 514
+  },
+  "metodo": "Cruce exacto estación, parámetro, unidad; mínimo dos años, sin duplicados por año y distancia a última coordenada <=100 m. Sin interpolación.",
+  "estado": "revisión; no registrado en visor"
+}
