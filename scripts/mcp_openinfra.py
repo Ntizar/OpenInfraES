@@ -3769,7 +3769,110 @@ def t_ine_serie(args: dict) -> dict:
                      }])
 
 
+def t_estudio_cobertura(args: dict) -> dict:
+    """Cuenta cada origen una vez, aunque tenga varios destinos dentro del radio."""
+    from itertools import product
+    tool = "es.estudio.cobertura"
+    t0 = time.time()
+    ids = [args.get("origen"), args.get("destino")]
+    radios = args.get("radios_km", [0.5, 1, 5])
+    filtros = args.get("filtros_origen", {})
+    if (not isinstance(radios, list) or not 1 <= len(radios) <= 8
+            or any(type(r) not in (int, float) or not 0 < r <= 100 for r in radios)
+            or min(radios) < 0.001 or not isinstance(filtros, dict)):
+        return error(tool, "Parámetros inválidos", "Usa de 1 a 8 radios entre 0,001 y 100 km y filtros de objeto")
+    radios = sorted(set(radios))
+    if not all(isinstance(i, str) and i in catalogo()["capas"] for i in ids) or ids[0] == ids[1]:
+        return error(tool, "Se necesitan dos capas distintas del catálogo", "Consulta es.capa.lista")
+    capas = [_capa_por_id(i) for i in ids]
+    if any(c.get("tipo") != "punto" for c in capas) or _rel(capas[0]) == _rel(capas[1]):
+        return error(tool, "Se necesitan dos ficheros de puntos distintos", "Consulta es.capa.lista")
+
+    omitidos = [0, 0]
+    def puntos(i):
+        for f in _objetos_de(_rel(capas[i])):
+            if time.time() - t0 > 25:
+                raise TimeoutError
+            props = f.get("properties") or {}
+            if i == 0 and not _pasa(props, filtros):
+                continue
+            g = f.get("geometry") or {}
+            xy = g.get("coordinates") or []
+            if (g.get("type") != "Point" or len(xy) < 2
+                    or any(type(x) not in (int, float) for x in xy[:2])
+                    or not (-180 <= xy[0] <= 180 and -90 <= xy[1] <= 90)):
+                omitidos[i] += 1
+                continue
+            yield xy[1], xy[0], props
+
+    # La cuerda nunca supera al arco. Basta buscar en las 27 celdas vecinas
+    # de esta cuadrícula cartesiana, incluso en los bordes de huso.
+    def celda(lat, lon):
+        a, b = math.radians(lat), math.radians(lon)
+        k = R_TIERRA_KM / radios[-1]
+        return tuple(math.floor(k * x) for x in
+                     (math.cos(a)*math.cos(b), math.cos(a)*math.sin(b), math.sin(a)))
+
+    indice = {}
+    n = m = pares = 0
+    conteos = [0] * len(radios)
+    muestra = []
+    try:
+        for lat, lon, _ in puntos(1):
+            m += 1
+            if m > 250000:
+                return error(tool, "Destino demasiado grande", "Máximo 250000 puntos")
+            indice.setdefault(celda(lat, lon), []).append((lat, lon))
+        if not m:
+            return error(tool, "Sin destinos válidos", "Comprueba la capa destino")
+        for lat, lon, props in puntos(0):
+            n += 1
+            mejor = math.inf
+            for key in product(*(range(v-1, v+2) for v in celda(lat, lon))):
+                for a, b in indice.get(key, ()):
+                    pares += 1
+                    if pares % 4096 == 0 and time.time() - t0 > 25:
+                        raise TimeoutError
+                    mejor = min(mejor, haversine(lat, lon, a, b))
+                    if mejor <= radios[0]:
+                        break
+                if mejor <= radios[0]:
+                    break
+            for j, r in enumerate(radios):
+                conteos[j] += mejor <= r
+            if mejor > radios[-1] and len(muestra) < 10:
+                muestra.append({"lat": lat, "lon": lon, "nombre": props.get("nombre"),
+                                "municipio": props.get("municipio")})
+    except TimeoutError:
+        return error(tool, "Tiempo agotado, sin publicar resultados parciales", "Reduce el radio o filtra orígenes")
+    if not n:
+        return error(tool, "Sin orígenes válidos", "Revisa filtros y geometrías")
+    filas = [{"km": r, "cubiertos": x, "sin_destino": n-x, "porcentaje": round(100*x/n, 2)}
+             for r, x in zip(radios, conteos)]
+    nota = ("Distancia Haversine inclusiva entre puntos del inventario. No mide recorridos, "
+            "población atendida ni frecuencia. Los filtros solo afectan al origen.")
+    datos = {"origen": ids[0], "destino": ids[1], "filtros_origen": filtros,
+             "radios_km": radios, "origenes": n, "destinos": m, "cobertura": filas,
+             "omitidos_por_geometria": dict(zip(ids, omitidos)),
+             "primeros_sin_destino_al_radio_maximo": muestra, "nota": nota}
+    texto = f"{ids[0]} con al menos un punto de {ids[1]} de un total de {n} orígenes. "
+    texto += ", ".join(f"{r:g} km → {x}" for r, x in zip(radios, conteos))
+    return responder(tool, texto + ". " + nota, datos, ids, ids, t0)
+
+
 HERRAMIENTAS = [
+    {
+        "name": "es.estudio.cobertura",
+        "ejemplo": {"origen": "sanidad-ign", "destino": "estaciones-autobus"},
+        "fn": t_estudio_cobertura,
+        "description": "Cruza dos capas de puntos. Calcula qué porcentaje de orígenes tiene algún destino a cada distancia en línea recta. Filtros solo sobre origen como en es.capa.cerca. No mide accesibilidad por red.",
+        "inputSchema": {"type": "object", "required": ["origen", "destino"],
+                        "additionalProperties": False, "properties": {
+                            "origen": {"type": "string"}, "destino": {"type": "string"},
+                            "filtros_origen": {"type": "object"},
+                            "radios_km": {"type": "array", "minItems": 1, "maxItems": 8,
+                                          "items": {"type": "number", "minimum": 0.001, "maximum": 100}}}},
+    },
     {
         "name": "es.ine.resumen",
         "ejemplo": {},
@@ -4431,6 +4534,9 @@ def manejar(peticion: dict) -> dict | None:
         except Exception as exc:  # noqa: BLE001
             _log(f"fallo en {nombre}: {exc!r}")
             resultado = error(nombre, f"Fallo interno: {exc}", "revisa los argumentos y los datos del repo")
+        # MCP 2025-06-18. Conserva structuredData para los clientes del visor.
+        if isinstance(resultado.get("structuredData"), dict) and not resultado.get("isError"):
+            resultado.setdefault("structuredContent", resultado["structuredData"])
         return {"jsonrpc": "2.0", "id": ident, "result": resultado}
     return {"jsonrpc": "2.0", "id": ident,
             "error": {"code": -32601, "message": f"Method not found: {metodo}"}}
