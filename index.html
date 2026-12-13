@@ -4425,7 +4425,6 @@ function abrirPanelDato(p, c, latlng) {
     claves.push(k);
   }
   for (const k of Object.keys(p)) {
-    if (claves.length >= 26) break;
     if (CAMPOS_OCULTOS.has(k) || claves.includes(k)) continue;
     if (k.indexOf("color") === 0 || k.indexOf("tramo_") === 0) continue;
     if (k.endsWith("__f") || k.endsWith("__v")) continue;
@@ -4469,6 +4468,19 @@ function abrirPanelDato(p, c, latlng) {
       (f.origen_detalle ? ` · ${esc(f.origen_detalle)}` : "") + `</span>`;
     if (f.actualizado || f.descargado)
       pie += `<span class="pd-fuente">dato: ${esc(f.actualizado || f.descargado)}</span>`;
+  }
+  // Enlaces específicos del registro, sin sustituir la procedencia de la capa.
+  const enlacesRegistro = new Set();
+  for (const [k, v] of Object.entries(p)) {
+    if (typeof v !== "string" || !/^(https?:\/\/)/i.test(v)) continue;
+    if (!/url|web|enlace|link|fuente|source|website|document|ficha/i.test(k)) continue;
+    const u = urlSegura(v);
+    if (!u || enlacesRegistro.has(u)) continue;
+    enlacesRegistro.add(u);
+    pie += `<a href="${u}" target="_blank" rel="noopener noreferrer">${esc(nombreCampo(k, c))} ↗</a>`;
+  }
+  if (!f || !urlSegura(f.url)) {
+    pie += '<span class="pd-fuente">Fuente original de la capa no documentada</span>';
   }
   if (p.cod_ine_municipio) {
     // el municipio no se hereda "a ojo": se encaja por geometría contra el polígono oficial
