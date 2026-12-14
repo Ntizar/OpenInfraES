@@ -1,6 +1,6 @@
 {
  "paso": 0.05,
- "generado": "2026-12-14T09:50:26Z",
+ "generado": "2026-12-14T10:42:13Z",
  "capas": {
   "interelec": {
    "total": 5,
@@ -88,14 +88,99 @@
    "bytes": 53036
   },
   "etap": {
-   "total": 1552,
-   "celdas": 735,
-   "bytes": 11127
+   "total": 1554,
+   "celdas": 738,
+   "bytes": 11173
   },
   "perfil-municipal": {
    "total": 8128,
    "celdas": 7027,
    "bytes": 104601
+  },
+  "perfil-poblacion-2023": {
+   "total": 8128,
+   "celdas": 7027,
+   "bytes": 104606
+  },
+  "perfil-variacion-pob-14-23": {
+   "total": 8128,
+   "celdas": 7027,
+   "bytes": 104611
+  },
+  "perfil-densidad-hab-km2": {
+   "total": 8128,
+   "celdas": 7027,
+   "bytes": 104608
+  },
+  "perfil-edad-media": {
+   "total": 8128,
+   "celdas": 7027,
+   "bytes": 104602
+  },
+  "perfil-porc-mayores-65": {
+   "total": 8128,
+   "celdas": 7027,
+   "bytes": 104607
+  },
+  "perfil-porc-extranjeros": {
+   "total": 8128,
+   "celdas": 7027,
+   "bytes": 104608
+  },
+  "perfil-porc-estudios-superiores": {
+   "total": 8128,
+   "celdas": 7027,
+   "bytes": 104616
+  },
+  "perfil-colegios-primaria": {
+   "total": 8128,
+   "celdas": 7027,
+   "bytes": 104609
+  },
+  "perfil-renta-neta-media": {
+   "total": 8128,
+   "celdas": 7027,
+   "bytes": 104608
+  },
+  "perfil-afiliados-por-mil": {
+   "total": 8128,
+   "celdas": 7027,
+   "bytes": 104609
+  },
+  "perfil-paro-por-mil": {
+   "total": 8128,
+   "celdas": 7027,
+   "bytes": 104604
+  },
+  "perfil-explotaciones-agricolas": {
+   "total": 8128,
+   "celdas": 7027,
+   "bytes": 104615
+  },
+  "perfil-explotaciones-ganaderas": {
+   "total": 8128,
+   "celdas": 7027,
+   "bytes": 104615
+  },
+  "perfil-cobertura-100mbps": {
+   "total": 8128,
+   "celdas": 7027,
+   "bytes": 104609
+  },
+  "perfil-farmacias": {
+   "total": 8128,
+   "celdas": 7027,
+   "bytes": 104601
+  },
+  "perfil-km-hospital": {
+   "total": 8128,
+   "celdas": 7027,
+   "bytes": 104603
+  },
+  "perfil-km-aeropuerto": {
+   "total": 8128,
+   "celdas": 7027,
+   "bytes": 104605
   },
   "vivienda-turistica": {
    "total": 8111,
@@ -177,16 +262,6 @@
    "celdas": 53,
    "bytes": 860
   },
-  "dgt-paneles": {
-   "total": 727,
-   "celdas": 456,
-   "bytes": 6894
-  },
-  "dgt-incidencias": {
-   "total": 668,
-   "celdas": 442,
-   "bytes": 6640
-  },
   "dgt-electrolineras": {
    "total": 12144,
    "celdas": 2793,
@@ -228,9 +303,9 @@
    "bytes": 3683
   },
   "gtfsrt": {
-   "total": 395,
-   "celdas": 192,
-   "bytes": 2895
+   "total": 389,
+   "celdas": 191,
+   "bytes": 2870
   },
   "calidad-aire-vivo": {
    "total": 533,
@@ -243,9 +318,9 @@
    "bytes": 461
   },
   "sismos": {
-   "total": 82,
-   "celdas": 77,
-   "bytes": 1222
+   "total": 83,
+   "celdas": 78,
+   "bytes": 1237
   },
   "estaciones-gas": {
    "total": 11484,
@@ -631,6 +706,11 @@
    "total": 2689,
    "celdas": 2376,
    "bytes": 35540
+  },
+  "miteco-aemet-estaciones-comp": {
+   "total": 111,
+   "celdas": 108,
+   "bytes": 1691
   }
  }
 }
