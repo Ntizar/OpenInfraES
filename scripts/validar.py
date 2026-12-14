@@ -556,7 +556,7 @@ def main():
                         capture_output=True, text=True)
     if rh.returncode != 0:
         nuevos = [l.strip()[2:] for l in rh.stdout.splitlines() if l.strip().startswith("x ")]
-        error("huellas: %d problema(s) — %s (lanza scripts/huellas.py)"
+        error("huellas: %d problema(s) — %s (revisa el productor y ejecuta scripts/huellas.py --sellar solo tras generar y bajo el bloqueo del refresco)"
               % (len(nuevos), "; ".join(nuevos[:3]) if nuevos else "sin detalle"))
     else:
         linea = [l for l in rh.stdout.splitlines() if "con huella" in l]

@@ -462,7 +462,7 @@ def cargar_deuda(raiz, cfg):
         return json.load(fh)
 
 
-def main(argv=None):
+def _main(argv=None):
     ap = argparse.ArgumentParser(description="huellas: procedencia e integridad del dato (v%s)"
                                             % VERSION)
     ap.add_argument("--sellar", action="store_true", help="escribe sha256+bytes en los recibos")
@@ -568,6 +568,18 @@ def main(argv=None):
         return 1
     print(" RESULTADO: VERDE")
     return 0
+
+
+def main(argv=None):
+    try:
+        if __package__:
+            from .publicar_geojson import bloqueo_huellas
+        else:
+            from publicar_geojson import bloqueo_huellas
+    except ImportError:
+        return _main(argv)  # utilidad también se distribuye como fichero independiente
+    with bloqueo_huellas(raiz_proyecto()):
+        return _main(argv)
 
 
 if __name__ == "__main__":

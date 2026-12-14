@@ -24,6 +24,10 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATOS = os.path.join(RAIZ, "datos")
 RECIBO = os.path.join(DATOS, "redondeo_recibo.json")
 DECIMALES = 5
+# Estos capturadores sellan los bytes originales en el momento de publicar. No
+# reescribir sus instantáneas en el semanal: además de ser pequeñas, pueden
+# estar renovándose por el cron vivo. El siguiente capturador las sustituye.
+VIVAS_SELLADAS = {"calidad_aire_vivo.geojson", "dgt_incidencias.geojson", "dgt_paneles.geojson"}
 
 
 def entero(x):
@@ -54,6 +58,7 @@ def main():
     a = ap.parse_args()
 
     ficheros = sorted(glob.glob(os.path.join(DATOS, "**", "*.geojson"), recursive=True))
+    ficheros = [r for r in ficheros if os.path.relpath(r, DATOS) not in VIVAS_SELLADAS]
     antes_total = despues_total = 0
     tocados, fallos = [], []
     for ruta in ficheros:

@@ -191,6 +191,18 @@ flowchart TD
    objetos). Hoy 7, como el ruido del MITECO o el relieve del IGN.
 3. **No lo tengo** — se dice. Nunca se pone un cero.
 
+## Refrescos Hermes: integridad y concurrencia
+
+Los capturadores de calidad del aire e incidencias y paneles DGT publican el dato y su recibo con SHA-256 calculado sobre los bytes exactos, bajo el mismo bloqueo que el comprobador de huellas. El redondeo semanal no modifica estas tres instantáneas selladas. Un fichero realmente adulterado sigue dando error.
+
+En la VM, configura **todos** los crons (vivo, diario, semanal) para que pasen por el mismo bloqueo de checkout, por ejemplo:
+
+```bash
+bash /ruta/OpenInfraES/scripts/refresco_con_bloqueo.sh bash ~/.hermes/scripts/openinfra-semanal.sh
+```
+
+Usa la misma forma para los otros dos crons. El bloqueo cubre desde la descarga hasta el commit/push. En cada cron, termina todas las descargas y transformaciones **antes** de ejecutar `python scripts/huellas.py --sellar` y luego `python scripts/validar.py`. No vuelvas a modificar datos entre sellado y publicación. Si falla un productor, conserva la pareja anterior; no selles una descarga incompleta ni tapes una discrepancia de huella. Los recibos con estado heredado indican el último dato bueno, no un dato recién medido.
+
 ## Capas visibles y perfil municipal
 
 El catálogo muestra todas las capas por defecto; «Solo aquí» limita voluntariamente la lista al ámbito del mapa sin ocultar las capas activas. Las líneas de 400 y 220 kV se pueden activar en cualquier escala del visor.

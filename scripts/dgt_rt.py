@@ -19,6 +19,11 @@ import sys
 import urllib.request
 import xml.etree.ElementTree as ET
 
+if __package__:
+    from .publicar_geojson import publicar
+else:
+    from publicar_geojson import publicar
+
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEST = os.path.join(RAIZ, "datos")
 DGT = os.path.join(DEST, "dgt")
@@ -119,9 +124,6 @@ def incidencias(ruta):
         tipos[props["tipo"]] = tipos.get(props["tipo"], 0) + 1
         el.clear()
 
-    json.dump({"type": "FeatureCollection", "features": feats},
-              open(os.path.join(DEST, "dgt_incidencias.geojson"), "w", encoding="utf-8"),
-              ensure_ascii=False)
     activas = sum(1 for f in feats if f["properties"]["estado"] == "active")
     recibo = {
         "fuente": "DGT · NAP de Tráfico",
@@ -133,8 +135,8 @@ def incidencias(ruta):
         "por_tipo": dict(sorted(tipos.items(), key=lambda kv: -kv[1])),
         "descargado": datetime.datetime.now().isoformat(timespec="seconds"),
     }
-    json.dump(recibo, open(os.path.join(DEST, "dgt_incidencias_recibo.json"), "w",
-                           encoding="utf-8"), ensure_ascii=False, indent=1)
+    publicar(os.path.join(DEST, "dgt_incidencias.geojson"),
+             os.path.join(DEST, "dgt_incidencias_recibo.json"), feats, recibo)
     print("  %d incidencias · %d activas" % (len(feats), activas))
     for t, n in recibo["por_tipo"].items():
         print("   %-38s %4d" % (t, n))
@@ -209,9 +211,6 @@ def paneles():
                       "properties": {"panel": cid, "mensaje": " · ".join(lineas)[:180],
                                      "carretera": carretera, "provincia": provincia}})
 
-    json.dump({"type": "FeatureCollection", "features": feats},
-              open(os.path.join(DEST, "dgt_paneles.geojson"), "w", encoding="utf-8"),
-              ensure_ascii=False)
 
     from collections import Counter
     top = Counter(" · ".join(v) for v in mensajes.values())
@@ -221,8 +220,8 @@ def paneles():
               "features": len(feats), "paneles_localizados": len(pos),
               "descargado": datetime.datetime.now().isoformat(timespec="seconds"),
               "mensajes_top": [{"texto": t, "paneles": n} for t, n in top.most_common(10)]}
-    json.dump(recibo, open(os.path.join(DEST, "dgt_paneles_recibo.json"), "w",
-                           encoding="utf-8"), ensure_ascii=False, indent=1)
+    publicar(os.path.join(DEST, "dgt_paneles.geojson"),
+             os.path.join(DEST, "dgt_paneles_recibo.json"), feats, recibo)
     print("  %d paneles con mensaje y posición" % len(feats))
     for t, n in top.most_common(6):
         print("   %-46s x%d" % (t[:46], n))

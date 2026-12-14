@@ -30,6 +30,11 @@ import sys
 import time
 import urllib.request
 
+if __package__:
+    from .publicar_geojson import publicar
+else:
+    from publicar_geojson import publicar
+
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATOS = os.path.join(RAIZ, "datos")
 SALIDA = os.path.join(DATOS, "calidad_aire_vivo.geojson")
@@ -140,10 +145,10 @@ def main() -> int:
               f"parciales {recibo['parciales']}")
         print("  " + recibo["texto"])
         return 0 if feats else 1
-    with open(SALIDA, "w", encoding="utf-8") as f:
-        json.dump({"type": "FeatureCollection", "features": feats}, f, ensure_ascii=False)
-    with open(RECIBO, "w", encoding="utf-8") as f:
-        json.dump(recibo, f, ensure_ascii=False, indent=1)
+    if not feats:
+        print("  Sin estaciones válidas; se conserva el último dato bueno")
+        return 1
+    publicar(SALIDA, RECIBO, feats, recibo)
     print(f"  → {len(feats)} estaciones · {os.path.getsize(SALIDA) / 1024:.0f} kB")
     print("  " + recibo["texto"])
     return 0 if feats else 1
