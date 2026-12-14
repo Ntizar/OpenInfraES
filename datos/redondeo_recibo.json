@@ -2,7 +2,7 @@
  "decimales": 5,
  "ficheros": 892,
  "tocados": 858,
- "ahorro_mb": 8.53,
+ "ahorro_mb": 8.66,
  "detalle": [
   {
    "fichero": "paradas_autobus.geojson",
@@ -11,10 +11,10 @@
    "ahorro_pct": 8.3
   },
   {
-   "fichero": "miteco-agua-canales.geojson",
-   "kb_antes": 2313,
-   "kb_despues": 0,
-   "ahorro_pct": 100.0
+   "fichero": "agua-conducciones.geojson",
+   "kb_antes": 7324,
+   "kb_despues": 5925,
+   "ahorro_pct": 19.1
   },
   {
    "fichero": "hermes/estaciones-gas.geojson",
@@ -29,6 +29,12 @@
    "ahorro_pct": 42.2
   },
   {
+   "fichero": "simplificado/agua-conducciones.geojson",
+   "kb_antes": 2890,
+   "kb_despues": 2531,
+   "ahorro_pct": 12.4
+  },
+  {
    "fichero": "hermes/terminales-aeropuerto.geojson",
    "kb_antes": 681,
    "kb_despues": 339,
@@ -37,8 +43,32 @@
   {
    "fichero": "peajes_tramos.geojson",
    "kb_antes": 1924,
-   "kb_despues": 1755,
+   "kb_despues": 1754,
    "ahorro_pct": 8.8
+  },
+  {
+   "fichero": "nitratos_aguasubterraneas.geojson",
+   "kb_antes": 1599,
+   "kb_despues": 1469,
+   "ahorro_pct": 8.1
+  },
+  {
+   "fichero": "simplificado/lineas_hv.geojson",
+   "kb_antes": 1473,
+   "kb_despues": 1343,
+   "ahorro_pct": 8.8
+  },
+  {
+   "fichero": "simplificado/red-electrica.geojson",
+   "kb_antes": 1613,
+   "kb_despues": 1520,
+   "ahorro_pct": 5.8
+  },
+  {
+   "fichero": "simplificado/rios.geojson",
+   "kb_antes": 1024,
+   "kb_despues": 931,
+   "ahorro_pct": 9.1
   },
   {
    "fichero": "aemet_zonas.geojson",
@@ -53,10 +83,10 @@
    "ahorro_pct": 9.6
   },
   {
-   "fichero": "phes_anu_espana.geojson",
-   "kb_antes": 642,
-   "kb_despues": 588,
-   "ahorro_pct": 8.4
+   "fichero": "simplificado/edar.geojson",
+   "kb_antes": 630,
+   "kb_despues": 570,
+   "ahorro_pct": 9.6
   },
   {
    "fichero": "hermes/terminales-mercancias.geojson",
@@ -65,22 +95,64 @@
    "ahorro_pct": 9.3
   },
   {
+   "fichero": "vertidos.geojson",
+   "kb_antes": 645,
+   "kb_despues": 600,
+   "ahorro_pct": 6.9
+  },
+  {
+   "fichero": "simplificado/conducciones-combustible.geojson",
+   "kb_antes": 432,
+   "kb_despues": 393,
+   "ahorro_pct": 9.0
+  },
+  {
    "fichero": "hermes/pistas-aeropuerto.geojson",
    "kb_antes": 92,
    "kb_despues": 55,
    "ahorro_pct": 40.1
   },
   {
-   "fichero": "etap.geojson",
-   "kb_antes": 318,
-   "kb_despues": 287,
-   "ahorro_pct": 9.8
+   "fichero": "simplificado/agua-embalsada.geojson",
+   "kb_antes": 843,
+   "kb_despues": 810,
+   "ahorro_pct": 4.0
+  },
+  {
+   "fichero": "simplificado/gasoductos.geojson",
+   "kb_antes": 328,
+   "kb_despues": 299,
+   "ahorro_pct": 9.0
+  },
+  {
+   "fichero": "simplificado/etap.geojson",
+   "kb_antes": 311,
+   "kb_despues": 286,
+   "ahorro_pct": 8.0
   },
   {
    "fichero": "dgt_incidencias.geojson",
    "kb_antes": 286,
    "kb_despues": 263,
    "ahorro_pct": 8.1
+  },
+  {
+   "fichero": "puentes_rce.geojson",
+   "kb_antes": 2323,
+   "kb_despues": 2302,
+   "ahorro_pct": 0.9
+  },
+  {
+   "fichero": "trasvases-union.geojson",
+   "kb_antes": 90,
+   "kb_despues": 69,
+   "ahorro_pct": 22.6
+  },
+  {
+   "fichero": "simplificado/almacenamiento-petrolifero.geojson",
+   "kb_antes": 612,
+   "kb_despues": 593,
+   "ahorro_pct": 3.2
   },
   {
    "fichero": "aeropuertos.geojson",
@@ -96,8 +168,8 @@
   },
   {
    "fichero": "calidad_aire_vivo.geojson",
-   "kb_antes": 160,
-   "kb_despues": 146,
+   "kb_antes": 164,
+   "kb_despues": 150,
    "ahorro_pct": 8.5
   },
   {
@@ -107,16 +179,22 @@
    "ahorro_pct": 8.6
   },
   {
+   "fichero": "gtfsrt_vehiculos.geojson",
+   "kb_antes": 119,
+   "kb_despues": 108,
+   "ahorro_pct": 9.5
+  },
+  {
+   "fichero": "trenes.geojson",
+   "kb_antes": 119,
+   "kb_despues": 108,
+   "ahorro_pct": 9.5
+  },
+  {
    "fichero": "estaciones-cercanias.geojson",
    "kb_antes": 103,
    "kb_despues": 95,
    "ahorro_pct": 7.6
-  },
-  {
-   "fichero": "trenes.geojson",
-   "kb_antes": 84,
-   "kb_despues": 76,
-   "ahorro_pct": 9.4
   },
   {
    "fichero": "peajes_cabinas.geojson",
@@ -125,10 +203,10 @@
    "ahorro_pct": 9.3
   },
   {
-   "fichero": "gtfsrt_vehiculos.geojson",
-   "kb_antes": 19,
-   "kb_despues": 17,
-   "ahorro_pct": 9.4
+   "fichero": "simplificado/trasvases-union.geojson",
+   "kb_antes": 18,
+   "kb_despues": 14,
+   "ahorro_pct": 20.1
   },
   {
    "fichero": "hermes/puertos-interes-general.geojson",
@@ -137,16 +215,22 @@
    "ahorro_pct": 10.7
   },
   {
-   "fichero": "sismos.geojson",
-   "kb_antes": 26,
-   "kb_despues": 24,
-   "ahorro_pct": 7.5
+   "fichero": "simplificado/hidrogeno-red.geojson",
+   "kb_antes": 60,
+   "kb_despues": 58,
+   "ahorro_pct": 4.2
   },
   {
-   "fichero": "incendios_activos.geojson",
-   "kb_antes": 12,
-   "kb_despues": 11,
-   "ahorro_pct": 9.5
+   "fichero": "simplificado/residuos-radiactivos.geojson",
+   "kb_antes": 71,
+   "kb_despues": 69,
+   "ahorro_pct": 3.1
+  },
+  {
+   "fichero": "sismos.geojson",
+   "kb_antes": 27,
+   "kb_despues": 25,
+   "ahorro_pct": 7.5
   },
   {
    "fichero": "adif_tramos.geojson",
@@ -158,12 +242,6 @@
    "fichero": "aforos.geojson",
    "kb_antes": 648,
    "kb_despues": 648,
-   "ahorro_pct": 0.0
-  },
-  {
-   "fichero": "agua-conducciones.geojson",
-   "kb_antes": 1039,
-   "kb_despues": 1039,
    "ahorro_pct": 0.0
   },
   {
@@ -284,84 +362,6 @@
    "fichero": "carburantes/burgos.geojson",
    "kb_antes": 54,
    "kb_despues": 54,
-   "ahorro_pct": 0.0
-  },
-  {
-   "fichero": "carburantes/caceres.geojson",
-   "kb_antes": 58,
-   "kb_despues": 58,
-   "ahorro_pct": 0.0
-  },
-  {
-   "fichero": "carburantes/cadiz.geojson",
-   "kb_antes": 112,
-   "kb_despues": 112,
-   "ahorro_pct": 0.0
-  },
-  {
-   "fichero": "carburantes/cantabria.geojson",
-   "kb_antes": 64,
-   "kb_despues": 64,
-   "ahorro_pct": 0.0
-  },
-  {
-   "fichero": "carburantes/castellon-castello.geojson",
-   "kb_antes": 78,
-   "kb_despues": 78,
-   "ahorro_pct": 0.0
-  },
-  {
-   "fichero": "carburantes/ceuta.geojson",
-   "kb_antes": 4,
-   "kb_despues": 4,
-   "ahorro_pct": 0.0
-  },
-  {
-   "fichero": "carburantes/ciudad-real.geojson",
-   "kb_antes": 82,
-   "kb_despues": 82,
-   "ahorro_pct": 0.0
-  },
-  {
-   "fichero": "carburantes/cordoba.geojson",
-   "kb_antes": 80,
-   "kb_despues": 80,
-   "ahorro_pct": 0.0
-  },
-  {
-   "fichero": "carburantes/coruna-a.geojson",
-   "kb_antes": 113,
-   "kb_despues": 113,
-   "ahorro_pct": 0.0
-  },
-  {
-   "fichero": "carburantes/cuenca.geojson",
-   "kb_antes": 45,
-   "kb_despues": 45,
-   "ahorro_pct": 0.0
-  },
-  {
-   "fichero": "carburantes/gipuzkoa.geojson",
-   "kb_antes": 55,
-   "kb_despues": 55,
-   "ahorro_pct": 0.0
-  },
-  {
-   "fichero": "carburantes/girona.geojson",
-   "kb_antes": 103,
-   "kb_despues": 103,
-   "ahorro_pct": 0.0
-  },
-  {
-   "fichero": "carburantes/granada.geojson",
-   "kb_antes": 110,
-   "kb_despues": 110,
-   "ahorro_pct": 0.0
-  },
-  {
-   "fichero": "carburantes/guadalajara.geojson",
-   "kb_antes": 35,
-   "kb_despues": 35,
    "ahorro_pct": 0.0
   }
  ],

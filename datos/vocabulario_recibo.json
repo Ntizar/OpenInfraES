@@ -2,15 +2,15 @@
  "capa": "vocabulario",
  "titulo": "Vocabulario de códigos de las fuentes",
  "fuente": "datos/vocabulario.json (a mano) medido sobre los GeoJSON publicados",
- "generado": "2026-12-14T09:20:39Z",
+ "generado": "2026-12-14T09:45:25Z",
  "campos_declarados": 18,
  "codigos_comunes": 9,
  "sin_diccionario": 7,
  "campos_enumerados": 299,
  "campos_con_diccionario": 61,
  "campos_con_huecos": 241,
- "valores": 265388,
- "cobertura_pct": 52.94,
+ "valores": 269805,
+ "cobertura_pct": 53.72,
  "huecos": {
   "aforos.sensor": {
    "CAUDALIMETRO": 1,
@@ -20,15 +20,10 @@
    "AZUD": 1
   },
   "agua-conducciones.operator": {
-   "EDAR": 11,
-   "ACUAES": 8,
-   "CYII": 1,
-   "EMASA": 1,
-   "EMACSA": 1
+   "ACUAES": 7
   },
-  "agua-conducciones.wikidata": {
-   "Q5746538": 13,
-   "Q11911907": 1
+  "agua-conducciones.start_date": {
+   "C15": 1
   },
   "aviacion_ligera_ign.iata": {
    "GIB": 1,
@@ -1258,5 +1253,5 @@
    "VL": 1
   }
  },
- "texto": "299 campos enumerados · 52.9% de los valores con etiqueta · 241 campos con códigos sin traducir"
+ "texto": "299 campos enumerados · 53.7% de los valores con etiqueta · 241 campos con códigos sin traducir"
 }

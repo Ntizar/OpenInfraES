@@ -6,7 +6,7 @@
 
 **Visor:** <https://openinfraes-ntizar-ntizar.apps.nan.builders> · **Copia estática:** <https://ntizar.github.io/OpenInfraES/>
 
-**284 capas en 23 grupos temáticos** · 732.872 objetos · 1.507 campos distintos · 29 organismos · sin clave de API
+**284 capas en 23 grupos temáticos** · 733.004 objetos · 1.507 campos distintos · 29 organismos · sin clave de API
 
 OpenInfraES permite explorar infraestructuras de España, cruzar capas y consultar los datos desde un asistente. El visor muestra los objetos sobre el mapa. El servidor MCP permite contarlos, filtrarlos y recuperar su procedencia.
 
@@ -394,12 +394,12 @@ El monitor está programado dos veces por hora. Una versión inesperada, una cif
 |---|---|
 | Capas en el visor | **284** |
 | Grupos temáticos | **23** |
-| Objetos | **732.872** |
+| Objetos | **733.004** |
 | Campos distintos documentados | **1.507** |
 | Entradas en el catálogo | **310** |
 | Organismos citados | **29** |
 | Capas servidas por WMS (imagen) | 10 |
-| Tamaño de `datos/` | 645 MB |
+| Tamaño de `datos/` | 653 MB |
 
 El refresco horario intenta actualizar las series de energía, tráfico, meteorología y horarios. Cada fuente tiene su propia frecuencia y puede fallar. La resolución de cinco minutos de una serie no implica que la copia publicada tenga cinco minutos de antigüedad. Para REE y ENTSO-E, el MCP advierte cuando la edad supera 90 minutos. El boletín de Meteoalarm y los polígonos de AEMET se comprueban por separado.
 

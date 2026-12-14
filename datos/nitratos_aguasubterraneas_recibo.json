@@ -7,11 +7,11 @@
  "licencia": "Datos abiertos del MITECO",
  "url": "https://gis.miteco.gob.es/geoserver/agua/ows?service=WFS&request=GetFeature&typeNames=agua:concmedia_no3_aguasub_2023",
  "puntos": 5005,
- "descargado": "2026-11-29T16:20:16Z",
+ "descargado": "2026-12-14T09:38:22Z",
  "aviso": "Son aguas subterráneas de control, no agua de grifo. El límite legal de 50 mg/L es para agua de consumo humano: se marca como referencia, no como incumplimiento.",
  "ttl_horas": 8760,
  "sha256": "7e8d056c607157038432c819dd126cdc888e866a520ef41e3793146631f9d020",
  "bytes": 1504412,
  "huella_de": "nitratos_aguasubterraneas.geojson",
- "sellado": "2026-12-07T05:18:38+00:00"
+ "sellado": "2026-12-14T09:50:09+00:00"
 }
