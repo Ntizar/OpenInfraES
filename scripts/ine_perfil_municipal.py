@@ -35,6 +35,7 @@ Reglas que aplica:
 import json
 import os
 import re
+import ssl
 import sys
 import time
 import unicodedata
@@ -51,6 +52,37 @@ CSV_OCUPACION = "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/69995.csv"
 TABLA_TURISMO = "39363"      # viviendas turísticas y plazas
 TABLA_TURISMO_PCT = "39366"  # % sobre viviendas censadas
 
+# www.ine.es sirve la CADENA INCOMPLETA: manda su certificado y nada más, sin el intermedio de la
+# FNMT, así que cualquier cliente con verificación estricta falla («unable to verify the first
+# certificate», medido 14-dic-2026 con curl, openssl y urllib). No es la VM ni el almacén de CAs.
+# El intermedio está publicado por el propio emisor (campo AIA del certificado): se baja una vez,
+# se cachea y se añade al contexto. Si no se puede bajar, se sigue con la verificación normal y el
+# aviso lo dice — nunca se desactiva la verificación para «que funcione».
+CA_FNMT = "http://www.cert.fnmt.es/certs/ACCOMP.crt"
+CA_CACHE = os.path.join(CACHE, "fnmt-accomp.der")
+_CTX = None
+
+
+def contexto():
+    global _CTX
+    if _CTX is not None:
+        return _CTX
+    ctx = ssl.create_default_context()
+    try:
+        if not os.path.exists(CA_CACHE) or os.path.getsize(CA_CACHE) < 500:
+            os.makedirs(CACHE, exist_ok=True)
+            with urllib.request.urlopen(CA_FNMT, timeout=20) as r:
+                datos = r.read()
+            with open(CA_CACHE, "wb") as f:
+                f.write(datos)
+        with open(CA_CACHE, "rb") as f:
+            ctx.load_verify_locations(cadata=f.read())
+    except Exception as e:
+        print(f"  aviso: intermedio FNMT no disponible ({type(e).__name__}); "
+              f"la descarga del INE puede fallar al verificar", flush=True)
+    _CTX = ctx
+    return ctx
+
 RAMAS = {
     "Agricultura, ganadería y pesca": "agrario",
     "Industria": "industria",
@@ -64,7 +96,7 @@ def get(ruta, intentos=3, timeout=120):
     for i in range(intentos):
         try:
             req = urllib.request.Request(url, headers=UA)
-            with urllib.request.urlopen(req, timeout=timeout) as f:
+            with urllib.request.urlopen(req, timeout=timeout, context=contexto()) as f:
                 return json.loads(f.read().decode("utf-8"))
         except Exception as e:
             if i == intentos - 1:
@@ -97,7 +129,7 @@ def descarga_csv(url, destino):
         return destino
     tmp = destino + ".tmp"
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (OpenInfraES)"})
-    with urllib.request.urlopen(req, timeout=600) as r, open(tmp, "wb") as f:
+    with urllib.request.urlopen(req, timeout=600, context=contexto()) as r, open(tmp, "wb") as f:
         while True:
             trozo = r.read(1 << 20)
             if not trozo:
