@@ -6,7 +6,7 @@
 
 **Visor:** <https://openinfraes-ntizar-ntizar.apps.nan.builders> · **Copia estática:** <https://ntizar.github.io/OpenInfraES/>
 
-**284 capas en 23 grupos temáticos** · 733.004 objetos · 1.507 campos distintos · 29 organismos · sin clave de API
+**303 capas en 23 grupos temáticos** · 733.662 objetos · 1.510 campos distintos · 29 organismos · sin clave de API
 
 OpenInfraES permite explorar infraestructuras de España, cruzar capas y consultar los datos desde un asistente. El visor muestra los objetos sobre el mapa. El servidor MCP permite contarlos, filtrarlos y recuperar su procedencia.
 
@@ -191,6 +191,26 @@ flowchart TD
    objetos). Hoy 7, como el ruido del MITECO o el relieve del IGN.
 3. **No lo tengo** — se dice. Nunca se pone un cero.
 
+## Refrescos Hermes: integridad y concurrencia
+
+Los capturadores de calidad del aire e incidencias y paneles DGT publican el dato y su recibo con SHA-256 calculado sobre los bytes exactos, bajo el mismo bloqueo que el comprobador de huellas. El redondeo semanal no modifica estas tres instantáneas selladas. Un fichero realmente adulterado sigue dando error.
+
+En la VM, configura **todos** los crons (vivo, diario, semanal) para que pasen por el mismo bloqueo de checkout, por ejemplo:
+
+```bash
+bash /ruta/OpenInfraES/scripts/refresco_con_bloqueo.sh bash ~/.hermes/scripts/openinfra-semanal.sh
+```
+
+Usa la misma forma para los otros dos crons. El bloqueo cubre desde la descarga hasta el commit/push. En cada cron, termina todas las descargas y transformaciones **antes** de ejecutar `python scripts/huellas.py --sellar` y luego `python scripts/validar.py`. No vuelvas a modificar datos entre sellado y publicación. Si falla un productor, conserva la pareja anterior; no selles una descarga incompleta ni tapes una discrepancia de huella. Los recibos con estado heredado indican el último dato bueno, no un dato recién medido.
+
+## Capas visibles y perfil municipal
+
+El catálogo muestra todas las capas por defecto; «Solo aquí» limita voluntariamente la lista al ámbito del mapa sin ocultar las capas activas. Las líneas de 400 y 220 kV se pueden activar en cualquier escala del visor.
+
+Demografía → Perfil municipal ofrece 17 vistas de indicadores del MITECO con datos de 2023: población, variación, densidad, edad, demografía, educación, renta, actividad, conectividad y acceso a servicios. Son vistas del mismo conjunto de 8.128 municipios, **no registros nuevos**; el punto es representativo del municipio y el gris significa dato ausente. El MCP permite consultar cada ID y agregar el campo temático (no sumar porcentajes ni distancias).
+
+Las estaciones completas de AEMET y las zonas vulnerables a nitratos de junio de 2026 proceden del catálogo OGC del MITECO. Se descargaron 111 estaciones y 580 registros de zona respectivamente; no son observaciones meteorológicas en directo ni certificaciones de calidad de agua.
+
 ## Comparar dos capas
 
 En **Explorar**, busca y activa una capa. Cambia la búsqueda para añadir otra de cualquier grupo. En **Activas**, elige dos y pulsa **Comparar**. Alterna A, B y Ambas sin mover el mapa. **Salir** recupera la selección previa. Las series de calidad del agua están dentro de Agua.
@@ -213,11 +233,11 @@ Consulta las [colecciones del MITECO y su estado de incorporación](docs/DATOS-C
 <!-- INDICE:INICIO (lo reescribe scripts/indice_datos.py) -->
 | Grupo | Capas | Objetos |
 |---|---:|---:|
-| **Agua** | 89 | 118.994 |
+| **Agua** | 90 | 119.578 |
 | **Costas** | 40 | 13.541 |
-| **Transporte** | 37 | 275.923 |
+| **Transporte** | 37 | 275.913 |
+| **Demografía** | 27 | 54.361 |
 | **Medio ambiente** | 23 | 24.514 |
-| **Demografía** | 10 | 54.361 |
 | **Generación** | 9 | 9.952 |
 | **Madrid** | 8 | 4.302 |
 | **Ciudad** | 8 | 56.752 |
@@ -225,18 +245,18 @@ Consulta las [colecciones del MITECO y su estado de incorporación](docs/DATOS-C
 | **Almacenamiento** | 6 | 4.721 |
 | **Gas** | 6 | 843 |
 | **DGT · Tráfico** | 6 | 15.685 |
-| **Economía** | 5 | 11.003 |
-| **Tiempo real** | 5 | 12.773 |
-| **Riesgo** | 5 | 10.255 |
+| **Economía** | 5 | 11.011 |
+| **Tiempo real** | 5 | 12.826 |
+| **Riesgo** | 5 | 10.253 |
+| **Clima** | 5 | 3.429 |
 | **Red eléctrica** | 4 | 5.593 |
-| **Clima** | 4 | 3.318 |
 | **Vivienda** | 3 | 8.309 |
 | **Sanidad** | 2 | 3.951 |
 | **Equipamientos** | 2 | 3.540 |
 | **Relieve** | 2 | 19.739 |
 | **Riesgo de inundación** | 2 | 3.115 |
 | **Patrimonio** | 1 | 20.116 |
-| **Total** | **284** | **732.918** |
+| **Total** | **303** | **733.662** |
 <!-- INDICE:FIN -->
 
 **Transporte** — paradas de autobús del NAP, metro y cercanías, red de Adif y AVE, puertos y
@@ -392,14 +412,14 @@ El monitor está programado dos veces por hora. Una versión inesperada, una cif
 
 | | |
 |---|---|
-| Capas en el visor | **284** |
+| Capas en el visor | **303** |
 | Grupos temáticos | **23** |
-| Objetos | **733.004** |
-| Campos distintos documentados | **1.507** |
-| Entradas en el catálogo | **310** |
+| Objetos | **733.662** |
+| Campos distintos documentados | **1.510** |
+| Entradas en el catálogo | **330** |
 | Organismos citados | **29** |
 | Capas servidas por WMS (imagen) | 10 |
-| Tamaño de `datos/` | 653 MB |
+| Tamaño de `datos/` | 655 MB |
 
 El refresco horario intenta actualizar las series de energía, tráfico, meteorología y horarios. Cada fuente tiene su propia frecuencia y puede fallar. La resolución de cinco minutos de una serie no implica que la copia publicada tenga cinco minutos de antigüedad. Para REE y ENTSO-E, el MCP advierte cuando la edad supera 90 minutos. El boletín de Meteoalarm y los polígonos de AEMET se comprueban por separado.
 

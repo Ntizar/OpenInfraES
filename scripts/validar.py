@@ -339,7 +339,7 @@ def main():
         mf = re.search(r'fichero:"([^"]+)"', t[:500])
         if mf:
             cab = t[:900]
-            usa.setdefault(mf.group(1), []).append((cid, "filtro:" in cab, "colorCampo:" in cab))
+            usa.setdefault(mf.group(1), []).append((cid, "filtro:" in cab, "colorCampo:" in cab or "colorPorEscala:true" in cab))
     # dos capas del mismo fichero se aceptan si cada una lo RECORTA (filtro) o lo PINTA por un
     # campo distinto (colorCampo); lo que no vale es la misma capa dos veces con otro nombre
     repetidos = {f: l for f, l in usa.items()
@@ -556,7 +556,7 @@ def main():
                         capture_output=True, text=True)
     if rh.returncode != 0:
         nuevos = [l.strip()[2:] for l in rh.stdout.splitlines() if l.strip().startswith("x ")]
-        error("huellas: %d problema(s) — %s (lanza scripts/huellas.py)"
+        error("huellas: %d problema(s) — %s (revisa el productor y ejecuta scripts/huellas.py --sellar solo tras generar y bajo el bloqueo del refresco)"
               % (len(nuevos), "; ".join(nuevos[:3]) if nuevos else "sin detalle"))
     else:
         linea = [l for l in rh.stdout.splitlines() if "con huella" in l]
