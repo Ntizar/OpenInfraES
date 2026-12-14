@@ -20,12 +20,12 @@
   "desafectada": 40
  },
  "puertos": 51,
- "descargado": "2026-12-14T09:42:21Z",
+ "descargado": "2026-12-14T10:10:40Z",
  "metodo": "GeoJSON del WFS (outputFormat=application/json) en bruto 18 MB; redondeo a 5 decimales y Douglas-Peucker a ~11 m",
  "nota": "No se filtra por estado: las zonas desafectadas se publican marcadas como tales. Los puntos `puertos` del visor salen del Visor Hermes (jerarquía 2); esto es el polígono oficial del mismo sitio.",
  "fichero": "puertos_zonas.geojson",
  "sha256": "0baaf96bf207feb6497bf86a097b4e0627da86d2a85e9d0a3d33a3c4c5cdd925",
  "bytes": 608073,
  "huella_de": "puertos_zonas.geojson",
- "sellado": "2026-12-14T09:50:09+00:00"
+ "sellado": "2026-12-14T10:16:14+00:00"
 }

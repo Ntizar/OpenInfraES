@@ -25,7 +25,7 @@
   "Lleida": 1159
  },
  "estaciones": 213,
- "descargado": "2026-12-14T09:45:30Z",
+ "descargado": "2026-12-14T10:13:42Z",
  "metodo": "Índices GTFS del NAP que ya viajan en tp/indices.tar.gz; el municipio se asigna por polígono del INE, no por radio",
  "aviso": "Es lo que cada operador declara en su GTFS: una parada dada de baja puede seguir apareciendo hasta que su red actualice. El municipio se calcula por polígono; una parada en el borde puede caer en el municipio vecino.",
  "ttl_horas": 8760,
@@ -87,5 +87,5 @@
   "paradas_autobus.geojson": "57b9c862e42496b14a3a841bea63eb8e2966823b34e3443f9ce4d5acc75748ac"
  },
  "huellas_bytes": 89111635,
- "sellado": "2026-12-14T09:50:09+00:00"
+ "sellado": "2026-12-14T10:16:14+00:00"
 }

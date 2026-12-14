@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-14T09:55:03Z",
+"generado": "2026-12-14T10:13:06Z",
 "regla": "nacional si >= 20 provincias o bbox > 45% de España; ccaa si una sola comunidad; provincia si una sola; el resto, parcial",
 "capas": {
 "l400": {
@@ -2406,6 +2406,7 @@
 "10",
 "11",
 "12",
+"13",
 "14",
 "15",
 "16",
@@ -2419,6 +2420,7 @@
 "24",
 "25",
 "26",
+"27",
 "28",
 "29",
 "30",
@@ -2427,7 +2429,6 @@
 "33",
 "34",
 "35",
-"36",
 "37",
 "38",
 "39",
@@ -2436,11 +2437,12 @@
 "43",
 "44",
 "45",
+"46",
 "47",
 "48",
+"49",
 "50",
-"51",
-"52"
+"51"
 ],
 "ccaa": [
 "Andalucía",
@@ -2457,43 +2459,39 @@
 "Galicia",
 "Illes Balears",
 "La Rioja",
-"Melilla",
 "Navarra",
 "País Vasco",
 "Principado de Asturias",
 "Región de Murcia"
 ],
-"features": 1552,
+"features": 1554,
 "bbox": [
 -18.097,
 27.7457,
-3.1254,
-43.4359
+3.2952,
+43.723
 ]
 },
 "trasvases": {
 "ambito": "parcial",
-"etiqueta": "Andalucía / Castilla y León / Castilla-La Mancha / Comunidad",
+"etiqueta": "Castilla-La Mancha / Comunidad de Madrid",
 "provincias": [
-"09",
+"13",
 "16",
-"18",
 "19",
-"24",
-"28"
+"28",
+"45"
 ],
 "ccaa": [
-"Andalucía",
-"Castilla y León",
 "Castilla-La Mancha",
 "Comunidad de Madrid"
 ],
-"features": 8,
+"features": 3,
 "bbox": [
--6.0956,
-36.988,
--2.7279,
-43.1114
+-4.248,
+39.2394,
+-2.7369,
+40.3616
 ]
 },
 "rios": {
@@ -6003,7 +6001,7 @@
 ],
 "features": 395,
 "bbox": [
--8.231,
+-8.2309,
 36.4087,
 3.1578,
 43.6863

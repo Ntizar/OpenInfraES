@@ -2,15 +2,15 @@
  "capa": "vocabulario",
  "titulo": "Vocabulario de códigos de las fuentes",
  "fuente": "datos/vocabulario.json (a mano) medido sobre los GeoJSON publicados",
- "generado": "2026-12-14T09:45:25Z",
+ "generado": "2026-12-14T10:13:35Z",
  "campos_declarados": 18,
  "codigos_comunes": 9,
  "sin_diccionario": 7,
- "campos_enumerados": 299,
+ "campos_enumerados": 302,
  "campos_con_diccionario": 61,
- "campos_con_huecos": 241,
- "valores": 269805,
- "cobertura_pct": 53.72,
+ "campos_con_huecos": 244,
+ "valores": 265681,
+ "cobertura_pct": 52.9,
  "huecos": {
   "aforos.sensor": {
    "CAUDALIMETRO": 1,
@@ -20,10 +20,15 @@
    "AZUD": 1
   },
   "agua-conducciones.operator": {
-   "ACUAES": 7
+   "EDAR": 11,
+   "ACUAES": 8,
+   "CYII": 1,
+   "EMASA": 1,
+   "EMACSA": 1
   },
-  "agua-conducciones.start_date": {
-   "C15": 1
+  "agua-conducciones.wikidata": {
+   "Q5746538": 13,
+   "Q11911907": 1
   },
   "aviacion_ligera_ign.iata": {
    "GIB": 1,
@@ -140,6 +145,13 @@
   },
   "miteco-aemet-estaciones-auto.amt_ds_var_observadas": {
    "V": 2
+  },
+  "miteco-aemet-estaciones-comp.amt_ds_datum": {
+   "ETRS89": 101,
+   "REGCAN95": 10
+  },
+  "miteco-aemet-estaciones-comp.amt_ds_tipo": {
+   "COMPLETAS": 111
   },
   "miteco-aemet-estaciones-pluv.amt_ds_datum": {
    "ETRS89": 2359,
@@ -714,6 +726,19 @@
    "ES70LP005": 1,
    "ES70TF004": 1
   },
+  "miteco-agua-zonas-vulnerables-2026.cod_zv": {
+   "ES70GC001": 1,
+   "ES70GC002": 1,
+   "ES70GC003": 1,
+   "ES70GC004": 1,
+   "ES70GC005": 1,
+   "ES70GC007": 1,
+   "ES70GC008": 1,
+   "ES70LG004": 1,
+   "ES70LG005": 1,
+   "ES70LP005": 1,
+   "ES70TF004": 1
+  },
   "miteco-agua-zonprot-moluscos-2015.nom_schtema": {
    "euProtectedAreaCode": 218
   },
@@ -1253,5 +1278,5 @@
    "VL": 1
   }
  },
- "texto": "299 campos enumerados · 53.7% de los valores con etiqueta · 241 campos con códigos sin traducir"
+ "texto": "302 campos enumerados · 52.9% de los valores con etiqueta · 244 campos con códigos sin traducir"
 }

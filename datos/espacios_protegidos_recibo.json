@@ -5,7 +5,7 @@
  "editor": "Instituto Geográfico Nacional (SCNE)",
  "url": "https://signa.ign.es/signa/",
  "licencia": "CC BY 4.0 · © Instituto Geográfico Nacional de España",
- "descargado": "2026-12-14T09:28:25Z",
+ "descargado": "2026-12-14T09:59:03Z",
  "metodo": "query f=geojson sobre Espacios_Protegidos/1,2,3 (parques y otros) y sobre 06_espacios_protegidos/5,6,7,8,14 (paisajes, monumentos, reservas, áreas marinas y geoparques), con maxAllowableOffset y redondeo a 3 decimales",
  "categorias": {
   "Monumento natural": 302,
@@ -20,8 +20,8 @@
  "superficie_ha": 5856019.0,
  "figuras_nuevas": 627,
  "figuras_reclasificadas": 5,
- "sha256": "ebfc126c076b035c37eb2d381be538c5db274410a754868bd1fa6ef003620e4f",
+ "sha256": "ad8d492bad134704b95a93d5df886c9fac3a380f79e08b5c90727319bc296c3a",
  "bytes": 1383441,
  "huella_de": "espacios_protegidos.geojson",
- "sellado": "2026-12-14T09:50:09+00:00"
+ "sellado": "2026-12-14T10:16:14+00:00"
 }
