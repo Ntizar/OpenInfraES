@@ -163,7 +163,7 @@ def main():
     print(f"  {len(centros)} municipios de referencia")
 
     capas, sin_fichero = capas_del_visor(), []
-    salida, resumen = {}, {}
+    salida, resumen, rotos = {}, {}, []
     for c in capas:
         if c["carpeta"]:
             salida[c["id"]] = {"ambito": "nacional", "etiqueta": "España",
@@ -182,7 +182,11 @@ def main():
         try:
             d = json.load(open(ruta, encoding="utf-8"))
         except Exception as e:
-            print(f"  [X] {c['id']}: {type(e).__name__}")
+            # Un GeoJSON que no parsea NO es «una capa sin ámbito»: es un fichero roto y hay que
+            # decirlo con su nombre. Antes se saltaba en silencio (rc=0) y el síntoma llegaba al
+            # validador como «1 capa sin ámbito medido», que suena a que falta lanzar este script.
+            print(f"  [X] {c['id']}: {type(e).__name__} — {c['fichero']} no parsea")
+            rotos.append(f"{c['id']} ({c['fichero']}: {type(e).__name__})")
             continue
         feats = d.get("features") or []
         if not feats:
@@ -255,13 +259,22 @@ def main():
 
     for cid, v in salida.items():
         resumen.setdefault(v["ambito"], 0)
-    with open(SALIDA, "w", encoding="utf-8") as fh:
-        json.dump({"generado": datetime.datetime.now(datetime.timezone.utc)
-                   .strftime("%Y-%m-%dT%H:%M:%SZ"),
-                   "regla": f"nacional si >= {UMBRAL_NACIONAL} provincias o bbox > "
-                            f"{int(UMBRAL_BBOX * 100)}% de España; ccaa si una sola comunidad; "
-                            "provincia si una sola; el resto, parcial",
-                   "capas": salida}, fh, ensure_ascii=False, indent=0)
+    # Si el resultado es el mismo, no se reescribe: el cron puede lanzarlo a diario sin que
+    # `generado` cambie cada día y el repo se llene de commits «de reloj» sin un dato nuevo.
+    try:
+        previo = json.load(open(SALIDA, encoding="utf-8"))
+    except Exception:
+        previo = None
+    if previo and previo.get("capas") == salida:
+        print("  sin cambios: %d capas iguales" % len(salida))
+    else:
+        with open(SALIDA, "w", encoding="utf-8") as fh:
+            json.dump({"generado": datetime.datetime.now(datetime.timezone.utc)
+                       .strftime("%Y-%m-%dT%H:%M:%SZ"),
+                       "regla": f"nacional si >= {UMBRAL_NACIONAL} provincias o bbox > "
+                                f"{int(UMBRAL_BBOX * 100)}% de España; ccaa si una sola comunidad; "
+                                "provincia si una sola; el resto, parcial",
+                       "capas": salida}, fh, ensure_ascii=False, indent=0)
     print(f"  {len(salida)} capas · " + " · ".join(f"{k} {v}" for k, v in sorted(resumen.items())))
     for cid in sorted(salida):
         v = salida[cid]
@@ -269,7 +282,13 @@ def main():
             print(f"    {cid:26s} {v['ambito']:9s} {v['etiqueta']}")
     if sin_fichero:
         print(f"  sin fichero: {len(sin_fichero)} {sin_fichero[:6]}")
+    if rotos:
+        # rc=1: el wrapper lo publica como fallo y dice qué fichero está roto. No se escribe
+        # un ambitos.json a medias que oculte el problema detrás de «1 capa sin ámbito».
+        print("  ROTO: %d GeoJSON no parsean: %s" % (len(rotos), "; ".join(rotos[:5])))
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

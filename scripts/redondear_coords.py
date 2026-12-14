@@ -71,8 +71,13 @@ def main():
                     g = f.get("geometry")
                     if g and g.get("coordinates"):
                         g["coordinates"] = redondea(g["coordinates"])
-                with open(ruta, "w", encoding="utf-8") as fh:
+                # Escritura ATÓMICA: este pase corre con tope de tiempo en el cron y, si lo matan
+                # a mitad, un `open(ruta,"w")` deja el GeoJSON truncado y sin un solo error.
+                # Además huellas.py lo sellaba tal cual, así que la corrupción viajaba al repo.
+                tmp = ruta + ".tmp"
+                with open(tmp, "w", encoding="utf-8") as fh:
                     json.dump(d, fh, ensure_ascii=False, separators=(",", ":"))
+                os.replace(tmp, ruta)
             kb1 = os.path.getsize(ruta)
         except Exception as e:  # un fichero roto no puede tumbar el pase
             fallos.append(f"{rel}: {type(e).__name__}")

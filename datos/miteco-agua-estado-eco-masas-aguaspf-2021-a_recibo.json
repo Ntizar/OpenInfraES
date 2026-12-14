@@ -6,10 +6,10 @@
  "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:estado_eco_masas_aguaspf_2021_a",
  "licencia": "Reutilización Ley 37/2007 con atribución",
  "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
- "fecha": "2026-12-03",
+ "fecha": "2026-12-14",
  "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
  "features": 1194,
- "bytes": 3688135,
+ "bytes": 5169812,
  "bbox": [
   -18.18,
   27.6208,
@@ -40,7 +40,7 @@
   "fecha_buestqu": "Fecha buestqu",
   "nom_masa": "Masa de agua"
  },
- "sha256": "022c97a884a62511edb76dd8871a1cc78ed1bd89dbfb1cc7aa77171cc0a4af3c",
+ "sha256": "11fee6343bb03eb45e7c8e1025e1370abd21bebcb7c3280f7214d1010b8574ce",
  "huella_de": "miteco-agua-estado-eco-masas-aguaspf-2021-a.geojson",
- "sellado": "2026-12-14T04:42:26+00:00"
+ "sellado": "2026-12-14T09:16:35+00:00"
 }

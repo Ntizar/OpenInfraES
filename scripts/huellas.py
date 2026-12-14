@@ -280,6 +280,30 @@ def escribir_json(ruta, datos):
     os.replace(tmp, ruta)
 
 
+def parece_completo(ruta):
+    """Un JSON/GeoJSON truncado no se sella: se denuncia.
+
+    Por qué: sellar calcula el sha de lo que haya, así que un fichero cortado por una escritura
+    interrumpida quedaba firmado como bueno y viajaba al repo. La corrupción solo se veía después,
+    y como «capa sin ámbito medido» — un síntoma que apunta al script equivocado.
+    Comprobación barata y suficiente: un JSON empieza por { o [ y cierra con } o ].
+    """
+    if os.path.splitext(ruta)[1].lower() not in (".json", ".geojson"):
+        return True
+    try:
+        with open(ruta, "rb") as fh:
+            fh.seek(0, os.SEEK_END)
+            if fh.tell() == 0:
+                return False
+            fh.seek(0)
+            primero = fh.read(1)
+            fh.seek(-1, os.SEEK_END)
+            ultimo = fh.read(1)
+        return primero in (b"{", b"[") and ultimo in (b"}", b"]", b"\n", b" ")
+    except OSError:
+        return False
+
+
 def sellar(raiz, datos, cfg, seco=False):
     dirs = directorios_datos(raiz, cfg)
     grupos = defaultdict(list)
@@ -289,8 +313,16 @@ def sellar(raiz, datos, cfg, seco=False):
     sin = [os.path.relpath(r, raiz) for r in grupos.pop(None, [])]
 
     escritos, iguales = [], 0
+    rotos = []
     ahora = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat()
     for rec_path, rutas in grupos.items():
+        cortados = [os.path.relpath(r, raiz) for r in rutas if not parece_completo(r)]
+        if cortados:
+            # No se sella lo que no está entero: se avisa y se deja el recibo con la huella vieja
+            # (que ya no cuadrará, y eso es exactamente lo que hay que ver).
+            rotos.extend(cortados)
+            print("  ! no se sella, fichero truncado: %s" % ", ".join(cortados))
+            continue
         try:
             with open(rec_path, encoding="utf-8") as fh:
                 rec = json.load(fh)
@@ -319,7 +351,7 @@ def sellar(raiz, datos, cfg, seco=False):
         if not seco:
             escribir_json(rec_path, rec)
         escritos.append((os.path.relpath(rec_path, raiz), len(rutas)))
-    return escritos, iguales, sin
+    return escritos, iguales, sin, rotos
 
 
 def revisar(raiz, datos, cfg, deuda, estricto, dias_aviso):
@@ -471,12 +503,15 @@ def main(argv=None):
         return 0
 
     if a.sellar:
-        escritos, iguales, sin = sellar(raiz, datos, cfg, seco=a.seco)
+        escritos, iguales, sin, rotos = sellar(raiz, datos, cfg, seco=a.seco)
         print("  sellados ......... %d recibos%s" % (len(escritos),
                                                     " (seco)" if a.seco else ""))
         print("  ya cuadraban ..... %d" % iguales)
         if sin:
             print("  sin recibo ....... %d (no se sella un dato sin procedencia)" % len(sin))
+        if rotos:
+            print("  TRUNCADOS ........ %d ficheros no se sellan: %s" % (len(rotos), ", ".join(rotos[:5])))
+            return 1
 
     r = revisar(raiz, datos, cfg, cargar_deuda(raiz, cfg), a.estricto, cfg["dias_aviso"])
 

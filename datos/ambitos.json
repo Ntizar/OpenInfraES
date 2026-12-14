@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-14T04:43:20Z",
+"generado": "2026-12-14T09:16:33Z",
 "regla": "nacional si >= 20 provincias o bbox > 45% de España; ccaa si una sola comunidad; provincia si una sola; el resto, parcial",
 "capas": {
 "l400": {
@@ -2968,12 +2968,12 @@
 "Principado de Asturias",
 "Región de Murcia"
 ],
-"features": 6540,
+"features": 6548,
 "bbox": [
--17.8431,
-28.0449,
-4.0333,
-43.5523
+-17.8171,
+27.9641,
+3.1686,
+43.7261
 ]
 },
 "nitratos": {
@@ -4584,12 +4584,13 @@
 "39",
 "41",
 "43",
-"45",
 "46",
-"48"
+"48",
+"50"
 ],
 "ccaa": [
 "Andalucía",
+"Aragón",
 "Cantabria",
 "Castilla y León",
 "Castilla-La Mancha",
@@ -4601,12 +4602,12 @@
 "Principado de Asturias",
 "Región de Murcia"
 ],
-"features": 301,
+"features": 429,
 "bbox": [
--7.8497,
+-8.231,
 36.4087,
 2.9691,
-43.6863
+43.6079
 ]
 },
 "calidad-aire-vivo": {
@@ -4643,6 +4644,7 @@
 "27",
 "28",
 "29",
+"31",
 "32",
 "33",
 "34",
@@ -4650,7 +4652,6 @@
 "36",
 "37",
 "38",
-"39",
 "40",
 "45"
 ],
@@ -4658,7 +4659,6 @@
 "Andalucía",
 "Aragón",
 "Canarias",
-"Cantabria",
 "Castilla y León",
 "Castilla-La Mancha",
 "Cataluña",
@@ -4668,12 +4668,13 @@
 "Galicia",
 "Illes Balears",
 "La Rioja",
+"Navarra",
 "País Vasco",
 "Principado de Asturias"
 ],
-"features": 518,
+"features": 532,
 "bbox": [
--17.9217,
+-17.7826,
 27.7726,
 4.3239,
 43.5705
@@ -4685,47 +4686,40 @@
 "motivo": "capa dinámica: su cobertura de hoy no es su ámbito",
 "provincias": [
 "02",
-"03",
 "04",
 "06",
 "07",
 "10",
 "13",
-"14",
-"16",
-"18",
 "21",
 "22",
-"23",
-"26",
 "30",
 "33",
-"36",
-"37",
+"34",
+"39",
 "41",
 "43",
-"45"
+"46"
 ],
 "ccaa": [
 "Andalucía",
 "Aragón",
+"Cantabria",
 "Castilla y León",
 "Castilla-La Mancha",
 "Cataluña",
 "Comunidad Valenciana",
 "Extremadura",
-"Galicia",
 "Illes Balears",
-"La Rioja",
 "Principado de Asturias",
 "Región de Murcia"
 ],
-"features": 42,
+"features": 27,
 "bbox": [
--8.5338,
-35.8116,
-3.233,
-43.5573
+-8.4218,
+35.8037,
+3.231,
+43.5382
 ]
 },
 "aemet-zonas": {
@@ -4807,11 +4801,11 @@
 "Melilla",
 "Navarra"
 ],
-"features": 80,
+"features": 82,
 "bbox": [
 -17.8679,
 27.9185,
-2.3114,
+2.6371,
 44.0437
 ]
 },
@@ -4935,12 +4929,12 @@
 "Principado de Asturias",
 "Región de Murcia"
 ],
-"features": 5412,
+"features": 5411,
 "bbox": [
--8.8291,
-36.3206,
-2.1169,
-43.4438
+-8.8027,
+36.3752,
+2.1176,
+43.4582
 ]
 },
 "peajes-cabinas": {
@@ -13904,6 +13898,83 @@
 28.1303,
 4.2629,
 43.6844
+]
+},
+"miteco-agua-estado-eco-masas-aguaspf-2021-a": {
+"ambito": "nacional",
+"etiqueta": "España",
+"provincias": [
+"01",
+"02",
+"03",
+"04",
+"05",
+"08",
+"09",
+"10",
+"11",
+"13",
+"14",
+"15",
+"16",
+"17",
+"18",
+"19",
+"20",
+"21",
+"22",
+"23",
+"24",
+"25",
+"26",
+"27",
+"28",
+"29",
+"30",
+"31",
+"32",
+"33",
+"34",
+"36",
+"37",
+"39",
+"40",
+"41",
+"42",
+"43",
+"44",
+"45",
+"48",
+"49",
+"50",
+"51",
+"52"
+],
+"ccaa": [
+"Andalucía",
+"Aragón",
+"Cantabria",
+"Castilla y León",
+"Castilla-La Mancha",
+"Cataluña",
+"Ceuta",
+"Comunidad Valenciana",
+"Comunidad de Madrid",
+"Extremadura",
+"Galicia",
+"La Rioja",
+"Melilla",
+"Navarra",
+"País Vasco",
+"Principado de Asturias",
+"Región de Murcia"
+],
+"features": 1194,
+"bbox": [
+-9.0584,
+35.2844,
+3.3147,
+43.7591
 ]
 },
 "miteco-agua-zonas-sensibles-inter-2019-a": {
