@@ -14,6 +14,7 @@ os.environ.setdefault("SIN_VISION", "1")   # los tests no pagan visión
 
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -47,7 +48,8 @@ CASOS = [
     ("cuántas paradas de autobús hay en Cantabria", "responder", "Cantabria"),
     ("cuántos puntos de nitratos hay en España", "responder", "5.005"),
     ("cuántos vertidos hay en Madrid", "responder", "Madrid"),
-    ("cuántos km de autopista de peaje hay en España", "responder", "3.271,2 km"),
+    # El dato sale de OSM y cambia con el mundo: se exige la cifra (±2 %), no el dígito de un día.
+    ("cuántos km de autopista de peaje hay en España", "responder", "~3.271,2 km"),
     ("cuántos km de autopista de peaje hay en Cataluña", "responder", "km"),
     ("cuántos embalses hay en Galicia", "responder", "Galicia"),
     ("cuántos humedales hay en Andalucía", "responder", "Andalucía"),
@@ -99,13 +101,42 @@ def pregunta(q: str) -> dict:
         return {"verbo": "error", "texto": (r.stdout or r.stderr or "")[:200]}
 
 
+def _numeros(texto):
+    """Todos los números en formato español («3.270,9») que aparecen en un texto."""
+    salida = []
+    for m in re.finditer(r"\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?", texto):
+        try:
+            salida.append(float(m.group(0).replace(".", "").replace(",", ".")))
+        except ValueError:
+            pass
+    return salida
+
+
+def cerca(texto, esperado, tolerancia=0.02):
+    """¿Algún número del texto cae a menos del `tolerancia` del esperado?
+
+    Por qué: «3.271,2 km de autopista» sale de OSM, y OSM cambia de una semana a otra (medido:
+    3.270,9 el 14-dic). Un test que exige el dígito exacto convierte cada refresco de datos en un
+    rojo del semanal. Lo que importa es que conteste la cifra correcta, no que no cambie nunca.
+    """
+    objetivo = _numeros(esperado)
+    if not objetivo:
+        return False
+    objetivo = objetivo[0]
+    return any(abs(n - objetivo) <= abs(objetivo) * tolerancia for n in _numeros(texto))
+
+
 def main() -> int:
     verbose = "-v" in sys.argv
     fallos = []
     for q, verbo, trozo in CASOS:
         d = pregunta(q)
         texto = d.get("texto") or ""
-        ok = d.get("verbo") == verbo and trozo.lower() in texto.lower()
+        if trozo.startswith("~"):
+            acierta = cerca(texto, trozo[1:])
+        else:
+            acierta = trozo.lower() in texto.lower()
+        ok = d.get("verbo") == verbo and acierta
         if not ok:
             fallos.append((q, verbo, d.get("verbo"), trozo, texto[:160]))
         if verbose:
