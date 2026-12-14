@@ -1826,10 +1826,10 @@ function pintarAvisos() {
 /* ---------------- capas ---------------- */
 const CAPAS = [
   { id:"l400", grupo:"Red eléctrica", label:"Líneas 400 kV", tipo:"linea", on:false, color:"#ff2d55",
-    fichero:"datos/simplificado/lineas_hv.geojson", peso:2.8, opacidad:.96,
+    fichero:"datos/simplificado/lineas_hv.geojson", peso:2.8, opacidad:.96, zoomMax:18,
     filtro:f => f.properties.voltage === 400000 },
   { id:"l220", grupo:"Red eléctrica", label:"Líneas 220 kV", tipo:"linea", on:false, color:"#3b82f6",
-    fichero:"datos/simplificado/lineas_hv.geojson", peso:1.6, opacidad:.85, zoomMin:6.2,
+    fichero:"datos/simplificado/lineas_hv.geojson", peso:1.6, opacidad:.85, zoomMax:18,
     filtro:f => f.properties.voltage === 220000 },
   { id:"subestaciones", grupo:"Red eléctrica", label:"Subestaciones", tipo:"poligono", on:false, color:"#14e0c8",
     fichero:"datos/simplificado/red-electrica.geojson", peso:1, zoomMin:8,
@@ -2042,6 +2042,91 @@ const CAPAS = [
                explotaciones_agricolas:"Explotaciones agrícolas",
                explotaciones_ganaderas:"Explotaciones ganaderas",
                variacion_pob_14_23:"Variación de población 2014-2023 (%)"} },
+  { id:"perfil-poblacion-2023", grupo:"Demografía", subgrupo:"Perfil municipal · Demografía", label:"Población municipal (MITECO 2023)", tipo:"punto", on:false,
+    fichero:"datos/perfil_municipal.geojson", color:"#64748b", radio:3, opacidad:.85, zoomMin:5, zoomMax:18,
+    escala:{ campo:"poblacion_2023", min:0, max:100000, unidad:"hab." }, colorPorEscala:true,
+    popupTitulo:"municipio", campos:["poblacion_2023","cod_ine","provincia","ccaa"], etiquetas:{poblacion_2023:"Población municipal (hab.)"},
+    nota:"Indicador del perfil municipal de 2023; punto representativo del municipio, no ubicación del servicio. Gris: sin dato." },
+  { id:"perfil-variacion-pob-14-23", grupo:"Demografía", subgrupo:"Perfil municipal · Demografía", label:"Variación de población 2014–2023 (MITECO 2023)", tipo:"punto", on:false,
+    fichero:"datos/perfil_municipal.geojson", color:"#64748b", radio:3, opacidad:.85, zoomMin:5, zoomMax:18,
+    escala:{ campo:"variacion_pob_14_23", min:-30, max:30, unidad:"%" }, colorPorEscala:true,
+    popupTitulo:"municipio", campos:["variacion_pob_14_23","cod_ine","provincia","ccaa"], etiquetas:{variacion_pob_14_23:"Variación de población 2014–2023 (%)"},
+    nota:"Indicador del perfil municipal de 2023; punto representativo del municipio, no ubicación del servicio. Gris: sin dato." },
+  { id:"perfil-densidad-hab-km2", grupo:"Demografía", subgrupo:"Perfil municipal · Demografía", label:"Densidad municipal de población (MITECO 2023)", tipo:"punto", on:false,
+    fichero:"datos/perfil_municipal.geojson", color:"#64748b", radio:3, opacidad:.85, zoomMin:5, zoomMax:18,
+    escala:{ campo:"densidad_hab_km2", min:0, max:1000, unidad:"hab/km²" }, colorPorEscala:true,
+    popupTitulo:"municipio", campos:["densidad_hab_km2","cod_ine","provincia","ccaa"], etiquetas:{densidad_hab_km2:"Densidad municipal de población (hab/km²)"},
+    nota:"Indicador del perfil municipal de 2023; punto representativo del municipio, no ubicación del servicio. Gris: sin dato." },
+  { id:"perfil-edad-media", grupo:"Demografía", subgrupo:"Perfil municipal · Demografía", label:"Edad media (MITECO 2023)", tipo:"punto", on:false,
+    fichero:"datos/perfil_municipal.geojson", color:"#64748b", radio:3, opacidad:.85, zoomMin:5, zoomMax:18,
+    escala:{ campo:"edad_media", min:30, max:65, unidad:"años" }, colorPorEscala:true,
+    popupTitulo:"municipio", campos:["edad_media","cod_ine","provincia","ccaa"], etiquetas:{edad_media:"Edad media (años)"},
+    nota:"Indicador del perfil municipal de 2023; punto representativo del municipio, no ubicación del servicio. Gris: sin dato." },
+  { id:"perfil-porc-mayores-65", grupo:"Demografía", subgrupo:"Perfil municipal · Demografía", label:"Mayores de 65 años (MITECO 2023)", tipo:"punto", on:false,
+    fichero:"datos/perfil_municipal.geojson", color:"#64748b", radio:3, opacidad:.85, zoomMin:5, zoomMax:18,
+    escala:{ campo:"porc_mayores_65", min:0, max:50, unidad:"%" }, colorPorEscala:true,
+    popupTitulo:"municipio", campos:["porc_mayores_65","cod_ine","provincia","ccaa"], etiquetas:{porc_mayores_65:"Mayores de 65 años (%)"},
+    nota:"Indicador del perfil municipal de 2023; punto representativo del municipio, no ubicación del servicio. Gris: sin dato." },
+  { id:"perfil-porc-extranjeros", grupo:"Demografía", subgrupo:"Perfil municipal · Demografía", label:"Población extranjera (MITECO 2023)", tipo:"punto", on:false,
+    fichero:"datos/perfil_municipal.geojson", color:"#64748b", radio:3, opacidad:.85, zoomMin:5, zoomMax:18,
+    escala:{ campo:"porc_extranjeros", min:0, max:40, unidad:"%" }, colorPorEscala:true,
+    popupTitulo:"municipio", campos:["porc_extranjeros","cod_ine","provincia","ccaa"], etiquetas:{porc_extranjeros:"Población extranjera (%)"},
+    nota:"Indicador del perfil municipal de 2023; punto representativo del municipio, no ubicación del servicio. Gris: sin dato." },
+  { id:"perfil-porc-estudios-superiores", grupo:"Demografía", subgrupo:"Perfil municipal · Educación", label:"Población con estudios superiores (MITECO 2023)", tipo:"punto", on:false,
+    fichero:"datos/perfil_municipal.geojson", color:"#64748b", radio:3, opacidad:.85, zoomMin:5, zoomMax:18,
+    escala:{ campo:"porc_estudios_superiores", min:0, max:60, unidad:"%" }, colorPorEscala:true,
+    popupTitulo:"municipio", campos:["porc_estudios_superiores","cod_ine","provincia","ccaa"], etiquetas:{porc_estudios_superiores:"Población con estudios superiores (%)"},
+    nota:"Indicador del perfil municipal de 2023; punto representativo del municipio, no ubicación del servicio. Gris: sin dato." },
+  { id:"perfil-colegios-primaria", grupo:"Demografía", subgrupo:"Perfil municipal · Educación", label:"Colegios de primaria (MITECO 2023)", tipo:"punto", on:false,
+    fichero:"datos/perfil_municipal.geojson", color:"#64748b", radio:3, opacidad:.85, zoomMin:5, zoomMax:18,
+    escala:{ campo:"colegios_primaria", min:0, max:50, unidad:"centros" }, colorPorEscala:true,
+    popupTitulo:"municipio", campos:["colegios_primaria","cod_ine","provincia","ccaa"], etiquetas:{colegios_primaria:"Colegios de primaria (centros)"},
+    nota:"Indicador del perfil municipal de 2023; punto representativo del municipio, no ubicación del servicio. Gris: sin dato." },
+  { id:"perfil-renta-neta-media", grupo:"Demografía", subgrupo:"Perfil municipal · Economía", label:"Renta neta media (MITECO 2023)", tipo:"punto", on:false,
+    fichero:"datos/perfil_municipal.geojson", color:"#64748b", radio:3, opacidad:.85, zoomMin:5, zoomMax:18,
+    escala:{ campo:"renta_neta_media", min:0, max:60000, unidad:"€" }, colorPorEscala:true,
+    popupTitulo:"municipio", campos:["renta_neta_media","cod_ine","provincia","ccaa"], etiquetas:{renta_neta_media:"Renta neta media (€)"},
+    nota:"Indicador del perfil municipal de 2023; punto representativo del municipio, no ubicación del servicio. Gris: sin dato." },
+  { id:"perfil-afiliados-por-mil", grupo:"Demografía", subgrupo:"Perfil municipal · Economía", label:"Afiliados por mil habitantes (MITECO 2023)", tipo:"punto", on:false,
+    fichero:"datos/perfil_municipal.geojson", color:"#64748b", radio:3, opacidad:.85, zoomMin:5, zoomMax:18,
+    escala:{ campo:"afiliados_por_mil", min:0, max:700, unidad:"‰" }, colorPorEscala:true,
+    popupTitulo:"municipio", campos:["afiliados_por_mil","cod_ine","provincia","ccaa"], etiquetas:{afiliados_por_mil:"Afiliados por mil habitantes (‰)"},
+    nota:"Indicador del perfil municipal de 2023; punto representativo del municipio, no ubicación del servicio. Gris: sin dato." },
+  { id:"perfil-paro-por-mil", grupo:"Demografía", subgrupo:"Perfil municipal · Economía", label:"Paro por mil habitantes (MITECO 2023)", tipo:"punto", on:false,
+    fichero:"datos/perfil_municipal.geojson", color:"#64748b", radio:3, opacidad:.85, zoomMin:5, zoomMax:18,
+    escala:{ campo:"paro_por_mil", min:0, max:150, unidad:"‰" }, colorPorEscala:true,
+    popupTitulo:"municipio", campos:["paro_por_mil","cod_ine","provincia","ccaa"], etiquetas:{paro_por_mil:"Paro por mil habitantes (‰)"},
+    nota:"Indicador del perfil municipal de 2023; punto representativo del municipio, no ubicación del servicio. Gris: sin dato." },
+  { id:"perfil-explotaciones-agricolas", grupo:"Demografía", subgrupo:"Perfil municipal · Economía", label:"Explotaciones agrícolas (MITECO 2023)", tipo:"punto", on:false,
+    fichero:"datos/perfil_municipal.geojson", color:"#64748b", radio:3, opacidad:.85, zoomMin:5, zoomMax:18,
+    escala:{ campo:"explotaciones_agricolas", min:0, max:500, unidad:"explotaciones" }, colorPorEscala:true,
+    popupTitulo:"municipio", campos:["explotaciones_agricolas","cod_ine","provincia","ccaa"], etiquetas:{explotaciones_agricolas:"Explotaciones agrícolas (explotaciones)"},
+    nota:"Indicador del perfil municipal de 2023; punto representativo del municipio, no ubicación del servicio. Gris: sin dato." },
+  { id:"perfil-explotaciones-ganaderas", grupo:"Demografía", subgrupo:"Perfil municipal · Economía", label:"Explotaciones ganaderas (MITECO 2023)", tipo:"punto", on:false,
+    fichero:"datos/perfil_municipal.geojson", color:"#64748b", radio:3, opacidad:.85, zoomMin:5, zoomMax:18,
+    escala:{ campo:"explotaciones_ganaderas", min:0, max:300, unidad:"explotaciones" }, colorPorEscala:true,
+    popupTitulo:"municipio", campos:["explotaciones_ganaderas","cod_ine","provincia","ccaa"], etiquetas:{explotaciones_ganaderas:"Explotaciones ganaderas (explotaciones)"},
+    nota:"Indicador del perfil municipal de 2023; punto representativo del municipio, no ubicación del servicio. Gris: sin dato." },
+  { id:"perfil-cobertura-100mbps", grupo:"Demografía", subgrupo:"Perfil municipal · Servicios", label:"Cobertura de banda ancha 100 Mbps (MITECO 2023)", tipo:"punto", on:false,
+    fichero:"datos/perfil_municipal.geojson", color:"#64748b", radio:3, opacidad:.85, zoomMin:5, zoomMax:18,
+    escala:{ campo:"cobertura_100mbps", min:0, max:100, unidad:"%" }, colorPorEscala:true,
+    popupTitulo:"municipio", campos:["cobertura_100mbps","cod_ine","provincia","ccaa"], etiquetas:{cobertura_100mbps:"Cobertura de banda ancha 100 Mbps (%)"},
+    nota:"Indicador del perfil municipal de 2023; punto representativo del municipio, no ubicación del servicio. Gris: sin dato." },
+  { id:"perfil-farmacias", grupo:"Demografía", subgrupo:"Perfil municipal · Servicios", label:"Farmacias por municipio (MITECO 2023)", tipo:"punto", on:false,
+    fichero:"datos/perfil_municipal.geojson", color:"#64748b", radio:3, opacidad:.85, zoomMin:5, zoomMax:18,
+    escala:{ campo:"farmacias", min:0, max:50, unidad:"farmacias" }, colorPorEscala:true,
+    popupTitulo:"municipio", campos:["farmacias","cod_ine","provincia","ccaa"], etiquetas:{farmacias:"Farmacias por municipio (farmacias)"},
+    nota:"Indicador del perfil municipal de 2023; punto representativo del municipio, no ubicación del servicio. Gris: sin dato." },
+  { id:"perfil-km-hospital", grupo:"Demografía", subgrupo:"Perfil municipal · Servicios", label:"Distancia al hospital más cercano (MITECO 2023)", tipo:"punto", on:false,
+    fichero:"datos/perfil_municipal.geojson", color:"#64748b", radio:3, opacidad:.85, zoomMin:5, zoomMax:18,
+    escala:{ campo:"km_hospital", min:0, max:100, unidad:"km" }, colorPorEscala:true,
+    popupTitulo:"municipio", campos:["km_hospital","cod_ine","provincia","ccaa"], etiquetas:{km_hospital:"Distancia al hospital más cercano (km)"},
+    nota:"Indicador del perfil municipal de 2023; punto representativo del municipio, no ubicación del servicio. Gris: sin dato." },
+  { id:"perfil-km-aeropuerto", grupo:"Demografía", subgrupo:"Perfil municipal · Servicios", label:"Distancia al aeropuerto más cercano (MITECO 2023)", tipo:"punto", on:false,
+    fichero:"datos/perfil_municipal.geojson", color:"#64748b", radio:3, opacidad:.85, zoomMin:5, zoomMax:18,
+    escala:{ campo:"km_aeropuerto", min:0, max:150, unidad:"km" }, colorPorEscala:true,
+    popupTitulo:"municipio", campos:["km_aeropuerto","cod_ine","provincia","ccaa"], etiquetas:{km_aeropuerto:"Distancia al aeropuerto más cercano (km)"},
+    nota:"Indicador del perfil municipal de 2023; punto representativo del municipio, no ubicación del servicio. Gris: sin dato." },
   { id:"vivienda-turistica", grupo:"Vivienda", label:"Viviendas turísticas por municipio (INE)", tipo:"punto", on:false,
     color:"#f97316", fichero:"datos/vivienda_turistica.geojson", radio:2.6, opacidad:.85, zoomMin:6,
     escala:{ campo:"pct_viv_turisticas", min:0, max:25, unidad:"%" },
@@ -2639,7 +2724,7 @@ const CAPAS = [
   /* --- ráster oficial. Solo el PNOA publica teselas en EPSG:3857, que es el CRS del mapa.
      La hidrografía del IDEe y el Catastro solo sirven WMS en 4326/25830: mezclar CRS en
      Leaflet pide el bbox en un sistema y coloca el tile en otro, y salen parches de otra zona. --- */
-{id:"miteco-aemet-estaciones-auto",grupo:"Clima",label:"Estaciones Automáticas (AEMET)",tipo:"punto",color:"#38bdf8",fichero:"datos/miteco-aemet-estaciones-auto.geojson",popupTitulo:"tituloFijo",tituloFijo:"Estaciones Automáticas (AEMET)",campos:{amt_ds_provincia:"amt_ds_provincia",amt_ds_tipo:"amt_ds_tipo",amt_ds_indicativo:"amt_ds_indicativo",amt_ds_nom_estacion:"amt_ds_nom_estacion",amt_nm_altitud:"amt_nm_altitud",amt_nm_coordenada_x:"amt_nm_coordenada_x",amt_nm_coordenada_y:"amt_nm_coordenada_y",amt_ds_var_observadas:"amt_ds_var_observadas"},etiquetas:{amt_ds_provincia:"Amt ds provincia",amt_ds_tipo:"Amt ds tipo",amt_ds_indicativo:"Amt ds indicativo",amt_ds_nom_estacion:"Amt ds nom estacion",amt_nm_altitud:"Amt nm altitud",amt_nm_coordenada_x:"Amt nm coordenada x",amt_nm_coordenada_y:"Amt nm coordenada y",amt_ds_var_observadas:"Amt ds var observadas"},zoomMin:8,on:false},
+{id:"miteco-aemet-estaciones-auto",grupo:"Clima",label:"Estaciones Automáticas (AEMET)",tipo:"punto",color:"#38bdf8",fichero:"datos/miteco-aemet-estaciones-auto.geojson",popupTitulo:"tituloFijo",tituloFijo:"Estaciones Automáticas (AEMET)",campos:{amt_ds_provincia:"amt_ds_provincia",amt_ds_tipo:"amt_ds_tipo",amt_ds_indicativo:"amt_ds_indicativo",amt_ds_nom_estacion:"amt_ds_nom_estacion",amt_nm_altitud:"amt_nm_altitud",amt_nm_coordenada_x:"amt_nm_coordenada_x",amt_nm_coordenada_y:"amt_nm_coordenada_y",amt_ds_var_observadas:"amt_ds_var_observadas"},etiquetas:{amt_ds_provincia:"Provincia",amt_ds_tipo:"Tipo",amt_ds_indicativo:"Indicativo AEMET",amt_ds_nom_estacion:"Estación",amt_nm_altitud:"Altitud (m)",amt_nm_coordenada_x:"Coordenada X original",amt_nm_coordenada_y:"Coordenada Y original",amt_ds_var_observadas:"Variables observadas"},zoomMin:8,on:false},
 {id:"miteco-agua-zi-presasdemolidas",grupo:"Agua",label:"Azudes y pequeñas presas obsoletas demolidas",tipo:"punto",color:"#0ea5e9",fichero:"datos/miteco-agua-zi-presasdemolidas.geojson",popupTitulo:"nombre",tituloFijo:"Azudes y pequeñas presas obsoletas demolidas",campos:{nombre:"nombre",id_codigo:"id_codigo",provincia:"provincia",municipio:"municipio",rio:"rio",dh:"dh",huso:"huso",coordx_etrs89_h30:"coordx_etrs89_h30"},etiquetas:{nombre:"Nombre",id_codigo:"Id codigo",provincia:"Provincia",municipio:"Municipio",rio:"Río",dh:"Dh",huso:"Huso",coordx_etrs89_h30:"Coordx etrs89 h30"},zoomMin:8,on:false},
 {id:"miteco-agua-aprov-hidro-toma",grupo:"Agua",label:"Toma",tipo:"punto",color:"#0ea5e9",fichero:"datos/miteco-agua-aprov-hidro-toma.geojson",popupTitulo:"nombretoma",tituloFijo:"Toma",campos:{nombretoma:"nombretoma",nombrecent:"nombrecent",id:"id",codtoma:"codtoma",corriente:"corriente",caudalmaxt:"caudalmaxt",potencia_t:"potencia_t",x30_ed50:"x30_ed50"},etiquetas:{nombretoma:"Nombretoma",nombrecent:"Nombrecent",id:"Identificador",codtoma:"Codtoma",corriente:"Corriente",caudalmaxt:"Caudalmaxt",potencia_t:"Potencia t",x30_ed50:"X30 ed50"},zoomMin:8,on:false},
 {id:"miteco-agua-manantiales",grupo:"Agua",label:"Red Hidrométrica de Manantiales",tipo:"punto",color:"#0ea5e9",fichero:"datos/miteco-agua-manantiales.geojson",popupTitulo:"nombre_mas_geo_2023",tituloFijo:"Red Hidrométrica de Manantiales",campos:{nombre_mas_geo_2023:"nombre_mas_geo_2023",nombre_mas_control_2023:"nombre_mas_control_2023",cod_dem_id:"cod_dem_id",cod_man:"cod_man",cod_punto:"cod_punto",cod_eur_punto:"cod_eur_punto",codigo_ine:"codigo_ine",cod_prov:"cod_prov"},etiquetas:{nombre_mas_geo_2023:"Nombre mas geo 2023",nombre_mas_control_2023:"Nombre mas control 2023",cod_dem_id:"Cod dem id",cod_man:"Cod man",cod_punto:"Punto",cod_eur_punto:"Cod eur punto",codigo_ine:"Codigo ine",cod_prov:"Cod prov"},zoomMin:8,on:false},
@@ -2714,7 +2799,7 @@ const CAPAS = [
 {id:"miteco-ea-ume-ferrocarril",grupo:"Medio ambiente",label:"Líneas ferroviarias",tipo:"poligono",color:"#22c55e",fichero:"datos/miteco-ea-ume-ferrocarril.geojson",popupTitulo:"name",tituloFijo:"Líneas ferroviarias",campos:{name:"name",denominaci:"denominaci",tipo_ume:"tipo_ume",tipo_emiso:"tipo_emiso",nationalco:"nationalco",road_eucod:"road_eucod",inspireid:"inspireid",competenta:"competenta"},etiquetas:{name:"Nombre",denominaci:"Denominaci",tipo_ume:"Tipo ume",tipo_emiso:"Tipo emiso",nationalco:"Nationalco",road_eucod:"Road eucod",inspireid:"Inspireid",competenta:"Competenta"},zoomMin:7,on:false},
 {id:"miteco-ea-ume-aglomeracion",grupo:"Medio ambiente",label:"Aglomeraciones",tipo:"poligono",color:"#22c55e",fichero:"datos/miteco-ea-ume-aglomeracion.geojson",popupTitulo:"name",tituloFijo:"Aglomeraciones",campos:{name:"name",denominaci:"denominaci",tipo_ume:"tipo_ume",tipo_emiso:"tipo_emiso",nationalco:"nationalco",road_eucod:"road_eucod",inspireid:"inspireid",competenta:"competenta"},etiquetas:{name:"Nombre",denominaci:"Denominaci",tipo_ume:"Tipo ume",tipo_emiso:"Tipo emiso",nationalco:"Nationalco",road_eucod:"Road eucod",inspireid:"Inspireid",competenta:"Competenta"},zoomMin:7,on:false},
 {id:"miteco-reto-proyectossingulares",grupo:"Demografía",label:"Distribución proyectos singulares",tipo:"punto",color:"#a855f7",fichero:"datos/miteco-reto-proyectossingulares.geojson",popupTitulo:"tituloFijo",tituloFijo:"Distribución proyectos singulares",campos:{municipio:"municipio",ccaa:"ccaa",provincia:"provincia",codmun:"codmun",proyecto:"proyecto"},etiquetas:{municipio:"Municipio",ccaa:"Comunidad autónoma",provincia:"Provincia",codmun:"Codmun",proyecto:"Proyecto"},zoomMin:8,on:false},
-{id:"miteco-aemet-estaciones-pluv",grupo:"Clima",label:"Estaciones Pluviométricas (AEMET)",tipo:"punto",color:"#38bdf8",fichero:"datos/miteco-aemet-estaciones-pluv.geojson",popupTitulo:"tituloFijo",tituloFijo:"Estaciones Pluviométricas (AEMET)",campos:{amt_ds_provincia:"amt_ds_provincia",amt_ds_tipo:"amt_ds_tipo",amt_ds_indicativo:"amt_ds_indicativo",amt_ds_nom_estacion:"amt_ds_nom_estacion",amt_nm_altitud:"amt_nm_altitud",amt_nm_coordenada_x:"amt_nm_coordenada_x",amt_nm_coordenada_y:"amt_nm_coordenada_y",amt_ds_var_observadas:"amt_ds_var_observadas"},etiquetas:{amt_ds_provincia:"Amt ds provincia",amt_ds_tipo:"Amt ds tipo",amt_ds_indicativo:"Amt ds indicativo",amt_ds_nom_estacion:"Amt ds nom estacion",amt_nm_altitud:"Amt nm altitud",amt_nm_coordenada_x:"Amt nm coordenada x",amt_nm_coordenada_y:"Amt nm coordenada y",amt_ds_var_observadas:"Amt ds var observadas"},zoomMin:8,on:false},
+{id:"miteco-aemet-estaciones-pluv",grupo:"Clima",label:"Estaciones Pluviométricas (AEMET)",tipo:"punto",color:"#38bdf8",fichero:"datos/miteco-aemet-estaciones-pluv.geojson",popupTitulo:"tituloFijo",tituloFijo:"Estaciones Pluviométricas (AEMET)",campos:{amt_ds_provincia:"amt_ds_provincia",amt_ds_tipo:"amt_ds_tipo",amt_ds_indicativo:"amt_ds_indicativo",amt_ds_nom_estacion:"amt_ds_nom_estacion",amt_nm_altitud:"amt_nm_altitud",amt_nm_coordenada_x:"amt_nm_coordenada_x",amt_nm_coordenada_y:"amt_nm_coordenada_y",amt_ds_var_observadas:"amt_ds_var_observadas"},etiquetas:{amt_ds_provincia:"Provincia",amt_ds_tipo:"Tipo",amt_ds_indicativo:"Indicativo AEMET",amt_ds_nom_estacion:"Estación",amt_nm_altitud:"Altitud (m)",amt_nm_coordenada_x:"Coordenada X original",amt_nm_coordenada_y:"Coordenada Y original",amt_ds_var_observadas:"Variables observadas"},zoomMin:8,on:false},
 {id:"miteco-agua-concmedia-no3-aguasup-2023",grupo:"Agua",subgrupo:"Calidad del agua",label:"Concentración media de nitratos en aguas superficiales para el período",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-concmedia-no3-aguasup-2023.geojson",popupTitulo:"tituloFijo",tituloFijo:"Concentración media de nitratos en aguas superficiales para el período",campos:{cod_pto:"cod_pto",tipo_pto:"tipo_pto",nom_tipo_pto:"nom_tipo_pto",cod_masa:"cod_masa",nom_pto:"nom_pto",nom_masa:"nom_masa",lat_etrs89:"lat_etrs89",lon_etrs89:"lon_etrs89"},etiquetas:{cod_pto:"Punto",tipo_pto:"Tipo de punto",nom_tipo_pto:"Tipo de punto",cod_masa:"Código de masa",nom_pto:"Nom pto",nom_masa:"Masa de agua",lat_etrs89:"Lat etrs89",lon_etrs89:"Lon etrs89"},zoomMin:9,on:false,zoomDetalle:10},
 {id:"miteco-agua-esttrofico-no3-aguasup-2023",grupo:"Agua",subgrupo:"Calidad del agua",label:"Estado trófico de aguas superficiales para el período 2020-2023",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-esttrofico-no3-aguasup-2023.geojson",popupTitulo:"tituloFijo",tituloFijo:"Estado trófico de aguas superficiales para el período 2020-2023",campos:{cod_pto:"cod_pto",tipo_pto:"tipo_pto",nom_tipo_pto:"nom_tipo_pto",cod_masa:"cod_masa",nom_pto:"nom_pto",nom_masa:"nom_masa",lat_etrs89:"lat_etrs89",lon_etrs89:"lon_etrs89"},etiquetas:{cod_pto:"Punto",tipo_pto:"Tipo de punto",nom_tipo_pto:"Tipo de punto",cod_masa:"Código de masa",nom_pto:"Nom pto",nom_masa:"Masa de agua",lat_etrs89:"Lat etrs89",lon_etrs89:"Lon etrs89"},zoomMin:9,on:false,zoomDetalle:10},
 {id:"miteco-agua-redcontrol-no3-aguasup-2023",grupo:"Agua",subgrupo:"Calidad del agua",label:"Red de control de nitratos en aguas superficiales (Informe cuatrienio ",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-redcontrol-no3-aguasup-2023.geojson",popupTitulo:"tituloFijo",tituloFijo:"Red de control de nitratos en aguas superficiales (Informe cuatrienio ",campos:{cod_pto:"cod_pto",tipo_pto:"tipo_pto",nom_tipo_pto:"nom_tipo_pto",cod_masa:"cod_masa",nom_pto:"nom_pto",nom_masa:"nom_masa",lat_etrs89:"lat_etrs89",lon_etrs89:"lon_etrs89"},etiquetas:{cod_pto:"Punto",tipo_pto:"Tipo de punto",nom_tipo_pto:"Tipo de punto",cod_masa:"Código de masa",nom_pto:"Nom pto",nom_masa:"Masa de agua",lat_etrs89:"Lat etrs89",lon_etrs89:"Lon etrs89"},zoomMin:9,on:false,zoomDetalle:10},
@@ -2760,7 +2845,7 @@ const CAPAS = [
 {id:"miteco-agua-zonas-sensibles-q2011-a",grupo:"Agua",subgrupo:"Calidad del agua",label:"Zonas sensibles (2011)",tipo:"poligono",color:"#14b8a6",fichero:"datos/miteco-agua-zonas-sensibles-q2011-a.geojson",popupTitulo:"tituloFijo",tituloFijo:"Zonas sensibles (2011)",campos:{tipo_zsen:"tipo_zsen",cod_zsen:"cod_zsen",nom_zsen:"nom_zsen"},etiquetas:{tipo_zsen:"Tipo zsen",cod_zsen:"Cod zsen",nom_zsen:"Nom zsen"},zoomMin:7,on:false},
 {id:"miteco-agua-zonas-vulnerables-2011",grupo:"Agua",subgrupo:"Calidad del agua",label:"Zonas vulnerables a nitratos (2011)",tipo:"poligono",color:"#14b8a6",fichero:"datos/miteco-agua-zonas-vulnerables-2011.geojson",popupTitulo:"tituloFijo",tituloFijo:"Zonas vulnerables a nitratos (2011)",campos:{cod_zvulne:"cod_zvulne",nom_zvulne:"nom_zvulne"},etiquetas:{cod_zvulne:"Cod zvulne",nom_zvulne:"Nom zvulne"},zoomMin:7,on:false},
 {id:"miteco-agua-zonas-vulnerables-2015",grupo:"Agua",subgrupo:"Calidad del agua",label:"Zonas vulnerables a nitratos (2015)",tipo:"poligono",color:"#14b8a6",fichero:"datos/miteco-agua-zonas-vulnerables-2015.geojson",popupTitulo:"tituloFijo",tituloFijo:"Zonas vulnerables a nitratos (2015)",campos:{cod_zvul:"cod_zvul",nom_zvul:"nom_zvul",dt_design:"dt_design",superf_decl:"superf_decl",superf_km2:"superf_km2"},etiquetas:{cod_zvul:"Cod zvul",nom_zvul:"Nom zvul",dt_design:"Dt design",superf_decl:"Superf decl",superf_km2:"Superf km2"},zoomMin:7,on:false},
-{id:"miteco-agua-zonas-vulnerables-2021",grupo:"Agua",subgrupo:"Calidad del agua",label:"Zonas vulnerables a nitratos (2021)",tipo:"poligono",color:"#14b8a6",fichero:"datos/miteco-agua-zonas-vulnerables-2021.geojson",popupTitulo:"tituloFijo",tituloFijo:"Zonas vulnerables a nitratos (2021)",campos:{cod_zv:"cod_zv",nom_zv:"nom_zv",f_design:"f_design",sup_km2:"sup_km2"},etiquetas:{cod_zv:"Cod zv",nom_zv:"Nom zv",f_design:"F design",sup_km2:"Sup km2"},zoomMin:7,on:false},
+{id:"miteco-agua-zonas-vulnerables-2021",grupo:"Agua",subgrupo:"Calidad del agua",label:"Zonas vulnerables a nitratos (2021)",tipo:"poligono",color:"#14b8a6",fichero:"datos/miteco-agua-zonas-vulnerables-2021.geojson",popupTitulo:"tituloFijo",tituloFijo:"Zonas vulnerables a nitratos (2021)",campos:{cod_zv:"cod_zv",nom_zv:"nom_zv",f_design:"f_design",sup_km2:"sup_km2"},etiquetas:{cod_zv:"Código de zona",nom_zv:"Nom zv",f_design:"F design",sup_km2:"Sup km2"},zoomMin:7,on:false},
 {id:"miteco-agua-zonprot-moluscos-2015",grupo:"Agua",label:"Zonas protegidas de moluscos (2015)",tipo:"poligono",color:"#0ea5e9",fichero:"datos/miteco-agua-zonprot-moluscos-2015.geojson",popupTitulo:"tituloFijo",tituloFijo:"Zonas protegidas de moluscos (2015)",campos:{cod_tema:"cod_tema",tipo_zona:"tipo_zona",tamanio:"tamanio",nom_schtema:"nom_schtema",nom_zona:"nom_zona",dt_design:"dt_design",nom_legalb:"nom_legalb",link_legalb:"link_legalb"},etiquetas:{cod_tema:"Cod tema",tipo_zona:"Tipo de zona",tamanio:"Tamanio",nom_schtema:"Nom schtema",nom_zona:"Nom zona",dt_design:"Dt design",nom_legalb:"Nom legalb",link_legalb:"Link legalb"},zoomMin:7,on:false},
 {id:"miteco-agua-zonprot-potables-2015-l",grupo:"Agua",label:"Zonas protegidas de aguas potables (2015)",tipo:"poligono",color:"#0ea5e9",fichero:"datos/miteco-agua-zonprot-potables-2015-l.geojson",popupTitulo:"tituloFijo",tituloFijo:"Zonas protegidas de aguas potables (2015)",campos:{cod_tema:"cod_tema",tipo_zona:"tipo_zona",tamanio:"tamanio",nom_schtema:"nom_schtema",nom_zona:"nom_zona",nom_zona_inter:"nom_zona_inter",dt_design:"dt_design",nom_lebalb:"nom_lebalb"},etiquetas:{cod_tema:"Cod tema",tipo_zona:"Tipo de zona",tamanio:"Tamanio",nom_schtema:"Nom schtema",nom_zona:"Nom zona",nom_zona_inter:"Nom zona inter",dt_design:"Dt design",nom_lebalb:"Nom lebalb"},zoomMin:7,on:false},
 {id:"miteco-agua-zonsen-captacion-inter-2019",grupo:"Agua",subgrupo:"Calidad del agua",label:"Captación de zonas sensibles (2019)",tipo:"poligono",color:"#14b8a6",fichero:"datos/miteco-agua-zonsen-captacion-inter-2019.geojson",popupTitulo:"tituloFijo",tituloFijo:"Captación de zonas sensibles (2019)",campos:{cod_czsen:"cod_czsen",cod_zsen:"cod_zsen"},etiquetas:{cod_czsen:"Cod czsen",cod_zsen:"Cod zsen"},zoomMin:7,on:false},
@@ -2774,7 +2859,9 @@ const CAPAS = [
 {id:"miteco-agua-iasup-grado-trofico-2024",grupo:"Agua",subgrupo:"Calidad del agua",label:"Grado trófico de las aguas lénticas superficiales (2024)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasup-grado-trofico-2024.geojson",popupTitulo:"tituloFijo",tituloFijo:"Grado trófico de las aguas lénticas superficiales (2024)",campos:{cod_estacion:"cod_estacion",valoracion:"valoracion",cod_parame:"cod_parame",promediode:"promediode",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_estacion:"Estación",valoracion:"Valoración",cod_parame:"Cod parame",promediode:"Promedio",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:7,on:false},
 {id:"miteco-agua-iasup-macroinvertebrados-2024",grupo:"Agua",subgrupo:"Calidad del agua",label:"Macroinvertebrados bentónicos en ríos (2024)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasup-macroinvertebrados-2024.geojson",popupTitulo:"tituloFijo",tituloFijo:"Macroinvertebrados bentónicos en ríos (2024)",campos:{cod_estacion:"cod_estacion",valoracion:"valoracion",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_estacion:"Estación",valoracion:"Valoración",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:7,on:false},
 {id:"miteco-agua-iasup-nitratos-2024",grupo:"Agua",subgrupo:"Calidad del agua",label:"Contenido de nitratos de origen agrario en las aguas superficiales (2024)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasup-nitratos-2024.geojson",popupTitulo:"tituloFijo",tituloFijo:"Contenido de nitratos de origen agrario en las aguas superficiales (2024)",campos:{cod_estacion:"cod_estacion",valoracion:"valoracion",cod_parame:"cod_parame",promediode:"promediode",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_estacion:"Estación",valoracion:"Valoración",cod_parame:"Cod parame",promediode:"Promedio",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:7,on:false},
-{id:"miteco-agua-iasup-plaguicidas-2024",grupo:"Agua",subgrupo:"Calidad del agua",label:"Detección de plaguicidas en las aguas superficiales (2024)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasup-plaguicidas-2024.geojson",popupTitulo:"tituloFijo",tituloFijo:"Detección de plaguicidas en las aguas superficiales (2024)",campos:{cod_estacion:"cod_estacion",valoracion:"valoracion",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_estacion:"Estación",valoracion:"Valoración",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:7,on:false}
+{id:"miteco-agua-iasup-plaguicidas-2024",grupo:"Agua",subgrupo:"Calidad del agua",label:"Detección de plaguicidas en las aguas superficiales (2024)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasup-plaguicidas-2024.geojson",popupTitulo:"tituloFijo",tituloFijo:"Detección de plaguicidas en las aguas superficiales (2024)",campos:{cod_estacion:"cod_estacion",valoracion:"valoracion",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_estacion:"Estación",valoracion:"Valoración",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:7,on:false},
+{id:"miteco-aemet-estaciones-comp",grupo:"Clima",label:"Estaciones completas (AEMET)",tipo:"punto",color:"#38bdf8",fichero:"datos/miteco-aemet-estaciones-comp.geojson",popupTitulo:"amt_ds_nom_estacion",tituloFijo:"Estaciones completas (AEMET)",campos:{amt_ds_provincia:"amt_ds_provincia",amt_ds_tipo:"amt_ds_tipo",amt_ds_indicativo:"amt_ds_indicativo",amt_ds_nom_estacion:"amt_ds_nom_estacion",amt_nm_altitud:"amt_nm_altitud",amt_nm_coordenada_x:"amt_nm_coordenada_x",amt_nm_coordenada_y:"amt_nm_coordenada_y",amt_ds_var_observadas:"amt_ds_var_observadas"},etiquetas:{amt_ds_provincia:"Provincia",amt_ds_tipo:"Tipo",amt_ds_indicativo:"Indicativo AEMET",amt_ds_nom_estacion:"Estación",amt_nm_altitud:"Altitud (m)",amt_nm_coordenada_x:"Coordenada X original",amt_nm_coordenada_y:"Coordenada Y original",amt_ds_var_observadas:"Variables observadas"},zoomMin:5,on:false},
+{id:"miteco-agua-zonas-vulnerables-2026",grupo:"Agua",subgrupo:"Calidad del agua",label:"Zonas vulnerables a nitratos (junio 2026)",tipo:"poligono",color:"#14b8a6",fichero:"datos/miteco-agua-zonas-vulnerables-2026.geojson",popupTitulo:"nombre_zv",tituloFijo:"Zonas vulnerables a nitratos (junio 2026)",campos:{nombre_zv:"nombre_zv",cod_zv:"cod_zv",ccaa:"ccaa",f_publica:"f_publica",areakm2:"areakm2"},etiquetas:{nombre_zv:"Zona vulnerable",cod_zv:"Código de zona",ccaa:"Comunidad autónoma",f_publica:"Fecha de publicación",areakm2:"Superficie (km²)"},zoomMin:7,on:false}
 ];
 
 /* ---------------- banda de zoom: la regla que hace fino el visor ----------------
@@ -2795,7 +2882,7 @@ for (const c of CAPAS) {
 
 // Version de los datos: se sube al regenerar los geojson. Sin ella el navegador puede seguir
 // sirviendo de cache un fichero viejo y los cambios no aparecen por mucho que recargues.
-const VER_DATOS = "2026-12-13gis";
+const VER_DATOS = "2026-12-14capas";
 
 const grupos = {}, capas = {}, conteo = {}, elementos = {}, datos = {}, INDICE = [];
 let INFO_CAPA = null;   // la capa cuyo resumen está abierto en el panel derecho (no se suelta)
@@ -2863,10 +2950,10 @@ const qc = $("#qc"), qcN = $("#qc-n");
    Con 104 capas, una lista plana mezcla España entera con una capa de Navarra. El ámbito NO
    se declara a mano: lo mide scripts/ambitos.py sobre la geometría (municipio más cercano a
    cada vértice -> provincia -> comunidad) y lo deja en datos/ambitos.json.
-   Por defecto el panel enseña lo nacional más lo que toca la vista: si estás en Madrid ves
+   Al activar «Solo aquí», el panel enseña lo nacional más lo que toca la vista: si estás en Madrid ves
    los semáforos, si estás en Galicia no. El chip lo desactiva y vuelve la lista completa. */
 let AMBITOS = null;
-const SOLO_AQUI = () => localStorage.getItem("oi-solo-aqui") !== "0";
+const SOLO_AQUI = () => localStorage.getItem("oi-solo-aqui") === "1";
 const btAmb = $("#qc-amb");
 /* Estado que se calcula UNA vez: texto de cada fila y si está a la vista. Así el filtro no toca
    el DOM para leer. Leer `textContent` de 104 filas intercalado con escrituras de `display`
@@ -2966,7 +3053,7 @@ $("#comparar").onclick = () => {
 barraAB.onclick = e => { if (e.target.dataset.modo) modoAB(e.target.dataset.modo); };
 document.addEventListener("keydown", e => { if (e.key === "Escape" && respaldo) modoAB("salir"); });
 
-const aliasCapa = {carburantes:"gasolina gasolineras diesel gasoleo", "dgt-electrolineras":"recarga coche electrico cargadores", "eolicos":"molinos viento", solares:"fotovoltaica paneles", embalses:"pantanos", "rios-mtn":"cauces hidrografia"};
+const aliasCapa = {l400:"electricidad electrica alta tension transporte red eléctrica", l220:"electricidad electrica alta tension transporte red eléctrica",carburantes:"gasolina gasolineras diesel gasoleo", "dgt-electrolineras":"recarga coche electrico cargadores", "eolicos":"molinos viento", solares:"fotovoltaica paneles", embalses:"pantanos", "rios-mtn":"cauces hidrografia"};
 function indexarCapas() {
   for (const c of CAPAS) {
     const meta = window.CATALOGO?.capas[c.id];
@@ -3001,7 +3088,7 @@ function aplicaAmbito() {
       // estás lo bastante cerca como para que la capa pinte algo (zoom 8). Pero si el usuario
       // escribe en el buscador, manda el texto: buscar «metro» desde zoom 6 devolvía cero filas
       // y parecía que la capa no existía.
-      if (!t && solo && a && a.bbox && a.ambito !== "nacional" && a.ambito !== "mundo") {
+      if (!t && solo && !controles.get(id)?.checked && a && a.bbox && a.ambito !== "nacional" && a.ambito !== "mundo") {
         const [w, s, e, n] = a.bbox;
         casaSitio = z >= 8 && b.intersects(L.latLngBounds([[s, w], [n, e]]));
       }
@@ -4788,7 +4875,9 @@ const colorDe = (c, p) => {
     if (v) return c.colores ? colorSeguro(c.colores[v] || c.color, c.color) : colorSeguro(v, c.color);
   }
   if (c.colorPorEscala && c.escala && p) {
-    const v = Number(p[c.escala.campo]);
+    const raw = p[c.escala.campo];
+    if (raw === null || raw === undefined || raw === "") return "#94a3b8";
+    const v = Number(raw);
     if (isFinite(v)) {
       const e = c.escala;
       const t = e.log

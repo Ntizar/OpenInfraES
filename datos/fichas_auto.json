@@ -2395,5 +2395,35 @@
   "descargado": "2026-12-12",
   "actualizado": null,
   "origen_txt": "API OGC"
+ },
+ "miteco-aemet-estaciones-comp": {
+  "capa": "miteco-aemet-estaciones-comp",
+  "titulo": "Estaciones completas (AEMET)",
+  "fuente": "MITECO · GeoServidor OGC API",
+  "editor": "Ministerio para la Transición Ecológica y el Reto Demográfico",
+  "organismo": "MITECO",
+  "licencia": "Reutilización Ley 37/2007 con atribución",
+  "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+  "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/aemet:estaciones_comp",
+  "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+  "origen": "api",
+  "fecha": "2026-12-14",
+  "nota": "Colección aemet:estaciones_comp del GeoServidor del MITECO. 111 objetos.",
+  "features": 111
+ },
+ "miteco-agua-zonas-vulnerables-2026": {
+  "capa": "miteco-agua-zonas-vulnerables-2026",
+  "titulo": "Zonas vulnerables a nitratos (junio 2026)",
+  "fuente": "MITECO · GeoServidor OGC API",
+  "editor": "Ministerio para la Transición Ecológica y el Reto Demográfico",
+  "organismo": "MITECO",
+  "licencia": "Reutilización Ley 37/2007 con atribución",
+  "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+  "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:zonas_vulnerables_2026",
+  "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+  "origen": "api",
+  "fecha": "2026-12-14",
+  "nota": "Colección agua:zonas_vulnerables_2026 del GeoServidor del MITECO. 580 objetos.",
+  "features": 580
  }
 }

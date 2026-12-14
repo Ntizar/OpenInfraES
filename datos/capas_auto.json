@@ -4284,5 +4284,64 @@
   },
   "zoomMin": 7,
   "on": false
+ },
+ {
+  "id": "miteco-aemet-estaciones-comp",
+  "grupo": "Clima",
+  "label": "Estaciones completas (AEMET)",
+  "tipo": "punto",
+  "color": "#38bdf8",
+  "fichero": "datos/miteco-aemet-estaciones-comp.geojson",
+  "popupTitulo": "tituloFijo",
+  "tituloFijo": "Estaciones completas (AEMET)",
+  "campos": {
+   "amt_ds_provincia": "amt_ds_provincia",
+   "amt_ds_tipo": "amt_ds_tipo",
+   "amt_ds_indicativo": "amt_ds_indicativo",
+   "amt_ds_nom_estacion": "amt_ds_nom_estacion",
+   "amt_nm_altitud": "amt_nm_altitud",
+   "amt_nm_coordenada_x": "amt_nm_coordenada_x",
+   "amt_nm_coordenada_y": "amt_nm_coordenada_y",
+   "amt_ds_var_observadas": "amt_ds_var_observadas"
+  },
+  "etiquetas": {
+   "amt_ds_provincia": "Amt ds provincia",
+   "amt_ds_tipo": "Amt ds tipo",
+   "amt_ds_indicativo": "Amt ds indicativo",
+   "amt_ds_nom_estacion": "Amt ds nom estacion",
+   "amt_nm_altitud": "Amt nm altitud",
+   "amt_nm_coordenada_x": "Amt nm coordenada x",
+   "amt_nm_coordenada_y": "Amt nm coordenada y",
+   "amt_ds_var_observadas": "Amt ds var observadas"
+  },
+  "zoomMin": 5,
+  "on": false
+ },
+ {
+  "id": "miteco-agua-zonas-vulnerables-2026",
+  "grupo": "Agua",
+  "subgrupo": "Calidad del agua",
+  "label": "Zonas vulnerables a nitratos (junio 2026)",
+  "tipo": "poligono",
+  "color": "#14b8a6",
+  "fichero": "datos/miteco-agua-zonas-vulnerables-2026.geojson",
+  "popupTitulo": "nombre_zv",
+  "tituloFijo": "Zonas vulnerables a nitratos (junio 2026)",
+  "campos": {
+   "nombre_zv": "nombre_zv",
+   "cod_zv": "cod_zv",
+   "ccaa": "ccaa",
+   "f_publica": "f_publica",
+   "areakm2": "areakm2"
+  },
+  "etiquetas": {
+   "nombre_zv": "Nombre zv",
+   "cod_zv": "Cod zv",
+   "ccaa": "Comunidad autónoma",
+   "f_publica": "F publica",
+   "areakm2": "Areakm2"
+  },
+  "zoomMin": 7,
+  "on": false
  }
 ]

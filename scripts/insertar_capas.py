@@ -43,7 +43,13 @@ def main():
     fin = html.index("\n];", ini)
     bloque = html[ini:fin]
     existentes = set(re.findall(r'id:"([a-z0-9\-_]+)"', bloque))
-    nuevas = [c for c in auto if c["id"] not in existentes]
+    # Fuentes conservadas como archivo, pero redundantes con las capas publicadas.
+    retiradas = {
+        "miteco-agua-canales", "miteco-agua-estado-masas-aguasub-2027-global",
+        "miteco-agua-estado-masas-aguasub-2027-qui", "miteco-agua-estado-quim-masas-aguasub-2021",
+        "miteco-agua-estado-quim-masas-aguaspf-2021-a",
+    }
+    nuevas = [c for c in auto if c["id"] not in existentes and c["id"] not in retiradas]
     print("auto: %d; ya en el visor: %d; nuevas: %d" % (len(auto), len(auto) - len(nuevas), len(nuevas)))
     if probar or not nuevas:
         for c in nuevas[:5]:

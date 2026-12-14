@@ -857,6 +857,19 @@ def main():
             "url": r.get("url"), "metodo": r.get("metodo"),
         }
 
+    # Vistas temáticas del mismo perfil municipal, no nuevos municipios.
+    r = leer("perfil_municipal_recibo.json", {})
+    if r:
+        base = {"fuente": "MITECO", "editor": r["fuente"], "licencia": r["licencia"],
+                "actualizado": "2023", "descargado": r["descargado"],
+                "features": r["objetos"], "url": r["endpoint"],
+                "metodo": r["regla"], "nota": "Puntos representativos por municipio; no son ubicaciones de los servicios."}
+        for cid, titulo in etiquetas_del_visor().items():
+            if cid.startswith("perfil-"):
+                fuentes[cid] = dict(base, capa=cid, titulo=titulo)
+                if cid != "perfil-municipal":
+                    fuentes[cid]["alias_de"] = "perfil-municipal"
+
     # Origen del dato para TODAS las capas, en el mismo sitio y con la misma regla: si un dato
     # sale de un PDF, de las capas de un visor ajeno o de un CSV descargado, se dice aquí.
     for k, v in fuentes.items():

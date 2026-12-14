@@ -339,7 +339,7 @@ def main():
         mf = re.search(r'fichero:"([^"]+)"', t[:500])
         if mf:
             cab = t[:900]
-            usa.setdefault(mf.group(1), []).append((cid, "filtro:" in cab, "colorCampo:" in cab))
+            usa.setdefault(mf.group(1), []).append((cid, "filtro:" in cab, "colorCampo:" in cab or "colorPorEscala:true" in cab))
     # dos capas del mismo fichero se aceptan si cada una lo RECORTA (filtro) o lo PINTA por un
     # campo distinto (colorCampo); lo que no vale es la misma capa dos veces con otro nombre
     repetidos = {f: l for f, l in usa.items()

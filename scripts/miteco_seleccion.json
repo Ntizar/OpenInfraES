@@ -2448,5 +2448,30 @@
   "simplificar": 0,
   "zoomMin": 7,
   "zoomDetalle": null
+ },
+ {
+  "id": "miteco-aemet-estaciones-comp",
+  "coleccion": "aemet:estaciones_comp",
+  "grupo": "Clima",
+  "label": "Estaciones completas (AEMET)",
+  "tipo": "punto",
+  "color": "#38bdf8",
+  "n": 111,
+  "geom": "Point",
+  "zoomMin": 5,
+  "simplificar": 0
+ },
+ {
+  "id": "miteco-agua-zonas-vulnerables-2026",
+  "coleccion": "agua:zonas_vulnerables_2026",
+  "grupo": "Agua",
+  "subgrupo": "Calidad del agua",
+  "label": "Zonas vulnerables a nitratos (junio 2026)",
+  "tipo": "poligono",
+  "color": "#14b8a6",
+  "n": 580,
+  "geom": "MultiPolygon",
+  "zoomMin": 7,
+  "simplificar": 0.0002
  }
 ]

@@ -316,7 +316,7 @@ def ficha_de(c, rec):
         "editor": "Ministerio para la Transición Ecológica y el Reto Demográfico",
         "organismo": "MITECO", "licencia": LIC, "licencia_url": LIC_URL,
         "url": rec.get("url"), "metodo": rec.get("metodo"), "origen": "api",
-        "fecha": rec.get("fecha"),
+        "fecha": rec.get("fecha"), "features": rec.get("features"),
         "nota": "Colección %s del GeoServidor del MITECO. %d objetos." % (c["coleccion"], rec.get("features", 0)),
     }
 
