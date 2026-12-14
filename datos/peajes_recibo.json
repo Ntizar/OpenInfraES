@@ -6,14 +6,14 @@
  "licencia": "ODbL 1.0 · comparte igual en bases derivadas",
  "url": "https://overpass-api.de/api/interpreter",
  "crs": "EPSG:4326",
- "fecha_dato": "2026-12-07",
- "descargado": "2026-12-07T04:47:46Z",
- "tramos": 5412,
+ "fecha_dato": "2026-12-14",
+ "descargado": "2026-12-14T04:46:22Z",
+ "tramos": 5411,
  "cabinas": 238,
  "cabinas_sin_nombre": 186,
  "duplicados_descartados": 525,
  "tramos_sin_geometria": 0,
- "longitud_km": 3271.2,
+ "longitud_km": 3270.9,
  "autopistas": [
   {
    "ref": "AP-7",
@@ -94,5 +94,5 @@
  "metodo": "Overpass: way[toll=yes][highway~motorway|trunk] y barrier=toll_booth en el área ISO3166-1=ES; longitud por Haversine sobre la geometría; cabinas a menos de 150 m agrupadas como la misma",
  "aviso": "OSM es colaborativo: una vía sin toll=yes no cuenta, y el peaje de una autopista liberada puede seguir marcado hasta que alguien lo cambie. La longitud es la de los tramos con peaje, no la de toda la autopista.",
  "ttl_horas": 720,
- "texto": "3271.2 km de autopista de peaje en 44 autopistas y 238 cabinas"
+ "texto": "3270.9 km de autopista de peaje en 44 autopistas y 238 cabinas"
 }

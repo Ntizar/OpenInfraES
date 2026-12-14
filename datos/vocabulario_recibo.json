@@ -2,15 +2,15 @@
  "capa": "vocabulario",
  "titulo": "Vocabulario de códigos de las fuentes",
  "fuente": "datos/vocabulario.json (a mano) medido sobre los GeoJSON publicados",
- "generado": "2026-12-13T06:20:56Z",
+ "generado": "2026-12-14T04:43:45Z",
  "campos_declarados": 18,
  "codigos_comunes": 9,
  "sin_diccionario": 7,
- "campos_enumerados": 299,
+ "campos_enumerados": 296,
  "campos_con_diccionario": 61,
- "campos_con_huecos": 241,
- "valores": 265309,
- "cobertura_pct": 52.93,
+ "campos_con_huecos": 238,
+ "valores": 263397,
+ "cobertura_pct": 53.33,
  "huecos": {
   "aforos.sensor": {
    "CAUDALIMETRO": 1,
@@ -67,14 +67,15 @@
    "FUERTEVENTURA": 1
   },
   "dgt_incidencias.subtipo": {
-   "visibilityReduced": 34,
+   "visibilityReduced": 51,
    "driveCarefully": 4,
-   "slipperyRoad": 2,
+   "slipperyRoad": 4,
    "vehicleWithOverwideLoad": 1,
-   "noOvertaking": 1
+   "noOvertaking": 1,
+   "badWeather": 1
   },
   "dgt_incidencias.carril": {
-   "carPoolLane": 1,
+   "carPoolLane": 5,
    "middleLane": 1
   },
   "dgt_incidencias.carretera": {
@@ -268,28 +269,6 @@
   },
   "miteco-agua-estado-cuant-masas-aguasub-2021.estqu_cod": {
    "U": 1
-  },
-  "miteco-agua-estado-eco-masas-aguaspf-2021-a.categoria": {
-   "RW": 422,
-   "LW": 326,
-   "CW": 260,
-   "TW": 186
-  },
-  "miteco-agua-estado-eco-masas-aguaspf-2021-a.estqu_cod": {
-   "U": 161
-  },
-  "miteco-agua-estado-eco-masas-aguaspf-2021-a.dh_nom": {
-   "EBRO": 185,
-   "GUADIANA": 117,
-   "GUADALQUIVIR": 108,
-   "TAJO": 74,
-   "DUERO": 61,
-   "SEGURA": 37,
-   "TENERIFE": 8,
-   "LANZAROTE": 6,
-   "FUERTEVENTURA": 6,
-   "CEUTA": 3,
-   "MELILLA": 3
   },
   "miteco-agua-estado-masas-aguasub-2027-global.nom_demarc": {
    "EBRO": 105,
@@ -1257,5 +1236,5 @@
    "VL": 1
   }
  },
- "texto": "299 campos enumerados · 52.9% de los valores con etiqueta · 241 campos con códigos sin traducir"
+ "texto": "296 campos enumerados · 53.3% de los valores con etiqueta · 238 campos con códigos sin traducir"
 }

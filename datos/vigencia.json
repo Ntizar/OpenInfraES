@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-13T08:23:26Z",
+ "generado": "2026-12-14T04:46:40Z",
  "regla": "En un concepto medido por varias fuentes, la vigente es SIEMPRE la de fecha de dato más reciente. El histórico no se sirve por defecto: solo si se pide por su año, y entonces se dice de qué fuente es. Un dato viejo servido como actual es peor que no tener dato.",
  "conceptos": {
   "poblacion": {
@@ -27,7 +27,7 @@
    "etiqueta": "Paro registrado",
    "vigente": {
     "fuente": "SEPE · paro registrado",
-    "fecha": "2026-10-31",
+    "fecha": "2026-11-30",
     "campos": [
      "paro_total",
      "paro_por_1000_hab",
