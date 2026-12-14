@@ -3,19 +3,19 @@
  "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
  "url": "https://open-meteo.com/",
  "licencia": "CC BY 4.0",
- "descargado": "2026-12-14T13:42:14Z",
- "actualizado": "2026-12-14T14:30",
+ "descargado": "2026-12-14T14:42:14Z",
+ "actualizado": "2026-12-14T15:30",
  "features": 52,
  "barbas": 242,
  "provincias": 52,
- "temperatura_media": 12.0,
+ "temperatura_media": 12.2,
  "mas_caliente": {
-  "provincia": "Las Palmas",
-  "temperatura": 18.9
+  "provincia": "Huelva",
+  "temperatura": 19.4
  },
  "mas_frio": {
   "provincia": "Palencia",
-  "temperatura": 1.4
+  "temperatura": 1.7
  },
  "nota": "Modelo interpolado, no estación oficial. Los avisos oficiales son la capa aemet-zonas.",
  "metodo": "una llamada por lotes a /v1/forecast (current) y rejilla IDW vectorial propia"
