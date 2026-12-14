@@ -97629,7 +97629,7 @@
  "sellado": "2026-12-14T04:46:41+00:00",
  "enriquecido": {
   "por": "scripts/ine_perfil_municipal.py + scripts/sepe_paro.py",
-  "fecha": "2026-12-14T04:43:26Z",
+  "fecha": "2026-12-14T09:45:03Z",
   "campos": [
    "ocupados",
    "pct_agrario",
@@ -97656,7 +97656,6 @@
   "fuentes": [
    "INE 69995 · ocupados por rama (Censo)",
    "INE 39363/39366 · vivienda turística",
-   "SEPE · paro registrado (10/2026)",
    "SEPE · paro registrado (11/2026)"
   ],
   "aviso": "municipios.py regenera la capa SIN estos campos: volver a lanzar ine_perfil_municipal.py y sepe_paro.py después"

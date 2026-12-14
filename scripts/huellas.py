@@ -133,7 +133,7 @@ def universo(raiz, cfg):
     git (o pide `--sin-git`), se mide el disco y se dice.
     """
     dirs = directorios_datos(raiz, cfg)
-    if cfg["universo"] == "git" and os.path.isdir(os.path.join(raiz, ".git")):
+    if cfg["universo"] == "git" and os.path.exists(os.path.join(raiz, ".git")):
         try:
             rels = [os.path.relpath(d, raiz) for d in dirs]
             out = subprocess.run(["git", "-C", raiz, "ls-files", "-z", "--"] + rels,

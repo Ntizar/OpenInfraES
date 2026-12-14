@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-14T09:27:56Z",
+"generado": "2026-12-14T09:55:03Z",
 "regla": "nacional si >= 20 provincias o bbox > 45% de España; ccaa si una sola comunidad; provincia si una sola; el resto, parcial",
 "capas": {
 "l400": {
@@ -2382,11 +2382,11 @@
 "Principado de Asturias",
 "Región de Murcia"
 ],
-"features": 4784,
+"features": 4783,
 "bbox": [
 -17.9231,
 27.7765,
-4.2805,
+4.1593,
 43.6916
 ]
 },
@@ -2473,24 +2473,27 @@
 },
 "trasvases": {
 "ambito": "parcial",
-"etiqueta": "Castilla-La Mancha / Comunidad de Madrid",
+"etiqueta": "Andalucía / Castilla y León / Castilla-La Mancha / Comunidad",
 "provincias": [
-"13",
+"09",
 "16",
+"18",
 "19",
-"28",
-"45"
+"24",
+"28"
 ],
 "ccaa": [
+"Andalucía",
+"Castilla y León",
 "Castilla-La Mancha",
 "Comunidad de Madrid"
 ],
-"features": 3,
+"features": 8,
 "bbox": [
--4.248,
-39.2304,
--2.7369,
-40.3616
+-6.0956,
+36.988,
+-2.7279,
+43.1114
 ]
 },
 "rios": {
@@ -5515,7 +5518,7 @@
 "bbox": [
 -17.8168,
 27.9399,
-4.2521,
+4.2522,
 43.6881
 ]
 },
@@ -5976,8 +5979,10 @@
 "30",
 "33",
 "39",
+"40",
 "41",
 "43",
+"45",
 "46",
 "48",
 "50"
@@ -5996,12 +6001,12 @@
 "Principado de Asturias",
 "Región de Murcia"
 ],
-"features": 429,
+"features": 395,
 "bbox": [
 -8.231,
 36.4087,
-2.9691,
-43.6079
+3.1578,
+43.6863
 ]
 },
 "calidad-aire-vivo": {
@@ -6066,7 +6071,7 @@
 "País Vasco",
 "Principado de Asturias"
 ],
-"features": 532,
+"features": 533,
 "bbox": [
 -17.7826,
 27.7726,
@@ -7197,12 +7202,12 @@
 "Principado de Asturias",
 "Región de Murcia"
 ],
-"features": 10946,
+"features": 10937,
 "bbox": [
--8.6418,
-36.2099,
-2.9884,
-43.5484
+-8.6976,
+36.1129,
+2.9406,
+43.548
 ]
 },
 "vias-verdes": {
@@ -9377,8 +9382,8 @@
 ],
 "features": 242,
 "bbox": [
--18.35,
-27.44,
+-18.36,
+27.45,
 3.86,
 43.73
 ]
