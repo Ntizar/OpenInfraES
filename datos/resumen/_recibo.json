@@ -1,11 +1,11 @@
 {
  "paso": 0.05,
- "generado": "2026-12-15T22:42:43Z",
+ "generado": "2026-12-15T23:42:44Z",
  "capas": {
   "gtfsrt": {
-   "total": 108,
-   "celdas": 77,
-   "bytes": 1186
+   "total": 16,
+   "celdas": 12,
+   "bytes": 233
   },
   "calidad-aire-vivo": {
    "total": 529,
@@ -18,9 +18,9 @@
    "bytes": 1258
   },
   "sismos": {
-   "total": 78,
-   "celdas": 71,
-   "bytes": 1129
+   "total": 80,
+   "celdas": 72,
+   "bytes": 1145
   }
  }
 }
