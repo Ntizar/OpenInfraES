@@ -14,9 +14,14 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, dir
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(f"http://127.0.0.1:{server.server_port}/territorio/")
-        page.wait_for_selector("path", timeout=5000)
+        page.wait_for_function("document.querySelector('#level').value === 'municipios'")
+        assert page.locator("path").count() == 179
+        page.fill("#query", "alcala de henares")
+        page.click("td button")
+        assert "28005" in page.inner_text("#detail")
+        page.select_option("#level", "distritos")
         assert page.locator("path").count() == 21
-        assert page.locator("option").count() == 31
+        assert page.locator("#metric option").count() == 29
         page.select_option("#metric", "28M · PP")
         page.fill("#query", "centro")
         assert "32,56" in page.inner_text("#rows")
