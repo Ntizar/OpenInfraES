@@ -1,0 +1,17 @@
+{
+  "ccaa":"13","nombre":"Comunidad de Madrid","provincias":["28"],"municipios":179,
+  "geometria":"madrid-dgt.geojson","clave":"codigo",
+  "tablas":[
+    ["perfil_municipal.geojson","cod_ine",["poblacion_2023","densidad_hab_km2","variacion_pob_14_23","edad_media","porc_mayores_65","porc_extranjeros","cobertura_100mbps","farmacias","colegios_primaria","km_hospital"]],
+    ["madrid-dgt.geojson","codigo",["siniestros_con_victimas","hospitalizados","fallecidos","peatones_heridos_graves","bicicletas_heridos_graves","motocicletas_heridos_graves"]],
+    ["madrid-afiliacion.geojson","codigo",["afiliados"]],
+    ["madrid-vivienda.geojson","codigo",["compraventas","nueva","usada"]],
+    ["madrid-educacion.geojson","codigo",["centros"]],
+    ["madrid-dea.geojson","codigo",["desfibriladores"]]
+  ],
+  "puntos":[
+    ["nap_paradas_metro-madrid.geojson","est_4_","metro"],
+    ["nap_paradas_metro-madrid.geojson","acc_4_","accesos_metro"],
+    ["nap_paradas_cercanias-renfe.geojson","","cercanias"]
+  ]
+}
