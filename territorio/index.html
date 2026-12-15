@@ -16,7 +16,7 @@
 <p id="note">Cargando datos…</p>
 <main><section><svg id="map" role="img" aria-label="Mapa del indicador seleccionado"></svg><div id="legend"></div><div id="detail" aria-live="polite"></div></section>
 <section><input type="search" id="query" placeholder="Buscar zona…" aria-label="Buscar zona"><div id="list"><table><thead><tr><th>Zona</th><th id="unit"></th></tr></thead><tbody id="rows"></tbody></table></div></section></main>
-<p><a href="provincias.json">Provincias</a> · <a href="13-28m.json">28M municipal</a> · <a href="13-corte.json">Datos regionales</a> · <a href="HERMES.md">Método</a><br>El mapa mantiene la escala de toda la provincia al buscar. El CSV incluye todas las zonas del ámbito seleccionado. Los resultados electorales corresponden al escrutinio difundido por RTVE con datos de Interior. La candidatura más votada en un distrito no determina la alcaldía.</p>
+<p><a href="provincias.json">Provincias</a> · <a href="13-28m.json">28M · Madrid</a> · <a href="13-corte.json">Corte de Madrid</a> · <a href="HERMES.md">Guía de desarrollo</a><br>El mapa mantiene la escala de toda la provincia al buscar. El CSV incluye todas las zonas del ámbito seleccionado. Los resultados electorales corresponden al escrutinio difundido por RTVE con datos de Interior. La candidatura más votada en un distrito no determina la alcaldía.</p>
 <a href="28m.json">Recuentos electorales</a> · <a href="../datos/madrid-distritos.geojson">Distritos</a> · <a href="../datos/madrid-barrios.geojson">Barrios</a>
 <script src="espana.js"></script>
 <script src="municipios.js"></script>
@@ -33,10 +33,16 @@ const road={
  'Variación 2023–25':['%',p=>pct(p.siniestros-p.siniestros_2023,p.siniestros_2023),roadNote,'Seguridad vial'],
  'Con peatón 2025':['%',p=>pct(p.con_peaton,p.siniestros),roadNote,'Seguridad vial'],
  'Con bicicleta 2025':['%',p=>pct(p.con_bicicleta,p.siniestros),roadNote,'Seguridad vial']}
+let nivelActivo="municipios",cargando=false
 let election,areas={},items,metrics,catalogo,actual,regional,cache=new Map(),seq=0,madridCapital=false
 
+function bloquear(valor){
+ cargando=valor
+ for(const id of ['provincia','level','metric','query','csv'])$(id).disabled=valor
+}
 function configure(){
  const level=$('level').value
+ nivelActivo=level
  metrics=level==='municipios'?regional:level==='barrios'?road:{...election,...road}
  const old=$('metric').value, sel=$('metric')
  sel.replaceChildren()
@@ -88,7 +94,7 @@ function select(o){
  for(const a of items){a.path.classList.toggle('active',a===o);a.tr?.classList.toggle('active',a===o)}
  const d=$('detail'),p=o.p
  d.textContent=p.nombre+' · '+fmt(o.v)+' '+metrics[$('metric').value][0]
- const level=$('level').value
+ const level=nivelActivo
  if(level==='municipios')return detalleMunicipal(d,p)
  if(election[$('metric').value]){
   const a=document.createElement('a')
@@ -107,11 +113,11 @@ function list(){
  }
 }
 $('csv').onclick=()=>{
- if(!items)return
+ if(!items||cargando)return
  const rows=[['codigo','zona',...Object.keys(metrics)],...items.map(({p})=>[p.codigo,p.nombre,...Object.values(metrics).map(([,get])=>get(p,p.e))])]
  const a=document.createElement('a')
  a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}))
- a.download='openinfraes-'+$('provincia').value+'-'+$('level').value+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+ a.download='openinfraes-'+actual.meta.codigo+'-'+nivelActivo+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
 async function json(url){
  const r=await fetch(url);if(!r.ok)throw Error(url);return r.json()
@@ -120,6 +126,7 @@ async function datosProvincia(meta){
  if(cache.has(meta.codigo))return cache.get(meta.codigo)
  const [geo,tabla,results]=await Promise.all([json(meta.geometria),json(meta.fichero),meta.codigo==='28'?json('13-28m.json'):null])
  const data={meta,geo,metrics:municipales({clave:'cod_ine',municipios:meta.municipios},geo,tabla,results)}
+ if(cache.size>=4)cache.delete(cache.keys().next().value)
  cache.set(meta.codigo,data)
  return data
 }
@@ -147,7 +154,7 @@ async function cargarProvincia(code){
  const token=++seq
  const meta=catalogo.provincias.find(p=>p.codigo===code)
  $('note').textContent='Cargando '+meta.nombre+'…'
- $('provincia').disabled=true
+ bloquear(true)
  try{
   const data=await datosProvincia(meta)
   if(token!==seq)return
@@ -162,13 +169,15 @@ async function cargarProvincia(code){
    $('note').textContent='No se pudo cargar '+meta.nombre+'. Se mantiene la vista anterior.'
   }
   console.error(e)
- }finally{if(token===seq)$('provincia').disabled=false}
+ }finally{if(token===seq)bloquear(false)}
 }
 async function cambiarNivel(){
  const level=$('level').value
  if(level!=='municipios'){
+  bloquear(true)
   try{await cargarMadridCapital()}
-  catch(e){$('note').textContent='No se pudo cargar Madrid capital.';console.error(e);return}
+  catch(e){$('level').value=nivelActivo;$('note').textContent='No se pudo cargar Madrid capital. Se mantiene la vista anterior.';console.error(e);return}
+  finally{bloquear(false)}
  }
  configure()
 }
