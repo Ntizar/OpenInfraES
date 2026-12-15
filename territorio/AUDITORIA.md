@@ -13,7 +13,13 @@ python -m py_compile servidor_nan.py
 
 Resultado del corte revisado, 52 provincias, 8.128 municipios, 315.308 evaluaciones de indicadores. Madrid ofrece 74 y las otras 51 provincias ofrecen 38. Se cruzaron claves INE y tipos de geometría con las tablas, sumas provinciales de población y valores numéricos o nulos. Se probó el rechazo de claves duplicadas. Las coordenadas y la veracidad estadística de cada observación quedan fuera de esta comprobación.
 
-Se probaron las dos redirecciones de Nan con un manejador simulado, incluida una URL con parámetros. La ruta canónica es /territorio/index.html. El nuevo botón Provincias la abre desde el mapa. El visor bloquea la exportación durante las cargas y usa la provincia ya cargada para el nombre de archivo. La caché conserva cuatro provincias.
+Se probaron las dos redirecciones de Nan con un manejador simulado, incluida una URL con parámetros. La ruta canónica es /territorio/index.html. El bloque «Indicadores territoriales» del visor principal reúne el acceso desde el panel y la descarga CSV. El visor bloquea la exportación durante las cargas y usa la provincia ya cargada para el nombre de archivo. La caché conserva cuatro provincias.
+
+## Revisión de Hermes · 15-dic-2026
+
+- Verificado en producción y en local (1280 px y 390 px): 52 provincias; Madrid 179 municipios / 21 distritos / 131 barrios; Cantabria 102; Badajoz 165; selección de fila, CSV, enlace permanente `#c=terr-...` y recuperación tras fallo de red. La página autónoma conserva 74/38/29/6 indicadores y no desborda a 390 px.
+- Corregido en `index.html`: la regla móvil `#hud #capas input` encogía `#filtro-atlas` a 19 px; ahora solo afecta a `input[type=checkbox]`. La ficha de una capa territorial muestra la fuente real (`extra.note`) y el rótulo «Tramos (unidad)» en vez del genérico de agua.
+- `prueba.py` no se pudo ejecutar en la VM por Playwright/libatomic; las pruebas equivalentes se hicieron con Chromium/CDP.
 
 ## Tareas abiertas para Hermes por prioridad
 

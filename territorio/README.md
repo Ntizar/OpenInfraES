@@ -1,6 +1,6 @@
 # OpenInfraES · relevo del piloto territorial
 
-Rama inicial `codex/territorio-v1`. Revisa la PR y el estado de main antes de continuar. Todo el piloto está en este directorio. Se puede retirar revirtiendo la PR. No modifica registro de capas, MCP, infraestructura ni refrescos.
+Rama inicial `codex/territorio-v1`. Revisa la PR y el estado de main antes de continuar. El piloto está integrado en el visor principal como bloque «Indicadores territoriales» (`territorio/visor.js`); la página autónoma sigue disponible en `/territorio/index.html` y `/territorio/` redirige a ella. No modifica el registro de capas, MCP ni refrescos.
 
 ## Reproducir desde la raíz con Python 3.10+
 
@@ -8,6 +8,8 @@ Rama inicial `codex/territorio-v1`. Revisa la PR y el estado de main antes de co
 python territorio/verificar.py
 python -m unittest discover -s territorio
 node territorio/test_espana.cjs
+node territorio/test_visor.cjs
+node territorio/auditar_provincias.cjs
 python territorio/provincias.py --check
 python -m http.server 8080 --bind 127.0.0.1
 # http://127.0.0.1:8080/territorio/

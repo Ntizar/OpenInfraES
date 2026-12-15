@@ -860,7 +860,7 @@
     #hud #capas .fila {min-height:46px;padding:6px}
     #hud #capas .txt {font-size:14px}
     #hud #capas .inf,#hud #capas .info-grupo {min-width:34px;min-height:34px}
-    #hud #capas input {width:19px;height:19px}
+    #hud #capas input[type=checkbox] {width:19px;height:19px}
     #hud #resultados {max-height:calc(100% - 135px);overflow:auto}
     #hud #resultados div {padding:10px;font-size:14px}
     #hud.lugares #volver-mapa {margin-top:auto}
@@ -1723,6 +1723,7 @@ function analizarCapa(id) {
 function bloqueResumen(id) {
   const a = analizarCapa(id);
   if (!a) return "";
+  const capa = CAPAS.find(x => x.id === id);
   INFO_CAPA = id;
   let h = "";
   // categoricos: top 5 por campo, maximo 2 campos para no hacer un muro
@@ -1732,7 +1733,7 @@ function bloqueResumen(id) {
     const pares = Object.entries(mapa).sort((x, y) => y[1] - x[1]);
     if (pares.length < 2 || pares.length > 80) continue;
     nCat++;
-    h += `<div class="sub" style="margin-top:12px">${RESUMEN_CAT[k]}</div>`;
+    h += `<div class="sub" style="margin-top:12px">${esc((capa && capa.id.startsWith("terr-") && capa.etiquetas?.[k]) || RESUMEN_CAT[k])}</div>`;
     const max = pares[0][1];
     h += '<div class="dist">' + pares.slice(0, 6).map(([v, n]) =>
       `<div class="dl"><span class="dn">${esc(v)}</span>` +
@@ -6895,8 +6896,8 @@ function registrarIndicador(a,nivel,k,extra){
   const label=meta.nombre+" · "+(extra?"":nivel+" · ")+meta.unidad;
   const c={id,grupo:"Territorio",nota:extra?.note,label,tipo:"poligono",color:"#14b8a6",colorCampo:"tramo",colores,
     fichero:extra?.file||"datos/madrid-"+basesAtlas[nivel]+".geojson",peso:1,opacidad:.7,popupTitulo:"nombre",
-    campos:["valor","codigo","referencia"],etiquetas:{valor:meta.unidad,codigo:"Código",referencia:"Referencia"},
-    fuenteAtlas:{fuente:(extra?"Indicador territorial · ":"Atlas de Madrid · ")+meta.nombre,url,features:Object.keys(rows).length},
+    campos:["valor","codigo","referencia"],etiquetas:{valor:meta.unidad,codigo:"Código",referencia:"Referencia",tramo:"Tramos ("+meta.unidad+")"},
+    fuenteAtlas:{fuente:extra?(extra.note||meta.fuente||"Indicador territorial"):("Atlas de Madrid · "+meta.nombre),url,features:Object.keys(rows).length},
     proyectar(f){
       const codigo=extra&&nivel==="municipio"?String(f.properties.cod_ine).padStart(5,"0"):f.properties.codigo,r=rows[codigo],v=r?.[k];
       const tramo=Number.isFinite(v)?tramos[cortes.findIndex(t=>v<=t)]:"Sin dato";
