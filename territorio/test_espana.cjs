@@ -1,0 +1,20 @@
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const path = require('node:path')
+const vm = require('node:vm')
+const lib = {}
+vm.runInNewContext(fs.readFileSync(path.join(__dirname,'espana.js'),'utf8'),lib)
+const data = file => JSON.parse(fs.readFileSync(path.join(__dirname,'../datos',file),'utf8'))
+const {features} = data('perfil_municipal.geojson')
+const codes = data('gis-codigos.json')
+const groups = lib.agrupar(features,codes)
+assert.equal(groups.size,19)
+assert.equal(features.length,8128)
+assert.equal(groups.get('13').features.length,179)
+const keys = new Set(features.map(f=>f.properties.cod_ine))
+assert.deepEqual(Object.keys(codes).filter(k=>!keys.has(k)).sort(),['46066','46152','50156'])
+assert.throws(()=>lib.agrupar([features[0],features[0]],codes))
+for(const [,get] of Object.values(lib.indicadoresBase())){
+ for(const f of features)assert(Number.isFinite(get(f.properties)))
+}
+console.log('19 ámbitos, 8128 fichas, 13 indicadores')
