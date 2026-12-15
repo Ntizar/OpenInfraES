@@ -948,6 +948,7 @@
 
     <button id="btn-volver" title="Volver a la vista anterior del mapa"><b>⟲</b>Volver</button>
     <button id="btn-fuentes" title="Fuentes y fecha de los datos"><b>ⓘ</b>Fuentes</button>
+    <button id="btn-territorio" onclick="location.href='territorio/index.html'" title="Comparar municipios por provincia"><b>▥</b>Provincias</button>
     <button id="btn-madrid" onclick="abrirMadrid()" title="Atlas de la Comunidad de Madrid y la capital"><b>◎</b>Madrid</button>
     <button id="btn-catalogo" title="Catálogo: todas las capas, sus campos y su fuente, sin cargar el mapa"><b>▦</b>Catálogo</button>
     <button id="btn-enlace" title="Copiar enlace a esta vista"><b>⧉</b>Enlace</button>
@@ -2037,8 +2038,8 @@ const CAPAS = [
                afiliados_por_mil:"Afiliados (por mil hab.)", porc_mayores_65:"Mayores de 65 (%)",
                porc_extranjeros:"Población extranjera (%)", porc_estudios_superiores:"Estudios superiores (%)",
                cobertura_100mbps:"Cobertura 100 Mbps (%)", hospital_cercano:"Hospital más cercano",
-               km_hospital:"Distancia al hospital (km)", aeropuerto_cercano:"Aeropuerto más cercano",
-               km_aeropuerto:"Distancia al aeropuerto (km)",
+               km_hospital:"Distancia al hospital (km)", aeropuerto_cercano:"Vía de referencia (MITECO)",
+               km_aeropuerto:"Distancia de referencia viaria (km)",
                explotaciones_agricolas:"Explotaciones agrícolas",
                explotaciones_ganaderas:"Explotaciones ganaderas",
                variacion_pob_14_23:"Variación de población 2014-2023 (%)"} },
@@ -2122,10 +2123,10 @@ const CAPAS = [
     escala:{ campo:"km_hospital", min:0, max:100, unidad:"km" }, colorPorEscala:true,
     popupTitulo:"municipio", campos:["km_hospital","cod_ine","provincia","ccaa"], etiquetas:{km_hospital:"Distancia al hospital más cercano (km)"},
     nota:"Indicador del perfil municipal de 2023; punto representativo del municipio, no ubicación del servicio. Gris: sin dato." },
-  { id:"perfil-km-aeropuerto", grupo:"Demografía", subgrupo:"Perfil municipal · Servicios", label:"Distancia al aeropuerto más cercano (MITECO 2023)", tipo:"punto", on:false,
+  { id:"perfil-km-aeropuerto", grupo:"Demografía", subgrupo:"Perfil municipal · Servicios", label:"Distancia de referencia viaria (MITECO 2023)", tipo:"punto", on:false,
     fichero:"datos/perfil_municipal.geojson", color:"#64748b", radio:3, opacidad:.85, zoomMin:5, zoomMax:18,
     escala:{ campo:"km_aeropuerto", min:0, max:150, unidad:"km" }, colorPorEscala:true,
-    popupTitulo:"municipio", campos:["km_aeropuerto","cod_ine","provincia","ccaa"], etiquetas:{km_aeropuerto:"Distancia al aeropuerto más cercano (km)"},
+    popupTitulo:"municipio", campos:["km_aeropuerto","cod_ine","provincia","ccaa"], etiquetas:{km_aeropuerto:"Distancia de referencia viaria (km)"},
     nota:"Indicador del perfil municipal de 2023; punto representativo del municipio, no ubicación del servicio. Gris: sin dato." },
   { id:"vivienda-turistica", grupo:"Vivienda", label:"Viviendas turísticas por municipio (INE)", tipo:"punto", on:false,
     color:"#f97316", fichero:"datos/vivienda_turistica.geojson", radio:2.6, opacidad:.85, zoomMin:6,
