@@ -7,14 +7,19 @@ Rama inicial `codex/territorio-v1`. Revisa la PR y el estado de main antes de co
 ```sh
 python territorio/verificar.py
 python -m unittest discover -s territorio
+node territorio/test_espana.cjs
+python territorio/provincias.py --check
 python -m http.server 8080 --bind 127.0.0.1
 # http://127.0.0.1:8080/territorio/
 ```
+
+La página tiene un selector de las 52 provincias agrupadas por comunidad autónoma. Al elegir una provincia se cargan su mapa municipal y sus indicadores; Madrid conserva además los ámbitos de distritos (21) y barrios (131), las elecciones 28M y la seguridad vial de la DGT. Los indicadores se agrupan por temática en el selector: Demografía, Territorio, Economía y empleo, Vivienda y turismo, Transporte, Sanidad y servicios, Educación, Seguridad vial y Elecciones 28M.
 
 Para la prueba visual automatizada instala Playwright y su Chromium y ejecuta `python territorio/prueba.py`. Pendiente de ejecución por falta de binario. Comprueba también a mano contraste, selección, filtros y descargas en móvil. El servidor de producción podría requerir declarar explícitamente la ruta. Verifica desde staging que sirve JSON y GeoJSON en lugar del HTML de inicio.
 
 ## Qué contienen los datos
 
+- `provincias.json` y `provincias/*.json` recogen el catálogo provincial y un corte ligero por provincia (filas por código INE, campos ordenados). Los genera `python territorio/provincias.py` desde `datos/municipios`, `datos/perfil_municipal.geojson`, `datos/gis-provincia.geojson` y `13-corte.json` para Madrid. Son 52 provincias y 8.128 municipios. Cada fila reúne población 2025, perfil MITECO 2023, paro, ocupación, vivienda turística y, en Madrid, DGT, afiliación, vivienda, educación, DEA y NAP. `provincias.json` incluye la caja (bbox) de cada provincia sin islotes lejanos para encuadrar el mapa. Reproducible con `--check`.
 - 28m.json recoge los recuentos difundidos por [RTVE con datos de Interior](https://resultados-elecciones.rtve.es/municipales/2023/comunidad-de-madrid/madrid/madrid/) para el Ayuntamiento de Madrid el 28/05/2023. Cada distrito guarda su URL. Captura puntual del escrutinio al 100 %. No se etiqueta como definitivo. Clave de distrito local de dos caracteres dentro de Madrid 28079. Censo calculado con emitidos y abstenciones. Válidos incluyen blancos. El redondeo puede diferir en una centésima. Comprobados los totales de las seis primeras candidaturas y los cuatro recuentos generales. No proyectar resultados sobre barrios.
 - Siniestros de Policía Municipal en los dos GeoJSON existentes. La variación es porcentual. Los casos con bicicleta y peatón pueden solaparse. No miden riesgo por viaje. Revisar el año de referencia antes de cada refresco porque siniestros carece de sufijo. Ver docs/ATLAS-MADRID.md.
 - `python territorio/oferta.py operador.zip 2026-12-15 > pasos.csv` procesa un GTFS estándar en la raíz del ZIP. Cuenta filas de paso con subida regular por día de servicio, incluso tras medianoche. Solo aparecen paradas con pasos. No mide viajeros, plazas ni servicio observado. Rechaza frecuencias pendientes de expandir. Validado con ejemplos sintéticos, falta un ZIP real. No unir stop_id de operadores distintos.
