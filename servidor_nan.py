@@ -545,6 +545,12 @@ class Handler(BaseHTTPRequestHandler):
 
         if ruta == "/":
             ruta = "/index.html"
+        if ruta in ("/territorio", "/territorio/"):
+            self.send_response(302)
+            self.send_header("Location", "/territorio/index.html")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
         # Un solo mapa: el viejo visor de transporte redirige al principal con sus capas puestas.
         if ruta == "/transporte.html":
             self.send_response(302)
