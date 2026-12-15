@@ -36,6 +36,8 @@ async function test(){
   assert(env.controles.has(m.id))
   const c=env.CAPAS.find(c=>c.id===m.id)
   assert.equal(c.fichero,a.file)
+  assert(c.etiquetas.tramo.startsWith('Tramos ('))
+  assert.equal(c.fuenteAtlas.fuente,m.note)
   for(const f of geo.features){
    const p=c.proyectar(f).properties
    assert(a.rows[p.codigo],p.codigo)

@@ -1,6 +1,6 @@
 # Relevo regional · PR 10 · 15 de diciembre de 2026
 
-Continúa desde la punta de codex/territorio-v1 si la PR sigue abierta. Si ya está fusionada, parte de main actualizado. Lee esta guía antes del README inicial de territorio. Revisa cambios concurrentes y conserva el historial. No uses push forzado. El piloto vive en /territorio/ y no está integrado en producción ni MCP.
+Continúa desde la punta de codex/territorio-v1 si la PR sigue abierta. Si ya está fusionada, parte de main actualizado. Lee esta guía antes del README inicial de territorio. Revisa cambios concurrentes y conserva el historial. No uses push forzado. El piloto está integrado en el visor principal como bloque `Indicadores territoriales` (`territorio/visor.js`); la página autónoma sigue en `/territorio/index.html`, y `servidor_nan.py` redirige `/territorio` y `/territorio/` a ella. No está en MCP.
 
 ## Registro de entregas
 
@@ -11,14 +11,22 @@ Continúa desde la punta de codex/territorio-v1 si la PR sigue abierta. Si ya es
 - 21c2bde y 7eb2155. Perfil nacional de 13 indicadores por puntos bajo demanda. Hay 8.128 fichas del repositorio en 19 ámbitos. Los códigos 46066, 46152 y 50156 no tienen ficha. Ver docs/GIS.md.
 - 6bad38a, 5944d7e y 0d4918a. Generador de manifiestos, controles nacionales y prueba de navegador.
 - df46857d. Selector de las 52 provincias con catálogo `provincias.json` y 52 cortes ligeros (8.128 municipios) generados por `provincias.py`. Indicadores agrupados por temática; Madrid conserva distritos, barrios, 28M y DGT. Carga bajo demanda con caché y control de respuestas tardías.
+- 277faba9, 9c2522fa, a535cd2b, 59ea2dc3, f508be5c (PR #11). Revisión provincial: códigos de municipio únicos, coherencia de tablas, aeropuerto renombrado a vía más cercana, CSV y carga bloqueados durante la espera, restauración de nivel/provincia al fallar.
+- 78b656a4, 40235f00, 4398e348 (PR #12). Visor único: retira los botones superiores Provincias y Madrid; `indicadores territoriales` vive en el panel de capas y registra sus indicadores en `CAPAS` mediante `registrarIndicador`. Enlace `#c=terr-...` restaura la capa; ficha, búsqueda, CSV, distritos y barrios comparten el visor principal. Se añaden `auditar_provincias.cjs`, `test_visor.cjs` y `AUDITORIA.md` con las tareas abiertas.
+
+## Estado verificado · 15-dic-2026
+
+En producción y en local: 52 provincias, 8.128 municipios, 179/21/131 zonas de Madrid, 38 indicadores provinciales y 205 en Madrid municipio (74 propios + 131 del Atlas). `auditar_provincias.cjs` comprueba 315.308 valores; `test_visor.cjs` recorre 54 ámbitos y 8.280 zonas. La página autónoma mantiene 74/38/29/6 indicadores según ámbito y no desborda a 390 px. `prueba.py` sigue siendo la prueba Playwright opcional (en la VM falta `libatomic`).
 
 ## Pruebas desde la raíz
 
 ```sh
 python territorio/verificar.py
 python -m unittest discover -s territorio
-node territorio/test_espana.cjs
 python territorio/provincias.py --check
+node territorio/test_espana.cjs
+node territorio/test_visor.cjs
+node territorio/auditar_provincias.cjs
 python territorio/compactar.py 13 > /tmp/13-corte.json
 cmp /tmp/13-corte.json territorio/13-corte.json
 python -m http.server 8080 --bind 127.0.0.1
