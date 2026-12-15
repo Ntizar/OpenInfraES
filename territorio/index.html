@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Madrid por zonas · OpenInfraES</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1180px;padding:3vw;background:#09131e;color:#eef6ff;font:16px/1.5 system-ui}a,small{color:#74dfcf}h1{font-size:clamp(30px,5vw,58px);letter-spacing:-.05em;margin:12px 0}select,button,input{max-width:100%;padding:11px;background:#15293c;color:inherit;border:1px solid #416079;border-radius:8px;font:inherit;margin:4px 0}button{cursor:pointer}main{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:22px}section{min-width:0}svg{width:100%;max-height:490px}path{stroke:#09131e;stroke-width:1;cursor:pointer}path:hover,path.active{stroke:#fff;stroke-width:3}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:9px;text-align:right;border-bottom:1px solid #243b50}td:first-child,th:first-child{text-align:left}th{position:sticky;top:0;background:#15293c}tr:hover,tr.active{background:#21445d}td button{background:none;border:none;padding:0;text-align:left}p{color:#b4c7da}#list{max-height:500px;overflow:auto}#legend{display:flex;align-items:center;gap:10px}i{flex:1;height:10px;background:linear-gradient(90deg,#234362,#55f3bf)}@media(max-width:740px){main{grid-template-columns:1fr}svg{max-height:340px}}
+</style>
+<a href="../">OpenInfraES</a>　/　 MADRID　·　 PILOTO
+<h1>Madrid por zonas</h1>
+<select id="level" aria-label="Ámbito"><option value="distritos">21 distritos</option><option value="barrios">131 barrios</option></select>
+<select id="metric" aria-label="Indicador"></select>
+<button id="csv">Descargar CSV</button>
+<p id="note">Cargando datos…</p>
+<main><section><svg id="map" role="img" aria-label="Mapa del indicador seleccionado"></svg><div id="legend"></div><div id="detail" aria-live="polite"></div></section>
+<section><input type="search" id="query" placeholder="Buscar zona…" aria-label="Buscar zona"><div id="list"><table><thead><tr><th>Zona</th><th id="unit"></th></tr></thead><tbody id="rows"></tbody></table></div></section></main>
+<p>El mapa mantiene la escala de todo Madrid al buscar. El CSV incluye todas las zonas del ámbito seleccionado. Los resultados electorales corresponden al escrutinio difundido por RTVE con datos de Interior. La candidatura más votada en un distrito no determina la alcaldía.</p>
+<a href="28m.json">Recuentos electorales</a> · <a href="../datos/madrid-distritos.geojson">Distritos</a> · <a href="../datos/madrid-barrios.geojson">Barrios</a>
+<script>
+const $=id=>document.getElementById(id), fmt=n=>n==null?'Sin dato':n.toLocaleString('es-ES',{maximumFractionDigits:2})
+const pct=(x,y)=>y?100*x/y:null
+const road={
+ 'Siniestros 2025':['Casos',p=>p.siniestros],
+ 'Siniestros 2024':['Casos',p=>p.siniestros_2024],
+ 'Siniestros 2023':['Casos',p=>p.siniestros_2023],
+ 'Variación 2023–25':['%',p=>pct(p.siniestros-p.siniestros_2023,p.siniestros_2023)],
+ 'Con peatón 2025':['%',p=>pct(p.con_peaton,p.siniestros)],
+ 'Con bicicleta 2025':['%',p=>pct(p.con_bicicleta,p.siniestros)]}
+let election,areas,items,metrics
+function configure(){
+ metrics=$('level').value==='barrios'?road:{...election,...road}
+ const old=$('metric').value
+ $('metric').replaceChildren(...Object.keys(metrics).map(k=>new Option(k,k)))
+ if(metrics[old])$('metric').value=old
+ $('query').value=''
+ draw()
+}
+function draw(){
+ const key=$('metric').value,[unit,get]=metrics[key], level=$('level').value
+ $('unit').textContent=unit
+ $('note').textContent=election[key]?'Municipales · 28 de mayo de 2023. Participación sobre el censo. Candidaturas y margen entre primera y segunda sobre votos válidos.':'Policía Municipal de Madrid · Siniestros registrados. Los porcentajes de peatón y bicicleta usan el total de siniestros de la zona. La variación toma 2023 como base. Sin denominador se muestra «Sin dato».'
+ items=areas[level].features.map(({properties:p,geometry:g})=>({p,g,v:get(p,p.e)})).sort((a,b)=>(b.v??-Infinity)-(a.v??-Infinity))
+ const values=items.map(o=>o.v).filter(Number.isFinite), lo=Math.min(...values),hi=Math.max(...values)
+ $('legend').innerHTML=fmt(lo)+' <i></i> '+fmt(hi)+' '+unit
+ let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity
+ const map=$('map')
+ map.replaceChildren()
+ for(const o of items){
+ const path=document.createElementNS(map.namespaceURI,'path')
+ const rings=o.g.type==='Polygon'?o.g.coordinates:o.g.coordinates.flat()
+ path.setAttribute('d',rings.map(r=>'M'+r.map(([lon,lat])=>{
+ const x=(lon+4)*1400,y=(41-lat)*1840
+ x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)
+ return x+','+y}).join('L')+'Z').join(''))
+ path.setAttribute('fill-rule','evenodd')
+ const t=(o.v-lo)/(hi-lo||1)
+ path.setAttribute('fill',o.v==null?'#667':'rgb('+(35+50*t)+','+(67+176*t)+','+(98+93*t)+')')
+ path.onclick=()=>select(o)
+ o.path=path
+ map.append(path)
+ }
+ map.setAttribute('viewBox',[x0-4,y0-4,x1-x0+8,y1-y0+8].join(' '))
+ list();select(items[0])
+}
+function select(o){
+ for(const a of items){a.path.classList.toggle('active',a===o);a.tr?.classList.toggle('active',a===o)}
+ const d=$('detail'),p=o.p
+ d.textContent=p.nombre+' · '+fmt(o.v)+' '+metrics[$('metric').value][0]
+ if(election[$('metric').value]){
+ const a=document.createElement('a')
+ a.href=p.e.url;a.textContent='RTVE · '+fmt(p.e.emitidos)+' votos emitidos'
+ d.append(document.createElement('br'),a)
+ }else d.append(document.createElement('br'),[p.siniestros_2023,p.siniestros_2024,p.siniestros].map(fmt).join(' → ')+' siniestros (2023–25)')
+}
+const clean=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+function list(){
+ $('rows').replaceChildren()
+ for(const o of items.filter(o=>clean(o.p.nombre).includes(clean($('query').value)))){
+ const tr=o.tr=$('rows').insertRow(),b=document.createElement('button')
+ b.textContent=o.p.nombre;b.onclick=()=>select(o)
+ tr.insertCell().append(b);tr.insertCell().textContent=fmt(o.v)
+ tr.classList.toggle('active',o.path.classList.contains('active'))
+ }
+}
+$('csv').onclick=()=>{
+ if(!items)return
+ const rows=[['codigo','zona',...Object.keys(metrics)],...items.map(({p})=>[p.codigo,p.nombre,...Object.values(metrics).map(([,get])=>get(p,p.e))])]
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}))
+ a.download='madrid-'+$('level').value+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+Promise.all(['28m.json','../datos/madrid-distritos.geojson','../datos/madrid-barrios.geojson'].map(async url=>{
+ const r=await fetch(url);if(!r.ok)throw Error(url);return r.json()
+})).then(([votes,distritos,barrios])=>{
+ areas={distritos,barrios}
+ for(const f of distritos.features)f.properties.e=votes[f.properties.codigo]
+ election={'28M · Participación':['%',(_,e)=>pct(e.emitidos,e.emitidos+e.abstenciones)],
+ '28M · Margen de victoria':['pp',(_,e)=>{const [a,b]=Object.values(e.votos).sort((a,b)=>b-a);return pct(a-b,e.emitidos-e.nulos)}]}
+ for(const k of Object.keys(votes['01'].votos))election['28M · '+k]=['%',(_,e)=>pct(e.votos[k],e.emitidos-e.nulos)]
+ $('level').onchange=configure;$('metric').onchange=draw;$('query').oninput=list
+ configure()
+}).catch(e=>{$('note').textContent='Error al cargar los datos. Abre el piloto desde un servidor HTTP.';console.error(e)})
+</script></html>
