@@ -908,7 +908,15 @@
   #capas .cerrado #selector-atlas {display:none}
   #capas .cerrado > .chip { display:none }
 </style>
-</head>
+<style>
+#territorial{border-bottom:1px solid var(--borde,#64748b);padding:6px 0}
+#territorial summary{cursor:pointer;color:var(--cian);font-weight:600;padding:7px}
+#territorial .cuenta{float:right}#territorial #selector-atlas{padding:5px 8px}
+#territorial #nota-atlas{font-size:12px;line-height:1.45;padding:5px;border:none;min-height:0}
+#territorial #zonas-atlas{max-height:18vh;overflow:auto;overscroll-behavior:contain}
+#zonas-atlas button{display:block;width:100%;text-align:left;color:var(--tinta);font:inherit;background:transparent;border:none;padding:6px;cursor:pointer}
+#zonas-atlas button:hover{color:var(--cian)}
+</style></head>
 <body>
 <div id="mapa"></div>
 
@@ -948,8 +956,6 @@
 
     <button id="btn-volver" title="Volver a la vista anterior del mapa"><b>⟲</b>Volver</button>
     <button id="btn-fuentes" title="Fuentes y fecha de los datos"><b>ⓘ</b>Fuentes</button>
-    <button id="btn-territorio" onclick="location.href='territorio/index.html'" title="Comparar municipios por provincia"><b>▥</b>Provincias</button>
-    <button id="btn-madrid" onclick="abrirMadrid()" title="Atlas de la Comunidad de Madrid y la capital"><b>◎</b>Madrid</button>
     <button id="btn-catalogo" title="Catálogo: todas las capas, sus campos y su fuente, sin cargar el mapa"><b>▦</b>Catálogo</button>
     <button id="btn-enlace" title="Copiar enlace a esta vista"><b>⧉</b>Enlace</button>
     <button id="btn-salud" title="Diagnóstico: capas vacías, fuentes sin declarar y errores"><b>⚕</b>Salud</button>
@@ -1082,6 +1088,9 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="seguridad.js?v=2026-11-29a"></script>
+<script src="territorio/espana.js?v=unico1"></script>
+<script src="territorio/municipios.js?v=unico1"></script>
+<script src="territorio/visor.js?v=unico1"></script>
 <script>
 /* ---------------------------------------------------------------------------------------------
    VISOR DE OPENINFRAES · un solo fichero, sin build, sin framework.
@@ -2946,18 +2955,9 @@ Object.entries(grupos).sort(([a],[b]) => a.localeCompare(b, "es")).forEach(([nom
   if (nombre === "Madrid") {
     const comparar = document.createElement("button");
     comparar.className = "chip";
-    comparar.textContent = "Comparar indicadores y exportar CSV ↗";
-    comparar.onclick = () => {
-      history.replaceState(null, "", estadoUrl());
-      location.href = "madrid.html?t=" + document.documentElement.dataset.tema;
-    };
+    comparar.textContent = "Indicadores territoriales y CSV";
+    comparar.onclick = () => territorio.madrid();
     d.querySelector(".grupo-t").after(comparar);
-    comparar.insertAdjacentHTML("beforebegin",`<section id="selector-atlas">
-      <select id="nivel-atlas" aria-label="Escala territorial"><option value="municipio">Comunidad · 179 municipios</option><option value="distrito">Capital · 21 distritos</option><option value="barrio">Capital · 131 barrios</option></select>
-      <input id="filtro-atlas" aria-label="Buscar indicador de Madrid" placeholder="Agua, electricidad, peatones…">
-      <select id="variable-atlas" aria-label="Indicador de Madrid"></select>
-      <button class="chip" disabled id="anadir-atlas">Cargando indicadores…</button></section>`);
-    d.querySelector(".carpeta").addEventListener("click",prepararAtlas);
   }
   const carpeta = d.querySelector(".carpeta");
   carpeta.setAttribute("aria-expanded", String(!d.classList.contains("cerrado")));
@@ -3128,7 +3128,7 @@ function aplicaAmbito() {
       if (A_LA_VISTA.get(id) !== ver) { A_LA_VISTA.set(id, ver); pon.push([f, ver]); }
     }
     const verGrupo = dentro > 0;
-    if(t && verGrupo && g.nodo.dataset.grupo==="Madrid") prepararAtlas();
+
     if (g.oculto !== !verGrupo) { g.oculto = !verGrupo; pon.push([g.nodo, verGrupo]); }
     if (t && !buscando) g.cerrado = g.nodo.classList.contains("cerrado");
     if (t || buscando) g.nodo.classList.toggle("cerrado", t ? !verGrupo : g.cerrado);
@@ -6874,8 +6874,8 @@ function atlasMadrid(){
     .catch(e=>{promesaAtlas=null;throw e});
 }
 const basesAtlas={municipio:"dgt",distrito:"distritos",barrio:"barrios"};
-function registrarIndicador(a,nivel,k){
-  const id="atlas-"+nivel+"-"+k;
+function registrarIndicador(a,nivel,k,extra){
+  const id=extra?.id||"atlas-"+nivel+"-"+k;
   if(capas[id]) return id;
   const meta=a.meta[k];
   if(!Object.hasOwn(basesAtlas,nivel)||!meta?.escalas?.includes(nivel)) return;
@@ -6888,70 +6888,38 @@ function registrarIndicador(a,nivel,k){
     colores[t]=["#ccfbf1","#5eead4","#14b8a6","#08759b","#3730a3"][i];
     return t;
   });
-  const url=nivel==="municipio" && ["area","densidad"].includes(k)
+  const url=extra?meta.url:nivel==="municipio" && ["area","densidad"].includes(k)
     ?"https://github.com/Ntizar/OpenInfraES/blob/main/datos/municipios/28.geojson"
     :nivel!=="municipio" && (k.startsWith("pob")||meta.nombre.includes("panel 2025")||k==="densidad")
     ?a.paneles[Number(nivel==="barrio")]:meta.url;
-  const label=meta.nombre+" · "+nivel+" · "+meta.unidad;
-  const c={id,grupo:"Madrid",label,tipo:"poligono",color:"#14b8a6",colorCampo:"tramo",colores,
-    fichero:"datos/madrid-"+basesAtlas[nivel]+".geojson",peso:1,opacidad:.7,popupTitulo:"nombre",
+  const label=meta.nombre+" · "+(extra?"":nivel+" · ")+meta.unidad;
+  const c={id,grupo:"Territorio",nota:extra?.note,label,tipo:"poligono",color:"#14b8a6",colorCampo:"tramo",colores,
+    fichero:extra?.file||"datos/madrid-"+basesAtlas[nivel]+".geojson",peso:1,opacidad:.7,popupTitulo:"nombre",
     campos:["valor","codigo","referencia"],etiquetas:{valor:meta.unidad,codigo:"Código",referencia:"Referencia"},
-    fuenteAtlas:{fuente:"Atlas de Madrid · "+meta.nombre,url,features:Object.keys(rows).length},
+    fuenteAtlas:{fuente:(extra?"Indicador territorial · ":"Atlas de Madrid · ")+meta.nombre,url,features:Object.keys(rows).length},
     proyectar(f){
-      const codigo=f.properties.codigo,r=rows[codigo],v=r[k];
+      const codigo=extra&&nivel==="municipio"?String(f.properties.cod_ine).padStart(5,"0"):f.properties.codigo,r=rows[codigo],v=r?.[k];
       const tramo=Number.isFinite(v)?tramos[cortes.findIndex(t=>v<=t)]:"Sin dato";
-      const p={codigo,nombre:r.nombre,valor:v??"Sin dato",tramo};
+      const p={codigo,nombre:r?.nombre||codigo,valor:v??"Sin dato",tramo};
       if(nivel==="municipio") p.cod_ine=codigo;
-      else if(k.startsWith("pob")||meta.nombre.includes("panel")||k==="densidad") p.referencia=r["ref"+(k.startsWith("pob20")?k.slice(3):"2025")];
+      else if(!extra&&(k.startsWith("pob")||meta.nombre.includes("panel")||k==="densidad")) p.referencia=r["ref"+(k.startsWith("pob20")?k.slice(3):"2025")];
       return {...f,properties:p};
     }};
-  CAPAS.push(c);grupos.Madrid.push(c);capas[id]=L.layerGroup();datos[id]=null;conteo[id]=0;elementos[id]=[];
-  const grupo=GRUPOS.find(g=>g.nodo.dataset.grupo==="Madrid");
+  CAPAS.push(c);(grupos.Territorio ||= []).push(c);capas[id]=L.layerGroup();datos[id]=null;conteo[id]=0;elementos[id]=[];
+  
   const fila=document.createElement("label");
   fila.className="fila";fila.dataset.fila=id;
   fila.innerHTML=`<input type="checkbox" data-capa="${esc(id)}"><span class="muestra pol" style="background:#14b8a6"></span><span class="txt">${esc(label)}</span><span class="n" id="n-${esc(id)}"></span><button class="inf" aria-label="Fuente del indicador">i</button>`;
   fila.querySelector("input").onchange=e=>ponerCapa(id,e.target.checked);
   fila.querySelector("button").onclick=e=>{e.preventDefault();abrirInfoCapa(id)};
-  $("#selector-atlas").after(fila);grupo.filas.unshift(fila);
-  TEXTO.set(id,sinTildes("Madrid "+label+" "+k));
+  $("#selector-atlas").after(fila);controles.set(id,fila.querySelector("input"));
+  TEXTO.set(id,sinTildes("Territorio "+label+" "+k));
   return id;
 }
-function prepararAtlas(){
-  const box=$("#selector-atlas");
-  if(box.dataset.listo) return;
-  box.dataset.listo="1";
-  atlasMadrid().then(a=>{
-    const nivel=$("#nivel-atlas"), lista=$("#variable-atlas"), filtro=$("#filtro-atlas"), btn=$("#anadir-atlas");
-    function opciones(){
-      const q=sinTildes(filtro.value).split(/\s+/);
-      const opts=Object.entries(a.meta).filter(([k,m])=>m.escalas.includes(nivel.value)&&q.every(t=>sinTildes(k+" "+m.nombre).includes(t)))
-        .sort((a,b)=>a[1].nombre.localeCompare(b[1].nombre,"es"));
-      lista.replaceChildren(...opts.map(([k,m])=>new Option(m.nombre+" · "+m.unidad,k)));
-      btn.disabled=!opts.length;btn.textContent=opts.length?"Añadir al mapa · "+opts.length+" disponibles":"Sin coincidencias";
-    }
-    nivel.onchange=()=>{filtro.value="";opciones()};filtro.oninput=opciones;opciones();
-    btn.onclick=()=>{
-      const id=registrarIndicador(a,nivel.value,lista.value);
-      qc.value="Madrid";aplicaAmbito();
-      mapa.fitBounds(nivel.value==="municipio"?[[39.88,-4.59],[41.18,-3.04]]:[[40.30,-3.89],[40.65,-3.51]],{animate:false});
-      ponerCapa(id,true);
-      if(matchMedia("(max-width:820px)").matches) plegarHud(false);
-    };
-  }).catch(()=>{delete box.dataset.listo;$("#anadir-atlas").textContent="Reintentar";$("#anadir-atlas").disabled=false;$("#anadir-atlas").onclick=prepararAtlas});
-}
-
-function abrirMadrid() {
+function abrirMadrid(){
   CAJON_HUD.classList.remove("opciones","lugares");
-  prepararAtlas();
-  abrirMesa(false);
-  plegarHud(true);
-  qc.value = "Madrid";
-  mapa.fitBounds([[39.88,-4.59],[41.18,-3.04]], {animate:false, maxZoom:9});
-  aplicaAmbito();
-  const grupo = document.querySelector('#capas [data-grupo="Madrid"]');
-  if (grupo.classList.contains("cerrado")) grupo.querySelector(".carpeta").click();
-
-  grupo.scrollIntoView({block:"start"});
+  plegarHud(true);territorio.madrid();
+  mapa.fitBounds([[39.88,-4.59],[41.18,-3.04]],{animate:false});
 }
 
 function estadoUrl() {
@@ -7001,13 +6969,15 @@ fetch("datos/ine_recibo.json?v=" + VER_DATOS).then(r => r.json())
 fetch("datos/municipios_recibo.json?v=" + VER_DATOS).then(r => r.json())
   .then(d => { window.__cortes = Object.assign(window.__cortes || {}, d.cortes || {}); }).catch(() => {});
 
+const territorio=iniciarTerritorio();
+const vistasTerritorio=(new URLSearchParams(location.hash.slice(1)).get("c")||"").split(",").filter(v=>/^terr-\d\d-(municipio|distrito|barrio)-[a-z0-9]+$/.test(v));
 const vistasAtlas=(new URLSearchParams(location.hash.slice(1)).get("c")||"").split(",").filter(v=>v.startsWith("atlas-"));
-if(vistasAtlas.length) atlasMadrid().then(a=>{
+if(vistasAtlas.length||vistasTerritorio.length) Promise.allSettled([...vistasTerritorio.map(territorio.restaurar),...(vistasAtlas.length?[atlasMadrid().then(a=>{
   for(const id of vistasAtlas){
     const [,nivel,...clave]=id.split("-");
     registrarIndicador(a,nivel,clave.join("-"));
   }
-}).catch(console.warn).finally(aplicarUrl);
+})]:[])]).finally(aplicarUrl);
 else if(location.hash==="#madrid") abrirMadrid();
 else aplicarUrl();
 
@@ -7161,7 +7131,7 @@ function abrirSalud() {
   if (!velo || !cuerpo) return;
   const est = window.OpenInfraES.estados();
   const fuente = (window.OpenInfraES.fuentes() || {}).capas || {};
-  const sinFuente = est.filter(c => !fuente[c.id] && !c.id.startsWith("atlas-"));
+  const sinFuente = est.filter(c => !fuente[c.id] && !c.id.startsWith("atlas-") && !c.id.startsWith("terr-"));
   const vacias = est.filter(c => c.cargada && c.features === 0 && c.tipo !== "xyz");
   const conDatos = est.filter(c => c.cargada && c.features > 0);
 
