@@ -214,6 +214,9 @@ ORIGEN = {
     "aeropuertos": ("comunidad", "OurAirports · base comunitaria, no oficial"),
     "trasvases": ("osm", "Trazado propio sobre OpenStreetMap"),
     "fallas-qafi": ("api", "QAFI v4 · servicio REST del IGME"),
+    # OTLE: no hay API; el dato se saca del visor BDOTLE (ReportViewer) por su URL de export
+    "otle-aeropuertos": ("visor", "Visor BDOTLE del OTLE (MITMA), informe 329"),
+    "otle-puertos": ("visor", "Visor BDOTLE del OTLE (MITMA), informes 333 y 330"),
 }
 
 

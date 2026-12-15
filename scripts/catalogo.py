@@ -191,6 +191,9 @@ TTL = {
     # para decidir, así que caduca a los 35 días y el cron mensual lo renueva.
     "paro-registrado": (3024000, "mensual (SEPE)", "foto"),
     "aeropuertos": (604800, "semanal", "foto"),
+    # OTLE: anual (último año cerrado); el cron semanal prueba si ya está el año nuevo
+    "otle-aeropuertos": (31536000, "anual (OTLE)", "foto"),
+    "otle-puertos": (31536000, "anual (OTLE)", "foto"),
     "alertas-gdacs": (10368000, "acumulativa (ventana de 120 días)", "foto"),
     # OGC API Features del MITECO: inventarios que se actualizan con cada planificación
     "aforos": (7776000, "trimestral", "foto"),

@@ -1,0 +1,34 @@
+{
+ "capa": "otle-puertos",
+ "titulo": "Puertos · tráfico por Autoridad Portuaria (OTLE)",
+ "fuente": "MITMA · OTLE (Observatorio del Transporte y la Logística en España)",
+ "editor": "Ministerio de Transportes y Movilidad Sostenible · OTLE",
+ "licencia": "Reutilización de la información del sector público (Ley 37/2007) con atribución al OTLE",
+ "url": "https://otle.transportes.gob.es/datos-graficos-mapas/datos-recientes-mensualestrimestrales",
+ "informe": "https://apps.fomento.gob.es/BDOTLE/visorBDpop.aspx?i=333",
+ "informe_pasajeros": "https://apps.fomento.gob.es/BDOTLE/visorBDpop.aspx?i=330",
+ "metodo": "Visor BDOTLE: exportación XML del informe SSRS (Reserved.ReportViewerWebControl.axd, OpType=Export) con la cookie de sesión; la tabla es una matriz de años en columnas con subtotales en los datos, que se descartan; el informe publica por AUTORIDAD PORTUARIA (no por puerto): el punto es el puerto cabecera y el dato es la suma de todos los suyos",
+ "fecha_dato": "2026-12-15 (año 2025 mercancías, 2025 pasajeros)",
+ "actualizado": "2026-12-15",
+ "descargado": "2026-12-15T08:32:51Z",
+ "anio_dato": 2025,
+ "anios_mercancias": [
+  "2022",
+  "2023",
+  "2024",
+  "2025"
+ ],
+ "anios_pasajeros": [
+  "2023",
+  "2024",
+  "2025"
+ ],
+ "features": 28,
+ "sin_autoridad_en_mapas": [],
+ "puertos_cubiertos": 43,
+ "aviso": "el dato es de la Autoridad Portuaria: 28 autoridades sobre 43 puertos de interés general con coordenadas; el punto marca su puerto cabecera, declarado uno a uno",
+ "sha256": "bd5fe40559c323c2dbf8a62daf9362c5c007c19dc80e113c9780807e5eb2ac82",
+ "bytes": 14399,
+ "huella_de": "otle_puertos.geojson",
+ "sellado": "2026-12-15T08:39:21+00:00"
+}

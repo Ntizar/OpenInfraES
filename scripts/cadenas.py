@@ -72,6 +72,16 @@ CADENAS = {
                     "Dominio público. Es infraestructura física: no trae tráfico ni pasajeros, eso es MITMA."),
     "alertas-gdacs": ("GDACS — Comisión Europea (JRC)", "Descarga directa del RSS público",
                       "Acumulativa por (tipo, id) con ventana de 120 días; el nivel de alerta va en el dato."),
+    "otle-aeropuertos": ("MITMA — OTLE (Observatorio del Transporte y la Logística en España)",
+                         "Visor BDOTLE: exportación XML del informe 329",
+                         "Pasajeros y tránsitos por aeropuerto y año (2019-2025), clase de tráfico "
+                         "nacional/internacional. Cruzado con aeropuertos.geojson POR CÓDIGO IATA; "
+                         "5 aeropuertos del OTLE sin geometría (helipuertos y campos pequeños)."),
+    "otle-puertos": ("MITMA — OTLE / Puertos del Estado (estadística portuaria)",
+                     "Visor BDOTLE: exportación XML de los informes 333 y 330",
+                     "Mercancías por tipo de servicio (333) y pasajeros y vehículos (330) por "
+                     "AUTORIDAD PORTUARIA, no por puerto: el punto es el puerto cabecera de cada "
+                     "autoridad y el valor es la suma de todos los suyos."),
     # --- MITECO · OGC API Features (datos de alto valor, Reglamento UE 2023/138) ---
     "aforos": ("MITECO — Red Integrada de Estaciones de Aforo (SAIH-ROEA)",
                "OGC API Features del propio ministerio",

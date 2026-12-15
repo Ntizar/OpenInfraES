@@ -67,7 +67,7 @@ La clave es la última fila: **cada campo dice de dónde viene**. Un dato sin pr
 
 ## Qué contiene hoy
 
-**303 capas en el visor** y **330 entradas documentadas** en `datos/fuentes.json`. Lo que se puede
+**305 capas en el visor** y **332 entradas documentadas** en `datos/fuentes.json`. Lo que se puede
 consultar ya:
 
 - **Energía**: red de 400/220 kV, 657 subestaciones, 7 reactores nucleares, ciclos combinados,

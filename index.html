@@ -2452,13 +2452,43 @@ const CAPAS = [
     campos:["nombre","operador","autopista"],
     etiquetas:{nombre:"Cabina", operador:"Concesionaria", autopista:"Autopista"} },
   /* --- aeródromos: infraestructura física (OurAirports, dominio público). No es el tráfico de
-     pasajeros, que es del MITMA (capa terminales-aero): aquí no hay ni un dato de movimiento. --- */
+     pasajeros, que es del MITMA (capa terminales-aero); el tráfico del OTLE va en otle-aeropuertos. --- */
   { id:"aeropuertos", grupo:"Transporte", label:"Aeropuertos comerciales (OurAirports)", tipo:"punto", on:false,
     color:"#38bdf8", fichero:"datos/aeropuertos.geojson", radio:4, zoomMin:0,
     colorCampo:"tipo", colores:{"Aeropuerto internacional":"#f472b6", "Aeropuerto regional":"#fb923c",
       "Aeródromo":"#38bdf8", "Helipuerto":"#a78bfa", "Base de hidroaviones":"#22d3ee",
       "Campo de globos":"#94a3b8"},
     popupTitulo:"nombre" },
+  /* --- OTLE: lo que faltaba es el MOVIMIENTO. La geometría ya estaba (aeropuertos, puertos); el
+     tráfico lo publica el visor BDOTLE del MITMA por aeropuerto (informe 329) y por Autoridad
+     Portuaria (333 y 330). El cruce va por código IATA y por alias de autoridad, no por nombre.
+     Escala logarítmica: Barajas tiene 68 millones y Huesca 280 pasajeros. --- */
+  { id:"otle-aeropuertos", grupo:"Transporte", label:"Pasajeros por aeropuerto (OTLE)", tipo:"punto", on:false,
+    color:"#f472b6", fichero:"datos/otle_aeropuertos.geojson", radio:5, zoomMin:0,
+    radioPorMagnitud:true, colorPorEscala:true,
+    escala:{ campo:"pasajeros", min:200, max:70000000, unidad:"pasajeros", log:true },
+    popupTitulo:"nombre",
+    campos:["nombre","iata","municipio","anio","pasajeros","pasajeros_nacional",
+            "pasajeros_internacional","transitos","pasajeros_anio_anterior","var_anual_pct"],
+    etiquetas:{ iata:"Código IATA", municipio:"Municipio", anio:"Año del dato",
+      pasajeros:"Pasajeros (año del dato)", pasajeros_nacional:"Pasajeros · nacional",
+      pasajeros_internacional:"Pasajeros · internacional", transitos:"Tránsitos",
+      pasajeros_anio_anterior:"Pasajeros el año anterior", var_anual_pct:"Variación anual (%)" } },
+  { id:"otle-puertos", grupo:"Transporte", label:"Tráfico portuario por Autoridad Portuaria (OTLE)", tipo:"punto", on:false,
+    color:"#38bdf8", fichero:"datos/otle_puertos.geojson", radio:5, zoomMin:0,
+    radioPorMagnitud:true, colorPorEscala:true,
+    escala:{ campo:"mercancia_t", min:500000, max:100000000, unidad:"t", log:true },
+    popupTitulo:"nombre",
+    campos:["autoridad","puerto","puertos_en_la_autoridad","provincia","anio","mercancia_t",
+            "mercancia_anio_anterior_t","var_anual_pct","cabotaje_t","exterior_t","transbordo_t",
+            "pesca_avituallamiento_t","pasajeros","pasajeros_anio_anterior","vehiculos","anio_pasajeros"],
+    etiquetas:{ autoridad:"Autoridad portuaria", puerto:"Puerto del punto (cabecera)",
+      puertos_en_la_autoridad:"Puertos de la autoridad", provincia:"Provincia", anio:"Año del dato",
+      mercancia_t:"Mercancías (t)", mercancia_anio_anterior_t:"Mercancías el año anterior (t)",
+      var_anual_pct:"Variación anual (%)", cabotaje_t:"Cabotaje (t)", exterior_t:"Exterior (t)",
+      transbordo_t:"Transbordo (t)", pesca_avituallamiento_t:"Pesca y avituallamiento (t)",
+      pasajeros:"Pasajeros", pasajeros_anio_anterior:"Pasajeros el año anterior",
+      vehiculos:"Vehículos", anio_pasajeros:"Año de pasajeros" } },
   /* --- alertas GDACS: acumulativas (120 días). El color va EN EL DATO: el nivel de alerta manda
      sobre la gravedad, y pintarlas todas iguales mentiría sobre ella. --- */
   { id:"alertas-gdacs", grupo:"Riesgo", label:"Alertas de desastre (120 días)", tipo:"punto", on:false,
@@ -2882,7 +2912,7 @@ for (const c of CAPAS) {
 
 // Version de los datos: se sube al regenerar los geojson. Sin ella el navegador puede seguir
 // sirviendo de cache un fichero viejo y los cambios no aparecen por mucho que recargues.
-const VER_DATOS = "2026-12-14capas";
+const VER_DATOS = "2026-12-15capas";
 
 const grupos = {}, capas = {}, conteo = {}, elementos = {}, datos = {}, INDICE = [];
 let INFO_CAPA = null;   // la capa cuyo resumen está abierto en el panel derecho (no se suelta)

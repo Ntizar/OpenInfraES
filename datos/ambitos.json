@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-15T06:22:04Z",
+"generado": "2026-12-15T08:34:09Z",
 "regla": "nacional si >= 20 provincias o bbox > 45% de España; ccaa si una sola comunidad; provincia si una sola; el resto, parcial",
 "capas": {
 "l400": {
@@ -5968,14 +5968,13 @@
 "12",
 "15",
 "17",
-"19",
 "20",
 "24",
+"25",
 "28",
 "29",
 "30",
 "33",
-"34",
 "39",
 "41",
 "43",
@@ -5998,12 +5997,12 @@
 "Principado de Asturias",
 "Región de Murcia"
 ],
-"features": 463,
+"features": 497,
 "bbox": [
 -8.231,
 36.4087,
 3.1579,
-43.6666
+43.6863
 ]
 },
 "calidad-aire-vivo": {
@@ -6486,6 +6485,124 @@
 27.7825,
 4.2187,
 43.6748
+]
+},
+"otle-aeropuertos": {
+"ambito": "nacional",
+"etiqueta": "España",
+"provincias": [
+"01",
+"02",
+"03",
+"04",
+"06",
+"07",
+"08",
+"09",
+"14",
+"15",
+"17",
+"18",
+"20",
+"22",
+"24",
+"26",
+"28",
+"29",
+"30",
+"31",
+"33",
+"35",
+"36",
+"37",
+"38",
+"39",
+"41",
+"43",
+"46",
+"47",
+"48",
+"50",
+"51",
+"52"
+],
+"ccaa": [
+"Andalucía",
+"Aragón",
+"Canarias",
+"Cantabria",
+"Castilla y León",
+"Castilla-La Mancha",
+"Cataluña",
+"Ceuta",
+"Comunidad Valenciana",
+"Comunidad de Madrid",
+"Extremadura",
+"Galicia",
+"Illes Balears",
+"La Rioja",
+"Melilla",
+"Navarra",
+"País Vasco",
+"Principado de Asturias",
+"Región de Murcia"
+],
+"features": 44,
+"bbox": [
+-17.8871,
+27.8148,
+4.2187,
+43.5636
+]
+},
+"otle-puertos": {
+"ambito": "nacional",
+"etiqueta": "España",
+"provincias": [
+"03",
+"04",
+"07",
+"08",
+"11",
+"12",
+"15",
+"18",
+"20",
+"21",
+"29",
+"30",
+"33",
+"35",
+"36",
+"38",
+"39",
+"41",
+"43",
+"46",
+"48",
+"51",
+"52"
+],
+"ccaa": [
+"Andalucía",
+"Canarias",
+"Cantabria",
+"Cataluña",
+"Ceuta",
+"Comunidad Valenciana",
+"Galicia",
+"Illes Balears",
+"Melilla",
+"País Vasco",
+"Principado de Asturias",
+"Región de Murcia"
+],
+"features": 28,
+"bbox": [
+-16.2303,
+28.134,
+2.6305,
+43.577
 ]
 },
 "alertas-gdacs": {
@@ -9389,7 +9506,7 @@
 "bbox": [
 -18.33,
 27.44,
-3.85,
+3.83,
 43.73
 ]
 },

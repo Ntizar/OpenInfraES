@@ -1,0 +1,37 @@
+{
+ "capa": "otle-aeropuertos",
+ "titulo": "Aeropuertos · pasajeros por aeropuerto (OTLE)",
+ "fuente": "MITMA · OTLE (Observatorio del Transporte y la Logística en España)",
+ "editor": "Ministerio de Transportes y Movilidad Sostenible · OTLE",
+ "licencia": "Reutilización de la información del sector público (Ley 37/2007) con atribución al OTLE",
+ "url": "https://otle.transportes.gob.es/datos-graficos-mapas/datos-recientes-mensualestrimestrales",
+ "informe": "https://apps.fomento.gob.es/BDOTLE/visorBDpop.aspx?i=329",
+ "metodo": "Visor BDOTLE: exportación XML del informe SSRS (Reserved.ReportViewerWebControl.axd, OpType=Export) con la cookie de sesión; la tabla es una matriz de años en columnas con subtotales en los datos, que se descartan; cruce con aeropuertos.geojson POR CÓDIGO IATA (no por nombre)",
+ "fecha_dato": "2026-12-15 (año 2025, último publicado)",
+ "actualizado": "2026-12-15",
+ "descargado": "2026-12-15T08:32:51Z",
+ "anio_dato": 2025,
+ "anios_en_el_informe": [
+  "2019",
+  "2020",
+  "2021",
+  "2022",
+  "2023",
+  "2024",
+  "2025"
+ ],
+ "features": 44,
+ "sin_geometria": [
+  "AEI Algeciras",
+  "MCV Madrid-Cuatro Vientos",
+  "MJV Murcia",
+  "QSA Sabadell",
+  "SBO Son Bonet"
+ ],
+ "pasajeros_sin_geometria": 40061,
+ "aviso": "el informe publica por aeropuerto y año: 44 aeropuertos con IATA en aeropuertos.geojson de los 49 que trae el OTLE; los 5 sin geometría (AEI Algeciras, MCV Madrid-Cuatro Vientos, MJV Murcia, QSA Sabadell, SBO Son Bonet) suman 40.061 pasajeros",
+ "sha256": "ea1dae2c9e7414f4c1d6a26fcbb76a8132ccddbec00de6e43a59336c45122484",
+ "bytes": 14732,
+ "huella_de": "otle_aeropuertos.geojson",
+ "sellado": "2026-12-15T08:39:21+00:00"
+}
