@@ -1,106 +1,109 @@
 <!doctype html>
 <html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Madrid por zonas · OpenInfraES</title>
+<title>España por zonas · OpenInfraES</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;max-width:1180px;padding:3vw;background:#09131e;color:#eef6ff;font:16px/1.5 system-ui}a,small{color:#74dfcf}h1{font-size:clamp(30px,5vw,58px);letter-spacing:-.05em;margin:12px 0}select,button,input{max-width:100%;padding:11px;background:#15293c;color:inherit;border:1px solid #416079;border-radius:8px;font:inherit;margin:4px 0}button{cursor:pointer}main{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:22px}section{min-width:0}svg{width:100%;max-height:490px}path{stroke:#09131e;stroke-width:1;cursor:pointer}path:hover,path.active{stroke:#fff;stroke-width:3}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{overflow-wrap:anywhere;padding:9px;text-align:right;border-bottom:1px solid #243b50}td:first-child,th:first-child{text-align:left}th{position:sticky;top:0;background:#15293c}tr:hover,tr.active{background:#21445d}td button{background:none;border:none;padding:0;text-align:left}p{color:#b4c7da}#list{max-height:500px;overflow:auto}#legend{display:flex;align-items:center;gap:10px}i{flex:1;height:10px;background:linear-gradient(90deg,#234362,#55f3bf)}@media(max-width:740px){main{grid-template-columns:1fr}svg{max-height:340px}}
+*{box-sizing:border-box}body{margin:auto;max-width:1180px;padding:3vw;background:#09131e;color:#eef6ff;font:16px/1.5 system-ui}a,small{color:#74dfcf}h1{font-size:clamp(30px,5vw,58px);letter-spacing:-.05em;margin:12px 0}select,button,input{max-width:100%;padding:11px;background:#15293c;color:inherit;border:1px solid #416079;border-radius:8px;font:inherit;margin:4px 0}button{cursor:pointer}.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}.controls label{display:flex;flex-direction:column;font-size:13px;color:#b4c7da;gap:2px;min-width:0;max-width:100%}main{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:22px}section{min-width:0}svg{width:100%;max-height:490px}path{stroke:#09131e;stroke-width:1px;vector-effect:non-scaling-stroke;cursor:pointer}path:hover,path.active{stroke:#fff;stroke-width:3px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{overflow-wrap:anywhere;padding:9px;text-align:right;border-bottom:1px solid #243b50}td:first-child,th:first-child{text-align:left}th{position:sticky;top:0;background:#15293c}tr:hover,tr.active{background:#21445d}td button{background:none;border:none;padding:0;text-align:left}p{color:#b4c7da}#list{max-height:500px;overflow:auto}#legend{display:flex;align-items:center;gap:10px}i{flex:1;height:10px;background:linear-gradient(90deg,#234362,#55f3bf)}@media(max-width:740px){main{grid-template-columns:1fr}svg{max-height:340px}.controls label{flex:1 1 100%}.controls select{width:100%}}
 </style>
-<a href="../">OpenInfraES</a>　/　 MADRID　·　 PILOTO
-<h1>Madrid por zonas</h1>
-<select id="level" aria-label="Ámbito"><option value="distritos">Madrid capital · 21 distritos</option><option value="barrios">Madrid capital · 131 barrios</option></select>
-<select id="metric" aria-label="Indicador"></select>
-<button id="national">Cargar todas las CCAA</button> <button id="csv">Descargar CSV</button>
+<a href="../">OpenInfraES</a>　/　 ESPAÑA　·　 PILOTO
+<h1>España por zonas</h1>
+<p id="resumen">Cargando provincias…</p>
+<div class="controls">
+<label>Provincia<select id="provincia" aria-label="Provincia"></select></label>
+<label>Ámbito<select id="level" aria-label="Ámbito"></select></label>
+<label>Indicador<select id="metric" aria-label="Indicador"></select></label>
+</div>
+<button id="csv">Descargar CSV</button>
 <p id="note">Cargando datos…</p>
 <main><section><svg id="map" role="img" aria-label="Mapa del indicador seleccionado"></svg><div id="legend"></div><div id="detail" aria-live="polite"></div></section>
 <section><input type="search" id="query" placeholder="Buscar zona…" aria-label="Buscar zona"><div id="list"><table><thead><tr><th>Zona</th><th id="unit"></th></tr></thead><tbody id="rows"></tbody></table></div></section></main>
-<p><a href="13-28m.json">28M municipal</a> · <a href="13-corte.json">Datos regionales</a> · <a href="HERMES.md">Método</a><br>El mapa mantiene la escala de todo Madrid al buscar. El CSV incluye todas las zonas del ámbito seleccionado. Los resultados electorales corresponden al escrutinio difundido por RTVE con datos de Interior. La candidatura más votada en un distrito no determina la alcaldía.</p>
+<p><a href="provincias.json">Provincias</a> · <a href="13-28m.json">28M municipal</a> · <a href="13-corte.json">Datos regionales</a> · <a href="HERMES.md">Método</a><br>El mapa mantiene la escala de toda la provincia al buscar. El CSV incluye todas las zonas del ámbito seleccionado. Los resultados electorales corresponden al escrutinio difundido por RTVE con datos de Interior. La candidatura más votada en un distrito no determina la alcaldía.</p>
 <a href="28m.json">Recuentos electorales</a> · <a href="../datos/madrid-distritos.geojson">Distritos</a> · <a href="../datos/madrid-barrios.geojson">Barrios</a>
 <script src="espana.js"></script>
 <script src="municipios.js"></script>
 <script>
 const $=id=>document.getElementById(id), fmt=n=>n==null?'Sin dato':n.toLocaleString('es-ES',{maximumFractionDigits:2})
 const pct=(x,y)=>y?100*x/y:null
+const municipiosTxt=n=>n+' '+(n===1?'municipio':'municipios')
+const roadNote='Policía Municipal de Madrid · Siniestros registrados. Los porcentajes de peatón y bicicleta usan el total de siniestros de la zona. La variación toma 2023 como base. Sin denominador se muestra «Sin dato».'
+const electionNote='Municipales · 28 de mayo de 2023. Participación sobre el censo. Candidaturas y margen entre primera y segunda sobre votos válidos.'
 const road={
- 'Siniestros 2025':['Casos',p=>p.siniestros],
- 'Siniestros 2024':['Casos',p=>p.siniestros_2024],
- 'Siniestros 2023':['Casos',p=>p.siniestros_2023],
- 'Variación 2023–25':['%',p=>pct(p.siniestros-p.siniestros_2023,p.siniestros_2023)],
- 'Con peatón 2025':['%',p=>pct(p.con_peaton,p.siniestros)],
- 'Con bicicleta 2025':['%',p=>pct(p.con_bicicleta,p.siniestros)]}
-let election,areas,items,metrics,regional
+ 'Siniestros 2025':['Casos',p=>p.siniestros,roadNote,'Seguridad vial'],
+ 'Siniestros 2024':['Casos',p=>p.siniestros_2024,roadNote,'Seguridad vial'],
+ 'Siniestros 2023':['Casos',p=>p.siniestros_2023,roadNote,'Seguridad vial'],
+ 'Variación 2023–25':['%',p=>pct(p.siniestros-p.siniestros_2023,p.siniestros_2023),roadNote,'Seguridad vial'],
+ 'Con peatón 2025':['%',p=>pct(p.con_peaton,p.siniestros),roadNote,'Seguridad vial'],
+ 'Con bicicleta 2025':['%',p=>pct(p.con_bicicleta,p.siniestros),roadNote,'Seguridad vial']}
+let election,areas={},items,metrics,catalogo,actual,regional,cache=new Map(),seq=0,madridCapital=false
+
 function configure(){
- metrics=$('level').value.startsWith('base-')?indicadoresBase():$('level').value==='municipios'?regional:$('level').value==='barrios'?road:{...election,...road}
- const old=$('metric').value
- $('metric').replaceChildren(...Object.keys(metrics).map(k=>new Option(k,k)))
- if(metrics[old])$('metric').value=old
+ const level=$('level').value
+ metrics=level==='municipios'?regional:level==='barrios'?road:{...election,...road}
+ const old=$('metric').value, sel=$('metric')
+ sel.replaceChildren()
+ const groups=new Map()
+ for(const [name,def] of Object.entries(metrics)){
+  const group=def[3]||'Otros'
+  if(!groups.has(group)){const og=document.createElement('optgroup');og.label=group;sel.append(og);groups.set(group,og)}
+  groups.get(group).append(new Option(name,name))
+ }
+ if(metrics[old])sel.value=old
  $('query').value=''
  draw()
 }
 function draw(){
- const key=$('metric').value,[unit,get]=metrics[key], level=$('level').value
+ const key=$('metric').value,[unit,get,note]=metrics[key], level=$('level').value
  $('unit').textContent=unit
- $('note').textContent=metrics[key][2]?metrics[key][2]:election[key]?'Municipales · 28 de mayo de 2023. Participación sobre el censo. Candidaturas y margen entre primera y segunda sobre votos válidos.':'Policía Municipal de Madrid · Siniestros registrados. Los porcentajes de peatón y bicicleta usan el total de siniestros de la zona. La variación toma 2023 como base. Sin denominador se muestra «Sin dato».'
+ $('note').textContent=note||''
  items=areas[level].features.map(({properties:p,geometry:g})=>({p,g,v:get(p,p.e)})).sort((a,b)=>(b.v??-Infinity)-(a.v??-Infinity))
  const values=items.map(o=>o.v).filter(Number.isFinite), lo=values.length?Math.min(...values):null,hi=values.length?Math.max(...values):null
  $('legend').innerHTML=fmt(lo)+' <i></i> '+fmt(hi)+' '+unit+' · '+values.length+'/'+items.length
- let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity
+ let minLon=Infinity,minLat=Infinity,maxLon=-Infinity,maxLat=-Infinity
+ if(level==='municipios'){[minLon,minLat,maxLon,maxLat]=actual.meta.bbox}
+ else for(const o of items){
+  const rings=o.g.type==='Polygon'?o.g.coordinates:o.g.coordinates.flat()
+  for(const r of rings)for(const [lon,lat] of r){
+   minLon=Math.min(minLon,lon);maxLon=Math.max(maxLon,lon);minLat=Math.min(minLat,lat);maxLat=Math.max(maxLat,lat)
+  }
+ }
+ const kx=Math.cos((minLat+maxLat)/2*Math.PI/180), spanX=(maxLon-minLon)*kx, spanY=maxLat-minLat
+ const padX=spanX*0.03||0.01, padY=spanY*0.03||0.01
+ const px=lon=>((lon-minLon)*kx+padX).toFixed(4), py=lat=>(maxLat-lat+padY).toFixed(4)
  const map=$('map')
  map.replaceChildren()
  for(const o of items){
- const path=document.createElementNS(map.namespaceURI,'path')
- if(o.g.type==='Point'){
- const [lon,lat]=o.g.coordinates
- const x=lon*1400,y=-lat*1840
- x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)
- o.center=[x,y]
- }else{
- const rings=o.g.type==='Polygon'?o.g.coordinates:o.g.coordinates.flat()
- path.setAttribute('d',rings.map(r=>'M'+r.map(([lon,lat])=>{
- const x=(lon+4)*1400,y=(41-lat)*1840
- x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)
- return x+','+y}).join('L')+'Z').join(''))
+  const path=document.createElementNS(map.namespaceURI,'path')
+  const rings=o.g.type==='Polygon'?o.g.coordinates:o.g.coordinates.flat()
+  path.setAttribute('d',rings.map(r=>'M'+r.map(([lon,lat])=>px(lon)+','+py(lat)).join('L')+'Z').join(''))
+  path.setAttribute('fill-rule','evenodd')
+  const t=(o.v-lo)/(hi-lo||1)
+  path.setAttribute('fill',o.v==null?'#667':'rgb('+(35+50*t)+','+(67+176*t)+','+(98+93*t)+')')
+  path.onclick=()=>select(o)
+  o.path=path
+  map.append(path)
  }
- path.setAttribute('fill-rule','evenodd')
- const t=(o.v-lo)/(hi-lo||1)
- path.setAttribute('fill',o.v==null?'#667':'rgb('+(35+50*t)+','+(67+176*t)+','+(98+93*t)+')')
- path.onclick=()=>select(o)
- o.path=path
- map.append(path)
- }
- if(level.startsWith('base-')){
- const r=Math.max(2,Math.max(x1-x0,y1-y0)/(items.length>400?180:115))
- for(const o of items){
- const [x,y]=o.center
- o.path.setAttribute('d','M'+(x-r)+','+y+'a'+r+','+r+' 0 1,0 '+(2*r)+',0a'+r+','+r+' 0 1,0 '+(-2*r)+',0')
- o.path.style.strokeWidth=r/5
- }
- x0-=r*2;x1+=r*2;y0-=r*2;y1+=r*2
- }
- map.setAttribute('viewBox',[x0-4,y0-4,x1-x0+8,y1-y0+8].join(' '))
+ map.setAttribute('viewBox',['0','0',(spanX+2*padX).toFixed(4),(spanY+2*padY).toFixed(4)].join(' '))
  list();select(items[0])
 }
 function select(o){
  for(const a of items){a.path.classList.toggle('active',a===o);a.tr?.classList.toggle('active',a===o)}
  const d=$('detail'),p=o.p
  d.textContent=p.nombre+' · '+fmt(o.v)+' '+metrics[$('metric').value][0]
- if($('level').value.startsWith('base-')){
- d.append(document.createElement('br'),p.provincia+' · INE '+p.codigo+' · '+fmt(p.poblacion_2023)+' hab.')
- return
- }
- if($('level').value==='municipios')return detalleMunicipal(d,p)
+ const level=$('level').value
+ if(level==='municipios')return detalleMunicipal(d,p)
  if(election[$('metric').value]){
- const a=document.createElement('a')
- a.href=p.e.url;a.textContent='RTVE · '+fmt(p.e.emitidos)+' votos emitidos'
- d.append(document.createElement('br'),a)
+  const a=document.createElement('a')
+  a.href=p.e.url;a.textContent='RTVE · '+fmt(p.e.emitidos)+' votos emitidos'
+  d.append(document.createElement('br'),a)
  }else d.append(document.createElement('br'),[p.siniestros_2023,p.siniestros_2024,p.siniestros].map(fmt).join(' → ')+' siniestros (2023–25)')
 }
 const clean=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
 function list(){
  $('rows').replaceChildren()
  for(const o of items.filter(o=>clean(o.p.nombre).includes(clean($('query').value)))){
- const tr=o.tr=$('rows').insertRow(),b=document.createElement('button')
- b.textContent=o.p.nombre;b.onclick=()=>select(o)
- tr.insertCell().append(b);tr.insertCell().textContent=fmt(o.v)
- tr.classList.toggle('active',o.path.classList.contains('active'))
+  const tr=o.tr=$('rows').insertRow(),b=document.createElement('button')
+  b.textContent=o.p.nombre;b.onclick=()=>select(o)
+  tr.insertCell().append(b);tr.insertCell().textContent=fmt(o.v)
+  tr.classList.toggle('active',o.path.classList.contains('active'))
  }
 }
 $('csv').onclick=()=>{
@@ -108,42 +111,83 @@ $('csv').onclick=()=>{
  const rows=[['codigo','zona',...Object.keys(metrics)],...items.map(({p})=>[p.codigo,p.nombre,...Object.values(metrics).map(([,get])=>get(p,p.e))])]
  const a=document.createElement('a')
  a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}))
- a.download='openinfraes-'+$('level').value+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+ a.download='openinfraes-'+$('provincia').value+'-'+$('level').value+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
-Promise.all(['28m.json','../datos/madrid-distritos.geojson','../datos/madrid-barrios.geojson'].map(async url=>{
+async function json(url){
  const r=await fetch(url);if(!r.ok)throw Error(url);return r.json()
-})).then(async ([votes,distritos,barrios])=>{
- areas={distritos,barrios}
+}
+async function datosProvincia(meta){
+ if(cache.has(meta.codigo))return cache.get(meta.codigo)
+ const [geo,tabla,results]=await Promise.all([json(meta.geometria),json(meta.fichero),meta.codigo==='28'?json('13-28m.json'):null])
+ const data={meta,geo,metrics:municipales({clave:'cod_ine',municipios:meta.municipios},geo,tabla,results)}
+ cache.set(meta.codigo,data)
+ return data
+}
+async function cargarMadridCapital(){
+ if(madridCapital)return
+ const [votes,distritos,barrios]=await Promise.all([json('28m.json'),json('../datos/madrid-distritos.geojson'),json('../datos/madrid-barrios.geojson')])
+ areas.distritos=distritos;areas.barrios=barrios
  for(const f of distritos.features)f.properties.e=votes[f.properties.codigo]
- election={'28M · Participación':['%',(_,e)=>pct(e.emitidos,e.emitidos+e.abstenciones)],
- '28M · Margen de victoria':['pp',(_,e)=>{const [a,b]=Object.values(e.votos).sort((a,b)=>b-a);return pct(a-b,e.emitidos-e.nulos)}]}
- for(const k of Object.keys(votes['01'].votos))election['28M · '+k]=['%',(_,e)=>pct(e.votos[k],e.emitidos-e.nulos)]
- $('level').onchange=configure;$('metric').onchange=draw;$('query').oninput=list
- configure()
- const load=async url=>{const r=await fetch(url);if(!r.ok)throw Error(url);return r.json()}
- $('national').onclick=async()=>{
- const button=$('national')
- button.disabled=true;button.textContent='Cargando perfiles…'
+ election={
+  '28M · Participación':['%',(_,e)=>pct(e.emitidos,e.emitidos+e.abstenciones),electionNote,'Elecciones 28M'],
+  '28M · Margen de victoria':['pp',(_,e)=>{const [a,b]=Object.values(e.votos).sort((a,b)=>b-a);return pct(a-b,e.emitidos-e.nulos)},electionNote,'Elecciones 28M']}
+ for(const k of Object.keys(votes['01'].votos))election['28M · '+k]=['%',(_,e)=>pct(e.votos[k],e.emitidos-e.nulos),electionNote,'Elecciones 28M']
+ madridCapital=true
+}
+function opcionesNivel(meta){
+ const sel=$('level');sel.replaceChildren()
+ sel.append(new Option('Provincia · '+municipiosTxt(meta.municipios),'municipios'))
+ if(meta.codigo==='28'){
+  const g=document.createElement('optgroup');g.label='Municipio · Madrid capital'
+  g.append(new Option('Distritos · 21','distritos'),new Option('Barrios · 131','barrios'))
+  sel.append(g)
+ }
+}
+async function cargarProvincia(code){
+ const token=++seq
+ const meta=catalogo.provincias.find(p=>p.codigo===code)
+ $('note').textContent='Cargando '+meta.nombre+'…'
+ $('provincia').disabled=true
  try{
- const [profile,codes]=await Promise.all([load('../datos/perfil_municipal.geojson'),load('../datos/gis-codigos.json')])
- const groups=agrupar(profile.features,codes)
- for(const [id,group] of [...groups].sort(([a],[b])=>a.localeCompare(b))){
- const key='base-'+id
- areas[key]=group
- $('level').append(new Option(group.name+' · '+group.features.length+' fichas',key))
+  const data=await datosProvincia(meta)
+  if(token!==seq)return
+  actual=data;regional=data.metrics;areas.municipios=data.geo
+  $('resumen').textContent=(meta.ccaa===meta.nombre?meta.nombre:meta.nombre+' · '+meta.ccaa)+' · '+municipiosTxt(meta.municipios)+' · '+fmt(meta.poblacion)+' habitantes (2025) · '+fmt(meta.superficie_km2)+' km²'
+  opcionesNivel(meta)
+  $('level').value='municipios'
+  configure()
+ }catch(e){
+  if(token===seq){
+   $('provincia').value=actual?actual.meta.codigo:'28'
+   $('note').textContent='No se pudo cargar '+meta.nombre+'. Se mantiene la vista anterior.'
+  }
+  console.error(e)
+ }finally{if(token===seq)$('provincia').disabled=false}
+}
+async function cambiarNivel(){
+ const level=$('level').value
+ if(level!=='municipios'){
+  try{await cargarMadridCapital()}
+  catch(e){$('note').textContent='No se pudo cargar Madrid capital.';console.error(e);return}
  }
- button.textContent=profile.features.length.toLocaleString('es-ES')+' fichas · selecciona ámbito'
- $('level').focus()
- }catch(err){button.disabled=false;button.textContent='Reintentar carga nacional';console.error(err)}
- }
- const id='13'
- const cfg=await load(id+'.json')
- const [geo,table,results]=await Promise.all([load('../datos/'+cfg.geometria),load(id+'-corte.json'),load(id+'-28m.json')])
- regional=municipales(cfg,geo,table,results)
- areas.municipios=geo
- const opt=new Option(cfg.nombre+' · '+cfg.municipios+' municipios','municipios')
- $('level').prepend(opt)
- $('level').value='municipios'
  configure()
-}).catch(e=>{$('note').textContent='Carga incompleta. Comprueba los datos municipales y el servidor HTTP.';console.error(e)})
+}
+(async()=>{
+ try{
+  const manifiesto=await json('provincias.json')
+  catalogo=manifiesto
+  const sel=$('provincia')
+  for(const [ccaa,grupo] of agruparProvincias(manifiesto)){
+   const og=document.createElement('optgroup');og.label=ccaa
+   for(const p of grupo.provincias)og.append(new Option(p.nombre+' · '+municipiosTxt(p.municipios),p.codigo))
+   sel.append(og)
+  }
+  sel.value='28'
+  $('level').onchange=cambiarNivel
+  $('metric').onchange=draw
+  $('query').oninput=list
+  sel.onchange=()=>cargarProvincia(sel.value)
+  await cargarProvincia('28')
+ }catch(e){$('note').textContent='Carga incompleta. Comprueba los datos provinciales y el servidor HTTP.';console.error(e)}
+})()
 </script></html>
