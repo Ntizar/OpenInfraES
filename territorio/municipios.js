@@ -10,8 +10,12 @@ function municipales(cfg, geo, table, results) {
   const sepe = 'SEPE · último día del mes de referencia (2026).'
   const censo = 'Censo de Población. Ocupados de 16 y más años.'
   const cols = new Set(table.campos)
+  const seen = new Set()
+  if (cols.size !== table.campos.length || Object.keys(table.filas).length !== cfg.municipios) throw Error('Tabla incoherente')
   for (const f of geo.features) {
     const code = String(f.properties[cfg.clave]).padStart(5, '0')
+    if (!/^\d{5}$/.test(code) || seen.has(code)) throw Error('Código INE inválido o repetido ' + code)
+    seen.add(code)
     const values = table.filas[code]
     if (!values || values.length !== table.campos.length) throw Error(code)
     const p = f.properties = Object.fromEntries(table.campos.map((k, i) => [k, values[i]]))
@@ -66,7 +70,7 @@ function municipales(cfg, geo, table, results) {
   if (cols.has('cercanias')) { add('Transporte', 'Cercanías · puntos NAP', 'Puntos', p => p.cercanias, transport); per10('Transporte', 'Cercanías', 'cercanias', transport) }
   if (cols.has('metro')) { add('Transporte', 'Metro · estaciones', 'Puntos', p => p.metro, transport); per10('Transporte', 'Metro', 'metro', transport) }
   if (cols.has('accesos_metro')) add('Transporte', 'Metro · accesos', 'Puntos', p => p.accesos_metro, transport)
-  if (cols.has('km_aeropuerto')) add('Transporte', 'Distancia al aeropuerto', 'km', p => p.km_aeropuerto, 'MITECO 2023 · distancia al aeropuerto más cercano.')
+  if (cols.has('km_aeropuerto')) add('Transporte', 'Distancia de referencia viaria', 'km', p => p.km_aeropuerto, 'MITECO 2023 · campo tipo_atp_at. El fichero original contiene referencias viarias. Pendiente de validar la definición exacta.')
 
   if (cols.has('farmacias')) { add('Sanidad y servicios', 'Farmacias', 'Locales', p => p.farmacias, popNote); per10('Sanidad y servicios', 'Farmacias', 'farmacias', popNote) }
   if (cols.has('desfibriladores')) { add('Sanidad y servicios', 'Desfibriladores externos', 'Equipos', p => p.desfibriladores, 'Registros geolocalizados fuera del ámbito sanitario.'); per10('Sanidad y servicios', 'Desfibriladores externos', 'desfibriladores', popNote) }
@@ -112,10 +116,10 @@ function detalleMunicipal(d, p) {
   if (p.area_km2 != null) bits.push(fmt(p.area_km2) + ' km²')
   line.textContent = bits.join(' · ')
   d.append(line)
-  const airport = (p.aeropuerto_cercano || '').trim(), hospital = (p.hospital_cercano || '').trim()
-  if (airport || hospital) {
+  const roadRef = (p.aeropuerto_cercano || '').trim(), hospital = (p.hospital_cercano || '').trim()
+  if (roadRef || hospital) {
     const cerca = document.createElement('p')
-    if (airport) cerca.textContent += 'Aeropuerto más cercano: ' + airport + ' (' + fmt(p.km_aeropuerto) + ' km)'
+    if (roadRef) cerca.textContent += 'Vía de referencia · ' + roadRef + ' (' + fmt(p.km_aeropuerto) + ' km)'
     if (hospital) cerca.textContent += (cerca.textContent ? ' · ' : '') + 'Hospital más cercano: ' + hospital + ' (' + fmt(p.km_hospital) + ' km)'
     if (cerca.textContent) d.append(cerca)
   }
