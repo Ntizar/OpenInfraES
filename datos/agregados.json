@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-15T09:42:44Z",
+ "generado": "2026-12-15T10:42:44Z",
  "nota": "Agregados calculados de los GeoJSON de datos/. No se edita a mano.",
  "agua": {
   "capacidad_hm3": 56486,
@@ -21,7 +21,7 @@
   "fuente": "DGT · NAP de Tráfico (DATEX II)"
  },
  "trenes": {
-  "vehiculos": 402,
+  "vehiculos": 379,
   "operadores": [
    "Renfe"
   ],
@@ -42,16 +42,16 @@
   "n_gasolina": 10978
  },
  "clima": {
-  "temperatura_media": 5.9,
+  "temperatura_media": 8.4,
   "mas_caliente": {
    "provincia": "Las Palmas",
-   "temperatura": 16.0
+   "temperatura": 17.9
   },
   "mas_frio": {
-   "provincia": "Ciudad Real",
-   "temperatura": -2.6
+   "provincia": "Zamora",
+   "temperatura": -1.3
   },
-  "actualizado": "2026-12-15T10:30",
+  "actualizado": "2026-12-15T11:30",
   "provincias": 52,
   "fuente": "Open-Meteo",
   "nota": "Modelo interpolado, no estación oficial. Los avisos oficiales son la capa aemet-zonas."
@@ -64,5 +64,5 @@
   "agregado_plantas_tecnologia.csv": "a93f148e9c115591fc770e26a6e37ce0cca1126ce9e7ce316928e319bc666382"
  },
  "huellas_bytes": 4874,
- "sellado": "2026-12-15T09:42:44+00:00"
+ "sellado": "2026-12-15T10:42:45+00:00"
 }
