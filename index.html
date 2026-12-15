@@ -116,7 +116,10 @@
   .spin { display:inline-block; width:10px; height:10px; border:1.5px solid var(--borde-fuerte);
     border-top-color:var(--cian); border-radius:50%; animation:girar .7s linear infinite; vertical-align:-1px; }
 
-  #pie { border-top:1px solid var(--borde); padding:10px 15px 11px; }
+  #controles-mapa { position:absolute; z-index:830; right:16px; bottom:86px; width:224px;
+    padding:8px 11px 9px; background:var(--panel-solido); border:1px solid var(--borde);
+    border-radius:6px; box-shadow:0 10px 34px rgba(0,0,0,.5); }
+  #pie { border-top:1px solid var(--borde); padding:7px 0 0; }
   #pie select { width:100%; background:transparent; color:var(--tinta);
     border:1px solid var(--borde); border-radius:2px; padding:6px 8px; font-family:var(--mono);
     font-size:10.8px; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; }
@@ -262,7 +265,7 @@
   .prev .m small { font-size:10.5px; color:var(--suave); }
 
   /* ---------- opacidad ---------- */
-  #opacidad { display:flex; align-items:center; gap:8px; padding:8px 15px 0; }
+  #opacidad { display:flex; align-items:center; gap:8px; padding:0 0 7px; }
   #opacidad label { font-family:var(--mono); font-size:9.4px; letter-spacing:.12em;
     text-transform:uppercase; color:var(--tenue); }
   #opacidad input[type=range] { flex:1; min-width:0; accent-color:var(--cian); height:3px; }
@@ -841,7 +844,7 @@
   #sis .barra[data-mapa]:hover {background:#22d3ee19}
   #sis .spark i:hover,#sis .spark i.elegida {background:var(--ambar)}
   @media(max-width:820px) {
-    #btn-hud,#estado,#cabeza,#hud:not(.opciones) #acciones,#hud:not(.opciones) #pie,#hud:not(.opciones) #opacidad,
+    #btn-hud,#estado,#cabeza,#controles-mapa,#hud:not(.opciones) #acciones,
     #hud:not(.lugares) #buscar,#hud:not(.lugares) #resultados,
     #hud:is(.opciones,.lugares) :is(#explorar,#buscar-capa,#capas,#mesa,#filtro-capa) {display:none!important}
     #movil-nav {position:fixed;display:flex;z-index:1100;bottom:calc(10px + env(safe-area-inset-bottom));left:10px;right:10px;background:var(--panel-solido);box-shadow:0 4px 18px #0006;border:1px solid var(--borde);border-radius:16px;padding:4px}
@@ -913,9 +916,6 @@
 #territorial summary{cursor:pointer;color:var(--cian);font-weight:600;padding:7px}
 #territorial .cuenta{float:right}#territorial #selector-atlas{padding:5px 8px}
 #territorial #nota-atlas{font-size:12px;line-height:1.45;padding:5px;border:none;min-height:0}
-#territorial #zonas-atlas{max-height:18vh;overflow:auto;overscroll-behavior:contain}
-#zonas-atlas button{display:block;width:100%;text-align:left;color:var(--tinta);font:inherit;background:transparent;border:none;padding:6px;cursor:pointer}
-#zonas-atlas button:hover{color:var(--cian)}
 </style></head>
 <body>
 <div id="mapa"></div>
@@ -973,6 +973,8 @@
     <p id="instruccion"></p><div id="lista-activa" class="lista-activa"></div>
   </section>
   <div id="filtro-capa" hidden></div>
+</div>
+<div id="controles-mapa">
   <div id="opacidad"><label>Datos</label><input id="op" type="range" min="30" max="100" value="100"><b id="opv">100%</b></div>
   <div id="pie"><select id="base"></select></div>
 </div>

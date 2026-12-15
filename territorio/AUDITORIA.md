@@ -17,7 +17,8 @@ Se probaron las dos redirecciones de Nan con un manejador simulado, incluida una
 
 ## Revisión de Hermes · 15-dic-2026
 
-- Verificado en producción y en local (1280 px y 390 px): 52 provincias; Madrid 179 municipios / 21 distritos / 131 barrios; Cantabria 102; Badajoz 165; selección de fila, CSV, enlace permanente `#c=terr-...` y recuperación tras fallo de red. La página autónoma conserva 74/38/29/6 indicadores y no desborda a 390 px.
+- Verificado en producción y en local (1280 px y 390 px): 52 provincias; Madrid 179 municipios / 21 distritos / 131 barrios; Cantabria 102; Badajoz 165; capa al mapa, CSV, enlace permanente `#c=terr-...` y recuperación tras fallo de red. La página autónoma conserva 74/38/29/6 indicadores y no desborda a 390 px.
+- El bloque territorial ya no pinta la lista `#zonas-atlas`; se añade la capa al mapa desde el indicador elegido. `#opacidad` («Datos») y `#pie` («IGN líneas») salen del panel izquierdo a un bloque flotante abajo a la derecha (`#controles-mapa`), oculto en móvil.
 - Corregido en `index.html`: la regla móvil `#hud #capas input` encogía `#filtro-atlas` a 19 px; ahora solo afecta a `input[type=checkbox]`. La ficha de una capa territorial muestra la fuente real (`extra.note`) y el rótulo «Tramos (unidad)» en vez del genérico de agua.
 - `prueba.py` no se pudo ejecutar en la VM por Playwright/libatomic; las pruebas equivalentes se hicieron con Chromium/CDP.
 

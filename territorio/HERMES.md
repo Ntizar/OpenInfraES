@@ -16,7 +16,7 @@ Continúa desde la punta de codex/territorio-v1 si la PR sigue abierta. Si ya es
 
 ## Estado verificado · 15-dic-2026
 
-En producción y en local: 52 provincias, 8.128 municipios, 179/21/131 zonas de Madrid, 38 indicadores provinciales y 205 en Madrid municipio (74 propios + 131 del Atlas). `auditar_provincias.cjs` comprueba 315.308 valores; `test_visor.cjs` recorre 54 ámbitos y 8.280 zonas. La página autónoma mantiene 74/38/29/6 indicadores según ámbito y no desborda a 390 px. `prueba.py` sigue siendo la prueba Playwright opcional (en la VM falta `libatomic`).
+En producción y en local: 52 provincias, 8.128 municipios, 179/21/131 zonas de Madrid, 38 indicadores provinciales y 205 en Madrid municipio (74 propios + 131 del Atlas). `auditar_provincias.cjs` comprueba 315.308 valores; `test_visor.cjs` recorre 54 ámbitos y 8.280 zonas. El bloque integrado no muestra la lista de municipios: se elige indicador, se añade al mapa o se descarga CSV. La opacidad («Datos») y la base («IGN líneas») viven en `#controles-mapa` abajo a la derecha y se ocultan en móvil. La página autónoma mantiene 74/38/29/6 indicadores según ámbito y no desborda a 390 px. `prueba.py` sigue siendo la prueba Playwright opcional (en la VM falta `libatomic`).
 
 ## Pruebas desde la raíz
 
