@@ -36,6 +36,11 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, dir
         with page.expect_download() as download:
             page.click("#csv")
         assert len(download.value.path().read_text().splitlines()) == 132
+        page.click("#national")
+        page.wait_for_function("document.querySelector('#level').options.length===22")
+        page.select_option("#level", "base-06")
+        assert page.locator("path").count() > 90
+        assert page.locator("#metric option").count() == 13
         assert not errors, errors
     browser.close()
     server.shutdown()
