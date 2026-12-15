@@ -12,11 +12,10 @@ function iniciarTerritorio(){
  <select id="variable-atlas" aria-label="Indicador"></select>
  <button class="chip" id="anadir-atlas" disabled>Añadir al mapa</button>
  <button class="chip" id="csv-atlas" disabled>Descargar tabla CSV</button>
- <div id="nota-atlas" role="status"></div>
- <div id="zonas-atlas"></div></section>`
+ <div id="nota-atlas" role="status"></div></section>`
  panel.prepend(box)
  const prov=$('#prov-atlas'),nivel=$('#nivel-atlas'),filtro=$('#filtro-atlas'),variable=$('#variable-atlas')
- const add=$('#anadir-atlas'),csv=$('#csv-atlas'),nota=$('#nota-atlas'),zonas=$('#zonas-atlas')
+ const add=$('#anadir-atlas'),csv=$('#csv-atlas'),nota=$('#nota-atlas')
  let catalogo,actual,turno=0
  const cargar=async ruta=>{
    const r=await fetch(ruta+'?v='+VER_DATOS)
@@ -92,19 +91,9 @@ function iniciarTerritorio(){
  }
  function tabla(){
    const m=actual?.metrics.get(variable.value)
-   zonas.replaceChildren()
    add.disabled=!m
    if(!m){nota.textContent='Sin coincidencias';return}
    nota.textContent=m.note||''
-   const fragment=document.createDocumentFragment()
-   const fmt=new Intl.NumberFormat('es-ES',{maximumFractionDigits:2})
-   for(const r of Object.values(actual.rows).sort((a,b)=>(m.fn(b)??-Infinity)-(m.fn(a)??-Infinity))){
-     const v=m.fn(r),b=document.createElement('button')
-     b.type='button';b.textContent=r.nombre+' · '+(Number.isFinite(v)?fmt.format(v)+' '+m.unit:'Sin dato')
-     b.onclick=()=>activar(r.codigo)
-     fragment.append(b)
-   }
-   zonas.append(fragment)
  }
  function opciones(){
    if(!actual)return
@@ -121,7 +110,7 @@ function iniciarTerritorio(){
  }
  async function cambiar(){
    const seq=++turno
-   actual=null;csv.disabled=add.disabled=true;variable.replaceChildren();zonas.replaceChildren()
+   actual=null;csv.disabled=add.disabled=true;variable.replaceChildren()
    nota.textContent='Cargando indicadores…'
    try{
      const a=await obtener(prov.value,nivel.value)

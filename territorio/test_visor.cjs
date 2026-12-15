@@ -5,6 +5,9 @@ const json=p=>JSON.parse(read(p))
 const html=read('index.html')
 for(const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g))new vm.Script(m[1])
 assert(!/id="btn-(madrid|territorio)"/.test(html))
+assert(!html.includes('zonas-atlas'))
+assert(!read('territorio/visor.js').includes('zonas-atlas'))
+assert(html.includes('id="controles-mapa"'))
 const mock=()=>({querySelector:()=>({}),after(){},prepend(){},dataset:{}})
 const env={document:{createElement:mock},panel:mock(),$:mock,VER_DATOS:'test',
  fetch:async p=>({ok:true,json:()=>json(p.split('?')[0])}),location:{href:'https://example.org/'},URL,
