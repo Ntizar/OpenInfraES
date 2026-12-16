@@ -1120,6 +1120,21 @@ def t_transporte_vivo(args: dict) -> dict:
     return responder("es.transporte.vivo", texto, datos, ["gtfsrt"], [], t0)
 
 
+def _norm_nombre(s) -> str:
+    """Nombre de municipio comparable, para los dos lados de la comparación.
+
+    `nombre_norm` (INE) guarda «Alcalá de Henares» como "alcala henares": sin acentos
+    y sin partícula. La consulta llega como la escribe el usuario, con las dos cosas.
+    Normalizar solo un lado era el fallo del 16-dic: `es.geo.municipio` devolvía
+    «Municipio no encontrado (alcalá de henares)» y el chat, sin cifra, se quemó
+    53.801 tokens de prompt recomendando mirar el INE por su cuenta. Se normalizan
+    los dos lados igual: acentos, partículas de/del, espacios y puntuación.
+    """
+    t = _norm(s)
+    t = re.sub(r"\b(de|del)\b", " ", t)
+    return re.sub(r"\s+", "", t)
+
+
 def t_geo_municipio(args: dict) -> dict:
     t0 = time.time()
     nomb = (args.get("nombre") or "").lower().strip()
@@ -1128,17 +1143,18 @@ def t_geo_municipio(args: dict) -> dict:
         return error("es.geo.municipio", "Falta el municipio",
                      "pasa cod_ine (5 dígitos) o nombre (se busca por coincidencia)")
     muns = cargar_json("municipios.geojson")["features"]
+    nn = _norm_nombre(nomb)
     objetivo = None
     for f in muns:
         p = f["properties"]
         if cod and str(p.get("cod_ine")) == cod:
             objetivo = f
             break
-        if nomb and (p.get("nombre_norm") or "").replace(" ", "") == nomb.replace(" ", ""):
+        if nn and _norm_nombre(p.get("nombre_norm") or "") == nn:
             objetivo = f
             break
-    if objetivo is None and nomb:
-        cand = [f for f in muns if nomb in (f["properties"].get("nombre_norm") or "")]
+    if objetivo is None and nn:
+        cand = [f for f in muns if nn in _norm_nombre(f["properties"].get("nombre_norm") or "")]
         if len(cand) == 1:
             objetivo = cand[0]
         elif len(cand) > 1:
