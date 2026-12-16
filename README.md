@@ -309,6 +309,15 @@ y edad, e índices—, cada una con su último dato, su unidad y su periodo. Se 
 con `es.ine.serie`. Las ponderaciones, los duplicados entre tablas y las series que el INE dejó de
 publicar se quedan fuera de la búsqueda: siguen en el fichero, pero no salen a la primera pantalla.
 
+**Economía, política y sociedad.** Lo que no es infraestructura viene federado del MCP público de
+[¿Cómo va España?](https://comovaespana.es/mcp/): 54 herramientas y 683 indicadores oficiales —paro,
+PIB, IPC, vivienda y alquiler, renta, cuentas públicas, presupuestos, Gobierno, elecciones y
+encuestas, leyes del BOE, contratos— con datos por municipio (8.100), provincia, comunidad y UE.
+Sus esquemas pesan 121 KB (≈30.000 tokens), así que no se cargan enteros: se llega con dos puertas,
+`es.espana.catalogo` (busca por tema; sin consulta, índice por grupos) y `es.espana.consultar`
+(ejecuta la herramienta y devuelve su JSON con fuente, enlace y `como_citar`). Ver
+[¿Cómo va España?, federado](docs/COMO-VA-ESPANA.md).
+
 Cada fila del [índice de capas](docs/INDICE-DATOS.md) dice qué capa lo aporta, con qué organismo,
 licencia, fecha y URL.
 
@@ -355,7 +364,7 @@ curl -sS https://openinfraes-ntizar-ntizar.apps.nan.builders/api/chat \
 
 ## Consultar el MCP
 
-La URL del conector es `https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp`. Con GET se abre la guía de conexión. Con POST se envían peticiones JSON-RPC 2.0. El registro incluye 41 herramientas sobre las mismas capas del visor y otros productos, incluidas las seis del INE. Consulta `tools/list` para conocer el inventario exacto y los argumentos de cada herramienta.
+La URL del conector es `https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp`. Con GET se abre la guía de conexión. Con POST se envían peticiones JSON-RPC 2.0. El registro incluye 43 herramientas sobre las mismas capas del visor y otros productos, incluidas las seis del INE y las dos que federan el MCP de ¿Cómo va España? Consulta `tools/list` para conocer el inventario exacto y los argumentos de cada herramienta.
 
 ```bash
 curl -sS https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp \
@@ -376,7 +385,7 @@ En una respuesta, revisa `result.isError`, `result.structuredContent`, `result.m
 
 **Viajes.** En HTTP, si una ruta o búsqueda de precios tarda más de ocho segundos, el servidor devuelve `estado: pendiente`. Repite la misma consulta pasados cinco segundos para recoger el cálculo en ese proceso. Un reinicio puede interrumpirlo. Los precios de Renfe y Ryanair dependen de la disponibilidad de los proveedores y pueden proceder de una caché de hasta seis horas. Vueling no está integrada. Una búsqueda parcial no garantiza el precio mínimo.
 
-[Estudios de cobertura](docs/ESTUDIOS-MCP.md) · [Viajes y límites](docs/viaje-barato.md) · [Arquitectura MCP](docs/MCP-FEDERADO.md)
+[Estudios de cobertura](docs/ESTUDIOS-MCP.md) · [Viajes y límites](docs/viaje-barato.md) · [Arquitectura MCP](docs/MCP-FEDERADO.md) · [¿Cómo va España?](docs/COMO-VA-ESPANA.md)
 
 ## Cómo se añade o se cambia una capa
 
