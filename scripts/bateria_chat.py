@@ -60,7 +60,7 @@ PREGUNTAS = [
     ("¿y Madrid?", MAD, r"3[.,]506[.,]730"),
     ("compara la población de Alcalá de Henares y Madrid", MAD, r"203[.,]208"),
     ("¿cuál es la densidad de Madrid?", MAD, r"5[.,]79\d|5796"),
-    ("¿cuánta superficie tiene Zamora?", MAD, r"10[.,]5\d\d"),
+    ("¿cuánta superficie tiene Zamora?", MAD, r"149[.,]25|10[.,]5\d\d"),  # municipio 149,25; provincia 10.5xx — las dos valen
     ("población de Barcelona", MAD, r"1[.,][67]\d\d[.,]\d\d\d"),
     # Energía.
     ("¿cuánta potencia nuclear hay en España?", MAD, r"7[.,]1\d\d|7131|nuclear"),
