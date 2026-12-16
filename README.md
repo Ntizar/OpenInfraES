@@ -8,7 +8,7 @@
 
 **Visor:** <https://openinfraes-ntizar-ntizar.apps.nan.builders> · **Copia estática:** <https://ntizar.github.io/OpenInfraES/>
 
-**308 capas en 23 grupos temáticos** · 758.251 objetos · 1.550 campos distintos · 30 organismos · sin clave de API
+**310 capas en 24 grupos temáticos** · 758.355 objetos · 1.549 campos distintos · 30 organismos · sin clave de API
 
 OpenInfraES permite explorar infraestructuras de España, cruzar capas y consultar los datos desde un asistente. El visor muestra los objetos sobre el mapa. El servidor MCP permite contarlos, filtrarlos y recuperar su procedencia.
 
@@ -366,7 +366,7 @@ curl -sS https://openinfraes-ntizar-ntizar.apps.nan.builders/api/chat \
 
 ## Consultar el MCP
 
-La URL del conector es `https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp`. Con GET se abre la guía de conexión. Con POST se envían peticiones JSON-RPC 2.0. El registro incluye 43 herramientas sobre las mismas capas del visor y otros productos, incluidas las seis del INE y las dos que federan el MCP de ¿Cómo va España? Consulta `tools/list` para conocer el inventario exacto y los argumentos de cada herramienta.
+La URL del conector es `https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp`. Con GET se abre la guía de conexión. Con POST se envían peticiones JSON-RPC 2.0. El registro incluye 44 herramientas sobre las mismas capas del visor y otros productos, incluidas las seis del INE y las dos que federan el MCP de ¿Cómo va España? Consulta `tools/list` para conocer el inventario exacto y los argumentos de cada herramienta.
 
 ```bash
 curl -sS https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp \
@@ -423,10 +423,10 @@ El monitor está programado dos veces por hora. Una versión inesperada, una cif
 
 | | |
 |---|---|
-| Capas en el visor | **308** |
-| Grupos temáticos | **23** |
-| Objetos | **758.251** |
-| Campos distintos documentados | **1.550** |
+| Capas en el visor | **310** |
+| Grupos temáticos | **24** |
+| Objetos | **758.355** |
+| Campos distintos documentados | **1.549** |
 | Entradas en el catálogo | **339** |
 | Organismos citados | **30** |
 | Capas servidas por WMS (imagen) | 10 |

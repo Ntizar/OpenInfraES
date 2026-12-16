@@ -1,0 +1,29 @@
+{
+ "fecha": "2026-12-16T13:40:38+00:00",
+ "capa": "cantabria",
+ "ccaa": {
+  "codigo": "39",
+  "nombre": "Cantabria",
+  "poligono": {
+   "poblacion_2023": 588419,
+   "farmacias": 284,
+   "colegios_primaria": 188,
+   "nombre": "Cantabria",
+   "codigo": "06",
+   "municipios": 102,
+   "farmacias_10000": 4.83,
+   "ccaa": "Cantabria",
+   "tramo": "4 a < 5"
+  }
+ },
+ "municipios": {
+  "n": 102,
+  "poblacion_2025": 593964.0,
+  "fuente": "INE · padrón 2025 (datos/municipios.geojson)"
+ },
+ "poligono_fuente": "Eurostat GISCO NUTS (datos/gis-ccaa.geojson)",
+ "salidas": [
+  "cantabria-municipios.geojson",
+  "cantabria.geojson"
+ ]
+}
