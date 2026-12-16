@@ -1,26 +1,16 @@
 {
  "paso": 0.05,
- "generado": "2026-12-16T01:42:44Z",
+ "generado": "2026-12-16T02:42:44Z",
  "capas": {
-  "deuda-municipal": {
-   "total": 8128,
-   "celdas": 7048,
-   "bytes": 104881
-  },
-  "contratos-registrados": {
-   "total": 8127,
-   "celdas": 7047,
-   "bytes": 104872
-  },
-  "dgt-parque-vehicular": {
-   "total": 8126,
-   "celdas": 7046,
-   "bytes": 104856
+  "gtfsrt": {
+   "total": 1,
+   "celdas": 1,
+   "bytes": 64
   },
   "calidad-aire-vivo": {
-   "total": 484,
-   "celdas": 379,
-   "bytes": 5679
+   "total": 531,
+   "celdas": 410,
+   "bytes": 6173
   },
   "incendios-activos": {
    "total": 81,
@@ -28,9 +18,9 @@
    "bytes": 1258
   },
   "sismos": {
-   "total": 67,
-   "celdas": 60,
-   "bytes": 958
+   "total": 68,
+   "celdas": 61,
+   "bytes": 974
   }
  }
 }
