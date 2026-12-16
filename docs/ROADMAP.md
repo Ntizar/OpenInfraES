@@ -137,7 +137,7 @@ commit `6a85b8b9` (atlas.eltercioviejo.com).
 
 | SHA | Fecha | Qué | Puerta |
 |---|---|---|---|
-| (este) | 16-dic-2026 | caducidad: TTL por fuente + embalses 1.8.6 + oficial en semanal | validar VERDE, 31→1 |
+| `8acd1be3` | 16-dic-2026 | caducidad: TTL por fuente + embalses 1.8.6 + oficial en semanal | validar VERDE, 31→1 |
 | `ad1c3378` | 16-dic-2026 | docs/ROADMAP.md | contenido cruzado con el inventario |
 | `12e0098d` | 16-dic-2026 | fix mcp (nombre) + prueba de referencia | 11/11 + validar VERDE |
 | `a64c5a8d` | 16-dic-2026 | 4 fichas de fuente + verificación INE/FNMT | validar VERDE, 0 sin ficha |
