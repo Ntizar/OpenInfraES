@@ -1,31 +1,26 @@
 {
  "paso": 0.05,
- "generado": "2026-12-16T00:42:45Z",
+ "generado": "2026-12-16T01:42:44Z",
  "capas": {
-  "vivienda-turistica": {
-   "total": 8111,
-   "celdas": 7034,
-   "bytes": 104674
+  "deuda-municipal": {
+   "total": 8128,
+   "celdas": 7048,
+   "bytes": 104881
   },
-  "tejido-productivo": {
-   "total": 4143,
-   "celdas": 3766,
-   "bytes": 56026
+  "contratos-registrados": {
+   "total": 8127,
+   "celdas": 7047,
+   "bytes": 104872
   },
   "dgt-parque-vehicular": {
    "total": 8126,
    "celdas": 7046,
    "bytes": 104856
   },
-  "gtfsrt": {
-   "total": 2,
-   "celdas": 1,
-   "bytes": 64
-  },
   "calidad-aire-vivo": {
-   "total": 529,
-   "celdas": 410,
-   "bytes": 6173
+   "total": 484,
+   "celdas": 379,
+   "bytes": 5679
   },
   "incendios-activos": {
    "total": 81,
