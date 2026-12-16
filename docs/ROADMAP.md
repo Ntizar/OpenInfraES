@@ -28,11 +28,11 @@ Aquí está el mapa de **qué** se hace, **en qué orden** y **cómo se retoma**
 | F1 | Coherencia de datos | **EN CURSO** — visor/MCP/chat cuadran; faltan caducadas y metadatos |
 | F2 | Experiencia de usuario | Pendiente — comparador y atlas ya integrados; móvil pendiente de iPhone real |
 | F3 | Actualizaciones y calidad | EN CURSO — crons verificados; falta separar caducidad de TTL |
-| F4 | Rendimiento | Pendiente de medida (§12.3: medir antes de cambiar) |
+| F4 | Rendimiento | **HECHA 16-dic-2026** — baseline medido: frío load 1354 ms / 0,89 MB / 57 peticiones; ola de 10 capas +1,5 MB (REND-001) |
 | F5 | Madrid como referencia | HECHA en arquitectura (179 municipios, distritos, barrios); ampliación de indicadores pendiente |
-| F6 | Expansión nacional | Pendiente — Cantabria como segunda CCAA (52 provincias ya auditadas) |
-| F7 | Chat avanzado | EN CURSO — reglas + modelo + trazas; faltan 100 preguntas de referencia |
-| F8 | MCP avanzado | EN CURSO — 43 herramientas; falta exportación y auditoría de las 6 clave |
+| F6 | Expansión nacional | **HECHA 16-dic-2026** — Cantabria: 102 municipios INE 2025 + polígono CCAA (TERR-001). ICANE (datos.icane.es) es estadística, no SIG; el 39 es código de provincia, la CCAA es 05 |
+| F7 | Chat avanzado | EN CURSO — 100 preguntas de referencia creadas; 87/100 en la primera pasada; MAX_SALTOS 5→7 (re-ejecución) |
+| F8 | MCP avanzado | **HECHA 16-dic-2026** — 44 herramientas; auditoría 6/6 (MCP-001) y es.exportar (MCP-002) |
 | F9 | Expansión masiva de datos | Pendiente |
 | F10 | Inteligencia territorial | Pendiente |
 | F11 | Consolidación | Pendiente |
@@ -99,16 +99,16 @@ completado · bloqueado · descartado.
 | DATA-001 | Refrescar `red-electrica` (131 días, TTL 30) | F1/F3 | P1 | **hecho 16-dic** | El manifest (release 2026.11.184) sigue en v1.0.1 del 07-08: **la fuente no ha avanzado**. TTL → 180 d (el agregador verifica 2-3 veces al año) y la descarga entra en el semanal |
 | DATA-002 | Refrescar `embalses` (36 días, TTL 7) | F1/F3 | P1 | **hecho 16-dic** | v1.8.5 → **v1.8.6** (dato 23-11): 402 puntos, 397 encajados en municipio (98,8 %). TTL → 30 d (el agregador verifica el parte cada 2-3 semanas) |
 | DATA-003 | `es.datos.salud`: separar dato viejo de TTL sin declarar | F3 | P2 | **hecho 16-dic** | TTL = el ritmo de la fuente, no del cron: aemet-zonas 1 h→7 d, gtfsrt 120 s→1 h, carburantes 1 d→7 d, calidad-aire-vivo 1 h→6 h, oficial→180 d. Campo `ttl_declarado` en el catálogo. **31 → 1 caducada** |
-| DATA-004 | Las 35 capas caducadas: clasificar por días reales | F1/F3 | P2 | en curso | Las 31 de hoy clasificadas: 13 oficiales (fuente lenta, no fallo) + 5 TTL mal puesto + carburantes (señal real). Quedan **90 capas sin TTL declarado** (defecto 30 d) que merecen tabla propia |
-| DATA-005 | `carburantes`: MITECO HTTP 503 desde el 02-12 | F1/F3 | P2 | pendiente | La única caducada verdadera. El recibo ya declara `heredado: HTTP 503` desde las 06:20 del 16-dic; el diario reintenta cada día. Cuando MITECO responda, la capa se refresca sola y el aviso se apaga |
-| MCP-001 | Auditoría de las 6 herramientas clave (`es.gis.ficha`, `es.madrid.ficha/indicadores/comparar/trafico`, `es.capa.lista`) | F8 | P2 | pendiente | Pruebas de recuento, truncado y procedencia |
-| MCP-002 | Exportación MCP (CSV/GeoJSON/enlaces) | F8 | P2 | pendiente | Hoy no existe; el plan §11 la pide |
-| CHAT-001 | 100 consultas de referencia del chat | F7 | P2 | pendiente | `bateria_chat.py` existe; ampliar y medir acierto |
-| VISOR-001 | Móvil en Safari de iPhone real | F2 | P2 | pendiente | 375/390/430 px; safe areas; teclado virtual |
-| TERR-001 | Cantabria como segunda CCAA (plantilla conectores) | F6 | P2 | pendiente | Fuentes autonómicas; plantilla reutilizable |
-| REND-001 | Medir rendimiento antes/cambiar (§12.3) | F4 | P2 | pendiente | Carga, TTI, bytes, memoria con 10 capas; guardar baseline |
-| DOC-001 | README: imagen real del visor + Open Graph | F11 | P3 | pendiente | Captura actual; cifras ya las escribe `cifras.py` |
-| DOC-002 | Página de estado y matriz de cobertura (§18) | F3 | P3 | pendiente | `/api/salud` existe; falta matriz por indicador |
+| DATA-004 | Las 35 capas caducadas: clasificar por días reales | F1/F3 | P2 | **hecho 16-dic** | `TTL_PREFIJOS`: 39 reglas por ritmo real (ANU anual, Madrid administrativo anual, DGT/MITMA/Adif trimestral, perfiles MITECO 2023 anual, INE IPC mensual + resto trimestral, IGN/OSM trimestral, SEPE mensual, clima y aforos anual). **90 → 0 sin TTL declarado**; caducadas 1 (carburantes). Commit `48199dec` |
+| DATA-005 | `carburantes`: MITECO HTTP 503 desde el 02-12 | F1/F3 | P2 | pendiente (MITECO) | La única caducada verdadera. 503 re-confirmado a mano el 16-dic (326 B de «Service Unavailable»): es su servicio, no el script. El diario reintenta cada día; cuando MITECO responda, la capa se refresca sola y el aviso se apaga |
+| MCP-001 | Auditoría de las 6 herramientas clave (`es.gis.ficha`, `es.madrid.ficha/indicadores/comparar/trafico`, `es.capa.lista`) | F8 | P2 | **hecho 16-dic** | 6/6 pasan con el caso 28005 vs 28079: comparar devuelve Madrid 3.506.730/5.796,3 frente a Alcalá 203.208/2.308,7 — idéntico a chat y CSV; tráfico declara su truncado (20 celdas de 21.688). Hallazgo: `grupo:"energia"` daba 0 y moría → `_GRUPOS_SINONIMOS` (paraguas) + campo `sugerencia`. Commit `cbf7b243` |
+| MCP-002 | Exportación MCP (CSV/GeoJSON/enlaces) | F8 | P2 | **hecho 16-dic** | `es.exportar`: csv (`;` como el atlas, recorte declarado), geojson y enlace (blob + visor). Alias del catálogo en las dos direcciones. 44 herramientas. Commit `4d11a460` |
+| CHAT-001 | 100 consultas de referencia del chat | F7 | P2 | en curso | Batería ampliada 53 → 100 (21+47+32). Primera pasada: **87/100, mediana 5,6 s**. 8 fallos por agotar MAX_SALTOS=5 → sube a 7; patrón de Barcelona corregido (1.729.553). Re-ejecución en marcha |
+| VISOR-001 | Móvil en Safari de iPhone real | F2 | P2 | pendiente | 375/390/430 px; safe areas; teclado virtual. Needs un iPhone físico — en harness 375×812 ya pasa |
+| TERR-001 | Cantabria como segunda CCAA (plantilla conectores) | F6 | P2 | **hecho 16-dic** | `scripts/cantabria.py`: 102 municipios (INE 2025, 593.964 hab.) + polígono CCAA (Eurostat NUTS, 588.419 hab. 2023). Grupo «Cantabria» en CAPAS: 318 → 320. Ojo documentado: el código de CCAA en gis-ccaa es 05, el 39 es de provincia. Commit `92cd258d` |
+| REND-001 | Medir rendimiento antes/cambiar (§12.3) | F4 | P2 | **hecho 16-dic** | Baseline en frío: DCL 301 ms, load 1354 ms, 57 peticiones, 0,89 MB, 2447 nodos. Ola de 10 capas: +132 peticiones, +1,5 MB (trafico_imd 291 KB, eólicos 247 KB). En caliente: load 2421 ms, 0,76 MB. Hallazgos: catalogo/fuentes se piden 2× (114 KB); 13 peticiones por capa |
+| DOC-001 | README: imagen real del visor + Open Graph | F11 | P3 | **hecho 16-dic** | `docs/img/visor.png` (captura con embalses y EDAR, HUD 887.061 objetos); og:title/description/image/type/url + twitter:card en index.html. Commit `6dcc850a` |
+| DOC-002 | Página de estado y matriz de cobertura (§18) | F3 | P3 | **hecho 16-dic** | `scripts/coverage.py` → `docs/COBERTURA.md`: 339 entradas, caducadas, por grupo/organismo/TTL + matriz completa. El estado vivo sigue en `/api/salud` |
 
 ## Capas caducadas (medido el 16-dic-2026, tarde)
 

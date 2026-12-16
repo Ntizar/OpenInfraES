@@ -47,7 +47,9 @@ MODELO = os.environ.get("OPENINFRA_MODEL") or os.environ.get("NAN_MODELO") or "q
 URL_LLM = os.environ.get("OPENINFRA_LLM_URL", "http://127.0.0.1:4000/v1").rstrip("/")
 URL_LLM_ALT = os.environ.get("OPENINFRA_LLM_URL_ALT", "https://api.nan.builders/v1").rstrip("/")
 URLES_LLM = [u for u in (URL_LLM, URL_LLM_ALT) if u]
-MAX_SALTOS = 5          # llamadas al modelo por pregunta como máximo (4 con herramientas + cierre)
+MAX_SALTOS = 7          # llamadas al modelo por pregunta como máximo (6 con herramientas + cierre).
+                        # Medido en CHAT-001: 8 de los 13 fallos de la batería agotaban el
+                        # presupuesto de 5 antes de poder cerrar la respuesta.
 MAX_ENTRADA = 1200      # caracteres de la pregunta
 MAX_TOOL_CHARS = 12000   # recorte del structuredData que se le devuelve al modelo
 TIMEOUT_LLM = 50
