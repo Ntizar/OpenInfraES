@@ -11,5 +11,8 @@
  "metodo": "CSV justicia -> tabla (sin coords; se cruza por NIF acreedor)",
  "nota": "82207 procedimientos de subasta",
  "aviso": "sin geonomía: tabla de subastas, no capa de puntos",
- "bytes": 37972511
+ "bytes": 27624974,
+ "sha256": "fd21d3581d1ce1ff03b018b3e8d4b58bbf5c3b3ab01347ad6578281a61e94048",
+ "huella_de": "subastas_judiciales.geojson",
+ "sellado": "2026-12-16T20:45:30+00:00"
 }

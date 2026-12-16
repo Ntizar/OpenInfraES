@@ -11,5 +11,8 @@
  "metodo": "CKAN dump MAPA -> puntos (posición actual)",
  "nota": "buques pesqueros con posición",
  "aviso": "posición = última reportada (AIS/VMS), no tiempo real",
- "bytes": 132904209
+ "bytes": 4680745,
+ "sha256": "c9c0766b2d5f7644f55ba497ad54f17428d948c6f9f50117f94daf7bc90ac5b2",
+ "huella_de": "flota_espanola.geojson",
+ "sellado": "2026-12-16T20:45:30+00:00"
 }

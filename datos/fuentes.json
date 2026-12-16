@@ -75,7 +75,8 @@
    "metodo": "Interconexiones internacionales",
    "origen": "fichero",
    "origen_txt": "Fichero",
-   "origen_detalle": "Instalaciones de Enagás (descarga)"
+   "origen_detalle": "Instalaciones de Enagás (descarga)",
+   "bytes": 49123
   },
   "refinerias": {
    "capa": "refinerias",
@@ -184,7 +185,8 @@
    "metodo": "Conducciones de gas",
    "origen": "fichero",
    "origen_txt": "Fichero",
-   "origen_detalle": "Instalaciones de Enagás (descarga)"
+   "origen_detalle": "Instalaciones de Enagás (descarga)",
+   "bytes": 442744
   },
   "generacion-electrica-provincia": {
    "capa": "generacion-electrica-provincia",
@@ -199,7 +201,8 @@
    "metodo": "Reparto provincial de generación",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
-   "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes"
+   "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes",
+   "bytes": 1620118
   },
   "hidrogeno-produccion": {
    "capa": "hidrogeno-produccion",
@@ -321,7 +324,8 @@
    "metodo": "Hermes/0__AEROPUERTOS/2 — query ArcGIS REST, paginado de 500 en 500",
    "origen": "visor",
    "origen_txt": "Otro mapa",
-   "origen_detalle": "Mapa Visor Hermes (MITMA)"
+   "origen_detalle": "Mapa Visor Hermes (MITMA)",
+   "bytes": 56506
   },
   "terminales-mercancias": {
    "capa": "terminales-mercancias",
@@ -383,7 +387,8 @@
    "metodo": "vector tiles MVT z6 + padrón del INE (tabla 2852/2853)",
    "origen": "api",
    "origen_txt": "API",
-   "origen_detalle": "I-ReWater Hub · API de datos"
+   "origen_detalle": "I-ReWater Hub · API de datos",
+   "bytes": 349796
   },
   "edar": {
    "capa": "edar",
@@ -430,7 +435,8 @@
    "metodo": "Overpass API (man_made=*) · 580 con nombre",
    "origen": "osm",
    "origen_txt": "OSM",
-   "origen_detalle": "OpenStreetMap (Overpass API)"
+   "origen_detalle": "OpenStreetMap (Overpass API)",
+   "bytes": 743389
   },
   "carreteras": {
    "capa": "carreteras",
@@ -893,7 +899,7 @@
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "Boletín Hidrológico del MITECO (parte semanal)",
-   "bytes": 927906
+   "bytes": 863582
   },
   "h2": {
    "capa": "h2",
@@ -973,7 +979,8 @@
    "metodo": "Overpass API (man_made=*) · resto: canales de riego, acequias y aducciones",
    "origen": "osm",
    "origen_txt": "OSM",
-   "origen_detalle": "OpenStreetMap (Overpass API)"
+   "origen_detalle": "OpenStreetMap (Overpass API)",
+   "bytes": 727490
   },
   "rios": {
    "capa": "rios",
@@ -1031,13 +1038,13 @@
    "licencia": "abierta con atribución",
    "actualizado": "2026-12-09",
    "descargado": "2026-12-16",
-   "features": 69,
+   "features": 76,
    "url": "https://www.seismicportal.eu/fdsnws/event/1/query",
    "metodo": "FDSN query con bbox de Espana",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 22791
+   "bytes": 25052
   },
   "paradas-autobus": {
    "capa": "paradas-autobus",
@@ -1096,16 +1103,16 @@
    "fuente": "NASA FIRMS",
    "editor": "NASA LANCE / EOSDIS",
    "licencia": "Datos abiertos NASA (FIRMS/LANCE) · atribución «NASA FIRMS»",
-   "actualizado": "2026-12-16T12:42:33Z",
+   "actualizado": "2026-12-16T20:42:33Z",
    "descargado": "2026-12-16",
-   "features": 71,
+   "features": 78,
    "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/",
    "metodo": "CSV por región de 24 h (MODIS C6.1 y VIIRS NOAA-20), sin clave; píxeles agrupados a 3 km",
    "aviso": "Teledetección, no parte oficial: una quema agrícola o una industria también sale como píxel caliente. La caja peninsular puede incluir focos de Portugal o del sur de Francia en la raya.",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes",
-   "bytes": 20170
+   "bytes": 22151
   },
   "calidad-aire-vivo": {
    "capa": "calidad-aire-vivo",
@@ -1113,16 +1120,16 @@
    "fuente": "MITECO",
    "editor": "MITECO · Índice Nacional de Calidad del Aire",
    "licencia": "Reutilización libre con atribución (© MITECO)",
-   "actualizado": "2026-12-16T11:00:00",
+   "actualizado": "2026-12-16T19:00:00",
    "descargado": "2026-12-16",
-   "features": 545,
+   "features": 541,
    "url": "https://ica.miteco.es/datos/ica-ultima-hora.csv",
    "metodo": "CSV nacional de la última hora; índice ≥10 se divide entre 10 y se marca parcial",
    "aviso": "Datos provisionales y no validados, y el índice es el peor de los contaminantes de esa estación (PM10, PM2,5, O3, NO2, SO2). Una estación «parcial» midió menos contaminantes de los que puede medir.",
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "Fichero descargado del organismo",
-   "bytes": 173549
+   "bytes": 173312
   },
   "peajes": {
    "capa": "peajes",
@@ -1628,15 +1635,15 @@
    "fuente": "Operadores (Renfe)",
    "editor": "GTFS-Realtime",
    "licencia": "condiciones del editor",
-   "actualizado": "2026-12-16T12:42:33",
-   "descargado": "2026-12-16T12:42:34",
-   "features": 491,
+   "actualizado": "2026-12-16T20:42:32",
+   "descargado": "2026-12-16T20:42:34",
+   "features": 382,
    "url": "https://gtfsrt.renfe.com/vehicle_positions.pb",
    "metodo": "protobuf GTFS-RT, refresco continuo",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 140260
+   "bytes": 109101
   },
   "aemet-zonas": {
    "capa": "aemet-zonas",
@@ -1676,15 +1683,15 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-16T13:30",
-   "descargado": "2026-12-16T12:42:35Z",
+   "actualizado": "2026-12-16T21:30",
+   "descargado": "2026-12-16T20:42:35Z",
    "features": 52,
    "url": "https://open-meteo.com/",
    "metodo": "modelo ICON/GFS por provincia sobre el shape de nuts3_es.geojson (consulta en el centroide, pintado en el poligono), paso 15 min",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Interpolación IDW sobre Open-Meteo",
-   "bytes": 48876
+   "bytes": 48729
   },
   "clima-viento": {
    "capa": "clima-viento",
@@ -1692,15 +1699,15 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-16T13:30",
-   "descargado": "2026-12-16T12:42:35Z",
+   "actualizado": "2026-12-16T21:30",
+   "descargado": "2026-12-16T20:42:35Z",
    "features": 52,
    "url": "https://open-meteo.com/",
    "metodo": "interpolacion IDW vectorial sobre rejilla propia, barbas de 2 vertices; rejilla aparte para Canarias",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes",
-   "bytes": 54311
+   "bytes": 53978
   },
   "alojamiento-ign": {
    "capa": "alojamiento-ign",
@@ -1769,6 +1776,23 @@
    "origen_txt": "API REST del IGN",
    "origen_detalle": "Capa 18 de 02_redes_transporte, con agrupación y longitud",
    "bytes": 2081739
+  },
+  "cantabria-municipios": {
+   "capa": "cantabria-municipios",
+   "titulo": "Municipios de Cantabria (INE 2025)",
+   "fuente": "INE · padrón 2025, vía datos/municipios.geojson (corte provincia 39)",
+   "editor": "INE · padrón 2025, vía datos/municipios.geojson (corte provincia 39)",
+   "licencia": "INE · licencia de reutilización de datos oficiales (RPDC)",
+   "actualizado": null,
+   "descargado": null,
+   "features": 102,
+   "fecha_dato": null,
+   "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_P&cid=1254735576193",
+   "metodo": null,
+   "origen": "sin",
+   "origen_txt": "Sin declarar",
+   "origen_detalle": "Sin declarar",
+   "bytes": 151059
   },
   "ciclismo-madrid": {
    "capa": "ciclismo-madrid",
@@ -2047,16 +2071,17 @@
    "titulo": "clima-provincias",
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo",
-   "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-16T13:30",
-   "descargado": "2026-12-16T12:42:35Z",
+   "licencia": "CC BY 4.0 · atribuir a Open-Meteo y al modelo (ICON/GFS)",
+   "actualizado": null,
+   "descargado": null,
    "features": 52,
-   "fecha_dato": null,
+   "fecha_dato": "2026-12-16T13:30",
    "url": "https://open-meteo.com/",
-   "metodo": "modelo ICON/GFS por provincia sobre el shape de nuts3_es.geojson (consulta en el centroide, pintado en el polígono), paso 15 min",
+   "metodo": null,
    "origen": "elaborado",
    "origen_txt": "Elaborado",
-   "origen_detalle": "Interpolación IDW sobre Open-Meteo"
+   "origen_detalle": "Interpolación IDW sobre Open-Meteo",
+   "bytes": 48729
   },
   "clima": {
    "capa": "clima",
@@ -2064,8 +2089,8 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-16T13:30",
-   "descargado": "2026-12-16T12:42:35Z",
+   "actualizado": "2026-12-16T21:30",
+   "descargado": "2026-12-16T20:42:35Z",
    "features": 52,
    "fecha_dato": null,
    "url": "https://open-meteo.com/",
@@ -2142,6 +2167,23 @@
    "origen_detalle": "Capa 23 de 02_redes_transporte",
    "bytes": 31393
   },
+  "flota-espanola": {
+   "capa": "flota-espanola",
+   "titulo": "Situación de la flota española",
+   "fuente": "Ministerio de Agricultura, Pesca y Alimentación",
+   "editor": "Ministerio de Agricultura, Pesca y Alimentación",
+   "licencia": "CC BY 4.0",
+   "actualizado": null,
+   "descargado": null,
+   "features": 197131,
+   "fecha_dato": "",
+   "url": "https://servicio.mapa.gob.es/ckan/datastore/dump/618355ac-d554-4bee-8206-a7d643c8e18f",
+   "metodo": "CKAN dump MAPA -> puntos (posición actual)",
+   "origen": "sin",
+   "origen_txt": "Sin declarar",
+   "origen_detalle": "Sin declarar",
+   "bytes": 4680745
+  },
   "gis-ccaa": {
    "capa": "gis-ccaa",
    "titulo": "Farmacias por 10.000 hab. y colegios · comunidad autónoma · 2023",
@@ -2175,6 +2217,23 @@
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
    "bytes": 44509
+  },
+  "guardia-civil-dependencias": {
+   "capa": "guardia-civil-dependencias",
+   "titulo": "Dependencias de atención a la ciudadanía · Guardia Civil",
+   "fuente": "Guardia Civil (Ministerio del Interior)",
+   "editor": "Guardia Civil (Ministerio del Interior)",
+   "licencia": "CC BY 4.0",
+   "actualizado": null,
+   "descargado": null,
+   "features": 2445,
+   "fecha_dato": "",
+   "url": "https://web.guardiacivil.es/.galleries/Documentos/listado-dependenciasde-atencion-ciudadania-Guardia-Civil.csv",
+   "metodo": "CSV GC -> puntos",
+   "origen": "fichero",
+   "origen_txt": "Fichero",
+   "origen_detalle": "Fichero descargado del organismo",
+   "bytes": 628321
   },
   "incendios-effis": {
    "capa": "incendios-effis",
@@ -4828,6 +4887,23 @@
    "origen_detalle": "Fichero descargado del organismo",
    "bytes": 2073355
   },
+  "parque-viviendas": {
+   "capa": "parque-viviendas",
+   "titulo": "Parque de viviendas (provincia/CCAA)",
+   "fuente": "Ministerio de Vivienda y Agenda Urbana",
+   "editor": "Ministerio de Vivienda y Agenda Urbana",
+   "licencia": "CC BY 4.0",
+   "actualizado": null,
+   "descargado": null,
+   "features": 51,
+   "fecha_dato": "",
+   "url": "https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP002_01.csv",
+   "metodo": "CSV MIVAU VDP002_01 -> provincial (último periodo, centroide provincial)",
+   "origen": "fichero",
+   "origen_txt": "Fichero",
+   "origen_detalle": "Fichero descargado del organismo",
+   "bytes": 13064
+  },
   "patrimonio-ign": {
    "capa": "patrimonio-ign",
    "titulo": "Patrimonio cultural (IGN)",
@@ -4946,6 +5022,23 @@
    "origen_detalle": "Sin declarar",
    "bytes": 390081
   },
+  "precio-suelo": {
+   "capa": "precio-suelo",
+   "titulo": "Precio medio del suelo (€/m², provincia)",
+   "fuente": "Ministerio de Vivienda y Agenda Urbana",
+   "editor": "Ministerio de Vivienda y Agenda Urbana",
+   "licencia": "CC BY 4.0",
+   "actualizado": null,
+   "descargado": null,
+   "features": 54,
+   "fecha_dato": "",
+   "url": "https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP004_01.csv",
+   "metodo": "CSV MIVAU VDP004_01 -> provincial (último periodo, centroide provincial)",
+   "origen": "fichero",
+   "origen_txt": "Fichero",
+   "origen_detalle": "Fichero descargado del organismo",
+   "bytes": 16967
+  },
   "puentes-rce": {
    "capa": "puentes-rce",
    "titulo": "Puentes y viaductos de la RCE",
@@ -4979,6 +5072,23 @@
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
    "bytes": 608073
+  },
+  "recarga-vehiculos": {
+   "capa": "recarga-vehiculos",
+   "titulo": "Puntos de recarga de vehículos eléctricos",
+   "fuente": "MITECO",
+   "editor": "MITECO",
+   "licencia": "CC BY 4.0",
+   "actualizado": null,
+   "descargado": null,
+   "features": 43552,
+   "fecha_dato": "",
+   "url": "https://energia.serviciosmin.gob.es/Ripree/ExportarInstalaciones/GenerarExcel",
+   "metodo": "Ripree GenerarExcel (UTF-16) -> puntos",
+   "origen": "sin",
+   "origen_txt": "Sin declarar",
+   "origen_detalle": "Sin declarar",
+   "bytes": 23693195
   },
   "residencias-ign": {
    "capa": "residencias-ign",
@@ -5031,6 +5141,23 @@
    "origen_detalle": "Capa 4 de 07_orografia_paisaje",
    "bytes": 2248081
   },
+  "subastas-judiciales": {
+   "capa": "subastas-judiciales",
+   "titulo": "Subastas judiciales",
+   "fuente": "Ministerio de Justicia",
+   "editor": "Ministerio de Justicia",
+   "licencia": "CC BY 4.0",
+   "actualizado": null,
+   "descargado": null,
+   "features": 82207,
+   "fecha_dato": "",
+   "url": "https://catalogodatos.justicia.es/csv/Subastas_Judiciales.csv",
+   "metodo": "CSV justicia -> tabla (sin coords; se cruza por NIF acreedor)",
+   "origen": "fichero",
+   "origen_txt": "Fichero",
+   "origen_detalle": "Fichero descargado del organismo",
+   "bytes": 27624974
+  },
   "tejido-productivo": {
    "capa": "tejido-productivo",
    "titulo": "Ocupados por rama de actividad (Censo 2024)",
@@ -5047,6 +5174,23 @@
    "origen_txt": "Fichero",
    "origen_detalle": "Fichero descargado del organismo",
    "bytes": 1175984
+  },
+  "telecom-geografico": {
+   "capa": "telecom-geografico",
+   "titulo": "Telecomunicaciones · cobertura por provincia",
+   "fuente": "CNMC",
+   "editor": "CNMC",
+   "licencia": "CC BY 4.0",
+   "actualizado": null,
+   "descargado": null,
+   "features": 49,
+   "fecha_dato": "",
+   "url": "https://catalogodatos.cnmc.es/datastore/dump/84ad8266-b922-47f9-8d06-25a9a6cefb35",
+   "metodo": "CKAN dump CNMC -> provincial (último año, centroide)",
+   "origen": "sin",
+   "origen_txt": "Sin declarar",
+   "origen_detalle": "Sin declarar",
+   "bytes": 21450
   },
   "trafico-ccaa": {
    "capa": "trafico-ccaa",
@@ -5116,6 +5260,23 @@
    "origen_detalle": "Servicio web del organismo",
    "bytes": 373916
   },
+  "valor-tasado": {
+   "capa": "valor-tasado",
+   "titulo": "Valor tasado de la vivienda (provincia)",
+   "fuente": "Ministerio de Vivienda y Agenda Urbana",
+   "editor": "Ministerio de Vivienda y Agenda Urbana",
+   "licencia": "CC BY 4.0",
+   "actualizado": null,
+   "descargado": null,
+   "features": 49,
+   "fecha_dato": "",
+   "url": "https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP006_01.csv",
+   "metodo": "CSV MIVAU VDP006_01 -> provincial (último periodo, centroide provincial)",
+   "origen": "fichero",
+   "origen_txt": "Fichero",
+   "origen_detalle": "Fichero descargado del organismo",
+   "bytes": 12761
+  },
   "vertidos": {
    "capa": "vertidos",
    "titulo": "Puntos de vertido de aguas residuales (MITECO)",
@@ -5149,6 +5310,23 @@
    "origen_txt": "API REST del IGN",
    "origen_detalle": "Capa 19 de 02_redes_transporte, con firme y longitud",
    "bytes": 2818161
+  },
+  "vivienda-protegida": {
+   "capa": "vivienda-protegida",
+   "titulo": "Vivienda protegida y rehabilitación (provincia)",
+   "fuente": "Ministerio de Vivienda y Agenda Urbana",
+   "editor": "Ministerio de Vivienda y Agenda Urbana",
+   "licencia": "CC BY 4.0",
+   "actualizado": null,
+   "descargado": null,
+   "features": 52,
+   "fecha_dato": "",
+   "url": "https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP007_01.csv",
+   "metodo": "CSV MIVAU VDP007_01 -> provincial (último periodo, centroide provincial)",
+   "origen": "fichero",
+   "origen_txt": "Fichero",
+   "origen_detalle": "Fichero descargado del organismo",
+   "bytes": 16681
   },
   "vivienda-turistica": {
    "capa": "vivienda-turistica",
@@ -5768,6 +5946,33 @@
    "ahorro_pct": 72.6,
    "kb": 726
   },
+  "canales-miteco.geojson": {
+   "id": "canales-miteco.geojson",
+   "tolerancia": 0.0008,
+   "features": 792,
+   "vertices_antes": 51293,
+   "vertices_despues": 21550,
+   "ahorro_pct": 58.0,
+   "kb": 710
+  },
+  "irewater_hib_nuts2.geojson": {
+   "id": "irewater_hib_nuts2.geojson",
+   "tolerancia": 0.002,
+   "features": 16,
+   "vertices_antes": 67037,
+   "vertices_despues": 15385,
+   "ahorro_pct": 77.0,
+   "kb": 342
+  },
+  "miteco-agua-estado-masas-aguasub-2027-global.geojson": {
+   "id": "miteco-agua-estado-masas-aguasub-2027-global.geojson",
+   "tolerancia": 0.002,
+   "features": 804,
+   "vertices_antes": 121339,
+   "vertices_despues": 63214,
+   "ahorro_pct": 47.9,
+   "kb": 2145
+  },
   "edar.geojson": {
    "id": "edar.geojson",
    "tolerancia": 0.0,
@@ -5805,5 +6010,5 @@
    "kb": 6
   }
  },
- "total_capas": 339
+ "total_capas": 349
 }

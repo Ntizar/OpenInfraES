@@ -11,5 +11,8 @@
  "metodo": "CSV MIVAU VDP004_01 -> provincial (último periodo, centroide provincial)",
  "nota": "posición = centroide provincial (dibujo, no sede)",
  "aviso": "tabla provincial sin coords propias; se cruza por provincia",
- "bytes": 16967
+ "bytes": 16967,
+ "sha256": "692f1fa8846aa816810f3b04bd58970da76e7502429e5988e65301652aeb3e2d",
+ "huella_de": "precio_suelo.geojson",
+ "sellado": "2026-12-16T20:45:30+00:00"
 }

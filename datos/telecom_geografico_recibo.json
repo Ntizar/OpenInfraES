@@ -11,5 +11,8 @@
  "metodo": "CKAN dump CNMC -> provincial (último año, centroide)",
  "nota": "accesos y estaciones base por provincia y servicio",
  "aviso": "estadística provincial (no puntos de instalación)",
- "bytes": 21450
+ "bytes": 21450,
+ "sha256": "59ddaa51475a8318548c1a9a490f942a0ed2be1326f46d8816842179bda79334",
+ "huella_de": "telecom_geografico.geojson",
+ "sellado": "2026-12-16T20:45:30+00:00"
 }

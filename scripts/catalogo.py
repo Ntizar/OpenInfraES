@@ -50,6 +50,13 @@ ORGANISMO = {
     # Open-Meteo no produce el dato: agrega los modelos ICON (DWD) y GFS (NOAA). Jerarquía 2.
     "Open-Meteo": "Open-Meteo",
     "ANU RE100": "ANU RE100",
+    # Oleada 1 (16-dic-2026): ministerios españoles, reutilización Ley 37/2007
+    "Ministerio de Vivienda y Agenda Urbana": "MIVAU",
+    "Ministerio de Justicia": "Justicia",
+    "CNMC": "CNMC",
+    "Ministerio de Agricultura, Pesca y Alimentación": "MAPA",
+    "MITECO": "MITECO",
+    "Guardia Civil (Ministerio del Interior)": "Interior",
 }
 
 # --- licencia en tres estados (P3) ---
@@ -123,6 +130,16 @@ LICENCIA = {
     "ANU RE100": ("pendiente", "Sin licencia de reutilización publicada para el dataset; "
                               "el código PHES_Searching es GPL-3.0. Confirmar con ANU.",
                   "https://re100.eng.anu.edu.au/pumped_hydro_atlas/"),
+    # Oleada 1 (16-dic-2026): ministerios españoles — reutilización Ley 37/2007 con atribución
+    "MIVAU": ("si", "Reutilización Ley 37/2007 · Ministerio de Vivienda y Agenda Urbana",
+              "https://www.mivau.gob.es/es-ES/Transparencia/Paginas/Aviso-legal.aspx"),
+    "Justicia": ("si", "Reutilización Ley 37/2007 · Ministerio de Justicia",
+                 "https://www.mjusticia.gob.es/es/Portal/Paginas/Aviso-Legal.aspx"),
+    "CNMC": ("si", "Reutilización Ley 37/2007 · CNMC", "https://www.cnmc.es/aviso-legal"),
+    "MAPA": ("si", "Reutilización Ley 37/2007 · Ministerio de Agricultura, Pesca y Alimentación",
+             "https://www.mapa.gob.es/es/aviso-legal/"),
+    "Interior": ("si", "Reutilización Ley 37/2007 · Ministerio del Interior / Guardia Civil",
+                 "https://www.guardiacivil.es/es/web/guardia-civil/aviso_legal/index.html"),
 }
 
 # --- frescura (P2): el TTL lo define la fuente, no la comodidad del servidor ---

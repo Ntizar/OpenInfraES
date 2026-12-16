@@ -11,5 +11,8 @@
  "metodo": "CSV MIVAU VDP007_01 -> provincial (último periodo, centroide provincial)",
  "nota": "posición = centroide provincial (dibujo, no sede)",
  "aviso": "tabla provincial sin coords propias; se cruza por provincia",
- "bytes": 16681
+ "bytes": 16681,
+ "sha256": "e045f87e76fb168a28d3702e13ead3597c0d4c451dd8d681ad72b58ad9363074",
+ "huella_de": "vivienda_protegida.geojson",
+ "sellado": "2026-12-16T20:45:30+00:00"
 }
