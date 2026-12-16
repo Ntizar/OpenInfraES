@@ -1,5 +1,7 @@
 # OpenInfraES — la infraestructura de España, en datos
 
+![OpenInfraES — el visor con embalses y depuradoras sobre el centro de España](docs/img/visor.png)
+
 [Madrid en el mapa](https://openinfraes-ntizar-ntizar.apps.nan.builders/#madrid) · **[Comparador de Madrid](https://openinfraes-ntizar-ntizar.apps.nan.builders/madrid.html)** · [Fuentes y método](docs/ATLAS-MADRID.md) · 179 municipios, 21 distritos y 131 barrios.
 [Fichas GIS por municipio, provincia y comunidad](docs/GIS.md) · [Tasación de vivienda libre en Madrid](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=9&lat=40.53&lng=-3.81&c=madrid-tasacion) · MCP `es.gis.ficha`
 
