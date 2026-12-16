@@ -1820,6 +1820,103 @@ _SINONIMOS = {
 }
 
 
+def _csv_celda(v) -> str:
+    s = "" if v is None else (v if isinstance(v, str) else json.dumps(v, ensure_ascii=False))
+    return '"' + s.replace('"', '""') + '"' if any(ch in s for ch in '";\n') else s
+
+
+def t_exportar(args: dict) -> dict:
+    """MCP-002: exportar una capa del visor a CSV, GeoJSON o enlace.
+
+    El CSV solo existía en el atlas del visor (#csv-atlas); el plan §11 lo pide desde
+    cualquier capa. Los tres formatos:
+      csv      → tabla con `;` (la usa el visor), campos del primer objeto, hasta `limite`
+      geojson  → FeatureCollection recortada a `limite` objetos
+      enlace   → blob de GitHub + ficha del visor, sin payload
+    El recorte se DECLARA siempre: total, devueltos y límite en el payload y el texto.
+    """
+    t0 = time.time()
+    cid = args.get("capa") or args.get("id")
+    formato = (args.get("formato") or "csv").lower()
+    if formato not in ("csv", "geojson", "enlace"):
+        return error("es.exportar", f"Formato desconocido: {formato}", "csv, geojson o enlace")
+    limite = max(1, min(int(args.get("limite") or 2000), 50000))
+    if not cid:
+        raise KeyError("capa")
+
+    capas = {c["id"]: c for c in _capas_visor()}
+    c = capas.get(cid)
+    if not c:
+        # Alias del catálogo en las dos direcciones: «subestaciones» es «red-electrica» y
+        # viceversa — la que vive en CAPAS no siempre es la que se consulta.
+        alias: dict[str, str] = {}
+        for k, v in catalogo()["capas"].items():
+            if v.get("alias_de"):
+                alias[k] = v["alias_de"]
+                alias.setdefault(v["alias_de"], k)
+        base, _vueltas = cid, set()
+        while base in alias and base not in _vueltas:
+            _vueltas.add(base)
+            base = alias[base]
+            if base in capas:
+                c, cid = capas[base], base
+                break
+    if not c or not c.get("rel"):
+        return error("es.exportar", f"Capa no exportable: {cid}",
+                     "Comprueba el id con es.capa.lista (las WMS no tienen objetos)")
+    ruta = DATOS / c["rel"]
+    if not ruta.is_file():
+        raise FaltaFichero(f"datos/{c['rel']}")
+
+    blob = f"https://github.com/Ntizar/OpenInfraES/blob/main/datos/{c['rel']}"
+    mapa = f"https://openinfraes-ntizar-ntizar.apps.nan.builders/#c={cid}"
+
+    if formato == "enlace":
+        texto = (f"{cid} · {c.get('etiqueta')} · {c.get('objetos')} objetos · {c.get('organismo')}\n"
+                 f"blob: {blob}\nvisor: {mapa}")
+        datos = {"capa": cid, "etiqueta": c.get("etiqueta"), "formato": "enlace",
+                 "total": c.get("objetos"), "fichero": c["rel"], "organismo": c.get("organismo"),
+                 "fecha_dato": c.get("fecha_dato"), "enlaces": {"blob": blob, "visor": mapa}}
+        return responder("es.exportar", texto, datos, [cid], [cid], t0)
+
+    crudo = json.loads(ruta.read_text(encoding="utf-8"))
+    feats = crudo.get("features") or []
+    total = len(feats)
+
+    if formato == "geojson":
+        recortado = dict(crudo)
+        recortado["features"] = feats[:limite]
+        cuerpo = json.dumps(recortado, ensure_ascii=False)
+        texto = (f"{cid} · {min(limite, total)} de {total} objetos (GeoJSON).\n"
+                 + cuerpo[:600] + ("\n…" if len(cuerpo) > 600 else ""))
+        datos = {"capa": cid, "etiqueta": c.get("etiqueta"), "formato": "geojson",
+                 "total": total, "devueltos": min(limite, total), "limite": limite,
+                 "fichero": c["rel"], "organismo": c.get("organismo"), "fecha_dato": c.get("fecha_dato"),
+                 "enlaces": {"blob": blob, "visor": mapa}, "geojson": cuerpo}
+        return responder("es.exportar", texto, datos, [cid], [cid], t0)
+
+    # csv
+    campos: list[str] = []
+    for f in feats[:200]:
+        for k in (f.get("properties") or {}):
+            if k not in campos:
+                campos.append(k)
+    lineas = [";".join(campos)]
+    for f in feats[:limite]:
+        p = f.get("properties") or {}
+        lineas.append(";".join(_csv_celda(p.get(k)) for k in campos))
+    devueltos = min(limite, total)
+    texto = "\n".join(lineas[:8]) + ("\n…" if devueltos > 7 else "")
+    texto += (f"\n\n{cid} · {devueltos} de {total} filas · {c.get('organismo')} · "
+              f"dato {c.get('fecha_dato')} · blob: {blob}")
+    datos = {"capa": cid, "etiqueta": c.get("etiqueta"), "formato": "csv",
+             "total": total, "devueltos": devueltos, "limite": limite,
+             "campos": campos, "fichero": c["rel"], "organismo": c.get("organismo"),
+             "fecha_dato": c.get("fecha_dato"), "enlaces": {"blob": blob, "visor": mapa},
+             "csv": "\n".join(lineas)}
+    return responder("es.exportar", texto, datos, [cid], [cid], t0)
+
+
 def t_capa_lista(args: dict) -> dict:
     t0 = time.time()
     capas = _capas_visor()
@@ -4983,6 +5080,25 @@ HERRAMIENTAS = [
             },
         },
         "ejemplo": {"nombre": "Zamora"},
+    },
+    # ---- Exportación: el CSV vivía solo en el atlas del visor (MCP-002) ----
+    {
+        "name": "es.exportar",
+        "fn": t_exportar,
+        "description": "Exporta una capa del visor: tabla CSV (separador `;`, como el atlas del visor), "
+                       "GeoJSON recortado o enlaces (blob de GitHub + visor). El recorte se declara "
+                       "siempre: total, devueltos y límite.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "capa": {"type": "string", "description": "id de capa (es.capa.lista); admite alias"},
+                "formato": {"type": "string", "enum": ["csv", "geojson", "enlace"],
+                            "description": "csv (defecto), geojson o enlace"},
+                "limite": {"type": "integer", "description": "máx. filas u objetos (defecto 2000, máx 50000)"},
+            },
+            "required": ["capa"],
+        },
+        "ejemplo": {"capa": "embalses", "formato": "csv", "limite": 50},
     },
     # ---- Capas genéricas: cualquier capa del visor, no solo las 14 cocinadas ----
     {
