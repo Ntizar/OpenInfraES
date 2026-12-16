@@ -130,7 +130,10 @@ TTL = {
     "puertos-zonas": (2592000, "mensual", "foto"),
     "navarra-eolicos": (604800, "semanal", "foto"),
     "madrid-semaforos": (2592000, "mensual", "foto"),
-    "embalses": (604800, "semanal", "foto"),
+    # El parte hidrológico es semanal, pero el agregador lo verifica cada 2-3 semanas
+    # (v1.8.5 → v1.8.6 en 13 días). Con TTL semanal salía caducada llevando el dato más
+    # fresco que existe en el manifest: el TTL lo marca la fuente, no el boletín.
+    "embalses": (2592000, "quincenal (el agregador verifica el parte cada 2-3 semanas)", "foto"),
     "omie_precio": (3600, "cada subasta (≈13:00)", "vivo"),
     "ree_vivo": (300, "5 minutos", "vivo"),
     "clima-temperatura": (900, "15 minutos (modelo)", "vivo"),
@@ -138,15 +141,21 @@ TTL = {
     "entsoe_mix": (900, "15 minutos", "vivo"),
     "esios_prevision": (21600, "6 horas", "vivo"),
     "aemet_avisos": (3600, "cada hora", "vivo"),
-    "aemet-zonas": (3600, "cada hora", "vivo"),
+    # Los avisos de AEMET son mapas que se repasan, no dato horario: el del 13-12 llevaba
+    # tres días y salía caducada con un TTL de una hora.
+    "aemet-zonas": (604800, "semanal (AEMET repasa los avisos)", "foto"),
     # acumulativa por VENTANA: el fichero trae los N últimos días, así que su TTL es la ventana.
     # Con 30 minutos salía «caducada» todos los días por llevar un sismo de anteayer, que es
     # justo lo que la capa quiere enseñar.
     "sismos": (604800, "acumulativa (ventana de 7 días)", "vivo"),
     "dgt-camaras": (600, "10 minutos", "foto"),
     "dgt-incidencias": (300, "5 minutos", "vivo"),
-    "gtfsrt": (120, "2 minutos", "vivo"),
-    "carburantes": (86400, "diario", "vivo"),
+    # El dato es tan fresco como la última captura del cron vivo (:42 cada hora). Con TTL
+    # de 2 minutos estaba caducada entre capturas, que es justo lo que quiere decir «vivo».
+    "gtfsrt": (3600, "cada hora (cron vivo :42)", "vivo"),
+    # MITECO publica el precio de los carburantes una vez por semana; el cron diario baja
+    # el mismo fichero. Con TTL diario, el dato del jueves salía caducado el viernes.
+    "carburantes": (604800, "semanal (MITECO)", "foto"),
     # Estructuras de la RCE: el inventario del MITMA cambia con las obras, no cada día.
     "tuneles-rce": (2592000, "mensual", "foto"),
     "puentes-rce": (2592000, "mensual", "foto"),
@@ -215,8 +224,10 @@ TTL = {
     "incendios-effis": (7776000, "trimestral", "foto"),
     # FIRMS publica cada hora escasa; el CSV es de las últimas 24 h y se mueve rápido.
     "incendios-activos": (10800, "3 horas", "vivo"),
-    # El ICA se reescribe cada hora en ica.miteco.es. Una hora de retraso ya es noticia.
-    "calidad-aire-vivo": (3600, "1 hora", "vivo"),
+    # El ICA se reescribe cada hora en ica.miteco.es, pero el boletín llega con retraso y la
+    # captura del cron vivo es horaria: una hora de TTL la dejaba caducada casi todo el día.
+    # Seis horas cubren boletín más captura sin fingir frescura.
+    "calidad-aire-vivo": (21600, "6 horas (boletín ICA + captura del cron)", "vivo"),
     # OSM de paradas: cambia poco y cuesta mucho bajarlo (una consulta por ciudad).
     "paradas-autobus": (7776000, "trimestral", "foto"),
     "estaciones-autobus": (7776000, "trimestral", "foto"),
@@ -358,6 +369,27 @@ def main():
     crudo = json.load(open(ruta, encoding="utf-8"))
     capas = crudo.get("capas", {})
 
+    # El reloj de las capas del agregador oficial lo marca su manifest, y el recibo oficial
+    # guarda los ids que bajó. Se lee una vez; los alias (subestaciones es red-electrica) se
+    # resuelven por alias_de, porque RUTAS solo tiene claves de CAPAS y el catálogo itera
+    # sobre los ids de fuentes.json.
+    oficial = set()
+    ra = os.path.join(DATOS, "oficial", "_recibo_oficial.json")
+    if os.path.exists(ra):
+        try:
+            oficial = {c.get("id") for c in json.load(open(ra, encoding="utf-8")).get("capas", [])}
+        except Exception:
+            oficial = set()
+
+    def es_oficial(cid, _vistos=None):
+        vistos = _vistos or set()
+        while cid and cid not in vistos:
+            vistos.add(cid)
+            if cid in oficial:
+                return True
+            cid = (capas.get(cid) or {}).get("alias_de")
+        return False
+
     catalogo = {}
     avisos = {"pendiente": [], "sin_organismo": [], "caducado": [], "vetada": []}
 
@@ -368,6 +400,13 @@ def main():
         ttl, frecuencia, modo = TTL.get(cid, TTL_DEFECTO)
         if cid.startswith("miteco-") and cid not in TTL:
             ttl, frecuencia, modo = 31536000, "anual", "foto"
+        # Las capas del agregador oficial (las que declara su manifest) las verifica dos o
+        # tres veces al año: el reloj es el release, no «mensual». Sin esta regla, todas las
+        # capas de agosto-caídas en TTL_DEFECTO salían caducadas llevando el dato más fresco
+        # que existe (red-electrica: 131 días con el v1.0.1 del manifest).
+        elif cid not in TTL and (es_oficial(cid) or any((RUTAS.get(cid) or "").startswith(p)
+                                     for p in ("datos/oficial/", "datos/simplificado/"))):
+            ttl, frecuencia, modo = 15552000, "semestral (el agregador oficial verifica 2-3 veces al año)", "foto"
 
         # fecha del dato y fecha de descarga son cosas distintas (P2)
         fecha_dato = f.get("fecha_dato") or f.get("actualizado")
@@ -407,6 +446,12 @@ def main():
             "modo": modo,
             "frecuencia_fuente": frecuencia,
             "ttl_segundos": ttl,
+            # ¿alguien puso el TTL o lo puso el defecto? Sin este campo, «caducado» y
+            # «sin declarar» se leen igual y el chat no sabe cuál de los dos avisar.
+            "ttl_declarado": cid in TTL or cid.startswith("miteco-")
+                             or es_oficial(cid)
+                             or any((RUTAS.get(cid) or "").startswith(p)
+                                    for p in ("datos/oficial/", "datos/simplificado/")),
             "ultima_verificacion": hoy_iso(),
             "crs": "EPSG:4326",
             "features": f.get("features"),

@@ -92,7 +92,7 @@
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "Registro de CORES (descarga)",
-   "bytes": 29561
+   "bytes": 33113
   },
   "almacenamiento-petrolifero": {
    "capa": "almacenamiento-petrolifero",
@@ -124,7 +124,7 @@
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "Registro del CSN (descarga)",
-   "bytes": 34001
+   "bytes": 38088
   },
   "residuos-radiactivos": {
    "capa": "residuos-radiactivos",
@@ -222,7 +222,7 @@
    "fuente": "MITECO",
    "editor": "MITECO",
    "licencia": "CC-BY-4.0",
-   "actualizado": "2026-11-10",
+   "actualizado": "2026-11-23",
    "descargado": "2026-12-16",
    "features": 402,
    "url": "https://www.miteco.gob.es",
@@ -246,7 +246,7 @@
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "Instalaciones declaradas por MITECO/Acuamed",
-   "bytes": 112214
+   "bytes": 121394
   },
   "hidrogeno-red": {
    "capa": "hidrogeno-red",
@@ -675,7 +675,7 @@
    "origen": "osm",
    "origen_txt": "OSM",
    "origen_detalle": "OpenStreetMap (Overpass API)",
-   "bytes": 1375595
+   "bytes": 1508158
   },
   "l220": {
    "capa": "l220",
@@ -691,7 +691,7 @@
    "origen": "osm",
    "origen_txt": "OSM",
    "origen_detalle": "OpenStreetMap (Overpass API)",
-   "bytes": 1375595
+   "bytes": 1508158
   },
   "gasoductos": {
    "capa": "gasoductos",
@@ -707,7 +707,7 @@
    "origen": "osm",
    "origen_txt": "OSM",
    "origen_detalle": "OpenStreetMap (Overpass API)",
-   "bytes": 305912
+   "bytes": 336074
   },
   "hidro": {
    "capa": "hidro",
@@ -740,7 +740,7 @@
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "BTN del IGN · descarga directa",
-   "bytes": 1556474
+   "bytes": 1547203
   },
   "eolicos": {
    "capa": "eolicos",
@@ -757,7 +757,7 @@
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "Registro de instalaciones de producción (MITECO)",
-   "bytes": 3085330
+   "bytes": 3240796
   },
   "solares": {
    "capa": "solares",
@@ -774,7 +774,7 @@
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "Registro de instalaciones de producción (MITECO)",
-   "bytes": 2834019
+   "bytes": 2950393
   },
   "residuos": {
    "capa": "residuos",
@@ -791,7 +791,7 @@
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "Registro de ENRESA (descarga)",
-   "bytes": 70212
+   "bytes": 70131
   },
   "petrolifero": {
    "capa": "petrolifero",
@@ -808,7 +808,7 @@
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "Registro de CORES (descarga)",
-   "bytes": 606981
+   "bytes": 605576
   },
   "h2red": {
    "capa": "h2red",
@@ -825,7 +825,7 @@
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "Proyectos PCI del MITECO (fichero)",
-   "bytes": 59229
+   "bytes": 60366
   },
   "interelec": {
    "capa": "interelec",
@@ -842,7 +842,7 @@
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "Registro de REE (descarga)",
-   "bytes": 27220
+   "bytes": 33573
   },
   "regas": {
    "capa": "regas",
@@ -859,7 +859,7 @@
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "Instalaciones de Enagás (descarga)",
-   "bytes": 26610
+   "bytes": 32291
   },
   "gasalm": {
    "capa": "gasalm",
@@ -876,7 +876,7 @@
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "Instalaciones de Enagás (descarga)",
-   "bytes": 17389
+   "bytes": 19888
   },
   "embalses": {
    "capa": "embalses",
@@ -884,7 +884,7 @@
    "fuente": "MITECO",
    "editor": "MITECO",
    "licencia": "CC-BY-4.0",
-   "actualizado": "2026-11-10",
+   "actualizado": "2026-11-23",
    "descargado": "2026-12-16",
    "features": 402,
    "url": "https://www.miteco.gob.es",
@@ -893,7 +893,7 @@
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "Boletín Hidrológico del MITECO (parte semanal)",
-   "bytes": 829080
+   "bytes": 927906
   },
   "h2": {
    "capa": "h2",
@@ -910,7 +910,7 @@
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "Proyectos PCI del MITECO (fichero)",
-   "bytes": 33415
+   "bytes": 41280
   },
   "gasgen": {
    "capa": "gasgen",
@@ -958,7 +958,7 @@
    "origen": "osm",
    "origen_txt": "OSM",
    "origen_detalle": "Trazado propio sobre OpenStreetMap",
-   "bytes": 5673
+   "bytes": 6183
   },
   "canales": {
    "capa": "canales",
@@ -989,7 +989,7 @@
    "origen": "osm",
    "origen_txt": "OSM",
    "origen_detalle": "OpenStreetMap (Overpass API)",
-   "bytes": 953222
+   "bytes": 1048128
   },
   "carburantes": {
    "capa": "carburantes",
@@ -1096,7 +1096,7 @@
    "fuente": "NASA FIRMS",
    "editor": "NASA LANCE / EOSDIS",
    "licencia": "Datos abiertos NASA (FIRMS/LANCE) · atribución «NASA FIRMS»",
-   "actualizado": "2026-12-16T11:42:34Z",
+   "actualizado": "2026-12-16T12:42:33Z",
    "descargado": "2026-12-16",
    "features": 71,
    "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/",
@@ -1113,16 +1113,16 @@
    "fuente": "MITECO",
    "editor": "MITECO · Índice Nacional de Calidad del Aire",
    "licencia": "Reutilización libre con atribución (© MITECO)",
-   "actualizado": "2026-12-16T10:00:00",
+   "actualizado": "2026-12-16T11:00:00",
    "descargado": "2026-12-16",
-   "features": 543,
+   "features": 545,
    "url": "https://ica.miteco.es/datos/ica-ultima-hora.csv",
    "metodo": "CSV nacional de la última hora; índice ≥10 se divide entre 10 y se marca parcial",
    "aviso": "Datos provisionales y no validados, y el índice es el peor de los contaminantes de esa estación (PM10, PM2,5, O3, NO2, SO2). Una estación «parcial» midió menos contaminantes de los que puede medir.",
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "Fichero descargado del organismo",
-   "bytes": 172761
+   "bytes": 173549
   },
   "peajes": {
    "capa": "peajes",
@@ -1628,15 +1628,15 @@
    "fuente": "Operadores (Renfe)",
    "editor": "GTFS-Realtime",
    "licencia": "condiciones del editor",
-   "actualizado": "2026-12-16T11:42:33",
-   "descargado": "2026-12-16T11:42:36",
-   "features": 401,
+   "actualizado": "2026-12-16T12:42:33",
+   "descargado": "2026-12-16T12:42:34",
+   "features": 491,
    "url": "https://gtfsrt.renfe.com/vehicle_positions.pb",
    "metodo": "protobuf GTFS-RT, refresco continuo",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 114321
+   "bytes": 140260
   },
   "aemet-zonas": {
    "capa": "aemet-zonas",
@@ -1676,15 +1676,15 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-16T12:30",
-   "descargado": "2026-12-16T11:42:37Z",
+   "actualizado": "2026-12-16T13:30",
+   "descargado": "2026-12-16T12:42:35Z",
    "features": 52,
    "url": "https://open-meteo.com/",
    "metodo": "modelo ICON/GFS por provincia sobre el shape de nuts3_es.geojson (consulta en el centroide, pintado en el poligono), paso 15 min",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Interpolación IDW sobre Open-Meteo",
-   "bytes": 48919
+   "bytes": 48876
   },
   "clima-viento": {
    "capa": "clima-viento",
@@ -1692,15 +1692,15 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-16T12:30",
-   "descargado": "2026-12-16T11:42:37Z",
+   "actualizado": "2026-12-16T13:30",
+   "descargado": "2026-12-16T12:42:35Z",
    "features": 52,
    "url": "https://open-meteo.com/",
    "metodo": "interpolacion IDW vectorial sobre rejilla propia, barbas de 2 vertices; rejilla aparte para Canarias",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes",
-   "bytes": 54207
+   "bytes": 54311
   },
   "alojamiento-ign": {
    "capa": "alojamiento-ign",
@@ -2048,8 +2048,8 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-16T12:30",
-   "descargado": "2026-12-16T11:42:37Z",
+   "actualizado": "2026-12-16T13:30",
+   "descargado": "2026-12-16T12:42:35Z",
    "features": 52,
    "fecha_dato": null,
    "url": "https://open-meteo.com/",
@@ -2064,8 +2064,8 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-16T12:30",
-   "descargado": "2026-12-16T11:42:37Z",
+   "actualizado": "2026-12-16T13:30",
+   "descargado": "2026-12-16T12:42:35Z",
    "features": 52,
    "fecha_dato": null,
    "url": "https://open-meteo.com/",
@@ -5678,6 +5678,33 @@
    "ahorro_pct": 74.4,
    "kb": 328
   },
+  "parques-eolicos.geojson": {
+   "id": "oficial/parques-eolicos.geojson",
+   "tolerancia": 0.0006,
+   "features": 1382,
+   "vertices_antes": 133844,
+   "vertices_despues": 31427,
+   "ahorro_pct": 76.5,
+   "kb": 3165
+  },
+  "plantas-solares.geojson": {
+   "id": "oficial/plantas-solares.geojson",
+   "tolerancia": 0.0006,
+   "features": 1330,
+   "vertices_antes": 40543,
+   "vertices_despues": 10886,
+   "ahorro_pct": 73.1,
+   "kb": 2881
+  },
+  "generacion-electrica-provincia.geojson": {
+   "id": "oficial/generacion-electrica-provincia.geojson",
+   "tolerancia": 0.002,
+   "features": 52,
+   "vertices_antes": 64817,
+   "vertices_despues": 62791,
+   "ahorro_pct": 3.1,
+   "kb": 1582
+  },
   "residuos-radiactivos.geojson": {
    "id": "oficial/residuos-radiactivos.geojson",
    "tolerancia": 0.0,
@@ -5685,7 +5712,7 @@
    "vertices_antes": 14,
    "vertices_despues": 14,
    "ahorro_pct": 0.0,
-   "kb": 71
+   "kb": 68
   },
   "almacenamiento-petrolifero.geojson": {
    "id": "oficial/almacenamiento-petrolifero.geojson",
@@ -5694,7 +5721,7 @@
    "vertices_antes": 133,
    "vertices_despues": 133,
    "ahorro_pct": 0.0,
-   "kb": 612
+   "kb": 591
   },
   "red-electrica.geojson": {
    "id": "oficial/red-electrica.geojson",
@@ -5703,7 +5730,7 @@
    "vertices_antes": 26131,
    "vertices_despues": 20516,
    "ahorro_pct": 21.5,
-   "kb": 1613
+   "kb": 1511
   },
   "agua-embalsada.geojson": {
    "id": "oficial/agua-embalsada.geojson",
@@ -5730,16 +5757,16 @@
    "vertices_antes": 1369,
    "vertices_despues": 541,
    "ahorro_pct": 60.5,
-   "kb": 60
+   "kb": 59
   },
   "agua-conducciones.geojson": {
    "id": "agua-conducciones.geojson",
    "tolerancia": 0.0008,
    "features": 2848,
    "vertices_antes": 26886,
-   "vertices_despues": 7354,
+   "vertices_despues": 7360,
    "ahorro_pct": 72.6,
-   "kb": 755
+   "kb": 726
   },
   "edar.geojson": {
    "id": "edar.geojson",
@@ -5748,7 +5775,7 @@
    "vertices_antes": 3043,
    "vertices_despues": 3043,
    "ahorro_pct": 0.0,
-   "kb": 630
+   "kb": 618
   },
   "etap.geojson": {
    "id": "etap.geojson",
@@ -5757,7 +5784,7 @@
    "vertices_antes": 1554,
    "vertices_despues": 1554,
    "ahorro_pct": 0.0,
-   "kb": 318
+   "kb": 312
   },
   "rios.geojson": {
    "id": "rios.geojson",
@@ -5773,9 +5800,9 @@
    "tolerancia": 0.0006,
    "features": 3,
    "vertices_antes": 863,
-   "vertices_despues": 217,
-   "ahorro_pct": 74.9,
-   "kb": 7
+   "vertices_despues": 216,
+   "ahorro_pct": 75.0,
+   "kb": 6
   }
  },
  "total_capas": 339

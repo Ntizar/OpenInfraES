@@ -21,13 +21,40 @@
    "kb": 328
   },
   {
+   "id": "oficial/parques-eolicos.geojson",
+   "tolerancia": 0.0006,
+   "features": 1382,
+   "vertices_antes": 133844,
+   "vertices_despues": 31427,
+   "ahorro_pct": 76.5,
+   "kb": 3165
+  },
+  {
+   "id": "oficial/plantas-solares.geojson",
+   "tolerancia": 0.0006,
+   "features": 1330,
+   "vertices_antes": 40543,
+   "vertices_despues": 10886,
+   "ahorro_pct": 73.1,
+   "kb": 2881
+  },
+  {
+   "id": "oficial/generacion-electrica-provincia.geojson",
+   "tolerancia": 0.002,
+   "features": 52,
+   "vertices_antes": 64817,
+   "vertices_despues": 62791,
+   "ahorro_pct": 3.1,
+   "kb": 1582
+  },
+  {
    "id": "oficial/residuos-radiactivos.geojson",
    "tolerancia": 0.0,
    "features": 14,
    "vertices_antes": 14,
    "vertices_despues": 14,
    "ahorro_pct": 0.0,
-   "kb": 71
+   "kb": 68
   },
   {
    "id": "oficial/almacenamiento-petrolifero.geojson",
@@ -36,7 +63,7 @@
    "vertices_antes": 133,
    "vertices_despues": 133,
    "ahorro_pct": 0.0,
-   "kb": 612
+   "kb": 591
   },
   {
    "id": "oficial/red-electrica.geojson",
@@ -45,7 +72,7 @@
    "vertices_antes": 26131,
    "vertices_despues": 20516,
    "ahorro_pct": 21.5,
-   "kb": 1613
+   "kb": 1511
   },
   {
    "id": "oficial/agua-embalsada.geojson",
@@ -72,16 +99,16 @@
    "vertices_antes": 1369,
    "vertices_despues": 541,
    "ahorro_pct": 60.5,
-   "kb": 60
+   "kb": 59
   },
   {
    "id": "agua-conducciones.geojson",
    "tolerancia": 0.0008,
    "features": 2848,
    "vertices_antes": 26886,
-   "vertices_despues": 7354,
+   "vertices_despues": 7360,
    "ahorro_pct": 72.6,
-   "kb": 755
+   "kb": 726
   },
   {
    "id": "edar.geojson",
@@ -90,7 +117,7 @@
    "vertices_antes": 3043,
    "vertices_despues": 3043,
    "ahorro_pct": 0.0,
-   "kb": 630
+   "kb": 618
   },
   {
    "id": "etap.geojson",
@@ -99,7 +126,7 @@
    "vertices_antes": 1554,
    "vertices_despues": 1554,
    "ahorro_pct": 0.0,
-   "kb": 318
+   "kb": 312
   },
   {
    "id": "rios.geojson",
@@ -115,29 +142,29 @@
    "tolerancia": 0.0006,
    "features": 3,
    "vertices_antes": 863,
-   "vertices_despues": 217,
-   "ahorro_pct": 74.9,
-   "kb": 7
+   "vertices_despues": 216,
+   "ahorro_pct": 75.0,
+   "kb": 6
   }
  ],
  "huellas": {
-  "agua-conducciones.geojson": "ea83dafaa0e6a318bbc1e86435171ff6238f49fdb3f747d7e42171c0e74b9e98",
-  "agua-embalsada.geojson": "301a983ae3da28ba7ebbbdfa6a4fc89e1dcfc53ef449a9e5c162df3e850a760e",
-  "almacenamiento-petrolifero.geojson": "2c142d065dc5095766fb608f2a03bcb5a65039cc899b0a6a118fb84eb0fcdb9d",
-  "conducciones-combustible.geojson": "6d62600f48df1a2af1e33b8ef0ba45afcaa8ed3b11b0443e8b9ef503e6244889",
-  "edar.geojson": "0ade3cfabde9f4ae9a04420dd57c0284e39c70dde56084a43d8308ba5fbd1f0f",
-  "etap.geojson": "080b25542dfd4304f42a4693556c46bb0a8bb37de20dfd7170ec00bc2cb60d43",
-  "gasoductos.geojson": "4d5ef6e3aae6e727efe1906d7b48bcc1c70e3b946036ad27bbfcf8b960207be7",
-  "generacion-electrica-provincia.geojson": "d774287e91ff45feb49f690aa2e69cde9bb26ff22621e871c0509713cee7823e",
-  "hidrogeno-red.geojson": "7d14025311bf502e46ff618e0046705ef7b42b99bb48dfea94327157079a074b",
-  "lineas_hv.geojson": "acadfb7823a71d01a64d08bf7496f912825c10bfb99a66d47dfe9876d5c02ba4",
-  "parques-eolicos.geojson": "d3dbe72aef602f02e928bd77d164a6e274e683b3b218c2e030e15a0d19fd5bcb",
-  "plantas-solares.geojson": "504d339268a919838d0d0c39c7dbd581ecf6e1636412aa66476cec7301b40e55",
-  "red-electrica.geojson": "c8230b1646136f3d52d525788179b24ca8b914a5354fc759e37bd51d50268e0a",
-  "residuos-radiactivos.geojson": "6478b420a73bcd1feda6f0ef75ddbbf1f9ec943f70486dae55a9778bbaba1634",
-  "rios.geojson": "3de80b97a75df4511245a35a0fdf63067f71d8704d1458c188978909f6f870b4",
-  "trasvases-union.geojson": "fffa57adc0ec0b80c3e93d30e493e853e85226f8a4646cd3c1b879dab0976b03"
+  "agua-conducciones.geojson": "6007d669e1e3bf7159134f0fa46ed57b97b5b67f342369ce257273da0a1b25ca",
+  "agua-embalsada.geojson": "2e924816e357a6d93823c8a0aba5b07f67dce3ec07d259e0a72aca542b67ea0f",
+  "almacenamiento-petrolifero.geojson": "d913468d00cd76628522749e6378c67309c4670550e96cdd9c85f37388278b48",
+  "conducciones-combustible.geojson": "d1fd6701203cf5cf1d54c2ede44813fa0604ef2932cd6904625a013694e1a079",
+  "edar.geojson": "41866412fe53850a1e8949920f8dbbd24d7da0b8bfa61234f650f0c841b188b7",
+  "etap.geojson": "544e122e89c61252917edc60b5e48010aeaabf22f4eeec24febb1d35a01ff6bf",
+  "gasoductos.geojson": "1ca136ffed9688066e0c251f7dbe454516463734e1a4662e1451a720361fb7b1",
+  "generacion-electrica-provincia.geojson": "95a959418ddda40e8f4a68dc3fed24b156a901ce04498009f7ec4b1214933d8a",
+  "hidrogeno-red.geojson": "eb3cb7596fef9831a78e0dd0670a6c06ad9eb623f13bd7f7405f3fbc3a13546c",
+  "lineas_hv.geojson": "c8c34a37e7e97e3e188de95d2309c56d1470964ed813cc85736449edba8e2d99",
+  "parques-eolicos.geojson": "be3cbc677f0045d45e3d09b449acd32b4de62513c511dbb715b145cd1e763ae1",
+  "plantas-solares.geojson": "46131ddd1446fe0b2092da0fa48c28366e08e1021dde263d8b2a6754d34b71b5",
+  "red-electrica.geojson": "d7ff3556ac2ac596b321273579590bd28eb580f20dbae33ac0b65608165ced86",
+  "residuos-radiactivos.geojson": "24867d176fee7699ca54af4e9be29a45b44156e0c10d83d64368b913a29b9c01",
+  "rios.geojson": "c17e156516755012deb3eaecc0edaea3e18d3eae89cc3e41bc3f611a6c81f63f",
+  "trasvases-union.geojson": "659edfc2fcf7234806fccc75b954fb4a33f16f667418096008c37cdd0cbd9061"
  },
- "huellas_bytes": 15131349,
- "sellado": "2026-12-14T10:16:14+00:00"
+ "huellas_bytes": 16059287,
+ "sellado": "2026-12-16T12:59:53+00:00"
 }
