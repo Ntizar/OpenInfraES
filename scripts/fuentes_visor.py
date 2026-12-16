@@ -855,7 +855,11 @@ def main():
              # el fichero no se llama como la capa: sin esto, el bucle genérico de recibos
              # creaba una fuente fantasma (dgt-municipal, contratos-municipal) al lado de la buena
              "dgt_municipal": "dgt-parque-vehicular",
-             "contratos_municipal": "contratos-registrados"}
+             "contratos_municipal": "contratos-registrados",
+             # nitratos: el fichero es nitratos_aguasubterraneas.geojson y la capa del visor es
+             # `nitratos` (igual que dgt_municipal → dgt-parque-vehicular). Sin esto, el recibo
+             # creaba una fuente fantasma con el nombre del fichero.
+             "nitratos_aguasubterraneas": "nitratos"}
     for fich in sorted(os.listdir(DATOS)):
         if not fich.endswith("_recibo.json"):
             continue
@@ -866,7 +870,15 @@ def main():
         if capa in fuentes:
             continue
         r = leer(fich, {})
-        if not (r.get("fuente") and r.get("licencia") and r.get("features") is not None):
+        # El conteo puede declararse como `features` (convención), `puntos` (capas de puntos) u
+        # `objetos` (MITMA, OSM). Los tres cuentan; si el recibo no trae ninguno, la ficha no
+        # tiene recuento y no entra (fuente sin recuento es mejor que recuento inventado).
+        conteo = r.get("features")
+        if conteo is None:
+            conteo = r.get("puntos")
+        if conteo is None:
+            conteo = r.get("objetos")
+        if not (r.get("fuente") and r.get("licencia") and conteo is not None):
             continue
         fuentes[capa] = {
             "capa": capa, "titulo": r.get("titulo") or ETIQUETAS.get(capa) or capa,
@@ -874,7 +886,7 @@ def main():
             "licencia": r.get("licencia"),
             "actualizado": r.get("actualizado") or r.get("descargado"),
             "descargado": r.get("descargado"),
-            "features": r.get("features"),
+            "features": conteo,
             "fecha_dato": r.get("fecha_dato"),   # el año del aforo, no la fecha de descarga
             "url": r.get("url"), "metodo": r.get("metodo"),
         }

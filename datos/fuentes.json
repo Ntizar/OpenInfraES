@@ -1031,13 +1031,13 @@
    "licencia": "abierta con atribución",
    "actualizado": "2026-12-09",
    "descargado": "2026-12-16",
-   "features": 67,
+   "features": 69,
    "url": "https://www.seismicportal.eu/fdsnws/event/1/query",
    "metodo": "FDSN query con bbox de Espana",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 22113
+   "bytes": 22791
   },
   "paradas-autobus": {
    "capa": "paradas-autobus",
@@ -1096,16 +1096,16 @@
    "fuente": "NASA FIRMS",
    "editor": "NASA LANCE / EOSDIS",
    "licencia": "Datos abiertos NASA (FIRMS/LANCE) · atribución «NASA FIRMS»",
-   "actualizado": "2026-12-16T00:42:42Z",
+   "actualizado": "2026-12-16T11:42:34Z",
    "descargado": "2026-12-16",
-   "features": 81,
+   "features": 71,
    "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/",
    "metodo": "CSV por región de 24 h (MODIS C6.1 y VIIRS NOAA-20), sin clave; píxeles agrupados a 3 km",
    "aviso": "Teledetección, no parte oficial: una quema agrícola o una industria también sale como píxel caliente. La caja peninsular puede incluir focos de Portugal o del sur de Francia en la raya.",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes",
-   "bytes": 23028
+   "bytes": 20170
   },
   "calidad-aire-vivo": {
    "capa": "calidad-aire-vivo",
@@ -1113,16 +1113,16 @@
    "fuente": "MITECO",
    "editor": "MITECO · Índice Nacional de Calidad del Aire",
    "licencia": "Reutilización libre con atribución (© MITECO)",
-   "actualizado": "2026-12-15T23:00:00",
+   "actualizado": "2026-12-16T10:00:00",
    "descargado": "2026-12-16",
-   "features": 529,
+   "features": 543,
    "url": "https://ica.miteco.es/datos/ica-ultima-hora.csv",
    "metodo": "CSV nacional de la última hora; índice ≥10 se divide entre 10 y se marca parcial",
    "aviso": "Datos provisionales y no validados, y el índice es el peor de los contaminantes de esa estación (PM10, PM2,5, O3, NO2, SO2). Una estación «parcial» midió menos contaminantes de los que puede medir.",
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "Fichero descargado del organismo",
-   "bytes": 168812
+   "bytes": 172761
   },
   "peajes": {
    "capa": "peajes",
@@ -1628,15 +1628,15 @@
    "fuente": "Operadores (Renfe)",
    "editor": "GTFS-Realtime",
    "licencia": "condiciones del editor",
-   "actualizado": "2026-12-16T00:42:30",
-   "descargado": "2026-12-16T00:42:44",
-   "features": 2,
+   "actualizado": "2026-12-16T11:42:33",
+   "descargado": "2026-12-16T11:42:36",
+   "features": 401,
    "url": "https://gtfsrt.renfe.com/vehicle_positions.pb",
    "metodo": "protobuf GTFS-RT, refresco continuo",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 623
+   "bytes": 114321
   },
   "aemet-zonas": {
    "capa": "aemet-zonas",
@@ -1676,15 +1676,15 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-16T01:30",
-   "descargado": "2026-12-16T00:42:45Z",
+   "actualizado": "2026-12-16T12:30",
+   "descargado": "2026-12-16T11:42:37Z",
    "features": 52,
    "url": "https://open-meteo.com/",
    "metodo": "modelo ICON/GFS por provincia sobre el shape de nuts3_es.geojson (consulta en el centroide, pintado en el poligono), paso 15 min",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Interpolación IDW sobre Open-Meteo",
-   "bytes": 48878
+   "bytes": 48919
   },
   "clima-viento": {
    "capa": "clima-viento",
@@ -1692,15 +1692,15 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-16T01:30",
-   "descargado": "2026-12-16T00:42:45Z",
+   "actualizado": "2026-12-16T12:30",
+   "descargado": "2026-12-16T11:42:37Z",
    "features": 52,
    "url": "https://open-meteo.com/",
    "metodo": "interpolacion IDW vectorial sobre rejilla propia, barbas de 2 vertices; rejilla aparte para Canarias",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes",
-   "bytes": 53969
+   "bytes": 54207
   },
   "alojamiento-ign": {
    "capa": "alojamiento-ign",
@@ -1769,6 +1769,23 @@
    "origen_txt": "API REST del IGN",
    "origen_detalle": "Capa 18 de 02_redes_transporte, con agrupación y longitud",
    "bytes": 2081739
+  },
+  "ciclismo-madrid": {
+   "capa": "ciclismo-madrid",
+   "titulo": "Carriles bici de Madrid",
+   "fuente": "OpenStreetMap · extracto de España, reglas de accesibilidad ciclista de bertt/cyclingallowed",
+   "editor": "OpenStreetMap · extracto de España, reglas de accesibilidad ciclista de bertt/cyclingallowed",
+   "licencia": "ODbL 1.0 (OpenStreetMap)",
+   "actualizado": "2026-11-29T20:03:22Z",
+   "descargado": "2026-11-29T20:03:22Z",
+   "features": 9333,
+   "fecha_dato": null,
+   "url": null,
+   "metodo": null,
+   "origen": "sin",
+   "origen_txt": "Sin declarar",
+   "origen_detalle": "Sin declarar",
+   "bytes": 3271350
   },
   "cimas-ign": {
    "capa": "cimas-ign",
@@ -2031,8 +2048,8 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-16T01:30",
-   "descargado": "2026-12-16T00:42:45Z",
+   "actualizado": "2026-12-16T12:30",
+   "descargado": "2026-12-16T11:42:37Z",
    "features": 52,
    "fecha_dato": null,
    "url": "https://open-meteo.com/",
@@ -2047,8 +2064,8 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-16T01:30",
-   "descargado": "2026-12-16T00:42:45Z",
+   "actualizado": "2026-12-16T12:30",
+   "descargado": "2026-12-16T11:42:37Z",
    "features": 52,
    "fecha_dato": null,
    "url": "https://open-meteo.com/",
@@ -4709,6 +4726,23 @@
    "origen_detalle": "Servicio web del organismo",
    "bytes": 402775
   },
+  "nitratos": {
+   "capa": "nitratos",
+   "titulo": "Nitratos en aguas subterráneas (MITECO)",
+   "fuente": "MITECO · Dirección General del Agua",
+   "editor": "Ministerio para la Transición Ecológica y el Reto Demográfico",
+   "licencia": "Datos abiertos del MITECO",
+   "actualizado": "2026-12-14T10:08:43Z",
+   "descargado": "2026-12-14T10:08:43Z",
+   "features": 5005,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/agua/ows?service=WFS&request=GetFeature&typeNames=agua:concmedia_no3_aguasub_2023",
+   "metodo": null,
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 1504412
+  },
   "nucleos": {
    "capa": "nucleos",
    "titulo": "Núcleos de población (IGN)",
@@ -4810,6 +4844,23 @@
    "origen_txt": "API REST del IGN",
    "origen_detalle": "Capas 1, 6-13 y 26 de 03_construcciones_otros, fundidas por sitio a 60 m",
    "bytes": 5782829
+  },
+  "perfil-municipal": {
+   "fuente": "MITECO",
+   "editor": "MITECO · Sistema de Información de Reto Demográfico (datos 2023)",
+   "licencia": "CC BY 4.0",
+   "actualizado": "2023",
+   "descargado": "2026-11-29T18:00:39Z",
+   "features": 8128,
+   "url": "https://gis.miteco.gob.es/geoserver/retodemografico/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=retodemografico:id_municipios_23_farma",
+   "metodo": "un punto por municipio: centroide del polígono del INE, unido por cod_ine. Los campos socioeconómicos son del CSV del MITECO, sin tocar. `km_aeropuerto` y `km_hospital` salen de `tipo_atp_at`/`tipo_hosp`, que son kilómetros al servicio más cercano.",
+   "nota": "Puntos representativos por municipio; no son ubicaciones de los servicios.",
+   "capa": "perfil-municipal",
+   "titulo": "Perfil socioeconómico municipal (MITECO 2023)",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 5518975
   },
   "phes": {
    "capa": "phes",
@@ -4987,7 +5038,7 @@
    "editor": "INE",
    "licencia": "datos abiertos INE · reutilización con atribución",
    "actualizado": "2024",
-   "descargado": "2026-12-14",
+   "descargado": "2026-12-16",
    "features": 4143,
    "fecha_dato": null,
    "url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/69995.csv",
@@ -5031,6 +5082,23 @@
    "origen_detalle": "CSV del Cabildo de Tenerife, cruzado por PK",
    "bytes": 361632
   },
+  "trafico-imd": {
+   "capa": "trafico-imd",
+   "titulo": "Intensidad media diaria de tráfico (IMD)",
+   "fuente": "MITMA · Dirección General de Carreteras, Mapa de Tráfico 2021 (FeatureServer ArcGIS)",
+   "editor": "MITMA · Dirección General de Carreteras, Mapa de Tráfico 2021 (FeatureServer ArcGIS)",
+   "licencia": "CC BY 4.0",
+   "actualizado": "2026-11-29T20:03:22Z",
+   "descargado": "2026-11-29T20:03:22Z",
+   "features": 4921,
+   "fecha_dato": null,
+   "url": null,
+   "metodo": null,
+   "origen": "sin",
+   "origen_txt": "Sin declarar",
+   "origen_detalle": "Sin declarar",
+   "bytes": 1800948
+  },
   "tuneles-rce": {
    "capa": "tuneles-rce",
    "titulo": "Túneles de la Red de Carreteras del Estado",
@@ -5047,6 +5115,23 @@
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
    "bytes": 373916
+  },
+  "vertidos": {
+   "capa": "vertidos",
+   "titulo": "Puntos de vertido de aguas residuales (MITECO)",
+   "fuente": "MITECO · Dirección General del Agua",
+   "editor": "Ministerio para la Transición Ecológica y el Reto Demográfico",
+   "licencia": "Datos abiertos del MITECO",
+   "actualizado": "2026-12-14T10:08:41Z",
+   "descargado": "2026-12-14T10:08:41Z",
+   "features": 2453,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/agua/ows?service=WFS&request=GetFeature&typeNames=agua:puntos_vertido_q2019",
+   "metodo": null,
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 614871
   },
   "vias-verdes": {
    "capa": "vias-verdes",
@@ -5072,7 +5157,7 @@
    "editor": "INE",
    "licencia": "datos abiertos INE · reutilización con atribución",
    "actualizado": "2026",
-   "descargado": "2026-12-14",
+   "descargado": "2026-12-16",
    "features": 8111,
    "fecha_dato": null,
    "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=39363",
@@ -5097,23 +5182,6 @@
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
    "bytes": 602057
-  },
-  "perfil-municipal": {
-   "fuente": "MITECO",
-   "editor": "MITECO · Sistema de Información de Reto Demográfico (datos 2023)",
-   "licencia": "CC BY 4.0",
-   "actualizado": "2023",
-   "descargado": "2026-11-29T18:00:39Z",
-   "features": 8128,
-   "url": "https://gis.miteco.gob.es/geoserver/retodemografico/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=retodemografico:id_municipios_23_farma",
-   "metodo": "un punto por municipio: centroide del polígono del INE, unido por cod_ine. Los campos socioeconómicos son del CSV del MITECO, sin tocar. `km_aeropuerto` y `km_hospital` salen de `tipo_atp_at`/`tipo_hosp`, que son kilómetros al servicio más cercano.",
-   "nota": "Puntos representativos por municipio; no son ubicaciones de los servicios.",
-   "capa": "perfil-municipal",
-   "titulo": "Perfil socioeconómico municipal (MITECO 2023)",
-   "origen": "api",
-   "origen_txt": "API",
-   "origen_detalle": "Servicio web del organismo",
-   "bytes": 5518975
   },
   "perfil-poblacion-2023": {
    "fuente": "MITECO",
@@ -5710,5 +5778,5 @@
    "kb": 7
   }
  },
- "total_capas": 335
+ "total_capas": 339
 }

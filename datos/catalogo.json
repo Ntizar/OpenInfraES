@@ -3,6 +3,8 @@
   "madrid-semaforos",
   "navarra-eolicos",
   "puertos-zonas",
+  "nitratos",
+  "vertidos",
   "humedales",
   "phes-inf",
   "phes-presa",
@@ -240,6 +242,7 @@
   "espacios-protegidos",
   "madrid-dea",
   "madrid-educacion",
+  "trafico-imd",
   "edar",
   "adif-tramos",
   "irewater-edar",
@@ -322,6 +325,7 @@
   "etap",
   "peajes",
   "peajes-cabinas",
+  "ciclismo-madrid",
   "alertas-gdacs",
   "contratos-registrados",
   "deuda-municipal",
@@ -340,6 +344,8 @@
   "madrid-semaforos",
   "navarra-eolicos",
   "puertos-zonas",
+  "nitratos",
+  "vertidos",
   "humedales",
   "phes-inf",
   "phes-presa",
@@ -566,24 +572,24 @@
   "aemet-zonas",
   "carburantes"
  ],
- "generado": "2026-12-16T01:04:51",
+ "generado": "2026-12-16T12:16:49",
  "esquema": 1,
  "nota": "Contrato machine-readable del catálogo. La licencia va en tres estados: «pendiente» NO se expone en un MCP público hasta evaluarla.",
- "total": 335,
+ "total": 339,
  "resumen": {
-  "licencia_si": 325,
+  "licencia_si": 329,
   "licencia_pendiente": 6,
   "licencia_vetada": 4,
   "caducados": 32,
-  "oficiales": 312,
-  "comunitarias": 23,
+  "oficiales": 315,
+  "comunitarias": 24,
   "por_jerarquia": {
-   "1": 286,
-   "2": 26,
-   "3": 23
+   "1": 288,
+   "2": 27,
+   "3": 24
   },
-  "descargables_ligeros": 188,
-  "kb_total": 554719.7
+  "descargables_ligeros": 189,
+  "kb_total": 561855.9
  },
  "avisos": {
   "pendiente": [
@@ -851,7 +857,7 @@
    "kb": 0.5,
    "fecha_dato": "2026-11-17T07:43",
    "fecha_descarga": "2026-12-16",
-   "edad_dias": 28,
+   "edad_dias": 29,
    "caducado": false
   },
   "almacenamiento-petrolifero": {
@@ -1032,10 +1038,10 @@
    "ttl_segundos": 3600,
    "ultima_verificacion": "2026-12-16",
    "crs": "EPSG:4326",
-   "features": 529,
-   "bytes": 168812,
-   "kb": 164.9,
-   "fecha_dato": "2026-12-15T23:00:00",
+   "features": 543,
+   "bytes": 172761,
+   "kb": 168.7,
+   "fecha_dato": "2026-12-16T10:00:00",
    "fecha_descarga": "2026-12-16",
    "edad_dias": 0,
    "caducado": true
@@ -1223,7 +1229,7 @@
    "kb": 4368.2,
    "fecha_dato": "02/12/2026 7:20:30",
    "fecha_descarga": "2026-12-16",
-   "edad_dias": 13,
+   "edad_dias": 14,
    "caducado": true
   },
   "carreteras": {
@@ -1255,6 +1261,37 @@
    "fecha_dato": null,
    "fecha_descarga": "2026-12-16",
    "edad_dias": 0,
+   "caducado": false
+  },
+  "ciclismo-madrid": {
+   "id": "ciclismo-madrid",
+   "titulo": "Carriles bici de Madrid",
+   "organismo": "OpenStreetMap",
+   "oficial": false,
+   "jerarquia": 3,
+   "jerarquia_txt": "fuente comunitaria",
+   "producto": "",
+   "alias_de": "",
+   "origen": "sin",
+   "origen_txt": "Sin declarar",
+   "origen_detalle": "Sin declarar",
+   "licencia": {
+    "estado": "si",
+    "nombre": "ODbL 1.0 · comparte igual en bases derivadas",
+    "url_terminos": "https://opendatacommons.org/licenses/odbl/1-0/"
+   },
+   "endpoint": "",
+   "modo": "foto",
+   "frecuencia_fuente": "mensual o inferior",
+   "ttl_segundos": 2592000,
+   "ultima_verificacion": "2026-12-16",
+   "crs": "EPSG:4326",
+   "features": 9333,
+   "bytes": 3271350,
+   "kb": 3194.7,
+   "fecha_dato": "2026-11-29T20:03:22Z",
+   "fecha_descarga": "2026-11-29T20:03:22Z",
+   "edad_dias": 16,
    "caducado": false
   },
   "cimas-ign": {
@@ -1748,8 +1785,8 @@
    "features": 52,
    "bytes": null,
    "kb": null,
-   "fecha_dato": "2026-12-16T01:30",
-   "fecha_descarga": "2026-12-16T00:42:45Z",
+   "fecha_dato": "2026-12-16T12:30",
+   "fecha_descarga": "2026-12-16T11:42:37Z",
    "edad_dias": -1,
    "caducado": false
   },
@@ -1777,10 +1814,10 @@
    "ultima_verificacion": "2026-12-16",
    "crs": "EPSG:4326",
    "features": 52,
-   "bytes": 48878,
-   "kb": 47.7,
-   "fecha_dato": "2026-12-16T01:30",
-   "fecha_descarga": "2026-12-16T00:42:45Z",
+   "bytes": 48919,
+   "kb": 47.8,
+   "fecha_dato": "2026-12-16T12:30",
+   "fecha_descarga": "2026-12-16T11:42:37Z",
    "edad_dias": -1,
    "caducado": false
   },
@@ -1808,10 +1845,10 @@
    "ultima_verificacion": "2026-12-16",
    "crs": "EPSG:4326",
    "features": 52,
-   "bytes": 48878,
-   "kb": 47.7,
-   "fecha_dato": "2026-12-16T01:30",
-   "fecha_descarga": "2026-12-16T00:42:45Z",
+   "bytes": 48919,
+   "kb": 47.8,
+   "fecha_dato": "2026-12-16T12:30",
+   "fecha_descarga": "2026-12-16T11:42:37Z",
    "edad_dias": -1,
    "caducado": false
   },
@@ -1839,10 +1876,10 @@
    "ultima_verificacion": "2026-12-16",
    "crs": "EPSG:4326",
    "features": 52,
-   "bytes": 53969,
-   "kb": 52.7,
-   "fecha_dato": "2026-12-16T01:30",
-   "fecha_descarga": "2026-12-16T00:42:45Z",
+   "bytes": 54207,
+   "kb": 52.9,
+   "fecha_dato": "2026-12-16T12:30",
+   "fecha_descarga": "2026-12-16T11:42:37Z",
    "edad_dias": -1,
    "caducado": false
   },
@@ -2401,7 +2438,7 @@
    "kb": 1351.0,
    "fecha_dato": "2026-12-14T09:59:03Z",
    "fecha_descarga": "2026-12-14",
-   "edad_dias": 1,
+   "edad_dias": 2,
    "caducado": false
   },
   "estaciones-autobus": {
@@ -2432,7 +2469,7 @@
    "kb": 35.9,
    "fecha_dato": "2026-12-14T10:13:42Z",
    "fecha_descarga": "2026-12-16",
-   "edad_dias": 1,
+   "edad_dias": 2,
    "caducado": false
   },
   "estaciones-cercanias": {
@@ -2618,7 +2655,7 @@
    "kb": 52.3,
    "fecha_dato": null,
    "fecha_descarga": "2026-11-25T10:06:26Z",
-   "edad_dias": 20,
+   "edad_dias": 21,
    "caducado": false
   },
   "ferris-ign": {
@@ -2954,11 +2991,11 @@
    "ttl_segundos": 120,
    "ultima_verificacion": "2026-12-16",
    "crs": "EPSG:4326",
-   "features": 2,
-   "bytes": 623,
-   "kb": 0.6,
-   "fecha_dato": "2026-12-16T00:42:30",
-   "fecha_descarga": "2026-12-16T00:42:44",
+   "features": 401,
+   "bytes": 114321,
+   "kb": 111.6,
+   "fecha_dato": "2026-12-16T11:42:33",
+   "fecha_descarga": "2026-12-16T11:42:36",
    "edad_dias": 0,
    "caducado": true
   },
@@ -3145,7 +3182,7 @@
    "kb": 5581.5,
    "fecha_dato": "2026-12-14T09:45:44Z",
    "fecha_descarga": "2026-12-16",
-   "edad_dias": 1,
+   "edad_dias": 2,
    "caducado": false
   },
   "incendios-activos": {
@@ -3171,10 +3208,10 @@
    "ttl_segundos": 10800,
    "ultima_verificacion": "2026-12-16",
    "crs": "EPSG:4326",
-   "features": 81,
-   "bytes": 23028,
-   "kb": 22.5,
-   "fecha_dato": "2026-12-16T00:42:42Z",
+   "features": 71,
+   "bytes": 20170,
+   "kb": 19.7,
+   "fecha_dato": "2026-12-16T11:42:34Z",
    "fecha_descarga": "2026-12-16",
    "edad_dias": 0,
    "caducado": false
@@ -4044,7 +4081,7 @@
    "kb": 380.4,
    "fecha_dato": "2026-12-14T10:11:12Z",
    "fecha_descarga": "2026-12-14T10:11:12Z",
-   "edad_dias": 1,
+   "edad_dias": 2,
    "caducado": false
   },
   "madrid-tasacion": {
@@ -8787,7 +8824,38 @@
    "kb": 393.3,
    "fecha_dato": "2026-12-14T10:10:43Z",
    "fecha_descarga": "2026-12-14T10:10:43Z",
-   "edad_dias": 1,
+   "edad_dias": 2,
+   "caducado": false
+  },
+  "nitratos": {
+   "id": "nitratos",
+   "titulo": "Nitratos en aguas subterráneas (MITECO)",
+   "organismo": "MITECO",
+   "oficial": true,
+   "jerarquia": 1,
+   "jerarquia_txt": "organismo productor",
+   "producto": "",
+   "alias_de": "",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "licencia": {
+    "estado": "si",
+    "nombre": "Reutilización Ley 37/2007 con atribución",
+    "url_terminos": "https://www.miteco.gob.es/es/aviso-legal"
+   },
+   "endpoint": "https://gis.miteco.gob.es/geoserver/agua/ows?service=WFS&request=GetFeature&typeNames=agua:concmedia_no3_aguasub_2023",
+   "modo": "foto",
+   "frecuencia_fuente": "mensual o inferior",
+   "ttl_segundos": 2592000,
+   "ultima_verificacion": "2026-12-16",
+   "crs": "EPSG:4326",
+   "features": 5005,
+   "bytes": 1504412,
+   "kb": 1469.2,
+   "fecha_dato": "2026-12-14T10:08:43Z",
+   "fecha_descarga": "2026-12-14T10:08:43Z",
+   "edad_dias": 2,
    "caducado": false
   },
   "nuclear": {
@@ -8849,7 +8917,7 @@
    "kb": 8729.7,
    "fecha_dato": null,
    "fecha_descarga": "2026-11-25T09:41:27Z",
-   "edad_dias": 20,
+   "edad_dias": 21,
    "caducado": false
   },
   "ocio-ign": {
@@ -8911,7 +8979,7 @@
    "kb": 14.4,
    "fecha_dato": "2026-12-15 (año 2025, último publicado)",
    "fecha_descarga": "2026-12-15T08:32:51Z",
-   "edad_dias": 0,
+   "edad_dias": 1,
    "caducado": false
   },
   "otle-puertos": {
@@ -8942,7 +9010,7 @@
    "kb": 14.1,
    "fecha_dato": "2026-12-15 (año 2025 mercancías, 2025 pasajeros)",
    "fecha_descarga": "2026-12-15T08:32:51Z",
-   "edad_dias": 0,
+   "edad_dias": 1,
    "caducado": false
   },
   "paradas-autobus": {
@@ -8973,7 +9041,7 @@
    "kb": 45404.9,
    "fecha_dato": "2026-12-14T10:13:42Z",
    "fecha_descarga": "2026-12-16",
-   "edad_dias": 1,
+   "edad_dias": 2,
    "caducado": false
   },
   "paro-registrado": {
@@ -10151,7 +10219,7 @@
    "kb": 593.8,
    "fecha_dato": "2026-12-14T10:10:40Z",
    "fecha_descarga": "2026-12-14T10:10:40Z",
-   "edad_dias": 1,
+   "edad_dias": 2,
    "caducado": false
   },
   "red-electrica": {
@@ -10580,9 +10648,9 @@
    "ttl_segundos": 604800,
    "ultima_verificacion": "2026-12-16",
    "crs": "EPSG:4326",
-   "features": 67,
-   "bytes": 22113,
-   "kb": 21.6,
+   "features": 69,
+   "bytes": 22791,
+   "kb": 22.3,
    "fecha_dato": "2026-12-16",
    "fecha_descarga": "2026-12-16",
    "edad_dias": 0,
@@ -10677,8 +10745,8 @@
    "bytes": 1175984,
    "kb": 1148.4,
    "fecha_dato": "2024",
-   "fecha_descarga": "2026-12-14",
-   "edad_dias": 2,
+   "fecha_descarga": "2026-12-16",
+   "edad_dias": 0,
    "caducado": false
   },
   "terminales-aero": {
@@ -10864,7 +10932,7 @@
    "kb": 6944.9,
    "fecha_dato": "Estatal 2021 · Aragón 2022 · Comunitat Valenciana 2025 · Navarra 2025",
    "fecha_descarga": "2026-11-25T11:44:46Z",
-   "edad_dias": 20,
+   "edad_dias": 21,
    "caducado": false
   },
   "trafico-estaciones": {
@@ -10895,7 +10963,38 @@
    "kb": 353.2,
    "fecha_dato": "Canarias 2025 · Cataluña 2022",
    "fecha_descarga": "2026-11-25T11:43:25Z",
-   "edad_dias": 20,
+   "edad_dias": 21,
+   "caducado": false
+  },
+  "trafico-imd": {
+   "id": "trafico-imd",
+   "titulo": "Intensidad media diaria de tráfico (IMD)",
+   "organismo": "MITMA",
+   "oficial": true,
+   "jerarquia": 2,
+   "jerarquia_txt": "organismo agregador",
+   "producto": "",
+   "alias_de": "",
+   "origen": "sin",
+   "origen_txt": "Sin declarar",
+   "origen_detalle": "Sin declarar",
+   "licencia": {
+    "estado": "si",
+    "nombre": "Ley 37/2007 · NAP",
+    "url_terminos": "https://nap.transportes.gob.es"
+   },
+   "endpoint": "",
+   "modo": "foto",
+   "frecuencia_fuente": "mensual o inferior",
+   "ttl_segundos": 2592000,
+   "ultima_verificacion": "2026-12-16",
+   "crs": "EPSG:4326",
+   "features": 4921,
+   "bytes": 1800948,
+   "kb": 1758.7,
+   "fecha_dato": "2026-11-29T20:03:22Z",
+   "fecha_descarga": "2026-11-29T20:03:22Z",
+   "edad_dias": 16,
    "caducado": false
   },
   "trasvases": {
@@ -10960,6 +11059,37 @@
    "edad_dias": null,
    "caducado": null
   },
+  "vertidos": {
+   "id": "vertidos",
+   "titulo": "Puntos de vertido de aguas residuales (MITECO)",
+   "organismo": "MITECO",
+   "oficial": true,
+   "jerarquia": 1,
+   "jerarquia_txt": "organismo productor",
+   "producto": "",
+   "alias_de": "",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "licencia": {
+    "estado": "si",
+    "nombre": "Reutilización Ley 37/2007 con atribución",
+    "url_terminos": "https://www.miteco.gob.es/es/aviso-legal"
+   },
+   "endpoint": "https://gis.miteco.gob.es/geoserver/agua/ows?service=WFS&request=GetFeature&typeNames=agua:puntos_vertido_q2019",
+   "modo": "foto",
+   "frecuencia_fuente": "mensual o inferior",
+   "ttl_segundos": 2592000,
+   "ultima_verificacion": "2026-12-16",
+   "crs": "EPSG:4326",
+   "features": 2453,
+   "bytes": 614871,
+   "kb": 600.5,
+   "fecha_dato": "2026-12-14T10:08:41Z",
+   "fecha_descarga": "2026-12-14T10:08:41Z",
+   "edad_dias": 2,
+   "caducado": false
+  },
   "vias-verdes": {
    "id": "vias-verdes",
    "titulo": "Vías verdes",
@@ -11018,8 +11148,8 @@
    "bytes": 2211196,
    "kb": 2159.4,
    "fecha_dato": "2026",
-   "fecha_descarga": "2026-12-14",
-   "edad_dias": 2,
+   "fecha_descarga": "2026-12-16",
+   "edad_dias": 0,
    "caducado": false
   }
  }
