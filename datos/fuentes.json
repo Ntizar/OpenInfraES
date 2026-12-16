@@ -1606,6 +1606,22 @@
    "origen_detalle": "Sin declarar",
    "bytes": 1793825
   },
+  "contratos-registrados": {
+   "capa": "contratos-registrados",
+   "titulo": "Contratos registrados por municipio (2025)",
+   "fuente": "SEPE",
+   "editor": "SEPE · datos abiertos",
+   "licencia": "Reutilización Ley 37/2007",
+   "actualizado": "2025",
+   "descargado": "2026-12-16",
+   "features": 8127,
+   "url": "https://sede.sepe.gob.es/es/portaltrabaja/resources/sede/datos_abiertos/datos/Contratos_por_municipios_2025_csv.csv",
+   "metodo": "CSV anual del SEPE «Contratos por municipios» (una fila por mes y municipio): se suma el total de los 12 meses; los valores «<5» son secreto estadístico y se dejan sin dato; contratos por 1.000 habitantes con el padrón de la capa municipal; punto en el centro del bbox municipal",
+   "origen": "fichero",
+   "origen_txt": "Fichero",
+   "origen_detalle": "Fichero descargado del organismo",
+   "bytes": 1933096
+  },
   "gtfsrt": {
    "capa": "gtfsrt",
    "titulo": "Vehículos en vivo (GTFS-RT)",
@@ -1652,7 +1668,7 @@
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes",
-   "bytes": 8539825
+   "bytes": 9011237
   },
   "clima-temperatura": {
    "capa": "clima-temperatura",
@@ -2040,6 +2056,22 @@
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes"
+  },
+  "contratos-municipal": {
+   "capa": "contratos-municipal",
+   "titulo": "Contratos registrados por municipio (2025)",
+   "fuente": "SEPE",
+   "editor": "SEPE · datos abiertos",
+   "licencia": "Reutilización Ley 37/2007",
+   "actualizado": "2025",
+   "descargado": "2026-12-16",
+   "features": 8127,
+   "fecha_dato": null,
+   "url": "https://sede.sepe.gob.es/es/portaltrabaja/resources/sede/datos_abiertos/datos/Contratos_por_municipios_2025_csv.csv",
+   "metodo": "CSV anual del SEPE «Contratos por municipios» (una fila por mes y municipio): se suma el total de los 12 meses; los valores «<5» son secreto estadístico y se dejan sin dato; contratos por 1.000 habitantes con el padrón de la capa municipal; punto en el centro del bbox municipal",
+   "origen": "fichero",
+   "origen_txt": "Fichero",
+   "origen_detalle": "Fichero descargado del organismo"
   },
   "depositos-ign": {
    "capa": "depositos-ign",
@@ -5710,5 +5742,5 @@
    "kb": 7
   }
  },
- "total_capas": 335
+ "total_capas": 337
 }

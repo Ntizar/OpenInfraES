@@ -64,6 +64,10 @@ CUESTIONARIO = [
         ("antigüedad media del parque de coches de Toledo", "responder", "antigüedad", False),
         ("cuánto diésel hay en el parque de Zamora", "responder", "diésel", False),
     ]),
+    ("Contratos registrados (SEPE, anual)", [
+        ("cuántos contratos se firmaron en Madrid", "responder", "contratos", False),
+        ("contratos por mil habitantes en Cuenca", "responder", "1.000", False),
+    ]),
     ("Deuda de los ayuntamientos (Hacienda, anual)", [
         ("cuánto debe Madrid", "responder", "deuda", False),
         ("deuda por habitante en Cuenca", "responder", "€", False),

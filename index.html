@@ -2189,6 +2189,19 @@ const CAPAS = [
                paro_construccion:"Último empleo: construcción", paro_servicios:"Último empleo: servicios",
                mes_paro:"Mes", anyo_paro:"Año"},
     nota:"dato mensual del SEPE, no del INE: paro registrado del último mes publicado; los municipios con menos de 5 parados en una categoría van sin dato (secreto estadístico), nunca con un 0" },
+  // Contratos registrados en el año (SEPE): el flujo de empleo, junto al stock de parados.
+  // El 23 % de las filas mensuales llegan como «<5» (secreto estadístico): el total anual es
+  // el mínimo conocido y `contratos_meses` dice cuántos de los 12 meses traen número.
+  { id:"contratos-registrados", grupo:"Economía", label:"Contratos registrados por municipio (SEPE 2025)", tipo:"punto", on:false,
+    color:"#16a34a", fichero:"datos/contratos_municipal.geojson", radio:2.6, opacidad:.85, zoomMin:6,
+    escala:{ campo:"contratos_1000_hab", min:0, max:800, unidad:"contratos/1.000 hab." },
+    radioPorMagnitud:true, radioMin:2, radioMax:10, colorPorEscala:true,
+    popupTitulo:"municipio",
+    campos:["provincia","contratos","contratos_meses","contratos_1000_hab","anyo_contratos"],
+    etiquetas:{provincia:"Provincia", contratos:"Contratos registrados en el año",
+               contratos_meses:"Meses con dato (de 12)",
+               contratos_1000_hab:"Contratos por 1.000 hab.", anyo_contratos:"Año"},
+    nota:"Suma de los 12 meses del CSV anual del SEPE por municipio. «<5» es secreto estadístico: si contratos_meses < 12 la cifra es el mínimo conocido. La ratio por 1.000 habitantes se dispara en pueblos pequeños con empresas que contratan fuera (p. ej. La Acebeda)." },
   { id:"nitratos", grupo:"Agua", label:"Nitratos en aguas subterráneas (MITECO)", tipo:"punto", on:false,
     fichero:"datos/nitratos_aguasubterraneas.geojson", radio:3, opacidad:.8,
     // el límite de 50 mg/L es el de agua de consumo: la escala lo deja ver sin leer el número

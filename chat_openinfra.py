@@ -2751,6 +2751,11 @@ _INDICADORES = [
     # «vehículos» pelado, al final: si la pregunta nombra un tipo, manda el tipo.
     (r"\bparque (?:de )?vehiculos|parque automovilistico|\bvehiculos?\b(?! de| electric)", "parque_total",
      "{v} vehículos en el parque municipal"),
+    # --- contratos registrados en el año (SEPE, anual) ---
+    (r"\bcontratos?\b[^.]{0,25}(?:por|cada|/)\s*(?:mil|1\s*000|1000)",
+     "contratos_1000_hab", "{v} contratos por cada 1.000 habitantes en el año"),
+    (r"\bcontratos?\b|contratacion|cuantos empleos se firmaron", "contratos",
+     "{v} contratos registrados en el año"),
     # --- deuda viva de los ayuntamientos (Hacienda, foto a 31/12) ---
     (r"\bdeuda(?: viva)?\b[^.]{0,25}(?:por habitante|per capita|habitantes?)", "deuda_hab",
      "{v} € de deuda viva por habitante"),
@@ -2783,6 +2788,8 @@ CAMPOS_DGT = {"conductores", "conductores_1000_hab", "parque_total", "turismos",
               "pct_electrificado", "pct_eco_cero"}
 # indicadores del libro de deuda viva de los ayuntamientos (Hacienda)
 CAMPOS_HACIENDA = {"deuda_viva", "deuda_hab", "pct_var_deuda"}
+# indicadores del CSV anual de contratos por municipio (SEPE)
+CAMPOS_CONTRATOS = {"contratos", "contratos_1000_hab", "contratos_meses"}
 
 
 def _miles(n):
@@ -2815,7 +2822,7 @@ def _perfil_municipal():
     # las alcanzan y el chat contesta «no tengo» con el dato cargado (que es el peor resultado).
     for fichero in ("tejido_productivo.geojson", "vivienda_turistica.geojson",
                     "paro_registrado.geojson", "dgt_municipal.geojson",
-                    "deuda_municipal.geojson"):
+                    "deuda_municipal.geojson", "contratos_municipal.geojson"):
         try:
             capa = json.load(open(os.path.join(DATOS, fichero), encoding="utf-8"))
         except Exception:
@@ -3075,7 +3082,10 @@ def accion_indicador(texto):
         return {"verbo": "responder",
                 "texto": f"{p.get('municipio')}: no hay dato publicado para ese municipio.",
                 "acciones": []}
-    if campo == "deuda_viva":
+    if campo == "contratos" and (p.get("contratos_meses") or 12) < 12:
+        # «<5» es secreto estadístico del SEPE: si faltan meses, la suma es el mínimo conocido
+        valor = "al menos " + _miles(v)
+    elif campo == "deuda_viva":
         valor = _euros(v)
     elif campo.startswith("pct_"):
         valor = _pct(v)
@@ -3089,7 +3099,8 @@ def accion_indicador(texto):
                          "nombre": p.get("municipio")})
     # cada indicador enseña la capa de la que sale: el parque de vehículos es de la DGT, no del MITECO
     capa_ind = ("dgt-parque-vehicular" if campo in CAMPOS_DGT else
-                "deuda-municipal" if campo in CAMPOS_HACIENDA else "perfil-municipal")
+                "deuda-municipal" if campo in CAMPOS_HACIENDA else
+                "contratos-registrados" if campo in CAMPOS_CONTRATOS else "perfil-municipal")
     acciones.append({"tipo": "capa", "id": capa_ind, "visible": True})
     return {"verbo": "responder", "texto": texto, "acciones": acciones}
 

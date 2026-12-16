@@ -746,6 +746,21 @@ def main():
             "metodo": r.get("metodo") or "libro Excel de deuda viva de los ayuntamientos por código INE",
         }
 
+    # --- SEPE: contratos registrados por municipio (CSV anual) ---
+    r = leer("contratos_municipal_recibo.json", {})
+    if r:
+        fuentes["contratos-registrados"] = {
+            "capa": "contratos-registrados",
+            "titulo": r.get("titulo") or "Contratos registrados por municipio (SEPE)",
+            "fuente": "SEPE", "editor": r.get("editor") or "SEPE · datos abiertos",
+            "licencia": r.get("licencia") or "Reutilización Ley 37/2007",
+            "actualizado": r.get("actualizado") or None,
+            "descargado": r.get("descargado") or HOY,
+            "features": r.get("features"),
+            "url": r.get("url") or "https://www.sepe.es",
+            "metodo": r.get("metodo") or "CSV anual de contratos por municipio del SEPE",
+        }
+
     # --- GTFS-Realtime: vehiculos en vivo ---
     r = leer("gtfsrt_recibo.json", {})
     if r and r.get("feeds"):

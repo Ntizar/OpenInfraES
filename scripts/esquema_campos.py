@@ -396,6 +396,13 @@ SEMANTICA: dict[str, tuple] = {
     "deuda_hab": ("Deuda viva por habitante", "€/hab", "sobre población del padrón"),
     "pct_var_deuda": ("Variación anual de la deuda viva", "%", None),
     "anyo_deuda": ("Año del dato de deuda viva", "año", None),
+    # --- contratos registrados por municipio (SEPE, anual) ---
+    "contratos": ("Contratos registrados en el año", "contratos",
+                  "suma de los 12 meses del SEPE; mínimo conocido si faltan meses («<5» = secreto estadístico)"),
+    "contratos_meses": ("Meses con dato de contratos", "meses (0-12)", None),
+    "contratos_1000_hab": ("Contratos por 1.000 habitantes", "‰",
+                           "sobre población del padrón; se dispara en municipios pequeños con empresa sede"),
+    "anyo_contratos": ("Año de los contratos", "año", None),
     # --- identificadores y marcas internas (no se ofrecen a un agente como dato) ---
     "id": ("Identificador interno", None, "interno"),
     "slug": ("Identificador de URL", None, "interno"),
