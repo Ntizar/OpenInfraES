@@ -3,9 +3,14 @@
 Auditoría de los dos referentes (comovaespana.es/mcp y spainos.com) y las acciones que abren
 OpenInfraES como servidor MCP completo.
 
+> **16-dic-2026**: el MCP de ¿Cómo va España? ya está federado en OpenInfraES con dos puertas,
+> `es.espana.catalogo` y `es.espana.consultar` (54 herramientas, 683 indicadores). Ver
+> [COMO-VA-ESPANA.md](COMO-VA-ESPANA.md). La auditoría de abajo es anterior a esa federación.
+
 ## ¿Cómo va España? — comovaespana.es/mcp
 
-Servidor MCP público (Streamable HTTP, sin clave) con **32 herramientas** y **270+ indicadores**.
+Servidor MCP público (Streamable HTTP, sin clave) con **32 herramientas** y **270+ indicadores**
+(hoy 54 y 683).
 Mide cada dato con su serie oficial (código de serie, organismo, fecha, estado provisional/avance/
 definitivo, revisiones, publicación histórica `publicado_el`, rupturas de definición).
 
