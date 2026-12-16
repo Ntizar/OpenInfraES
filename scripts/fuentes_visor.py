@@ -851,7 +851,11 @@ def main():
              "phes_sup": "phes-sup",
              "phes_inf": "phes-inf",
              "phes_presa": "phes-presa",
-             "phes_tunel": "phes-tunel"}
+             "phes_tunel": "phes-tunel",
+             # el fichero no se llama como la capa: sin esto, el bucle genérico de recibos
+             # creaba una fuente fantasma (dgt-municipal, contratos-municipal) al lado de la buena
+             "dgt_municipal": "dgt-parque-vehicular",
+             "contratos_municipal": "contratos-registrados"}
     for fich in sorted(os.listdir(DATOS)):
         if not fich.endswith("_recibo.json"):
             continue

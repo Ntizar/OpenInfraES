@@ -249,7 +249,6 @@
   "dgt-camaras",
   "dgt-electrolineras",
   "dgt-incidencias",
-  "dgt-municipal",
   "dgt-paneles",
   "dgt-parque-vehicular",
   "euskadi-camaras",
@@ -324,7 +323,6 @@
   "peajes",
   "peajes-cabinas",
   "alertas-gdacs",
-  "contratos-municipal",
   "contratos-registrados",
   "deuda-municipal",
   "gasgen",
@@ -568,24 +566,24 @@
   "aemet-zonas",
   "carburantes"
  ],
- "generado": "2026-12-16T00:58:30",
+ "generado": "2026-12-16T01:04:51",
  "esquema": 1,
  "nota": "Contrato machine-readable del catálogo. La licencia va en tres estados: «pendiente» NO se expone en un MCP público hasta evaluarla.",
- "total": 337,
+ "total": 335,
  "resumen": {
-  "licencia_si": 327,
+  "licencia_si": 325,
   "licencia_pendiente": 6,
   "licencia_vetada": 4,
   "caducados": 32,
-  "oficiales": 313,
-  "comunitarias": 24,
+  "oficiales": 312,
+  "comunitarias": 23,
   "por_jerarquia": {
-   "1": 287,
+   "1": 286,
    "2": 26,
-   "3": 24
+   "3": 23
   },
   "descargables_ligeros": 188,
-  "kb_total": 560715.8
+  "kb_total": 554719.7
  },
  "avisos": {
   "pendiente": [
@@ -1879,37 +1877,6 @@
    "edad_dias": 125,
    "caducado": true
   },
-  "contratos-municipal": {
-   "id": "contratos-municipal",
-   "titulo": "Contratos registrados por municipio (2025)",
-   "organismo": "SEPE",
-   "oficial": false,
-   "jerarquia": 3,
-   "jerarquia_txt": "fuente comunitaria",
-   "producto": "CSV anual del SEPE «Contratos por municipios» (una fila por mes y municipio): se suma el total de los 12 meses; los valores «<5» son secreto estadístico y se dejan sin dato; contratos por 1.000 habitantes con el padrón de la capa municipal; punto en el centro del bbox municipal",
-   "alias_de": "",
-   "origen": "fichero",
-   "origen_txt": "Fichero",
-   "origen_detalle": "Fichero descargado del organismo",
-   "licencia": {
-    "estado": "si",
-    "nombre": "Datos abiertos SEPE con cita (Ley 37/2007)",
-    "url_terminos": "https://sede.sepe.gob.es/portalSede/es/datos-abiertos/aviso-legal"
-   },
-   "endpoint": "https://sede.sepe.gob.es/es/portaltrabaja/resources/sede/datos_abiertos/datos/Contratos_por_municipios_2025_csv.csv",
-   "modo": "foto",
-   "frecuencia_fuente": "mensual o inferior",
-   "ttl_segundos": 2592000,
-   "ultima_verificacion": "2026-12-16",
-   "crs": "EPSG:4326",
-   "features": 8127,
-   "bytes": 1933096,
-   "kb": 1887.8,
-   "fecha_dato": "2025",
-   "fecha_descarga": "2026-12-16",
-   "edad_dias": 0,
-   "caducado": false
-  },
   "contratos-registrados": {
    "id": "contratos-registrados",
    "titulo": "Contratos registrados por municipio (2025)",
@@ -2188,37 +2155,6 @@
    "fecha_descarga": "2026-12-16",
    "edad_dias": null,
    "caducado": null
-  },
-  "dgt-municipal": {
-   "id": "dgt-municipal",
-   "titulo": "Parque de vehículos por municipio (DGT 2025)",
-   "organismo": "DGT",
-   "oficial": true,
-   "jerarquia": 1,
-   "jerarquia_txt": "organismo productor",
-   "producto": "libro Excel «Datos municipales · información general» de la DGT leído por código INE de 5 dígitos; tasas por 1.000 habitantes con el padrón de la capa municipal; punto en el centro del bbox municipal, que solo sirve para dibujar",
-   "alias_de": "",
-   "origen": "sin",
-   "origen_txt": "Sin declarar",
-   "origen_detalle": "Sin declarar",
-   "licencia": {
-    "estado": "si",
-    "nombre": "Reutilización Ley 37/2007",
-    "url_terminos": "https://www.dgt.es"
-   },
-   "endpoint": "https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/dgt-en-cifras/informacion_municipal/Datos-municipales-general/DatosMunicipalesGeneral_2025.xlsx",
-   "modo": "foto",
-   "frecuencia_fuente": "mensual o inferior",
-   "ttl_segundos": 2592000,
-   "ultima_verificacion": "2026-12-16",
-   "crs": "EPSG:4326",
-   "features": 8126,
-   "bytes": 4206874,
-   "kb": 4108.3,
-   "fecha_dato": "2025",
-   "fecha_descarga": "2026-12-16",
-   "edad_dias": 0,
-   "caducado": false
   },
   "dgt-paneles": {
    "id": "dgt-paneles",

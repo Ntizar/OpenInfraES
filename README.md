@@ -416,7 +416,7 @@ El monitor está programado dos veces por hora. Una versión inesperada, una cif
 | Grupos temáticos | **23** |
 | Objetos | **757.754** |
 | Campos distintos documentados | **1.550** |
-| Entradas en el catálogo | **337** |
+| Entradas en el catálogo | **335** |
 | Organismos citados | **30** |
 | Capas servidas por WMS (imagen) | 10 |
 | Tamaño de `datos/` | 669 MB |

@@ -19,7 +19,7 @@ Estado a 2026-12-01: **107 capas con datos** + 3 en imagen, 19 grupos, 139 entra
   total es 0 con meses sin dato, no se publica. Indefinidos y sector no se publican (solo 314 y
   379 municipios con los 12 meses completos).
 - **Cuadre**: 15.592.710 contratos en 2025 (total nacional del SEPE); 3.595 municipios completos.
-- **Validado**: fuentes_visor, catalogo (336 capas), esquema_campos, preguntas (40 en 10 grupos),
+- **Validado**: fuentes_visor, catalogo (335 capas), esquema_campos, preguntas (40 en 10 grupos),
   validar VERDE.
 
 ### 0.3 ✅ HECHO (16-dic) — Deuda viva de los ayuntamientos por municipio (Hacienda, 31/12)
