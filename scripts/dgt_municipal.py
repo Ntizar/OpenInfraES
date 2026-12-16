@@ -9,9 +9,9 @@ registro de vehículos de la DGT, con su año de foto.
 
 Fuente (pública, sin clave, 3 MB):
   https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/dgt-en-cifras/informacion_municipal/
-      Datos-municipales-general/DatosMunicipalesGeneral_2024.xlsx
+      Datos-municipales-general/DatosMunicipalesGeneral_<año>.xlsx
 
-  · un libro, una hoja, una fila por municipio (8.196 filas) con el CÓDIGO INE de 5 dígitos, así
+  · un libro, una hoja, una fila por municipio (8.176 en el libro de 2025) con el CÓDIGO INE de 5 dígitos, así
     que **no hay cruce por nombre**;
   · trae parque por tipo, antigüedad media, propulsión, distintivo ambiental y censo de
     conductores; la población que trae la usamos solo para cuadrar, las tasas se hacen con la
@@ -38,9 +38,12 @@ DATOS = os.path.join(RAIZ, "datos")
 SALIDA = os.path.join(DATOS, "dgt")
 CACHE = os.path.expanduser("~/.cache/openinfraes-dgt")
 UA = "OpenInfraES/1.0 (datos abiertos; contacto davidantizar.com)"
-URL = ("https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/dgt-en-cifras/"
-       "informacion-municipal/Datos-municipales-general/DatosMunicipalesGeneral_2024.xlsx")
-ANYO = 2024
+# La ruta cambió de «informacion-municipal» a «informacion_municipal» en el libro de 2025, así que
+# se prueban las dos y se coge el año más nuevo publicado (el del año en curso no suele estar).
+URLF = ("https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/dgt-en-cifras/"
+        "{carpeta}/Datos-municipales-general/DatosMunicipalesGeneral_{anyo}.xlsx")
+ANYO = None
+URL = None
 
 # cabecera del libro → nombre en la capa. Solo lo que se usa y se entiende.
 COLS = {
@@ -73,21 +76,42 @@ APLICAR = ["conductores", "parque_total", "turismos", "vehiculos_1000_hab",
 
 
 def descarga():
-    """Baja el libro a caché una vez (3 MB) y devuelve la ruta."""
+    """Baja el libro a caché una vez (3 MB) y devuelve la ruta.
+
+    Prueba el año en curso y los tres anteriores, en las dos carpetas conocidas; se queda con el
+    primero que contesta con un xlsx de verdad. Rellena ANYO y URL (que van en el recibo).
+    """
+    global ANYO, URL
     os.makedirs(CACHE, exist_ok=True)
-    destino = os.path.join(CACHE, os.path.basename(URL))
-    if os.path.exists(destino) and os.path.getsize(destino) > 1_000_000:
-        return destino
-    req = urllib.request.Request(URL, headers={"User-Agent": "Mozilla/5.0 (OpenInfraES)"})
-    tmp = destino + ".tmp"
-    with urllib.request.urlopen(req, timeout=180) as r, open(tmp, "wb") as f:
-        while True:
-            trozo = r.read(1 << 20)
-            if not trozo:
-                break
-            f.write(trozo)
-    os.replace(tmp, destino)
-    return destino
+    a = int(time.strftime("%Y", time.gmtime()))
+    errores = []
+    for anyo in (a, a - 1, a - 2, a - 3):
+        for carpeta in ("informacion_municipal", "informacion-municipal"):
+            u = URLF.format(carpeta=carpeta, anyo=anyo)
+            destino = os.path.join(CACHE, "DatosMunicipalesGeneral_%d.xlsx" % anyo)
+            if os.path.exists(destino) and os.path.getsize(destino) > 1_000_000:
+                ANYO, URL = anyo, u
+                return destino
+            req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (OpenInfraES)"})
+            tmp = destino + ".tmp"
+            try:
+                with urllib.request.urlopen(req, timeout=180) as r, open(tmp, "wb") as f:
+                    while True:
+                        trozo = r.read(1 << 20)
+                        if not trozo:
+                            break
+                        f.write(trozo)
+            except Exception as e:
+                errores.append("%s (%s)" % (anyo, e))
+                continue
+            if os.path.getsize(tmp) < 100_000:
+                os.remove(tmp)
+                errores.append("%s no es un xlsx" % anyo)
+                continue
+            os.replace(tmp, destino)
+            ANYO, URL = anyo, u
+            return destino
+    raise SystemExit("DGT: ningún libro municipal descargable: " + "; ".join(errores[-4:]))
 
 
 def _num(v):

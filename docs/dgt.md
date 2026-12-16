@@ -180,7 +180,7 @@ Capa **«Paneles de mensaje variable»** en DGT · Tráfico. En la lista y en la
 ## Parque de vehículos y conductores por municipio (libro anual, no DATEX)
 
 La DGT publica cada año un **libro Excel «Datos municipales · información general»** (3 MB,
-`DatosMunicipalesGeneral_2024.xlsx`), con una fila por municipio y el **código INE de 5 dígitos**:
+`DatosMunicipalesGeneral_<año>.xlsx`; el vigente es el de 2025, con 57 columnas), con una fila por municipio y el **código INE de 5 dígitos**:
 no hace falta cruzar por nombre. Trae censo de conductores, parque por tipo de vehículo,
 antigüedad media, propulsión y distintivo ambiental, todo a 31 de diciembre. El PDF
 `ContenidoFichasGeneral2024.pdf` define cada columna (es la referencia de lo que significa, no se
@@ -200,8 +200,8 @@ python scripts/dgt_municipal.py --solo-capas
 - **Tasas**: por 1.000 habitantes con la población del padrón de la capa municipal (no con la
   población que trae el libro), y los porcentajes sobre el parque total del municipio (la DGT
   clasifica propulsión con base algo distinta al total: la suma de gasolina+diésel+electrificado
-  se desvía más de un 2 % del total en 2.634 de 8.180 municipios).
-- **Cuadre nacional** (municipios con dato): 37,86 M vehículos · 25,24 M turismos · 28,14 M
+  se desvía más de un 2 % del total en 3.628 de 8.126 municipios).
+- **Cuadre nacional** (municipios con dato): 38,64 M vehículos · 25,79 M turismos · 28,47 M
   conductores.
 - **Definiciones oficiales**: conductores = titulares de algún permiso o licencia en vigor;
   parque = automóviles registrados (sin bajas definitivas ni temporales); antigüedad media =
@@ -220,7 +220,7 @@ Grupo **DGT · Tráfico**:
 
 - **Cámaras de tráfico (DGT)** — 1.977 puntos, visibles desde zoom 8.
 - **Puntos de recarga eléctrica** — 12.144 puntos, desde zoom 7.
-- **Parque de vehículos por municipio (DGT 2024)** — 8.126 puntos, desde zoom 6.
+- **Parque de vehículos por municipio (DGT 2025)** — 8.126 puntos, desde zoom 6.
 
 Registradas en `datos/fuentes.json` con organismo **DGT** para que el panel ⓘ Fuentes diga de dónde
 salen y con qué licencia.

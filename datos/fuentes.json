@@ -1576,19 +1576,19 @@
   },
   "dgt-parque-vehicular": {
    "capa": "dgt-parque-vehicular",
-   "titulo": "Parque de vehículos por municipio (DGT 2024)",
+   "titulo": "Parque de vehículos por municipio (DGT 2025)",
    "fuente": "DGT",
    "editor": "DGT · información municipal",
    "licencia": "datos abiertos DGT · reutilización con atribución",
-   "actualizado": "2024",
+   "actualizado": "2025",
    "descargado": "2026-12-16",
    "features": 8126,
-   "url": "https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/dgt-en-cifras/informacion-municipal/Datos-municipales-general/DatosMunicipalesGeneral_2024.xlsx",
+   "url": "https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/dgt-en-cifras/informacion_municipal/Datos-municipales-general/DatosMunicipalesGeneral_2025.xlsx",
    "metodo": "libro Excel «Datos municipales · información general» de la DGT leído por código INE de 5 dígitos; tasas por 1.000 habitantes con el padrón de la capa municipal; punto en el centro del bbox municipal, que solo sirve para dibujar",
    "origen": "sin",
    "origen_txt": "Sin declarar",
    "origen_detalle": "Sin declarar",
-   "bytes": 4205975
+   "bytes": 4206874
   },
   "deuda-municipal": {
    "capa": "deuda-municipal",
@@ -1668,7 +1668,7 @@
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes",
-   "bytes": 9011237
+   "bytes": 10443367
   },
   "clima-temperatura": {
    "capa": "clima-temperatura",
@@ -2092,15 +2092,15 @@
   },
   "dgt-municipal": {
    "capa": "dgt-municipal",
-   "titulo": "Parque de vehículos por municipio (DGT 2024)",
+   "titulo": "Parque de vehículos por municipio (DGT 2025)",
    "fuente": "DGT",
    "editor": "DGT · información municipal",
    "licencia": "datos abiertos DGT · reutilización con atribución",
-   "actualizado": "2024",
+   "actualizado": "2025",
    "descargado": "2026-12-16",
    "features": 8126,
    "fecha_dato": null,
-   "url": "https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/dgt-en-cifras/informacion-municipal/Datos-municipales-general/DatosMunicipalesGeneral_2024.xlsx",
+   "url": "https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/dgt-en-cifras/informacion_municipal/Datos-municipales-general/DatosMunicipalesGeneral_2025.xlsx",
    "metodo": "libro Excel «Datos municipales · información general» de la DGT leído por código INE de 5 dígitos; tasas por 1.000 habitantes con el padrón de la capa municipal; punto en el centro del bbox municipal, que solo sirve para dibujar",
    "origen": "sin",
    "origen_txt": "Sin declarar",

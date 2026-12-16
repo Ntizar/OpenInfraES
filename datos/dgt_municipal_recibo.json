@@ -1,17 +1,17 @@
 {
  "capa": "dgt-parque-vehicular",
- "titulo": "Parque de vehículos por municipio (DGT 2024)",
+ "titulo": "Parque de vehículos por municipio (DGT 2025)",
  "fuente": "DGT",
  "editor": "DGT · información municipal",
  "licencia": "datos abiertos DGT · reutilización con atribución",
- "url": "https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/dgt-en-cifras/informacion-municipal/Datos-municipales-general/DatosMunicipalesGeneral_2024.xlsx",
+ "url": "https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/dgt-en-cifras/informacion_municipal/Datos-municipales-general/DatosMunicipalesGeneral_2025.xlsx",
  "origen": "fichero",
  "metodo": "libro Excel «Datos municipales · información general» de la DGT leído por código INE de 5 dígitos; tasas por 1.000 habitantes con el padrón de la capa municipal; punto en el centro del bbox municipal, que solo sirve para dibujar",
- "actualizado": "2024",
+ "actualizado": "2025",
  "descargado": "2026-12-16",
  "features": 8126,
- "bytes": 4205975,
- "sha256": "5e17d3365e40fe1924fe6bd7a3d0be5ca6a6d8a7ae3f940223dd4013d3eae3d9",
+ "bytes": 4206874,
+ "sha256": "1ae13d338cbb33a99540e84588e152c3541dbde9682b6ef920db77af9843d610",
  "huella_de": "dgt_municipal.geojson",
- "sellado": "2026-12-16T00:44:44+00:00"
+ "sellado": "2026-12-16T00:59:24+00:00"
 }

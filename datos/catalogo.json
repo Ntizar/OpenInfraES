@@ -568,7 +568,7 @@
   "aemet-zonas",
   "carburantes"
  ],
- "generado": "2026-12-16T00:53:13",
+ "generado": "2026-12-16T00:58:30",
  "esquema": 1,
  "nota": "Contrato machine-readable del catálogo. La licencia va en tres estados: «pendiente» NO se expone en un MCP público hasta evaluarla.",
  "total": 337,
@@ -585,7 +585,7 @@
    "3": 24
   },
   "descargables_ligeros": 188,
-  "kb_total": 559315.4
+  "kb_total": 560715.8
  },
  "avisos": {
   "pendiente": [
@@ -2191,7 +2191,7 @@
   },
   "dgt-municipal": {
    "id": "dgt-municipal",
-   "titulo": "Parque de vehículos por municipio (DGT 2024)",
+   "titulo": "Parque de vehículos por municipio (DGT 2025)",
    "organismo": "DGT",
    "oficial": true,
    "jerarquia": 1,
@@ -2206,16 +2206,16 @@
     "nombre": "Reutilización Ley 37/2007",
     "url_terminos": "https://www.dgt.es"
    },
-   "endpoint": "https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/dgt-en-cifras/informacion-municipal/Datos-municipales-general/DatosMunicipalesGeneral_2024.xlsx",
+   "endpoint": "https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/dgt-en-cifras/informacion_municipal/Datos-municipales-general/DatosMunicipalesGeneral_2025.xlsx",
    "modo": "foto",
    "frecuencia_fuente": "mensual o inferior",
    "ttl_segundos": 2592000,
    "ultima_verificacion": "2026-12-16",
    "crs": "EPSG:4326",
    "features": 8126,
-   "bytes": 4205975,
-   "kb": 4107.4,
-   "fecha_dato": "2024",
+   "bytes": 4206874,
+   "kb": 4108.3,
+   "fecha_dato": "2025",
    "fecha_descarga": "2026-12-16",
    "edad_dias": 0,
    "caducado": false
@@ -2253,7 +2253,7 @@
   },
   "dgt-parque-vehicular": {
    "id": "dgt-parque-vehicular",
-   "titulo": "Parque de vehículos por municipio (DGT 2024)",
+   "titulo": "Parque de vehículos por municipio (DGT 2025)",
    "organismo": "DGT",
    "oficial": true,
    "jerarquia": 1,
@@ -2268,16 +2268,16 @@
     "nombre": "Reutilización Ley 37/2007",
     "url_terminos": "https://www.dgt.es"
    },
-   "endpoint": "https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/dgt-en-cifras/informacion-municipal/Datos-municipales-general/DatosMunicipalesGeneral_2024.xlsx",
+   "endpoint": "https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/dgt-en-cifras/informacion_municipal/Datos-municipales-general/DatosMunicipalesGeneral_2025.xlsx",
    "modo": "foto",
    "frecuencia_fuente": "mensual o inferior",
    "ttl_segundos": 2592000,
    "ultima_verificacion": "2026-12-16",
    "crs": "EPSG:4326",
    "features": 8126,
-   "bytes": 4205975,
-   "kb": 4107.4,
-   "fecha_dato": "2024",
+   "bytes": 4206874,
+   "kb": 4108.3,
+   "fecha_dato": "2025",
    "fecha_descarga": "2026-12-16",
    "edad_dias": 0,
    "caducado": false
@@ -8661,8 +8661,8 @@
    "ultima_verificacion": "2026-12-16",
    "crs": "EPSG:4326",
    "features": 8128,
-   "bytes": 9011237,
-   "kb": 8800.0,
+   "bytes": 10443367,
+   "kb": 10198.6,
    "fecha_dato": "2025",
    "fecha_descarga": "2026-11-20",
    "edad_dias": 26,
