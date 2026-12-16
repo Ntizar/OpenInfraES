@@ -2725,6 +2725,32 @@ _INDICADORES = [
     (r"\bparo juvenil|paro joven|jovenes? parados?|menores de 25 parados?", "paro_h_joven",
      "{v} parados menores de 25 años (hombres; el dato de mujeres va en la ficha)"),
     (r"\bparo(?: registrado)?|parados?|desemplead", "paro_total", "{v} parados registrados"),
+    # --- parque de vehículos y conductores (DGT, foto anual por municipio) ---
+    # Lo eléctrico va antes que «coches»: «coches eléctricos» es una cuota, no un recuento.
+    (r"\belectric|electrificad", "pct_electrificado",
+     "{v} % del parque municipal figura como «electrificado» en la DGT"),
+    (r"\bdistintivo (?:eco|cero|ambiental)|etiqueta (?:eco|cero|eco\b|0\b)", "pct_eco_cero",
+     "{v} % del parque tiene distintivo ECO o CERO"),
+    (r"\bdiesel|gasoil", "pct_diesel", "{v} % del parque municipal es diésel"),
+    (r"\bgasolina", "pct_gasolina", "{v} % del parque municipal es de gasolina"),
+    (r"\bantiguedad (?:media )?(?:de |del )?(?:parque|vehiculos?)", "antiguedad_parque",
+     "{v} años de antigüedad media del parque (vehículos de menos de 25 años)"),
+    (r"\bantiguedad", "antiguedad_turismos",
+     "{v} años de antigüedad media de los turismos (parque de menos de 25 años)"),
+    (r"\bconductores?\b|\bcarnets?\b|\bpermisos? de conducir", "conductores",
+     "{v} conductores con permiso en vigor"),
+    (r"(?:turismos?|coches?|automoviles?)[^.]{0,25}?(?:por|cada|/)\s*(?:mil|1\s*000|1000)",
+     "turismos_1000_hab", "{v} turismos por cada 1.000 habitantes"),
+    (r"(?:vehiculos?|parque|motorizacion)[^.]{0,25}?(?:por|cada|/)\s*(?:mil|1\s*000|1000)|tasa de motorizacion",
+     "vehiculos_1000_hab", "{v} vehículos por cada 1.000 habitantes"),
+    (r"\bcoches?\b|\bturismos?\b|\bautomoviles?\b", "turismos", "{v} turismos"),
+    (r"\bmotos?\b|\bmotocicletas?", "motocicletas", "{v} motocicletas"),
+    (r"\bfurgonetas?", "furgonetas", "{v} furgonetas"),
+    (r"\bcamiones?\b", "camiones", "{v} camiones"),
+    (r"\bciclomotores?", "ciclomotores", "{v} ciclomotores"),
+    # «vehículos» pelado, al final: si la pregunta nombra un tipo, manda el tipo.
+    (r"\bparque (?:de )?vehiculos|parque automovilistico|\bvehiculos?\b(?! de| electric)", "parque_total",
+     "{v} vehículos en el parque municipal"),
     # --- tejido productivo y vivienda turística (perfil municipal del INE) ---
     (r"\bvivienda(?:s)? (?:con fines )?turistic", "viv_turisticas",
      "{v} viviendas con fines turísticos"),
@@ -2738,9 +2764,15 @@ _INDICADORES = [
      "{v} % de los ocupados trabaja en agricultura y pesca"),
     (r"\bconstruccion\b", "pct_construccion", "{v} % de los ocupados trabaja en construcción"),
     # «ocupados» pelado, al final: si la pregunta nombra una rama, manda la rama.
-    (r"\bocupados?\b|puestos de trabajo|empleo registrado", "ocupados",
+    (r"\bocupad[oa]s?\b|puestos de trabajo|empleo registrado", "ocupados",
      "{v} ocupados de 16 años o más"),
 ]
+# indicadores que vienen del libro municipal de la DGT (no del perfil del MITECO): la capa que
+# se enciende al contestarlos es la del parque de vehículos
+CAMPOS_DGT = {"conductores", "conductores_1000_hab", "parque_total", "turismos", "motocicletas",
+              "furgonetas", "camiones", "ciclomotores", "vehiculos_1000_hab", "turismos_1000_hab",
+              "antiguedad_turismos", "antiguedad_parque", "pct_diesel", "pct_gasolina",
+              "pct_electrificado", "pct_eco_cero"}
 
 
 def _miles(n):
@@ -2772,7 +2804,7 @@ def _perfil_municipal():
     # capas propias que aquí se funden en el mismo diccionario, o las preguntas de indicador no
     # las alcanzan y el chat contesta «no tengo» con el dato cargado (que es el peor resultado).
     for fichero in ("tejido_productivo.geojson", "vivienda_turistica.geojson",
-                    "paro_registrado.geojson"):
+                    "paro_registrado.geojson", "dgt_municipal.geojson"):
         try:
             capa = json.load(open(os.path.join(DATOS, fichero), encoding="utf-8"))
         except Exception:
@@ -2913,18 +2945,35 @@ def _pct(v):
         return str(v)
 
 
-def _municipio_del_perfil(t, perfil):
+def _municipio_del_perfil(t, perfil, original=None):
     """El municipio de la pregunta, buscando en el propio diccionario del perfil.
 
     Se prueba la frase más larga primero («colegios de primaria» dejaba «primaria» delante con una
     lista negra) y, si no hay, se cae al buscador de municipios del proyecto.
+
+    ``original`` (sin normalizar) sirve para no confundir un nombre propio con una palabra común:
+    «¿qué antigüedad media tiene el parque de coches de Toledo?» tomaba el municipio Antigüedad
+    (Palencia) por el sustantivo. Si hay un municipio escrito con mayúscula en la pregunta —y no
+    es la primera palabra, que va en mayúscula por ser el arranque—, gana ese.
     """
     palabras = t.split()
+    mayus = set()
+    if original:
+        trozos = original.split()
+        for w in trozos[1:]:                          # el arranque de la frase no cuenta
+            if w[:1].isupper():
+                mayus.add(_norm(w))
+    primero = None
     for n in (3, 2, 1):
         for i in range(max(0, len(palabras) - n + 1)):
             frase = " ".join(palabras[i:i + n])
             if len(frase) >= 4 and frase in perfil:
-                return perfil[frase]
+                if palabras[i] in mayus:
+                    return perfil[frase]
+                if primero is None:
+                    primero = perfil[frase]
+    if primero is not None:
+        return primero
     d = None
     try:
         d = buscar_municipio(t, limite=1) or lugar_exacto(t)
@@ -2952,7 +3001,7 @@ def accion_tejido(texto):
     perfil = _perfil_municipal()
     if not perfil:
         return None
-    p = _municipio_del_perfil(t, perfil)
+    p = _municipio_del_perfil(t, perfil, texto)
     if not p or p.get("pct_servicios") is None:
         return None
     ramas = [("servicios", "servicios"), ("industria", "industria"),
@@ -2992,14 +3041,14 @@ def accion_indicador(texto):
     perfil = _perfil_municipal()
     if not perfil:
         return None
-    p = _municipio_del_perfil(t, perfil)
+    p = _municipio_del_perfil(t, perfil, texto)
     if not p:
         return None
     v = p.get(campo)
     if v in (None, ""):
         # un cero no es un dato ausente: se dice que no viene, no se pone 0
         return {"verbo": "responder",
-                "texto": f"{p.get('municipio')}: el MITECO no publica ese dato para este municipio.",
+                "texto": f"{p.get('municipio')}: no hay dato publicado para ese municipio.",
                 "acciones": []}
     valor = _pct(v) if campo.startswith("pct_") else (v if isinstance(v, str) else _miles(v))
     texto = f"{p.get('municipio')} ({p.get('provincia')}): " + plantilla.format(v=valor) + "."
@@ -3008,7 +3057,9 @@ def accion_indicador(texto):
         lon, lat = p["_lonlat"][0], p["_lonlat"][1]
         acciones.append({"tipo": "volar", "lat": lat, "lon": lon, "zoom": 11,
                          "nombre": p.get("municipio")})
-    acciones.append({"tipo": "capa", "id": "perfil-municipal", "visible": True})
+    # cada indicador enseña la capa de la que sale: el parque de vehículos es de la DGT, no del MITECO
+    capa_ind = ("dgt-parque-vehicular" if campo in CAMPOS_DGT else "perfil-municipal")
+    acciones.append({"tipo": "capa", "id": capa_ind, "visible": True})
     return {"verbo": "responder", "texto": texto, "acciones": acciones}
 
 

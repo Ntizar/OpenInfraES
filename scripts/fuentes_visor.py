@@ -715,6 +715,21 @@ def main():
                 "metodo": "DATEX II v3 (XML) del NAP de Tráfico · " + ds,
             }
 
+    # --- DGT: parque de vehículos y conductores por municipio (libro municipal anual, no DATEX) ---
+    r = leer("dgt_municipal_recibo.json", {})
+    if r:
+        fuentes["dgt-parque-vehicular"] = {
+            "capa": "dgt-parque-vehicular",
+            "titulo": r.get("titulo") or "Parque de vehículos por municipio (DGT)",
+            "fuente": "DGT", "editor": r.get("editor") or "DGT · información municipal",
+            "licencia": r.get("licencia") or "reutilización con atribución",
+            "actualizado": r.get("actualizado") or None,
+            "descargado": r.get("descargado") or HOY,
+            "features": r.get("features"),
+            "url": r.get("url") or "https://www.dgt.es",
+            "metodo": r.get("metodo") or "libro Excel municipal de la DGT leído por código INE",
+        }
+
 
     # --- GTFS-Realtime: vehiculos en vivo ---
     r = leer("gtfsrt_recibo.json", {})

@@ -177,12 +177,50 @@ python scripts/dgt_rt.py --paneles
 Capa **«Paneles de mensaje variable»** en DGT · Tráfico. En la lista y en la ficha se muestra el
 **mensaje**, no la carretera: un panel vale por lo que dice.
 
+## Parque de vehículos y conductores por municipio (libro anual, no DATEX)
+
+La DGT publica cada año un **libro Excel «Datos municipales · información general»** (3 MB,
+`DatosMunicipalesGeneral_2024.xlsx`), con una fila por municipio y el **código INE de 5 dígitos**:
+no hace falta cruzar por nombre. Trae censo de conductores, parque por tipo de vehículo,
+antigüedad media, propulsión y distintivo ambiental, todo a 31 de diciembre. El PDF
+`ContenidoFichasGeneral2024.pdf` define cada columna (es la referencia de lo que significa, no se
+inventa).
+
+```bash
+python scripts/dgt_municipal.py            # descarga, escribe capa y enriquece municipios.geojson
+python scripts/dgt_municipal.py --solo-capas
+```
+
+- **Capa**: `dgt-parque-vehicular` — 8.126 puntos (uno por municipio en el centro del bbox; la
+  posición solo sirve para dibujar; el dato es del registro de vehículos). Grupo DGT · Tráfico.
+- **Campos**: `conductores`, `conductores_1000_hab`, `parque_total`, `turismos`, `motocicletas`,
+  `furgonetas`, `camiones`, `ciclomotores`, `vehiculos_1000_hab`, `turismos_1000_hab`,
+  `antiguedad_turismos`, `antiguedad_parque`, `pct_diesel`, `pct_gasolina`,
+  `pct_electrificado`, `pct_eco_cero`, `anyo_parque`.
+- **Tasas**: por 1.000 habitantes con la población del padrón de la capa municipal (no con la
+  población que trae el libro), y los porcentajes sobre el parque total del municipio (la DGT
+  clasifica propulsión con base algo distinta al total: la suma de gasolina+diésel+electrificado
+  se desvía más de un 2 % del total en 2.634 de 8.180 municipios).
+- **Cuadre nacional** (municipios con dato): 37,86 M vehículos · 25,24 M turismos · 28,14 M
+  conductores.
+- **Definiciones oficiales**: conductores = titulares de algún permiso o licencia en vigor;
+  parque = automóviles registrados (sin bajas definitivas ni temporales); antigüedad media =
+  parque de menos de 25 años; la categoría «electrificado» es la de la DGT, no se reinterpreta.
+- Se suma a `municipios.geojson` con 8 campos (`conductores`, `parque_total`, `turismos`,
+  `vehiculos_1000_hab`, `turismos_1000_hab`, `antiguedad_turismos`, `pct_electrificado`,
+  `anyo_parque`) para la ficha municipal; los tres enriquecedores (`ine_perfil_municipal`,
+  `sepe_paro`, `dgt_municipal`) se lanzan en ese orden porque comparten `enriquecido` en
+  `municipios_recibo.json`.
+- El chat lo resuelve sin modelo (`_INDICADORES` + `CAMPOS_DGT` en `chat_openinfra.py`) y enciende
+  la capa `dgt-parque-vehicular`, no la del perfil del MITECO.
+
 ## Capas en el visor
 
 Grupo **DGT · Tráfico**:
 
 - **Cámaras de tráfico (DGT)** — 1.977 puntos, visibles desde zoom 8.
 - **Puntos de recarga eléctrica** — 12.144 puntos, desde zoom 7.
+- **Parque de vehículos por municipio (DGT 2024)** — 8.126 puntos, desde zoom 6.
 
 Registradas en `datos/fuentes.json` con organismo **DGT** para que el panel ⓘ Fuentes diga de dónde
 salen y con qué licencia.

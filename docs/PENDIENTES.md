@@ -5,7 +5,34 @@ Lo verificado está probado con `curl` desde la VM; lo demás se marca como tal.
 
 Estado a 2026-12-01: **107 capas con datos** + 3 en imagen, 19 grupos, 139 entradas de catálogo.
 
-## Prioridad 0 — hechas el 1-dic (pedido: datos limpios para que los agentes hagan proyectos)
+## Prioridad 0 — lo que se hizo en las noches de datos (1-dic y 16-dic)
+
+### 0.2 ✅ HECHO (16-dic) — Parque de vehículos y conductores por municipio (DGT, libro anual)
+- **Qué es**: capa `dgt-parque-vehicular` con 8.126 puntos (uno por municipio) y 17 campos:
+  `conductores`, `parque_total`, `turismos`, `motocicletas`, `furgonetas`, `camiones`,
+  `ciclomotores`, `antiguedad_turismos`, `antiguedad_parque`, `pct_diesel`, `pct_gasolina`,
+  `pct_electrificado`, `pct_eco_cero`, `anyo_parque` y tres tasas por 1.000 habitantes
+  (`conductores_1000_hab`, `vehiculos_1000_hab`, `turismos_1000_hab`).
+- **Fuente**: libro Excel «Datos municipales · información general» de la DGT (3 MB, 8.196 filas,
+  una por municipio con **código INE de 5 dígitos**). Definiciones de columna en el PDF
+  `ContenidoFichasGeneral2024.pdf` de la misma carpeta.
+- **Cómo se genera**: `scripts/dgt_municipal.py` (descarga a `~/.cache/openinfraes-dgt`, lee por
+  código, escribe capa + recibo + `datos/dgt/parque_municipal.json` y enriquece
+  `municipios.geojson` con 8 campos). Añadido al cron semanal
+  (`~/.hermes/scripts/openinfra-semanal.sh`) **después** de `ine_perfil_municipal.py` y
+  `sepe_paro.py`: los tres comparten la clave `enriquecido` de `municipios_recibo.json` y este
+  añade sus campos sin borrar los de los otros.
+- **Cuadre**: 37,86 M vehículos · 25,24 M turismos · 28,14 M conductores en los 8.126 municipios
+  con dato (de 8.128 en la capa municipal). Aviso declarado: la suma gasolina+diésel+electrificado
+  se desvía > 2 % del parque total en 2.634 de 8.180 municipios, así que los porcentajes se
+  calculan sobre `parque_total` y se dice.
+- **Chat**: `_INDICADORES` + `CAMPOS_DGT` en `chat_openinfra.py` lo resuelven sin modelo y encienden
+  `dgt-parque-vehicular`. De paso, `_municipio_del_perfil()` prefiere el municipio escrito con
+  mayúscula en la pregunta: «¿qué antigüedad media tiene el parque de Toledo?» tomaba el municipio
+  **Antigüedad** (Palencia) por el sustantivo.
+- **Manual**: 6 preguntas nuevas en `scripts/preguntas.py` (35 en 8 grupos), todas verificadas.
+- **Validado**: `ambitos`, `fuentes_visor`, `catalogo`, `catalogo_ia`, `vocabulario`,
+  `esquema_campos`, `cifras`, `snapshot`, `huellas --sellar` y `validar.py` en VERDE (334 capas).
 
 ### 0.0 ✅ HECHO (1-dic) — El manual de preguntas, verificado contra el propio chat
 - **Qué es**: `datos/preguntas.json`, 29 frases que el sistema resuelve **sin modelo** agrupadas

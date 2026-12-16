@@ -2,15 +2,15 @@
  "capa": "vocabulario",
  "titulo": "Vocabulario de códigos de las fuentes",
  "fuente": "datos/vocabulario.json (a mano) medido sobre los GeoJSON publicados",
- "generado": "2026-12-15T08:33:40Z",
+ "generado": "2026-12-16T00:44:27Z",
  "campos_declarados": 18,
  "codigos_comunes": 9,
  "sin_diccionario": 7,
- "campos_enumerados": 302,
+ "campos_enumerados": 304,
  "campos_con_diccionario": 61,
- "campos_con_huecos": 244,
- "valores": 265667,
- "cobertura_pct": 52.9,
+ "campos_con_huecos": 246,
+ "valores": 265723,
+ "cobertura_pct": 52.91,
  "huecos": {
   "aforos.sensor": {
    "CAUDALIMETRO": 1,
@@ -127,6 +127,9 @@
   "etap.name": {
    "ETAP": 2,
    "PPTA": 1
+  },
+  "gtfsrt_vehiculos.linea": {
+   "C7": 2
   },
   "lineas_hv.operator": {
    "REN": 6,
@@ -1276,7 +1279,10 @@
   },
   "trafico_estaciones.carretera": {
    "VL": 1
+  },
+  "trenes.linea": {
+   "C7": 2
   }
  },
- "texto": "302 campos enumerados · 52.9% de los valores con etiqueta · 244 campos con códigos sin traducir"
+ "texto": "304 campos enumerados · 52.9% de los valores con etiqueta · 246 campos con códigos sin traducir"
 }

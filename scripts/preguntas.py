@@ -56,6 +56,14 @@ CUESTIONARIO = [
         ("cuántos parados hay en Madrid", "responder", "parados", False),
         ("paro por mil en Zamora", "responder", "1.000", False),
     ]),
+    ("Vehículos y conductores (DGT, anual)", [
+        ("cuántos coches hay en Madrid", "responder", "turismos", False),
+        ("cuántos vehículos tiene Cuenca", "responder", "parque", False),
+        ("cuántos conductores hay en Zamora", "responder", "conductores", False),
+        ("coches eléctricos en Barcelona", "responder", "electrificado", False),
+        ("antigüedad media del parque de coches de Toledo", "responder", "antigüedad", False),
+        ("cuánto diésel hay en el parque de Zamora", "responder", "diésel", False),
+    ]),
     ("Cruzar dos capas", [
         ("mezcla renta con hidráulica", "mezclar", None, False),
         ("dónde está la eólica más potente de España", "responder", None, False),

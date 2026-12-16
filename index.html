@@ -2338,6 +2338,27 @@ const CAPAS = [
     // de 12.144. Con min 22 / max 350 casi todos caian en el mismo tamano.
     escala:{ campo:"potencia_max_kw", min:7, max:150, unidad:"kW" },
     popupTitulo:"tipo_sitio" },
+  // Parque de vehículos y conductores por municipio (libro municipal de la DGT, foto a 31 de
+  // diciembre). Un punto por municipio en el centro del término: el dato es del registro de
+  // vehículos de la DGT, la posición solo sirve para dibujar.
+  { id:"dgt-parque-vehicular", grupo:"DGT · Tráfico", label:"Parque de vehículos por municipio (DGT 2024)", tipo:"punto", on:false,
+    color:"#60a5fa", fichero:"datos/dgt_municipal.geojson", radio:2.6, opacidad:.85, zoomMin:6,
+    escala:{ campo:"turismos_1000_hab", min:450, max:850, unidad:"turismos/1.000 hab." },
+    radioPorMagnitud:true, radioMin:2, radioMax:10, colorPorEscala:true,
+    popupTitulo:"municipio",
+    campos:["provincia","conductores","parque_total","turismos","motocicletas","furgonetas","camiones",
+            "ciclomotores","vehiculos_1000_hab","turismos_1000_hab","antiguedad_turismos",
+            "antiguedad_parque","pct_diesel","pct_gasolina","pct_electrificado","pct_eco_cero","anyo_parque"],
+    etiquetas:{provincia:"Provincia", conductores:"Conductores (permiso en vigor)",
+               parque_total:"Vehículos en el parque", turismos:"Turismos", motocicletas:"Motocicletas",
+               furgonetas:"Furgonetas", camiones:"Camiones", ciclomotores:"Ciclomotores",
+               vehiculos_1000_hab:"Vehículos por 1.000 hab.", turismos_1000_hab:"Turismos por 1.000 hab.",
+               antiguedad_turismos:"Antigüedad media de los turismos (años)",
+               antiguedad_parque:"Antigüedad media del parque (años)",
+               pct_diesel:"Diésel (%)", pct_gasolina:"Gasolina (%)",
+               pct_electrificado:"Electrificado (%)", pct_eco_cero:"Distintivo ECO o CERO (%)",
+               anyo_parque:"Año del dato"},
+    nota:"Un punto por municipio en el centro del término: es el registro municipal de vehículos de la DGT (31 dic), la posición solo sirve para dibujar. Gris: sin dato." },
   // Gasóleo y gasolina, con la misma vara y un conmutador en la leyenda: antes solo se pintaba el
   // gasóleo A y quien repostaba gasolina no tenía nada que ver en el mapa.
   /* --- Paradas y estaciones de autobús (OSM). Las paradas de una ciudad son cientos: se piden por
