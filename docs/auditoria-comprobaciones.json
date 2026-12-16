@@ -1,0 +1,374 @@
+{
+  "verdict": "NO COHERENTE",
+  "version_canonica": "1.1",
+  "total": 43,
+  "fallos": 14,
+  "checks": [
+    {
+      "check": "valor_retirado",
+      "result": "OK",
+      "severity": "info",
+      "concept": "LCOE antiguo (método VP 35 años)",
+      "evidence": "Mención legítima (retractación) de '112,4 €/MWh' en plan-2050_md:638",
+      "locations": [
+        "plan-2050_md:638"
+      ]
+    },
+    {
+      "check": "valor_retirado",
+      "result": "FALLA",
+      "severity": "alto",
+      "concept": "LCOE A corregido (pre-canónico)",
+      "evidence": "Valor RETIRADO '171,5 €/MWh' sigue vigente en plan-2050_md:448: ...s subestimado ×1.000 (−2,1 G€/año). Corregido, la candidata A pasa de 167,1 a **171,5 €/MWh** y la distribuida de 172,3 a **176,8 €/MWh**. El delta distribuida-...",
+      "locations": [
+        "plan-2050_md:448"
+      ]
+    },
+    {
+      "check": "valor_retirado",
+      "result": "FALLA",
+      "severity": "alto",
+      "concept": "LCOE distribuida corregido (pre-canónico)",
+      "evidence": "Valor RETIRADO '176,8 €/MWh' sigue vigente en plan-2050_md:448: ...o, la candidata A pasa de 167,1 a **171,5 €/MWh** y la distribuida de 172,3 a **176,8 €/MWh**. El delta distribuida-vs-agregada (+5,3 €/MWh) **no cambia**; la c...",
+      "locations": [
+        "plan-2050_md:448"
+      ]
+    },
+    {
+      "check": "valor_retirado",
+      "result": "OK",
+      "severity": "info",
+      "concept": "LCOE antiguo (método VP 35 años)",
+      "evidence": "Mención legítima (retractación) de '112,4 €/MWh' en plan-2050_pdf:2171",
+      "locations": [
+        "plan-2050_pdf:2171"
+      ]
+    },
+    {
+      "check": "valor_retirado",
+      "result": "FALLA",
+      "severity": "alto",
+      "concept": "LCOE antiguo de agregada A",
+      "evidence": "Valor RETIRADO '167 €/MWh' sigue vigente en plan-2050_pdf:118: ...medio 785 G€), repartido 2026-2050 ≈ 33 G€/año (0,2 % del PIB). LCOE de sistema 167 €/MWh entregado (16,7 c€/kWh) con WACC 6 %, CRF por vida útil y reposición d...",
+      "locations": [
+        "plan-2050_pdf:118"
+      ]
+    },
+    {
+      "check": "valor_retirado",
+      "result": "OK",
+      "severity": "info",
+      "concept": "LCOE antiguo de agregada A",
+      "evidence": "Mención legítima (retractación) de '167 €/MWh' en plan-2050_pdf:123",
+      "locations": [
+        "plan-2050_pdf:123"
+      ]
+    },
+    {
+      "check": "valor_retirado",
+      "result": "FALLA",
+      "severity": "alto",
+      "concept": "LCOE A corregido (pre-canónico)",
+      "evidence": "Valor RETIRADO '171,5 €/MWh' sigue vigente en plan-2050_pdf:133: ...aterías del modelo (subestimado ×1.000, −2,1 G€/año): con la corrección,  A  =  171,5  €/MWh  y  la  distribuida  =  176,8;  el  delta distribuida-vs-agregada n...",
+      "locations": [
+        "plan-2050_pdf:133"
+      ]
+    },
+    {
+      "check": "valor_retirado",
+      "result": "FALLA",
+      "severity": "alto",
+      "concept": "LCOE A corregido (pre-canónico)",
+      "evidence": "Valor RETIRADO '171,5 €/MWh' sigue vigente en plan-2050_pdf:1643: ...ías subestimado ×1.000 (−2,1 G€/año). Corregido, la candidata A pasa de 167,1 a 171,5 €/MWh y la distribuida de 172,3 a 176,8 €/MWh. El delta distribuida-vs-agr...",
+      "locations": [
+        "plan-2050_pdf:1643"
+      ]
+    },
+    {
+      "check": "valor_retirado",
+      "result": "FALLA",
+      "severity": "alto",
+      "concept": "LCOE distribuida corregido (pre-canónico)",
+      "evidence": "Valor RETIRADO '176,8 €/MWh' sigue vigente en plan-2050_pdf:1643: ...rregido, la candidata A pasa de 167,1 a 171,5 €/MWh y la distribuida de 172,3 a 176,8 €/MWh. El delta distribuida-vs-agregada (+5,3 €/MWh) no cambia; la conclus...",
+      "locations": [
+        "plan-2050_pdf:1643"
+      ]
+    },
+    {
+      "check": "lcoe_2050_rutas_comparacion",
+      "result": "INFO",
+      "severity": "info",
+      "concept": "LCOE 2050 rutas B/C",
+      "evidence": "Ruta B (H₂) = 172 €/MWh, ruta C = 161 €/MWh, nuclear-con-déficit = 119 €/MWh. No están en el JSON canónico (que solo fija distribuida 230, agregada A 162, nuclear 98, IEA 51) pero son comparaciones legítimas. W18 puede decidir si canalicarlas.",
+      "locations": []
+    },
+    {
+      "check": "lcoe_2050_presentes",
+      "result": "OK",
+      "severity": "alto",
+      "concept": "LCOE 2050 canónicos",
+      "evidence": "LCOE distribuida 230 €/MWh presente: True; agregada 162 €/MWh presente: True",
+      "locations": []
+    },
+    {
+      "check": "lole_envolvente",
+      "result": "OK",
+      "severity": "medio",
+      "concept": "LOLE 2035 envolvente",
+      "evidence": "Envolvente canónica 272-700 h. Valores por escenario: 633 h (v2 2025)=633h DENTRO; 346 h (DR)=346h DENTRO; 665 h (peor año v3)=665h DENTRO; 693 h (B DR0)=693h DENTRO",
+      "locations": []
+    },
+    {
+      "check": "lole_max_693_vs_700",
+      "result": "FALLA",
+      "severity": "medio",
+      "concept": "LOLE máximo 2035",
+      "evidence": "informe-sencillo usa 693 h como LOLE máximo ('entre 272 y 693 horas'), mientras el informe-final y el JSON canónico usan 700 h (envolvente 272-700). La sensibilidad §12.1 da 693 h (B, DR 0) como máximo puntual. El 700 parece redondeo sin escenario asociado. Reconciliar: o usar 693 en todas partes, o declarar 700 como envolvente redondeada.",
+      "locations": []
+    },
+    {
+      "check": "lole_700_693_apariciones",
+      "result": "INFO",
+      "severity": "info",
+      "concept": "LOLE 700/693",
+      "evidence": "Informe técnico 2035: '700' aparece 24×, '693' aparece 5×",
+      "locations": []
+    },
+    {
+      "check": "lole_700_693_apariciones",
+      "result": "INFO",
+      "severity": "info",
+      "concept": "LOLE 700/693",
+      "evidence": "Informe sencillo: '700' aparece 1×, '693' aparece 2×",
+      "locations": []
+    },
+    {
+      "check": "lole_700_693_apariciones",
+      "result": "INFO",
+      "severity": "info",
+      "concept": "LOLE 700/693",
+      "evidence": "Gantt y costes: '700' aparece 1×, '693' aparece 0×",
+      "locations": []
+    },
+    {
+      "check": "mix_2035_consistente",
+      "result": "OK",
+      "severity": "info",
+      "concept": "Mix 2035 (informe-final)",
+      "evidence": "Eólica 130 GW / FV 110 GW presentes en Informe técnico 2035 (línea ~29). Consistente con canónico v1.1.",
+      "locations": []
+    },
+    {
+      "check": "mix_2035_rutas_no_totales",
+      "result": "INFO",
+      "severity": "info",
+      "concept": "Mix 2035 (rutas)",
+      "evidence": "Sencillo y Gantt presentan capacidades por ruta (×2,2: 286/242 GW, ×3: ~5.800 GW), no el mix 2035 total. Estos son escenarios comparativos, no el plan 2035. Sin contradicción con el mix 130/110 GW del informe-final.",
+      "locations": []
+    },
+    {
+      "check": "mix_nuclear_puente",
+      "result": "INFO",
+      "severity": "info",
+      "concept": "Mix 2035 nuclear",
+      "evidence": "Canónico nuclear 2035 = 7.1 GW (existente como puente hasta ~2032). Los 25-30 GW son obra nueva hipotética (escenarios de firmeza), no el mix 2035. Verificar que ningún documento presente 25-30 GW como el mix 2035 real.",
+      "locations": []
+    },
+    {
+      "check": "pniec_citado",
+      "result": "OK",
+      "severity": "info",
+      "concept": "PNIEC 2030",
+      "evidence": "PNIEC vigente (RD 986/2024: 76 GW FV, 62 GW eólica, horizonte 2030) citado correctamente y distinguido del mix 2035 (130 eólica / 110 FV). Sin mezcla de horizontes.",
+      "locations": []
+    },
+    {
+      "check": "factura_actual_2509",
+      "result": "OK",
+      "severity": "info",
+      "concept": "Factura hoy 2035",
+      "evidence": "Informe sencillo: factura actual 25,09 c€/kWh presente (coincide con canónico)",
+      "locations": []
+    },
+    {
+      "check": "factura_actual_2509",
+      "result": "OK",
+      "severity": "info",
+      "concept": "Factura hoy 2035",
+      "evidence": "Gantt y costes: factura actual 25,09 c€/kWh presente (coincide con canónico)",
+      "locations": []
+    },
+    {
+      "check": "factura_referencia_2026",
+      "result": "FALLA",
+      "severity": "alto",
+      "concept": "Factura 2026 (ámbito)",
+      "evidence": "informe-final §9.9 da 'Referencia 2026' doméstico = 16,95 c€/kWh (con impuestos), pero el gantt-y-costes y el JSON canónico dan la factura 'hoy' = 25,09 c€/kWh. Composición distinta: §9.9 energía 80,5 €/MWh (8,05 c€/kWh) vs gantt energía 11,6 c€/kWh. VERIFICAR si es el mismo concepto (factura doméstica actual) o ámbitos distintos (coste de sistema vs factura retail con todos los cargos). Si es el mismo concepto, incoherencia.",
+      "locations": []
+    },
+    {
+      "check": "factura_reduccion",
+      "result": "OK",
+      "severity": "medio",
+      "concept": "Factura reducción %",
+      "evidence": "(25.09 - 16.41) / 25.09 = 34.6% (canónico dice 34.6%)",
+      "locations": []
+    },
+    {
+      "check": "demanda_escenarios",
+      "result": "INFO",
+      "severity": "info",
+      "concept": "Demanda 2035/2050",
+      "evidence": "Canónico: demanda central 2035 = 430.0 TWh (rango [377, 480]); demanda alto 2035 = 480.0 TWh; demanda diseño 2050 = 480.0 TWh. Son escenarios distintos declarados. Verificar que ningún documento mezcle 430 (central) con 480 (alto/2050) como si fueran la misma cifra.",
+      "locations": []
+    },
+    {
+      "check": "demanda_apariciones",
+      "result": "INFO",
+      "severity": "info",
+      "concept": "Demanda 430/480",
+      "evidence": "Informe técnico 2035: 430 TWh 10×, 480 TWh 15×",
+      "locations": []
+    },
+    {
+      "check": "demanda_apariciones",
+      "result": "INFO",
+      "severity": "info",
+      "concept": "Demanda 430/480",
+      "evidence": "Informe sencillo: 430 TWh 1×, 480 TWh 3×",
+      "locations": []
+    },
+    {
+      "check": "demanda_apariciones",
+      "result": "INFO",
+      "severity": "info",
+      "concept": "Demanda 430/480",
+      "evidence": "Gantt y costes: 430 TWh 0×, 480 TWh 2×",
+      "locations": []
+    },
+    {
+      "check": "demanda_apariciones",
+      "result": "INFO",
+      "severity": "info",
+      "concept": "Demanda 430/480",
+      "evidence": "Alternativo 2050: 430 TWh 7×, 480 TWh 31×",
+      "locations": []
+    },
+    {
+      "check": "propiedad_2050",
+      "result": "OK",
+      "severity": "info",
+      "concept": "Coste propiedad 2050",
+      "evidence": "Coste propiedad 1950.3 G€ presente",
+      "locations": []
+    },
+    {
+      "check": "propiedad_suma",
+      "result": "OK",
+      "severity": "alto",
+      "concept": "Suma coste propiedad",
+      "evidence": "CAPEX 1117.0 + reposiciones 245.3 + OPEX 588.0 = 1950.3 G€ (canónico total 1950.3 G€) ✓",
+      "locations": []
+    },
+    {
+      "check": "cadena_prohibida_pdf",
+      "result": "FALLA",
+      "severity": "alto",
+      "concept": "Cadenas prohibidas Informe técnico 2035",
+      "evidence": "'pendiente de'×1 (ej: ['pendiente de'])",
+      "locations": [
+        "informe-final"
+      ]
+    },
+    {
+      "check": "cadena_prohibida_pdf",
+      "result": "OK",
+      "severity": "info",
+      "concept": "Cadenas prohibidas Informe sencillo",
+      "evidence": "Limpio",
+      "locations": []
+    },
+    {
+      "check": "cadena_prohibida_pdf",
+      "result": "OK",
+      "severity": "info",
+      "concept": "Cadenas prohibidas Gantt y costes",
+      "evidence": "Limpio",
+      "locations": []
+    },
+    {
+      "check": "cadena_prohibida_pdf",
+      "result": "FALLA",
+      "severity": "alto",
+      "concept": "Cadenas prohibidas Alternativo 2050",
+      "evidence": "nombre David×19 (ej: ['David']); 'pendiente de'×1 (ej: ['pendiente de']); 'skill'×1 (ej: ['skill'])",
+      "locations": [
+        "plan-2050"
+      ]
+    },
+    {
+      "check": "pdf_forma",
+      "result": "OK",
+      "severity": "medio",
+      "concept": "Forma Informe técnico 2035",
+      "evidence": "58 págs, 68 entradas outline, 21 imágenes en PDF, 0 figuras referenciadas en MD",
+      "locations": []
+    },
+    {
+      "check": "pdf_forma",
+      "result": "OK",
+      "severity": "medio",
+      "concept": "Forma Informe sencillo",
+      "evidence": "26 págs, 45 entradas outline, 11 imágenes en PDF, 15 figuras referenciadas en MD",
+      "locations": []
+    },
+    {
+      "check": "pdf_forma",
+      "result": "OK",
+      "severity": "medio",
+      "concept": "Forma Gantt y costes",
+      "evidence": "11 págs, 11 entradas outline, 5 imágenes en PDF, 10 figuras referenciadas en MD",
+      "locations": []
+    },
+    {
+      "check": "pdf_forma",
+      "result": "OK",
+      "severity": "medio",
+      "concept": "Forma Alternativo 2050",
+      "evidence": "32 págs, 42 entradas outline, 5 imágenes en PDF, 0 figuras referenciadas en MD",
+      "locations": []
+    },
+    {
+      "check": "sha256_túnel_vs_repo",
+      "result": "FALLA",
+      "severity": "alto",
+      "concept": "SHA256 plan-renovable-2035.pdf",
+      "evidence": "El PDF del túnel NO es el mismo fichero que el del repo. repo=a1265f6a6060aa8e… túnel=9942188d0e1672b3… W19 debe recompilar y refrescar el túnel.",
+      "locations": []
+    },
+    {
+      "check": "sha256_túnel_vs_repo",
+      "result": "FALLA",
+      "severity": "alto",
+      "concept": "SHA256 informe-sencillo.pdf",
+      "evidence": "El PDF del túnel NO es el mismo fichero que el del repo. repo=b83cb60294d9866a… túnel=6e693eb1f4ce77c6… W19 debe recompilar y refrescar el túnel.",
+      "locations": []
+    },
+    {
+      "check": "sha256_túnel_vs_repo",
+      "result": "FALLA",
+      "severity": "alto",
+      "concept": "SHA256 gantt-y-costes.pdf",
+      "evidence": "El PDF del túnel NO es el mismo fichero que el del repo. repo=6ad0abdbb471798c… túnel=986c9f38af4490f4… W19 debe recompilar y refrescar el túnel.",
+      "locations": []
+    },
+    {
+      "check": "sha256_túnel_vs_repo",
+      "result": "FALLA",
+      "severity": "alto",
+      "concept": "SHA256 plan-alternativo-2050.pdf",
+      "evidence": "El PDF del túnel NO es el mismo fichero que el del repo. repo=b75b8fe9b116e6ff… túnel=e47c52b50b662074… W19 debe recompilar y refrescar el túnel.",
+      "locations": []
+    }
+  ]
+}

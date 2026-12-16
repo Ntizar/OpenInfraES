@@ -29,6 +29,10 @@ CAPAS = [
     ("oficial/conducciones-combustible.geojson", 0.0008),
     ("oficial/hidrogeno-red.geojson", 0.0008),
     ("agua-conducciones.geojson", 0.0008),
+    # Las 9 que estaban en el catálogo pero no en el visor (16-dic, VISOR-002).
+    ("canales-miteco.geojson", 0.0008),
+    ("irewater_hib_nuts2.geojson", 0.002),      # 16 cuencas: contornos, no detalle
+    ("miteco-agua-estado-masas-aguasub-2027-global.geojson", 0.002),  # masas de agua
     ("edar.geojson", 0.0),
     ("etap.geojson", 0.0),
     ("rios.geojson", 0.0012),          # ríos: contexto, no la capa protagonista

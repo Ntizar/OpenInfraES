@@ -111,6 +111,33 @@
    "kb": 726
   },
   {
+   "id": "canales-miteco.geojson",
+   "tolerancia": 0.0008,
+   "features": 792,
+   "vertices_antes": 51293,
+   "vertices_despues": 21550,
+   "ahorro_pct": 58.0,
+   "kb": 710
+  },
+  {
+   "id": "irewater_hib_nuts2.geojson",
+   "tolerancia": 0.002,
+   "features": 16,
+   "vertices_antes": 67037,
+   "vertices_despues": 15385,
+   "ahorro_pct": 77.0,
+   "kb": 342
+  },
+  {
+   "id": "miteco-agua-estado-masas-aguasub-2027-global.geojson",
+   "tolerancia": 0.002,
+   "features": 804,
+   "vertices_antes": 121339,
+   "vertices_despues": 63214,
+   "ahorro_pct": 47.9,
+   "kb": 2145
+  },
+  {
    "id": "edar.geojson",
    "tolerancia": 0.0,
    "features": 3043,
@@ -146,25 +173,5 @@
    "ahorro_pct": 75.0,
    "kb": 6
   }
- ],
- "huellas": {
-  "agua-conducciones.geojson": "6007d669e1e3bf7159134f0fa46ed57b97b5b67f342369ce257273da0a1b25ca",
-  "agua-embalsada.geojson": "2e924816e357a6d93823c8a0aba5b07f67dce3ec07d259e0a72aca542b67ea0f",
-  "almacenamiento-petrolifero.geojson": "d913468d00cd76628522749e6378c67309c4670550e96cdd9c85f37388278b48",
-  "conducciones-combustible.geojson": "d1fd6701203cf5cf1d54c2ede44813fa0604ef2932cd6904625a013694e1a079",
-  "edar.geojson": "41866412fe53850a1e8949920f8dbbd24d7da0b8bfa61234f650f0c841b188b7",
-  "etap.geojson": "544e122e89c61252917edc60b5e48010aeaabf22f4eeec24febb1d35a01ff6bf",
-  "gasoductos.geojson": "1ca136ffed9688066e0c251f7dbe454516463734e1a4662e1451a720361fb7b1",
-  "generacion-electrica-provincia.geojson": "95a959418ddda40e8f4a68dc3fed24b156a901ce04498009f7ec4b1214933d8a",
-  "hidrogeno-red.geojson": "eb3cb7596fef9831a78e0dd0670a6c06ad9eb623f13bd7f7405f3fbc3a13546c",
-  "lineas_hv.geojson": "c8c34a37e7e97e3e188de95d2309c56d1470964ed813cc85736449edba8e2d99",
-  "parques-eolicos.geojson": "be3cbc677f0045d45e3d09b449acd32b4de62513c511dbb715b145cd1e763ae1",
-  "plantas-solares.geojson": "46131ddd1446fe0b2092da0fa48c28366e08e1021dde263d8b2a6754d34b71b5",
-  "red-electrica.geojson": "d7ff3556ac2ac596b321273579590bd28eb580f20dbae33ac0b65608165ced86",
-  "residuos-radiactivos.geojson": "24867d176fee7699ca54af4e9be29a45b44156e0c10d83d64368b913a29b9c01",
-  "rios.geojson": "c17e156516755012deb3eaecc0edaea3e18d3eae89cc3e41bc3f611a6c81f63f",
-  "trasvases-union.geojson": "659edfc2fcf7234806fccc75b954fb4a33f16f667418096008c37cdd0cbd9061"
- },
- "huellas_bytes": 16059287,
- "sellado": "2026-12-16T12:59:53+00:00"
+ ]
 }

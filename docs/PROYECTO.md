@@ -20,7 +20,7 @@ El despliegue no depende de nada más: son ficheros estáticos y los datos van a
 
 ## Qué contiene
 
-**310 capas en 24 grupos.** El visor abre **vacío**: no descarga nada hasta que enciendes una capa.
+**319 capas en 24 grupos.** El visor abre **vacío**: no descarga nada hasta que enciendes una capa.
 La tabla completa, generada desde el propio array `CAPAS`, está en el
 [README](../README.md#capas-del-visor).
 

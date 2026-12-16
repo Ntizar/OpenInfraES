@@ -1,0 +1,14 @@
+{
+ "fecha": "2026-12-16T15:51:47Z",
+ "capa": "clima-provincias",
+ "fichero": "datos/clima_provincias.geojson",
+ "titulo": "clima-provincias",
+ "fuente": "Open-Meteo",
+ "url": "https://open-meteo.com/",
+ "producto": "modelo ICON/GFS por provincia sobre el shape de nuts3_es.geojson (consulta en el centroide, pintado en el polígono), paso 15 min",
+ "licencia": "CC BY 4.0 · atribuir a Open-Meteo y al modelo (ICON/GFS)",
+ "features": 52,
+ "bytes": 48876,
+ "fecha_dato": "2026-12-16T13:30",
+ "nota": "VISOR-002: capa del catálogo que pasa al visor (16-dic-2026)"
+}

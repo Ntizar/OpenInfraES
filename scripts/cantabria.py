@@ -54,6 +54,8 @@ def main() -> int:
     recibo = {
         "fecha": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "capa": "cantabria",
+        "licencia": "Eurostat GISCO NUTS · CC BY 4.0 · https://ec.europa.eu/eurostat/understanding/europe-statistical-areas",
+        "url": "https://gisco-services.ec.europa.eu/distribution/v2/nuts/",
         "ccaa": {"codigo": "39", "nombre": "Cantabria",
                  "poligono": cantabria[0].get("properties", {}) if cantabria else None},
         "municipios": {"n": len(cant), "poblacion_2025": poblacion,
@@ -71,6 +73,7 @@ def main() -> int:
         "capa": "cantabria-municipios",
         "fichero": "cantabria-municipios.geojson",
         "fuente": "INE · padrón 2025, vía datos/municipios.geojson (corte provincia 39)",
+        "licencia": "INE · licencia de reutilización de datos oficiales (RPDC)",
         "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_P&cid=1254735576193",
         "features": len(cant),
         "poblacion": poblacion,

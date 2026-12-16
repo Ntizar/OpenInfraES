@@ -1,0 +1,270 @@
+{
+  "metadata": {
+    "fecha": "2026-12-07",
+    "perimetro_comun": "renovables 286+242 GW + baterías 600 GWh + desalación 14 TWh + red base (18-24 G€). Solo cambia el bombeo: precio según escala/sitios + delta red.",
+    "fuentes_precios": "IDAE 2024 (cerrado 800-1.500 €/kW), JRC 2024 (marino 1.500-2.500 €/kW), modelo plan (costes_2050.py)",
+    "wacc": "6 %",
+    "crf_pump_40a": 0.0665,
+    "crf_batt_12a": 0.1193,
+    "supuestos_red": "MODELO: refuerzo entre nodos +5..+10 G€ (mid 8); líneas largas evitadas −5..−15 G€ (mid −8); permisos/desarrollo +2..+5 G€ (mid 3)"
+  },
+  "potencia_bombeo_gw": {
+    "marino": 58.3,
+    "cerrado": 108.3,
+    "total": 166.7
+  },
+  "formas": {
+    "concentrada": {
+      "precio_marino_eur_kw": 1500,
+      "precio_cerrado_eur_kw": 800,
+      "nodos": "5-10 megaobras",
+      "pump_capex_g": 174.2,
+      "grid_delta_g": -3,
+      "grid_total_g": 18.0,
+      "capex_total_g": 682.6,
+      "capex_anual_g": 54.91,
+      "opex_g": 20.57,
+      "opex_modelo_entregado_g": 18.46,
+      "total_anual_g": 75.48,
+      "lcoe_eur_mwh": 157.2,
+      "lcoe_modelo_entregado_eur_mwh": 152.9
+    },
+    "agregada": {
+      "precio_marino_eur_kw": 2000,
+      "precio_cerrado_eur_kw": 1450,
+      "nodos": "10-20 sitios grandes",
+      "pump_capex_g": 273.8,
+      "grid_delta_g": 0,
+      "grid_total_g": 21.0,
+      "capex_total_g": 785.2,
+      "capex_anual_g": 61.72,
+      "opex_g": 20.61,
+      "opex_modelo_entregado_g": 18.46,
+      "total_anual_g": 82.34,
+      "lcoe_eur_mwh": 171.5,
+      "lcoe_modelo_entregado_eur_mwh": 167.1
+    },
+    "distribuida": {
+      "precio_marino_eur_kw": 2500,
+      "precio_cerrado_eur_kw": 1500,
+      "nodos": "28 nodos (tabla)",
+      "pump_capex_g": 308.3,
+      "grid_delta_g": 3,
+      "grid_total_g": 24.0,
+      "capex_total_g": 822.8,
+      "capex_anual_g": 64.22,
+      "opex_g": 20.66,
+      "opex_modelo_entregado_g": 18.46,
+      "total_anual_g": 84.88,
+      "lcoe_eur_mwh": 176.8,
+      "lcoe_modelo_entregado_eur_mwh": 172.3
+    }
+  },
+  "delta_distribuida_vs_agregada": {
+    "capex_g": 37.6,
+    "capex_pct": 4.8,
+    "lcoe_eur_mwh": 5.3,
+    "desglose": {
+      "precio_bombeo": 34.5,
+      "red_neta": 3
+    }
+  },
+  "autonomia_nodos": [
+    {
+      "nodo": "Naut Aran (cerrado)",
+      "zona": "Cataluña",
+      "gwh": 451.2,
+      "gw": 30.08,
+      "autonomia_h_solo": 27.7
+    },
+    {
+      "nodo": "Biescas (cerrado)",
+      "zona": "Aragón",
+      "gwh": 315.0,
+      "gw": 21.0,
+      "autonomia_h_solo": 93.4
+    },
+    {
+      "nodo": "Guardo (cerrado)",
+      "zona": "Castilla y León",
+      "gwh": 290.0,
+      "gw": 19.33,
+      "autonomia_h_solo": 60.5
+    },
+    {
+      "nodo": "Madrid (bateria)",
+      "zona": "Madrid–Mancha",
+      "gwh": 240.0,
+      "gw": 48.0,
+      "autonomia_h_solo": 13.0
+    },
+    {
+      "nodo": "Granadilla de Abona (marino)",
+      "zona": "Canarias",
+      "gwh": 210.0,
+      "gw": 14.0,
+      "autonomia_h_solo": 46.7
+    },
+    {
+      "nodo": "Ejido, El (marino)",
+      "zona": "Sureste (Med)",
+      "gwh": 165.0,
+      "gw": 11.0,
+      "autonomia_h_solo": 20.0
+    },
+    {
+      "nodo": "Pinar, El (cerrado)",
+      "zona": "Sureste (Med)",
+      "gwh": 158.8,
+      "gw": 10.58,
+      "autonomia_h_solo": 19.2
+    },
+    {
+      "nodo": "Motril (marino)",
+      "zona": "Sureste (Med)",
+      "gwh": 140.0,
+      "gw": 9.33,
+      "autonomia_h_solo": 17.0
+    },
+    {
+      "nodo": "Berja (cerrado)",
+      "zona": "Sureste (Med)",
+      "gwh": 110.0,
+      "gw": 7.33,
+      "autonomia_h_solo": 13.3
+    },
+    {
+      "nodo": "Arico (cerrado)",
+      "zona": "Canarias",
+      "gwh": 95.0,
+      "gw": 6.33,
+      "autonomia_h_solo": 21.1
+    },
+    {
+      "nodo": "Barcelona (bateria)",
+      "zona": "Cataluña",
+      "gwh": 90.0,
+      "gw": 18.0,
+      "autonomia_h_solo": 5.5
+    },
+    {
+      "nodo": "Alcúdia (marino)",
+      "zona": "Levante–Balears",
+      "gwh": 85.0,
+      "gw": 5.67,
+      "autonomia_h_solo": 5.2
+    },
+    {
+      "nodo": "Riudarenes (cerrado)",
+      "zona": "Cataluña",
+      "gwh": 80.0,
+      "gw": 5.33,
+      "autonomia_h_solo": 4.9
+    },
+    {
+      "nodo": "Palma (marino)",
+      "zona": "Levante–Balears",
+      "gwh": 75.0,
+      "gw": 5.0,
+      "autonomia_h_solo": 4.6
+    },
+    {
+      "nodo": "Canonja, La (marino)",
+      "zona": "Cataluña",
+      "gwh": 75.0,
+      "gw": 5.0,
+      "autonomia_h_solo": 4.6
+    },
+    {
+      "nodo": "Breña Alta (cerrado)",
+      "zona": "Canarias",
+      "gwh": 65.0,
+      "gw": 4.33,
+      "autonomia_h_solo": 14.4
+    },
+    {
+      "nodo": "Donostia (marino)",
+      "zona": "País Vasco–Navarra",
+      "gwh": 65.0,
+      "gw": 4.33,
+      "autonomia_h_solo": 11.1
+    },
+    {
+      "nodo": "Selva del Camp, La (cerrado)",
+      "zona": "Cataluña",
+      "gwh": 60.0,
+      "gw": 4.0,
+      "autonomia_h_solo": 3.7
+    },
+    {
+      "nodo": "Marina de Cudeyo (marino)",
+      "zona": "Nordeste atlántico",
+      "gwh": 60.0,
+      "gw": 4.0,
+      "autonomia_h_solo": 6.9
+    },
+    {
+      "nodo": "València (bateria)",
+      "zona": "Levante–Balears",
+      "gwh": 50.0,
+      "gw": 10.0,
+      "autonomia_h_solo": 3.0
+    },
+    {
+      "nodo": "Zaragoza (bateria)",
+      "zona": "Aragón",
+      "gwh": 45.0,
+      "gw": 9.0,
+      "autonomia_h_solo": 13.3
+    },
+    {
+      "nodo": "Sevilla (bateria)",
+      "zona": "Sur (Atlántico)",
+      "gwh": 45.0,
+      "gw": 9.0,
+      "autonomia_h_solo": 5.0
+    },
+    {
+      "nodo": "Málaga (bateria)",
+      "zona": "Sureste (Med)",
+      "gwh": 35.0,
+      "gw": 7.0,
+      "autonomia_h_solo": 4.2
+    },
+    {
+      "nodo": "Murcia (bateria)",
+      "zona": "Levante–Balears",
+      "gwh": 30.0,
+      "gw": 6.0,
+      "autonomia_h_solo": 1.8
+    },
+    {
+      "nodo": "Alicante (bateria)",
+      "zona": "Levante–Balears",
+      "gwh": 20.0,
+      "gw": 4.0,
+      "autonomia_h_solo": 1.2
+    },
+    {
+      "nodo": "Córdoba (bateria)",
+      "zona": "Sur (Atlántico)",
+      "gwh": 20.0,
+      "gw": 4.0,
+      "autonomia_h_solo": 2.2
+    },
+    {
+      "nodo": "Valladolid (bateria)",
+      "zona": "Castilla y León",
+      "gwh": 20.0,
+      "gw": 4.0,
+      "autonomia_h_solo": 4.2
+    },
+    {
+      "nodo": "Badajoz (bateria)",
+      "zona": "Extremadura",
+      "gwh": 5.0,
+      "gw": 1.0,
+      "autonomia_h_solo": 2.4
+    }
+  ]
+}

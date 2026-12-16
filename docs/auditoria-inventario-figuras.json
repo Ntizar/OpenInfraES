@@ -1,0 +1,1972 @@
+{
+  "total_extracted": 4562,
+  "documents": [
+    "Informe técnico 2035",
+    "Informe sencillo",
+    "Gantt y costes",
+    "Alternativo 2050"
+  ],
+  "concept_data": {
+    "LOLE_maximo_2035": {
+      "count": 44,
+      "unique_values": [
+        568.0,
+        0.0,
+        700.0,
+        197.0
+      ]
+    },
+    "LOLE_minimo_2035": {
+      "count": 66,
+      "unique_values": [
+        568.0,
+        328.0,
+        700.0
+      ]
+    },
+    "factura_2035": {
+      "count": 6,
+      "unique_values": [
+        1.0
+      ]
+    },
+    "h2_autonomia": {
+      "count": 28,
+      "unique_values": [
+        0.0,
+        2.0,
+        5.0,
+        6.0,
+        7.0
+      ]
+    },
+    "opex_distribuida": {
+      "count": 2,
+      "unique_values": [
+        5.0
+      ]
+    }
+  },
+  "sample": [
+    {
+      "value": 0.0,
+      "unit": "€",
+      "raw": "0 €",
+      "line": 15,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "Con las curvas de casación reales de OMIE (`curva_pbc`, 7 días, medición propia): el **70–87 % de la energía se oferta a ≤0 €/MWh** y el precio lo fija el **0,1–1,6 % superior de la pila** [OMIE/`curv"
+    },
+    {
+      "value": 0.0,
+      "unit": "€/MWh",
+      "raw": "0 €/MWh",
+      "line": 15,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "Con las curvas de casación reales de OMIE (`curva_pbc`, 7 días, medición propia): el **70–87 % de la energía se oferta a ≤0 €/MWh** y el precio lo fija el **0,1–1,6 % superior de la pila** [OMIE/`curv"
+    },
+    {
+      "value": 2.88,
+      "unit": "GWh",
+      "raw": "2.880 GWh",
+      "line": 19,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "Un sistema 100 % renovable en 2035 es **física y económicamente construible**, con ≈163 GW de nueva potencia renovable en el caso B (eólica +96 GW, FV +67 GW) y ≈2.380-2.880 GWh de almacenamiento. **P"
+    },
+    {
+      "value": 163.0,
+      "unit": "GW",
+      "raw": "163 GW",
+      "line": 19,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "Un sistema 100 % renovable en 2035 es **física y económicamente construible**, con ≈163 GW de nueva potencia renovable en el caso B (eólica +96 GW, FV +67 GW) y ≈2.380-2.880 GWh de almacenamiento. **P"
+    },
+    {
+      "value": 96.0,
+      "unit": "GW",
+      "raw": "96 GW",
+      "line": 19,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "Un sistema 100 % renovable en 2035 es **física y económicamente construible**, con ≈163 GW de nueva potencia renovable en el caso B (eólica +96 GW, FV +67 GW) y ≈2.380-2.880 GWh de almacenamiento. **P"
+    },
+    {
+      "value": 67.0,
+      "unit": "GW",
+      "raw": "67 GW",
+      "line": 19,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "Un sistema 100 % renovable en 2035 es **física y económicamente construible**, con ≈163 GW de nueva potencia renovable en el caso B (eólica +96 GW, FV +67 GW) y ≈2.380-2.880 GWh de almacenamiento. **P"
+    },
+    {
+      "value": 6.0,
+      "unit": "GW",
+      "raw": "6 GW",
+      "line": 19,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "Un sistema 100 % renovable en 2035 es **física y económicamente construible**, con ≈163 GW de nueva potencia renovable en el caso B (eólica +96 GW, FV +67 GW) y ≈2.380-2.880 GWh de almacenamiento. **P"
+    },
+    {
+      "value": 5.0,
+      "unit": "GW",
+      "raw": "5 GW",
+      "line": 19,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "Un sistema 100 % renovable en 2035 es **física y económicamente construible**, con ≈163 GW de nueva potencia renovable en el caso B (eólica +96 GW, FV +67 GW) y ≈2.380-2.880 GWh de almacenamiento. **P"
+    },
+    {
+      "value": 4.0,
+      "unit": "GW",
+      "raw": "4 GW",
+      "line": 19,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "Un sistema 100 % renovable en 2035 es **física y económicamente construible**, con ≈163 GW de nueva potencia renovable en el caso B (eólica +96 GW, FV +67 GW) y ≈2.380-2.880 GWh de almacenamiento. **P"
+    },
+    {
+      "value": 700.0,
+      "unit": "h/año",
+      "raw": "700 h/año",
+      "line": 19,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "Un sistema 100 % renovable en 2035 es **física y económicamente construible**, con ≈163 GW de nueva potencia renovable en el caso B (eólica +96 GW, FV +67 GW) y ≈2.380-2.880 GWh de almacenamiento. **P"
+    },
+    {
+      "value": 1.5,
+      "unit": "h",
+      "raw": "1,5 h",
+      "line": 19,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "Un sistema 100 % renovable en 2035 es **física y económicamente construible**, con ≈163 GW de nueva potencia renovable en el caso B (eólica +96 GW, FV +67 GW) y ≈2.380-2.880 GWh de almacenamiento. **P"
+    },
+    {
+      "value": 737.0,
+      "unit": "h/año",
+      "raw": "737 h/año",
+      "line": 19,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "Un sistema 100 % renovable en 2035 es **física y económicamente construible**, con ≈163 GW de nueva potencia renovable en el caso B (eólica +96 GW, FV +67 GW) y ≈2.380-2.880 GWh de almacenamiento. **P"
+    },
+    {
+      "value": 50.0,
+      "unit": "h",
+      "raw": "50 h",
+      "line": 19,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "Un sistema 100 % renovable en 2035 es **física y económicamente construible**, con ≈163 GW de nueva potencia renovable en el caso B (eólica +96 GW, FV +67 GW) y ≈2.380-2.880 GWh de almacenamiento. **P"
+    },
+    {
+      "value": 10.0,
+      "unit": "años",
+      "raw": "10 años",
+      "line": 19,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "Un sistema 100 % renovable en 2035 es **física y económicamente construible**, con ≈163 GW de nueva potencia renovable en el caso B (eólica +96 GW, FV +67 GW) y ≈2.380-2.880 GWh de almacenamiento. **P"
+    },
+    {
+      "value": "2.38-2.88",
+      "unit": "GWh",
+      "raw": "2.380-2.880 GWh",
+      "range": [
+        2.38,
+        2.88
+      ],
+      "line": 19,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "Un sistema 100 % renovable en 2035 es **física y económicamente construible**, con ≈163 GW de nueva potencia renovable en el caso B (eólica +96 GW, FV +67 GW) y ≈2.380-2.880 GWh de almacenamiento. **P"
+    },
+    {
+      "value": "272.0-700.0",
+      "unit": "h/año",
+      "raw": "272-700 h/año",
+      "range": [
+        272.0,
+        700.0
+      ],
+      "line": 19,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "Un sistema 100 % renovable en 2035 es **física y económicamente construible**, con ≈163 GW de nueva potencia renovable en el caso B (eólica +96 GW, FV +67 GW) y ≈2.380-2.880 GWh de almacenamiento. **P"
+    },
+    {
+      "value": "422.0-737.0",
+      "unit": "h/año",
+      "raw": "422-737 h/año",
+      "range": [
+        422.0,
+        737.0
+      ],
+      "line": 19,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "Un sistema 100 % renovable en 2035 es **física y económicamente construible**, con ≈163 GW de nueva potencia renovable en el caso B (eólica +96 GW, FV +67 GW) y ≈2.380-2.880 GWh de almacenamiento. **P"
+    },
+    {
+      "value": 390.0,
+      "unit": "GW",
+      "raw": "390 GW",
+      "line": 21,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**NUEVO HALLAZGO (dic-2026):** Un barrido completo de sobrecapacidad renovable (ruta-sin-nuclear.md) demuestra que **físicamente SÍ es viable sin nuclear nueva**, pero **NO en plazo**. La sobrecapacid"
+    },
+    {
+      "value": 330.0,
+      "unit": "GW",
+      "raw": "330 GW",
+      "line": 21,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**NUEVO HALLAZGO (dic-2026):** Un barrido completo de sobrecapacidad renovable (ruta-sin-nuclear.md) demuestra que **físicamente SÍ es viable sin nuclear nueva**, pero **NO en plazo**. La sobrecapacid"
+    },
+    {
+      "value": 635.0,
+      "unit": "GW",
+      "raw": "635 GW",
+      "line": 21,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**NUEVO HALLAZGO (dic-2026):** Un barrido completo de sobrecapacidad renovable (ruta-sin-nuclear.md) demuestra que **físicamente SÍ es viable sin nuclear nueva**, pero **NO en plazo**. La sobrecapacid"
+    },
+    {
+      "value": 720.0,
+      "unit": "GW",
+      "raw": "720 GW",
+      "line": 21,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**NUEVO HALLAZGO (dic-2026):** Un barrido completo de sobrecapacidad renovable (ruta-sin-nuclear.md) demuestra que **físicamente SÍ es viable sin nuclear nueva**, pero **NO en plazo**. La sobrecapacid"
+    },
+    {
+      "value": 85.0,
+      "unit": "GW",
+      "raw": "85 GW",
+      "line": 21,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**NUEVO HALLAZGO (dic-2026):** Un barrido completo de sobrecapacidad renovable (ruta-sin-nuclear.md) demuestra que **físicamente SÍ es viable sin nuclear nueva**, pero **NO en plazo**. La sobrecapacid"
+    },
+    {
+      "value": 201.0,
+      "unit": "GW",
+      "raw": "201 GW",
+      "line": 21,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**NUEVO HALLAZGO (dic-2026):** Un barrido completo de sobrecapacidad renovable (ruta-sin-nuclear.md) demuestra que **físicamente SÍ es viable sin nuclear nueva**, pero **NO en plazo**. La sobrecapacid"
+    },
+    {
+      "value": 30.0,
+      "unit": "GW",
+      "raw": "30 GW",
+      "line": 21,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**NUEVO HALLAZGO (dic-2026):** Un barrido completo de sobrecapacidad renovable (ruta-sin-nuclear.md) demuestra que **físicamente SÍ es viable sin nuclear nueva**, pero **NO en plazo**. La sobrecapacid"
+    },
+    {
+      "value": 0.0,
+      "unit": "h",
+      "raw": "0 h",
+      "line": 21,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**NUEVO HALLAZGO (dic-2026):** Un barrido completo de sobrecapacidad renovable (ruta-sin-nuclear.md) demuestra que **físicamente SÍ es viable sin nuclear nueva**, pero **NO en plazo**. La sobrecapacid"
+    },
+    {
+      "value": 91.0,
+      "unit": "años",
+      "raw": "91 años",
+      "line": 21,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**NUEVO HALLAZGO (dic-2026):** Un barrido completo de sobrecapacidad renovable (ruta-sin-nuclear.md) demuestra que **físicamente SÍ es viable sin nuclear nueva**, pero **NO en plazo**. La sobrecapacid"
+    },
+    {
+      "value": 29.0,
+      "unit": "años",
+      "raw": "29 años",
+      "line": 21,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**NUEVO HALLAZGO (dic-2026):** Un barrido completo de sobrecapacidad renovable (ruta-sin-nuclear.md) demuestra que **físicamente SÍ es viable sin nuclear nueva**, pero **NO en plazo**. La sobrecapacid"
+    },
+    {
+      "value": 18.0,
+      "unit": "años",
+      "raw": "18 años",
+      "line": 21,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**NUEVO HALLAZGO (dic-2026):** Un barrido completo de sobrecapacidad renovable (ruta-sin-nuclear.md) demuestra que **físicamente SÍ es viable sin nuclear nueva**, pero **NO en plazo**. La sobrecapacid"
+    },
+    {
+      "value": 5.0,
+      "unit": "años",
+      "raw": "5 años",
+      "line": 21,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**NUEVO HALLAZGO (dic-2026):** Un barrido completo de sobrecapacidad renovable (ruta-sin-nuclear.md) demuestra que **físicamente SÍ es viable sin nuclear nueva**, pero **NO en plazo**. La sobrecapacid"
+    },
+    {
+      "value": 10.0,
+      "unit": "GW/año",
+      "raw": "10 GW/año",
+      "line": 21,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**NUEVO HALLAZGO (dic-2026):** Un barrido completo de sobrecapacidad renovable (ruta-sin-nuclear.md) demuestra que **físicamente SÍ es viable sin nuclear nueva**, pero **NO en plazo**. La sobrecapacid"
+    },
+    {
+      "value": "6.0-10.0",
+      "unit": "GW",
+      "raw": "6-10 GW",
+      "range": [
+        6.0,
+        10.0
+      ],
+      "line": 21,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**NUEVO HALLAZGO (dic-2026):** Un barrido completo de sobrecapacidad renovable (ruta-sin-nuclear.md) demuestra que **físicamente SÍ es viable sin nuclear nueva**, pero **NO en plazo**. La sobrecapacid"
+    },
+    {
+      "value": "63.0-91.0",
+      "unit": "años",
+      "raw": "63-91 años",
+      "range": [
+        63.0,
+        91.0
+      ],
+      "line": 21,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**NUEVO HALLAZGO (dic-2026):** Un barrido completo de sobrecapacidad renovable (ruta-sin-nuclear.md) demuestra que **físicamente SÍ es viable sin nuclear nueva**, pero **NO en plazo**. La sobrecapacid"
+    },
+    {
+      "value": "20.0-29.0",
+      "unit": "años",
+      "raw": "20-29 años",
+      "range": [
+        20.0,
+        29.0
+      ],
+      "line": 21,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**NUEVO HALLAZGO (dic-2026):** Un barrido completo de sobrecapacidad renovable (ruta-sin-nuclear.md) demuestra que **físicamente SÍ es viable sin nuclear nueva**, pero **NO en plazo**. La sobrecapacid"
+    },
+    {
+      "value": "25.0-30.0",
+      "unit": "GW",
+      "raw": "25-30 GW",
+      "range": [
+        25.0,
+        30.0
+      ],
+      "line": 21,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**NUEVO HALLAZGO (dic-2026):** Un barrido completo de sobrecapacidad renovable (ruta-sin-nuclear.md) demuestra que **físicamente SÍ es viable sin nuclear nueva**, pero **NO en plazo**. La sobrecapacid"
+    },
+    {
+      "value": "11.0-18.0",
+      "unit": "años",
+      "raw": "11-18 años",
+      "range": [
+        11.0,
+        18.0
+      ],
+      "line": 21,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**NUEVO HALLAZGO (dic-2026):** Un barrido completo de sobrecapacidad renovable (ruta-sin-nuclear.md) demuestra que **físicamente SÍ es viable sin nuclear nueva**, pero **NO en plazo**. La sobrecapacid"
+    },
+    {
+      "value": "3.0-5.0",
+      "unit": "años",
+      "raw": "3-5 años",
+      "range": [
+        3.0,
+        5.0
+      ],
+      "line": 21,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**NUEVO HALLAZGO (dic-2026):** Un barrido completo de sobrecapacidad renovable (ruta-sin-nuclear.md) demuestra que **físicamente SÍ es viable sin nuclear nueva**, pero **NO en plazo**. La sobrecapacid"
+    },
+    {
+      "value": 430.0,
+      "unit": "TWh",
+      "raw": "430 TWh",
+      "line": 27,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| Demanda 2035 (central) | 430 TWh (rango 377–480) |"
+    },
+    {
+      "value": 513.0,
+      "unit": "TWh",
+      "raw": "513 TWh",
+      "line": 28,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| Generación (B puente nuclear / A sin nuclear) | ≈513 TWh / ≈567 TWh |"
+    },
+    {
+      "value": 567.0,
+      "unit": "TWh",
+      "raw": "567 TWh",
+      "line": 28,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| Generación (B puente nuclear / A sin nuclear) | ≈513 TWh / ≈567 TWh |"
+    },
+    {
+      "value": 130.0,
+      "unit": "GW",
+      "raw": "130 GW",
+      "line": 29,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| Eólica / FV | 130 GW / 110 GW (B) · 160 GW / 140 GW (A) |"
+    },
+    {
+      "value": 110.0,
+      "unit": "GW",
+      "raw": "110 GW",
+      "line": 29,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| Eólica / FV | 130 GW / 110 GW (B) · 160 GW / 140 GW (A) |"
+    },
+    {
+      "value": 160.0,
+      "unit": "GW",
+      "raw": "160 GW",
+      "line": 29,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| Eólica / FV | 130 GW / 110 GW (B) · 160 GW / 140 GW (A) |"
+    },
+    {
+      "value": 140.0,
+      "unit": "GW",
+      "raw": "140 GW",
+      "line": 29,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| Eólica / FV | 130 GW / 110 GW (B) · 160 GW / 140 GW (A) |"
+    },
+    {
+      "value": 180.0,
+      "unit": "GWh",
+      "raw": "180 GWh",
+      "line": 30,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| Baterías | 35 GW / **180 GWh** (5,1 h) |"
+    },
+    {
+      "value": 35.0,
+      "unit": "GW",
+      "raw": "35 GW",
+      "line": 30,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| Baterías | 35 GW / **180 GWh** (5,1 h) |"
+    },
+    {
+      "value": 5.1,
+      "unit": "h",
+      "raw": "5,1 h",
+      "line": 30,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| Baterías | 35 GW / **180 GWh** (5,1 h) |"
+    },
+    {
+      "value": 150.0,
+      "unit": "GWh",
+      "raw": "150 GWh",
+      "line": 31,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| Bombeo | 15 GW / **150 GWh** (10 h) |"
+    },
+    {
+      "value": 15.0,
+      "unit": "GW",
+      "raw": "15 GW",
+      "line": 31,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| Bombeo | 15 GW / **150 GWh** (10 h) |"
+    },
+    {
+      "value": 10.0,
+      "unit": "h",
+      "raw": "10 h",
+      "line": 31,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| Bombeo | 15 GW / **150 GWh** (10 h) |"
+    },
+    {
+      "value": 50.0,
+      "unit": "GWh",
+      "raw": "50 GWh",
+      "line": 32,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| CSP | 5 GW / **50 GWh** (10 h) |"
+    },
+    {
+      "value": 5.0,
+      "unit": "GW",
+      "raw": "5 GW",
+      "line": 32,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| CSP | 5 GW / **50 GWh** (10 h) |"
+    },
+    {
+      "value": 10.0,
+      "unit": "h",
+      "raw": "10 h",
+      "line": 32,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| CSP | 5 GW / **50 GWh** (10 h) |"
+    },
+    {
+      "value": 2.0,
+      "unit": "GWh",
+      "raw": "2.000 GWh",
+      "line": 33,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| H₂ moderada / completa | 22 GW elect / **2.000 GWh** / 40 GW turbina (**≈50 h**) · 25 GW / **2.500 GWh** / 45 GW (≈56 h) |"
+    },
+    {
+      "value": 2.5,
+      "unit": "GWh",
+      "raw": "2.500 GWh",
+      "line": 33,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| H₂ moderada / completa | 22 GW elect / **2.000 GWh** / 40 GW turbina (**≈50 h**) · 25 GW / **2.500 GWh** / 45 GW (≈56 h) |"
+    },
+    {
+      "value": 22.0,
+      "unit": "GW",
+      "raw": "22 GW",
+      "line": 33,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| H₂ moderada / completa | 22 GW elect / **2.000 GWh** / 40 GW turbina (**≈50 h**) · 25 GW / **2.500 GWh** / 45 GW (≈56 h) |"
+    },
+    {
+      "value": 40.0,
+      "unit": "GW",
+      "raw": "40 GW",
+      "line": 33,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| H₂ moderada / completa | 22 GW elect / **2.000 GWh** / 40 GW turbina (**≈50 h**) · 25 GW / **2.500 GWh** / 45 GW (≈56 h) |"
+    },
+    {
+      "value": 25.0,
+      "unit": "GW",
+      "raw": "25 GW",
+      "line": 33,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| H₂ moderada / completa | 22 GW elect / **2.000 GWh** / 40 GW turbina (**≈50 h**) · 25 GW / **2.500 GWh** / 45 GW (≈56 h) |"
+    },
+    {
+      "value": 45.0,
+      "unit": "GW",
+      "raw": "45 GW",
+      "line": 33,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| H₂ moderada / completa | 22 GW elect / **2.000 GWh** / 40 GW turbina (**≈50 h**) · 25 GW / **2.500 GWh** / 45 GW (≈56 h) |"
+    },
+    {
+      "value": 50.0,
+      "unit": "h",
+      "raw": "50 h",
+      "line": 33,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| H₂ moderada / completa | 22 GW elect / **2.000 GWh** / 40 GW turbina (**≈50 h**) · 25 GW / **2.500 GWh** / 45 GW (≈56 h) |"
+    },
+    {
+      "value": 56.0,
+      "unit": "h",
+      "raw": "56 h",
+      "line": 33,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| H₂ moderada / completa | 22 GW elect / **2.000 GWh** / 40 GW turbina (**≈50 h**) · 25 GW / **2.500 GWh** / 45 GW (≈56 h) |"
+    },
+    {
+      "value": 2.38,
+      "unit": "GWh",
+      "raw": "2.380 GWh",
+      "line": 34,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| **Almacenamiento total** | **≈2.380 GWh** (moderada) / **≈2.880 GWh** (firmeza completa) |"
+    },
+    {
+      "value": 2.88,
+      "unit": "GWh",
+      "raw": "2.880 GWh",
+      "line": 34,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| **Almacenamiento total** | **≈2.380 GWh** (moderada) / **≈2.880 GWh** (firmeza completa) |"
+    },
+    {
+      "value": 700.0,
+      "unit": "h/año",
+      "raw": "700 h/año",
+      "line": 35,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| **LOLE (fiabilidad)** | **272-700 h/año** — NO cumple el estándar de 1,5 h (§12) |"
+    },
+    {
+      "value": 1.5,
+      "unit": "h",
+      "raw": "1,5 h",
+      "line": 35,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| **LOLE (fiabilidad)** | **272-700 h/año** — NO cumple el estándar de 1,5 h (§12) |"
+    },
+    {
+      "value": "272.0-700.0",
+      "unit": "h/año",
+      "raw": "272-700 h/año",
+      "range": [
+        272.0,
+        700.0
+      ],
+      "line": 35,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| **LOLE (fiabilidad)** | **272-700 h/año** — NO cumple el estándar de 1,5 h (§12) |"
+    },
+    {
+      "value": 12.236,
+      "unit": "GWh",
+      "raw": "12.236 GWh",
+      "line": 36,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| EENS | 1,1-2,9 % de la demanda (4.772-12.236 GWh/año); hasta 4,3 % (18.546 GWh) en el caso-stress sin DR/importaciones |"
+    },
+    {
+      "value": 18.546,
+      "unit": "GWh",
+      "raw": "18.546 GWh",
+      "line": 36,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| EENS | 1,1-2,9 % de la demanda (4.772-12.236 GWh/año); hasta 4,3 % (18.546 GWh) en el caso-stress sin DR/importaciones |"
+    },
+    {
+      "value": "4.772-12.236",
+      "unit": "GWh",
+      "raw": "4.772-12.236 GWh",
+      "range": [
+        4.772,
+        12.236
+      ],
+      "line": 36,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| EENS | 1,1-2,9 % de la demanda (4.772-12.236 GWh/año); hasta 4,3 % (18.546 GWh) en el caso-stress sin DR/importaciones |"
+    },
+    {
+      "value": 175.0,
+      "unit": "TWh",
+      "raw": "175 TWh",
+      "line": 37,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| Vertido | 76-175 TWh/año (17-31 % de la generación) |"
+    },
+    {
+      "value": "76.0-175.0",
+      "unit": "TWh",
+      "raw": "76-175 TWh",
+      "range": [
+        76.0,
+        175.0
+      ],
+      "line": 37,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| Vertido | 76-175 TWh/año (17-31 % de la generación) |"
+    },
+    {
+      "value": 10.0,
+      "unit": "años",
+      "raw": "10 años",
+      "line": 38,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| Coste obra nueva (B, firmeza completa) | 255-454 G€ en 10 años |"
+    },
+    {
+      "value": 30.0,
+      "unit": "GW",
+      "raw": "30 GW",
+      "line": 39,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| **Qué lo haría fiable (§13.8)** | **≈25-30 GW de firmeza** (nuclear/CCGT) o almacén+renovables masivos (540-1.150 G€); la firmeza limpia no llega en 2035 |"
+    },
+    {
+      "value": "25.0-30.0",
+      "unit": "GW",
+      "raw": "25-30 GW",
+      "range": [
+        25.0,
+        30.0
+      ],
+      "line": 39,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| **Qué lo haría fiable (§13.8)** | **≈25-30 GW de firmeza** (nuclear/CCGT) o almacén+renovables masivos (540-1.150 G€); la firmeza limpia no llega en 2035 |"
+    },
+    {
+      "value": 665.0,
+      "unit": "h",
+      "raw": "665 h",
+      "line": 40,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| **Corrección de método (v3, §13.9)** | Hidro estacional + aportación real: peor año **714 → 665 h (−7 %)**; pero sequía 2022 **414 → 596 h (+44 %)**. Todos los LOLE/EENS deben recalcularse; la ruta "
+    },
+    {
+      "value": 596.0,
+      "unit": "h",
+      "raw": "596 h",
+      "line": 40,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| **Corrección de método (v3, §13.9)** | Hidro estacional + aportación real: peor año **714 → 665 h (−7 %)**; pero sequía 2022 **414 → 596 h (+44 %)**. Todos los LOLE/EENS deben recalcularse; la ruta "
+    },
+    {
+      "value": 59.0,
+      "unit": "h",
+      "raw": "59 h",
+      "line": 40,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| **Corrección de método (v3, §13.9)** | Hidro estacional + aportación real: peor año **714 → 665 h (−7 %)**; pero sequía 2022 **414 → 596 h (+44 %)**. Todos los LOLE/EENS deben recalcularse; la ruta "
+    },
+    {
+      "value": 76.0,
+      "unit": "GW",
+      "raw": "76 GW",
+      "line": 44,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "1. **El PNIEC vigente (RD 986/2024, sept 2024) fija 76 GW FV, 62 GW eólica, 22,5 GW almacenamiento y 12 GW electrolizadores.** Las versiones anteriores de este informe criticaban el PNIEC 2021 (FV 39 "
+    },
+    {
+      "value": 62.0,
+      "unit": "GW",
+      "raw": "62 GW",
+      "line": 44,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "1. **El PNIEC vigente (RD 986/2024, sept 2024) fija 76 GW FV, 62 GW eólica, 22,5 GW almacenamiento y 12 GW electrolizadores.** Las versiones anteriores de este informe criticaban el PNIEC 2021 (FV 39 "
+    },
+    {
+      "value": 22.5,
+      "unit": "GW",
+      "raw": "22,5 GW",
+      "line": 44,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "1. **El PNIEC vigente (RD 986/2024, sept 2024) fija 76 GW FV, 62 GW eólica, 22,5 GW almacenamiento y 12 GW electrolizadores.** Las versiones anteriores de este informe criticaban el PNIEC 2021 (FV 39 "
+    },
+    {
+      "value": 12.0,
+      "unit": "GW",
+      "raw": "12 GW",
+      "line": 44,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "1. **El PNIEC vigente (RD 986/2024, sept 2024) fija 76 GW FV, 62 GW eólica, 22,5 GW almacenamiento y 12 GW electrolizadores.** Las versiones anteriores de este informe criticaban el PNIEC 2021 (FV 39 "
+    },
+    {
+      "value": 39.0,
+      "unit": "GW",
+      "raw": "39 GW",
+      "line": 44,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "1. **El PNIEC vigente (RD 986/2024, sept 2024) fija 76 GW FV, 62 GW eólica, 22,5 GW almacenamiento y 12 GW electrolizadores.** Las versiones anteriores de este informe criticaban el PNIEC 2021 (FV 39 "
+    },
+    {
+      "value": 76.0,
+      "unit": "GW",
+      "raw": "76 GW",
+      "line": 44,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "1. **El PNIEC vigente (RD 986/2024, sept 2024) fija 76 GW FV, 62 GW eólica, 22,5 GW almacenamiento y 12 GW electrolizadores.** Las versiones anteriores de este informe criticaban el PNIEC 2021 (FV 39 "
+    },
+    {
+      "value": 42.6,
+      "unit": "GW",
+      "raw": "42,6 GW",
+      "line": 44,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "1. **El PNIEC vigente (RD 986/2024, sept 2024) fija 76 GW FV, 62 GW eólica, 22,5 GW almacenamiento y 12 GW electrolizadores.** Las versiones anteriores de este informe criticaban el PNIEC 2021 (FV 39 "
+    },
+    {
+      "value": 33.0,
+      "unit": "GW",
+      "raw": "33 GW",
+      "line": 44,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "1. **El PNIEC vigente (RD 986/2024, sept 2024) fija 76 GW FV, 62 GW eólica, 22,5 GW almacenamiento y 12 GW electrolizadores.** Las versiones anteriores de este informe criticaban el PNIEC 2021 (FV 39 "
+    },
+    {
+      "value": 737.0,
+      "unit": "h/año",
+      "raw": "737 h/año",
+      "line": 45,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "2. **El PNIEC no dimensiona la firmeza invernal ni el almacenamiento estacional** — y es justo donde se cae el sistema (calmas de 422-737 h/año). Aquí va el dinero, y el PNIEC se queda 2-3× corto."
+    },
+    {
+      "value": "422.0-737.0",
+      "unit": "h/año",
+      "raw": "422-737 h/año",
+      "range": [
+        422.0,
+        737.0
+      ],
+      "line": 45,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "2. **El PNIEC no dimensiona la firmeza invernal ni el almacenamiento estacional** — y es justo donde se cae el sistema (calmas de 422-737 h/año). Aquí va el dinero, y el PNIEC se queda 2-3× corto."
+    },
+    {
+      "value": 0.0,
+      "unit": "€",
+      "raw": "0 €",
+      "line": 47,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "4. **El mercado de capacidad (Orden TED/966/2026) es la pieza que faltaba**: la energía renovable no necesita subvención de precio (ya vale ≤0 €/MWh); necesita **remuneración de firmeza por capacidad*"
+    },
+    {
+      "value": 0.0,
+      "unit": "€/MWh",
+      "raw": "0 €/MWh",
+      "line": 47,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "4. **El mercado de capacidad (Orden TED/966/2026) es la pieza que faltaba**: la energía renovable no necesita subvención de precio (ya vale ≤0 €/MWh); necesita **remuneración de firmeza por capacidad*"
+    },
+    {
+      "value": 756.0,
+      "unit": "GWh",
+      "raw": "756 GWh",
+      "line": 51,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**La fiabilidad es el riesgo gordo, no la geología.** El LOLE del plan (272-700 h/año) no cumple el estándar español de 1,5 h: la calma renovable invernal (422-737 h/año) excede la autonomía del H₂ (≈"
+    },
+    {
+      "value": 2.865,
+      "unit": "TWh",
+      "raw": "2.865 TWh",
+      "line": 51,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**La fiabilidad es el riesgo gordo, no la geología.** El LOLE del plan (272-700 h/año) no cumple el estándar español de 1,5 h: la calma renovable invernal (422-737 h/año) excede la autonomía del H₂ (≈"
+    },
+    {
+      "value": 1.2,
+      "unit": "TWh",
+      "raw": "1.200 TWh",
+      "line": 51,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**La fiabilidad es el riesgo gordo, no la geología.** El LOLE del plan (272-700 h/año) no cumple el estándar español de 1,5 h: la calma renovable invernal (422-737 h/año) excede la autonomía del H₂ (≈"
+    },
+    {
+      "value": 480.0,
+      "unit": "TWh",
+      "raw": "480 TWh",
+      "line": 51,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**La fiabilidad es el riesgo gordo, no la geología.** El LOLE del plan (272-700 h/año) no cumple el estándar español de 1,5 h: la calma renovable invernal (422-737 h/año) excede la autonomía del H₂ (≈"
+    },
+    {
+      "value": 700.0,
+      "unit": "h/año",
+      "raw": "700 h/año",
+      "line": 51,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**La fiabilidad es el riesgo gordo, no la geología.** El LOLE del plan (272-700 h/año) no cumple el estándar español de 1,5 h: la calma renovable invernal (422-737 h/año) excede la autonomía del H₂ (≈"
+    },
+    {
+      "value": 1.5,
+      "unit": "h",
+      "raw": "1,5 h",
+      "line": 51,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**La fiabilidad es el riesgo gordo, no la geología.** El LOLE del plan (272-700 h/año) no cumple el estándar español de 1,5 h: la calma renovable invernal (422-737 h/año) excede la autonomía del H₂ (≈"
+    },
+    {
+      "value": 737.0,
+      "unit": "h/año",
+      "raw": "737 h/año",
+      "line": 51,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**La fiabilidad es el riesgo gordo, no la geología.** El LOLE del plan (272-700 h/año) no cumple el estándar español de 1,5 h: la calma renovable invernal (422-737 h/año) excede la autonomía del H₂ (≈"
+    },
+    {
+      "value": 50.0,
+      "unit": "h",
+      "raw": "50 h",
+      "line": 51,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**La fiabilidad es el riesgo gordo, no la geología.** El LOLE del plan (272-700 h/año) no cumple el estándar español de 1,5 h: la calma renovable invernal (422-737 h/año) excede la autonomía del H₂ (≈"
+    },
+    {
+      "value": 10.0,
+      "unit": "años",
+      "raw": "10 años",
+      "line": 51,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**La fiabilidad es el riesgo gordo, no la geología.** El LOLE del plan (272-700 h/año) no cumple el estándar español de 1,5 h: la calma renovable invernal (422-737 h/año) excede la autonomía del H₂ (≈"
+    },
+    {
+      "value": "272.0-700.0",
+      "unit": "h/año",
+      "raw": "272-700 h/año",
+      "range": [
+        272.0,
+        700.0
+      ],
+      "line": 51,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**La fiabilidad es el riesgo gordo, no la geología.** El LOLE del plan (272-700 h/año) no cumple el estándar español de 1,5 h: la calma renovable invernal (422-737 h/año) excede la autonomía del H₂ (≈"
+    },
+    {
+      "value": "422.0-737.0",
+      "unit": "h/año",
+      "raw": "422-737 h/año",
+      "range": [
+        422.0,
+        737.0
+      ],
+      "line": 51,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**La fiabilidad es el riesgo gordo, no la geología.** El LOLE del plan (272-700 h/año) no cumple el estándar español de 1,5 h: la calma renovable invernal (422-737 h/año) excede la autonomía del H₂ (≈"
+    },
+    {
+      "value": "6.0-10.0",
+      "unit": "años",
+      "raw": "6-10 años",
+      "range": [
+        6.0,
+        10.0
+      ],
+      "line": 51,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**La fiabilidad es el riesgo gordo, no la geología.** El LOLE del plan (272-700 h/año) no cumple el estándar español de 1,5 h: la calma renovable invernal (422-737 h/año) excede la autonomía del H₂ (≈"
+    },
+    {
+      "value": 8.76,
+      "unit": "h",
+      "raw": "8.760 h",
+      "line": 60,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "- **[MODELO]** — simulación propia o reanálisis: perfiles horarios ERA5 (Open-Meteo archive-api), despacho horario 8.760 h, CAPEX proyectado. **Nunca se presenta como medición.**"
+    },
+    {
+      "value": 700.0,
+      "unit": "h/año",
+      "raw": "700 h/año",
+      "line": 69,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**Calibración de los perfiles [MODELO].** ERA5 multi-año (2021-2025, 5 años) en 22 localizaciones representativas, anclada a los CF medidos 2025. Factor de calibración **k≈1,19** para igualar los CF m"
+    },
+    {
+      "value": 5.0,
+      "unit": "años",
+      "raw": "5 años",
+      "line": 69,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**Calibración de los perfiles [MODELO].** ERA5 multi-año (2021-2025, 5 años) en 22 localizaciones representativas, anclada a los CF medidos 2025. Factor de calibración **k≈1,19** para igualar los CF m"
+    },
+    {
+      "value": 35.0,
+      "unit": "años",
+      "raw": "35 años",
+      "line": 69,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**Calibración de los perfiles [MODELO].** ERA5 multi-año (2021-2025, 5 años) en 22 localizaciones representativas, anclada a los CF medidos 2025. Factor de calibración **k≈1,19** para igualar los CF m"
+    },
+    {
+      "value": "20.0-35.0",
+      "unit": "años",
+      "raw": "20-35 años",
+      "range": [
+        20.0,
+        35.0
+      ],
+      "line": 69,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**Calibración de los perfiles [MODELO].** ERA5 multi-año (2021-2025, 5 años) en 22 localizaciones representativas, anclada a los CF medidos 2025. Factor de calibración **k≈1,19** para igualar los CF m"
+    },
+    {
+      "value": "272.0-700.0",
+      "unit": "h/año",
+      "raw": "272-700 h/año",
+      "range": [
+        272.0,
+        700.0
+      ],
+      "line": 69,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**Calibración de los perfiles [MODELO].** ERA5 multi-año (2021-2025, 5 años) en 22 localizaciones representativas, anclada a los CF medidos 2025. Factor de calibración **k≈1,19** para igualar los CF m"
+    },
+    {
+      "value": 256.086,
+      "unit": "GWh",
+      "raw": "256.086 GWh",
+      "line": 81,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| Demanda | **256.086 GWh** |"
+    },
+    {
+      "value": 142.558,
+      "unit": "MW",
+      "raw": "142.558 MW",
+      "line": 82,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| Potencia instalada | **142.558 MW** (REE) / 125.331 MW (registro OpenInfraES sin desmanteladas) |"
+    },
+    {
+      "value": 125.331,
+      "unit": "MW",
+      "raw": "125.331 MW",
+      "line": 82,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| Potencia instalada | **142.558 MW** (REE) / 125.331 MW (registro OpenInfraES sin desmanteladas) |"
+    },
+    {
+      "value": 200.6,
+      "unit": "GWh",
+      "raw": "200,6 GWh",
+      "line": 83,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| Generación total | 272.200,6 GWh |"
+    },
+    {
+      "value": 12.794,
+      "unit": "GWh",
+      "raw": "12.794 GWh",
+      "line": 84,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| Saldo de intercambios | **−12.794 GWh** (exportador neto) |"
+    },
+    {
+      "value": 3.427,
+      "unit": "MW",
+      "raw": "3.427 MW",
+      "line": 85,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| Bombeo | 3.427 MW |"
+    },
+    {
+      "value": 19.7,
+      "unit": "TWh",
+      "raw": "19,7 TWh",
+      "line": 86,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| Vertidos de renovables | **19,7 TWh (+55 % vs 2024)** [MEDIDO, REE Informe Renovables 2025] |"
+    },
+    {
+      "value": 83.45,
+      "unit": "€",
+      "raw": "83,45 €",
+      "line": 87,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| Precio medio del mercado | **83,45 €/MWh** [MEDIDO, REE 2025] |"
+    },
+    {
+      "value": 83.45,
+      "unit": "€/MWh",
+      "raw": "83,45 €/MWh",
+      "line": 87,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| Precio medio del mercado | **83,45 €/MWh** [MEDIDO, REE 2025] |"
+    },
+    {
+      "value": 480.0,
+      "unit": "TWh",
+      "raw": "480 TWh",
+      "line": 110,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**Rango previsto [MEDIDO-fuentes secundarias]:** escenarios EY/IIT para 2035: **377–480 TWh**. La demanda base 2025 es **≈256 TWh** [MEDIDO, REE]. El escenario central (430 TWh) implica **+174 TWh net"
+    },
+    {
+      "value": 256.0,
+      "unit": "TWh",
+      "raw": "256 TWh",
+      "line": 110,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**Rango previsto [MEDIDO-fuentes secundarias]:** escenarios EY/IIT para 2035: **377–480 TWh**. La demanda base 2025 es **≈256 TWh** [MEDIDO, REE]. El escenario central (430 TWh) implica **+174 TWh net"
+    },
+    {
+      "value": 430.0,
+      "unit": "TWh",
+      "raw": "430 TWh",
+      "line": 110,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**Rango previsto [MEDIDO-fuentes secundarias]:** escenarios EY/IIT para 2035: **377–480 TWh**. La demanda base 2025 es **≈256 TWh** [MEDIDO, REE]. El escenario central (430 TWh) implica **+174 TWh net"
+    },
+    {
+      "value": 174.0,
+      "unit": "TWh",
+      "raw": "174 TWh",
+      "line": 110,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**Rango previsto [MEDIDO-fuentes secundarias]:** escenarios EY/IIT para 2035: **377–480 TWh**. La demanda base 2025 es **≈256 TWh** [MEDIDO, REE]. El escenario central (430 TWh) implica **+174 TWh net"
+    },
+    {
+      "value": 480.0,
+      "unit": "TWh",
+      "raw": "480 TWh",
+      "line": 110,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**Rango previsto [MEDIDO-fuentes secundarias]:** escenarios EY/IIT para 2035: **377–480 TWh**. La demanda base 2025 es **≈256 TWh** [MEDIDO, REE]. El escenario central (430 TWh) implica **+174 TWh net"
+    },
+    {
+      "value": 224.0,
+      "unit": "TWh",
+      "raw": "224 TWh",
+      "line": 110,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**Rango previsto [MEDIDO-fuentes secundarias]:** escenarios EY/IIT para 2035: **377–480 TWh**. La demanda base 2025 es **≈256 TWh** [MEDIDO, REE]. El escenario central (430 TWh) implica **+174 TWh net"
+    },
+    {
+      "value": 129.0,
+      "unit": "TWh",
+      "raw": "129 TWh",
+      "line": 110,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**Rango previsto [MEDIDO-fuentes secundarias]:** escenarios EY/IIT para 2035: **377–480 TWh**. La demanda base 2025 es **≈256 TWh** [MEDIDO, REE]. El escenario central (430 TWh) implica **+174 TWh net"
+    },
+    {
+      "value": 170.0,
+      "unit": "TWh",
+      "raw": "170 TWh",
+      "line": 110,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**Rango previsto [MEDIDO-fuentes secundarias]:** escenarios EY/IIT para 2035: **377–480 TWh**. La demanda base 2025 es **≈256 TWh** [MEDIDO, REE]. El escenario central (430 TWh) implica **+174 TWh net"
+    },
+    {
+      "value": 174.0,
+      "unit": "TWh",
+      "raw": "174 TWh",
+      "line": 110,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**Rango previsto [MEDIDO-fuentes secundarias]:** escenarios EY/IIT para 2035: **377–480 TWh**. La demanda base 2025 es **≈256 TWh** [MEDIDO, REE]. El escenario central (430 TWh) implica **+174 TWh net"
+    },
+    {
+      "value": 430.0,
+      "unit": "TWh",
+      "raw": "430 TWh",
+      "line": 110,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**Rango previsto [MEDIDO-fuentes secundarias]:** escenarios EY/IIT para 2035: **377–480 TWh**. La demanda base 2025 es **≈256 TWh** [MEDIDO, REE]. El escenario central (430 TWh) implica **+174 TWh net"
+    },
+    {
+      "value": 300.0,
+      "unit": "TWh",
+      "raw": "300 TWh",
+      "line": 110,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**Rango previsto [MEDIDO-fuentes secundarias]:** escenarios EY/IIT para 2035: **377–480 TWh**. La demanda base 2025 es **≈256 TWh** [MEDIDO, REE]. El escenario central (430 TWh) implica **+174 TWh net"
+    },
+    {
+      "value": "377.0-480.0",
+      "unit": "TWh",
+      "raw": "377–480 TWh",
+      "range": [
+        377.0,
+        480.0
+      ],
+      "line": 110,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**Rango previsto [MEDIDO-fuentes secundarias]:** escenarios EY/IIT para 2035: **377–480 TWh**. La demanda base 2025 es **≈256 TWh** [MEDIDO, REE]. El escenario central (430 TWh) implica **+174 TWh net"
+    },
+    {
+      "value": 400.0,
+      "unit": "TWh",
+      "raw": "400 TWh",
+      "line": 114,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| Bajo (conservador) | 400 TWh | ≈62 GW | si la electrificación frena |"
+    },
+    {
+      "value": 62.0,
+      "unit": "GW",
+      "raw": "62 GW",
+      "line": 114,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| Bajo (conservador) | 400 TWh | ≈62 GW | si la electrificación frena |"
+    },
+    {
+      "value": 430.0,
+      "unit": "TWh",
+      "raw": "430 TWh",
+      "line": 115,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| **Central (usado en el plan)** | **430 TWh** | **≈69 GW (punta neta 58 GW)** | referencia |"
+    },
+    {
+      "value": 69.0,
+      "unit": "GW",
+      "raw": "69 GW",
+      "line": 115,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| **Central (usado en el plan)** | **430 TWh** | **≈69 GW (punta neta 58 GW)** | referencia |"
+    },
+    {
+      "value": 58.0,
+      "unit": "GW",
+      "raw": "58 GW",
+      "line": 115,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| **Central (usado en el plan)** | **430 TWh** | **≈69 GW (punta neta 58 GW)** | referencia |"
+    },
+    {
+      "value": 480.0,
+      "unit": "TWh",
+      "raw": "480 TWh",
+      "line": 116,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| Alto | 480 TWh | ≈77,5 GW | si data centers + VE despegan |"
+    },
+    {
+      "value": 77.5,
+      "unit": "GW",
+      "raw": "77,5 GW",
+      "line": 116,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| Alto | 480 TWh | ≈77,5 GW | si data centers + VE despegan |"
+    },
+    {
+      "value": 58.0,
+      "unit": "GW",
+      "raw": "58 GW",
+      "line": 118,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**Punta invernal medida [MODELO calibrado]:** carga neta punta **58 GW**, con **4 episodios de estrés >24 h** (máx. 43 h) y **CF eólico invierno 27,4 % vs verano 20,6 %**. La firmeza la fija el invier"
+    },
+    {
+      "value": 24.0,
+      "unit": "h",
+      "raw": "24 h",
+      "line": 118,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**Punta invernal medida [MODELO calibrado]:** carga neta punta **58 GW**, con **4 episodios de estrés >24 h** (máx. 43 h) y **CF eólico invierno 27,4 % vs verano 20,6 %**. La firmeza la fija el invier"
+    },
+    {
+      "value": 43.0,
+      "unit": "h",
+      "raw": "43 h",
+      "line": 118,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**Punta invernal medida [MODELO calibrado]:** carga neta punta **58 GW**, con **4 episodios de estrés >24 h** (máx. 43 h) y **CF eólico invierno 27,4 % vs verano 20,6 %**. La firmeza la fija el invier"
+    },
+    {
+      "value": 8.76,
+      "unit": "h",
+      "raw": "8.760 h",
+      "line": 126,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**Método [MODELO]:** despacho horario sobre 8.760 h de clima ERA5 multi-año (2021-2025), perfiles eólicos/FV calibrados a CF medidos, nuclear como base must-run, hidráulica con tope diario y anual, al"
+    },
+    {
+      "value": 430.0,
+      "unit": "TWh",
+      "raw": "430 TWh",
+      "line": 128,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "#### Escenario B — Recomendado (puente nuclear, demanda central 430 TWh)"
+    },
+    {
+      "value": 96.0,
+      "unit": "GW",
+      "raw": "96 GW",
+      "line": 132,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| Eólica terrestre | **130** | ≈240 | +96 GW vs 2025 (53 nuevas + 43 repowering), CF 20,8 % medido |"
+    },
+    {
+      "value": 67.0,
+      "unit": "GW",
+      "raw": "67 GW",
+      "line": 133,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| Solar FV utility | **110** | ≈190 | +67 GW vs 2025, CF 19,3 % medido |"
+    },
+    {
+      "value": 2.7,
+      "unit": "GW",
+      "raw": "2,7 GW",
+      "line": 135,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| CSP con almacén | 5 | ≈4 | +2,7 GW (limitado por despacho/almacén) |"
+    },
+    {
+      "value": 486.0,
+      "unit": "TWh",
+      "raw": "486 TWh",
+      "line": 137,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| **Renovable total** | — | **≈486 TWh** | generación disponible; la servida, el vertido y el balance cerrado están en §10 |"
+    },
+    {
+      "value": 6.0,
+      "unit": "GW",
+      "raw": "6 GW",
+      "line": 139,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**Resultado de la simulación corregida [MODELO — ERA5 multi-año 2021-2025, cierre de SOC, DR 6 GW, interconexión import 5 GW / export 4 GW]:**"
+    },
+    {
+      "value": 5.0,
+      "unit": "GW",
+      "raw": "5 GW",
+      "line": 139,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**Resultado de la simulación corregida [MODELO — ERA5 multi-año 2021-2025, cierre de SOC, DR 6 GW, interconexión import 5 GW / export 4 GW]:**"
+    },
+    {
+      "value": 4.0,
+      "unit": "GW",
+      "raw": "4 GW",
+      "line": 139,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**Resultado de la simulación corregida [MODELO — ERA5 multi-año 2021-2025, cierre de SOC, DR 6 GW, interconexión import 5 GW / export 4 GW]:**"
+    },
+    {
+      "value": 2.0,
+      "unit": "GWh",
+      "raw": "2.000 GWh",
+      "line": 140,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "- **LOLE: 365-665 h/año** (B con puente nuclear, firmeza moderada: H₂ 22 GW / 2.000 GWh / 40 GW turbina). No cumple el estándar español de 1,5 h (§12.1)."
+    },
+    {
+      "value": 22.0,
+      "unit": "GW",
+      "raw": "22 GW",
+      "line": 140,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "- **LOLE: 365-665 h/año** (B con puente nuclear, firmeza moderada: H₂ 22 GW / 2.000 GWh / 40 GW turbina). No cumple el estándar español de 1,5 h (§12.1)."
+    },
+    {
+      "value": 40.0,
+      "unit": "GW",
+      "raw": "40 GW",
+      "line": 140,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "- **LOLE: 365-665 h/año** (B con puente nuclear, firmeza moderada: H₂ 22 GW / 2.000 GWh / 40 GW turbina). No cumple el estándar español de 1,5 h (§12.1)."
+    },
+    {
+      "value": 665.0,
+      "unit": "h/año",
+      "raw": "665 h/año",
+      "line": 140,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "- **LOLE: 365-665 h/año** (B con puente nuclear, firmeza moderada: H₂ 22 GW / 2.000 GWh / 40 GW turbina). No cumple el estándar español de 1,5 h (§12.1)."
+    },
+    {
+      "value": 1.5,
+      "unit": "h",
+      "raw": "1,5 h",
+      "line": 140,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "- **LOLE: 365-665 h/año** (B con puente nuclear, firmeza moderada: H₂ 22 GW / 2.000 GWh / 40 GW turbina). No cumple el estándar español de 1,5 h (§12.1)."
+    },
+    {
+      "value": "365.0-665.0",
+      "unit": "h/año",
+      "raw": "365-665 h/año",
+      "range": [
+        365.0,
+        665.0
+      ],
+      "line": 140,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "- **LOLE: 365-665 h/año** (B con puente nuclear, firmeza moderada: H₂ 22 GW / 2.000 GWh / 40 GW turbina). No cumple el estándar español de 1,5 h (§12.1)."
+    },
+    {
+      "value": 12.236,
+      "unit": "GWh",
+      "raw": "12.236 GWh",
+      "line": 141,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "- **EENS: 1,1-2,9 % de la demanda** (4.772-12.236 GWh/año; hasta 4,3 % en el caso-stress sin flexibilidad, §12.1)."
+    },
+    {
+      "value": "4.772-12.236",
+      "unit": "GWh",
+      "raw": "4.772-12.236 GWh",
+      "range": [
+        4.772,
+        12.236
+      ],
+      "line": 141,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "- **EENS: 1,1-2,9 % de la demanda** (4.772-12.236 GWh/año; hasta 4,3 % en el caso-stress sin flexibilidad, §12.1)."
+    },
+    {
+      "value": 119.0,
+      "unit": "TWh",
+      "raw": "119 TWh",
+      "line": 142,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "- **Vertido: 76-119 TWh/año** (17-26 % de la generación) — el excedente es sobre todo solar."
+    },
+    {
+      "value": "76.0-119.0",
+      "unit": "TWh",
+      "raw": "76-119 TWh",
+      "range": [
+        76.0,
+        119.0
+      ],
+      "line": 142,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "- **Vertido: 76-119 TWh/año** (17-26 % de la generación) — el excedente es sobre todo solar."
+    },
+    {
+      "value": 12.0,
+      "unit": "TWh",
+      "raw": "12 TWh",
+      "line": 143,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "- Exportaciones ≈10-12 TWh, importaciones ≈3-4 TWh (interconexión real, no los 15/8 GW antiguos)."
+    },
+    {
+      "value": 4.0,
+      "unit": "TWh",
+      "raw": "4 TWh",
+      "line": 143,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "- Exportaciones ≈10-12 TWh, importaciones ≈3-4 TWh (interconexión real, no los 15/8 GW antiguos)."
+    },
+    {
+      "value": 8.0,
+      "unit": "GW",
+      "raw": "8 GW",
+      "line": 143,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "- Exportaciones ≈10-12 TWh, importaciones ≈3-4 TWh (interconexión real, no los 15/8 GW antiguos)."
+    },
+    {
+      "value": "10.0-12.0",
+      "unit": "TWh",
+      "raw": "10-12 TWh",
+      "range": [
+        10.0,
+        12.0
+      ],
+      "line": 143,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "- Exportaciones ≈10-12 TWh, importaciones ≈3-4 TWh (interconexión real, no los 15/8 GW antiguos)."
+    },
+    {
+      "value": "3.0-4.0",
+      "unit": "TWh",
+      "raw": "3-4 TWh",
+      "range": [
+        3.0,
+        4.0
+      ],
+      "line": 143,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "- Exportaciones ≈10-12 TWh, importaciones ≈3-4 TWh (interconexión real, no los 15/8 GW antiguos)."
+    },
+    {
+      "value": 0.001,
+      "unit": "TWh",
+      "raw": "0,001 TWh",
+      "line": 144,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "- **Balance cerrado a ±0,001 TWh** (§10): generación + importaciones = demanda servida + pérdidas + exportaciones + vertido."
+    },
+    {
+      "value": 737.0,
+      "unit": "h/año",
+      "raw": "737 h/año",
+      "line": 146,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**Nota de conservadurismo:** el CF eólico usado es el **medido nacional 2025** (20,78 %, año de calma). 2021-2024 dan CF 23-24 %; aun así el LOLE se mantiene en cientos de horas porque la restricción "
+    },
+    {
+      "value": "422.0-737.0",
+      "unit": "h/año",
+      "raw": "422-737 h/año",
+      "range": [
+        422.0,
+        737.0
+      ],
+      "line": 146,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**Nota de conservadurismo:** el CF eólico usado es el **medido nacional 2025** (20,78 %, año de calma). 2021-2024 dan CF 23-24 %; aun así el LOLE se mantiene en cientos de horas porque la restricción "
+    },
+    {
+      "value": 2.5,
+      "unit": "GWh",
+      "raw": "2.500 GWh",
+      "line": 150,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "Subiendo H₂ a 25 GW elect / 2.500 GWh / 45 GW turbina: **el LOLE baja a ≈272-568 h/año** (A sin nuclear) o se mantiene en ≈365-665 h (B con puente nuclear). **Sigue sin cumplir el estándar de 1,5 h.**"
+    },
+    {
+      "value": 500.0,
+      "unit": "GWh",
+      "raw": "500 GWh",
+      "line": 150,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "Subiendo H₂ a 25 GW elect / 2.500 GWh / 45 GW turbina: **el LOLE baja a ≈272-568 h/año** (A sin nuclear) o se mantiene en ≈365-665 h (B con puente nuclear). **Sigue sin cumplir el estándar de 1,5 h.**"
+    },
+    {
+      "value": 25.0,
+      "unit": "GW",
+      "raw": "25 GW",
+      "line": 150,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "Subiendo H₂ a 25 GW elect / 2.500 GWh / 45 GW turbina: **el LOLE baja a ≈272-568 h/año** (A sin nuclear) o se mantiene en ≈365-665 h (B con puente nuclear). **Sigue sin cumplir el estándar de 1,5 h.**"
+    },
+    {
+      "value": 45.0,
+      "unit": "GW",
+      "raw": "45 GW",
+      "line": 150,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "Subiendo H₂ a 25 GW elect / 2.500 GWh / 45 GW turbina: **el LOLE baja a ≈272-568 h/año** (A sin nuclear) o se mantiene en ≈365-665 h (B con puente nuclear). **Sigue sin cumplir el estándar de 1,5 h.**"
+    },
+    {
+      "value": 3.0,
+      "unit": "GW",
+      "raw": "3 GW",
+      "line": 150,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "Subiendo H₂ a 25 GW elect / 2.500 GWh / 45 GW turbina: **el LOLE baja a ≈272-568 h/año** (A sin nuclear) o se mantiene en ≈365-665 h (B con puente nuclear). **Sigue sin cumplir el estándar de 1,5 h.**"
+    },
+    {
+      "value": 568.0,
+      "unit": "h/año",
+      "raw": "568 h/año",
+      "line": 150,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "Subiendo H₂ a 25 GW elect / 2.500 GWh / 45 GW turbina: **el LOLE baja a ≈272-568 h/año** (A sin nuclear) o se mantiene en ≈365-665 h (B con puente nuclear). **Sigue sin cumplir el estándar de 1,5 h.**"
+    },
+    {
+      "value": 665.0,
+      "unit": "h",
+      "raw": "665 h",
+      "line": 150,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "Subiendo H₂ a 25 GW elect / 2.500 GWh / 45 GW turbina: **el LOLE baja a ≈272-568 h/año** (A sin nuclear) o se mantiene en ≈365-665 h (B con puente nuclear). **Sigue sin cumplir el estándar de 1,5 h.**"
+    },
+    {
+      "value": 1.5,
+      "unit": "h",
+      "raw": "1,5 h",
+      "line": 150,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "Subiendo H₂ a 25 GW elect / 2.500 GWh / 45 GW turbina: **el LOLE baja a ≈272-568 h/año** (A sin nuclear) o se mantiene en ≈365-665 h (B con puente nuclear). **Sigue sin cumplir el estándar de 1,5 h.**"
+    },
+    {
+      "value": 56.0,
+      "unit": "h",
+      "raw": "56 h",
+      "line": 150,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "Subiendo H₂ a 25 GW elect / 2.500 GWh / 45 GW turbina: **el LOLE baja a ≈272-568 h/año** (A sin nuclear) o se mantiene en ≈365-665 h (B con puente nuclear). **Sigue sin cumplir el estándar de 1,5 h.**"
+    },
+    {
+      "value": 737.0,
+      "unit": "h/año",
+      "raw": "737 h/año",
+      "line": 150,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "Subiendo H₂ a 25 GW elect / 2.500 GWh / 45 GW turbina: **el LOLE baja a ≈272-568 h/año** (A sin nuclear) o se mantiene en ≈365-665 h (B con puente nuclear). **Sigue sin cumplir el estándar de 1,5 h.**"
+    },
+    {
+      "value": "272.0-568.0",
+      "unit": "h/año",
+      "raw": "272-568 h/año",
+      "range": [
+        272.0,
+        568.0
+      ],
+      "line": 150,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "Subiendo H₂ a 25 GW elect / 2.500 GWh / 45 GW turbina: **el LOLE baja a ≈272-568 h/año** (A sin nuclear) o se mantiene en ≈365-665 h (B con puente nuclear). **Sigue sin cumplir el estándar de 1,5 h.**"
+    },
+    {
+      "value": "422.0-737.0",
+      "unit": "h/año",
+      "raw": "422-737 h/año",
+      "range": [
+        422.0,
+        737.0
+      ],
+      "line": 150,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "Subiendo H₂ a 25 GW elect / 2.500 GWh / 45 GW turbina: **el LOLE baja a ≈272-568 h/año** (A sin nuclear) o se mantiene en ≈365-665 h (B con puente nuclear). **Sigue sin cumplir el estándar de 1,5 h.**"
+    },
+    {
+      "value": 527.0,
+      "unit": "TWh",
+      "raw": "527 TWh",
+      "line": 160,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**Resultado corregido [MODELO]:** **LOLE 272-568 h/año**, renovable ≈527 TWh. **A tiene menor LOLE que B (puente nuclear: 365-665 h)** — cerrar la nuclear antes no empeora la fiabilidad, la mejora (má"
+    },
+    {
+      "value": 568.0,
+      "unit": "h/año",
+      "raw": "568 h/año",
+      "line": 160,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**Resultado corregido [MODELO]:** **LOLE 272-568 h/año**, renovable ≈527 TWh. **A tiene menor LOLE que B (puente nuclear: 365-665 h)** — cerrar la nuclear antes no empeora la fiabilidad, la mejora (má"
+    },
+    {
+      "value": 665.0,
+      "unit": "h",
+      "raw": "665 h",
+      "line": 160,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**Resultado corregido [MODELO]:** **LOLE 272-568 h/año**, renovable ≈527 TWh. **A tiene menor LOLE que B (puente nuclear: 365-665 h)** — cerrar la nuclear antes no empeora la fiabilidad, la mejora (má"
+    },
+    {
+      "value": 1.5,
+      "unit": "h",
+      "raw": "1,5 h",
+      "line": 160,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**Resultado corregido [MODELO]:** **LOLE 272-568 h/año**, renovable ≈527 TWh. **A tiene menor LOLE que B (puente nuclear: 365-665 h)** — cerrar la nuclear antes no empeora la fiabilidad, la mejora (má"
+    },
+    {
+      "value": "272.0-568.0",
+      "unit": "h/año",
+      "raw": "272-568 h/año",
+      "range": [
+        272.0,
+        568.0
+      ],
+      "line": 160,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "**Resultado corregido [MODELO]:** **LOLE 272-568 h/año**, renovable ≈527 TWh. **A tiene menor LOLE que B (puente nuclear: 365-665 h)** — cerrar la nuclear antes no empeora la fiabilidad, la mejora (má"
+    },
+    {
+      "value": 25.0,
+      "unit": "GW",
+      "raw": "25 GW",
+      "line": 164,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "- **Respuesta de la demanda (DR):** el modelo antiguo usaba DR 20-25 GW (34-43 % de la punta neta, sin fuente). Con DR defendible (0-10 GW; referencia SRAD 490 MW, REE/CNMC 2024-2025), el LOLE va de 3"
+    },
+    {
+      "value": 10.0,
+      "unit": "GW",
+      "raw": "10 GW",
+      "line": 164,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "- **Respuesta de la demanda (DR):** el modelo antiguo usaba DR 20-25 GW (34-43 % de la punta neta, sin fuente). Con DR defendible (0-10 GW; referencia SRAD 490 MW, REE/CNMC 2024-2025), el LOLE va de 3"
+    },
+    {
+      "value": 490.0,
+      "unit": "MW",
+      "raw": "490 MW",
+      "line": 164,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "- **Respuesta de la demanda (DR):** el modelo antiguo usaba DR 20-25 GW (34-43 % de la punta neta, sin fuente). Con DR defendible (0-10 GW; referencia SRAD 490 MW, REE/CNMC 2024-2025), el LOLE va de 3"
+    },
+    {
+      "value": 20.0,
+      "unit": "GW",
+      "raw": "20 GW",
+      "line": 164,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "- **Respuesta de la demanda (DR):** el modelo antiguo usaba DR 20-25 GW (34-43 % de la punta neta, sin fuente). Con DR defendible (0-10 GW; referencia SRAD 490 MW, REE/CNMC 2024-2025), el LOLE va de 3"
+    },
+    {
+      "value": 387.0,
+      "unit": "h",
+      "raw": "387 h",
+      "line": 164,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "- **Respuesta de la demanda (DR):** el modelo antiguo usaba DR 20-25 GW (34-43 % de la punta neta, sin fuente). Con DR defendible (0-10 GW; referencia SRAD 490 MW, REE/CNMC 2024-2025), el LOLE va de 3"
+    },
+    {
+      "value": 693.0,
+      "unit": "h",
+      "raw": "693 h",
+      "line": 164,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "- **Respuesta de la demanda (DR):** el modelo antiguo usaba DR 20-25 GW (34-43 % de la punta neta, sin fuente). Con DR defendible (0-10 GW; referencia SRAD 490 MW, REE/CNMC 2024-2025), el LOLE va de 3"
+    },
+    {
+      "value": 328.0,
+      "unit": "h",
+      "raw": "328 h",
+      "line": 164,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "- **Respuesta de la demanda (DR):** el modelo antiguo usaba DR 20-25 GW (34-43 % de la punta neta, sin fuente). Con DR defendible (0-10 GW; referencia SRAD 490 MW, REE/CNMC 2024-2025), el LOLE va de 3"
+    },
+    {
+      "value": 1.5,
+      "unit": "h",
+      "raw": "1,5 h",
+      "line": 164,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "- **Respuesta de la demanda (DR):** el modelo antiguo usaba DR 20-25 GW (34-43 % de la punta neta, sin fuente). Con DR defendible (0-10 GW; referencia SRAD 490 MW, REE/CNMC 2024-2025), el LOLE va de 3"
+    },
+    {
+      "value": "20.0-25.0",
+      "unit": "GW",
+      "raw": "20-25 GW",
+      "range": [
+        20.0,
+        25.0
+      ],
+      "line": 164,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "- **Respuesta de la demanda (DR):** el modelo antiguo usaba DR 20-25 GW (34-43 % de la punta neta, sin fuente). Con DR defendible (0-10 GW; referencia SRAD 490 MW, REE/CNMC 2024-2025), el LOLE va de 3"
+    },
+    {
+      "value": 480.0,
+      "unit": "TWh",
+      "raw": "480 TWh",
+      "line": 165,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "- **Demanda (480 TWh, alto):** la fiabilidad empeora aún más. **Simulación confirmada [MODELO, reejecucion_completa_v3.json]:** LOLE 1.177 h/año, EENS 21.990 GWh (4,6 % de la demanda), vertido 47,3 TW"
+    },
+    {
+      "value": 21.99,
+      "unit": "GWh",
+      "raw": "21.990 GWh",
+      "line": 165,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "- **Demanda (480 TWh, alto):** la fiabilidad empeora aún más. **Simulación confirmada [MODELO, reejecucion_completa_v3.json]:** LOLE 1.177 h/año, EENS 21.990 GWh (4,6 % de la demanda), vertido 47,3 TW"
+    },
+    {
+      "value": 47.3,
+      "unit": "TWh",
+      "raw": "47,3 TWh",
+      "line": 165,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "- **Demanda (480 TWh, alto):** la fiabilidad empeora aún más. **Simulación confirmada [MODELO, reejecucion_completa_v3.json]:** LOLE 1.177 h/año, EENS 21.990 GWh (4,6 % de la demanda), vertido 47,3 TW"
+    },
+    {
+      "value": 1.177,
+      "unit": "h/año",
+      "raw": "1.177 h/año",
+      "line": 165,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "- **Demanda (480 TWh, alto):** la fiabilidad empeora aún más. **Simulación confirmada [MODELO, reejecucion_completa_v3.json]:** LOLE 1.177 h/año, EENS 21.990 GWh (4,6 % de la demanda), vertido 47,3 TW"
+    },
+    {
+      "value": 180.0,
+      "unit": "GWh",
+      "raw": "180 GWh",
+      "line": 171,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| Baterías (BESS) | 35 GW | 180 GWh | **5,1 h** | punta diaria, servicios |"
+    },
+    {
+      "value": 35.0,
+      "unit": "GW",
+      "raw": "35 GW",
+      "line": 171,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| Baterías (BESS) | 35 GW | 180 GWh | **5,1 h** | punta diaria, servicios |"
+    },
+    {
+      "value": 5.1,
+      "unit": "h",
+      "raw": "5,1 h",
+      "line": 171,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| Baterías (BESS) | 35 GW | 180 GWh | **5,1 h** | punta diaria, servicios |"
+    },
+    {
+      "value": 150.0,
+      "unit": "GWh",
+      "raw": "150 GWh",
+      "line": 172,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| Bombeo reversible | 15 GW | 150 GWh | **10 h** | punta + estacional |"
+    },
+    {
+      "value": 15.0,
+      "unit": "GW",
+      "raw": "15 GW",
+      "line": 172,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| Bombeo reversible | 15 GW | 150 GWh | **10 h** | punta + estacional |"
+    },
+    {
+      "value": 10.0,
+      "unit": "h",
+      "raw": "10 h",
+      "line": 172,
+      "source": "informe-final",
+      "file": "Informe técnico 2035",
+      "text": "| Bombeo reversible | 15 GW | 150 GWh | **10 h** | punta + estacional |"
+    }
+  ]
+}

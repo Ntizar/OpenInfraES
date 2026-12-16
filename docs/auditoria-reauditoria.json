@@ -1,0 +1,397 @@
+{
+  "checks": [
+    {
+      "check": "sha256",
+      "result": "OK",
+      "severity": "info",
+      "concept": "SHA256 plan-renovable-2035",
+      "evidence": "Coincide: 5325734fba994958…",
+      "locations": []
+    },
+    {
+      "check": "sha256",
+      "result": "OK",
+      "severity": "info",
+      "concept": "SHA256 informe-sencillo",
+      "evidence": "Coincide: 1c870e4c66bb5b0d…",
+      "locations": []
+    },
+    {
+      "check": "sha256",
+      "result": "OK",
+      "severity": "info",
+      "concept": "SHA256 gantt-y-costes",
+      "evidence": "Coincide: 8ff20393107130c7…",
+      "locations": []
+    },
+    {
+      "check": "sha256",
+      "result": "OK",
+      "severity": "info",
+      "concept": "SHA256 plan-alternativo-2050",
+      "evidence": "Coincide: f6e1ab6488645c78…",
+      "locations": []
+    },
+    {
+      "check": "sha256",
+      "result": "OK",
+      "severity": "info",
+      "concept": "SHA256 plan-renovable-2035-movil",
+      "evidence": "Coincide: eca09fabebd7c927…",
+      "locations": []
+    },
+    {
+      "check": "sha256",
+      "result": "OK",
+      "severity": "info",
+      "concept": "SHA256 informe-sencillo-movil",
+      "evidence": "Coincide: 03b373f075640e56…",
+      "locations": []
+    },
+    {
+      "check": "sha256",
+      "result": "OK",
+      "severity": "info",
+      "concept": "SHA256 gantt-y-costes-movil",
+      "evidence": "Coincide: 8e1564468a2dd39d…",
+      "locations": []
+    },
+    {
+      "check": "sha256",
+      "result": "OK",
+      "severity": "info",
+      "concept": "SHA256 plan-alternativo-2050-movil",
+      "evidence": "Coincide: 91af92fa1d744a39…",
+      "locations": []
+    },
+    {
+      "check": "lcoe_canonico",
+      "result": "OK",
+      "severity": "info",
+      "concept": "LCOE agregada A 162 €/MWh",
+      "evidence": "Presente en PDF y MD.",
+      "locations": []
+    },
+    {
+      "check": "lcoe_canonico",
+      "result": "OK",
+      "severity": "info",
+      "concept": "LCOE distribuida 230 €/MWh",
+      "evidence": "Presente en PDF y MD.",
+      "locations": []
+    },
+    {
+      "check": "lcoe_retirado",
+      "result": "OK",
+      "severity": "info",
+      "concept": "LCOE retirado 167 €/MWh",
+      "evidence": "Ausente (o solo en retractación) en PDF servido.",
+      "locations": []
+    },
+    {
+      "check": "lcoe_retirado",
+      "result": "OK",
+      "severity": "info",
+      "concept": "LCOE retirado 171,5 €/MWh",
+      "evidence": "Ausente (o solo en retractación) en PDF servido.",
+      "locations": []
+    },
+    {
+      "check": "lcoe_retirado",
+      "result": "OK",
+      "severity": "info",
+      "concept": "LCOE retirado 176,8 €/MWh",
+      "evidence": "Ausente (o solo en retractación) en PDF servido.",
+      "locations": []
+    },
+    {
+      "check": "lcoe_retirado",
+      "result": "OK",
+      "severity": "info",
+      "concept": "LCOE retirado 112,4 €/MWh",
+      "evidence": "Ausente (o solo en retractación) en PDF servido.",
+      "locations": []
+    },
+    {
+      "check": "factura_retail",
+      "result": "OK",
+      "severity": "info",
+      "concept": "Factura retail 25,09 c€/kWh (hoy/2026)",
+      "evidence": "Presente en corpus servido.",
+      "locations": []
+    },
+    {
+      "check": "factura_retail",
+      "result": "OK",
+      "severity": "info",
+      "concept": "Factura retail 16,41 c€/kWh (2035)",
+      "evidence": "Presente en corpus servido.",
+      "locations": []
+    },
+    {
+      "check": "factura_retail",
+      "result": "OK",
+      "severity": "info",
+      "concept": "Factura retail 16,05 c€/kWh (2050)",
+      "evidence": "Presente en corpus servido.",
+      "locations": []
+    },
+    {
+      "check": "factura_1695",
+      "result": "OK",
+      "severity": "info",
+      "concept": "16,95 c€/kWh",
+      "evidence": "Ausente o correctamente etiquetado.",
+      "locations": []
+    },
+    {
+      "check": "lole_envolvente",
+      "result": "OK",
+      "severity": "info",
+      "concept": "LOLE 272 h",
+      "evidence": "Presente en corpus servido.",
+      "locations": []
+    },
+    {
+      "check": "lole_envolvente",
+      "result": "OK",
+      "severity": "info",
+      "concept": "LOLE 693 h",
+      "evidence": "Presente en corpus servido.",
+      "locations": []
+    },
+    {
+      "check": "lole_700_suelto",
+      "result": "INFO",
+      "severity": "info",
+      "concept": "LOLE 700 h en escenario etiquetado",
+      "evidence": "2 apariciones de 700 en escenario ETIQUETADO (caso-stress A sin DR/importaciones). No es 700 suelto, pero excede la envolvente canónica 272-693 — verificar si el stress-case es legítimo.",
+      "locations": []
+    },
+    {
+      "check": "lole_escenario",
+      "result": "OK",
+      "severity": "info",
+      "concept": "Etiquetas de escenario LOLE",
+      "evidence": "446 etiquetas de escenario encontradas.",
+      "locations": []
+    },
+    {
+      "check": "cadena_interna",
+      "result": "OK",
+      "severity": "info",
+      "concept": "Cadena interna 'David'",
+      "evidence": "Ausente.",
+      "locations": []
+    },
+    {
+      "check": "cadena_interna",
+      "result": "OK",
+      "severity": "info",
+      "concept": "Cadena interna 'Leo'",
+      "evidence": "Ausente.",
+      "locations": []
+    },
+    {
+      "check": "cadena_interna",
+      "result": "OK",
+      "severity": "info",
+      "concept": "Cadena interna 'Virgo'",
+      "evidence": "Ausente.",
+      "locations": []
+    },
+    {
+      "check": "cadena_interna",
+      "result": "OK",
+      "severity": "info",
+      "concept": "Cadena interna 'skill'",
+      "evidence": "Ausente.",
+      "locations": []
+    },
+    {
+      "check": "cadena_interna",
+      "result": "OK",
+      "severity": "info",
+      "concept": "Cadena interna 'pendiente de'",
+      "evidence": "Ausente.",
+      "locations": []
+    },
+    {
+      "check": "cadena_interna",
+      "result": "OK",
+      "severity": "info",
+      "concept": "Cadena interna '@@'",
+      "evidence": "Ausente.",
+      "locations": []
+    },
+    {
+      "check": "cadena_interna",
+      "result": "OK",
+      "severity": "info",
+      "concept": "Cadena interna 'workstream'",
+      "evidence": "Ausente.",
+      "locations": []
+    },
+    {
+      "check": "cadena_interna",
+      "result": "OK",
+      "severity": "info",
+      "concept": "Cadena interna 'scratch/'",
+      "evidence": "Ausente.",
+      "locations": []
+    },
+    {
+      "check": "cadena_interna",
+      "result": "OK",
+      "severity": "info",
+      "concept": "Cadena interna 'TODO'",
+      "evidence": "Ausente.",
+      "locations": []
+    },
+    {
+      "check": "ingles",
+      "result": "OK",
+      "severity": "info",
+      "concept": "Secciones en inglés",
+      "evidence": "Sin marcadores de inglés obvios.",
+      "locations": []
+    },
+    {
+      "check": "pdf_outline",
+      "result": "OK",
+      "severity": "info",
+      "concept": "Outline plan-renovable-2035",
+      "evidence": "68 entradas de índice, 59 págs, 21 figuras.",
+      "locations": []
+    },
+    {
+      "check": "pdf_figuras",
+      "result": "OK",
+      "severity": "info",
+      "concept": "Figuras plan-renovable-2035",
+      "evidence": "21 figuras incrustadas.",
+      "locations": []
+    },
+    {
+      "check": "pdf_outline",
+      "result": "OK",
+      "severity": "info",
+      "concept": "Outline informe-sencillo",
+      "evidence": "45 entradas de índice, 28 págs, 15 figuras.",
+      "locations": []
+    },
+    {
+      "check": "pdf_figuras",
+      "result": "OK",
+      "severity": "info",
+      "concept": "Figuras informe-sencillo",
+      "evidence": "15 figuras incrustadas.",
+      "locations": []
+    },
+    {
+      "check": "pdf_outline",
+      "result": "OK",
+      "severity": "info",
+      "concept": "Outline gantt-y-costes",
+      "evidence": "11 entradas de índice, 13 págs, 10 figuras.",
+      "locations": []
+    },
+    {
+      "check": "pdf_figuras",
+      "result": "OK",
+      "severity": "info",
+      "concept": "Figuras gantt-y-costes",
+      "evidence": "10 figuras incrustadas.",
+      "locations": []
+    },
+    {
+      "check": "pdf_outline",
+      "result": "OK",
+      "severity": "info",
+      "concept": "Outline plan-alternativo-2050",
+      "evidence": "45 entradas de índice, 36 págs, 6 figuras.",
+      "locations": []
+    },
+    {
+      "check": "pdf_figuras",
+      "result": "OK",
+      "severity": "info",
+      "concept": "Figuras plan-alternativo-2050",
+      "evidence": "6 figuras incrustadas.",
+      "locations": []
+    },
+    {
+      "check": "pdf_tablas",
+      "result": "INFO",
+      "severity": "info",
+      "concept": "Tablas sin desbordar",
+      "evidence": "El desbordado de tablas requiere verificación visual (no detectable desde texto). Los marcadores «…» encontrados son elipses legítimas. Revisar visualmente las tablas anchas antes de publicar.",
+      "locations": []
+    },
+    {
+      "check": "seccion_3_5",
+      "result": "OK",
+      "severity": "info",
+      "concept": "§3.5 presente",
+      "evidence": "Sección 3.5 existe en PDF y MD.",
+      "locations": []
+    },
+    {
+      "check": "cuello_corredor",
+      "result": "OK",
+      "severity": "info",
+      "concept": "Cuello corredor cualificado",
+      "evidence": "12 menciones de cuello, todas cualificadas (caso por recurso / diseño 0 h).",
+      "locations": []
+    },
+    {
+      "check": "congestion_diseno_0h",
+      "result": "OK",
+      "severity": "info",
+      "concept": "Congestión diseño 0 h",
+      "evidence": "Presente en PDF 2050 (coherente con estudio Italia).",
+      "locations": []
+    },
+    {
+      "check": "islas_canarias",
+      "result": "OK",
+      "severity": "info",
+      "concept": "Canarias 272 h",
+      "evidence": "Presente en PDF 2050.",
+      "locations": []
+    },
+    {
+      "check": "islas_baleares",
+      "result": "OK",
+      "severity": "info",
+      "concept": "Baleares 1.719 h",
+      "evidence": "Presente en PDF 2050.",
+      "locations": []
+    },
+    {
+      "check": "islas_por_recurso",
+      "result": "OK",
+      "severity": "info",
+      "concept": "Parques por recurso",
+      "evidence": "Presente en PDF 2050.",
+      "locations": []
+    },
+    {
+      "check": "islas_alcance",
+      "result": "OK",
+      "severity": "info",
+      "concept": "Sección 'Alcance y límites'",
+      "evidence": "Presente en PDF 2050.",
+      "locations": []
+    },
+    {
+      "check": "islas_cobertura",
+      "result": "OK",
+      "severity": "info",
+      "concept": "Cobertura anual ↔ EENS",
+      "evidence": "Cobertura y EENS presentes juntos (coherencia direccional).",
+      "locations": []
+    }
+  ],
+  "verdict": "COHERENTE"
+}
