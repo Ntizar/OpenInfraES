@@ -1,21 +1,61 @@
 {
  "paso": 0.05,
- "generado": "2026-12-16T12:42:35Z",
+ "generado": "2026-12-16T13:42:34Z",
  "capas": {
-  "vivienda-turistica": {
-   "total": 8111,
-   "celdas": 7034,
-   "bytes": 104674
+  "interelec": {
+   "total": 5,
+   "celdas": 5,
+   "bytes": 128
   },
-  "tejido-productivo": {
-   "total": 4143,
-   "celdas": 3766,
-   "bytes": 56026
+  "residuos": {
+   "total": 14,
+   "celdas": 11,
+   "bytes": 211
+  },
+  "nuclear": {
+   "total": 7,
+   "celdas": 5,
+   "bytes": 123
+  },
+  "petrolifero": {
+   "total": 133,
+   "celdas": 99,
+   "bytes": 1539
+  },
+  "regas": {
+   "total": 7,
+   "celdas": 7,
+   "bytes": 152
+  },
+  "gasalm": {
+   "total": 5,
+   "celdas": 5,
+   "bytes": 125
+  },
+  "refinerias": {
+   "total": 10,
+   "celdas": 10,
+   "bytes": 202
+  },
+  "embalses": {
+   "total": 402,
+   "celdas": 390,
+   "bytes": 5857
+  },
+  "desaladoras": {
+   "total": 28,
+   "celdas": 25,
+   "bytes": 419
+  },
+  "h2": {
+   "total": 7,
+   "celdas": 7,
+   "bytes": 148
   },
   "gtfsrt": {
-   "total": 491,
-   "celdas": 216,
-   "bytes": 3241
+   "total": 509,
+   "celdas": 217,
+   "bytes": 3265
   },
   "calidad-aire-vivo": {
    "total": 545,
