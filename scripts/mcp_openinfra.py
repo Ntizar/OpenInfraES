@@ -4372,10 +4372,20 @@ def t_espana_consultar(args: dict) -> dict:
         elif isinstance(fuente, str):
             origen = {"nombre": fuente}
         enlace = datos.get("enlace") or datos.get("url")
+        # parametros_oficiales trae su fuente y su enlace dentro del propio parámetro.
+        parametro = datos.get("parametro")
+        if isinstance(parametro, dict):
+            if not origen and isinstance(parametro.get("fuente"), dict):
+                origen = parametro["fuente"]
+            enlace = enlace or parametro.get("enlace")
         titulo = datos.get("titulo") if isinstance(datos.get("titulo"), str) else None
         if not titulo and isinstance(datos.get("indicador"), dict):
             nombre_ind = datos["indicador"].get("nombre")
             titulo = nombre_ind if isinstance(nombre_ind, str) else None
+        if not enlace and isinstance(datos.get("como_citar"), str):
+            urls = re.findall(r"https?://[^\s)]+", datos["como_citar"])
+            if urls:
+                enlace = urls[-1]
     vivos = _comova_fuentes(origen, enlace, titulo)
     cuerpo = {"herramienta": nombre, "argumentos": argumentos,
               "respuesta": datos if datos is not None else texto}

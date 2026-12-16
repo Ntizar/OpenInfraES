@@ -31,6 +31,9 @@ FALSAS = [
     {"name": "encuestas_electorales", "title": "Encuestas y CIS",
      "description": "Encuestas electorales publicadas.",
      "inputSchema": {"type": "object", "properties": {}}},
+    {"name": "parametros_oficiales", "title": "Parámetros oficiales",
+     "description": "SMI, IPREM, tipos y cuantías oficiales vigentes.",
+     "inputSchema": {"type": "object", "properties": {"parametro": {"type": "string"}}}},
 ]
 
 RESPUESTA_INDICADOR = {
@@ -133,6 +136,34 @@ class Herramientas(unittest.TestCase):
                     argumentos='{"indicador": "paro"}')
         self.assertFalse(r["isError"], texto(r))
         llamada.assert_called_once_with("consultar_indicador", {"indicador": "paro"})
+
+    def test_consultar_saca_fuente_del_parametro(self):
+        datos = {"parametro": {"nombre": "Salario mínimo",
+                               "fuente": {"nombre": "Boletín Oficial del Estado",
+                                          "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-3815"},
+                               "enlace": "https://comovaespana.es/parametros/#salario-minimo"},
+                 "como_citar": "Salario mínimo: 1.221 € al mes (vía ¿Cómo va España?)."}
+        falso = {"texto": json.dumps(datos, ensure_ascii=False), "datos": datos,
+                 "isError": False, "structured": None}
+        with patch.object(c, "llamar", return_value=falso):
+            r = rpc("es.espana.consultar", herramienta="parametros_oficiales",
+                    argumentos={"parametro": "salario mínimo"})
+        self.assertFalse(r["isError"], texto(r))
+        organismos = [f["organismo"] for f in r["meta"]["fuentes"]]
+        self.assertIn("Boletín Oficial del Estado", organismos)
+        urls = [f["url"] for f in r["meta"]["fuentes"]]
+        self.assertIn("https://comovaespana.es/parametros/#salario-minimo", urls)
+
+    def test_consultar_enlace_desde_como_citar(self):
+        datos = {"como_citar": "Dato. Fuente: INE (https://comovaespana.es/indicador/x/).",
+                 "enlace": None}
+        falso = {"texto": json.dumps(datos, ensure_ascii=False), "datos": datos,
+                 "isError": False, "structured": None}
+        with patch.object(c, "llamar", return_value=falso):
+            r = rpc("es.espana.consultar", herramienta="consultar_indicador",
+                    argumentos={"indicador": "x"})
+        self.assertIn("https://comovaespana.es/indicador/x/",
+                      [f["url"] for f in r["meta"]["fuentes"]])
 
     def test_consultar_nombre_desconocido(self):
         r = rpc("es.espana.consultar", herramienta="consultar_indicadors")
