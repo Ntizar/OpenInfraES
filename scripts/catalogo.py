@@ -244,6 +244,64 @@ TTL = {
 
 TTL_DEFECTO = (2592000, "mensual o inferior", "foto")
 
+# --- DATA-004 (16-dic-2026): las 90 que vivían del defecto de 30 días, ahora con TTL
+# puesto por grupo. Regla: el ritmo REAL del organismo, no el del cron. El defecto queda
+# solo para lo que todavía nadie ha mirado, y ttl_declarado dice cuál es cuál.
+TTL_PREFIJOS = {
+    # ANU RE100: atlas académico de bombeo, se publica una vez.
+    "phes": (31536000, "anual (atlas académico ANU RE100)", "foto"),
+    # Divisiones administrativas de Madrid: los barrios no se mueven.
+    "madrid-": (31536000, "anual (divisiones administrativas de Madrid)", "foto"),
+    # DGT: datos abiertos que crecen con electrolineras y paneles.
+    "dgt-": (7776000, "trimestral (DGT)", "foto"),
+    "euskadi-camaras": (7776000, "trimestral (DGT Euskadi)", "foto"),
+    "sct-camaras": (7776000, "trimestral (DGT SCT)", "foto"),
+    # I-ReWater: dataset de proyecto.
+    "irewater-": (31536000, "anual (I-ReWater HUB)", "foto"),
+    # Redes MITMA: cambian con las obras y las renovaciones de oferta.
+    "nap-": (7776000, "trimestral (MITMA, red ferroviaria)", "foto"),
+    "estaciones-": (7776000, "trimestral (MITMA)", "foto"),
+    "terminales-": (7776000, "trimestral (MITMA, aeropuertos y puertos)", "foto"),
+    "puertos-": (7776000, "trimestral (MITMA, puertos)", "foto"),
+    "pistas-": (7776000, "trimestral (MITMA, aeropuertos)", "foto"),
+    "intermodales": (7776000, "trimestral (MITMA)", "foto"),
+    "carreteras": (7776000, "trimestral (MITMA, red carretera)", "foto"),
+    "adif-": (7776000, "trimestral (Adif, red y obras)", "foto"),
+    # Perfiles municipales MITECO: corte 2023, se renuevan con el censo.
+    "perfil-": (31536000, "anual (perfil municipal MITECO, corte 2023)", "foto"),
+    "gis-": (31536000, "anual (MITECO, SIG por demarcación)", "foto"),
+    "inundacion-": (31536000, "anual (MITECO, planes de inundación)", "foto"),
+    "demarcaciones": (31536000, "anual (MITECO, demarcaciones hidrográficas)", "foto"),
+    # Nitratos y vertidos: el OGC API de MITECO se actualiza con cada planificación.
+    "nitratos": (7776000, "trimestral (MITECO, OGC API aguas)", "foto"),
+    "vertidos": (7776000, "trimestral (MITECO, OGC API aguas)", "foto"),
+    # Indicadores INE: el IPC es mensual, el resto trimestral.
+    "ine-ipc": (2592000, "mensual (IPC)", "foto"),
+    "ine-": (7776000, "trimestral (indicadores INE)", "foto"),
+    "municipios": (31536000, "anual (padrón municipal)", "foto"),
+    "deuda-": (31536000, "anual (MINHAP, deuda municipal)", "foto"),
+    "trafico-estaciones": (31536000, "anual (Cabildo/CCAA, puntos de tráfico)", "foto"),
+    # IGN: capas sobre BTN, que se descargan por tandas.
+    "edar": (7776000, "trimestral (IGN, estaciones depuradoras)", "foto"),
+    "faros": (7776000, "trimestral (IGN)", "foto"),
+    "nucleos": (7776000, "trimestral (IGN, núcleos de población)", "foto"),
+    # OSM: se refresca con cada consulta Overpass.
+    "etap": (7776000, "trimestral (OSM, extracto de transporte)", "foto"),
+    "gasgen": (7776000, "trimestral (OSM)", "foto"),
+    "hidro": (7776000, "trimestral (OSM)", "foto"),
+    "resto": (7776000, "trimestral (OSM)", "foto"),
+    # SEPE: contratos registrados, estadística mensual.
+    "contratos-": (2592000, "mensual (SEPE, contratos registrados)", "foto"),
+    # Las últimas ocho de la lista del 16-dic: sin estos prefixos, el defecto las cazaba.
+    "puertos": (7776000, "trimestral (MITMA, puertos)", "foto"),
+    "agua-conducciones": (7776000, "trimestral (conductos de agua)", "foto"),
+    "canales": (7776000, "trimestral (canales de navegación)", "foto"),
+    "ciclismo-": (7776000, "trimestral (OSM, red ciclista)", "foto"),
+    "clima-": (31536000, "anual (normales climáticas)", "foto"),
+    "clima": (31536000, "anual (normales climáticas)", "foto"),
+    "trafico-": (31536000, "anual (aforos de tráfico)", "foto"),
+}
+
 # Capas que publican una VENTANA de los N últimos días, no una foto: la «fecha del dato» de esos
 # ficheros es la del evento más viejo de la ventana, y tomarla como edad del fichero lo declara
 # viejo el primer día. Para ellas la fecha del dato es la de descarga (la ventana entra hasta hoy).
@@ -398,6 +456,11 @@ def main():
         estado_lic, nombre_lic, url_lic = LICENCIA_POR_CAPA.get(cid) or LICENCIA.get(
             organismo, ("pendiente", "sin evaluar", ""))
         ttl, frecuencia, modo = TTL.get(cid, TTL_DEFECTO)
+        if cid not in TTL:
+            for pref, val in TTL_PREFIJOS.items():
+                if cid.startswith(pref):
+                    ttl, frecuencia, modo = val
+                    break
         if cid.startswith("miteco-") and cid not in TTL:
             ttl, frecuencia, modo = 31536000, "anual", "foto"
         # Las capas del agregador oficial (las que declara su manifest) las verifica dos o
@@ -450,6 +513,7 @@ def main():
             # «sin declarar» se leen igual y el chat no sabe cuál de los dos avisar.
             "ttl_declarado": cid in TTL or cid.startswith("miteco-")
                              or es_oficial(cid)
+                             or any(cid.startswith(p) for p in TTL_PREFIJOS)
                              or any((RUTAS.get(cid) or "").startswith(p)
                                     for p in ("datos/oficial/", "datos/simplificado/")),
             "ultima_verificacion": hoy_iso(),
