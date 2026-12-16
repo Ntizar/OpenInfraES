@@ -1,0 +1,15 @@
+{
+ "fecha": "2026-12-16T20:28:55Z",
+ "capa": "subastas_judiciales",
+ "fichero": "datos/subastas_judiciales.geojson",
+ "titulo": "Subastas judiciales",
+ "fuente": "Ministerio de Justicia",
+ "url": "https://catalogodatos.justicia.es/csv/Subastas_Judiciales.csv",
+ "licencia": "CC BY 4.0",
+ "features": 82207,
+ "fecha_dato": "",
+ "metodo": "CSV justicia -> tabla (sin coords; se cruza por NIF acreedor)",
+ "nota": "82207 procedimientos de subasta",
+ "aviso": "sin geonomía: tabla de subastas, no capa de puntos",
+ "bytes": 37972511
+}

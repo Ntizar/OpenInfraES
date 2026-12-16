@@ -1,0 +1,15 @@
+{
+ "fecha": "2026-12-16T20:28:55Z",
+ "capa": "recarga_vehiculos",
+ "fichero": "datos/recarga_vehiculos.geojson",
+ "titulo": "Puntos de recarga de vehículos eléctricos",
+ "fuente": "MITECO",
+ "url": "https://energia.serviciosmin.gob.es/Ripree/ExportarInstalaciones/GenerarExcel",
+ "licencia": "CC BY 4.0",
+ "features": 43552,
+ "fecha_dato": "",
+ "metodo": "Ripree GenerarExcel (UTF-16) -> puntos",
+ "nota": "registro oficial MITECO de puntos de recarga",
+ "aviso": "pueden solapar con dgt_electrolineras (fuente DGT)",
+ "bytes": 52047322
+}

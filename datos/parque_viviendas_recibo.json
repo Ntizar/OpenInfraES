@@ -1,0 +1,15 @@
+{
+ "fecha": "2026-12-16T20:28:55Z",
+ "capa": "parque_viviendas",
+ "fichero": "datos/parque_viviendas.geojson",
+ "titulo": "Parque de viviendas (provincia/CCAA)",
+ "fuente": "Ministerio de Vivienda y Agenda Urbana",
+ "url": "https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP002_01.csv",
+ "licencia": "CC BY 4.0",
+ "features": 51,
+ "fecha_dato": "",
+ "metodo": "CSV MIVAU VDP002_01 -> provincial (último periodo, centroide provincial)",
+ "nota": "posición = centroide provincial (dibujo, no sede)",
+ "aviso": "tabla provincial sin coords propias; se cruza por provincia",
+ "bytes": 13064
+}

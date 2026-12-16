@@ -1,0 +1,15 @@
+{
+ "fecha": "2026-12-16T20:28:55Z",
+ "capa": "vivienda_protegida",
+ "fichero": "datos/vivienda_protegida.geojson",
+ "titulo": "Vivienda protegida y rehabilitación (provincia)",
+ "fuente": "Ministerio de Vivienda y Agenda Urbana",
+ "url": "https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP007_01.csv",
+ "licencia": "CC BY 4.0",
+ "features": 52,
+ "fecha_dato": "",
+ "metodo": "CSV MIVAU VDP007_01 -> provincial (último periodo, centroide provincial)",
+ "nota": "posición = centroide provincial (dibujo, no sede)",
+ "aviso": "tabla provincial sin coords propias; se cruza por provincia",
+ "bytes": 16681
+}

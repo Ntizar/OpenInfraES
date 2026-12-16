@@ -1,0 +1,15 @@
+{
+ "fecha": "2026-12-16T20:28:55Z",
+ "capa": "telecom_geografico",
+ "fichero": "datos/telecom_geografico.geojson",
+ "titulo": "Telecomunicaciones · cobertura por provincia",
+ "fuente": "CNMC",
+ "url": "https://catalogodatos.cnmc.es/datastore/dump/84ad8266-b922-47f9-8d06-25a9a6cefb35",
+ "licencia": "CC BY 4.0",
+ "features": 49,
+ "fecha_dato": "",
+ "metodo": "CKAN dump CNMC -> provincial (último año, centroide)",
+ "nota": "accesos y estaciones base por provincia y servicio",
+ "aviso": "estadística provincial (no puntos de instalación)",
+ "bytes": 21450
+}

@@ -1,0 +1,15 @@
+{
+ "fecha": "2026-12-16T20:28:55Z",
+ "capa": "guardia_civil_dependencias",
+ "fichero": "datos/guardia_civil_dependencias.geojson",
+ "titulo": "Dependencias de atención a la ciudadanía · Guardia Civil",
+ "fuente": "Guardia Civil (Ministerio del Interior)",
+ "url": "https://web.guardiacivil.es/.galleries/Documentos/listado-dependenciasde-atencion-ciudadania-Guardia-Civil.csv",
+ "licencia": "CC BY 4.0",
+ "features": 2445,
+ "fecha_dato": "",
+ "metodo": "CSV GC -> puntos",
+ "nota": "oficinas/puestos de atención al ciudadano",
+ "aviso": "coordenadas aproximadas de la unidad",
+ "bytes": 628321
+}
