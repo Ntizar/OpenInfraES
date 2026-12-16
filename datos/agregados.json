@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-16T03:42:45Z",
+ "generado": "2026-12-16T04:42:44Z",
  "nota": "Agregados calculados de los GeoJSON de datos/. No se edita a mano.",
  "agua": {
   "capacidad_hm3": 56486,
@@ -10,7 +10,7 @@
   "fuente": "MITECO · Boletín Hidrológico"
  },
  "sismos": {
-  "n": 68,
+  "n": 69,
   "max": 3.2,
   "dias": 7,
   "fuente": "EMSC-CSEM (seismicportal.eu)"
@@ -21,7 +21,7 @@
   "fuente": "DGT · NAP de Tráfico (DATEX II)"
  },
  "trenes": {
-  "vehiculos": 66,
+  "vehiculos": 290,
   "operadores": [
    "Renfe"
   ],
@@ -42,16 +42,16 @@
   "n_gasolina": 10978
  },
  "clima": {
-  "temperatura_media": 4.2,
+  "temperatura_media": 4.1,
   "mas_caliente": {
    "provincia": "Las Palmas",
-   "temperatura": 15.1
+   "temperatura": 14.8
   },
   "mas_frio": {
    "provincia": "Teruel",
-   "temperatura": -6.5
+   "temperatura": -6.9
   },
-  "actualizado": "2026-12-16T04:30",
+  "actualizado": "2026-12-16T05:30",
   "provincias": 52,
   "fuente": "Open-Meteo",
   "nota": "Modelo interpolado, no estación oficial. Los avisos oficiales son la capa aemet-zonas."
@@ -64,5 +64,5 @@
   "agregado_plantas_tecnologia.csv": "a93f148e9c115591fc770e26a6e37ce0cca1126ce9e7ce316928e319bc666382"
  },
  "huellas_bytes": 4874,
- "sellado": "2026-12-16T03:42:46+00:00"
+ "sellado": "2026-12-16T04:42:44+00:00"
 }
