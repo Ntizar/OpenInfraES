@@ -1,21 +1,41 @@
 {
  "paso": 0.05,
- "generado": "2026-12-16T15:42:34Z",
+ "generado": "2026-12-16T16:42:35Z",
  "capas": {
+  "residuos": {
+   "total": 14,
+   "celdas": 11,
+   "bytes": 211
+  },
+  "petrolifero": {
+   "total": 133,
+   "celdas": 99,
+   "bytes": 1539
+  },
+  "embalses": {
+   "total": 402,
+   "celdas": 390,
+   "bytes": 5857
+  },
+  "gas-interconexiones": {
+   "total": 6,
+   "celdas": 6,
+   "bytes": 155
+  },
   "gtfsrt": {
-   "total": 475,
-   "celdas": 210,
-   "bytes": 3163
+   "total": 471,
+   "celdas": 206,
+   "bytes": 3100
   },
   "calidad-aire-vivo": {
-   "total": 498,
-   "celdas": 390,
-   "bytes": 5844
+   "total": 545,
+   "celdas": 421,
+   "bytes": 6338
   },
   "incendios-activos": {
-   "total": 76,
-   "celdas": 76,
-   "bytes": 1193
+   "total": 78,
+   "celdas": 78,
+   "bytes": 1220
   },
   "sismos": {
    "total": 71,
