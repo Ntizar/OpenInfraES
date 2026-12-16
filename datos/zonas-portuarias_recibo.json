@@ -1,0 +1,16 @@
+{
+ "fecha": "2026-12-16T22:21:02Z",
+ "capa": "zonas-portuarias",
+ "fichero": "datos/zonas-portuarias.geojson",
+ "titulo": "Zonas portuarias",
+ "fuente": "Puertos del Estado",
+ "url": "https://www.puertos.es/es-es/Paginas/geoportal.aspx",
+ "licencia": "Reutilización Ley 37/2007 · Puertos del Estado",
+ "features": 66,
+ "metodo": "WFS GetFeature Puertos:TN.WaterTransportNetwork.PortArea (outputFormat=json)",
+ "servicio": "https://geoserver.puertos.es/geoserver/puertos/wfs",
+ "typename": "Puertos:TN.WaterTransportNetwork.PortArea",
+ "nota": "66 features; sin simplificar",
+ "aviso": "geometría del WFS oficial (sin simplificar topológica)",
+ "bytes": 8650976
+}

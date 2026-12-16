@@ -1,0 +1,16 @@
+{
+ "fecha": "2026-12-16T22:21:02Z",
+ "capa": "caladas-portuarias",
+ "fichero": "datos/caladas-portuarias.geojson",
+ "titulo": "Caladas y fairways",
+ "fuente": "Puertos del Estado",
+ "url": "https://www.puertos.es/es-es/Paginas/geoportal.aspx",
+ "licencia": "Reutilización Ley 37/2007 · Puertos del Estado",
+ "features": 98,
+ "metodo": "WFS GetFeature Puertos:TN.WaterTransportNetwork.FairwayArea (outputFormat=json)",
+ "servicio": "https://geoserver.puertos.es/geoserver/puertos/wfs",
+ "typename": "Puertos:TN.WaterTransportNetwork.FairwayArea",
+ "nota": "98 features; sin simplificar",
+ "aviso": "geometría del WFS oficial (sin simplificar topológica)",
+ "bytes": 11173595
+}

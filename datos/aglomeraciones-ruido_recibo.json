@@ -1,0 +1,16 @@
+{
+ "fecha": "2026-12-16T22:21:02Z",
+ "capa": "aglomeraciones-ruido",
+ "fichero": "datos/aglomeraciones-ruido.geojson",
+ "titulo": "Aglomeraciones (ruido ambiental)",
+ "fuente": "MITECO",
+ "url": "https://www.certac.miteco.gob.es",
+ "licencia": "Reutilización Ley 37/2007 · MITECO",
+ "features": 25,
+ "metodo": "WFS GetFeature evaluacionambiental:ume_aglomeracion (outputFormat=json)",
+ "servicio": "https://gis.miteco.gob.es/geoserver/evaluacionambiental/wfs",
+ "typename": "evaluacionambiental:ume_aglomeracion",
+ "nota": "25 features; sin simplificar",
+ "aviso": "geometría del WFS oficial (sin simplificar topológica)",
+ "bytes": 2242163
+}

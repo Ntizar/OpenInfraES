@@ -1,0 +1,16 @@
+{
+ "fecha": "2026-12-16T22:21:02Z",
+ "capa": "instalaciones-emision",
+ "fichero": "datos/instalaciones-emision.geojson",
+ "titulo": "Instalaciones con comercio de derechos de emisión",
+ "fuente": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/web/",
+ "licencia": "Reutilización Ley 37/2007 · MITECO",
+ "features": 1438,
+ "metodo": "WFS GetFeature cambioclimatico:mc_inst_com_der_emision (outputFormat=json)",
+ "servicio": "https://gis.miteco.gob.es/geoserver/cambioclimatico/wfs",
+ "typename": "cambioclimatico:mc_inst_com_der_emision",
+ "nota": "1438 features; sin simplificar",
+ "aviso": "geometría del WFS oficial (sin simplificar topológica)",
+ "bytes": 1740459
+}

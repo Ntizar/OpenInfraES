@@ -1,0 +1,16 @@
+{
+ "fecha": "2026-12-16T22:21:02Z",
+ "capa": "aeropuertos-evaluacion",
+ "fichero": "datos/aeropuertos-evaluacion.geojson",
+ "titulo": "Aeropuertos (unidad de evaluación de ruido)",
+ "fuente": "MITECO",
+ "url": "https://www.certac.miteco.gob.es",
+ "licencia": "Reutilización Ley 37/2007 · MITECO",
+ "features": 13,
+ "metodo": "WFS GetFeature evaluacionambiental:ume_aeropuerto (outputFormat=json)",
+ "servicio": "https://gis.miteco.gob.es/geoserver/evaluacionambiental/wfs",
+ "typename": "evaluacionambiental:ume_aeropuerto",
+ "nota": "13 features; sin simplificar",
+ "aviso": "geometría del WFS oficial (sin simplificar topológica)",
+ "bytes": 192380
+}
