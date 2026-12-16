@@ -1788,6 +1788,24 @@ def _rel(c: dict) -> str:
 
 # La palabra de la calle no es la del catálogo: «gasolinera» no aparece en ninguna etiqueta
 # (son «carburantes»), y el modelo concluía que la capa no existía. Se traduce antes de rendirse.
+# Paraguas de grupos: «energia» no es un grupo del visor, es paraguas de cuatro. Sin
+# expansión, es.capa.lista devuelve 0 y el modelo concluye que la capa no existe (mismo
+# criterio que el fallback de filtro que viene más abajo).
+_GRUPOS_SINONIMOS = {
+    "energia": ("red electrica", "generacion", "gas", "almacenamiento"),
+    "electricidad": ("red electrica", "generacion"),
+    "electrica": ("red electrica",),
+    "eolica": ("generacion",),
+    "solar": ("generacion",),
+    "nuclear": ("generacion",),
+    "movilidad": ("transporte",),
+    "transportes": ("transporte",),
+    "trafico": ("dgt · trafico",),
+    "dgt": ("dgt · trafico",),
+    "poblacion": ("demografia",),
+    "inundacion": ("riesgo", "riesgo de inundacion", "costas"),
+}
+
 _SINONIMOS = {
     "gasolinera": ("carburante", "surtidor"), "gasolineras": ("carburante", "surtidor"),
     "gasolina": ("carburante",), "diesel": ("carburante", "gasoleo"),
@@ -1808,6 +1826,16 @@ def t_capa_lista(args: dict) -> dict:
     filtro = _norm(args.get("filtro") or "")
     grupo = _norm(args.get("grupo") or "")
     candidatas = [c for c in capas if not grupo or grupo in (_norm(c.get("grupo")), _norm(c.get("subgrupo") or ""))]
+    if grupo and not candidatas:
+        # «energia» es paraguas, no grupo: se expande a los grupos reales del visor antes
+        # de decir que la capa no existe.
+        for clave, ampliados in _GRUPOS_SINONIMOS.items():
+            if clave in grupo or grupo in clave:
+                candidatas = [c for c in capas
+                              if _norm(c.get("grupo")) in ampliados
+                              or _norm(c.get("subgrupo") or "") in ampliados]
+                if candidatas:
+                    break
     devueltas = []
     textos = {c["id"]: _norm(" ".join(str(c.get(k) or "") for k in
                                       ("id", "etiqueta", "titulo", "grupo", "subgrupo", "organismo")))
@@ -1858,9 +1886,17 @@ def t_capa_lista(args: dict) -> dict:
     for c in capas:
         g = c.get("grupo") or "sin grupo"
         grupos[g] = grupos.get(g, 0) + 1
+    if grupo and not devueltas:
+        # Grupo sin coincidencia y sin paraguas: que el modelo vea los que hay.
+        datos_sugerencia = ("grupo «%s» sin coincidencia; grupos disponibles: %s"
+                            % (args.get("grupo"), ", ".join(sorted(grupos))))
+    else:
+        datos_sugerencia = None
     datos = {"totalCapas": len(capas), "coincidencias": len(devueltas),
              "devueltas": len(filas), "grupos": grupos, "capas": filas,
              "nota": "campos = los del primer objeto leído; el tipo es el del JSON, no el del dato"}
+    if datos_sugerencia:
+        datos["sugerencia"] = datos_sugerencia
     lineas = []
     for f in filas:
         campos = ", ".join(sorted((f.get("campos") or {}))[:14])
@@ -1875,6 +1911,8 @@ def t_capa_lista(args: dict) -> dict:
     texto = (f"{len(capas)} capas en el visor ({len(grupos)} grupos). "
              + (f"Con «{args.get('filtro')}»: {len(devueltas)}. " if args.get("filtro") else "")
              + f"Se listan {len(filas)}:\n" + "\n".join(lineas))
+    if datos_sugerencia:
+        texto += "\n" + datos_sugerencia
     fuentes = [f["id"] for f in filas[:4]]
     if grupo == "madrid" or "madrid" in filtro:
         datos["atlas"] = {"catalogo":"es.madrid.indicadores","ficha":"es.madrid.ficha",
