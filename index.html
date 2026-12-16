@@ -2120,6 +2120,18 @@ const CAPAS = [
     escala:{ campo:"explotaciones_ganaderas", min:0, max:300, unidad:"explotaciones" }, colorPorEscala:true,
     popupTitulo:"municipio", campos:["explotaciones_ganaderas","cod_ine","provincia","ccaa"], etiquetas:{explotaciones_ganaderas:"Explotaciones ganaderas (explotaciones)"},
     nota:"Indicador del perfil municipal de 2023; punto representativo del municipio, no ubicación del servicio. Gris: sin dato." },
+  // Deuda viva de los ayuntamientos a 31/12 (Ministerio de Hacienda, secretaría de financiación
+  // autonómica y local). Más de la mitad de los municipios (5.241 de 8.128) a 31/12/2025 no
+  // tenían deuda viva: el punto sale en 0 €/hab, que es un dato, no un hueco.
+  { id:"deuda-municipal", grupo:"Demografía", subgrupo:"Perfil municipal · Economía", label:"Deuda viva municipal (Hacienda 2025)", tipo:"punto", on:false,
+    fichero:"datos/deuda_municipal.geojson", color:"#b45309", radio:3, opacidad:.85, zoomMin:5, zoomMax:18,
+    escala:{ campo:"deuda_hab", min:0, max:1200, unidad:"€/hab" }, colorPorEscala:true,
+    popupTitulo:"municipio",
+    campos:["deuda_viva","deuda_hab","pct_var_deuda","provincia","anyo_deuda"],
+    etiquetas:{deuda_viva:"Deuda viva a 31/12 (€)", deuda_hab:"Deuda por habitante (€/hab)",
+               pct_var_deuda:"Variación frente al año anterior (%)", provincia:"Provincia",
+               anyo_deuda:"Año"},
+    nota:"Deuda viva del ayuntamiento a 31 de diciembre de 2025 (Ministerio de Hacienda). Punto en el centro del municipio: la posición solo sirve para dibujar. 0 €/hab = ayuntamiento sin deuda viva." },
   { id:"perfil-cobertura-100mbps", grupo:"Demografía", subgrupo:"Perfil municipal · Servicios", label:"Cobertura de banda ancha 100 Mbps (MITECO 2023)", tipo:"punto", on:false,
     fichero:"datos/perfil_municipal.geojson", color:"#64748b", radio:3, opacidad:.85, zoomMin:5, zoomMax:18,
     escala:{ campo:"cobertura_100mbps", min:0, max:100, unidad:"%" }, colorPorEscala:true,

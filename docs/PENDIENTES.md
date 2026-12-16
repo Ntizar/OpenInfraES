@@ -7,6 +7,22 @@ Estado a 2026-12-01: **107 capas con datos** + 3 en imagen, 19 grupos, 139 entra
 
 ## Prioridad 0 — lo que se hizo en las noches de datos (1-dic y 16-dic)
 
+### 0.3 ✅ HECHO (16-dic) — Deuda viva de los ayuntamientos por municipio (Hacienda, 31/12)
+- **Qué es**: capa `deuda-municipal` (grupo Demografía · subgrupo Perfil municipal · Economía),
+  8.128 puntos con `deuda_viva` (€), `deuda_hab` (€/hab), `pct_var_deuda` (% frente al ejercicio
+  anterior) y `anyo_deuda`.
+- **Fuente**: libros «deuda-viva-ayuntamientos-<año>12.xlsx» de la Secretaría General de
+  Financiación Autonómica y Local (0,7 MB por ejercicio, miles de €, código provincia+municipio =
+  código INE). Se leen el ejercicio y el anterior para la variación. Documentado en docs/hacienda.md.
+- **Cómo se genera**: `scripts/deuda_municipal.py`, añadido al cron semanal tras dgt_municipal.py.
+  Enriquece `municipios.geojson` con 3 campos (deuda_viva, deuda_hab, anyo_deuda).
+- **Cuadre**: 16.215 M€ en los 8.132 ayuntamientos del libro (16.218 en el total oficial) ·
+  2.887 con deuda > 0 · 5.241 a cero (dato, no hueco).
+- **Chat**: indicadores de deuda (total, por habitante y variación) y enciende `deuda-municipal`.
+  De paso, `_municipio_del_perfil()` prueba frases de hasta 5 palabras: «Villanueva de la Torre»
+  se quedaba en «La Torre».
+- **Validado**: fuentes_visor, catalogo (335 capas), preguntas (38 en 9 grupos), validar VERDE.
+
 ### 0.2 ✅ HECHO (16-dic) — Parque de vehículos y conductores por municipio (DGT, libro anual)
 - **Qué es**: capa `dgt-parque-vehicular` con 8.126 puntos (uno por municipio) y 17 campos:
   `conductores`, `parque_total`, `turismos`, `motocicletas`, `furgonetas`, `camiones`,

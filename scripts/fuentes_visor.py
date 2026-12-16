@@ -731,6 +731,21 @@ def main():
         }
 
 
+    # --- Hacienda: deuda viva de los ayuntamientos a 31/12 (libro anual, no DATEX) ---
+    r = leer("deuda_municipal_recibo.json", {})
+    if r:
+        fuentes["deuda-municipal"] = {
+            "capa": "deuda-municipal",
+            "titulo": r.get("titulo") or "Deuda viva de los ayuntamientos (Hacienda)",
+            "fuente": "MINHAP", "editor": r.get("editor") or "Ministerio de Hacienda",
+            "licencia": r.get("licencia") or "reutilización con atribución",
+            "actualizado": r.get("actualizado") or None,
+            "descargado": r.get("descargado") or HOY,
+            "features": r.get("features"),
+            "url": r.get("url") or "https://www.hacienda.gob.es",
+            "metodo": r.get("metodo") or "libro Excel de deuda viva de los ayuntamientos por código INE",
+        }
+
     # --- GTFS-Realtime: vehiculos en vivo ---
     r = leer("gtfsrt_recibo.json", {})
     if r and r.get("feeds"):

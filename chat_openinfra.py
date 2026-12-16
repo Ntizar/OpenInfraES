@@ -2751,6 +2751,14 @@ _INDICADORES = [
     # «vehículos» pelado, al final: si la pregunta nombra un tipo, manda el tipo.
     (r"\bparque (?:de )?vehiculos|parque automovilistico|\bvehiculos?\b(?! de| electric)", "parque_total",
      "{v} vehículos en el parque municipal"),
+    # --- deuda viva de los ayuntamientos (Hacienda, foto a 31/12) ---
+    (r"\bdeuda(?: viva)?\b[^.]{0,25}(?:por habitante|per capita|habitantes?)", "deuda_hab",
+     "{v} € de deuda viva por habitante"),
+    (r"(?:variacion|evolucion|como ha (?:ido|cambiado))[^.]{0,20}deuda|deuda[^.]{0,25}"
+     r"(?:sube|baja|crece|crecio|cae|cayo|variacion)", "pct_var_deuda",
+     "{v} % de variación de la deuda viva frente al año anterior"),
+    (r"\bdeuda|adeud|endeudamiento|\bcuanto debe|\bdebe (?:el ayuntamiento|el municipio)", "deuda_viva",
+     "{v} de deuda viva municipal a 31/12"),
     # --- tejido productivo y vivienda turística (perfil municipal del INE) ---
     (r"\bvivienda(?:s)? (?:con fines )?turistic", "viv_turisticas",
      "{v} viviendas con fines turísticos"),
@@ -2773,6 +2781,8 @@ CAMPOS_DGT = {"conductores", "conductores_1000_hab", "parque_total", "turismos",
               "furgonetas", "camiones", "ciclomotores", "vehiculos_1000_hab", "turismos_1000_hab",
               "antiguedad_turismos", "antiguedad_parque", "pct_diesel", "pct_gasolina",
               "pct_electrificado", "pct_eco_cero"}
+# indicadores del libro de deuda viva de los ayuntamientos (Hacienda)
+CAMPOS_HACIENDA = {"deuda_viva", "deuda_hab", "pct_var_deuda"}
 
 
 def _miles(n):
@@ -2804,7 +2814,8 @@ def _perfil_municipal():
     # capas propias que aquí se funden en el mismo diccionario, o las preguntas de indicador no
     # las alcanzan y el chat contesta «no tengo» con el dato cargado (que es el peor resultado).
     for fichero in ("tejido_productivo.geojson", "vivienda_turistica.geojson",
-                    "paro_registrado.geojson", "dgt_municipal.geojson"):
+                    "paro_registrado.geojson", "dgt_municipal.geojson",
+                    "deuda_municipal.geojson"):
         try:
             capa = json.load(open(os.path.join(DATOS, fichero), encoding="utf-8"))
         except Exception:
@@ -2937,6 +2948,19 @@ def accion_ruido(texto):
                          {"tipo": "capa", "id": "ruido-lden", "visible": True}]}
 
 
+def _euros(n):
+    """Cifra en euros legible: 1.560.729.607 no se lee, 1.560,7 M€ sí."""
+    try:
+        n = float(n)
+    except (TypeError, ValueError):
+        return str(n)
+    if n >= 1_000_000_000:
+        return "{:,.0f}".format(n / 1e6).replace(",", ".") + " M€"
+    if n >= 1_000_000:
+        return ("%.1f" % (n / 1e6)).replace(".", ",") + " M€"
+    return _miles(round(n)) + " €"
+
+
 def _pct(v):
     """Porcentaje con un decimal y coma: 54,4 %. Los `_miles` dejaban «38,90 %»."""
     try:
@@ -2964,7 +2988,8 @@ def _municipio_del_perfil(t, perfil, original=None):
             if w[:1].isupper():
                 mayus.add(_norm(w))
     primero = None
-    for n in (3, 2, 1):
+    # hasta 5 palabras: «Villanueva de la Torre» son cuatro y con (3, 2, 1) se quedaba en «La Torre»
+    for n in (5, 4, 3, 2, 1):
         for i in range(max(0, len(palabras) - n + 1)):
             frase = " ".join(palabras[i:i + n])
             if len(frase) >= 4 and frase in perfil:
@@ -3050,7 +3075,12 @@ def accion_indicador(texto):
         return {"verbo": "responder",
                 "texto": f"{p.get('municipio')}: no hay dato publicado para ese municipio.",
                 "acciones": []}
-    valor = _pct(v) if campo.startswith("pct_") else (v if isinstance(v, str) else _miles(v))
+    if campo == "deuda_viva":
+        valor = _euros(v)
+    elif campo.startswith("pct_"):
+        valor = _pct(v)
+    else:
+        valor = v if isinstance(v, str) else _miles(v)
     texto = f"{p.get('municipio')} ({p.get('provincia')}): " + plantilla.format(v=valor) + "."
     acciones = []
     if p.get("_lonlat"):
@@ -3058,7 +3088,8 @@ def accion_indicador(texto):
         acciones.append({"tipo": "volar", "lat": lat, "lon": lon, "zoom": 11,
                          "nombre": p.get("municipio")})
     # cada indicador enseña la capa de la que sale: el parque de vehículos es de la DGT, no del MITECO
-    capa_ind = ("dgt-parque-vehicular" if campo in CAMPOS_DGT else "perfil-municipal")
+    capa_ind = ("dgt-parque-vehicular" if campo in CAMPOS_DGT else
+                "deuda-municipal" if campo in CAMPOS_HACIENDA else "perfil-municipal")
     acciones.append({"tipo": "capa", "id": capa_ind, "visible": True})
     return {"verbo": "responder", "texto": texto, "acciones": acciones}
 

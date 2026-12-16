@@ -66,6 +66,7 @@ LICENCIA = {
     "Enagás": ("si", "Reutilización Ley 37/2007", "https://www.enagas.es"),
     "MITMA": ("si", "Ley 37/2007 · NAP", "https://nap.transportes.gob.es"),
     "DGT": ("si", "Reutilización Ley 37/2007", "https://www.dgt.es"),
+    "MINHAP": ("si", "Reutilización Ley 37/2007", "https://www.hacienda.gob.es/es-ES/Paginas/AvisoLegal.aspx"),
     "AEMET": ("si", "Reutilización Ley 37/2007", "https://www.aemet.es/es/aviso_legal"),
     "EMSC-CSEM": ("si", "CC BY 4.0", "https://www.emsc-csem.org"),
     # NASA: política de datos abiertos de EOSDIS. FIRMS publica los CSV por región sin clave y

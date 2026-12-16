@@ -1,7 +1,7 @@
 {
  "generado": "2026-12-16",
  "regla": "Solo entran las frases que el visor resuelve sin modelo, comprobadas una a una con chat_openinfra.intencion_local(). Si una deja de resolverse, datos/preguntas.json no se regenera: un ejemplo que no funciona es peor que no tener ejemplo.",
- "verificadas": 35,
+ "verificadas": 38,
  "grupos": [
   {
    "titulo": "Moverse y mirar",
@@ -178,6 +178,26 @@
     },
     {
      "q": "cuánto diésel hay en el parque de Zamora",
+     "verbo": "responder",
+     "ubicacion": false
+    }
+   ]
+  },
+  {
+   "titulo": "Deuda de los ayuntamientos (Hacienda, anual)",
+   "preguntas": [
+    {
+     "q": "cuánto debe Madrid",
+     "verbo": "responder",
+     "ubicacion": false
+    },
+    {
+     "q": "deuda por habitante en Cuenca",
+     "verbo": "responder",
+     "ubicacion": false
+    },
+    {
+     "q": "cómo ha evolucionado la deuda de Madrid",
      "verbo": "responder",
      "ubicacion": false
     }

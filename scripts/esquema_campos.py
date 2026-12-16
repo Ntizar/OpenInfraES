@@ -390,6 +390,12 @@ SEMANTICA: dict[str, tuple] = {
     "pct_eco_cero": ("Parque con distintivo ECO o CERO", "%",
                      "distintivos ambientales de la DGT, sobre el parque total"),
     "anyo_parque": ("Año del dato de parque de vehículos", "año", None),
+    # --- deuda viva de los ayuntamientos (Ministerio de Hacienda, foto a 31/12) ---
+    "deuda_viva": ("Deuda viva del ayuntamiento a 31/12", "€",
+                   "ministerio de Hacienda · no incluye la deuda de la diputación ni de mancomunidades"),
+    "deuda_hab": ("Deuda viva por habitante", "€/hab", "sobre población del padrón"),
+    "pct_var_deuda": ("Variación anual de la deuda viva", "%", None),
+    "anyo_deuda": ("Año del dato de deuda viva", "año", None),
     # --- identificadores y marcas internas (no se ofrecen a un agente como dato) ---
     "id": ("Identificador interno", None, "interno"),
     "slug": ("Identificador de URL", None, "interno"),

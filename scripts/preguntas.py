@@ -64,6 +64,11 @@ CUESTIONARIO = [
         ("antigüedad media del parque de coches de Toledo", "responder", "antigüedad", False),
         ("cuánto diésel hay en el parque de Zamora", "responder", "diésel", False),
     ]),
+    ("Deuda de los ayuntamientos (Hacienda, anual)", [
+        ("cuánto debe Madrid", "responder", "deuda", False),
+        ("deuda por habitante en Cuenca", "responder", "€", False),
+        ("cómo ha evolucionado la deuda de Madrid", "responder", "%", False),
+    ]),
     ("Cruzar dos capas", [
         ("mezcla renta con hidráulica", "mezclar", None, False),
         ("dónde está la eólica más potente de España", "responder", None, False),
