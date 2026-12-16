@@ -1,61 +1,11 @@
 {
  "paso": 0.05,
- "generado": "2026-12-16T13:42:34Z",
+ "generado": "2026-12-16T14:42:34Z",
  "capas": {
-  "interelec": {
-   "total": 5,
-   "celdas": 5,
-   "bytes": 128
-  },
-  "residuos": {
-   "total": 14,
-   "celdas": 11,
-   "bytes": 211
-  },
-  "nuclear": {
-   "total": 7,
-   "celdas": 5,
-   "bytes": 123
-  },
-  "petrolifero": {
-   "total": 133,
-   "celdas": 99,
-   "bytes": 1539
-  },
-  "regas": {
-   "total": 7,
-   "celdas": 7,
-   "bytes": 152
-  },
-  "gasalm": {
-   "total": 5,
-   "celdas": 5,
-   "bytes": 125
-  },
-  "refinerias": {
-   "total": 10,
-   "celdas": 10,
-   "bytes": 202
-  },
-  "embalses": {
-   "total": 402,
-   "celdas": 390,
-   "bytes": 5857
-  },
-  "desaladoras": {
-   "total": 28,
-   "celdas": 25,
-   "bytes": 419
-  },
-  "h2": {
-   "total": 7,
-   "celdas": 7,
-   "bytes": 148
-  },
   "gtfsrt": {
-   "total": 509,
-   "celdas": 217,
-   "bytes": 3265
+   "total": 489,
+   "celdas": 215,
+   "bytes": 3232
   },
   "calidad-aire-vivo": {
    "total": 545,
@@ -63,9 +13,9 @@
    "bytes": 6338
   },
   "incendios-activos": {
-   "total": 71,
-   "celdas": 71,
-   "bytes": 1120
+   "total": 73,
+   "celdas": 73,
+   "bytes": 1147
   },
   "sismos": {
    "total": 69,
