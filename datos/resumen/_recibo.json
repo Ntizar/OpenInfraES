@@ -1,16 +1,26 @@
 {
  "paso": 0.05,
- "generado": "2026-12-16T11:42:37Z",
+ "generado": "2026-12-16T12:42:35Z",
  "capas": {
+  "vivienda-turistica": {
+   "total": 8111,
+   "celdas": 7034,
+   "bytes": 104674
+  },
+  "tejido-productivo": {
+   "total": 4143,
+   "celdas": 3766,
+   "bytes": 56026
+  },
   "gtfsrt": {
-   "total": 401,
-   "celdas": 206,
-   "bytes": 3089
+   "total": 491,
+   "celdas": 216,
+   "bytes": 3241
   },
   "calidad-aire-vivo": {
-   "total": 543,
-   "celdas": 420,
-   "bytes": 6322
+   "total": 545,
+   "celdas": 421,
+   "bytes": 6338
   },
   "incendios-activos": {
    "total": 71,
