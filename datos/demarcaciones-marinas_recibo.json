@@ -1,0 +1,15 @@
+{
+ "fecha": "2026-12-17T07:10:43Z",
+ "capa": "demarcaciones-marinas",
+ "fichero": "datos/demarcaciones-marinas.geojson",
+ "titulo": "Demarcaciones marinas",
+ "fuente": "MITECO · Costas",
+ "url": "https://www.miteco.gob.es/es/costas/",
+ "licencia": "Reutilización Ley 37/2007 · MITECO",
+ "features": 5,
+ "metodo": "WFS GetFeature costas:demarcaciones_marinas paginado (COUNT=200) + coords 5 dec",
+ "servicio": "https://gis.miteco.gob.es/geoserver/costas/wfs",
+ "typename": "costas:demarcaciones_marinas",
+ "nota": "5 features",
+ "bytes": 9438549
+}

@@ -1,0 +1,15 @@
+{
+ "fecha": "2026-12-17T07:18:36Z",
+ "capa": "censo-vertidos",
+ "fichero": "datos/censo-vertidos.geojson",
+ "titulo": "Censo Nacional de Vertidos",
+ "fuente": "MITECO · CHs",
+ "url": "https://gis.miteco.gob.es/geoserver/web/",
+ "licencia": "Reutilización Ley 37/2007 · MITECO",
+ "features": 35185,
+ "metodo": "WFS GetFeature agua:CNV paginado (COUNT=2000) + coords 5 dec",
+ "servicio": "https://gis.miteco.gob.es/geoserver/agua/wfs",
+ "typename": "agua:CNV",
+ "nota": "35185 features",
+ "bytes": 29576723
+}

@@ -20,15 +20,15 @@ HOY = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"
 SOLO = next((a for a in sys.argv[1:] if not a.startswith("--")), None)
 
 CAPAS = [
-    ("ruido-aglomeraciones-lden", "https://gis.miteco.gob.es/geoserver/evaluacionambiental/wfs",
-     "evaluacionambiental:mer_aglomeracion_lden", "Zonas de ruido Lden · aglomeraciones",
-     "MITECO", "https://www.certac.miteco.gob.es", 500),
+    # ruido-aglomeraciones-lden NO va: ya existe como WMS (id ruido-lden, mismo typename
+    # evaluacionambiental:mer_aglomeracion_lden) y su WFS son 346 MB (13950 polígonos).
+    # idem ruido-ln. Solo se baja por WFS lo que no está ya como capa.
     ("ruido-aeropuertos-lden", "https://gis.miteco.gob.es/geoserver/evaluacionambiental/wfs",
      "evaluacionambiental:mer_aeropuerto_lden", "Zonas de ruido Lden · aeropuertos",
      "MITECO", "https://www.certac.miteco.gob.es", 200),
     ("evalacion-co-zonas", "https://gis.miteco.gob.es/geoserver/evaluacionambiental/wfs",
      "evaluacionambiental:vgs_ca_vevaluacion_zonas_situacion_CO", "Evaluación de calidad del aire · CO (zonas)",
-     "MITECO", "https://www.calidad-aire.miteco.gob.es", 500),
+     "MITECO", "https://www.calidad-aire.miteco.gob.es", 20),
     ("sondeos-catalogo", "https://gis.miteco.gob.es/geoserver/agua/wfs",
      "agua:sondeos", "Catálogo de sondeos (aguas subterráneas)",
      "MITECO · CHs", "https://gis.miteco.gob.es/geoserver/web/", 1000),
@@ -61,7 +61,7 @@ def simplifica_geom(g, dec=5):
 
 def pagina(serv, tn, count, start, tope=120):
     url = (f"{serv}?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAME={tn}"
-           f"&OUTPUTFORMAT=application/json&COUNT={count}&STARTINDEX={start}")
+           f"&OUTPUTFORMAT=application/json&SORTBY=objectid&COUNT={count}&STARTINDEX={start}")
     tmp = tempfile.mktemp(suffix=".json", dir="/tmp")
     r = subprocess.run(["curl", "-s", "-L", "--max-time", str(tope), "-A", UA, "-o", tmp,
                         "-w", "%{http_code}", url], capture_output=True, text=True, timeout=tope + 20)

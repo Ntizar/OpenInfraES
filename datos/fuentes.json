@@ -1723,7 +1723,8 @@
    "metodo": "WFS GetFeature evaluacionambiental:ume_aeropuerto (outputFormat=json)",
    "origen": "api",
    "origen_txt": "API",
-   "origen_detalle": "Servicio web del organismo"
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 192380
   },
   "aglomeraciones-ruido": {
    "capa": "aglomeraciones-ruido",
@@ -1739,7 +1740,8 @@
    "metodo": "WFS GetFeature evaluacionambiental:ume_aglomeracion (outputFormat=json)",
    "origen": "api",
    "origen_txt": "API",
-   "origen_detalle": "Servicio web del organismo"
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 2242163
   },
   "alojamiento-ign": {
    "capa": "alojamiento-ign",
@@ -1806,7 +1808,8 @@
    "metodo": "WFS GetFeature Puertos:TN.WaterTransportNetwork.FairwayArea (outputFormat=json)",
    "origen": "api",
    "origen_txt": "API",
-   "origen_detalle": "Servicio web del organismo"
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 11173595
   },
   "caminos-santiago": {
    "capa": "caminos-santiago",
@@ -1841,6 +1844,40 @@
    "origen_txt": "Sin declarar",
    "origen_detalle": "Sin declarar",
    "bytes": 151059
+  },
+  "catastro-minero": {
+   "capa": "catastro-minero",
+   "titulo": "Catastro minero · derechos sección A",
+   "fuente": "MITECO · IGME",
+   "editor": "MITECO · IGME",
+   "licencia": "Reutilización Ley 37/2007 · MITECO",
+   "actualizado": null,
+   "descargado": null,
+   "features": 6866,
+   "fecha_dato": null,
+   "url": "https://geoportal.minetur.gob.es/",
+   "metodo": "WFS ms:seccionA (GML 3.1.1) -> GeoJSON",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 1169065
+  },
+  "censo-vertidos": {
+   "capa": "censo-vertidos",
+   "titulo": "Censo Nacional de Vertidos",
+   "fuente": "MITECO · CHs",
+   "editor": "MITECO · CHs",
+   "licencia": "Reutilización Ley 37/2007 · MITECO",
+   "actualizado": null,
+   "descargado": null,
+   "features": 35185,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/web/",
+   "metodo": "WFS GetFeature agua:CNV paginado (COUNT=2000) + coords 5 dec",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 29576723
   },
   "ciclismo-madrid": {
    "capa": "ciclismo-madrid",
@@ -2147,6 +2184,23 @@
    "origen_txt": "Elaborado",
    "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes"
   },
+  "demarcaciones-marinas": {
+   "capa": "demarcaciones-marinas",
+   "titulo": "Demarcaciones marinas",
+   "fuente": "MITECO · Costas",
+   "editor": "MITECO · Costas",
+   "licencia": "Reutilización Ley 37/2007 · MITECO",
+   "actualizado": null,
+   "descargado": null,
+   "features": 5,
+   "fecha_dato": null,
+   "url": "https://www.miteco.gob.es/es/costas/",
+   "metodo": "WFS GetFeature costas:demarcaciones_marinas paginado (COUNT=200) + coords 5 dec",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 9438549
+  },
   "depositos-ign": {
    "capa": "depositos-ign",
    "titulo": "Depósitos de agua (IGN)",
@@ -2178,7 +2232,8 @@
    "metodo": "WFS GetFeature evaluacionambiental:ca_red_estaciones (outputFormat=json)",
    "origen": "api",
    "origen_txt": "API",
-   "origen_detalle": "Servicio web del organismo"
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 278854
   },
   "fallas-qafi": {
    "capa": "fallas-qafi",
@@ -2330,7 +2385,8 @@
    "metodo": "WFS GetFeature cambioclimatico:mc_inst_com_der_emision (outputFormat=json)",
    "origen": "api",
    "origen_txt": "API",
-   "origen_detalle": "Servicio web del organismo"
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 1740459
   },
   "madrid-afiliacion": {
    "capa": "madrid-afiliacion",
@@ -5102,6 +5158,23 @@
    "origen_detalle": "Sin declarar",
    "bytes": 390081
   },
+  "poem-ambito": {
+   "capa": "poem-ambito",
+   "titulo": "Ámbito espacial del POEM",
+   "fuente": "MITECO · Costas",
+   "editor": "MITECO · Costas",
+   "licencia": "Reutilización Ley 37/2007 · MITECO",
+   "actualizado": null,
+   "descargado": null,
+   "features": 5,
+   "fecha_dato": null,
+   "url": "https://www.miteco.gob.es/es/costas/",
+   "metodo": "WFS GetFeature costas:poem_ambito paginado (COUNT=200) + coords 5 dec",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 8826023
+  },
   "precio-suelo": {
    "capa": "precio-suelo",
    "titulo": "Precio medio del suelo (€/m², provincia)",
@@ -5187,6 +5260,23 @@
    "origen_detalle": "Capa 3 de 05_servicios_industria",
    "bytes": 107038
   },
+  "ruido-aeropuertos-lden": {
+   "capa": "ruido-aeropuertos-lden",
+   "titulo": "Zonas de ruido Lden · aeropuertos",
+   "fuente": "MITECO",
+   "editor": "MITECO",
+   "licencia": "Reutilización Ley 37/2007 · MITECO",
+   "actualizado": null,
+   "descargado": null,
+   "features": 89,
+   "fecha_dato": null,
+   "url": "https://www.certac.miteco.gob.es",
+   "metodo": "WFS GetFeature evaluacionambiental:mer_aeropuerto_lden paginado (COUNT=200) + coords 5 dec",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 1447298
+  },
   "sanidad-ign": {
    "capa": "sanidad-ign",
    "titulo": "Sanidad · hospitales y centros sanitarios (IGN)",
@@ -5220,6 +5310,23 @@
    "origen_txt": "API REST del IGN",
    "origen_detalle": "Capa 4 de 07_orografia_paisaje",
    "bytes": 2248081
+  },
+  "sondeos-catalogo": {
+   "capa": "sondeos-catalogo",
+   "titulo": "Catálogo de sondeos (aguas subterráneas)",
+   "fuente": "MITECO · CHs",
+   "editor": "MITECO · CHs",
+   "licencia": "Reutilización Ley 37/2007 · MITECO",
+   "actualizado": null,
+   "descargado": null,
+   "features": 8054,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/web/",
+   "metodo": "WFS GetFeature agua:sondeos paginado (COUNT=1000) + coords 5 dec",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 3390044
   },
   "subastas-judiciales": {
    "capa": "subastas-judiciales",
@@ -5439,7 +5546,8 @@
    "metodo": "WFS GetFeature Puertos:TN.WaterTransportNetwork.PortArea (outputFormat=json)",
    "origen": "api",
    "origen_txt": "API",
-   "origen_detalle": "Servicio web del organismo"
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 8650976
   },
   "phes-protegidos": {
    "capa": "phes-protegidos",
@@ -6106,5 +6214,5 @@
    "kb": 6
   }
  },
- "total_capas": 355
+ "total_capas": 361
 }

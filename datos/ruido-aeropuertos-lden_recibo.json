@@ -1,0 +1,15 @@
+{
+ "fecha": "2026-12-17T07:10:43Z",
+ "capa": "ruido-aeropuertos-lden",
+ "fichero": "datos/ruido-aeropuertos-lden.geojson",
+ "titulo": "Zonas de ruido Lden · aeropuertos",
+ "fuente": "MITECO",
+ "url": "https://www.certac.miteco.gob.es",
+ "licencia": "Reutilización Ley 37/2007 · MITECO",
+ "features": 89,
+ "metodo": "WFS GetFeature evaluacionambiental:mer_aeropuerto_lden paginado (COUNT=200) + coords 5 dec",
+ "servicio": "https://gis.miteco.gob.es/geoserver/evaluacionambiental/wfs",
+ "typename": "evaluacionambiental:mer_aeropuerto_lden",
+ "nota": "89 features",
+ "bytes": 1447298
+}

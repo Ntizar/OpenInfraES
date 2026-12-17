@@ -1,0 +1,15 @@
+{
+ "fecha": "2026-12-17T07:18:31Z",
+ "capa": "sondeos-catalogo",
+ "fichero": "datos/sondeos-catalogo.geojson",
+ "titulo": "Catálogo de sondeos (aguas subterráneas)",
+ "fuente": "MITECO · CHs",
+ "url": "https://gis.miteco.gob.es/geoserver/web/",
+ "licencia": "Reutilización Ley 37/2007 · MITECO",
+ "features": 8054,
+ "metodo": "WFS GetFeature agua:sondeos paginado (COUNT=1000) + coords 5 dec",
+ "servicio": "https://gis.miteco.gob.es/geoserver/agua/wfs",
+ "typename": "agua:sondeos",
+ "nota": "8054 features",
+ "bytes": 3390044
+}

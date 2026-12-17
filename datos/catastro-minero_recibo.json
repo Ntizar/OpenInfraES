@@ -1,0 +1,15 @@
+{
+ "fecha": "2026-12-17T07:13:45Z",
+ "capa": "catastro-minero",
+ "fichero": "datos/catastro-minero.geojson",
+ "titulo": "Catastro minero · derechos sección A",
+ "fuente": "MITECO · IGME",
+ "url": "https://geoportal.minetur.gob.es/",
+ "licencia": "Reutilización Ley 37/2007 · MITECO",
+ "features": 6866,
+ "metodo": "WFS ms:seccionA (GML 3.1.1) -> GeoJSON",
+ "servicio": "https://geoportal.minetur.gob.es/cgi-bin/mapservcm",
+ "typename": "ms:seccionA",
+ "nota": "derechos mineros sección A (IGME)",
+ "bytes": 1169065
+}
