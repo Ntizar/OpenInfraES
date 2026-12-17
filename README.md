@@ -8,7 +8,7 @@
 
 **Visor:** <https://openinfraes-ntizar-ntizar.apps.nan.builders> · **Copia estática:** <https://ntizar.github.io/OpenInfraES/>
 
-**328 capas en 25 grupos temáticos** · 1.090.462 objetos · 1.647 campos distintos · 36 organismos · sin clave de API
+**328 capas en 25 grupos temáticos** · 908.154 objetos · 1.647 campos distintos · 36 organismos · sin clave de API
 
 OpenInfraES permite explorar infraestructuras de España, cruzar capas y consultar los datos desde un asistente. El visor muestra los objetos sobre el mapa. El servidor MCP permite contarlos, filtrarlos y recuperar su procedencia.
 
@@ -235,30 +235,32 @@ Consulta las [colecciones del MITECO y su estado de incorporación](docs/DATOS-C
 <!-- INDICE:INICIO (lo reescribe scripts/indice_datos.py) -->
 | Grupo | Capas | Objetos |
 |---|---:|---:|
-| **Agua** | 90 | 119.578 |
+| **Agua** | 94 | 126.075 |
 | **Costas** | 40 | 13.541 |
-| **Transporte** | 37 | 275.913 |
-| **Demografía** | 27 | 54.361 |
+| **Transporte** | 39 | 275.985 |
+| **Demografía** | 28 | 62.489 |
 | **Medio ambiente** | 23 | 24.514 |
-| **Generación** | 9 | 9.952 |
+| **Servicios** | 11 | 179.871 |
+| **Generación** | 10 | 10.004 |
+| **Ciudad** | 9 | 56.808 |
+| **Gas** | 8 | 851 |
 | **Madrid** | 8 | 4.302 |
-| **Ciudad** | 8 | 56.752 |
-| **Servicios** | 7 | 51.618 |
+| **Vivienda** | 7 | 8.515 |
+| **DGT · Tráfico** | 7 | 23.811 |
 | **Almacenamiento** | 6 | 4.721 |
-| **Gas** | 6 | 843 |
-| **DGT · Tráfico** | 6 | 15.685 |
-| **Economía** | 5 | 11.011 |
-| **Tiempo real** | 5 | 12.826 |
-| **Riesgo** | 5 | 10.253 |
-| **Clima** | 5 | 3.429 |
+| **Clima** | 6 | 3.429 |
+| **Economía** | 6 | 19.138 |
+| **Tiempo real** | 5 | 12.981 |
+| **Riesgo** | 5 | 10.237 |
 | **Red eléctrica** | 4 | 5.593 |
-| **Vivienda** | 3 | 8.309 |
+| **Cantabria** | 2 | 104 |
 | **Sanidad** | 2 | 3.951 |
 | **Equipamientos** | 2 | 3.540 |
 | **Relieve** | 2 | 19.739 |
 | **Riesgo de inundación** | 2 | 3.115 |
 | **Patrimonio** | 1 | 20.116 |
-| **Total** | **303** | **733.662** |
+| **Mar** | 1 | 14.724 |
+| **Total** | **328** | **908.154** |
 <!-- INDICE:FIN -->
 
 **Transporte** — paradas de autobús del NAP, metro y cercanías, red de Adif y AVE, puertos y
@@ -425,9 +427,9 @@ El monitor está programado dos veces por hora. Una versión inesperada, una cif
 |---|---|
 | Capas en el visor | **328** |
 | Grupos temáticos | **25** |
-| Objetos | **1.090.462** |
+| Objetos | **908.154** |
 | Campos distintos documentados | **1.647** |
-| Entradas en el catálogo | **349** |
+| Entradas en el catálogo | **355** |
 | Organismos citados | **36** |
 | Capas servidas por WMS (imagen) | 10 |
 | Tamaño de `datos/` | 757 MB |
