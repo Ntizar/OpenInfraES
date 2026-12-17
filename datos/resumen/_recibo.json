@@ -1,16 +1,26 @@
 {
  "paso": 0.05,
- "generado": "2026-12-17T12:08:59Z",
+ "generado": "2026-12-17T12:42:36Z",
  "capas": {
-  "demanda-calef-vivienda": {
-   "total": 52,
-   "celdas": 52,
-   "bytes": 853
+  "gtfsrt": {
+   "total": 472,
+   "celdas": 211,
+   "bytes": 3167
   },
-  "superficie-media-vivienda": {
-   "total": 52,
-   "celdas": 52,
-   "bytes": 856
+  "calidad-aire-vivo": {
+   "total": 529,
+   "celdas": 414,
+   "bytes": 6228
+  },
+  "incendios-activos": {
+   "total": 36,
+   "celdas": 35,
+   "bytes": 583
+  },
+  "sismos": {
+   "total": 72,
+   "celdas": 65,
+   "bytes": 1028
   }
  }
 }
