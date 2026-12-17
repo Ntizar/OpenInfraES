@@ -2,22 +2,79 @@
  "capa": "vocabulario",
  "titulo": "Vocabulario de códigos de las fuentes",
  "fuente": "datos/vocabulario.json (a mano) medido sobre los GeoJSON publicados",
- "generado": "2026-12-16T06:21:28Z",
+ "generado": "2026-12-17T06:21:24Z",
  "campos_declarados": 18,
  "codigos_comunes": 9,
  "sin_diccionario": 7,
- "campos_enumerados": 302,
- "campos_con_diccionario": 61,
- "campos_con_huecos": 244,
- "valores": 265703,
- "cobertura_pct": 52.91,
+ "campos_enumerados": 328,
+ "campos_con_diccionario": 65,
+ "campos_con_huecos": 267,
+ "valores": 338261,
+ "cobertura_pct": 43.64,
  "huecos": {
+  "aeropuertos-evaluacion.nationalco": {
+   "A_LEBL": 1,
+   "A_LEMD": 1,
+   "A_LEVC": 1,
+   "A_LEPA": 1,
+   "A_LEMG": 1,
+   "A_LEIB": 1,
+   "A_LEAL": 1,
+   "A_LEZL": 1,
+   "A_GCLP": 1,
+   "A_GCTS": 1,
+   "A_GCXO": 1,
+   "A_GCRR": 1,
+   "A_LEBB": 1
+  },
+  "aeropuertos-evaluacion.tipo_ume": {
+   "AEROPUERTO": 13
+  },
+  "aeropuertos-evaluacion.codig_icao": {
+   "LEBL": 1,
+   "LEMD": 1,
+   "LEVC": 1,
+   "LEPA": 1,
+   "LEMG": 1,
+   "LEIB": 1,
+   "LEAL": 1,
+   "LEZL": 1,
+   "GCLP": 1,
+   "GCTS": 1,
+   "GCXO": 1,
+   "GCRR": 1,
+   "LEBB": 1
+  },
+  "aeropuertos-evaluacion.institucio": {
+   "AENA": 13
+  },
+  "aeropuertos-evaluacion.localid": {
+   "A_LEBL": 1,
+   "A_LEMD": 1,
+   "A_LEVC": 1,
+   "A_LEPA": 1,
+   "A_LEMG": 1,
+   "A_LEIB": 1,
+   "A_LEAL": 1,
+   "A_LEZL": 1,
+   "A_GCLP": 1,
+   "A_GCTS": 1,
+   "A_GCXO": 1,
+   "A_GCRR": 1,
+   "A_LEBB": 1
+  },
   "aforos.sensor": {
    "CAUDALIMETRO": 1,
    "DOPPLER": 1
   },
   "aforos.tipo": {
    "AZUD": 1
+  },
+  "aglomeraciones-ruido.codig_icao": {
+   "LECO": 1,
+   "LEPP": 1,
+   "LEMG": 1,
+   "LEVT": 1
   },
   "agua-conducciones.operator": {
    "EDAR": 11,
@@ -41,6 +98,13 @@
    "TEV": 1,
    "JCU": 1,
    "AEI": 1
+  },
+  "caladas-portuarias.cod_zs": {
+   "ZI": 51,
+   "ZII": 47
+  },
+  "caladas-portuarias.act": {
+   "DEUP": 71
   },
   "caminos-naturales-poi.tipologia": {
    "MUNICIPIO": 1211,
@@ -127,6 +191,35 @@
   "etap.name": {
    "ETAP": 2,
    "PPTA": 1
+  },
+  "flota_espanola.modalidad_pesca": {
+   "ARRASTRE": 1672,
+   "CERCO": 855,
+   "VOLANTA": 63,
+   "RASCO": 41
+  },
+  "guardia_civil_dependencias.direccion": {
+   "VILLARDOMPARDO": 1,
+   "ANDALUCIA": 1,
+   "ARENE": 1,
+   "MONTORRETAS": 1
+  },
+  "instalaciones-emision.localidad": {
+   "ZARAGOZA": 1,
+   "VOTO": 1,
+   "TRAPAGARAN": 1,
+   "SEVARES": 1,
+   "ESPINARDO": 1,
+   "ZIERBENA": 1,
+   "BILBAO": 1,
+   "BADAJOZ": 1,
+   "MIRALCAMP": 1
+  },
+  "instalaciones-emision.direccion": {
+   "ALBIXOI": 1
+  },
+  "instalaciones-emision.id_instalacion": {
+   "NA": 24
   },
   "lineas_hv.operator": {
    "REN": 6,
@@ -1268,15 +1361,58 @@
    "AA": 134,
    "AAA": 1
   },
+  "precio_suelo.nivel": {
+   "PROVINCIA": 50,
+   "CCAA": 4
+  },
+  "recarga_vehiculos.tipo_de_carga": {
+   "DC": 14802
+  },
+  "recarga_vehiculos.accesibilidad": {
+   "NODISPONIBLE": 39235
+  },
+  "recarga_vehiculos.tipo_conector": {
+   "CHADEMO": 3759,
+   "DOMESTIC_F": 1169,
+   "DOMESTIC_E": 7,
+   "DOMESTIC_A": 6,
+   "DOMESTIC_L": 1
+  },
+  "recarga_vehiculos.tipos_de_servicios": {
+   "APARCAMIENTO": 1541,
+   "SUPERMERCADO": 664,
+   "RESTAURANTE": 138,
+   "HOTEL": 92,
+   "AEROPUERTO": 12,
+   "NATURALEZA": 6,
+   "WIFI": 3,
+   "MUSEO": 2
+  },
+  "recarga_vehiculos.estatus": {
+   "OPERATIVO": 455
+  },
   "sismos.region": {
    "FRANCE": 2
+  },
+  "subastas_judiciales.procedimiento": {
+   "ORGA": 536
   },
   "trafico_estaciones.tipo": {
    "CHIO": 1
   },
   "trafico_estaciones.carretera": {
    "VL": 1
+  },
+  "zonas-portuarias.cod_zs": {
+   "ZT": 66
+  },
+  "zonas-portuarias.act": {
+   "DEUP": 45
+  },
+  "zonas-portuarias.nivel": {
+   "SUPERFICIE": 1,
+   "SUBSUELO": 1
   }
  },
- "texto": "302 campos enumerados · 52.9% de los valores con etiqueta · 244 campos con códigos sin traducir"
+ "texto": "328 campos enumerados · 43.6% de los valores con etiqueta · 267 campos con códigos sin traducir"
 }
