@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-17T04:42:35Z",
+ "generado": "2026-12-17T05:42:35Z",
  "nota": "Agregados calculados de los GeoJSON de datos/. No se edita a mano.",
  "agua": {
   "capacidad_hm3": 56486,
@@ -21,7 +21,7 @@
   "fuente": "DGT · NAP de Tráfico (DATEX II)"
  },
  "trenes": {
-  "vehiculos": 344,
+  "vehiculos": 507,
   "operadores": [
    "Renfe"
   ],
@@ -42,16 +42,16 @@
   "n_gasolina": 10978
  },
  "clima": {
-  "temperatura_media": 6.8,
+  "temperatura_media": 6.7,
   "mas_caliente": {
    "provincia": "Melilla",
-   "temperatura": 15.6
+   "temperatura": 16.6
   },
   "mas_frio": {
    "provincia": "León",
-   "temperatura": 1.8
+   "temperatura": 1.7
   },
-  "actualizado": "2026-12-17T05:30",
+  "actualizado": "2026-12-17T06:30",
   "provincias": 52,
   "fuente": "Open-Meteo",
   "nota": "Modelo interpolado, no estación oficial. Los avisos oficiales son la capa aemet-zonas."
@@ -64,5 +64,5 @@
   "agregado_plantas_tecnologia.csv": "a93f148e9c115591fc770e26a6e37ce0cca1126ce9e7ce316928e319bc666382"
  },
  "huellas_bytes": 4874,
- "sellado": "2026-12-17T04:42:36+00:00"
+ "sellado": "2026-12-17T05:42:36+00:00"
 }
