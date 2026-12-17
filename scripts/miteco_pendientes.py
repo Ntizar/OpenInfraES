@@ -116,11 +116,16 @@ def muestra(cid, n=12):
     return pide(u).get("features", [])
 
 
-def elige_tol(feats, total):
-    """Tolera lo justo: la menor tol con la que la muestra estima < 6 MB."""
+class NoEntra(RuntimeError):
+    """La capa no cabe en el presupuesto ni con la tolerancia más gruesa: se mira y no se baja."""
+
+
+def estimaciones(feats, total):
+    """[(tol, bytes estimados)] de la muestra, de tolerancia fina a gruesa."""
     props = [MC.limpiar_props(f.get("properties", {})) for f in feats]
     pb = sum(len(json.dumps(p, ensure_ascii=False, separators=(",", ":"))) for p in props)
     escala = total / max(1, len(feats))
+    out = []
     for tol in TOLS:
         gb = 0
         for f in feats:
@@ -130,11 +135,20 @@ def elige_tol(feats, total):
             s, _ = simplifica(g, tol)
             if s:
                 gb += len(json.dumps(s, separators=(",", ":")))
-        est = (pb + gb) * escala
+        out.append((tol, (pb + gb) * escala))
+    return out
+
+
+def elige_tol(feats, total):
+    """La menor tol con la que la muestra estima por debajo del tope; si no, NoEntra."""
+    ult = None
+    for tol, est in estimaciones(feats, total):
+        ult = est
         print("      tol %.4g -> ~%.1f MB" % (tol, est / 1e6), flush=True)
         if est <= TOPE_ESTIMADO:
             return tol
-    return TOLS[-1]
+    raise NoEntra("no entra: ni con tol %.4g estima %.1f MB (tope %.0f MB)"
+                  % (TOLS[-1], (ult or 0) / 1e6, TOPE_ESTIMADO / 1e6))
 
 
 def procesar(c, tol_forzada=None):
@@ -145,18 +159,24 @@ def procesar(c, tol_forzada=None):
     if os.path.exists(ruta) and os.path.exists(rrec):
         return "ya estaba", 0
     print("== %s (%s)" % (clave, cid), flush=True)
+    # 12 objetos de muestra: sirven para estimar la tolerancia y para el tamaño de página
+    sm = muestra(cid)
+    if not sm:
+        raise RuntimeError("muestra vacia")
+    avgb = sum(len(json.dumps(f)) for f in sm) / len(sm)
     if tol_forzada:
         tol = tol_forzada
         print("      tolerancia forzada: %.4g" % tol, flush=True)
     else:
-        sm = muestra(cid)
-        if not sm:
-            raise RuntimeError("muestra vacia")
         total0 = pide("%s/collections/%s/items?limit=1&f=json" % (BASE, urllib.parse.quote(cid))).get("numberMatched")
         if not total0:
             raise RuntimeError("sin numberMatched")
         tol = elige_tol(sm, int(total0))
         print("      tolerancia elegida: %.4g" % tol, flush=True)
+    # Página de ~3 MB de JSON (entre 25 y 400 objetos): más y la VM sufre (sin swap);
+    # menos y un geoservicio lento tarda una eternidad en 10.000 objetos.
+    lpag = 25 if avgb >= 120_000 else max(25, min(400, int(3_000_000 / max(avgb, 1))))
+    print("      pagina: %d objetos (~%.1f KB/objeto)" % (lpag, avgb / 1000), flush=True)
 
     tmp = ruta + ".tmp"
     fh = open(tmp, "w", encoding="utf-8")
@@ -184,9 +204,9 @@ def procesar(c, tol_forzada=None):
             for q in z:
                 walk(q)
 
-    # Lotes de 25, no de 1.000: una página de masas_aguasub_2027 pesa ~19 MB de JSON y
-    # en objetos de Python son >1,5 GB (la VM no tiene swap: OOM seguro). 25 acota el pico.
-    for lote, tot in MC.paginas(cid, limite=25):
+    # Lotes acotados por bytes (arriba): una página de 1.000 objetos de masas_aguasub_2027
+    # son ~19 MB de JSON → >1,5 GB en objetos de Python → OOM (VM 3,9 GB sin swap).
+    for lote, tot in MC.paginas(cid, limite=lpag):
         total = tot
         for f in lote:
             g = f.get("geometry")
@@ -244,9 +264,28 @@ def procesar(c, tol_forzada=None):
     return "ok", tam
 
 
+def mirar(pend):
+    """Mira y no baja: estima con una muestra de 12 y la tol más gruesa. Si no entra, no se pide."""
+    for c in pend:
+        cid = c["coleccion"]
+        try:
+            sm = muestra(cid)
+            if not sm:
+                print("%-46s muestra vacia" % c["id"], flush=True)
+                continue
+            total = pide("%s/collections/%s/items?limit=1&f=json" % (BASE, urllib.parse.quote(cid))).get("numberMatched")
+            ests = estimaciones(sm, int(total or 0))
+            tol, est = next(((t, e) for t, e in ests if e <= TOPE_ESTIMADO), (None, ests[-1][1]))
+            estado = ("entra (tol %.4g) ~%.1f MB" % (tol, est / 1e6)) if tol else ("NO ENTRA (~%.1f MB)" % (est / 1e6))
+            print("%-46s n=%-6s %s" % (c["id"], total, estado), flush=True)
+        except Exception as e:
+            print("%-46s ERROR %s" % (c["id"], str(e)[:90]), flush=True)
+
+
 def main():
     args = sys.argv[1:]
     solo = tope = tol = None
+    mirar_solo = "--mirar" in args
     if "--solo" in args:
         solo = args[args.index("--solo") + 1]
     if "--tope" in args:
@@ -264,12 +303,19 @@ def main():
         pend.sort(key=lambda c: (c.get("n") or 0, c["id"]))
     if tope:
         pend = pend[:tope]
+    if mirar_solo:
+        print("mirando %d pendientes (sin descargar)" % len(pend))
+        mirar(pend)
+        return
     print("pendientes: %d" % len(pend))
     ok, fallos = 0, []
     for c in pend:
         try:
             estado, tam = procesar(c, tol)
             ok += 1
+        except NoEntra as e:
+            fallos.append((c["id"], "NO ENTRA: " + str(e)[:110]))
+            print("   NO ENTRA %s: %s" % (c["id"], str(e)[:150]), flush=True)
         except Exception as e:
             fallos.append((c["id"], str(e)[:120]))
             print("   ERROR %s: %s" % (c["id"], str(e)[:160]), flush=True)
