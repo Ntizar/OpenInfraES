@@ -8,7 +8,7 @@
 
 **Visor:** <https://openinfraes-ntizar-ntizar.apps.nan.builders> · **Copia estática:** <https://ntizar.github.io/OpenInfraES/>
 
-**340 capas en 25 grupos temáticos** · 960.773 objetos · 1.708 campos distintos · 36 organismos · sin clave de API
+**340 capas en 25 grupos temáticos** · 960.735 objetos · 1.708 campos distintos · 36 organismos · sin clave de API
 
 OpenInfraES permite explorar infraestructuras de España, cruzar capas y consultar los datos desde un asistente. El visor muestra los objetos sobre el mapa. El servidor MCP permite contarlos, filtrarlos y recuperar su procedencia.
 
@@ -250,17 +250,17 @@ Consulta las [colecciones del MITECO y su estado de incorporación](docs/DATOS-C
 | **Vivienda** | 7 | 8.515 |
 | **DGT · Tráfico** | 7 | 23.811 |
 | **Almacenamiento** | 6 | 4.721 |
-| **Tiempo real** | 5 | 12.981 |
-| **Riesgo** | 5 | 10.237 |
+| **Tiempo real** | 5 | 12.943 |
+| **Riesgo** | 5 | 10.238 |
 | **Red eléctrica** | 4 | 5.593 |
-| **Cantabria** | 2 | 104 |
+| **Cantabria** | 2 | 103 |
 | **Sanidad** | 2 | 3.951 |
 | **Equipamientos** | 2 | 3.540 |
 | **Relieve** | 2 | 19.739 |
 | **Riesgo de inundación** | 2 | 3.115 |
 | **Patrimonio** | 1 | 20.116 |
 | **Mar** | 1 | 14.724 |
-| **Total** | **340** | **960.773** |
+| **Total** | **340** | **960.735** |
 <!-- INDICE:FIN -->
 
 **Transporte** — paradas de autobús del NAP, metro y cercanías, red de Adif y AVE, puertos y
@@ -427,7 +427,7 @@ El monitor está programado dos veces por hora. Una versión inesperada, una cif
 |---|---|
 | Capas en el visor | **340** |
 | Grupos temáticos | **25** |
-| Objetos | **960.773** |
+| Objetos | **960.735** |
 | Campos distintos documentados | **1.708** |
 | Entradas en el catálogo | **361** |
 | Organismos citados | **36** |

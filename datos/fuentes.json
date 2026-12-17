@@ -1038,13 +1038,13 @@
    "licencia": "abierta con atribución",
    "actualizado": "2026-12-10",
    "descargado": "2026-12-17",
-   "features": 66,
+   "features": 67,
    "url": "https://www.seismicportal.eu/fdsnws/event/1/query",
    "metodo": "FDSN query con bbox de Espana",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 21781
+   "bytes": 22102
   },
   "paradas-autobus": {
    "capa": "paradas-autobus",
@@ -1103,7 +1103,7 @@
    "fuente": "NASA FIRMS",
    "editor": "NASA LANCE / EOSDIS",
    "licencia": "Datos abiertos NASA (FIRMS/LANCE) · atribución «NASA FIRMS»",
-   "actualizado": "2026-12-17T06:42:33Z",
+   "actualizado": "2026-12-17T07:42:34Z",
    "descargado": "2026-12-17",
    "features": 36,
    "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/",
@@ -1120,7 +1120,7 @@
    "fuente": "MITECO",
    "editor": "MITECO · Índice Nacional de Calidad del Aire",
    "licencia": "Reutilización libre con atribución (© MITECO)",
-   "actualizado": "2026-12-17T05:00:00",
+   "actualizado": "2026-12-17T06:00:00",
    "descargado": "2026-12-17",
    "features": 528,
    "url": "https://ica.miteco.es/datos/ica-ultima-hora.csv",
@@ -1129,7 +1129,7 @@
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "Fichero descargado del organismo",
-   "bytes": 167781
+   "bytes": 167763
   },
   "peajes": {
    "capa": "peajes",
@@ -1635,15 +1635,15 @@
    "fuente": "Operadores (Renfe)",
    "editor": "GTFS-Realtime",
    "licencia": "condiciones del editor",
-   "actualizado": "2026-12-17T06:42:34",
-   "descargado": "2026-12-17T06:42:34",
-   "features": 546,
+   "actualizado": "2026-12-17T07:42:33",
+   "descargado": "2026-12-17T07:42:35",
+   "features": 508,
    "url": "https://gtfsrt.renfe.com/vehicle_positions.pb",
    "metodo": "protobuf GTFS-RT, refresco continuo",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 155914
+   "bytes": 145012
   },
   "aemet-zonas": {
    "capa": "aemet-zonas",
@@ -1683,15 +1683,15 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-17T07:30",
-   "descargado": "2026-12-17T06:42:35Z",
+   "actualizado": "2026-12-17T08:30",
+   "descargado": "2026-12-17T07:42:36Z",
    "features": 52,
    "url": "https://open-meteo.com/",
    "metodo": "modelo ICON/GFS por provincia sobre el shape de nuts3_es.geojson (consulta en el centroide, pintado en el poligono), paso 15 min",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Interpolación IDW sobre Open-Meteo",
-   "bytes": 48864
+   "bytes": 48876
   },
   "clima-viento": {
    "capa": "clima-viento",
@@ -1699,15 +1699,15 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-17T07:30",
-   "descargado": "2026-12-17T06:42:35Z",
+   "actualizado": "2026-12-17T08:30",
+   "descargado": "2026-12-17T07:42:36Z",
    "features": 52,
    "url": "https://open-meteo.com/",
    "metodo": "interpolacion IDW vectorial sobre rejilla propia, barbas de 2 vertices; rejilla aparte para Canarias",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes",
-   "bytes": 54061
+   "bytes": 54016
   },
   "aeropuertos-evaluacion": {
    "capa": "aeropuertos-evaluacion",
@@ -2166,7 +2166,7 @@
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Interpolación IDW sobre Open-Meteo",
-   "bytes": 48864
+   "bytes": 48876
   },
   "clima": {
    "capa": "clima",
@@ -2174,8 +2174,8 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-17T07:30",
-   "descargado": "2026-12-17T06:42:35Z",
+   "actualizado": "2026-12-17T08:30",
+   "descargado": "2026-12-17T07:42:36Z",
    "features": 52,
    "fecha_dato": null,
    "url": "https://open-meteo.com/",

@@ -212,6 +212,21 @@ def main():
                         ccaas.add(CCAA.get(p[0], "?"))
                 else:
                     fuera += 1
+        # Si TODA la colección declara la misma provincia con su código INE (campo `provincia`
+        # de dos dígitos), manda eso: el municipio más próximo falla en vértices de frontera
+        # (cantabria-municipios salía «parcial» con 4 CCAA y 6 provincias).
+        decl = {str(f.get("properties", {}).get("provincia")).strip() for f in feats}
+        if (len(decl) == 1 and "" not in decl and "None" not in decl
+                and next(iter(decl)) in CCAA):
+            provs = decl
+            ccaas = {CCAA[next(iter(decl))]}
+        # Colección que se declara una sola CCAA en `nombre` (p. ej. el polígono `cantabria`):
+        # los vértices del borde dan con municipios vecinos y salía «parcial» con 4 CCAA.
+        nom = {str(f.get("properties", {}).get("nombre") or "").strip() for f in feats}
+        if len(nom) == 1 and next(iter(nom)) in set(CCAA.values()):
+            nn = next(iter(nom))
+            provs = {p for p, n in CCAA.items() if n == nn}
+            ccaas = {nn}
         # En polígonos fronterizos el centroide más próximo puede ser de otra región.
         # Cuando toda la colección declara Madrid, manda la división administrativa.
         if (c["id"].startswith("madrid-") and feats and

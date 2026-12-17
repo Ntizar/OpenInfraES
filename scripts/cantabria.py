@@ -42,11 +42,14 @@ def main() -> int:
                      {"type": "FeatureCollection", "features": cant})
 
     ccaa = json.load(open(os.path.join(DATOS, "gis-ccaa.geojson"), encoding="utf-8"))
-    # Ojo: en gis-ccaa el código de CCAA es el INE de comunidad (Cantabria = "05");
-    # el 39 es el código de PROVINCIA. Se filtra por nombre, que no admite confusión.
+    # Ojo: en gis-ccaa el código de CCAA es el INE de comunidad: Cantabria = "06"
+    # (el "05" es CANARIAS: con `or codigo == "05"` se colaba Canarias en el fichero y el
+    # polígono de Cantabria salía con bbox de país y 2 features). El 39 es de PROVINCIA.
     cantabria = [f for f in ccaa.get("features", [])
-                 if (f.get("properties", {}).get("nombre") or "") == "Cantabria"
-                 or str(f.get("properties", {}).get("codigo")) == "05"]
+                 if (f.get("properties", {}).get("nombre") or "") == "Cantabria"]
+    if len(cantabria) != 1:
+        print(f"corte CCAA: esperaba 1 polígono de Cantabria y salen {len(cantabria)}")
+        return 1
     r_ccaa = escribir("cantabria.geojson",
                       {"type": "FeatureCollection", "features": cantabria})
 

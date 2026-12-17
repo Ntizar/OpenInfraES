@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-17T07:27:09Z",
+"generado": "2026-12-17T07:49:23Z",
 "regla": "nacional si >= 20 provincias o bbox > 45% de España; ccaa si una sola comunidad; provincia si una sola; el resto, parcial",
 "capas": {
 "l400": {
@@ -1569,49 +1569,30 @@
 "bbox": null
 },
 "cantabria": {
-"ambito": "nacional",
-"etiqueta": "España",
+"ambito": "provincia",
+"etiqueta": "Cantabria",
 "provincias": [
-"09",
-"24",
-"33",
-"34",
-"35",
-"38",
-"39",
-"48"
+"39"
 ],
 "ccaa": [
-"Canarias",
-"Cantabria",
-"Castilla y León",
-"País Vasco",
-"Principado de Asturias"
+"Cantabria"
 ],
-"features": 2,
+"features": 1,
 "bbox": [
--18.1675,
-27.6329,
+-4.841,
+42.7614,
 -3.1533,
 43.5031
 ]
 },
 "cantabria-municipios": {
-"ambito": "parcial",
-"etiqueta": "Cantabria / Castilla y León / País Vasco / Principado de Ast",
+"ambito": "provincia",
+"etiqueta": "Cantabria",
 "provincias": [
-"09",
-"24",
-"33",
-"34",
-"39",
-"48"
+"39"
 ],
 "ccaa": [
-"Cantabria",
-"Castilla y León",
-"País Vasco",
-"Principado de Asturias"
+"Cantabria"
 ],
 "features": 102,
 "bbox": [
@@ -6850,7 +6831,6 @@
 "12",
 "15",
 "17",
-"19",
 "20",
 "24",
 "25",
@@ -6861,6 +6841,7 @@
 "39",
 "41",
 "43",
+"45",
 "46",
 "48",
 "50"
@@ -6879,7 +6860,7 @@
 "Principado de Asturias",
 "Región de Murcia"
 ],
-"features": 546,
+"features": 508,
 "bbox": [
 -8.231,
 36.4087,
@@ -7086,7 +7067,7 @@
 "Navarra",
 "Región de Murcia"
 ],
-"features": 66,
+"features": 67,
 "bbox": [
 -17.8679,
 27.9185,
@@ -10388,8 +10369,8 @@
 "bbox": [
 -18.36,
 27.39,
-3.85,
-43.74
+3.83,
+43.75
 ]
 },
 "miteco-aemet-estaciones-auto": {
