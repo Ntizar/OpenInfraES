@@ -11,5 +11,8 @@
  "servicio": "https://geoportal.minetur.gob.es/cgi-bin/mapservcm",
  "typename": "ms:seccionA",
  "nota": "derechos mineros sección A (IGME)",
- "bytes": 1169065
+ "bytes": 1169065,
+ "sha256": "a122afe4f9db1fa5e59ffae678fc450857850c0a631e04b63f73170255f6086c",
+ "huella_de": "catastro-minero.geojson",
+ "sellado": "2026-12-17T07:42:37+00:00"
 }

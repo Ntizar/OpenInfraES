@@ -1,31 +1,26 @@
 {
  "paso": 0.05,
- "generado": "2026-12-17T07:27:33Z",
+ "generado": "2026-12-17T07:42:36Z",
  "capas": {
-  "instalaciones-emision": {
-   "total": 1438,
-   "celdas": 799,
-   "bytes": 11907
+  "gtfsrt": {
+   "total": 508,
+   "celdas": 230,
+   "bytes": 3452
   },
-  "estaciones-calidad-aire": {
-   "total": 775,
-   "celdas": 543,
-   "bytes": 8168
+  "calidad-aire-vivo": {
+   "total": 528,
+   "celdas": 412,
+   "bytes": 6197
   },
-  "sondeos-catalogo": {
-   "total": 8054,
-   "celdas": 2146,
-   "bytes": 32198
+  "incendios-activos": {
+   "total": 36,
+   "celdas": 35,
+   "bytes": 583
   },
-  "censo-vertidos": {
-   "total": 35185,
-   "celdas": 10483,
-   "bytes": 156805
-  },
-  "catastro-minero": {
-   "total": 6866,
-   "celdas": 2754,
-   "bytes": 41369
+  "sismos": {
+   "total": 67,
+   "celdas": 60,
+   "bytes": 954
   }
  }
 }

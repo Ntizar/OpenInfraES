@@ -11,5 +11,8 @@
  "servicio": "https://gis.miteco.gob.es/geoserver/agua/wfs",
  "typename": "agua:sondeos",
  "nota": "8054 features",
- "bytes": 3390044
+ "bytes": 3390044,
+ "sha256": "0d9ce4823db46983f1082d580d42151ba39d3b1bba24bf453e01a56be73540f0",
+ "huella_de": "sondeos-catalogo.geojson",
+ "sellado": "2026-12-17T07:42:37+00:00"
 }

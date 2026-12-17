@@ -11,5 +11,8 @@
  "servicio": "https://gis.miteco.gob.es/geoserver/costas/wfs",
  "typename": "costas:demarcaciones_marinas",
  "nota": "5 features",
- "bytes": 9438549
+ "bytes": 9438549,
+ "sha256": "853a8f616061d659cdc485ac08d07d0a7d4394760e3e93624b784f2b8135ef70",
+ "huella_de": "demarcaciones-marinas.geojson",
+ "sellado": "2026-12-17T07:42:37+00:00"
 }

@@ -11,5 +11,8 @@
  "servicio": "https://gis.miteco.gob.es/geoserver/agua/wfs",
  "typename": "agua:CNV",
  "nota": "35185 features",
- "bytes": 29576723
+ "bytes": 29576723,
+ "sha256": "b78900a09b11e30d2c3019a24fbea4d30beccd2d033a3417331c400b8011cc1c",
+ "huella_de": "censo-vertidos.geojson",
+ "sellado": "2026-12-17T07:42:37+00:00"
 }
