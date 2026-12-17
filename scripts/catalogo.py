@@ -259,6 +259,8 @@ TTL = {
     "presas": (7776000, "trimestral", "foto"),
     # Estudio 02 de la ERESEE 2020 (PDF de dic-2018): documento cerrado, no se rehace.
     "demanda-calefaccion": (315360000, "estudio cerrado (ERESEE 2020, dic-2018)", "foto"),
+    "demanda-calef-vivienda": (315360000, "estudio cerrado (ERESEE 2020, dic-2018)", "foto"),
+    "superficie-media-vivienda": (315360000, "estudio cerrado (ERESEE 2020, dic-2018)", "foto"),
 }
 
 TTL_DEFECTO = (2592000, "mensual o inferior", "foto")
@@ -440,6 +442,10 @@ LICENCIA_POR_CAPA = {
     # cabecera habla del NAP, que no es este dato.
     "demanda-calefaccion": ("si", "Reutilización Ley 37/2007 · MITMA (ERESEE 2020)",
                             "https://www.mitma.gob.es/el-ministerio/planes-estrategicos/estrategia-a-largo-plazo-para-la-rehabilitacion-energetica-en-el-sector-de-la-edificacion-en-espana"),
+    "demanda-calef-vivienda": ("si", "Reutilización Ley 37/2007 · MITMA (ERESEE 2020)",
+                               "https://www.mitma.gob.es/el-ministerio/planes-estrategicos/estrategia-a-largo-plazo-para-la-rehabilitacion-energetica-en-el-sector-de-la-edificacion-en-espana"),
+    "superficie-media-vivienda": ("si", "Reutilización Ley 37/2007 · MITMA (ERESEE 2020)",
+                                  "https://www.mitma.gob.es/el-ministerio/planes-estrategicos/estrategia-a-largo-plazo-para-la-rehabilitacion-energetica-en-el-sector-de-la-edificacion-en-espana"),
 }
 
 

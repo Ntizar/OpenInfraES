@@ -2,7 +2,7 @@
 
 <!-- GENERADO por scripts/indice_datos.py — no editar a mano. -->
 
-**341 capas de datos · 960.787 objetos · 25 grupos · 11 capas WMS · actualizado el 2026-12-17.**
+**343 capas de datos · 960.810 objetos · 25 grupos · 11 capas WMS · actualizado el 2026-12-17.**
 
 Cada fila dice **qué información aporta la capa** (título y campos con los que se consulta), cuántos objetos tiene, **quién publica el dato**, con qué licencia, de cuándo es el dato y la URL exacta de la fuente. Las capas WMS y los intermedios del pipeline van en secciones aparte: no son capas de datos.
 
@@ -17,16 +17,16 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 | [Medio ambiente](#medio-ambiente) | 27 | 25.416 |
 | [Servicios](#servicios) | 11 | 179.871 |
 | [Generación](#generación) | 10 | 10.004 |
+| [Vivienda](#vivienda) | 10 | 8.671 |
 | [Ciudad](#ciudad) | 9 | 56.808 |
 | [Gas](#gas) | 8 | 851 |
-| [Vivienda](#vivienda) | 8 | 8.567 |
 | [Madrid](#madrid) | 8 | 4.302 |
 | [Clima](#clima) | 7 | 4.867 |
 | [Economía](#economía) | 7 | 26.004 |
 | [DGT · Tráfico](#dgt-tráfico) | 7 | 23.811 |
 | [Almacenamiento](#almacenamiento) | 6 | 4.721 |
-| [Tiempo real](#tiempo-real) | 5 | 12.943 |
-| [Riesgo](#riesgo) | 5 | 10.238 |
+| [Tiempo real](#tiempo-real) | 5 | 12.857 |
+| [Riesgo](#riesgo) | 5 | 10.243 |
 | [Red eléctrica](#red-eléctrica) | 4 | 5.593 |
 | [Cantabria](#cantabria) | 2 | 103 |
 | [Sanidad](#sanidad) | 2 | 3.951 |
@@ -35,7 +35,7 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 | [Riesgo de inundación](#riesgo-de-inundación) | 2 | 3.115 |
 | [Patrimonio](#patrimonio) | 1 | 20.116 |
 | [Mar](#mar) | 1 | 14.724 |
-| **Total** | **341** | **960.787** |
+| **Total** | **343** | **960.810** |
 
 ## Agua
 
@@ -327,6 +327,21 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 | `resto` | **Resto del parque.** Provincia, Municipio, Nombre, Potencia (MW), Comunidad, Estado. | — | colaboradores de OSM | ODbL 1.0 | — | 2026-12-17 | [https://www.openstreetmap.org](https://www.openstreetmap.org) | Overpass API (power=line, pipeline, plant) · subconjunto: resto de tecnologias |
 | `plantas` | **Todas las plantas (con potencia).** Provincia, Municipio, Nombre, Potencia (MW), Comunidad, Estado. | 5.797 | REE · Registro administrativo de instalaciones de producción | condiciones del editor | — | 2026-12-17 | [https://www.ree.es](https://www.ree.es) | registro RAIPEE cruzado con ELECTRA |
 
+## Vivienda
+
+| Capa | Aporta | Objetos | Editor | Licencia | Fecha dato | Descargado | URL | Método |
+|---|---|---:|---|---|---|---|---|---|
+| `demanda-calefaccion` | **Demanda de calefacción de las viviendas (provincia).** Provincia, Comunidad autónoma, Zona climática. | 52 | MITMA · ERESEE 2020 (estudio 02, dic-2018) | Reutilización Ley 37/2007 · MITMA (ERESEE 2020) | 2018-12-01 | 2026-12-17T08:14:42Z | [https://cdn.mitma.gob.es/portal-web-drupal/planes_estartegico…](https://cdn.mitma.gob.es/portal-web-drupal/planes_estartegicos/2_2020_aproximacion_demanda_residencial.pdf) | PDF ERESEE 2020 (estudio 02) tablas F49/F50 -> provincial (centroide provincial) |
+| `demanda-calef-vivienda` | **Demanda de calefacción por vivienda (provincia).** Provincia, Comunidad autónoma, Zona climática. | 52 | MITMA · ERESEE 2020 (estudio 02, dic-2018) | Reutilización Ley 37/2007 · MITMA (ERESEE 2020) | 2018-12-01 | 2026-12-17T12:07:22Z | [https://cdn.mitma.gob.es/portal-web-drupal/planes_estartegico…](https://cdn.mitma.gob.es/portal-web-drupal/planes_estartegicos/2_2020_aproximacion_demanda_residencial.pdf) | PDF ERESEE 2020 (estudio 02) tablas F39-F41 × F66-F68 -> provincial (centroide provincial) |
+| `parque-viviendas` | **Parque de viviendas (provincia/CCAA).** Provincia, Comunidad autónoma, Año, Categoría de calidad del aire. | 51 | Ministerio de Vivienda y Agenda Urbana | CC BY 4.0 | — | — | [https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP…](https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP002_01.csv) | CSV MIVAU VDP002_01 -> provincial (último periodo, centroide provincial) |
+| `ine-ipv` | **Precio de la vivienda (variación anual).** Nombre, Superficie, Población, Tramo de población, Tramo de densidad, Tramo de paro. | 19 | INE (padrón y EPA) + Eurostat (geometrías NUTS 2021) | datos abiertos INE · Eurostat CC BY 4.0 | 2026-12-17 | 2026-12-17 | [https://www.ine.es/jaxiT3/Tabla.htm?t=79540](https://www.ine.es/jaxiT3/Tabla.htm?t=79540) | Índice de Precios de la Vivienda del INE (tabla 79540) sobre polígonos NUTS 2021 |
+| `precio-suelo` | **Precio medio del suelo (€/m², provincia).** Provincia, Comunidad autónoma, Año, Tramo de población, Nivel de alerta. | 54 | Ministerio de Vivienda y Agenda Urbana | CC BY 4.0 | — | — | [https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP…](https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP004_01.csv) | CSV MIVAU VDP004_01 -> provincial (último periodo, centroide provincial) |
+| `superficie-media-vivienda` | **Superficie media de la vivienda (provincia).** Provincia, Comunidad autónoma, Superficie media (m²/vivienda). | 52 | MITMA · ERESEE 2020 (estudio 02, dic-2018) | Reutilización Ley 37/2007 · MITMA (ERESEE 2020) | 2018-12-01 | 2026-12-17T12:07:22Z | [https://cdn.mitma.gob.es/portal-web-drupal/planes_estartegico…](https://cdn.mitma.gob.es/portal-web-drupal/planes_estartegicos/2_2020_aproximacion_demanda_residencial.pdf) | PDF ERESEE 2020 (estudio 02) tablas F63-F65 × F66-F68 -> provincial (centroide provincial) |
+| `madrid-tasacion` | **Tasación libre · municipios de Madrid · 2T 2026 (€/m²).** Provincia, Nombre, Comunidad autónoma, Tramo. | 179 | Comunidad de Madrid | CC BY 4.0 | 2026T2 | 2026-12-13 | [https://datos.comunidad.madrid/dataset/valor_tasado_vivienda_…](https://datos.comunidad.madrid/dataset/valor_tasado_vivienda_municipio_antiguedad) | Vivienda libre, €/m². Municipios de más de 25.000 habitantes. Sin dato no implica precio cero. |
+| `valor-tasado` | **Valor tasado de la vivienda (provincia).** Provincia, Año, Comunidad autónoma. | 49 | Ministerio de Vivienda y Agenda Urbana | CC BY 4.0 | — | — | [https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP…](https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP006_01.csv) | CSV MIVAU VDP006_01 -> provincial (último periodo, centroide provincial) |
+| `vivienda-protegida` | **Vivienda protegida y rehabilitación (provincia).** Provincia, Comunidad autónoma, Año, Estado. | 52 | Ministerio de Vivienda y Agenda Urbana | CC BY 4.0 | — | — | [https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP…](https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP007_01.csv) | CSV MIVAU VDP007_01 -> provincial (último periodo, centroide provincial) |
+| `vivienda-turistica` | **Viviendas turísticas por municipio (INE).** Provincia, Año del dato de vivienda turística. | 8.111 | INE | datos abiertos INE · reutilización con atribución | 2026 | 2026-12-16 | [https://www.ine.es/jaxiT3/Tabla.htm?t=39363](https://www.ine.es/jaxiT3/Tabla.htm?t=39363) | API Tempus3 (tablas 39363 y 39366) por código de municipio; punto en el centro del bbox municipal, que solo sirve para dibujar |
+
 ## Ciudad
 
 | Capa | Aporta | Objetos | Editor | Licencia | Fecha dato | Descargado | URL | Método |
@@ -354,19 +369,6 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 | `h2red` | **Red de hidrógeno (PCI).** Nombre, Categoría de calidad del aire, Descripción, Estado, Estado de la actuación PCI, Longitud (km). | 10 | MITECO | CC-BY-4.0 | 2026-08-06 | 2026-12-17 | [https://www.miteco.gob.es](https://www.miteco.gob.es) | Red de hidrógeno (PCI) |
 | `refinerias` | **Refinerías.** Provincia, Nombre, Categoría de calidad del aire, Estado, Capacidad de refino, Capacidad de refino: verificación. | 10 | CORES | CC-BY-4.0 | 2026-08-09 | 2026-12-17 | [https://www.cores.es](https://www.cores.es) | Refinerías del sistema petrolífero |
 
-## Vivienda
-
-| Capa | Aporta | Objetos | Editor | Licencia | Fecha dato | Descargado | URL | Método |
-|---|---|---:|---|---|---|---|---|---|
-| `demanda-calefaccion` | **Demanda de calefacción de las viviendas (provincia).** Provincia, Comunidad autónoma, Zona climática. | 52 | MITMA · ERESEE 2020 (estudio 02, dic-2018) | Reutilización Ley 37/2007 · MITMA (ERESEE 2020) | 2018-12-01 | 2026-12-17T08:14:42Z | [https://cdn.mitma.gob.es/portal-web-drupal/planes_estartegico…](https://cdn.mitma.gob.es/portal-web-drupal/planes_estartegicos/2_2020_aproximacion_demanda_residencial.pdf) | PDF ERESEE 2020 (estudio 02) tablas F49/F50 -> provincial (centroide provincial) |
-| `parque-viviendas` | **Parque de viviendas (provincia/CCAA).** Provincia, Comunidad autónoma, Año, Categoría de calidad del aire. | 51 | Ministerio de Vivienda y Agenda Urbana | CC BY 4.0 | — | — | [https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP…](https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP002_01.csv) | CSV MIVAU VDP002_01 -> provincial (último periodo, centroide provincial) |
-| `ine-ipv` | **Precio de la vivienda (variación anual).** Nombre, Superficie, Población, Tramo de población, Tramo de densidad, Tramo de paro. | 19 | INE (padrón y EPA) + Eurostat (geometrías NUTS 2021) | datos abiertos INE · Eurostat CC BY 4.0 | 2026-12-17 | 2026-12-17 | [https://www.ine.es/jaxiT3/Tabla.htm?t=79540](https://www.ine.es/jaxiT3/Tabla.htm?t=79540) | Índice de Precios de la Vivienda del INE (tabla 79540) sobre polígonos NUTS 2021 |
-| `precio-suelo` | **Precio medio del suelo (€/m², provincia).** Provincia, Comunidad autónoma, Año, Tramo de población, Nivel de alerta. | 54 | Ministerio de Vivienda y Agenda Urbana | CC BY 4.0 | — | — | [https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP…](https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP004_01.csv) | CSV MIVAU VDP004_01 -> provincial (último periodo, centroide provincial) |
-| `madrid-tasacion` | **Tasación libre · municipios de Madrid · 2T 2026 (€/m²).** Provincia, Nombre, Comunidad autónoma, Tramo. | 179 | Comunidad de Madrid | CC BY 4.0 | 2026T2 | 2026-12-13 | [https://datos.comunidad.madrid/dataset/valor_tasado_vivienda_…](https://datos.comunidad.madrid/dataset/valor_tasado_vivienda_municipio_antiguedad) | Vivienda libre, €/m². Municipios de más de 25.000 habitantes. Sin dato no implica precio cero. |
-| `valor-tasado` | **Valor tasado de la vivienda (provincia).** Provincia, Año, Comunidad autónoma. | 49 | Ministerio de Vivienda y Agenda Urbana | CC BY 4.0 | — | — | [https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP…](https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP006_01.csv) | CSV MIVAU VDP006_01 -> provincial (último periodo, centroide provincial) |
-| `vivienda-protegida` | **Vivienda protegida y rehabilitación (provincia).** Provincia, Comunidad autónoma, Año, Estado. | 52 | Ministerio de Vivienda y Agenda Urbana | CC BY 4.0 | — | — | [https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP…](https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP007_01.csv) | CSV MIVAU VDP007_01 -> provincial (último periodo, centroide provincial) |
-| `vivienda-turistica` | **Viviendas turísticas por municipio (INE).** Provincia, Año del dato de vivienda turística. | 8.111 | INE | datos abiertos INE · reutilización con atribución | 2026 | 2026-12-16 | [https://www.ine.es/jaxiT3/Tabla.htm?t=39363](https://www.ine.es/jaxiT3/Tabla.htm?t=39363) | API Tempus3 (tablas 39363 y 39366) por código de municipio; punto en el centro del bbox municipal, que solo sirve para dibujar |
-
 ## Madrid
 
 | Capa | Aporta | Objetos | Editor | Licencia | Fecha dato | Descargado | URL | Método |
@@ -389,8 +391,8 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 | `miteco-aemet-estaciones-comp` | **Estaciones completas (AEMET).** Estación, Provincia. | 111 | MITECO · GeoServidor OGC API | Reutilización Ley 37/2007 con atribución | — | 2026-12-14 | [https://gis.miteco.gob.es/geoserver/ogc/features/v1/collectio…](https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/aemet:estaciones_comp) | OGC API Features (GeoJSON), paginado con startIndex |
 | `miteco-aemet-estaciones-pluv` | **Estaciones Pluviométricas (AEMET).** Estación, Provincia. | 2.362 | MITECO · GeoServidor OGC API | Reutilización Ley 37/2007 con atribución | — | 2026-12-03 | [https://gis.miteco.gob.es/geoserver/ogc/features/v1/collectio…](https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/aemet:estaciones_pluv) | OGC API Features (GeoJSON), paginado con startIndex |
 | `instalaciones-emision` | **Instalaciones con comercio de derechos de emisión.** Provincia, Comunidad, Longitud, Latitud. | 1.438 | MITECO | Reutilización Ley 37/2007 · MITECO | — | 2026-12-16T22:21:02Z | [https://gis.miteco.gob.es/geoserver/web/](https://gis.miteco.gob.es/geoserver/web/) | WFS GetFeature cambioclimatico:mc_inst_com_der_emision (outputFormat=json) |
-| `clima-temperatura` | **Temperatura ahora (provincia).** Nombre, Temperatura (°C), Estado del cielo, Tramo, Tramo de viento. | 52 | Open-Meteo (modelos ICON del DWD y GFS de la NOAA) | CC BY 4.0 | 2026-12-17T08:30 | 2026-12-17T07:42:36Z | [https://open-meteo.com/](https://open-meteo.com/) | modelo ICON/GFS por provincia sobre el shape de nuts3_es.geojson (consulta en el centroide, pintado en el poligono), paso 15 min |
-| `clima-viento` | **Viento ahora (campo interpolado).** Tramo. | 52 | Open-Meteo (modelos ICON del DWD y GFS de la NOAA) | CC BY 4.0 | 2026-12-17T08:30 | 2026-12-17T07:42:36Z | [https://open-meteo.com/](https://open-meteo.com/) | interpolacion IDW vectorial sobre rejilla propia, barbas de 2 vertices; rejilla aparte para Canarias |
+| `clima-temperatura` | **Temperatura ahora (provincia).** Nombre, Temperatura (°C), Estado del cielo, Tramo, Tramo de viento. | 52 | Open-Meteo (modelos ICON del DWD y GFS de la NOAA) | CC BY 4.0 | 2026-12-17T12:30 | 2026-12-17T11:42:35Z | [https://open-meteo.com/](https://open-meteo.com/) | modelo ICON/GFS por provincia sobre el shape de nuts3_es.geojson (consulta en el centroide, pintado en el poligono), paso 15 min |
+| `clima-viento` | **Viento ahora (campo interpolado).** Tramo. | 52 | Open-Meteo (modelos ICON del DWD y GFS de la NOAA) | CC BY 4.0 | 2026-12-17T12:30 | 2026-12-17T11:42:35Z | [https://open-meteo.com/](https://open-meteo.com/) | interpolacion IDW vectorial sobre rejilla propia, barbas de 2 vertices; rejilla aparte para Canarias |
 
 ## Economía
 
@@ -431,11 +433,11 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 
 | Capa | Aporta | Objetos | Editor | Licencia | Fecha dato | Descargado | URL | Método |
 |---|---|---:|---|---|---|---|---|---|
-| `calidad-aire-vivo` | **Calidad del aire · ICA última hora.** Estación, Tipo de estación (tráfico, industrial o fondo), Categoría de calidad del aire. | 528 | MITECO · Índice Nacional de Calidad del Aire | Reutilización libre con atribución (© MITECO) | 2026-12-17T06:00:00 | 2026-12-17 | [https://ica.miteco.es/datos/ica-ultima-hora.csv](https://ica.miteco.es/datos/ica-ultima-hora.csv) | CSV nacional de la última hora; índice ≥10 se divide entre 10 y se marca parcial |
+| `calidad-aire-vivo` | **Calidad del aire · ICA última hora.** Estación, Tipo de estación (tráfico, industrial o fondo), Categoría de calidad del aire. | 528 | MITECO · Índice Nacional de Calidad del Aire | Reutilización libre con atribución (© MITECO) | 2026-12-17T10:00:00 | 2026-12-17 | [https://ica.miteco.es/datos/ica-ultima-hora.csv](https://ica.miteco.es/datos/ica-ultima-hora.csv) | CSV nacional de la última hora; índice ≥10 se divide entre 10 y se marca parcial |
 | `carburantes` | **Carburantes.** Provincia, Tipo de venta. | 11.466 | Secretaría de Estado de Energía | Reutilización con atribución (Ley 37/2007) | 02/12/2026 7:20:30 | 2026-12-17 | [https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburan…](https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/) | GET al JSON de estaciones terrestres; coma decimal |
 | `estaciones-cercanias` | **Estaciones de Cercanías.** Nombre. | 405 | Ministerio de Transportes (NAP) | Ley 37/2007 · reutilización | 2026-12-17 | 2026-12-17 | [https://nap.transportes.gob.es](https://nap.transportes.gob.es) | GTFS de Renfe Cercanías, tabla stops.txt |
-| `incendios-activos` | **Focos de calor activos (NASA FIRMS).** Potencia radiativa del fuego · píxel más intenso, Potencia radiativa del fuego · suma del foco, Zona. | 36 | NASA LANCE / EOSDIS | Datos abiertos NASA (FIRMS/LANCE) · atribución «NASA FIRMS» | 2026-12-17T07:42:34Z | 2026-12-17 | [https://firms.modaps.eosdis.nasa.gov/data/active_fire/](https://firms.modaps.eosdis.nasa.gov/data/active_fire/) | CSV por región de 24 h (MODIS C6.1 y VIIRS NOAA-20), sin clave; píxeles agrupados a 3 km |
-| `gtfsrt` | **Vehículos en vivo (GTFS-RT).** Velocidad. | 508 | GTFS-Realtime | condiciones del editor | 2026-12-17T07:42:33 | 2026-12-17T07:42:35 | [https://gtfsrt.renfe.com/vehicle_positions.pb](https://gtfsrt.renfe.com/vehicle_positions.pb) | protobuf GTFS-RT, refresco continuo |
+| `incendios-activos` | **Focos de calor activos (NASA FIRMS).** Potencia radiativa del fuego · píxel más intenso, Potencia radiativa del fuego · suma del foco, Zona. | 36 | NASA LANCE / EOSDIS | Datos abiertos NASA (FIRMS/LANCE) · atribución «NASA FIRMS» | 2026-12-17T11:42:33Z | 2026-12-17 | [https://firms.modaps.eosdis.nasa.gov/data/active_fire/](https://firms.modaps.eosdis.nasa.gov/data/active_fire/) | CSV por región de 24 h (MODIS C6.1 y VIIRS NOAA-20), sin clave; píxeles agrupados a 3 km |
+| `gtfsrt` | **Vehículos en vivo (GTFS-RT).** Velocidad. | 422 | GTFS-Realtime | condiciones del editor | 2026-12-17T11:42:32 | 2026-12-17T11:42:34 | [https://gtfsrt.renfe.com/vehicle_positions.pb](https://gtfsrt.renfe.com/vehicle_positions.pb) | protobuf GTFS-RT, refresco continuo |
 
 ## Riesgo
 
@@ -445,7 +447,7 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 | `aemet-zonas` | **Avisos AEMET (zonas).** Provincia, Zona, Nivel de alerta, Nivel de aviso, Estado. | 17 | AEMET · Meteoalerta | © AEMET, citar como autora | 20261213 | 2026-12-13T08:22:35 | [https://www.aemet.es/es/eltiempo/prediccion/avisos](https://www.aemet.es/es/eltiempo/prediccion/avisos) | tar.gz de GeoJSON de la pagina de avisos (sin clave) |
 | `fallas-qafi` | **Fallas activas del Cuaternario (QAFI v4).** Nombre. | 201 | IGME-CSIC · Quaternary Active Faults Database of Iberia (QAFI v4) | CC BY-SA 4.0 · compartir igual (atribuir a IGME-CSIC / QAFI) | 2026-11-25T21:52:28Z | 2026-11-25T21:52:28Z | [https://mapas.igme.es/gis/rest/services/BasesDatos/IGME_QAFI_…](https://mapas.igme.es/gis/rest/services/BasesDatos/IGME_QAFI_v4/MapServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson) | GeoJSON directo del MapServer (f=geojson). Sin WFS en el IGME: el WFSServer devuelve 400. Códigos numéricos traducidos con QAFI_v4_Guide.pdf |
 | `incendios-effis` | **Incendios forestales · superficie quemada (EFFIS).** Provincia, Superficie. | 9.952 | European Commission JRC · WFS mapserver EFFIS (capa MODIS burned area) | Copernicus: reutilización libre con atribución (© Unión Europea, Copernicus EMS · EFFIS) | 2026-11-25T21:08:59Z | 2026-11-25T21:08:59Z | [https://maps.effis.emergency.copernicus.eu/effis?service=WFS&…](https://maps.effis.emergency.copernicus.eu/effis?service=WFS&version=1.1.0&request=GetFeature&typeName=ms:modis.ba.poly&bbox=-18.5,27.5,4.6,44.0) | WFS 1.1.0 GML paginado por startIndex (el servidor no admite GeoJSON) → anillo exterior, redondeo a 4 decimales, decimado a 250 vértices |
-| `sismos` | **Sismos.** Tipo de magnitud sísmica, Profundidad. | 67 | seismicportal.eu | abierta con atribución | 2026-12-10 | 2026-12-17 | [https://www.seismicportal.eu/fdsnws/event/1/query](https://www.seismicportal.eu/fdsnws/event/1/query) | FDSN query con bbox de Espana |
+| `sismos` | **Sismos.** Tipo de magnitud sísmica, Profundidad. | 72 | seismicportal.eu | abierta con atribución | 2026-12-10 | 2026-12-17 | [https://www.seismicportal.eu/fdsnws/event/1/query](https://www.seismicportal.eu/fdsnws/event/1/query) | FDSN query con bbox de Espana |
 
 ## Red eléctrica
 

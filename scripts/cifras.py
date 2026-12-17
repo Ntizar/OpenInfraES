@@ -241,6 +241,8 @@ PATRONES = [
      lambda m, v: f"{m.group(1)}{v['entradas']}{m.group(3)}"),
     (r"(\| Capas servidas por WMS \(imagen\) \| )(\d+)( \|)",
      lambda m, v: f"{m.group(1)}{v['wms']}{m.group(3)}"),
+    # README, las wms citadas en prosa: «Hoy 7, como el ruido…». El número sale del visor.
+    (r"(\bHoy )(\d+)(, como el ruido)", lambda m, v: f"{m.group(1)}{v['wms']}{m.group(3)}"),
     (r"(\| Tamaño de `datos/` \| )([\d.]+)( MB \|)",
      lambda m, v: f"{m.group(1)}{v['tamano_mb']}{m.group(3)}"),
     # README, el catálogo citado en prosa: «—N entradas, incluidas las que no son capa—»

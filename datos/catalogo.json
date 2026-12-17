@@ -284,7 +284,9 @@
   "h2red",
   "hidrogeno-red",
   "interelec",
+  "demanda-calef-vivienda",
   "demanda-calefaccion",
+  "superficie-media-vivienda",
   "aeropuertos-evaluacion",
   "aglomeraciones-ruido",
   "caladas-portuarias",
@@ -601,24 +603,24 @@
   "vivienda-turistica",
   "carburantes"
  ],
- "generado": "2026-12-17T08:15:39",
+ "generado": "2026-12-17T12:08:06",
  "esquema": 1,
  "nota": "Contrato machine-readable del catálogo. La licencia va en tres estados: «pendiente» NO se expone en un MCP público hasta evaluarla.",
- "total": 362,
+ "total": 364,
  "resumen": {
-  "licencia_si": 352,
+  "licencia_si": 354,
   "licencia_pendiente": 6,
   "licencia_vetada": 4,
   "caducados": 1,
-  "oficiales": 330,
+  "oficiales": 332,
   "comunitarias": 32,
   "por_jerarquia": {
    "1": 302,
-   "2": 28,
+   "2": 30,
    "3": 32
   },
-  "descargables_ligeros": 205,
-  "kb_total": 697266.3
+  "descargables_ligeros": 207,
+  "kb_total": 697271.7
  },
  "avisos": {
   "pendiente": [
@@ -1146,9 +1148,9 @@
    "ultima_verificacion": "2026-12-17",
    "crs": "EPSG:4326",
    "features": 528,
-   "bytes": 167763,
-   "kb": 163.8,
-   "fecha_dato": "2026-12-17T06:00:00",
+   "bytes": 167907,
+   "kb": 164.0,
+   "fecha_dato": "2026-12-17T10:00:00",
    "fecha_descarga": "2026-12-17",
    "edad_dias": 0,
    "caducado": false
@@ -2012,8 +2014,8 @@
    "features": 52,
    "bytes": null,
    "kb": null,
-   "fecha_dato": "2026-12-17T08:30",
-   "fecha_descarga": "2026-12-17T07:42:36Z",
+   "fecha_dato": "2026-12-17T12:30",
+   "fecha_descarga": "2026-12-17T11:42:35Z",
    "edad_dias": -1,
    "caducado": false
   },
@@ -2042,8 +2044,8 @@
    "ultima_verificacion": "2026-12-17",
    "crs": "EPSG:4326",
    "features": 52,
-   "bytes": 48876,
-   "kb": 47.7,
+   "bytes": 48915,
+   "kb": 47.8,
    "fecha_dato": "2026-12-16T13:30",
    "fecha_descarga": null,
    "edad_dias": 0,
@@ -2074,10 +2076,10 @@
    "ultima_verificacion": "2026-12-17",
    "crs": "EPSG:4326",
    "features": 52,
-   "bytes": 48876,
-   "kb": 47.7,
-   "fecha_dato": "2026-12-17T08:30",
-   "fecha_descarga": "2026-12-17T07:42:36Z",
+   "bytes": 48915,
+   "kb": 47.8,
+   "fecha_dato": "2026-12-17T12:30",
+   "fecha_descarga": "2026-12-17T11:42:35Z",
    "edad_dias": -1,
    "caducado": false
   },
@@ -2106,10 +2108,10 @@
    "ultima_verificacion": "2026-12-17",
    "crs": "EPSG:4326",
    "features": 52,
-   "bytes": 54016,
-   "kb": 52.8,
-   "fecha_dato": "2026-12-17T08:30",
-   "fecha_descarga": "2026-12-17T07:42:36Z",
+   "bytes": 54489,
+   "kb": 53.2,
+   "fecha_dato": "2026-12-17T12:30",
+   "fecha_descarga": "2026-12-17T11:42:35Z",
    "edad_dias": -1,
    "caducado": false
   },
@@ -2175,6 +2177,38 @@
    "fecha_dato": "2025",
    "fecha_descarga": "2026-12-16",
    "edad_dias": 1,
+   "caducado": false
+  },
+  "demanda-calef-vivienda": {
+   "id": "demanda-calef-vivienda",
+   "titulo": "Demanda de calefacción por vivienda (provincia)",
+   "organismo": "MITMA",
+   "oficial": true,
+   "jerarquia": 2,
+   "jerarquia_txt": "organismo agregador",
+   "producto": "PDF ERESEE 2020 (estudio 02) tablas F39-F41 × F66-F68 -> provincial (centroide provincial)",
+   "alias_de": "",
+   "origen": "pdf",
+   "origen_txt": "PDF",
+   "origen_detalle": "Documento PDF del organismo",
+   "licencia": {
+    "estado": "si",
+    "nombre": "Reutilización Ley 37/2007 · MITMA (ERESEE 2020)",
+    "url_terminos": "https://www.mitma.gob.es/el-ministerio/planes-estrategicos/estrategia-a-largo-plazo-para-la-rehabilitacion-energetica-en-el-sector-de-la-edificacion-en-espana"
+   },
+   "endpoint": "https://cdn.mitma.gob.es/portal-web-drupal/planes_estartegicos/2_2020_aproximacion_demanda_residencial.pdf",
+   "modo": "foto",
+   "frecuencia_fuente": "estudio cerrado (ERESEE 2020, dic-2018)",
+   "ttl_segundos": 315360000,
+   "ttl_declarado": true,
+   "ultima_verificacion": "2026-12-17",
+   "crs": "EPSG:4326",
+   "features": 52,
+   "bytes": 15364,
+   "kb": 15.0,
+   "fecha_dato": "2018-12-01",
+   "fecha_descarga": "2026-12-17T12:07:22Z",
+   "edad_dias": 2938,
    "caducado": false
   },
   "demanda-calefaccion": {
@@ -2750,7 +2784,7 @@
    "kb": 1351.0,
    "fecha_dato": "2026-12-14T09:59:03Z",
    "fecha_descarga": "2026-12-14",
-   "edad_dias": 2,
+   "edad_dias": 3,
    "caducado": false
   },
   "estaciones-autobus": {
@@ -2782,7 +2816,7 @@
    "kb": 35.9,
    "fecha_dato": "2026-12-14T10:13:42Z",
    "fecha_descarga": "2026-12-17",
-   "edad_dias": 2,
+   "edad_dias": 3,
    "caducado": false
   },
   "estaciones-calidad-aire": {
@@ -3006,7 +3040,7 @@
    "kb": 52.3,
    "fecha_dato": null,
    "fecha_descarga": "2026-11-25T10:06:26Z",
-   "edad_dias": 21,
+   "edad_dias": 22,
    "caducado": false
   },
   "ferris-ign": {
@@ -3385,11 +3419,11 @@
    "ttl_declarado": true,
    "ultima_verificacion": "2026-12-17",
    "crs": "EPSG:4326",
-   "features": 508,
-   "bytes": 145012,
-   "kb": 141.6,
-   "fecha_dato": "2026-12-17T07:42:33",
-   "fecha_descarga": "2026-12-17T07:42:35",
+   "features": 422,
+   "bytes": 120478,
+   "kb": 117.7,
+   "fecha_dato": "2026-12-17T11:42:32",
+   "fecha_descarga": "2026-12-17T11:42:34",
    "edad_dias": 0,
    "caducado": false
   },
@@ -3614,7 +3648,7 @@
    "kb": 5581.5,
    "fecha_dato": "2026-12-14T09:45:44Z",
    "fecha_descarga": "2026-12-17",
-   "edad_dias": 2,
+   "edad_dias": 3,
    "caducado": false
   },
   "incendios-activos": {
@@ -3644,7 +3678,7 @@
    "features": 36,
    "bytes": 10208,
    "kb": 10.0,
-   "fecha_dato": "2026-12-17T07:42:34Z",
+   "fecha_dato": "2026-12-17T11:42:33Z",
    "fecha_descarga": "2026-12-17",
    "edad_dias": 0,
    "caducado": false
@@ -4574,7 +4608,7 @@
    "kb": 380.4,
    "fecha_dato": "2026-12-14T10:11:12Z",
    "fecha_descarga": "2026-12-14T10:11:12Z",
-   "edad_dias": 2,
+   "edad_dias": 3,
    "caducado": false
   },
   "madrid-tasacion": {
@@ -9470,7 +9504,7 @@
    "kb": 393.3,
    "fecha_dato": "2026-12-14T10:10:43Z",
    "fecha_descarga": "2026-12-14T10:10:43Z",
-   "edad_dias": 2,
+   "edad_dias": 3,
    "caducado": false
   },
   "nitratos": {
@@ -9502,7 +9536,7 @@
    "kb": 1469.2,
    "fecha_dato": "2026-12-14T10:08:43Z",
    "fecha_descarga": "2026-12-14T10:08:43Z",
-   "edad_dias": 2,
+   "edad_dias": 3,
    "caducado": false
   },
   "nuclear": {
@@ -9566,7 +9600,7 @@
    "kb": 8729.7,
    "fecha_dato": null,
    "fecha_descarga": "2026-11-25T09:41:27Z",
-   "edad_dias": 21,
+   "edad_dias": 22,
    "caducado": false
   },
   "ocio-ign": {
@@ -9630,7 +9664,7 @@
    "kb": 14.4,
    "fecha_dato": "2026-12-15 (año 2025, último publicado)",
    "fecha_descarga": "2026-12-15T08:32:51Z",
-   "edad_dias": 1,
+   "edad_dias": 2,
    "caducado": false
   },
   "otle-puertos": {
@@ -9662,7 +9696,7 @@
    "kb": 14.1,
    "fecha_dato": "2026-12-15 (año 2025 mercancías, 2025 pasajeros)",
    "fecha_descarga": "2026-12-15T08:32:51Z",
-   "edad_dias": 1,
+   "edad_dias": 2,
    "caducado": false
   },
   "paradas-autobus": {
@@ -9694,7 +9728,7 @@
    "kb": 45404.9,
    "fecha_dato": "2026-12-14T10:13:42Z",
    "fecha_descarga": "2026-12-17",
-   "edad_dias": 2,
+   "edad_dias": 3,
    "caducado": false
   },
   "paro-registrado": {
@@ -11006,7 +11040,7 @@
    "kb": 593.8,
    "fecha_dato": "2026-12-14T10:10:40Z",
    "fecha_descarga": "2026-12-14T10:10:40Z",
-   "edad_dias": 2,
+   "edad_dias": 3,
    "caducado": false
   },
   "recarga-vehiculos": {
@@ -11513,9 +11547,9 @@
    "ttl_declarado": true,
    "ultima_verificacion": "2026-12-17",
    "crs": "EPSG:4326",
-   "features": 67,
-   "bytes": 22102,
-   "kb": 21.6,
+   "features": 72,
+   "bytes": 23740,
+   "kb": 23.2,
    "fecha_dato": "2026-12-17",
    "fecha_descarga": "2026-12-17",
    "edad_dias": 0,
@@ -11647,6 +11681,38 @@
    "fecha_dato": "2026-08-07",
    "fecha_descarga": "2026-12-17",
    "edad_dias": 132,
+   "caducado": false
+  },
+  "superficie-media-vivienda": {
+   "id": "superficie-media-vivienda",
+   "titulo": "Superficie media de la vivienda (provincia)",
+   "organismo": "MITMA",
+   "oficial": true,
+   "jerarquia": 2,
+   "jerarquia_txt": "organismo agregador",
+   "producto": "PDF ERESEE 2020 (estudio 02) tablas F63-F65 × F66-F68 -> provincial (centroide provincial)",
+   "alias_de": "",
+   "origen": "pdf",
+   "origen_txt": "PDF",
+   "origen_detalle": "Documento PDF del organismo",
+   "licencia": {
+    "estado": "si",
+    "nombre": "Reutilización Ley 37/2007 · MITMA (ERESEE 2020)",
+    "url_terminos": "https://www.mitma.gob.es/el-ministerio/planes-estrategicos/estrategia-a-largo-plazo-para-la-rehabilitacion-energetica-en-el-sector-de-la-edificacion-en-espana"
+   },
+   "endpoint": "https://cdn.mitma.gob.es/portal-web-drupal/planes_estartegicos/2_2020_aproximacion_demanda_residencial.pdf",
+   "modo": "foto",
+   "frecuencia_fuente": "estudio cerrado (ERESEE 2020, dic-2018)",
+   "ttl_segundos": 315360000,
+   "ttl_declarado": true,
+   "ultima_verificacion": "2026-12-17",
+   "crs": "EPSG:4326",
+   "features": 52,
+   "bytes": 12174,
+   "kb": 11.9,
+   "fecha_dato": "2018-12-01",
+   "fecha_descarga": "2026-12-17T12:07:22Z",
+   "edad_dias": 2938,
    "caducado": false
   },
   "tejido-productivo": {
@@ -11902,7 +11968,7 @@
    "kb": 6944.9,
    "fecha_dato": "Estatal 2021 · Aragón 2022 · Comunitat Valenciana 2025 · Navarra 2025",
    "fecha_descarga": "2026-11-25T11:44:46Z",
-   "edad_dias": 21,
+   "edad_dias": 22,
    "caducado": false
   },
   "trafico-estaciones": {
@@ -11934,7 +12000,7 @@
    "kb": 353.2,
    "fecha_dato": "Canarias 2025 · Cataluña 2022",
    "fecha_descarga": "2026-11-25T11:43:25Z",
-   "edad_dias": 21,
+   "edad_dias": 22,
    "caducado": false
   },
   "trafico-imd": {
@@ -12094,7 +12160,7 @@
    "kb": 600.5,
    "fecha_dato": "2026-12-14T10:08:41Z",
    "fecha_descarga": "2026-12-14T10:08:41Z",
-   "edad_dias": 2,
+   "edad_dias": 3,
    "caducado": false
   },
   "vias-verdes": {

@@ -8,7 +8,7 @@
 
 **Visor:** <https://openinfraes-ntizar-ntizar.apps.nan.builders> · **Copia estática:** <https://ntizar.github.io/OpenInfraES/>
 
-**341 capas en 25 grupos temáticos** · 960.787 objetos · 1.711 campos distintos · 36 organismos · sin clave de API
+**343 capas en 25 grupos temáticos** · 960.810 objetos · 1.713 campos distintos · 36 organismos · sin clave de API
 
 OpenInfraES permite explorar infraestructuras de España, cruzar capas y consultar los datos desde un asistente. El visor muestra los objetos sobre el mapa. El servidor MCP permite contarlos, filtrarlos y recuperar su procedencia.
 
@@ -190,7 +190,7 @@ flowchart TD
 
 1. **Medido** — hay fichero, hay recibo y hay número. Se puede contar.
 2. **Servido por otro** — capas `wms`: se pintan pero no cuentan como capa con datos (son imagen, no
-   objetos). Hoy 7, como el ruido del MITECO o el relieve del IGN.
+   objetos). Hoy 11, como el ruido del MITECO o el relieve del IGN.
 3. **No lo tengo** — se dice. Nunca se pone un cero.
 
 ## Refrescos Hermes: integridad y concurrencia
@@ -242,16 +242,16 @@ Consulta las [colecciones del MITECO y su estado de incorporación](docs/DATOS-C
 | **Medio ambiente** | 27 | 25.416 |
 | **Servicios** | 11 | 179.871 |
 | **Generación** | 10 | 10.004 |
+| **Vivienda** | 10 | 8.671 |
 | **Ciudad** | 9 | 56.808 |
 | **Gas** | 8 | 851 |
-| **Vivienda** | 8 | 8.567 |
 | **Madrid** | 8 | 4.302 |
 | **Clima** | 7 | 4.867 |
 | **Economía** | 7 | 26.004 |
 | **DGT · Tráfico** | 7 | 23.811 |
 | **Almacenamiento** | 6 | 4.721 |
-| **Tiempo real** | 5 | 12.943 |
-| **Riesgo** | 5 | 10.238 |
+| **Tiempo real** | 5 | 12.857 |
+| **Riesgo** | 5 | 10.243 |
 | **Red eléctrica** | 4 | 5.593 |
 | **Cantabria** | 2 | 103 |
 | **Sanidad** | 2 | 3.951 |
@@ -260,7 +260,7 @@ Consulta las [colecciones del MITECO y su estado de incorporación](docs/DATOS-C
 | **Riesgo de inundación** | 2 | 3.115 |
 | **Patrimonio** | 1 | 20.116 |
 | **Mar** | 1 | 14.724 |
-| **Total** | **341** | **960.787** |
+| **Total** | **343** | **960.810** |
 <!-- INDICE:FIN -->
 
 **Transporte** — paradas de autobús del NAP, metro y cercanías, red de Adif y AVE, puertos y
@@ -303,7 +303,7 @@ estaciones de cercanías.
 **Riesgo** — avisos de AEMET, terremotos, alertas GDACS, superficie quemada y fallas activas.
 
 **Relieve, patrimonio, vivienda y sanidad** — sombreado y curvas de nivel, patrimonio del IGN,
-vivienda y equipamientos sanitarios.
+vivienda (parque, protección y demanda de calefacción, ERESEE 2020) y equipamientos sanitarios.
 
 **El INE, entero.** Además de las capas, hay un catálogo de series del INE levantado preguntando al
 propio servicio: qué operaciones tiene (166), cuáles son sus tablas y, dentro de cada tabla, qué
@@ -425,11 +425,11 @@ El monitor está programado dos veces por hora. Una versión inesperada, una cif
 
 | | |
 |---|---|
-| Capas en el visor | **341** |
+| Capas en el visor | **343** |
 | Grupos temáticos | **25** |
-| Objetos | **960.787** |
-| Campos distintos documentados | **1.711** |
-| Entradas en el catálogo | **362** |
+| Objetos | **960.810** |
+| Campos distintos documentados | **1.713** |
+| Entradas en el catálogo | **364** |
 | Organismos citados | **36** |
 | Capas servidas por WMS (imagen) | 11 |
 | Tamaño de `datos/` | 809 MB |

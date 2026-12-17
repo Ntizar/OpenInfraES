@@ -1,0 +1,17 @@
+{
+ "fecha": "2026-12-17T12:07:22Z",
+ "descargado": "2026-12-17T12:07:22Z",
+ "capa": "superficie_media_vivienda",
+ "fichero": "datos/superficie_media_vivienda.geojson",
+ "titulo": "Superficie media de la vivienda (provincia)",
+ "fuente": "MITMA · ERESEE 2020",
+ "editor": "MITMA · ERESEE 2020 (estudio 02, dic-2018)",
+ "url": "https://cdn.mitma.gob.es/portal-web-drupal/planes_estartegicos/2_2020_aproximacion_demanda_residencial.pdf",
+ "licencia": "Reutilización Ley 37/2007 · MITMA (ERESEE 2020)",
+ "features": 52,
+ "fecha_dato": "2018-12-01",
+ "metodo": "PDF ERESEE 2020 (estudio 02) tablas F63-F65 × F66-F68 -> provincial (centroide provincial)",
+ "nota": "posición = centroide provincial (dibujo, no sede)",
+ "aviso": "superficie media por vivienda (viviendas principales, Censo 2011), ponderada por el número de viviendas de cada clúster; Ceuta y Melilla sin dato",
+ "bytes": 12174
+}
