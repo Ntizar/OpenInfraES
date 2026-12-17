@@ -2184,6 +2184,23 @@
    "origen_txt": "Elaborado",
    "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes"
   },
+  "demanda-calefaccion": {
+   "capa": "demanda-calefaccion",
+   "titulo": "Demanda de calefacción de las viviendas (provincia)",
+   "fuente": "MITMA · ERESEE 2020",
+   "editor": "MITMA · ERESEE 2020 (estudio 02, dic-2018)",
+   "licencia": "Reutilización Ley 37/2007 · MITMA (ERESEE 2020)",
+   "actualizado": "2026-12-17T08:14:42Z",
+   "descargado": "2026-12-17T08:14:42Z",
+   "features": 52,
+   "fecha_dato": "2018-12-01",
+   "url": "https://cdn.mitma.gob.es/portal-web-drupal/planes_estartegicos/2_2020_aproximacion_demanda_residencial.pdf",
+   "metodo": "PDF ERESEE 2020 (estudio 02) tablas F49/F50 -> provincial (centroide provincial)",
+   "origen": "pdf",
+   "origen_txt": "PDF",
+   "origen_detalle": "Documento PDF del organismo",
+   "bytes": 14056
+  },
   "demarcaciones-marinas": {
    "capa": "demarcaciones-marinas",
    "titulo": "Demarcaciones marinas",
@@ -6214,5 +6231,5 @@
    "kb": 6
   }
  },
- "total_capas": 361
+ "total_capas": 362
 }

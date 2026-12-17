@@ -2,7 +2,7 @@
 
 <!-- GENERADO por scripts/indice_datos.py — no editar a mano. -->
 
-**340 capas de datos · 960.735 objetos · 25 grupos · 11 capas WMS · actualizado el 2026-12-17.**
+**341 capas de datos · 960.787 objetos · 25 grupos · 11 capas WMS · actualizado el 2026-12-17.**
 
 Cada fila dice **qué información aporta la capa** (título y campos con los que se consulta), cuántos objetos tiene, **quién publica el dato**, con qué licencia, de cuándo es el dato y la URL exacta de la fuente. Las capas WMS y los intermedios del pipeline van en secciones aparte: no son capas de datos.
 
@@ -19,10 +19,10 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 | [Generación](#generación) | 10 | 10.004 |
 | [Ciudad](#ciudad) | 9 | 56.808 |
 | [Gas](#gas) | 8 | 851 |
+| [Vivienda](#vivienda) | 8 | 8.567 |
 | [Madrid](#madrid) | 8 | 4.302 |
 | [Clima](#clima) | 7 | 4.867 |
 | [Economía](#economía) | 7 | 26.004 |
-| [Vivienda](#vivienda) | 7 | 8.515 |
 | [DGT · Tráfico](#dgt-tráfico) | 7 | 23.811 |
 | [Almacenamiento](#almacenamiento) | 6 | 4.721 |
 | [Tiempo real](#tiempo-real) | 5 | 12.943 |
@@ -35,7 +35,7 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 | [Riesgo de inundación](#riesgo-de-inundación) | 2 | 3.115 |
 | [Patrimonio](#patrimonio) | 1 | 20.116 |
 | [Mar](#mar) | 1 | 14.724 |
-| **Total** | **340** | **960.735** |
+| **Total** | **341** | **960.787** |
 
 ## Agua
 
@@ -354,6 +354,19 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 | `h2red` | **Red de hidrógeno (PCI).** Nombre, Categoría de calidad del aire, Descripción, Estado, Estado de la actuación PCI, Longitud (km). | 10 | MITECO | CC-BY-4.0 | 2026-08-06 | 2026-12-17 | [https://www.miteco.gob.es](https://www.miteco.gob.es) | Red de hidrógeno (PCI) |
 | `refinerias` | **Refinerías.** Provincia, Nombre, Categoría de calidad del aire, Estado, Capacidad de refino, Capacidad de refino: verificación. | 10 | CORES | CC-BY-4.0 | 2026-08-09 | 2026-12-17 | [https://www.cores.es](https://www.cores.es) | Refinerías del sistema petrolífero |
 
+## Vivienda
+
+| Capa | Aporta | Objetos | Editor | Licencia | Fecha dato | Descargado | URL | Método |
+|---|---|---:|---|---|---|---|---|---|
+| `demanda-calefaccion` | **Demanda de calefacción de las viviendas (provincia).** Provincia, Comunidad autónoma, Zona climática. | 52 | MITMA · ERESEE 2020 (estudio 02, dic-2018) | Reutilización Ley 37/2007 · MITMA (ERESEE 2020) | 2018-12-01 | 2026-12-17T08:14:42Z | [https://cdn.mitma.gob.es/portal-web-drupal/planes_estartegico…](https://cdn.mitma.gob.es/portal-web-drupal/planes_estartegicos/2_2020_aproximacion_demanda_residencial.pdf) | PDF ERESEE 2020 (estudio 02) tablas F49/F50 -> provincial (centroide provincial) |
+| `parque-viviendas` | **Parque de viviendas (provincia/CCAA).** Provincia, Comunidad autónoma, Año, Categoría de calidad del aire. | 51 | Ministerio de Vivienda y Agenda Urbana | CC BY 4.0 | — | — | [https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP…](https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP002_01.csv) | CSV MIVAU VDP002_01 -> provincial (último periodo, centroide provincial) |
+| `ine-ipv` | **Precio de la vivienda (variación anual).** Nombre, Superficie, Población, Tramo de población, Tramo de densidad, Tramo de paro. | 19 | INE (padrón y EPA) + Eurostat (geometrías NUTS 2021) | datos abiertos INE · Eurostat CC BY 4.0 | 2026-12-17 | 2026-12-17 | [https://www.ine.es/jaxiT3/Tabla.htm?t=79540](https://www.ine.es/jaxiT3/Tabla.htm?t=79540) | Índice de Precios de la Vivienda del INE (tabla 79540) sobre polígonos NUTS 2021 |
+| `precio-suelo` | **Precio medio del suelo (€/m², provincia).** Provincia, Comunidad autónoma, Año, Tramo de población, Nivel de alerta. | 54 | Ministerio de Vivienda y Agenda Urbana | CC BY 4.0 | — | — | [https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP…](https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP004_01.csv) | CSV MIVAU VDP004_01 -> provincial (último periodo, centroide provincial) |
+| `madrid-tasacion` | **Tasación libre · municipios de Madrid · 2T 2026 (€/m²).** Provincia, Nombre, Comunidad autónoma, Tramo. | 179 | Comunidad de Madrid | CC BY 4.0 | 2026T2 | 2026-12-13 | [https://datos.comunidad.madrid/dataset/valor_tasado_vivienda_…](https://datos.comunidad.madrid/dataset/valor_tasado_vivienda_municipio_antiguedad) | Vivienda libre, €/m². Municipios de más de 25.000 habitantes. Sin dato no implica precio cero. |
+| `valor-tasado` | **Valor tasado de la vivienda (provincia).** Provincia, Año, Comunidad autónoma. | 49 | Ministerio de Vivienda y Agenda Urbana | CC BY 4.0 | — | — | [https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP…](https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP006_01.csv) | CSV MIVAU VDP006_01 -> provincial (último periodo, centroide provincial) |
+| `vivienda-protegida` | **Vivienda protegida y rehabilitación (provincia).** Provincia, Comunidad autónoma, Año, Estado. | 52 | Ministerio de Vivienda y Agenda Urbana | CC BY 4.0 | — | — | [https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP…](https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP007_01.csv) | CSV MIVAU VDP007_01 -> provincial (último periodo, centroide provincial) |
+| `vivienda-turistica` | **Viviendas turísticas por municipio (INE).** Provincia, Año del dato de vivienda turística. | 8.111 | INE | datos abiertos INE · reutilización con atribución | 2026 | 2026-12-16 | [https://www.ine.es/jaxiT3/Tabla.htm?t=39363](https://www.ine.es/jaxiT3/Tabla.htm?t=39363) | API Tempus3 (tablas 39363 y 39366) por código de municipio; punto en el centro del bbox municipal, que solo sirve para dibujar |
+
 ## Madrid
 
 | Capa | Aporta | Objetos | Editor | Licencia | Fecha dato | Descargado | URL | Método |
@@ -390,18 +403,6 @@ El total de objetos cuenta cada fichero una vez por grupo. Hay capas que son dos
 | `tejido-productivo` | **Ocupados por rama de actividad (Censo 2024).** Provincia, Año del dato de ocupación. | 4.143 | INE | datos abiertos INE · reutilización con atribución | 2024 | 2026-12-16 | [https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/69995.csv](https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/69995.csv) | CSV de jaxiT3 (tabla 69995), filtrado a 16+ años y ambos sexos; el municipio sale del código de la primera columna, sin cruce por nombre; punto en el centro del bbox municipal |
 | `paro-registrado` | **Paro registrado por municipio (11/2026).** Provincia, Año del dato de paro. | 6.548 | Servicio Público de Empleo Estatal | datos abiertos SEPE · reutilización con atribución | 2026-11 | 2026-12-14 | [https://sede.sepe.gob.es/es/portaltrabaja/resources/sede/dato…](https://sede.sepe.gob.es/es/portaltrabaja/resources/sede/datos_abiertos/datos/Paro_por_municipios_2026_csv.csv) | CSV mensual del SEPE (Paro_por_municipios) leído por código de municipio de 5 dígitos; los valores «<5» son secreto estadístico y se dejan sin dato; punto en el centro del bbox municipal, que solo sirve para dibujar |
 | `ine-pib` | **PIB por habitante.** Nombre, Superficie, Población, Tramo de población, Tramo de densidad, Tramo de paro. | 19 | INE (padrón y EPA) + Eurostat (geometrías NUTS 2021) | datos abiertos INE · Eurostat CC BY 4.0 | 2026-12-17 | 2026-12-17 | [https://www.ine.es/jaxiT3/Tabla.htm?t=80109](https://www.ine.es/jaxiT3/Tabla.htm?t=80109) | Contabilidad Regional del INE (tabla 80109) entre el padrón, sobre polígonos NUTS 2021 |
-
-## Vivienda
-
-| Capa | Aporta | Objetos | Editor | Licencia | Fecha dato | Descargado | URL | Método |
-|---|---|---:|---|---|---|---|---|---|
-| `parque-viviendas` | **Parque de viviendas (provincia/CCAA).** Provincia, Comunidad autónoma, Año, Categoría de calidad del aire. | 51 | Ministerio de Vivienda y Agenda Urbana | CC BY 4.0 | — | — | [https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP…](https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP002_01.csv) | CSV MIVAU VDP002_01 -> provincial (último periodo, centroide provincial) |
-| `ine-ipv` | **Precio de la vivienda (variación anual).** Nombre, Superficie, Población, Tramo de población, Tramo de densidad, Tramo de paro. | 19 | INE (padrón y EPA) + Eurostat (geometrías NUTS 2021) | datos abiertos INE · Eurostat CC BY 4.0 | 2026-12-17 | 2026-12-17 | [https://www.ine.es/jaxiT3/Tabla.htm?t=79540](https://www.ine.es/jaxiT3/Tabla.htm?t=79540) | Índice de Precios de la Vivienda del INE (tabla 79540) sobre polígonos NUTS 2021 |
-| `precio-suelo` | **Precio medio del suelo (€/m², provincia).** Provincia, Comunidad autónoma, Año, Tramo de población, Nivel de alerta. | 54 | Ministerio de Vivienda y Agenda Urbana | CC BY 4.0 | — | — | [https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP…](https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP004_01.csv) | CSV MIVAU VDP004_01 -> provincial (último periodo, centroide provincial) |
-| `madrid-tasacion` | **Tasación libre · municipios de Madrid · 2T 2026 (€/m²).** Provincia, Nombre, Comunidad autónoma, Tramo. | 179 | Comunidad de Madrid | CC BY 4.0 | 2026T2 | 2026-12-13 | [https://datos.comunidad.madrid/dataset/valor_tasado_vivienda_…](https://datos.comunidad.madrid/dataset/valor_tasado_vivienda_municipio_antiguedad) | Vivienda libre, €/m². Municipios de más de 25.000 habitantes. Sin dato no implica precio cero. |
-| `valor-tasado` | **Valor tasado de la vivienda (provincia).** Provincia, Año, Comunidad autónoma. | 49 | Ministerio de Vivienda y Agenda Urbana | CC BY 4.0 | — | — | [https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP…](https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP006_01.csv) | CSV MIVAU VDP006_01 -> provincial (último periodo, centroide provincial) |
-| `vivienda-protegida` | **Vivienda protegida y rehabilitación (provincia).** Provincia, Comunidad autónoma, Año, Estado. | 52 | Ministerio de Vivienda y Agenda Urbana | CC BY 4.0 | — | — | [https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP…](https://cdn.mivau.gob.es/portal-web-mivau/Datos_MIVAU/CSV/VDP007_01.csv) | CSV MIVAU VDP007_01 -> provincial (último periodo, centroide provincial) |
-| `vivienda-turistica` | **Viviendas turísticas por municipio (INE).** Provincia, Año del dato de vivienda turística. | 8.111 | INE | datos abiertos INE · reutilización con atribución | 2026 | 2026-12-16 | [https://www.ine.es/jaxiT3/Tabla.htm?t=39363](https://www.ine.es/jaxiT3/Tabla.htm?t=39363) | API Tempus3 (tablas 39363 y 39366) por código de municipio; punto en el centro del bbox municipal, que solo sirve para dibujar |
 
 ## DGT · Tráfico
 

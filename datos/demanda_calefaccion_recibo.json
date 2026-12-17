@@ -1,0 +1,17 @@
+{
+ "fecha": "2026-12-17T08:14:42Z",
+ "descargado": "2026-12-17T08:14:42Z",
+ "capa": "demanda_calefaccion",
+ "fichero": "datos/demanda_calefaccion.geojson",
+ "titulo": "Demanda de calefacción de las viviendas (provincia)",
+ "fuente": "MITMA · ERESEE 2020",
+ "editor": "MITMA · ERESEE 2020 (estudio 02, dic-2018)",
+ "url": "https://cdn.mitma.gob.es/portal-web-drupal/planes_estartegicos/2_2020_aproximacion_demanda_residencial.pdf",
+ "licencia": "Reutilización Ley 37/2007 · MITMA (ERESEE 2020)",
+ "features": 52,
+ "fecha_dato": "2018-12-01",
+ "metodo": "PDF ERESEE 2020 (estudio 02) tablas F49/F50 -> provincial (centroide provincial)",
+ "nota": "posición = centroide provincial (dibujo, no sede)",
+ "aviso": "demanda media por superficie del parque residencial (no consumo real ni demanda por vivienda); Ceuta y Melilla sin dato (nd), Canarias 0,0; base provincial de Urban3R (urban3r.es)",
+ "bytes": 14056
+}
