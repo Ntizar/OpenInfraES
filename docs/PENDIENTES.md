@@ -243,6 +243,20 @@ Hechos de esta lista: el 1 (relieve) y el 4 (focos activos), ver abajo por qué 
 - Existe `embalses` con volumen. Añadir **cota** permitiría ordenar bombeo superior/inferior
   de verdad, no por proximidad.
 
+### 14. Normatia MCP v2 — candidato, no integrado (17-dic-2026)
+
+- MCP de normativa y parcelario: `https://mcp.normatia.com/mcp/` (Streamable HTTP), **11 herramientas**:
+  parcela (referencia catastral, afecciones, planeamiento), datos técnicos del municipio (zona
+  climática, sismicidad, nieve, viento, lluvia, radón), normativa y el motor `ask`.
+- **No es dato abierto**: exige clave `Authorization: Bearer sk-normatia-…` (comprobado: 401
+  `missing_api_key` sin clave) y cobra créditos — 0,1 por dato, 1 por ficha de parcela con
+  afecciones y planeamiento, 5 por consulta `ask`. Las claves de prueba (`sk-normatia-test-…`)
+  no valen en el MCP (`test_key_not_supported`).
+- Si se integra: dos puertas como «¿Cómo va España?» —`es.normatia.catalogo` y
+  `es.normatia.consultar`— con la clave en `.env` (`NORMATIA_API_KEY`, permisos `mcp` y `data`)
+  y tope de gasto; `ask` solo con permiso expreso.
+- Decisión de David (17-dic-2026): **dejarlo apuntado; no integrarlo ahora**.
+
 ---
 
 ## Descartado conscientemente
