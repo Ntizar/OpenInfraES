@@ -2,15 +2,15 @@
  "capa": "vocabulario",
  "titulo": "Vocabulario de códigos de las fuentes",
  "fuente": "datos/vocabulario.json (a mano) medido sobre los GeoJSON publicados",
- "generado": "2026-12-17T18:31:40Z",
+ "generado": "2026-12-17T20:22:06Z",
  "campos_declarados": 26,
  "codigos_comunes": 9,
  "sin_diccionario": 9,
- "campos_enumerados": 347,
+ "campos_enumerados": 372,
  "campos_con_diccionario": 74,
- "campos_con_huecos": 276,
- "valores": 428661,
- "cobertura_pct": 38.48,
+ "campos_con_huecos": 301,
+ "valores": 444612,
+ "cobertura_pct": 37.1,
  "huecos": {
   "aeropuertos-evaluacion.nationalco": {
    "A_LEBL": 1,
@@ -410,6 +410,52 @@
    "CEUTA": 3,
    "MELILLA": 3
   },
+  "miteco-agua-estado-masas-aguaspf-2027-a-global.niv_conf_qu": {
+   "S": 390,
+   "M": 374,
+   "B": 359,
+   "A": 208
+  },
+  "miteco-agua-estado-masas-aguaspf-2027-a-global.nom_demarc": {
+   "EBRO": 195,
+   "TAJO": 168,
+   "GUADIANA": 135,
+   "GUADALQUIVIR": 111,
+   "JUCAR": 77,
+   "DUERO": 62,
+   "SEGURA": 37,
+   "TENERIFE": 8,
+   "FUERTEVENTURA": 6,
+   "LANZAROTE": 6,
+   "MELILLA": 3,
+   "CEUTA": 3
+  },
+  "miteco-agua-estado-masas-aguaspf-2027-a-global.est_qu_cod": {
+   "U": 92
+  },
+  "miteco-agua-estado-masas-aguaspf-2027-a-qui.niv_conf_qu": {
+   "S": 390,
+   "M": 374,
+   "B": 359,
+   "A": 208
+  },
+  "miteco-agua-estado-masas-aguaspf-2027-a-qui.nom_demarc": {
+   "EBRO": 195,
+   "TAJO": 168,
+   "GUADIANA": 135,
+   "GUADALQUIVIR": 111,
+   "JUCAR": 77,
+   "DUERO": 62,
+   "SEGURA": 37,
+   "TENERIFE": 8,
+   "FUERTEVENTURA": 6,
+   "LANZAROTE": 6,
+   "MELILLA": 3,
+   "CEUTA": 3
+  },
+  "miteco-agua-estado-masas-aguaspf-2027-a-qui.est_qu_cod": {
+   "U": 92
+  },
   "miteco-agua-estado-masas-aguasub-2027-global.nom_demarc": {
    "EBRO": 105,
    "GUADALQUIVIR": 86,
@@ -687,6 +733,97 @@
    "ALIA": 1,
    "GUADALUPE": 1
   },
+  "miteco-agua-masas-aguaspf-2021-a.categoria": {
+   "RW": 422,
+   "LW": 324,
+   "CW": 260,
+   "TW": 186
+  },
+  "miteco-agua-masas-aguaspf-2021-a.dh_nom": {
+   "EBRO": 185,
+   "GUADIANA": 117,
+   "GUADALQUIVIR": 108,
+   "TAJO": 74,
+   "DUERO": 61,
+   "SEGURA": 37,
+   "TENERIFE": 8,
+   "LANZAROTE": 6,
+   "FUERTEVENTURA": 6,
+   "CEUTA": 3,
+   "MELILLA": 3
+  },
+  "miteco-agua-masas-aguaspf-2027-a.tipo_zona": {
+   "waterBody": 1331
+  },
+  "miteco-agua-masas-aguaspf-2027-a.tipo_zon_esp": {
+   "lakeWaterBody": 885,
+   "coastalWaterBody": 260,
+   "transitionalWaterBody": 186
+  },
+  "miteco-agua-masas-aguaspf-2027-a.esq_cod_ddhh": {
+   "euSubUnitCode": 1331
+  },
+  "miteco-agua-masas-aguaspf-2027-a.esq_cod_masa": {
+   "euSurfaceWaterBodyCode": 1331
+  },
+  "miteco-agua-masas-aguaspf-2027-a.esq_prede_id": {
+   "euSurfaceWaterBodyCode": 31
+  },
+  "miteco-agua-masas-aguaspf-2027-a.evolucion": {
+   "noChange": 58,
+   "changeCode": 5,
+   "changeExtendedArea": 4
+  },
+  "miteco-agua-masas-aguaspf-2027-a.nom_ddhh": {
+   "EBRO": 195,
+   "TAJO": 168,
+   "GUADIANA": 135,
+   "GUADALQUIVIR": 111,
+   "DUERO": 62,
+   "SEGURA": 37,
+   "TENERIFE": 8,
+   "FUERTEVENTURA": 6,
+   "LANZAROTE": 6,
+   "MELILLA": 3,
+   "CEUTA": 3
+  },
+  "miteco-agua-masas-aguaspf-2027-a.nom_tipo_na": {
+   "MESOHALINO": 17,
+   "OLIGOHALINO": 11,
+   "EUHALINO": 8,
+   "SALINAS": 6
+  },
+  "miteco-agua-masas-aguasub-2027.evolucion": {
+   "noChange": 426,
+   "changeExtendedArea": 14,
+   "changeReducedArea": 3,
+   "changeCode": 2
+  },
+  "miteco-agua-masas-aguasub-2027.tipo_zona": {
+   "waterBody": 804
+  },
+  "miteco-agua-masas-aguasub-2027.tipo_zon_esp": {
+   "groundWaterBody": 804
+  },
+  "miteco-agua-masas-aguasub-2027.esq_cod_masa": {
+   "euGroundWaterBodyCode": 804
+  },
+  "miteco-agua-masas-aguasub-2027.esq_prede_id": {
+   "euGroundWaterBodyCode": 102
+  },
+  "miteco-agua-masas-aguasub-2027.nom_ddhh": {
+   "EBRO": 105,
+   "GUADALQUIVIR": 86,
+   "DUERO": 64,
+   "SEGURA": 63,
+   "TAJO": 26,
+   "GUADIANA": 20,
+   "FUERTEVENTURA": 4,
+   "TENERIFE": 4,
+   "MELILLA": 3,
+   "LANZAROTE": 2,
+   "CEUTA": 1
+  },
   "miteco-agua-masas-aguasub-nbec-2027.nomdemarc": {
    "SEGURA": 38,
    "GUADALQUIVIR": 33,
@@ -817,6 +954,24 @@
    "MARESME": 1,
    "OSONA": 1,
    "GARROTXA": 1
+  },
+  "miteco-agua-zonas-vulnerables-2019.nom_zv": {
+   "MARESME": 1,
+   "OSONA": 1,
+   "GARROTXA": 1
+  },
+  "miteco-agua-zonas-vulnerables-2019.cod_zv": {
+   "ES70GC001": 1,
+   "ES70GC002": 1,
+   "ES70GC003": 1,
+   "ES70GC004": 1,
+   "ES70GC005": 1,
+   "ES70GC007": 1,
+   "ES70GC008": 1,
+   "ES70LG004": 1,
+   "ES70LG005": 1,
+   "ES70LP005": 1,
+   "ES70TF004": 1
   },
   "miteco-agua-zonas-vulnerables-2021.nom_zv": {
    "CERDANYA": 1,
@@ -1045,6 +1200,13 @@
   },
   "miteco-costas-zim-area-imp-medamb-q100.afe_ma_dma": {
    "LEVE": 1
+  },
+  "miteco-costas-zim-laminas-q100.demarcacio": {
+   "TENERIFE": 32,
+   "LANZAROTE": 28,
+   "FUERTEVENTURA": 26,
+   "SEGURA": 21,
+   "EBRO": 1
   },
   "miteco-costas-zim-ptos-esp-import-q100.clasi_afec": {
    "LEVE": 261,
@@ -1478,5 +1640,5 @@
    "SUBSUELO": 1
   }
  },
- "texto": "347 campos enumerados · 38.5% de los valores con etiqueta · 276 campos con códigos sin traducir"
+ "texto": "372 campos enumerados · 37.1% de los valores con etiqueta · 301 campos con códigos sin traducir"
 }

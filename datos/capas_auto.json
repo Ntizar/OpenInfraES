@@ -552,6 +552,66 @@
   "on": false
  },
  {
+  "id": "miteco-agua-masas-aguaspf-2027-a",
+  "grupo": "Agua",
+  "label": "Masas de agua superficial (polígonos)",
+  "tipo": "poligono",
+  "color": "#0ea5e9",
+  "fichero": "datos/miteco-agua-masas-aguaspf-2027-a.geojson",
+  "popupTitulo": "nombre_masa",
+  "tituloFijo": "Masas de agua superficial (polígonos)",
+  "campos": {
+   "nombre_masa": "nombre_masa",
+   "namespace": "namespace",
+   "nombre_int": "nombre_int",
+   "cod_masa": "cod_masa",
+   "cod_ddhh": "cod_ddhh",
+   "cod_tipo_na": "cod_tipo_na",
+   "nom_tipo_na": "nom_tipo_na",
+   "tipo_calib": "tipo_calib"
+  },
+  "etiquetas": {
+   "nombre_masa": "Masa de agua",
+   "namespace": "Namespace",
+   "nombre_int": "Nombre int",
+   "cod_masa": "Código de masa",
+   "cod_ddhh": "Demarcación",
+   "cod_tipo_na": "Cod tipo na",
+   "nom_tipo_na": "Nom tipo na",
+   "tipo_calib": "Tipo calib"
+  },
+  "zoomMin": 7,
+  "on": false
+ },
+ {
+  "id": "miteco-agua-uudd-urbana-2027-a",
+  "grupo": "Agua",
+  "label": "Unidades de demanda urbana (polígonos)",
+  "tipo": "poligono",
+  "color": "#0ea5e9",
+  "fichero": "datos/miteco-agua-uudd-urbana-2027-a.geojson",
+  "popupTitulo": "tituloFijo",
+  "tituloFijo": "Unidades de demanda urbana (polígonos)",
+  "campos": {
+   "cod_euud": "cod_euud",
+   "cod_eudh": "cod_eudh",
+   "cod_ud": "cod_ud",
+   "cod_se": "cod_se",
+   "nom_ud": "nom_ud",
+   "observaciones": "observaciones"
+  },
+  "etiquetas": {
+   "cod_euud": "Cod euud",
+   "cod_eudh": "Cod eudh",
+   "cod_ud": "Cod ud",
+   "cod_se": "Cod se",
+   "nom_ud": "Nom ud",
+   "observaciones": "Observaciones"
+  },
+  "zoomMin": 7,
+  "on": false
+ },
+ {
   "id": "miteco-agua-zi-presasdemolidas",
   "grupo": "Agua",
   "label": "Azudes y pequeñas presas obsoletas demolidas",
@@ -707,6 +767,38 @@
    "zp_nitra": "Zp nitra",
    "zp_abast": "Zp abast",
    "zp_otras": "Zp otras"
+  },
+  "zoomMin": 7,
+  "on": false
+ },
+ {
+  "id": "miteco-agua-masas-aguasub-2027",
+  "grupo": "Agua",
+  "label": "Masas de agua subterránea",
+  "tipo": "poligono",
+  "color": "#0ea5e9",
+  "fichero": "datos/miteco-agua-masas-aguasub-2027.geojson",
+  "popupTitulo": "namespace",
+  "tituloFijo": "Masas de agua subterránea",
+  "campos": {
+   "namespace": "namespace",
+   "nombre_int": "nombre_int",
+   "cod_masa": "cod_masa",
+   "cod_ddhh": "cod_ddhh",
+   "fecha_ini": "fecha_ini",
+   "fecha_fin": "fecha_fin",
+   "tipo_zona": "tipo_zona",
+   "tipo_zon_esp": "tipo_zon_esp"
+  },
+  "etiquetas": {
+   "namespace": "Namespace",
+   "nombre_int": "Nombre int",
+   "cod_masa": "Código de masa",
+   "cod_ddhh": "Demarcación",
+   "fecha_ini": "Fecha ini",
+   "fecha_fin": "Fecha fin",
+   "tipo_zona": "Tipo de zona",
+   "tipo_zon_esp": "Tipo zon esp"
   },
   "zoomMin": 7,
   "on": false
@@ -3086,6 +3178,38 @@
   "on": false
  },
  {
+  "id": "miteco-costas-zim-laminas-q100",
+  "grupo": "Costas",
+  "label": "Zona inundable marina · T=100",
+  "tipo": "poligono",
+  "color": "#06b6d4",
+  "fichero": "datos/miteco-costas-zim-laminas-q100.geojson",
+  "popupTitulo": "tituloFijo",
+  "tituloFijo": "Zona inundable marina · T=100",
+  "campos": {
+   "tipo_zona": "tipo_zona",
+   "tipo_est": "tipo_est",
+   "fecha": "fecha",
+   "id_zona": "id_zona",
+   "zona": "zona",
+   "long_km": "long_km",
+   "area_km2": "area_km2",
+   "hipotesis": "hipotesis"
+  },
+  "etiquetas": {
+   "tipo_zona": "Tipo de zona",
+   "tipo_est": "Tipo de estación",
+   "fecha": "Fecha",
+   "id_zona": "Zona",
+   "zona": "Zona",
+   "long_km": "Long km",
+   "area_km2": "Area km2",
+   "hipotesis": "Hipotesis"
+  },
+  "zoomMin": 7,
+  "on": false
+ },
+ {
   "id": "miteco-costas-zim-poblacion-afect-q100",
   "grupo": "Costas",
   "label": "Riesgo a la población de origen marino · T=100",
@@ -3302,6 +3426,38 @@
   "on": false
  },
  {
+  "id": "miteco-agua-masas-aguaspf-2021-a",
+  "grupo": "Agua",
+  "label": "Masas de agua superficial (2021)",
+  "tipo": "poligono",
+  "color": "#0ea5e9",
+  "fichero": "datos/miteco-agua-masas-aguaspf-2021-a.geojson",
+  "popupTitulo": "tituloFijo",
+  "tituloFijo": "Masas de agua superficial (2021)",
+  "campos": {
+   "cod_masa": "cod_masa",
+   "tipona_cod": "tipona_cod",
+   "tipona_nom": "tipona_nom",
+   "tipocalib": "tipocalib",
+   "num_tipocalib": "num_tipocalib",
+   "nom_masa": "nom_masa",
+   "superf_km2": "superf_km2",
+   "dh_cod": "dh_cod"
+  },
+  "etiquetas": {
+   "cod_masa": "Código de masa",
+   "tipona_cod": "Tipona cod",
+   "tipona_nom": "Tipona nom",
+   "tipocalib": "Tipocalib",
+   "num_tipocalib": "Num tipocalib",
+   "nom_masa": "Masa de agua",
+   "superf_km2": "Superf km2",
+   "dh_cod": "Dh cod"
+  },
+  "zoomMin": 7,
+  "on": false
+ },
+ {
   "id": "miteco-agua-estado-eco-masas-aguaspf-2021-a",
   "grupo": "Agua",
   "label": "Estado ecológico de masas superficiales (2021)",
@@ -3329,6 +3485,70 @@
    "estado_qu2015": "Estado qu2015",
    "fecha_buestqu": "Fecha buestqu",
    "nom_masa": "Masa de agua"
+  },
+  "zoomMin": 7,
+  "on": false
+ },
+ {
+  "id": "miteco-agua-estado-masas-aguaspf-2027-a-global",
+  "grupo": "Agua",
+  "label": "Estado global de masas superficiales (2027)",
+  "tipo": "poligono",
+  "color": "#0ea5e9",
+  "fichero": "datos/miteco-agua-estado-masas-aguaspf-2027-a-global.geojson",
+  "popupTitulo": "nombre_masa",
+  "tituloFijo": "Estado global de masas superficiales (2027)",
+  "campos": {
+   "nombre_masa": "nombre_masa",
+   "cod_masa": "cod_masa",
+   "cod_demarc": "cod_demarc",
+   "nom_demarc": "nom_demarc",
+   "categoria": "categoria",
+   "naturldad": "naturldad",
+   "asoc_zp": "asoc_zp",
+   "zp_bano": "zp_bano"
+  },
+  "etiquetas": {
+   "nombre_masa": "Masa de agua",
+   "cod_masa": "Código de masa",
+   "cod_demarc": "Demarcación",
+   "nom_demarc": "Nom demarc",
+   "categoria": "Categoría",
+   "naturldad": "Naturldad",
+   "asoc_zp": "Asoc zp",
+   "zp_bano": "Zp bano"
+  },
+  "zoomMin": 7,
+  "on": false
+ },
+ {
+  "id": "miteco-agua-estado-masas-aguaspf-2027-a-qui",
+  "grupo": "Agua",
+  "label": "Estado químico de masas superficiales (2027)",
+  "tipo": "poligono",
+  "color": "#0ea5e9",
+  "fichero": "datos/miteco-agua-estado-masas-aguaspf-2027-a-qui.geojson",
+  "popupTitulo": "nombre_masa",
+  "tituloFijo": "Estado químico de masas superficiales (2027)",
+  "campos": {
+   "nombre_masa": "nombre_masa",
+   "cod_masa": "cod_masa",
+   "cod_demarc": "cod_demarc",
+   "nom_demarc": "nom_demarc",
+   "categoria": "categoria",
+   "naturldad": "naturldad",
+   "asoc_zp": "asoc_zp",
+   "zp_bano": "zp_bano"
+  },
+  "etiquetas": {
+   "nombre_masa": "Masa de agua",
+   "cod_masa": "Código de masa",
+   "cod_demarc": "Demarcación",
+   "nom_demarc": "Nom demarc",
+   "categoria": "Categoría",
+   "naturldad": "Naturldad",
+   "asoc_zp": "Asoc zp",
+   "zp_bano": "Zp bano"
   },
   "zoomMin": 7,
   "on": false
@@ -3808,6 +4028,31 @@
    "dt_design": "Dt design",
    "superf_decl": "Superf decl",
    "superf_km2": "Superf km2"
+  },
+  "zoomMin": 7,
+  "on": false
+ },
+ {
+  "id": "miteco-agua-zonas-vulnerables-2019",
+  "grupo": "Agua",
+  "subgrupo": "Calidad del agua",
+  "label": "Zonas vulnerables a nitratos (2019)",
+  "tipo": "poligono",
+  "color": "#14b8a6",
+  "fichero": "datos/miteco-agua-zonas-vulnerables-2019.geojson",
+  "popupTitulo": "tituloFijo",
+  "tituloFijo": "Zonas vulnerables a nitratos (2019)",
+  "campos": {
+   "cod_zv": "cod_zv",
+   "nom_zv": "nom_zv",
+   "f_design": "f_design",
+   "sup_km2": "sup_km2"
+  },
+  "etiquetas": {
+   "cod_zv": "Cod zv",
+   "nom_zv": "Nom zv",
+   "f_design": "F design",
+   "sup_km2": "Sup km2"
   },
   "zoomMin": 7,
   "on": false

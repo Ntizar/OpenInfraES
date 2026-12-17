@@ -305,6 +305,40 @@
   "origen_txt": "API OGC",
   "nota": "Colección agua:iasub_plaguicidas_2022 del GeoServidor del MITECO. 1644 objetos."
  },
+ "miteco-agua-masas-aguaspf-2027-a": {
+  "capa": "miteco-agua-masas-aguaspf-2027-a",
+  "titulo": "Masas de agua superficial (polígonos)",
+  "fuente": "MITECO · GeoServidor OGC API",
+  "editor": "Ministerio para la Transición Ecológica y el Reto Demográfico",
+  "organismo": "MITECO",
+  "licencia": "Reutilización Ley 37/2007 con atribución",
+  "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+  "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:masas_aguaspf_2027_a",
+  "metodo": "OGC API Features (GeoJSON), paginado con startIndex + Douglas-Peucker",
+  "origen": "api",
+  "fecha": "2026-12-17",
+  "descargado": "2026-12-17",
+  "actualizado": "2026-12-17",
+  "origen_txt": "API OGC",
+  "nota": "Colección agua:masas_aguaspf_2027_a del GeoServidor del MITECO. 1331 objetos."
+ },
+ "miteco-agua-uudd-urbana-2027-a": {
+  "capa": "miteco-agua-uudd-urbana-2027-a",
+  "titulo": "Unidades de demanda urbana (polígonos)",
+  "fuente": "MITECO · GeoServidor OGC API",
+  "editor": "Ministerio para la Transición Ecológica y el Reto Demográfico",
+  "organismo": "MITECO",
+  "licencia": "Reutilización Ley 37/2007 con atribución",
+  "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+  "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:uudd_urbana_2027_a",
+  "metodo": "OGC API Features (GeoJSON), paginado con startIndex + Douglas-Peucker",
+  "origen": "api",
+  "fecha": "2026-12-17",
+  "descargado": "2026-12-17",
+  "actualizado": "2026-12-17",
+  "origen_txt": "API OGC",
+  "nota": "Colección agua:uudd_urbana_2027_a del GeoServidor del MITECO. 1197 objetos."
+ },
  "miteco-agua-zi-presasdemolidas": {
   "capa": "miteco-agua-zi-presasdemolidas",
   "titulo": "Azudes y pequeñas presas obsoletas demolidas",
@@ -389,6 +423,23 @@
   "actualizado": "2026-12-03",
   "origen_txt": "API OGC",
   "nota": "Colección agua:estado_masas_aguasub_2027 del GeoServidor del MITECO. 804 objetos."
+ },
+ "miteco-agua-masas-aguasub-2027": {
+  "capa": "miteco-agua-masas-aguasub-2027",
+  "titulo": "Masas de agua subterránea",
+  "fuente": "MITECO · GeoServidor OGC API",
+  "editor": "Ministerio para la Transición Ecológica y el Reto Demográfico",
+  "organismo": "MITECO",
+  "licencia": "Reutilización Ley 37/2007 con atribución",
+  "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+  "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:masas_aguasub_2027",
+  "metodo": "OGC API Features (GeoJSON), paginado con startIndex + Douglas-Peucker",
+  "origen": "api",
+  "fecha": "2026-12-17",
+  "descargado": "2026-12-17",
+  "actualizado": "2026-12-17",
+  "origen_txt": "API OGC",
+  "nota": "Colección agua:masas_aguasub_2027 del GeoServidor del MITECO. 804 objetos."
  },
  "miteco-agua-aprov-hidro-restitucion": {
   "capa": "miteco-agua-aprov-hidro-restitucion",
@@ -1716,6 +1767,23 @@
   "origen_txt": "API OGC",
   "nota": "Colección costas:zim_area_imp_medamb_q100 del GeoServidor del MITECO. 405 objetos."
  },
+ "miteco-costas-zim-laminas-q100": {
+  "capa": "miteco-costas-zim-laminas-q100",
+  "titulo": "Zona inundable marina · T=100",
+  "fuente": "MITECO · GeoServidor OGC API",
+  "editor": "Ministerio para la Transición Ecológica y el Reto Demográfico",
+  "organismo": "MITECO",
+  "licencia": "Reutilización Ley 37/2007 con atribución",
+  "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+  "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:zim_laminas_q100",
+  "metodo": "OGC API Features (GeoJSON), paginado con startIndex + Douglas-Peucker",
+  "origen": "api",
+  "fecha": "2026-12-17",
+  "descargado": "2026-12-17",
+  "actualizado": "2026-12-17",
+  "origen_txt": "API OGC",
+  "nota": "Colección costas:zim_laminas_q100 del GeoServidor del MITECO. 397 objetos."
+ },
  "miteco-costas-zim-poblacion-afect-q100": {
   "capa": "miteco-costas-zim-poblacion-afect-q100",
   "titulo": "Riesgo a la población de origen marino · T=100",
@@ -1835,6 +1903,23 @@
   "origen_txt": "API OGC",
   "nota": "Colección agua:masas_aguaspf_2015_a del GeoServidor del MITECO. 1141 objetos."
  },
+ "miteco-agua-masas-aguaspf-2021-a": {
+  "capa": "miteco-agua-masas-aguaspf-2021-a",
+  "titulo": "Masas de agua superficial (2021)",
+  "fuente": "MITECO · GeoServidor OGC API",
+  "editor": "Ministerio para la Transición Ecológica y el Reto Demográfico",
+  "organismo": "MITECO",
+  "licencia": "Reutilización Ley 37/2007 con atribución",
+  "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+  "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:masas_aguaspf_2021_a",
+  "metodo": "OGC API Features (GeoJSON), paginado con startIndex + Douglas-Peucker",
+  "origen": "api",
+  "fecha": "2026-12-17",
+  "descargado": "2026-12-17",
+  "actualizado": "2026-12-17",
+  "origen_txt": "API OGC",
+  "nota": "Colección agua:masas_aguaspf_2021_a del GeoServidor del MITECO. 1192 objetos."
+ },
  "miteco-agua-estado-eco-masas-aguaspf-2021-a": {
   "capa": "miteco-agua-estado-eco-masas-aguaspf-2021-a",
   "titulo": "Estado ecológico de masas superficiales (2021)",
@@ -1846,11 +1931,45 @@
   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:estado_eco_masas_aguaspf_2021_a",
   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
   "origen": "api",
-  "fecha": "2026-12-03",
-  "descargado": "2026-12-03",
-  "actualizado": "2026-12-03",
+  "fecha": "2026-12-14",
+  "descargado": "2026-12-14",
+  "actualizado": "2026-12-14",
   "origen_txt": "API OGC",
   "nota": "Colección agua:estado_eco_masas_aguaspf_2021_a del GeoServidor del MITECO. 1194 objetos."
+ },
+ "miteco-agua-estado-masas-aguaspf-2027-a-global": {
+  "capa": "miteco-agua-estado-masas-aguaspf-2027-a-global",
+  "titulo": "Estado global de masas superficiales (2027)",
+  "fuente": "MITECO · GeoServidor OGC API",
+  "editor": "Ministerio para la Transición Ecológica y el Reto Demográfico",
+  "organismo": "MITECO",
+  "licencia": "Reutilización Ley 37/2007 con atribución",
+  "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+  "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:estado_masas_aguaspf_2027_a_global",
+  "metodo": "OGC API Features (GeoJSON), paginado con startIndex + Douglas-Peucker",
+  "origen": "api",
+  "fecha": "2026-12-17",
+  "descargado": "2026-12-17",
+  "actualizado": "2026-12-17",
+  "origen_txt": "API OGC",
+  "nota": "Colección agua:estado_masas_aguaspf_2027_a_global del GeoServidor del MITECO. 1331 objetos."
+ },
+ "miteco-agua-estado-masas-aguaspf-2027-a-qui": {
+  "capa": "miteco-agua-estado-masas-aguaspf-2027-a-qui",
+  "titulo": "Estado químico de masas superficiales (2027)",
+  "fuente": "MITECO · GeoServidor OGC API",
+  "editor": "Ministerio para la Transición Ecológica y el Reto Demográfico",
+  "organismo": "MITECO",
+  "licencia": "Reutilización Ley 37/2007 con atribución",
+  "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+  "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:estado_masas_aguaspf_2027_a_qui",
+  "metodo": "OGC API Features (GeoJSON), paginado con startIndex + Douglas-Peucker",
+  "origen": "api",
+  "fecha": "2026-12-17",
+  "descargado": "2026-12-17",
+  "actualizado": "2026-12-17",
+  "origen_txt": "API OGC",
+  "nota": "Colección agua:estado_masas_aguaspf_2027_a_qui del GeoServidor del MITECO. 1331 objetos."
  },
  "miteco-agua-estado-masas-aguasub-2027-global": {
   "capa": "miteco-agua-estado-masas-aguasub-2027-global",
@@ -2124,6 +2243,23 @@
   "origen_txt": "API OGC",
   "nota": "Colección agua:zonas_vulnerables_2015 del GeoServidor del MITECO. 125 objetos."
  },
+ "miteco-agua-zonas-vulnerables-2019": {
+  "capa": "miteco-agua-zonas-vulnerables-2019",
+  "titulo": "Zonas vulnerables a nitratos (2019)",
+  "fuente": "MITECO · GeoServidor OGC API",
+  "editor": "Ministerio para la Transición Ecológica y el Reto Demográfico",
+  "organismo": "MITECO",
+  "licencia": "Reutilización Ley 37/2007 con atribución",
+  "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+  "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:zonas_vulnerables_2019",
+  "metodo": "OGC API Features (GeoJSON), paginado con startIndex + Douglas-Peucker",
+  "origen": "api",
+  "fecha": "2026-12-17",
+  "descargado": "2026-12-17",
+  "actualizado": "2026-12-17",
+  "origen_txt": "API OGC",
+  "nota": "Colección agua:zonas_vulnerables_2019 del GeoServidor del MITECO. 472 objetos."
+ },
  "miteco-agua-zonas-vulnerables-2021": {
   "capa": "miteco-agua-zonas-vulnerables-2021",
   "titulo": "Zonas vulnerables a nitratos (2021)",
@@ -2255,10 +2391,10 @@
   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
   "origen": "api",
   "fecha": "2026-12-12",
-  "nota": "Colección agua:AguasBanio25 del GeoServidor del MITECO. 2304 objetos.",
   "descargado": "2026-12-12",
-  "actualizado": null,
-  "origen_txt": "API OGC"
+  "actualizado": "2026-12-12",
+  "origen_txt": "API OGC",
+  "nota": "Colección agua:AguasBanio25 del GeoServidor del MITECO. 2304 objetos."
  },
  "miteco-agua-iasub-intrusion-salina-2024": {
   "capa": "miteco-agua-iasub-intrusion-salina-2024",
@@ -2272,10 +2408,10 @@
   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
   "origen": "api",
   "fecha": "2026-12-12",
-  "nota": "Colección agua:iasub_intrusion_salina_2024 del GeoServidor del MITECO. 3259 objetos.",
   "descargado": "2026-12-12",
-  "actualizado": null,
-  "origen_txt": "API OGC"
+  "actualizado": "2026-12-12",
+  "origen_txt": "API OGC",
+  "nota": "Colección agua:iasub_intrusion_salina_2024 del GeoServidor del MITECO. 3259 objetos."
  },
  "miteco-agua-iasub-nitratos-2024": {
   "capa": "miteco-agua-iasub-nitratos-2024",
@@ -2289,10 +2425,10 @@
   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
   "origen": "api",
   "fecha": "2026-12-12",
-  "nota": "Colección agua:iasub_nitratos_2024 del GeoServidor del MITECO. 2928 objetos.",
   "descargado": "2026-12-12",
-  "actualizado": null,
-  "origen_txt": "API OGC"
+  "actualizado": "2026-12-12",
+  "origen_txt": "API OGC",
+  "nota": "Colección agua:iasub_nitratos_2024 del GeoServidor del MITECO. 2928 objetos."
  },
  "miteco-agua-iasub-plaguicidas-2024": {
   "capa": "miteco-agua-iasub-plaguicidas-2024",
@@ -2306,10 +2442,10 @@
   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
   "origen": "api",
   "fecha": "2026-12-12",
-  "nota": "Colección agua:iasub_plaguicidas_2024 del GeoServidor del MITECO. 1582 objetos.",
   "descargado": "2026-12-12",
-  "actualizado": null,
-  "origen_txt": "API OGC"
+  "actualizado": "2026-12-12",
+  "origen_txt": "API OGC",
+  "nota": "Colección agua:iasub_plaguicidas_2024 del GeoServidor del MITECO. 1582 objetos."
  },
  "miteco-agua-iasup-fitobentos-2024": {
   "capa": "miteco-agua-iasup-fitobentos-2024",
@@ -2323,10 +2459,10 @@
   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
   "origen": "api",
   "fecha": "2026-12-12",
-  "nota": "Colección agua:iasup_fitobentos_2024 del GeoServidor del MITECO. 1890 objetos.",
   "descargado": "2026-12-12",
-  "actualizado": null,
-  "origen_txt": "API OGC"
+  "actualizado": "2026-12-12",
+  "origen_txt": "API OGC",
+  "nota": "Colección agua:iasup_fitobentos_2024 del GeoServidor del MITECO. 1890 objetos."
  },
  "miteco-agua-iasup-grado-trofico-2024": {
   "capa": "miteco-agua-iasup-grado-trofico-2024",
@@ -2340,10 +2476,10 @@
   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
   "origen": "api",
   "fecha": "2026-12-12",
-  "nota": "Colección agua:iasup_grado_trofico_2024 del GeoServidor del MITECO. 514 objetos.",
   "descargado": "2026-12-12",
-  "actualizado": null,
-  "origen_txt": "API OGC"
+  "actualizado": "2026-12-12",
+  "origen_txt": "API OGC",
+  "nota": "Colección agua:iasup_grado_trofico_2024 del GeoServidor del MITECO. 514 objetos."
  },
  "miteco-agua-iasup-macroinvertebrados-2024": {
   "capa": "miteco-agua-iasup-macroinvertebrados-2024",
@@ -2357,10 +2493,10 @@
   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
   "origen": "api",
   "fecha": "2026-12-12",
-  "nota": "Colección agua:iasup_macroinvertebrados_2024 del GeoServidor del MITECO. 1911 objetos.",
   "descargado": "2026-12-12",
-  "actualizado": null,
-  "origen_txt": "API OGC"
+  "actualizado": "2026-12-12",
+  "origen_txt": "API OGC",
+  "nota": "Colección agua:iasup_macroinvertebrados_2024 del GeoServidor del MITECO. 1911 objetos."
  },
  "miteco-agua-iasup-nitratos-2024": {
   "capa": "miteco-agua-iasup-nitratos-2024",
@@ -2374,10 +2510,10 @@
   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
   "origen": "api",
   "fecha": "2026-12-12",
-  "nota": "Colección agua:iasup_nitratos_2024 del GeoServidor del MITECO. 2984 objetos.",
   "descargado": "2026-12-12",
-  "actualizado": null,
-  "origen_txt": "API OGC"
+  "actualizado": "2026-12-12",
+  "origen_txt": "API OGC",
+  "nota": "Colección agua:iasup_nitratos_2024 del GeoServidor del MITECO. 2984 objetos."
  },
  "miteco-agua-iasup-plaguicidas-2024": {
   "capa": "miteco-agua-iasup-plaguicidas-2024",
@@ -2391,10 +2527,10 @@
   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
   "origen": "api",
   "fecha": "2026-12-12",
-  "nota": "Colección agua:iasup_plaguicidas_2024 del GeoServidor del MITECO. 2689 objetos.",
   "descargado": "2026-12-12",
-  "actualizado": null,
-  "origen_txt": "API OGC"
+  "actualizado": "2026-12-12",
+  "origen_txt": "API OGC",
+  "nota": "Colección agua:iasup_plaguicidas_2024 del GeoServidor del MITECO. 2689 objetos."
  },
  "miteco-aemet-estaciones-comp": {
   "capa": "miteco-aemet-estaciones-comp",
@@ -2408,8 +2544,10 @@
   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
   "origen": "api",
   "fecha": "2026-12-14",
-  "nota": "Colección aemet:estaciones_comp del GeoServidor del MITECO. 111 objetos.",
-  "features": 111
+  "descargado": "2026-12-14",
+  "actualizado": "2026-12-14",
+  "origen_txt": "API OGC",
+  "nota": "Colección aemet:estaciones_comp del GeoServidor del MITECO. 111 objetos."
  },
  "miteco-agua-zonas-vulnerables-2026": {
   "capa": "miteco-agua-zonas-vulnerables-2026",
@@ -2423,7 +2561,9 @@
   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
   "origen": "api",
   "fecha": "2026-12-14",
-  "nota": "Colección agua:zonas_vulnerables_2026 del GeoServidor del MITECO. 580 objetos.",
-  "features": 580
+  "descargado": "2026-12-14",
+  "actualizado": "2026-12-14",
+  "origen_txt": "API OGC",
+  "nota": "Colección agua:zonas_vulnerables_2026 del GeoServidor del MITECO. 580 objetos."
  }
 }

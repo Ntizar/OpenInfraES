@@ -1,0 +1,48 @@
+{
+ "capa": "miteco-agua-estado-masas-aguaspf-2027-a-qui",
+ "titulo": "Estado químico de masas superficiales (2027)",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:estado_masas_aguaspf_2027_a_qui",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-17",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex + Douglas-Peucker",
+ "features": 1331,
+ "bytes": 4157867,
+ "bbox": [
+  -18.1802,
+  27.6209,
+  4.3498,
+  43.8094
+ ],
+ "simplificado": 0.0005,
+ "coleccion": "agua:estado_masas_aguaspf_2027_a_qui",
+ "estado": "ok",
+ "popupTitulo": "nombre_masa",
+ "campos": {
+  "nombre_masa": "nombre_masa",
+  "cod_masa": "cod_masa",
+  "cod_demarc": "cod_demarc",
+  "nom_demarc": "nom_demarc",
+  "categoria": "categoria",
+  "naturldad": "naturldad",
+  "asoc_zp": "asoc_zp",
+  "zp_bano": "zp_bano"
+ },
+ "etiquetas": {
+  "nombre_masa": "Masa de agua",
+  "cod_masa": "Código de masa",
+  "cod_demarc": "Demarcación",
+  "nom_demarc": "Nom demarc",
+  "categoria": "Categoría",
+  "naturldad": "Naturldad",
+  "asoc_zp": "Asoc zp",
+  "zp_bano": "Zp bano"
+ },
+ "descartados_sin_geometria": 3,
+ "poligonos_colapsados": 198,
+ "sha256": "a83761b4b280ac1a08d58a3cd385a8d5079be55dd6d1a46dd2756902b55d86d5",
+ "huella_de": "miteco-agua-estado-masas-aguaspf-2027-a-qui.geojson",
+ "sellado": "2026-12-17T20:25:05+00:00"
+}

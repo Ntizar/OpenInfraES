@@ -3113,7 +3113,15 @@ const CAPAS = [
     campos:{comarca_zona_id:"comarca_zona_id",comarca_nombre:"comarca_nombre",zona_cultivo:"zona_cultivo"},
     etiquetas:{comarca_zona_id:"Id",comarca_nombre:"Comarca",zona_cultivo:"Zona de cultivo"},
     nota:"Zonas de cultivo de la viña de Tenerife: 17 zonas (baja, media y alta) en 6 comarcas (Cabildo de Tenerife)." }
-
+,
+{id:"miteco-agua-masas-aguaspf-2027-a",grupo:"Agua",label:"Masas de agua superficial (polígonos)",tipo:"poligono",color:"#0ea5e9",fichero:"datos/miteco-agua-masas-aguaspf-2027-a.geojson",popupTitulo:"nombre_masa",tituloFijo:"Masas de agua superficial (polígonos)",campos:{nombre_masa:"nombre_masa",namespace:"namespace",nombre_int:"nombre_int",cod_masa:"cod_masa",cod_ddhh:"cod_ddhh",cod_tipo_na:"cod_tipo_na",nom_tipo_na:"nom_tipo_na",tipo_calib:"tipo_calib"},etiquetas:{nombre_masa:"Masa de agua",namespace:"Namespace",nombre_int:"Nombre int",cod_masa:"Código de masa",cod_ddhh:"Demarcación",cod_tipo_na:"Cod tipo na",nom_tipo_na:"Nom tipo na",tipo_calib:"Tipo calib"},zoomMin:7,on:false},
+{id:"miteco-agua-uudd-urbana-2027-a",grupo:"Agua",label:"Unidades de demanda urbana (polígonos)",tipo:"poligono",color:"#0ea5e9",fichero:"datos/miteco-agua-uudd-urbana-2027-a.geojson",popupTitulo:"tituloFijo",tituloFijo:"Unidades de demanda urbana (polígonos)",campos:{cod_euud:"cod_euud",cod_eudh:"cod_eudh",cod_ud:"cod_ud",cod_se:"cod_se",nom_ud:"nom_ud",observaciones:"observaciones"},etiquetas:{cod_euud:"Cod euud",cod_eudh:"Cod eudh",cod_ud:"Cod ud",cod_se:"Cod se",nom_ud:"Nom ud",observaciones:"Observaciones"},zoomMin:7,on:false},
+{id:"miteco-agua-masas-aguasub-2027",grupo:"Agua",label:"Masas de agua subterránea",tipo:"poligono",color:"#0ea5e9",fichero:"datos/miteco-agua-masas-aguasub-2027.geojson",popupTitulo:"namespace",tituloFijo:"Masas de agua subterránea",campos:{namespace:"namespace",nombre_int:"nombre_int",cod_masa:"cod_masa",cod_ddhh:"cod_ddhh",fecha_ini:"fecha_ini",fecha_fin:"fecha_fin",tipo_zona:"tipo_zona",tipo_zon_esp:"tipo_zon_esp"},etiquetas:{namespace:"Namespace",nombre_int:"Nombre int",cod_masa:"Código de masa",cod_ddhh:"Demarcación",fecha_ini:"Fecha ini",fecha_fin:"Fecha fin",tipo_zona:"Tipo de zona",tipo_zon_esp:"Tipo zon esp"},zoomMin:7,on:false},
+{id:"miteco-costas-zim-laminas-q100",grupo:"Costas",label:"Zona inundable marina · T=100",tipo:"poligono",color:"#06b6d4",fichero:"datos/miteco-costas-zim-laminas-q100.geojson",popupTitulo:"tituloFijo",tituloFijo:"Zona inundable marina · T=100",campos:{tipo_zona:"tipo_zona",tipo_est:"tipo_est",fecha:"fecha",id_zona:"id_zona",zona:"zona",long_km:"long_km",area_km2:"area_km2",hipotesis:"hipotesis"},etiquetas:{tipo_zona:"Tipo de zona",tipo_est:"Tipo de estación",fecha:"Fecha",id_zona:"Zona",zona:"Zona",long_km:"Long km",area_km2:"Area km2",hipotesis:"Hipotesis"},zoomMin:7,on:false},
+{id:"miteco-agua-masas-aguaspf-2021-a",grupo:"Agua",label:"Masas de agua superficial (2021)",tipo:"poligono",color:"#0ea5e9",fichero:"datos/miteco-agua-masas-aguaspf-2021-a.geojson",popupTitulo:"tituloFijo",tituloFijo:"Masas de agua superficial (2021)",campos:{cod_masa:"cod_masa",tipona_cod:"tipona_cod",tipona_nom:"tipona_nom",tipocalib:"tipocalib",num_tipocalib:"num_tipocalib",nom_masa:"nom_masa",superf_km2:"superf_km2",dh_cod:"dh_cod"},etiquetas:{cod_masa:"Código de masa",tipona_cod:"Tipona cod",tipona_nom:"Tipona nom",tipocalib:"Tipocalib",num_tipocalib:"Num tipocalib",nom_masa:"Masa de agua",superf_km2:"Superf km2",dh_cod:"Dh cod"},zoomMin:7,on:false},
+{id:"miteco-agua-estado-masas-aguaspf-2027-a-global",grupo:"Agua",label:"Estado global de masas superficiales (2027)",tipo:"poligono",color:"#0ea5e9",fichero:"datos/miteco-agua-estado-masas-aguaspf-2027-a-global.geojson",popupTitulo:"nombre_masa",tituloFijo:"Estado global de masas superficiales (2027)",campos:{nombre_masa:"nombre_masa",cod_masa:"cod_masa",cod_demarc:"cod_demarc",nom_demarc:"nom_demarc",categoria:"categoria",naturldad:"naturldad",asoc_zp:"asoc_zp",zp_bano:"zp_bano"},etiquetas:{nombre_masa:"Masa de agua",cod_masa:"Código de masa",cod_demarc:"Demarcación",nom_demarc:"Nom demarc",categoria:"Categoría",naturldad:"Naturldad",asoc_zp:"Asoc zp",zp_bano:"Zp bano"},zoomMin:7,on:false},
+{id:"miteco-agua-estado-masas-aguaspf-2027-a-qui",grupo:"Agua",label:"Estado químico de masas superficiales (2027)",tipo:"poligono",color:"#0ea5e9",fichero:"datos/miteco-agua-estado-masas-aguaspf-2027-a-qui.geojson",popupTitulo:"nombre_masa",tituloFijo:"Estado químico de masas superficiales (2027)",campos:{nombre_masa:"nombre_masa",cod_masa:"cod_masa",cod_demarc:"cod_demarc",nom_demarc:"nom_demarc",categoria:"categoria",naturldad:"naturldad",asoc_zp:"asoc_zp",zp_bano:"zp_bano"},etiquetas:{nombre_masa:"Masa de agua",cod_masa:"Código de masa",cod_demarc:"Demarcación",nom_demarc:"Nom demarc",categoria:"Categoría",naturldad:"Naturldad",asoc_zp:"Asoc zp",zp_bano:"Zp bano"},zoomMin:7,on:false},
+{id:"miteco-agua-zonas-vulnerables-2019",grupo:"Agua",subgrupo:"Calidad del agua",label:"Zonas vulnerables a nitratos (2019)",tipo:"poligono",color:"#14b8a6",fichero:"datos/miteco-agua-zonas-vulnerables-2019.geojson",popupTitulo:"tituloFijo",tituloFijo:"Zonas vulnerables a nitratos (2019)",campos:{cod_zv:"cod_zv",nom_zv:"nom_zv",f_design:"f_design",sup_km2:"sup_km2"},etiquetas:{cod_zv:"Cod zv",nom_zv:"Nom zv",f_design:"F design",sup_km2:"Sup km2"},zoomMin:7,on:false}
 ];
 
 /* ---------------- banda de zoom: la regla que hace fino el visor ----------------
@@ -3134,7 +3142,7 @@ for (const c of CAPAS) {
 
 // Version de los datos: se sube al regenerar los geojson. Sin ella el navegador puede seguir
 // sirviendo de cache un fichero viejo y los cambios no aparecen por mucho que recargues.
-const VER_DATOS = "2026-12-17datosgob";
+const VER_DATOS = "2026-12-17miteco1";
 
 const grupos = {}, capas = {}, conteo = {}, elementos = {}, datos = {}, INDICE = [];
 let INFO_CAPA = null;   // la capa cuyo resumen está abierto en el panel derecho (no se suelta)
@@ -4510,6 +4518,11 @@ const VALORES = {
   almacen_temporal_individualizado: "Almacenamiento temporal individualizado",
   interes_general_estado: "Interés general del Estado", estacion_compresion: "Estación de compresión",
   logistica_gnl: "Logística de GNL", desaladora: "Desaladora", embalse: "Embalse",
+  // MITECO · estado de masas de agua (2027): tipo de zona y subunidad
+  waterBody: "Masa de agua", coastalWaterBody: "Masa de agua costera",
+  groundWaterBody: "Masa de agua subterránea", lakeWaterBody: "Masa de agua lacustre",
+  transitionalWaterBody: "Masa de agua de transición",
+  euSubUnitCode: "Código de subunidad UE",
   // PHES: el atlas y la protección se leen en el mapa, no como códigos crudos
   greenfield: "Greenfield · sin embalse", bluefield: "Bluefield · embalse existente",
   brownfield: "Brownfield · minería", ocean: "Ocean · agua de mar",

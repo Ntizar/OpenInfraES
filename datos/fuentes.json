@@ -1038,13 +1038,13 @@
    "licencia": "abierta con atribución",
    "actualizado": "2026-12-10",
    "descargado": "2026-12-17",
-   "features": 76,
+   "features": 79,
    "url": "https://www.seismicportal.eu/fdsnws/event/1/query",
    "metodo": "FDSN query con bbox de Espana",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 25086
+   "bytes": 26129
   },
   "paradas-autobus": {
    "capa": "paradas-autobus",
@@ -1103,7 +1103,7 @@
    "fuente": "NASA FIRMS",
    "editor": "NASA LANCE / EOSDIS",
    "licencia": "Datos abiertos NASA (FIRMS/LANCE) · atribución «NASA FIRMS»",
-   "actualizado": "2026-12-17T17:43:10Z",
+   "actualizado": "2026-12-17T19:56:50Z",
    "descargado": "2026-12-17",
    "features": 38,
    "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/",
@@ -1120,7 +1120,7 @@
    "fuente": "MITECO",
    "editor": "MITECO · Índice Nacional de Calidad del Aire",
    "licencia": "Reutilización libre con atribución (© MITECO)",
-   "actualizado": "2026-12-17T16:00:00",
+   "actualizado": "2026-12-17T18:00:00",
    "descargado": "2026-12-17",
    "features": 541,
    "url": "https://ica.miteco.es/datos/ica-ultima-hora.csv",
@@ -1129,7 +1129,7 @@
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "Fichero descargado del organismo",
-   "bytes": 172207
+   "bytes": 172829
   },
   "peajes": {
    "capa": "peajes",
@@ -1635,15 +1635,15 @@
    "fuente": "Operadores (Renfe)",
    "editor": "GTFS-Realtime",
    "licencia": "condiciones del editor",
-   "actualizado": "2026-12-17T17:42:52",
-   "descargado": "2026-12-17T17:43:12",
-   "features": 484,
+   "actualizado": "2026-12-17T19:56:32",
+   "descargado": "2026-12-17T19:56:51",
+   "features": 440,
    "url": "https://gtfsrt.renfe.com/vehicle_positions.pb",
    "metodo": "protobuf GTFS-RT, refresco continuo",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 138066
+   "bytes": 125621
   },
   "aemet-zonas": {
    "capa": "aemet-zonas",
@@ -1683,15 +1683,15 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-17T18:30",
-   "descargado": "2026-12-17T17:43:13Z",
+   "actualizado": "2026-12-17T20:45",
+   "descargado": "2026-12-17T19:56:52Z",
    "features": 52,
    "url": "https://open-meteo.com/",
    "metodo": "modelo ICON/GFS por provincia sobre el shape de nuts3_es.geojson (consulta en el centroide, pintado en el poligono), paso 15 min",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Interpolación IDW sobre Open-Meteo",
-   "bytes": 48770
+   "bytes": 48876
   },
   "clima-viento": {
    "capa": "clima-viento",
@@ -1699,15 +1699,15 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-17T18:30",
-   "descargado": "2026-12-17T17:43:13Z",
+   "actualizado": "2026-12-17T20:45",
+   "descargado": "2026-12-17T19:56:52Z",
    "features": 52,
    "url": "https://open-meteo.com/",
    "metodo": "interpolacion IDW vectorial sobre rejilla propia, barbas de 2 vertices; rejilla aparte para Canarias",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes",
-   "bytes": 54423
+   "bytes": 54480
   },
   "aeropuertos-evaluacion": {
    "capa": "aeropuertos-evaluacion",
@@ -2217,7 +2217,7 @@
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Interpolación IDW sobre Open-Meteo",
-   "bytes": 48770
+   "bytes": 48876
   },
   "clima": {
    "capa": "clima",
@@ -2225,8 +2225,8 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-17T18:30",
-   "descargado": "2026-12-17T17:43:13Z",
+   "actualizado": "2026-12-17T20:45",
+   "descargado": "2026-12-17T19:56:52Z",
    "features": 52,
    "fecha_dato": null,
    "url": "https://open-meteo.com/",
@@ -2966,6 +2966,40 @@
    "origen_detalle": "Servicio web del organismo",
    "bytes": 5169812
   },
+  "miteco-agua-estado-masas-aguaspf-2027-a-global": {
+   "capa": "miteco-agua-estado-masas-aguaspf-2027-a-global",
+   "titulo": "Estado global de masas superficiales (2027)",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 1331,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:estado_masas_aguaspf_2027_a_global",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex + Douglas-Peucker",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 4157867
+  },
+  "miteco-agua-estado-masas-aguaspf-2027-a-qui": {
+   "capa": "miteco-agua-estado-masas-aguaspf-2027-a-qui",
+   "titulo": "Estado químico de masas superficiales (2027)",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 1331,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:estado_masas_aguaspf_2027_a_qui",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex + Douglas-Peucker",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 4157867
+  },
   "miteco-agua-estado-masas-aguasub-2027": {
    "capa": "miteco-agua-estado-masas-aguasub-2027",
    "titulo": "Estado cuantitativo masas de agua subterránea",
@@ -3544,6 +3578,40 @@
    "origen_detalle": "Servicio web del organismo",
    "bytes": 4460782
   },
+  "miteco-agua-masas-aguaspf-2021-a": {
+   "capa": "miteco-agua-masas-aguaspf-2021-a",
+   "titulo": "Masas de agua superficial (2021)",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 1192,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:masas_aguaspf_2021_a",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex + Douglas-Peucker",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 4465218
+  },
+  "miteco-agua-masas-aguaspf-2027-a": {
+   "capa": "miteco-agua-masas-aguaspf-2027-a",
+   "titulo": "Masas de agua superficial (polígonos)",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 1331,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:masas_aguaspf_2027_a",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex + Douglas-Peucker",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 4752063
+  },
   "miteco-agua-masas-aguaspf-a": {
    "capa": "miteco-agua-masas-aguaspf-a",
    "titulo": "Masas de agua superficial (DMA 2005)",
@@ -3577,6 +3645,23 @@
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
    "bytes": 4478563
+  },
+  "miteco-agua-masas-aguasub-2027": {
+   "capa": "miteco-agua-masas-aguasub-2027",
+   "titulo": "Masas de agua subterránea",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 804,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:masas_aguasub_2027",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex + Douglas-Peucker",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 4164528
   },
   "miteco-agua-masas-aguasub-nbec-2027": {
    "capa": "miteco-agua-masas-aguasub-nbec-2027",
@@ -3730,6 +3815,23 @@
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
    "bytes": 1607791
+  },
+  "miteco-agua-uudd-urbana-2027-a": {
+   "capa": "miteco-agua-uudd-urbana-2027-a",
+   "titulo": "Unidades de demanda urbana (polígonos)",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 1197,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:uudd_urbana_2027_a",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex + Douglas-Peucker",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 4646378
   },
   "miteco-agua-uudd-urbana-2027-p": {
    "capa": "miteco-agua-uudd-urbana-2027-p",
@@ -3934,6 +4036,23 @@
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
    "bytes": 3647880
+  },
+  "miteco-agua-zonas-vulnerables-2019": {
+   "capa": "miteco-agua-zonas-vulnerables-2019",
+   "titulo": "Zonas vulnerables a nitratos (2019)",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 472,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:zonas_vulnerables_2019",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex + Douglas-Peucker",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 5815622
   },
   "miteco-agua-zonas-vulnerables-2021": {
    "capa": "miteco-agua-zonas-vulnerables-2021",
@@ -4699,6 +4818,23 @@
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
    "bytes": 4053304
+  },
+  "miteco-costas-zim-laminas-q100": {
+   "capa": "miteco-costas-zim-laminas-q100",
+   "titulo": "Zona inundable marina · T=100",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 397,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:zim_laminas_q100",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex + Douglas-Peucker",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 2390426
   },
   "miteco-costas-zim-poblacion-afect-q100": {
    "capa": "miteco-costas-zim-poblacion-afect-q100",
@@ -6435,5 +6571,5 @@
    "kb": 6
   }
  },
- "total_capas": 374
+ "total_capas": 382
 }

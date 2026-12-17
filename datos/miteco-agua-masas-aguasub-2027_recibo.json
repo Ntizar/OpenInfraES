@@ -1,0 +1,48 @@
+{
+ "capa": "miteco-agua-masas-aguasub-2027",
+ "titulo": "Masas de agua subterránea",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:masas_aguasub_2027",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-17",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex + Douglas-Peucker",
+ "features": 804,
+ "bytes": 4164528,
+ "bbox": [
+  -18.1608,
+  27.6378,
+  4.3087,
+  43.7902
+ ],
+ "simplificado": 0.001,
+ "coleccion": "agua:masas_aguasub_2027",
+ "estado": "ok",
+ "popupTitulo": "namespace",
+ "campos": {
+  "namespace": "namespace",
+  "nombre_int": "nombre_int",
+  "cod_masa": "cod_masa",
+  "cod_ddhh": "cod_ddhh",
+  "fecha_ini": "fecha_ini",
+  "fecha_fin": "fecha_fin",
+  "tipo_zona": "tipo_zona",
+  "tipo_zon_esp": "tipo_zon_esp"
+ },
+ "etiquetas": {
+  "namespace": "Namespace",
+  "nombre_int": "Nombre int",
+  "cod_masa": "Código de masa",
+  "cod_ddhh": "Demarcación",
+  "fecha_ini": "Fecha ini",
+  "fecha_fin": "Fecha fin",
+  "tipo_zona": "Tipo de zona",
+  "tipo_zon_esp": "Tipo zon esp"
+ },
+ "descartados_sin_geometria": 0,
+ "poligonos_colapsados": 30,
+ "sha256": "e1a07408ce49cea2434763f5279e87757f203073a1417460782cd073ccdb8d79",
+ "huella_de": "miteco-agua-masas-aguasub-2027.geojson",
+ "sellado": "2026-12-17T20:25:05+00:00"
+}
