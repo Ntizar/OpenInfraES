@@ -1,21 +1,26 @@
 {
  "paso": 0.05,
- "generado": "2026-12-17T18:31:43Z",
+ "generado": "2026-12-17T18:43:12Z",
  "capas": {
-  "fosas-guerra-civil": {
-   "total": 6317,
-   "celdas": 3370,
-   "bytes": 50226
+  "gtfsrt": {
+   "total": 464,
+   "celdas": 210,
+   "bytes": 3147
   },
-  "bombardeos-euskadi": {
-   "total": 197,
-   "celdas": 115,
-   "bytes": 1785
+  "calidad-aire-vivo": {
+   "total": 541,
+   "celdas": 420,
+   "bytes": 6323
   },
-  "cofradias-pescadores-canarias": {
-   "total": 25,
-   "celdas": 25,
-   "bytes": 477
+  "incendios-activos": {
+   "total": 38,
+   "celdas": 37,
+   "bytes": 612
+  },
+  "sismos": {
+   "total": 77,
+   "celdas": 68,
+   "bytes": 1073
   }
  }
 }
