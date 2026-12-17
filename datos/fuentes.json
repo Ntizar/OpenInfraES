@@ -1103,7 +1103,7 @@
    "fuente": "NASA FIRMS",
    "editor": "NASA LANCE / EOSDIS",
    "licencia": "Datos abiertos NASA (FIRMS/LANCE) · atribución «NASA FIRMS»",
-   "actualizado": "2026-12-17T19:56:50Z",
+   "actualizado": "2026-12-17T21:42:37Z",
    "descargado": "2026-12-17",
    "features": 38,
    "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/",
@@ -1120,7 +1120,7 @@
    "fuente": "MITECO",
    "editor": "MITECO · Índice Nacional de Calidad del Aire",
    "licencia": "Reutilización libre con atribución (© MITECO)",
-   "actualizado": "2026-12-17T18:00:00",
+   "actualizado": "2026-12-17T20:00:00",
    "descargado": "2026-12-17",
    "features": 541,
    "url": "https://ica.miteco.es/datos/ica-ultima-hora.csv",
@@ -1129,7 +1129,7 @@
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "Fichero descargado del organismo",
-   "bytes": 172829
+   "bytes": 172995
   },
   "peajes": {
    "capa": "peajes",
@@ -1635,15 +1635,15 @@
    "fuente": "Operadores (Renfe)",
    "editor": "GTFS-Realtime",
    "licencia": "condiciones del editor",
-   "actualizado": "2026-12-17T19:56:32",
-   "descargado": "2026-12-17T19:56:51",
-   "features": 440,
+   "actualizado": "2026-12-17T21:42:29",
+   "descargado": "2026-12-17T21:42:38",
+   "features": 266,
    "url": "https://gtfsrt.renfe.com/vehicle_positions.pb",
    "metodo": "protobuf GTFS-RT, refresco continuo",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 125621
+   "bytes": 76022
   },
   "aemet-zonas": {
    "capa": "aemet-zonas",
@@ -1683,15 +1683,15 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-17T20:45",
-   "descargado": "2026-12-17T19:56:52Z",
+   "actualizado": "2026-12-17T22:30",
+   "descargado": "2026-12-17T21:42:39Z",
    "features": 52,
    "url": "https://open-meteo.com/",
    "metodo": "modelo ICON/GFS por provincia sobre el shape de nuts3_es.geojson (consulta en el centroide, pintado en el poligono), paso 15 min",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Interpolación IDW sobre Open-Meteo",
-   "bytes": 48876
+   "bytes": 48976
   },
   "clima-viento": {
    "capa": "clima-viento",
@@ -1699,15 +1699,15 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-17T20:45",
-   "descargado": "2026-12-17T19:56:52Z",
+   "actualizado": "2026-12-17T22:30",
+   "descargado": "2026-12-17T21:42:39Z",
    "features": 52,
    "url": "https://open-meteo.com/",
    "metodo": "interpolacion IDW vectorial sobre rejilla propia, barbas de 2 vertices; rejilla aparte para Canarias",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes",
-   "bytes": 54480
+   "bytes": 54416
   },
   "aeropuertos-evaluacion": {
    "capa": "aeropuertos-evaluacion",
@@ -2217,7 +2217,7 @@
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Interpolación IDW sobre Open-Meteo",
-   "bytes": 48876
+   "bytes": 48976
   },
   "clima": {
    "capa": "clima",
@@ -2225,8 +2225,8 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-17T20:45",
-   "descargado": "2026-12-17T19:56:52Z",
+   "actualizado": "2026-12-17T22:30",
+   "descargado": "2026-12-17T21:42:39Z",
    "features": 52,
    "fecha_dato": null,
    "url": "https://open-meteo.com/",
@@ -3900,6 +3900,23 @@
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
    "bytes": 355121
+  },
+  "miteco-agua-zi-laminas-q50": {
+   "capa": "miteco-agua-zi-laminas-q50",
+   "titulo": "Z.I. de inundación frecuente (T=50 años) de origen fluvial",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "MITECO · GeoServidor OGC API",
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "actualizado": null,
+   "descargado": null,
+   "features": 3352,
+   "fecha_dato": null,
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:Zi_laminas_q50",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex + Douglas-Peucker",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 4604910
   },
   "miteco-agua-zi-presasdemolidas": {
    "capa": "miteco-agua-zi-presasdemolidas",
@@ -6571,5 +6588,5 @@
    "kb": 6
   }
  },
- "total_capas": 382
+ "total_capas": 383
 }

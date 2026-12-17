@@ -285,6 +285,38 @@
   "on": false
  },
  {
+  "id": "miteco-agua-zi-laminas-q50",
+  "grupo": "Riesgo de inundación",
+  "label": "Z.I. de inundación frecuente (T=50 años) de origen fluvial",
+  "tipo": "poligono",
+  "color": "#3b82f6",
+  "fichero": "datos/miteco-agua-zi-laminas-q50.geojson",
+  "popupTitulo": "tituloFijo",
+  "tituloFijo": "Z.I. de inundación frecuente (T=50 años) de origen fluvial",
+  "campos": {
+   "tipo_zona": "tipo_zona",
+   "tipo_est": "tipo_est",
+   "fecha_apro": "fecha_apro",
+   "fecha_geo": "fecha_geo",
+   "id_zona": "id_zona",
+   "zona": "zona",
+   "rio": "rio",
+   "long_km": "long_km"
+  },
+  "etiquetas": {
+   "tipo_zona": "Tipo de zona",
+   "tipo_est": "Tipo de estación",
+   "fecha_apro": "Fecha apro",
+   "fecha_geo": "Fecha geo",
+   "id_zona": "Zona",
+   "zona": "Zona",
+   "rio": "Río",
+   "long_km": "Long km"
+  },
+  "zoomMin": 7,
+  "on": false
+ },
+ {
   "id": "miteco-agua-zi-arpsi",
   "grupo": "Riesgo de inundación",
   "label": "Áreas de riesgo potencial significativo de inundación (ARPSI)",

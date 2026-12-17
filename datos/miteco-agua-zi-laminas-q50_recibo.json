@@ -1,0 +1,48 @@
+{
+ "capa": "miteco-agua-zi-laminas-q50",
+ "titulo": "Z.I. de inundación frecuente (T=50 años) de origen fluvial",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:Zi_laminas_q50",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-17",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex + Douglas-Peucker",
+ "features": 3352,
+ "bytes": 4604910,
+ "bbox": [
+  -9.0777,
+  35.2692,
+  1.9921,
+  43.6355
+ ],
+ "simplificado": 0.002,
+ "coleccion": "agua:Zi_laminas_q50",
+ "estado": "ok",
+ "popupTitulo": "tituloFijo",
+ "campos": {
+  "tipo_zona": "tipo_zona",
+  "tipo_est": "tipo_est",
+  "fecha_apro": "fecha_apro",
+  "fecha_geo": "fecha_geo",
+  "id_zona": "id_zona",
+  "zona": "zona",
+  "rio": "rio",
+  "long_km": "long_km"
+ },
+ "etiquetas": {
+  "tipo_zona": "Tipo de zona",
+  "tipo_est": "Tipo de estación",
+  "fecha_apro": "Fecha apro",
+  "fecha_geo": "Fecha geo",
+  "id_zona": "Zona",
+  "zona": "Zona",
+  "rio": "Río",
+  "long_km": "Long km"
+ },
+ "descartados_sin_geometria": 103,
+ "poligonos_colapsados": 112539,
+ "sha256": "1e3af721c47424b3f77822adfe81110d59aad2afbb035ef662eddefa3af8e2f5",
+ "huella_de": "miteco-agua-zi-laminas-q50.geojson",
+ "sellado": "2026-12-17T22:11:40+00:00"
+}

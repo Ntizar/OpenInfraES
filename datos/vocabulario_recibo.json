@@ -2,15 +2,15 @@
  "capa": "vocabulario",
  "titulo": "Vocabulario de códigos de las fuentes",
  "fuente": "datos/vocabulario.json (a mano) medido sobre los GeoJSON publicados",
- "generado": "2026-12-17T20:22:06Z",
+ "generado": "2026-12-17T22:10:40Z",
  "campos_declarados": 26,
  "codigos_comunes": 9,
  "sin_diccionario": 9,
- "campos_enumerados": 372,
- "campos_con_diccionario": 74,
- "campos_con_huecos": 301,
- "valores": 444612,
- "cobertura_pct": 37.1,
+ "campos_enumerados": 376,
+ "campos_con_diccionario": 75,
+ "campos_con_huecos": 304,
+ "valores": 447469,
+ "cobertura_pct": 37.15,
  "huecos": {
   "aeropuertos-evaluacion.nationalco": {
    "A_LEBL": 1,
@@ -903,6 +903,24 @@
   "miteco-agua-zi-dana-dph-propuesto.estudio": {
    "SNCZI": 3
   },
+  "miteco-agua-zi-laminas-q50.hidraul": {
+   "IBER": 641,
+   "GUAD2D": 455,
+   "SOBEK": 15,
+   "MIKE": 6
+  },
+  "miteco-agua-zi-laminas-q50.clave_expe": {
+   "CAR2017G204488": 23,
+   "AT2006028": 3
+  },
+  "miteco-agua-zi-laminas-q50.hidrologia": {
+   "CAUMAX": 279,
+   "RACIONAL": 147,
+   "MIKE": 2,
+   "SNCZI": 2,
+   "LINDE": 1,
+   "NAM": 1
+  },
   "miteco-agua-zi-presasdemolidas.construccion": {
    "unknown": 7
   },
@@ -1640,5 +1658,5 @@
    "SUBSUELO": 1
   }
  },
- "texto": "372 campos enumerados · 37.1% de los valores con etiqueta · 301 campos con códigos sin traducir"
+ "texto": "376 campos enumerados · 37.2% de los valores con etiqueta · 304 campos con códigos sin traducir"
 }

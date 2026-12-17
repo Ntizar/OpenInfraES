@@ -152,6 +152,23 @@
   "origen_txt": "API OGC",
   "nota": "Colección agua:iasub_intrusion_salina_2020 del GeoServidor del MITECO. 3459 objetos."
  },
+ "miteco-agua-zi-laminas-q50": {
+  "capa": "miteco-agua-zi-laminas-q50",
+  "titulo": "Z.I. de inundación frecuente (T=50 años) de origen fluvial",
+  "fuente": "MITECO · GeoServidor OGC API",
+  "editor": "Ministerio para la Transición Ecológica y el Reto Demográfico",
+  "organismo": "MITECO",
+  "licencia": "Reutilización Ley 37/2007 con atribución",
+  "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+  "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:Zi_laminas_q50",
+  "metodo": "OGC API Features (GeoJSON), paginado con startIndex + Douglas-Peucker",
+  "origen": "api",
+  "fecha": "2026-12-17",
+  "descargado": "2026-12-17",
+  "actualizado": "2026-12-17",
+  "origen_txt": "API OGC",
+  "nota": "Colección agua:Zi_laminas_q50 del GeoServidor del MITECO. 3352 objetos."
+ },
  "miteco-agua-zi-arpsi": {
   "capa": "miteco-agua-zi-arpsi",
   "titulo": "Áreas de riesgo potencial significativo de inundación (ARPSI)",
