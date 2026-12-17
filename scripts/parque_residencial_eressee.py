@@ -261,6 +261,19 @@ def main():
                     n += 1
     print("  -> %s (%d casos)" % (ruta_csv, n))
 
+    recibo_csv = {
+        "fecha": ahora, "descargado": ahora, "capa": "parque_residencial_cluster",
+        "fichero": "datos/parque_residencial_cluster.csv",
+        "titulo": "Parque residencial por clúster y provincia (750 casos)",
+        "fuente": "MITMA · ERESEE 2020", "editor": EDITOR, "url": URL, "licencia": LICENCIA,
+        "filas": n, "fecha_dato": FECHA_DATO,
+        "metodo": "PDF ERESEE 2020 (estudio 02) tablas F32-F34/F39-F41/F63-F65/F66-F68 -> tabla",
+        "aviso": "no es capa del visor; 15 clústeres x 50 provincias; Ceuta y Melilla sin tabla",
+        "bytes": os.path.getsize(ruta_csv),
+    }
+    json.dump(recibo_csv, open(os.path.join(DATOS, "parque_residencial_cluster_recibo.json"),
+                               "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
 
 if __name__ == "__main__":
     main()

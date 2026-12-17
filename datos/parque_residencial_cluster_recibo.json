@@ -1,0 +1,19 @@
+{
+ "fecha": "2026-12-17T13:24:08Z",
+ "descargado": "2026-12-17T13:24:08Z",
+ "capa": "parque_residencial_cluster",
+ "fichero": "datos/parque_residencial_cluster.csv",
+ "titulo": "Parque residencial por clúster y provincia (750 casos)",
+ "fuente": "MITMA · ERESEE 2020",
+ "editor": "MITMA · ERESEE 2020 (estudio 02, dic-2018)",
+ "url": "https://cdn.mitma.gob.es/portal-web-drupal/planes_estartegicos/2_2020_aproximacion_demanda_residencial.pdf",
+ "licencia": "Reutilización Ley 37/2007 · MITMA (ERESEE 2020)",
+ "filas": 750,
+ "fecha_dato": "2018-12-01",
+ "metodo": "PDF ERESEE 2020 (estudio 02) tablas F32-F34/F39-F41/F63-F65/F66-F68 -> tabla",
+ "aviso": "no es capa del visor; 15 clústeres x 50 provincias; Ceuta y Melilla sin tabla",
+ "bytes": 64063,
+ "sha256": "4b1309a5e547a23a02f377ef2617623caf34db6c1e6f03641ea49b674a858165",
+ "huella_de": "parque_residencial_cluster.csv",
+ "sellado": "2026-12-17T13:24:08+00:00"
+}
