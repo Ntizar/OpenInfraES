@@ -1,0 +1,45 @@
+{
+ "capa": "miteco-costas-zim-laminas-q100",
+ "titulo": "Zona inundable marina · T=100",
+ "fuente": "MITECO · GeoServidor OGC API",
+ "organismo": "MITECO",
+ "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/costas:zim_laminas_q100",
+ "licencia": "Reutilización Ley 37/2007 con atribución",
+ "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+ "fecha": "2026-12-17",
+ "metodo": "OGC API Features (GeoJSON), paginado con startIndex + Douglas-Peucker",
+ "features": 397,
+ "bytes": 2390426,
+ "bbox": [
+  -17.9587,
+  27.7161,
+  4.2905,
+  43.7124
+ ],
+ "simplificado": 0.0002,
+ "coleccion": "costas:zim_laminas_q100",
+ "estado": "ok",
+ "popupTitulo": "tituloFijo",
+ "campos": {
+  "tipo_zona": "tipo_zona",
+  "tipo_est": "tipo_est",
+  "fecha": "fecha",
+  "id_zona": "id_zona",
+  "zona": "zona",
+  "long_km": "long_km",
+  "area_km2": "area_km2",
+  "hipotesis": "hipotesis"
+ },
+ "etiquetas": {
+  "tipo_zona": "Tipo de zona",
+  "tipo_est": "Tipo de estación",
+  "fecha": "Fecha",
+  "id_zona": "Zona",
+  "zona": "Zona",
+  "long_km": "Long km",
+  "area_km2": "Area km2",
+  "hipotesis": "Hipotesis"
+ },
+ "descartados_sin_geometria": 0,
+ "poligonos_colapsados": 9149
+}
