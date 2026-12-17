@@ -8,7 +8,7 @@
 
 **Visor:** <https://openinfraes-ntizar-ntizar.apps.nan.builders> · **Copia estática:** <https://ntizar.github.io/OpenInfraES/>
 
-**349 capas en 26 grupos temáticos** · 978.575 objetos · 1.750 campos distintos · 36 organismos · sin clave de API
+**353 capas en 26 grupos temáticos** · 985.130 objetos · 1.782 campos distintos · 40 organismos · sin clave de API
 
 OpenInfraES permite explorar infraestructuras de España, cruzar capas y consultar los datos desde un asistente. El visor muestra los objetos sobre el mapa. El servidor MCP permite contarlos, filtrarlos y recuperar su procedencia.
 
@@ -245,22 +245,22 @@ Consulta las [colecciones del MITECO y su estado de incorporación](docs/DATOS-C
 | **Vivienda** | 10 | 8.671 |
 | **Ciudad** | 9 | 56.808 |
 | **Gas** | 8 | 851 |
+| **Economía** | 8 | 26.029 |
 | **Madrid** | 8 | 4.302 |
 | **Clima** | 7 | 4.867 |
-| **Economía** | 7 | 26.004 |
 | **DGT · Tráfico** | 7 | 23.811 |
 | **Almacenamiento** | 6 | 4.721 |
-| **Tiempo real** | 5 | 12.938 |
-| **Riesgo** | 5 | 10.244 |
+| **Tiempo real** | 5 | 12.934 |
+| **Riesgo** | 5 | 10.247 |
 | **Red eléctrica** | 4 | 5.593 |
+| **Patrimonio** | 3 | 26.630 |
 | **Cantabria** | 2 | 103 |
 | **Sanidad** | 2 | 3.951 |
 | **Equipamientos** | 2 | 3.540 |
 | **Relieve** | 2 | 19.739 |
 | **Riesgo de inundación** | 2 | 3.115 |
-| **Patrimonio** | 1 | 20.116 |
 | **Mar** | 1 | 14.724 |
-| **Total** | **343** | **978.575** |
+| **Total** | **343** | **985.130** |
 <!-- INDICE:FIN -->
 
 **Transporte** — paradas de autobús del NAP, metro y cercanías, red de Adif y AVE, puertos y
@@ -425,14 +425,14 @@ El monitor está programado dos veces por hora. Una versión inesperada, una cif
 
 | | |
 |---|---|
-| Capas en el visor | **349** |
+| Capas en el visor | **353** |
 | Grupos temáticos | **26** |
-| Objetos | **978.575** |
-| Campos distintos documentados | **1.750** |
-| Entradas en el catálogo | **370** |
-| Organismos citados | **36** |
+| Objetos | **985.130** |
+| Campos distintos documentados | **1.782** |
+| Entradas en el catálogo | **374** |
+| Organismos citados | **40** |
 | Capas servidas por WMS (imagen) | 12 |
-| Tamaño de `datos/` | 825 MB |
+| Tamaño de `datos/` | 832 MB |
 
 El refresco horario intenta actualizar las series de energía, tráfico, meteorología y horarios. Cada fuente tiene su propia frecuencia y puede fallar. La resolución de cinco minutos de una serie no implica que la copia publicada tenga cinco minutos de antigüedad. Para REE y ENTSO-E, el MCP advierte cuando la edad supera 90 minutos. El boletín de Meteoalarm y los polígonos de AEMET se comprueban por separado.
 

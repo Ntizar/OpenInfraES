@@ -1038,13 +1038,13 @@
    "licencia": "abierta con atribución",
    "actualizado": "2026-12-10",
    "descargado": "2026-12-17",
-   "features": 73,
+   "features": 76,
    "url": "https://www.seismicportal.eu/fdsnws/event/1/query",
    "metodo": "FDSN query con bbox de Espana",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 24053
+   "bytes": 25086
   },
   "paradas-autobus": {
    "capa": "paradas-autobus",
@@ -1103,16 +1103,16 @@
    "fuente": "NASA FIRMS",
    "editor": "NASA LANCE / EOSDIS",
    "licencia": "Datos abiertos NASA (FIRMS/LANCE) · atribución «NASA FIRMS»",
-   "actualizado": "2026-12-17T13:42:34Z",
+   "actualizado": "2026-12-17T17:43:10Z",
    "descargado": "2026-12-17",
-   "features": 36,
+   "features": 38,
    "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/",
    "metodo": "CSV por región de 24 h (MODIS C6.1 y VIIRS NOAA-20), sin clave; píxeles agrupados a 3 km",
    "aviso": "Teledetección, no parte oficial: una quema agrícola o una industria también sale como píxel caliente. La caja peninsular puede incluir focos de Portugal o del sur de Francia en la raya.",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes",
-   "bytes": 10208
+   "bytes": 10775
   },
   "calidad-aire-vivo": {
    "capa": "calidad-aire-vivo",
@@ -1120,16 +1120,16 @@
    "fuente": "MITECO",
    "editor": "MITECO · Índice Nacional de Calidad del Aire",
    "licencia": "Reutilización libre con atribución (© MITECO)",
-   "actualizado": "2026-12-17T12:00:00",
+   "actualizado": "2026-12-17T16:00:00",
    "descargado": "2026-12-17",
-   "features": 531,
+   "features": 541,
    "url": "https://ica.miteco.es/datos/ica-ultima-hora.csv",
    "metodo": "CSV nacional de la última hora; índice ≥10 se divide entre 10 y se marca parcial",
    "aviso": "Datos provisionales y no validados, y el índice es el peor de los contaminantes de esa estación (PM10, PM2,5, O3, NO2, SO2). Una estación «parcial» midió menos contaminantes de los que puede medir.",
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "Fichero descargado del organismo",
-   "bytes": 168675
+   "bytes": 172207
   },
   "peajes": {
    "capa": "peajes",
@@ -1635,15 +1635,15 @@
    "fuente": "Operadores (Renfe)",
    "editor": "GTFS-Realtime",
    "licencia": "condiciones del editor",
-   "actualizado": "2026-12-17T13:42:33",
-   "descargado": "2026-12-17T13:42:36",
-   "features": 500,
+   "actualizado": "2026-12-17T17:42:52",
+   "descargado": "2026-12-17T17:43:12",
+   "features": 484,
    "url": "https://gtfsrt.renfe.com/vehicle_positions.pb",
    "metodo": "protobuf GTFS-RT, refresco continuo",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 142789
+   "bytes": 138066
   },
   "aemet-zonas": {
    "capa": "aemet-zonas",
@@ -1683,15 +1683,15 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-17T14:30",
-   "descargado": "2026-12-17T13:42:37Z",
+   "actualizado": "2026-12-17T18:30",
+   "descargado": "2026-12-17T17:43:13Z",
    "features": 52,
    "url": "https://open-meteo.com/",
    "metodo": "modelo ICON/GFS por provincia sobre el shape de nuts3_es.geojson (consulta en el centroide, pintado en el poligono), paso 15 min",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Interpolación IDW sobre Open-Meteo",
-   "bytes": 48917
+   "bytes": 48770
   },
   "clima-viento": {
    "capa": "clima-viento",
@@ -1699,15 +1699,15 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-17T14:30",
-   "descargado": "2026-12-17T13:42:37Z",
+   "actualizado": "2026-12-17T18:30",
+   "descargado": "2026-12-17T17:43:13Z",
    "features": 52,
    "url": "https://open-meteo.com/",
    "metodo": "interpolacion IDW vectorial sobre rejilla propia, barbas de 2 vertices; rejilla aparte para Canarias",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes",
-   "bytes": 54447
+   "bytes": 54423
   },
   "aeropuertos-evaluacion": {
    "capa": "aeropuertos-evaluacion",
@@ -1776,6 +1776,23 @@
    "origen_txt": "API REST del IGN",
    "origen_detalle": "Capas 6 y 7 de 02_redes_transporte, multiPoint desdoblado en puntos",
    "bytes": 431397
+  },
+  "bombardeos-euskadi": {
+   "capa": "bombardeos-euskadi",
+   "titulo": "Bombardeos de la Guerra Civil en Euskadi",
+   "fuente": "Gobierno Vasco · Open Data Euskadi",
+   "editor": "Gobierno Vasco · Open Data Euskadi",
+   "licencia": "CC BY 4.0 · Gobierno Vasco",
+   "actualizado": "2026-12-17",
+   "descargado": "2026-12-17",
+   "features": 197,
+   "fecha_dato": null,
+   "url": "https://opendata.euskadi.eus/contenidos/ds_localizaciones/bombardeos_guerra_civil/opendata/bombardeos-guerra-civil.geojson",
+   "metodo": "Descarga directa del GeoJSON de Open Data Euskadi (respuesta JSONP)",
+   "origen": "fichero",
+   "origen_txt": "Fichero",
+   "origen_detalle": "Fichero descargado del organismo",
+   "bytes": 148797
   },
   "cable-ign": {
    "capa": "cable-ign",
@@ -2200,7 +2217,7 @@
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Interpolación IDW sobre Open-Meteo",
-   "bytes": 48917
+   "bytes": 48770
   },
   "clima": {
    "capa": "clima",
@@ -2208,8 +2225,8 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-17T14:30",
-   "descargado": "2026-12-17T13:42:37Z",
+   "actualizado": "2026-12-17T18:30",
+   "descargado": "2026-12-17T17:43:13Z",
    "features": 52,
    "fecha_dato": null,
    "url": "https://open-meteo.com/",
@@ -2217,6 +2234,40 @@
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes"
+  },
+  "cofradias-pescadores-canarias": {
+   "capa": "cofradias-pescadores-canarias",
+   "titulo": "Cofradías de pescadores · Canarias (sep 2022)",
+   "fuente": "Gobierno de Canarias · Datos Abiertos",
+   "editor": "Gobierno de Canarias · Datos Abiertos",
+   "licencia": "CC BY 4.0 · Gobierno de Canarias",
+   "actualizado": "2026-12-17",
+   "descargado": "2026-12-17",
+   "features": 25,
+   "fecha_dato": "2022-09-30",
+   "url": "https://datos.canarias.es/catalogos/general/dataset/ea8e016d-13dc-4ffa-95e3-1170758a58c8/resource/31f06a37-ac9c-4d65-aef5-ec11c03c5be9/download/cofradias_pescadores_canarias_202209.geojson",
+   "metodo": "Descarga directa del GeoJSON de datos.canarias.es (edición septiembre 2022)",
+   "origen": "fichero",
+   "origen_txt": "Fichero",
+   "origen_detalle": "Fichero descargado del organismo",
+   "bytes": 18076
+  },
+  "comarcas-vina-tenerife": {
+   "capa": "comarcas-vina-tenerife",
+   "titulo": "Comarcas de cultivo de la viña · Tenerife",
+   "fuente": "Cabildo de Tenerife · datos.tenerife.es",
+   "editor": "Cabildo de Tenerife · datos.tenerife.es",
+   "licencia": "CC0 1.0 · Cabildo de Tenerife",
+   "actualizado": "2026-12-17",
+   "descargado": "2026-12-17",
+   "features": 17,
+   "fecha_dato": null,
+   "url": "https://datos.tenerife.es/ckan/dataset/cf6935e2-9c5c-42b8-bb6c-651c20463a26/resource/546a0f68-81e3-49fb-8fd4-33e4a4f73b00/download/comarcas-de-cultivos-de-la-vina.geojson",
+   "metodo": "Descarga directa del GeoJSON de datos.tenerife.es + Douglas-Peucker 0,0002°",
+   "origen": "fichero",
+   "origen_txt": "Fichero",
+   "origen_detalle": "Fichero descargado del organismo",
+   "bytes": 501489
   },
   "demanda-calef-vivienda": {
    "capa": "demanda-calef-vivienda",
@@ -2370,6 +2421,23 @@
    "origen_txt": "Sin declarar",
    "origen_detalle": "Sin declarar",
    "bytes": 4680745
+  },
+  "fosas-guerra-civil": {
+   "capa": "fosas-guerra-civil",
+   "titulo": "Fosas y enterramientos de la Guerra Civil",
+   "fuente": "Ministerio de Política Territorial y Memoria Democrática",
+   "editor": "MPTMD · Mapa de Fosas",
+   "licencia": "Reutilización Ley 37/2007 · MPTMD",
+   "actualizado": "2026-12-17",
+   "descargado": "2026-12-17",
+   "features": 6317,
+   "fecha_dato": null,
+   "url": "https://mptmd.render.es/mapaFosas/datos-abiertos/fosas.geojson",
+   "metodo": "Descarga directa del GeoJSON de datos abiertos del Mapa de Fosas",
+   "origen": "fichero",
+   "origen_txt": "Fichero",
+   "origen_detalle": "Fichero descargado del organismo",
+   "bytes": 6797632
   },
   "fragilidad-paisaje-madrid": {
    "capa": "fragilidad-paisaje-madrid",
@@ -6367,5 +6435,5 @@
    "kb": 6
   }
  },
- "total_capas": 370
+ "total_capas": 374
 }

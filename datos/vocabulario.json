@@ -224,6 +224,31 @@
     "ROQUEDOS": "Roquedos",
     "EMBALSES": "Embalses"
    }
+  },
+  "cofradias-pescadores-canarias": {
+   "travelift": {
+    "SI": "sí",
+    "NO": "no",
+    "_U": "sin dato"
+   },
+   "diesel": {
+    "SI": "sí",
+    "NO": "no",
+    "_U": "sin dato"
+   },
+   "grua": {
+    "SI": "sí",
+    "NO": "no",
+    "_U": "sin dato"
+   },
+   "pescaderia": {
+    "SI": "sí",
+    "NO": "no",
+    "_U": "sin dato"
+   },
+   "pagina_web": {
+    "_U": "sin dato"
+   }
   }
  },
  "sin_diccionario": {
@@ -234,7 +259,8 @@
   "ciudad-mineria.sustancia": "P aparece dos veces y el origen no lo explica.",
   "adif-tramos.cod_titula": "AD, AV, OT y PA son códigos de titularidad de ADIF sin tabla publicada.",
   "humedales.tipo_codigo": "20001, 20002… son códigos del Inventario de Zonas Húmedas sin diccionario publicado.",
-  "parque-forestal-madrid.cd_codigo": "PFP1–PFP4 son códigos internos de los parques forestales periurbanos; no hay tabla publicada."
+  "parque-forestal-madrid.cd_codigo": "PFP1–PFP4 son códigos internos de los parques forestales periurbanos; no hay tabla publicada.",
+  "comarcas-vina-tenerife.comarca_nombre": "Nombres de comarca en mayúsculas tal como los publica la fuente (topónimos, no códigos)."
  },
  "siglas": {
   "BIC": "Bien de Interés Cultural",

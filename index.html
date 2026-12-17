@@ -3090,7 +3090,29 @@ const CAPAS = [
   { id:"cultivos-pac-madrid", grupo:"Agricultura", label:"Cultivos declarados en la PAC · Madrid (2022)", tipo:"wms", on:false,
     url:"https://idem.comunidad.madrid/geoidem/UsoDelSuelo/wms", wmsCapa:"IDEM_MA_IMIDRA_CULT_PAC", version:"1.1.1", formato:"image/png",
     opacidad:.75, zoomMin:8, atribucion:"© Comunidad de Madrid · IDEM · Cultivos declarados PAC 2022 (WMS)",
-    nota:"96.000 recintos de cultivo declarados en la PAC 2022: va como imagen WMS porque el vector pesa ~100 MB." }
+    nota:"96.000 recintos de cultivo declarados en la PAC 2022: va como imagen WMS porque el vector pesa ~100 MB." },
+
+  // === Oleada datos.gob.es (17-dic-2026): fosas, bombardeos, cofradías y viñedo ===
+  { id:"fosas-guerra-civil", grupo:"Patrimonio", label:"Fosas y enterramientos de la Guerra Civil", tipo:"punto", on:false,
+    color:"#6d28d9", fichero:"datos/fosas-guerra-civil.geojson", radio:3, zoomMin:6, popupTitulo:"titulo",
+    campos:{codigo:"codigo",titulo:"titulo",estado:"estado",tipo_yacimiento:"tipo_yacimiento",fecha_suceso:"fecha_suceso",comunidad_autonoma:"comunidad_autonoma",provincia:"provincia",municipio:"municipio",localidad:"localidad",num_victimas:"num_victimas",num_intervenciones:"num_intervenciones",senalizada:"senalizada",dignificada:"dignificada",contexto_historico:"contexto_historico",contexto_defuncion:"contexto_defuncion",fuentes:"fuentes",url:"url"},
+    etiquetas:{codigo:"Código",titulo:"Fosa",estado:"Estado",tipo_yacimiento:"Tipo de yacimiento",fecha_suceso:"Fecha del suceso",comunidad_autonoma:"Comunidad autónoma",provincia:"Provincia",municipio:"Municipio",localidad:"Localidad",num_victimas:"Víctimas",num_intervenciones:"Intervenciones",senalizada:"Señalizada",dignificada:"Dignificada",contexto_historico:"Contexto histórico",contexto_defuncion:"Contexto de la defunción",fuentes:"Fuentes",url:"Ficha oficial"},
+    nota:"Fosas y lugares de enterramiento de la Guerra Civil y la represión posterior: estado, víctimas e intervenciones. Mapa de Fosas del Ministerio de Política Territorial y Memoria Democrática." },
+  { id:"bombardeos-euskadi", grupo:"Patrimonio", label:"Bombardeos de la Guerra Civil en Euskadi", tipo:"punto", on:false,
+    color:"#b91c1c", fichero:"datos/bombardeos-euskadi.geojson", radio:4, zoomMin:7, popupTitulo:"localidad",
+    campos:{localidad:"localidad",n_bombardeos:"n_bombardeos",fechas:"fechas",bando:"bando",descripcion:"descripcion",fuente:"fuente"},
+    etiquetas:{localidad:"Localidad",n_bombardeos:"Nº de bombardeos",fechas:"Fechas",bando:"Bando",descripcion:"Descripción",fuente:"Fuente"},
+    nota:"Localidades vascas bombardeadas durante la Guerra Civil: fechas, bando, número de bombardeos y descripción del suceso (Open Data Euskadi)." },
+  { id:"cofradias-pescadores-canarias", grupo:"Economía", label:"Cofradías de pescadores · Canarias (sep 2022)", tipo:"punto", on:false,
+    color:"#0ea5e9", fichero:"datos/cofradias-pescadores-canarias.geojson", radio:5, zoomMin:8, popupTitulo:"cofradia_pescadores_nombre",
+    campos:{cofradia_pescadores_nombre:"cofradia_pescadores_nombre",cif:"cif",patron_mayor:"patron_mayor",direccion_isla_nombre:"direccion_isla_nombre",direccion_municipio_nombre:"direccion_municipio_nombre",direccion_nombre_via:"direccion_nombre_via",direccion_numero:"direccion_numero",direccion_codigo_postal:"direccion_codigo_postal",telefono_1:"telefono_1",email:"email",pagina_web:"pagina_web",ambito_territorial_nombre:"ambito_territorial_nombre",puntos_desembarque:"puntos_desembarque",travelift:"travelift",diesel:"diesel",grua:"grua",pescaderia:"pescaderia"},
+    etiquetas:{cofradia_pescadores_nombre:"Cofradía",cif:"CIF",patron_mayor:"Patrón mayor",direccion_isla_nombre:"Isla",direccion_municipio_nombre:"Municipio",direccion_nombre_via:"Dirección",direccion_numero:"Nº",direccion_codigo_postal:"CP",telefono_1:"Teléfono",email:"Email",pagina_web:"Web",ambito_territorial_nombre:"Ámbito territorial",puntos_desembarque:"Puntos de desembarque",travelift:"Travelift",diesel:"Diésel",grua:"Grúa",pescaderia:"Pescadería"},
+    nota:"Las 25 cofradías de pescadores de Canarias (edición de septiembre de 2022): dirección, contacto, patrón mayor, servicios y puntos de desembarque." },
+  { id:"comarcas-vina-tenerife", grupo:"Agricultura", label:"Comarcas de cultivo de la viña · Tenerife", tipo:"poligono", on:false,
+    color:"#7f1d1d", fichero:"datos/comarcas-vina-tenerife.geojson", opacidad:0.35, peso:1, zoomMin:9, popupTitulo:"comarca_nombre",
+    campos:{comarca_zona_id:"comarca_zona_id",comarca_nombre:"comarca_nombre",zona_cultivo:"zona_cultivo"},
+    etiquetas:{comarca_zona_id:"Id",comarca_nombre:"Comarca",zona_cultivo:"Zona de cultivo"},
+    nota:"Zonas de cultivo de la viña de Tenerife: 17 zonas (baja, media y alta) en 6 comarcas (Cabildo de Tenerife)." }
 
 ];
 
@@ -3112,7 +3134,7 @@ for (const c of CAPAS) {
 
 // Version de los datos: se sube al regenerar los geojson. Sin ella el navegador puede seguir
 // sirviendo de cache un fichero viejo y los cambios no aparecen por mucho que recargues.
-const VER_DATOS = "2026-12-17vivienda";
+const VER_DATOS = "2026-12-17datosgob";
 
 const grupos = {}, capas = {}, conteo = {}, elementos = {}, datos = {}, INDICE = [];
 let INFO_CAPA = null;   // la capa cuyo resumen está abierto en el panel derecho (no se suelta)

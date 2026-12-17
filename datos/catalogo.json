@@ -236,8 +236,11 @@
   "vias-verdes",
   "vivienda-turistica",
   "carburantes",
+  "bombardeos-euskadi",
   "calidad-paisaje-madrid",
   "clases-agrologicas-madrid",
+  "comarcas-vina-tenerife",
+  "fosas-guerra-civil",
   "fragilidad-paisaje-madrid",
   "ganado-pac-madrid",
   "ine-ccaa",
@@ -290,6 +293,7 @@
   "h2red",
   "hidrogeno-red",
   "interelec",
+  "cofradias-pescadores-canarias",
   "demanda-calef-vivienda",
   "demanda-calefaccion",
   "superficie-media-vivienda",
@@ -609,24 +613,24 @@
   "vivienda-turistica",
   "carburantes"
  ],
- "generado": "2026-12-17T14:17:31",
+ "generado": "2026-12-17T18:29:05",
  "esquema": 1,
  "nota": "Contrato machine-readable del catálogo. La licencia va en tres estados: «pendiente» NO se expone en un MCP público hasta evaluarla.",
- "total": 370,
+ "total": 374,
  "resumen": {
-  "licencia_si": 360,
+  "licencia_si": 364,
   "licencia_pendiente": 6,
   "licencia_vetada": 4,
   "caducados": 1,
-  "oficiales": 338,
+  "oficiales": 342,
   "comunitarias": 32,
   "por_jerarquia": {
-   "1": 308,
+   "1": 312,
    "2": 30,
    "3": 32
   },
-  "descargables_ligeros": 211,
-  "kb_total": 713787.4
+  "descargables_ligeros": 214,
+  "kb_total": 721078.3
  },
  "avisos": {
   "pendiente": [
@@ -1033,6 +1037,38 @@
    "edad_dias": 23,
    "caducado": false
   },
+  "bombardeos-euskadi": {
+   "id": "bombardeos-euskadi",
+   "titulo": "Bombardeos de la Guerra Civil en Euskadi",
+   "organismo": "Gobierno Vasco",
+   "oficial": true,
+   "jerarquia": 1,
+   "jerarquia_txt": "organismo productor",
+   "producto": "Descarga directa del GeoJSON de Open Data Euskadi (respuesta JSONP)",
+   "alias_de": "",
+   "origen": "fichero",
+   "origen_txt": "Fichero",
+   "origen_detalle": "Fichero descargado del organismo",
+   "licencia": {
+    "estado": "si",
+    "nombre": "CC BY 4.0 · Open Data Euskadi",
+    "url_terminos": "https://creativecommons.org/licenses/by/4.0/deed.es"
+   },
+   "endpoint": "https://opendata.euskadi.eus/contenidos/ds_localizaciones/bombardeos_guerra_civil/opendata/bombardeos-guerra-civil.geojson",
+   "modo": "foto",
+   "frecuencia_fuente": "histórico cerrado (Guerra Civil)",
+   "ttl_segundos": 315360000,
+   "ttl_declarado": true,
+   "ultima_verificacion": "2026-12-17",
+   "crs": "EPSG:4326",
+   "features": 197,
+   "bytes": 148797,
+   "kb": 145.3,
+   "fecha_dato": "2026-12-17",
+   "fecha_descarga": "2026-12-17",
+   "edad_dias": 0,
+   "caducado": false
+  },
   "cable-ign": {
    "id": "cable-ign",
    "titulo": "Transporte por cable",
@@ -1153,10 +1189,10 @@
    "ttl_declarado": true,
    "ultima_verificacion": "2026-12-17",
    "crs": "EPSG:4326",
-   "features": 531,
-   "bytes": 168675,
-   "kb": 164.7,
-   "fecha_dato": "2026-12-17T12:00:00",
+   "features": 541,
+   "bytes": 172207,
+   "kb": 168.2,
+   "fecha_dato": "2026-12-17T16:00:00",
    "fecha_descarga": "2026-12-17",
    "edad_dias": 0,
    "caducado": false
@@ -2084,8 +2120,8 @@
    "features": 52,
    "bytes": null,
    "kb": null,
-   "fecha_dato": "2026-12-17T14:30",
-   "fecha_descarga": "2026-12-17T13:42:37Z",
+   "fecha_dato": "2026-12-17T18:30",
+   "fecha_descarga": "2026-12-17T17:43:13Z",
    "edad_dias": -1,
    "caducado": false
   },
@@ -2114,8 +2150,8 @@
    "ultima_verificacion": "2026-12-17",
    "crs": "EPSG:4326",
    "features": 52,
-   "bytes": 48917,
-   "kb": 47.8,
+   "bytes": 48770,
+   "kb": 47.6,
    "fecha_dato": "2026-12-16T13:30",
    "fecha_descarga": null,
    "edad_dias": 1,
@@ -2146,10 +2182,10 @@
    "ultima_verificacion": "2026-12-17",
    "crs": "EPSG:4326",
    "features": 52,
-   "bytes": 48917,
-   "kb": 47.8,
-   "fecha_dato": "2026-12-17T14:30",
-   "fecha_descarga": "2026-12-17T13:42:37Z",
+   "bytes": 48770,
+   "kb": 47.6,
+   "fecha_dato": "2026-12-17T18:30",
+   "fecha_descarga": "2026-12-17T17:43:13Z",
    "edad_dias": -1,
    "caducado": false
   },
@@ -2178,11 +2214,75 @@
    "ultima_verificacion": "2026-12-17",
    "crs": "EPSG:4326",
    "features": 52,
-   "bytes": 54447,
-   "kb": 53.2,
-   "fecha_dato": "2026-12-17T14:30",
-   "fecha_descarga": "2026-12-17T13:42:37Z",
+   "bytes": 54423,
+   "kb": 53.1,
+   "fecha_dato": "2026-12-17T18:30",
+   "fecha_descarga": "2026-12-17T17:43:13Z",
    "edad_dias": -1,
+   "caducado": false
+  },
+  "cofradias-pescadores-canarias": {
+   "id": "cofradias-pescadores-canarias",
+   "titulo": "Cofradías de pescadores · Canarias (sep 2022)",
+   "organismo": "Gobierno de Canarias",
+   "oficial": true,
+   "jerarquia": 1,
+   "jerarquia_txt": "organismo productor",
+   "producto": "Descarga directa del GeoJSON de datos.canarias.es (edición septiembre 2022)",
+   "alias_de": "",
+   "origen": "fichero",
+   "origen_txt": "Fichero",
+   "origen_detalle": "Fichero descargado del organismo",
+   "licencia": {
+    "estado": "si",
+    "nombre": "CC BY 4.0 · Gobierno de Canarias",
+    "url_terminos": "https://datos.canarias.es/portal/aviso-legal-y-condiciones-de-uso/"
+   },
+   "endpoint": "https://datos.canarias.es/catalogos/general/dataset/ea8e016d-13dc-4ffa-95e3-1170758a58c8/resource/31f06a37-ac9c-4d65-aef5-ec11c03c5be9/download/cofradias_pescadores_canarias_202209.geojson",
+   "modo": "foto",
+   "frecuencia_fuente": "edición de septiembre de 2022",
+   "ttl_segundos": 315360000,
+   "ttl_declarado": true,
+   "ultima_verificacion": "2026-12-17",
+   "crs": "EPSG:4326",
+   "features": 25,
+   "bytes": 18076,
+   "kb": 17.7,
+   "fecha_dato": "2022-09-30",
+   "fecha_descarga": "2026-12-17",
+   "edad_dias": 1539,
+   "caducado": false
+  },
+  "comarcas-vina-tenerife": {
+   "id": "comarcas-vina-tenerife",
+   "titulo": "Comarcas de cultivo de la viña · Tenerife",
+   "organismo": "Cabildo de Tenerife",
+   "oficial": true,
+   "jerarquia": 1,
+   "jerarquia_txt": "organismo productor",
+   "producto": "Descarga directa del GeoJSON de datos.tenerife.es + Douglas-Peucker 0,0002°",
+   "alias_de": "",
+   "origen": "fichero",
+   "origen_txt": "Fichero",
+   "origen_detalle": "Fichero descargado del organismo",
+   "licencia": {
+    "estado": "si",
+    "nombre": "CC0 1.0 · datos.tenerife.es",
+    "url_terminos": "https://datos.tenerife.es/es/terminos-de-uso"
+   },
+   "endpoint": "https://datos.tenerife.es/ckan/dataset/cf6935e2-9c5c-42b8-bb6c-651c20463a26/resource/546a0f68-81e3-49fb-8fd4-33e4a4f73b00/download/comarcas-de-cultivos-de-la-vina.geojson",
+   "modo": "foto",
+   "frecuencia_fuente": "anual (zonas de cultivo del Cabildo)",
+   "ttl_segundos": 315360000,
+   "ttl_declarado": true,
+   "ultima_verificacion": "2026-12-17",
+   "crs": "EPSG:4326",
+   "features": 17,
+   "bytes": 501489,
+   "kb": 489.7,
+   "fecha_dato": "2026-12-17",
+   "fecha_descarga": "2026-12-17",
+   "edad_dias": 0,
    "caducado": false
   },
   "conducciones-combustible": {
@@ -3177,6 +3277,38 @@
    "edad_dias": null,
    "caducado": null
   },
+  "fosas-guerra-civil": {
+   "id": "fosas-guerra-civil",
+   "titulo": "Fosas y enterramientos de la Guerra Civil",
+   "organismo": "MPTMD",
+   "oficial": true,
+   "jerarquia": 1,
+   "jerarquia_txt": "organismo productor",
+   "producto": "Descarga directa del GeoJSON de datos abiertos del Mapa de Fosas",
+   "alias_de": "",
+   "origen": "fichero",
+   "origen_txt": "Fichero",
+   "origen_detalle": "Fichero descargado del organismo",
+   "licencia": {
+    "estado": "si",
+    "nombre": "Reutilización Ley 37/2007 · Ministerio de Política Territorial y Memoria Democrática",
+    "url_terminos": "https://mptmd.gob.es/portal/footer/nota_legal"
+   },
+   "endpoint": "https://mptmd.render.es/mapaFosas/datos-abiertos/fosas.geojson",
+   "modo": "foto",
+   "frecuencia_fuente": "histórico (Mapa de Fosas, se actualiza con las exhumaciones)",
+   "ttl_segundos": 315360000,
+   "ttl_declarado": true,
+   "ultima_verificacion": "2026-12-17",
+   "crs": "EPSG:4326",
+   "features": 6317,
+   "bytes": 6797632,
+   "kb": 6638.3,
+   "fecha_dato": "2026-12-17",
+   "fecha_descarga": "2026-12-17",
+   "edad_dias": 0,
+   "caducado": false
+  },
   "fragilidad-paisaje-madrid": {
    "id": "fragilidad-paisaje-madrid",
    "titulo": "Fragilidad del paisaje · Madrid",
@@ -3494,7 +3626,7 @@
    "kb": 23.0,
    "fecha_dato": "2023",
    "fecha_descarga": "2026-11-29T18:00:39Z",
-   "edad_dias": 17,
+   "edad_dias": 18,
    "caducado": false
   },
   "gis-provincia": {
@@ -3526,7 +3658,7 @@
    "kb": 43.5,
    "fecha_dato": "2023",
    "fecha_descarga": "2026-11-29T18:00:39Z",
-   "edad_dias": 17,
+   "edad_dias": 18,
    "caducado": false
   },
   "gtfsrt": {
@@ -3553,11 +3685,11 @@
    "ttl_declarado": true,
    "ultima_verificacion": "2026-12-17",
    "crs": "EPSG:4326",
-   "features": 500,
-   "bytes": 142789,
-   "kb": 139.4,
-   "fecha_dato": "2026-12-17T13:42:33",
-   "fecha_descarga": "2026-12-17T13:42:36",
+   "features": 484,
+   "bytes": 138066,
+   "kb": 134.8,
+   "fecha_dato": "2026-12-17T17:42:52",
+   "fecha_descarga": "2026-12-17T17:43:12",
    "edad_dias": 0,
    "caducado": false
   },
@@ -3809,10 +3941,10 @@
    "ttl_declarado": true,
    "ultima_verificacion": "2026-12-17",
    "crs": "EPSG:4326",
-   "features": 36,
-   "bytes": 10208,
-   "kb": 10.0,
-   "fecha_dato": "2026-12-17T13:42:34Z",
+   "features": 38,
+   "bytes": 10775,
+   "kb": 10.5,
+   "fecha_dato": "2026-12-17T17:43:10Z",
    "fecha_descarga": "2026-12-17",
    "edad_dias": 0,
    "caducado": false
@@ -10118,7 +10250,7 @@
    "kb": 5389.6,
    "fecha_dato": "2023",
    "fecha_descarga": "2026-11-29T18:00:39Z",
-   "edad_dias": 17,
+   "edad_dias": 18,
    "caducado": false
   },
   "perfil-cobertura-100mbps": {
@@ -10150,7 +10282,7 @@
    "kb": 5389.6,
    "fecha_dato": "2023",
    "fecha_descarga": "2026-11-29T18:00:39Z",
-   "edad_dias": 17,
+   "edad_dias": 18,
    "caducado": false
   },
   "perfil-colegios-primaria": {
@@ -10182,7 +10314,7 @@
    "kb": 5389.6,
    "fecha_dato": "2023",
    "fecha_descarga": "2026-11-29T18:00:39Z",
-   "edad_dias": 17,
+   "edad_dias": 18,
    "caducado": false
   },
   "perfil-densidad-hab-km2": {
@@ -10214,7 +10346,7 @@
    "kb": 5389.6,
    "fecha_dato": "2023",
    "fecha_descarga": "2026-11-29T18:00:39Z",
-   "edad_dias": 17,
+   "edad_dias": 18,
    "caducado": false
   },
   "perfil-edad-media": {
@@ -10246,7 +10378,7 @@
    "kb": 5389.6,
    "fecha_dato": "2023",
    "fecha_descarga": "2026-11-29T18:00:39Z",
-   "edad_dias": 17,
+   "edad_dias": 18,
    "caducado": false
   },
   "perfil-explotaciones-agricolas": {
@@ -10278,7 +10410,7 @@
    "kb": 5389.6,
    "fecha_dato": "2023",
    "fecha_descarga": "2026-11-29T18:00:39Z",
-   "edad_dias": 17,
+   "edad_dias": 18,
    "caducado": false
   },
   "perfil-explotaciones-ganaderas": {
@@ -10310,7 +10442,7 @@
    "kb": 5389.6,
    "fecha_dato": "2023",
    "fecha_descarga": "2026-11-29T18:00:39Z",
-   "edad_dias": 17,
+   "edad_dias": 18,
    "caducado": false
   },
   "perfil-farmacias": {
@@ -10342,7 +10474,7 @@
    "kb": 5389.6,
    "fecha_dato": "2023",
    "fecha_descarga": "2026-11-29T18:00:39Z",
-   "edad_dias": 17,
+   "edad_dias": 18,
    "caducado": false
   },
   "perfil-km-aeropuerto": {
@@ -10374,7 +10506,7 @@
    "kb": 5389.6,
    "fecha_dato": "2023",
    "fecha_descarga": "2026-11-29T18:00:39Z",
-   "edad_dias": 17,
+   "edad_dias": 18,
    "caducado": false
   },
   "perfil-km-hospital": {
@@ -10406,7 +10538,7 @@
    "kb": 5389.6,
    "fecha_dato": "2023",
    "fecha_descarga": "2026-11-29T18:00:39Z",
-   "edad_dias": 17,
+   "edad_dias": 18,
    "caducado": false
   },
   "perfil-municipal": {
@@ -10438,7 +10570,7 @@
    "kb": 5389.6,
    "fecha_dato": "2023",
    "fecha_descarga": "2026-11-29T18:00:39Z",
-   "edad_dias": 17,
+   "edad_dias": 18,
    "caducado": false
   },
   "perfil-paro-por-mil": {
@@ -10470,7 +10602,7 @@
    "kb": 5389.6,
    "fecha_dato": "2023",
    "fecha_descarga": "2026-11-29T18:00:39Z",
-   "edad_dias": 17,
+   "edad_dias": 18,
    "caducado": false
   },
   "perfil-poblacion-2023": {
@@ -10502,7 +10634,7 @@
    "kb": 5389.6,
    "fecha_dato": "2023",
    "fecha_descarga": "2026-11-29T18:00:39Z",
-   "edad_dias": 17,
+   "edad_dias": 18,
    "caducado": false
   },
   "perfil-porc-estudios-superiores": {
@@ -10534,7 +10666,7 @@
    "kb": 5389.6,
    "fecha_dato": "2023",
    "fecha_descarga": "2026-11-29T18:00:39Z",
-   "edad_dias": 17,
+   "edad_dias": 18,
    "caducado": false
   },
   "perfil-porc-extranjeros": {
@@ -10566,7 +10698,7 @@
    "kb": 5389.6,
    "fecha_dato": "2023",
    "fecha_descarga": "2026-11-29T18:00:39Z",
-   "edad_dias": 17,
+   "edad_dias": 18,
    "caducado": false
   },
   "perfil-porc-mayores-65": {
@@ -10598,7 +10730,7 @@
    "kb": 5389.6,
    "fecha_dato": "2023",
    "fecha_descarga": "2026-11-29T18:00:39Z",
-   "edad_dias": 17,
+   "edad_dias": 18,
    "caducado": false
   },
   "perfil-renta-neta-media": {
@@ -10630,7 +10762,7 @@
    "kb": 5389.6,
    "fecha_dato": "2023",
    "fecha_descarga": "2026-11-29T18:00:39Z",
-   "edad_dias": 17,
+   "edad_dias": 18,
    "caducado": false
   },
   "perfil-variacion-pob-14-23": {
@@ -10662,7 +10794,7 @@
    "kb": 5389.6,
    "fecha_dato": "2023",
    "fecha_descarga": "2026-11-29T18:00:39Z",
-   "edad_dias": 17,
+   "edad_dias": 18,
    "caducado": false
   },
   "petrolifero": {
@@ -11713,9 +11845,9 @@
    "ttl_declarado": true,
    "ultima_verificacion": "2026-12-17",
    "crs": "EPSG:4326",
-   "features": 73,
-   "bytes": 24053,
-   "kb": 23.5,
+   "features": 76,
+   "bytes": 25086,
+   "kb": 24.5,
    "fecha_dato": "2026-12-17",
    "fecha_descarga": "2026-12-17",
    "edad_dias": 0,

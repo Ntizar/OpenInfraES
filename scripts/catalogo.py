@@ -57,6 +57,11 @@ ORGANISMO = {
     "Ministerio de Agricultura, Pesca y Alimentación": "MAPA",
     "MITECO": "MITECO",
     "Guardia Civil (Ministerio del Interior)": "Interior",
+    # Oleada datos.gob.es (17-dic-2026): cuatro fuentes estatales y autonómicas
+    "Ministerio de Política Territorial y Memoria Democrática": "MPTMD",
+    "Gobierno Vasco · Open Data Euskadi": "Gobierno Vasco",
+    "Gobierno de Canarias · Datos Abiertos": "Gobierno de Canarias",
+    "Cabildo de Tenerife · datos.tenerife.es": "Cabildo de Tenerife",
 }
 
 # --- licencia en tres estados (P3) ---
@@ -140,6 +145,19 @@ LICENCIA = {
              "https://www.mapa.gob.es/es/aviso-legal/"),
     "Interior": ("si", "Reutilización Ley 37/2007 · Ministerio del Interior / Guardia Civil",
                  "https://www.guardiacivil.es/es/web/guardia-civil/aviso_legal/index.html"),
+    # Oleada datos.gob.es (17-dic-2026)
+    "MPTMD": ("si", "Reutilización Ley 37/2007 · Ministerio de Política Territorial y Memoria Democrática",
+              "https://mptmd.gob.es/portal/footer/nota_legal"),
+    # Open Data Euskadi: datos.gob.es declara CC BY 4.0; su información legal remite a la licencia
+    # de la ficha (CC BY 4.0 o reutilización).
+    "Gobierno Vasco": ("si", "CC BY 4.0 · Open Data Euskadi",
+                       "https://creativecommons.org/licenses/by/4.0/deed.es"),
+    # Aviso legal de datos.canarias.es: CC BY 4.0 salvo que la ficha diga otra cosa.
+    "Gobierno de Canarias": ("si", "CC BY 4.0 · Gobierno de Canarias",
+                             "https://datos.canarias.es/portal/aviso-legal-y-condiciones-de-uso/"),
+    # Términos de uso de datos.tenerife.es: reutilización en CC0.
+    "Cabildo de Tenerife": ("si", "CC0 1.0 · datos.tenerife.es",
+                            "https://datos.tenerife.es/es/terminos-de-uso"),
 }
 
 # --- frescura (P2): el TTL lo define la fuente, no la comodidad del servidor ---
@@ -261,6 +279,11 @@ TTL = {
     "demanda-calefaccion": (315360000, "estudio cerrado (ERESEE 2020, dic-2018)", "foto"),
     "demanda-calef-vivienda": (315360000, "estudio cerrado (ERESEE 2020, dic-2018)", "foto"),
     "superficie-media-vivienda": (315360000, "estudio cerrado (ERESEE 2020, dic-2018)", "foto"),
+    # Oleada datos.gob.es (17-dic-2026): histórico o foto fechada.
+    "fosas-guerra-civil": (315360000, "histórico (Mapa de Fosas, se actualiza con las exhumaciones)", "foto"),
+    "bombardeos-euskadi": (315360000, "histórico cerrado (Guerra Civil)", "foto"),
+    "cofradias-pescadores-canarias": (315360000, "edición de septiembre de 2022", "foto"),
+    "comarcas-vina-tenerife": (315360000, "anual (zonas de cultivo del Cabildo)", "foto"),
 }
 
 TTL_DEFECTO = (2592000, "mensual o inferior", "foto")
@@ -340,6 +363,7 @@ JERARQUIA = {
     "MITMA": 2, "EMODnet": 2, "IGME · QAFI": 1, "IGME": 1, "OpenStreetMap": 3, "Open-Meteo": 2,
     "Puertos del Estado": 1,
     "Comunidad de Madrid": 1, "IDENA": 1, "Ayuntamiento de Madrid": 1, "ANU RE100": 1,
+    "MPTMD": 1, "Gobierno Vasco": 1, "Gobierno de Canarias": 1, "Cabildo de Tenerife": 1,
 }
 ETIQUETA_JERARQUIA = {1: "organismo productor", 2: "organismo agregador", 3: "fuente comunitaria"}
 
