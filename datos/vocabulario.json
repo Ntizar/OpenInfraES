@@ -183,6 +183,47 @@
     "Vía desdoblada": "Vía desdoblada",
     "Enlace": "Enlace"
    }
+  },
+  "calidad-paisaje-madrid": {
+   "ds_cuenca": {
+    "JARAMA": "Jarama",
+    "LOZOYA": "Lozoya",
+    "ALBERCHE": "Alberche",
+    "GUADARRAMA": "Guadarrama",
+    "MANZANARES": "Manzanares",
+    "TAJO": "Tajo",
+    "TAJUNIA": "Tajuña",
+    "HENARES": "Henares",
+    "TIETAR": "Tietar",
+    "DUERO": "Duero",
+    "URBANO": "Urbano"
+   }
+  },
+  "fragilidad-paisaje-madrid": {
+   "ds_cuenca": {
+    "JARAMA": "Jarama",
+    "LOZOYA": "Lozoya",
+    "ALBERCHE": "Alberche",
+    "GUADARRAMA": "Guadarrama",
+    "MANZANARES": "Manzanares",
+    "TAJO": "Tajo",
+    "TAJUNIA": "Tajuña",
+    "HENARES": "Henares",
+    "TIETAR": "Tietar",
+    "DUERO": "Duero",
+    "URBANO": "Urbano"
+   }
+  },
+  "vegetacion-madrid-1998": {
+   "ds_descrip_1": {
+    "PASTIZALES": "Pastizales",
+    "URBANIZADOS": "Zonas urbanizadas",
+    "MATORRALES": "Matorrales",
+    "CULTIVOS": "Cultivos",
+    "PINARES": "Pinares",
+    "ROQUEDOS": "Roquedos",
+    "EMBALSES": "Embalses"
+   }
   }
  },
  "sin_diccionario": {
@@ -192,7 +233,8 @@
   "trafico-ccaa.tipo": "A es un código del MITMA sin diccionario en el fichero de origen.",
   "ciudad-mineria.sustancia": "P aparece dos veces y el origen no lo explica.",
   "adif-tramos.cod_titula": "AD, AV, OT y PA son códigos de titularidad de ADIF sin tabla publicada.",
-  "humedales.tipo_codigo": "20001, 20002… son códigos del Inventario de Zonas Húmedas sin diccionario publicado."
+  "humedales.tipo_codigo": "20001, 20002… son códigos del Inventario de Zonas Húmedas sin diccionario publicado.",
+  "parque-forestal-madrid.cd_codigo": "PFP1–PFP4 son códigos internos de los parques forestales periurbanos; no hay tabla publicada."
  },
  "siglas": {
   "BIC": "Bien de Interés Cultural",

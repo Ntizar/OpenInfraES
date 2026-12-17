@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-17T12:08:34Z",
+"generado": "2026-12-17T14:18:58Z",
 "regla": "nacional si >= 20 provincias o bbox > 45% de España; ccaa si una sola comunidad; provincia si una sola; el resto, parcial",
 "capas": {
 "l400": {
@@ -6862,12 +6862,12 @@
 "Principado de Asturias",
 "Región de Murcia"
 ],
-"features": 422,
+"features": 500,
 "bbox": [
 -8.231,
 36.4087,
 3.1579,
-43.5659
+43.6863
 ]
 },
 "calidad-aire-vivo": {
@@ -6934,7 +6934,7 @@
 "Principado de Asturias",
 "Región de Murcia"
 ],
-"features": 528,
+"features": 531,
 "bbox": [
 -17.7716,
 27.7726,
@@ -7073,7 +7073,7 @@
 "Principado de Asturias",
 "Región de Murcia"
 ],
-"features": 72,
+"features": 73,
 "bbox": [
 -17.8679,
 27.9185,
@@ -10373,9 +10373,9 @@
 ],
 "features": 242,
 "bbox": [
--18.35,
-27.34,
-3.88,
+-18.36,
+27.3,
+3.9,
 43.79
 ]
 },
@@ -19350,6 +19350,136 @@
 27.7445,
 4.2854,
 43.5722
+]
+},
+"ganado-pac-madrid": {
+"ambito": "parcial",
+"etiqueta": "Castilla y León / Castilla-La Mancha / Comunidad de Madrid",
+"provincias": [
+"05",
+"19",
+"28",
+"40",
+"45"
+],
+"ccaa": [
+"Castilla y León",
+"Castilla-La Mancha",
+"Comunidad de Madrid"
+],
+"features": 181,
+"bbox": [
+-4.5791,
+39.9036,
+-3.1469,
+41.1521
+]
+},
+"clases-agrologicas-madrid": {
+"ambito": "parcial",
+"etiqueta": "Castilla y León / Castilla-La Mancha / Comunidad de Madrid",
+"provincias": [
+"05",
+"19",
+"28",
+"45"
+],
+"ccaa": [
+"Castilla y León",
+"Castilla-La Mancha",
+"Comunidad de Madrid"
+],
+"features": 11794,
+"bbox": [
+-4.5227,
+39.9223,
+-3.0971,
+41.1361
+]
+},
+"vegetacion-madrid-1998": {
+"ambito": "parcial",
+"etiqueta": "Castilla y León / Castilla-La Mancha / Comunidad de Madrid",
+"provincias": [
+"05",
+"19",
+"28",
+"45"
+],
+"ccaa": [
+"Castilla y León",
+"Castilla-La Mancha",
+"Comunidad de Madrid"
+],
+"features": 5230,
+"bbox": [
+-4.5307,
+39.9539,
+-3.0734,
+41.1468
+]
+},
+"calidad-paisaje-madrid": {
+"ambito": "parcial",
+"etiqueta": "Castilla y León / Castilla-La Mancha / Comunidad de Madrid",
+"provincias": [
+"05",
+"19",
+"28",
+"40",
+"45"
+],
+"ccaa": [
+"Castilla y León",
+"Castilla-La Mancha",
+"Comunidad de Madrid"
+],
+"features": 237,
+"bbox": [
+-4.5794,
+39.8999,
+-3.097,
+41.1614
+]
+},
+"fragilidad-paisaje-madrid": {
+"ambito": "parcial",
+"etiqueta": "Castilla y León / Castilla-La Mancha / Comunidad de Madrid",
+"provincias": [
+"05",
+"19",
+"28",
+"40",
+"45"
+],
+"ccaa": [
+"Castilla y León",
+"Castilla-La Mancha",
+"Comunidad de Madrid"
+],
+"features": 237,
+"bbox": [
+-4.5794,
+39.8919,
+-3.097,
+41.1614
+]
+},
+"parque-forestal-madrid": {
+"ambito": "provincia",
+"etiqueta": "Madrid",
+"provincias": [
+"28"
+],
+"ccaa": [
+"Comunidad de Madrid"
+],
+"features": 4,
+"bbox": [
+-3.8054,
+40.255,
+-3.6062,
+40.404
 ]
 }
 }

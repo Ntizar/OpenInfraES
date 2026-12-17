@@ -1038,13 +1038,13 @@
    "licencia": "abierta con atribución",
    "actualizado": "2026-12-10",
    "descargado": "2026-12-17",
-   "features": 72,
+   "features": 73,
    "url": "https://www.seismicportal.eu/fdsnws/event/1/query",
    "metodo": "FDSN query con bbox de Espana",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 23740
+   "bytes": 24053
   },
   "paradas-autobus": {
    "capa": "paradas-autobus",
@@ -1103,7 +1103,7 @@
    "fuente": "NASA FIRMS",
    "editor": "NASA LANCE / EOSDIS",
    "licencia": "Datos abiertos NASA (FIRMS/LANCE) · atribución «NASA FIRMS»",
-   "actualizado": "2026-12-17T11:42:33Z",
+   "actualizado": "2026-12-17T13:42:34Z",
    "descargado": "2026-12-17",
    "features": 36,
    "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/",
@@ -1120,16 +1120,16 @@
    "fuente": "MITECO",
    "editor": "MITECO · Índice Nacional de Calidad del Aire",
    "licencia": "Reutilización libre con atribución (© MITECO)",
-   "actualizado": "2026-12-17T10:00:00",
+   "actualizado": "2026-12-17T12:00:00",
    "descargado": "2026-12-17",
-   "features": 528,
+   "features": 531,
    "url": "https://ica.miteco.es/datos/ica-ultima-hora.csv",
    "metodo": "CSV nacional de la última hora; índice ≥10 se divide entre 10 y se marca parcial",
    "aviso": "Datos provisionales y no validados, y el índice es el peor de los contaminantes de esa estación (PM10, PM2,5, O3, NO2, SO2). Una estación «parcial» midió menos contaminantes de los que puede medir.",
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "Fichero descargado del organismo",
-   "bytes": 167907
+   "bytes": 168675
   },
   "peajes": {
    "capa": "peajes",
@@ -1635,15 +1635,15 @@
    "fuente": "Operadores (Renfe)",
    "editor": "GTFS-Realtime",
    "licencia": "condiciones del editor",
-   "actualizado": "2026-12-17T11:42:32",
-   "descargado": "2026-12-17T11:42:34",
-   "features": 422,
+   "actualizado": "2026-12-17T13:42:33",
+   "descargado": "2026-12-17T13:42:36",
+   "features": 500,
    "url": "https://gtfsrt.renfe.com/vehicle_positions.pb",
    "metodo": "protobuf GTFS-RT, refresco continuo",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 120478
+   "bytes": 142789
   },
   "aemet-zonas": {
    "capa": "aemet-zonas",
@@ -1683,15 +1683,15 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-17T12:30",
-   "descargado": "2026-12-17T11:42:35Z",
+   "actualizado": "2026-12-17T14:30",
+   "descargado": "2026-12-17T13:42:37Z",
    "features": 52,
    "url": "https://open-meteo.com/",
    "metodo": "modelo ICON/GFS por provincia sobre el shape de nuts3_es.geojson (consulta en el centroide, pintado en el poligono), paso 15 min",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Interpolación IDW sobre Open-Meteo",
-   "bytes": 48915
+   "bytes": 48917
   },
   "clima-viento": {
    "capa": "clima-viento",
@@ -1699,15 +1699,15 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-17T12:30",
-   "descargado": "2026-12-17T11:42:35Z",
+   "actualizado": "2026-12-17T14:30",
+   "descargado": "2026-12-17T13:42:37Z",
    "features": 52,
    "url": "https://open-meteo.com/",
    "metodo": "interpolacion IDW vectorial sobre rejilla propia, barbas de 2 vertices; rejilla aparte para Canarias",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes",
-   "bytes": 54489
+   "bytes": 54447
   },
   "aeropuertos-evaluacion": {
    "capa": "aeropuertos-evaluacion",
@@ -1810,6 +1810,23 @@
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
    "bytes": 11173595
+  },
+  "calidad-paisaje-madrid": {
+   "capa": "calidad-paisaje-madrid",
+   "titulo": "Calidad del paisaje · Madrid",
+   "fuente": "Comunidad de Madrid · IDEM",
+   "editor": "Comunidad de Madrid · IDEM (WFS UsoDelSuelo)",
+   "licencia": "CC BY 4.0 · Comunidad de Madrid",
+   "actualizado": "2026-12-17",
+   "descargado": "2026-12-17",
+   "features": 237,
+   "fecha_dato": null,
+   "url": "https://idem.comunidad.madrid/geoidem/UsoDelSuelo/ows",
+   "metodo": "WFS 2.0 GetFeature UsoDelSuelo:IDEM_MA_CALIDAD_PAISAJE (outputFormat=application/json, srsName=EPSG:4326)",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 856859
   },
   "caminos-santiago": {
    "capa": "caminos-santiago",
@@ -2151,6 +2168,23 @@
    "origen_detalle": "Capa 48 de 05_servicios_industria, contorno simplificado a ~13 m",
    "bytes": 4005452
   },
+  "clases-agrologicas-madrid": {
+   "capa": "clases-agrologicas-madrid",
+   "titulo": "Clases agrológicas del suelo · Madrid",
+   "fuente": "Comunidad de Madrid · IDEM",
+   "editor": "Comunidad de Madrid · IDEM (WFS UsoDelSuelo)",
+   "licencia": "CC BY 4.0 · Comunidad de Madrid",
+   "actualizado": "2026-12-17",
+   "descargado": "2026-12-17",
+   "features": 11794,
+   "fecha_dato": null,
+   "url": "https://idem.comunidad.madrid/geoidem/UsoDelSuelo/ows",
+   "metodo": "WFS 2.0 GetFeature UsoDelSuelo:IDEM_CLASES_AGROLOGICAS (outputFormat=application/json, srsName=EPSG:4326)",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 10257592
+  },
   "clima-provincias": {
    "capa": "clima-provincias",
    "titulo": "clima-provincias",
@@ -2166,7 +2200,7 @@
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Interpolación IDW sobre Open-Meteo",
-   "bytes": 48915
+   "bytes": 48917
   },
   "clima": {
    "capa": "clima",
@@ -2174,8 +2208,8 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-17T12:30",
-   "descargado": "2026-12-17T11:42:35Z",
+   "actualizado": "2026-12-17T14:30",
+   "descargado": "2026-12-17T13:42:37Z",
    "features": 52,
    "fecha_dato": null,
    "url": "https://open-meteo.com/",
@@ -2190,8 +2224,8 @@
    "fuente": "MITMA · ERESEE 2020",
    "editor": "MITMA · ERESEE 2020 (estudio 02, dic-2018)",
    "licencia": "Reutilización Ley 37/2007 · MITMA (ERESEE 2020)",
-   "actualizado": "2026-12-17T12:07:22Z",
-   "descargado": "2026-12-17T12:07:22Z",
+   "actualizado": "2026-12-17T13:24:08Z",
+   "descargado": "2026-12-17T13:24:08Z",
    "features": 52,
    "fecha_dato": "2018-12-01",
    "url": "https://cdn.mitma.gob.es/portal-web-drupal/planes_estartegicos/2_2020_aproximacion_demanda_residencial.pdf",
@@ -2336,6 +2370,40 @@
    "origen_txt": "Sin declarar",
    "origen_detalle": "Sin declarar",
    "bytes": 4680745
+  },
+  "fragilidad-paisaje-madrid": {
+   "capa": "fragilidad-paisaje-madrid",
+   "titulo": "Fragilidad del paisaje · Madrid",
+   "fuente": "Comunidad de Madrid · IDEM",
+   "editor": "Comunidad de Madrid · IDEM (WFS UsoDelSuelo)",
+   "licencia": "CC BY 4.0 · Comunidad de Madrid",
+   "actualizado": "2026-12-17",
+   "descargado": "2026-12-17",
+   "features": 237,
+   "fecha_dato": null,
+   "url": "https://idem.comunidad.madrid/geoidem/UsoDelSuelo/ows",
+   "metodo": "WFS 2.0 GetFeature UsoDelSuelo:IDEM_MA_FRAGILIDAD_PAISAJE (outputFormat=application/json, srsName=EPSG:4326)",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 831614
+  },
+  "ganado-pac-madrid": {
+   "capa": "ganado-pac-madrid",
+   "titulo": "Ganado declarado en la PAC · Madrid",
+   "fuente": "Comunidad de Madrid · IDEM",
+   "editor": "Comunidad de Madrid · IDEM (WFS UsoDelSuelo)",
+   "licencia": "CC BY 4.0 · Comunidad de Madrid",
+   "actualizado": "2026-12-17",
+   "descargado": "2026-12-17",
+   "features": 181,
+   "fecha_dato": null,
+   "url": "https://idem.comunidad.madrid/geoidem/UsoDelSuelo/ows",
+   "metodo": "WFS 2.0 GetFeature UsoDelSuelo:IDEM_MA_IMIDRA_GANADERIA (outputFormat=application/json, srsName=EPSG:4326)",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 479211
   },
   "gis-ccaa": {
    "capa": "gis-ccaa",
@@ -5057,6 +5125,23 @@
    "origen_detalle": "Fichero descargado del organismo",
    "bytes": 2073355
   },
+  "parque-forestal-madrid": {
+   "capa": "parque-forestal-madrid",
+   "titulo": "Parque forestal periurbano · Madrid",
+   "fuente": "Comunidad de Madrid · IDEM",
+   "editor": "Comunidad de Madrid · IDEM (WFS UsoDelSuelo)",
+   "licencia": "CC BY 4.0 · Comunidad de Madrid",
+   "actualizado": "2026-12-17",
+   "descargado": "2026-12-17",
+   "features": 4,
+   "fecha_dato": null,
+   "url": "https://idem.comunidad.madrid/geoidem/UsoDelSuelo/ows",
+   "metodo": "WFS 2.0 GetFeature UsoDelSuelo:IDEM_MA_PARQUE_FOREST_PERI (outputFormat=application/json, srsName=EPSG:4326)",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 7485
+  },
   "parque-viviendas": {
    "capa": "parque-viviendas",
    "titulo": "Parque de viviendas (provincia/CCAA)",
@@ -5385,8 +5470,8 @@
    "fuente": "MITMA · ERESEE 2020",
    "editor": "MITMA · ERESEE 2020 (estudio 02, dic-2018)",
    "licencia": "Reutilización Ley 37/2007 · MITMA (ERESEE 2020)",
-   "actualizado": "2026-12-17T12:07:22Z",
-   "descargado": "2026-12-17T12:07:22Z",
+   "actualizado": "2026-12-17T13:24:08Z",
+   "descargado": "2026-12-17T13:24:08Z",
    "features": 52,
    "fecha_dato": "2018-12-01",
    "url": "https://cdn.mitma.gob.es/portal-web-drupal/planes_estartegicos/2_2020_aproximacion_demanda_residencial.pdf",
@@ -5514,6 +5599,23 @@
    "origen_txt": "Fichero",
    "origen_detalle": "Fichero descargado del organismo",
    "bytes": 12761
+  },
+  "vegetacion-madrid-1998": {
+   "capa": "vegetacion-madrid-1998",
+   "titulo": "Vegetación · Comunidad de Madrid (1998)",
+   "fuente": "Comunidad de Madrid · IDEM",
+   "editor": "Comunidad de Madrid · IDEM (WFS UsoDelSuelo)",
+   "licencia": "CC BY 4.0 · Comunidad de Madrid",
+   "actualizado": "2026-12-17",
+   "descargado": "2026-12-17",
+   "features": 5230,
+   "fecha_dato": null,
+   "url": "https://idem.comunidad.madrid/geoidem/UsoDelSuelo/ows",
+   "metodo": "WFS 2.0 GetFeature UsoDelSuelo:IDEM_MA_VEGETACION_1998 (outputFormat=application/json, srsName=EPSG:4326)",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 4456066
   },
   "vertidos": {
    "capa": "vertidos",
@@ -6265,5 +6367,5 @@
    "kb": 6
   }
  },
- "total_capas": 364
+ "total_capas": 370
 }

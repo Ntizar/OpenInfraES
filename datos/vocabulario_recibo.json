@@ -2,15 +2,15 @@
  "capa": "vocabulario",
  "titulo": "Vocabulario de códigos de las fuentes",
  "fuente": "datos/vocabulario.json (a mano) medido sobre los GeoJSON publicados",
- "generado": "2026-12-17T06:21:24Z",
- "campos_declarados": 18,
+ "generado": "2026-12-17T14:20:54Z",
+ "campos_declarados": 21,
  "codigos_comunes": 9,
- "sin_diccionario": 7,
- "campos_enumerados": 328,
- "campos_con_diccionario": 65,
- "campos_con_huecos": 267,
- "valores": 338261,
- "cobertura_pct": 43.64,
+ "sin_diccionario": 8,
+ "campos_enumerados": 342,
+ "campos_con_diccionario": 70,
+ "campos_con_huecos": 276,
+ "valores": 428514,
+ "cobertura_pct": 38.46,
  "huecos": {
   "aeropuertos-evaluacion.nationalco": {
    "A_LEBL": 1,
@@ -112,6 +112,24 @@
    "INFRAESTRUCTURA": 838,
    "PASAPORTE": 225,
    "PARADOR": 90
+  },
+  "censo-vertidos.tipo_vertido": {
+   "URBANO": 26611
+  },
+  "censo-vertidos.destino_vertido": {
+   "DPH": 33898,
+   "DPMT": 1287
+  },
+  "censo-vertidos.cauce_princ": {
+   "OTRO": 5833
+  },
+  "censo-vertidos.acuifero": {
+   "MOSQUERUELA": 2,
+   "ALMONTE": 1,
+   "PORCUNA": 1,
+   "ORCHETA": 1,
+   "CUATERNARIO": 1,
+   "QUIBAS": 1
   },
   "ciclismo_madrid.highway": {
    "tertiary_link": 8
@@ -1361,6 +1379,20 @@
    "AA": 134,
    "AAA": 1
   },
+  "poem-ambito.codigo": {
+   "CAN": 1,
+   "SUD": 1,
+   "LEBA": 1,
+   "NOR": 1,
+   "ESAL": 1
+  },
+  "poem-ambito.dm": {
+   "CAN": 1,
+   "SUD": 1,
+   "LEBA": 1,
+   "NOR": 1,
+   "ESAL": 1
+  },
   "precio_suelo.nivel": {
    "PROVINCIA": 50,
    "CCAA": 4
@@ -1391,8 +1423,40 @@
   "recarga_vehiculos.estatus": {
    "OPERATIVO": 455
   },
+  "ruido-aeropuertos-lden.tipo_ume": {
+   "AEROPUERTO": 89
+  },
+  "ruido-aeropuertos-lden.sourceiden": {
+   "A_LEMG": 15,
+   "A_GCLP": 10,
+   "A_LEPA": 9,
+   "A_GCRR": 6,
+   "A_GCXO": 6,
+   "A_LEAL": 6,
+   "A_LEIB": 6,
+   "A_LEVC": 6,
+   "A_LEBL": 5,
+   "A_LEMD": 5,
+   "A_GCTS": 5,
+   "A_LEZL": 5,
+   "A_LEBB": 5
+  },
   "sismos.region": {
    "FRANCE": 2
+  },
+  "sondeos-catalogo.nom_demar": {
+   "EBRO": 1126,
+   "JUCAR": 1000,
+   "GUADALQUIVIR": 879,
+   "TAJO": 641,
+   "GUADIANA": 592,
+   "DUERO": 493,
+   "SEGURA": 350,
+   "TENERIFE": 113,
+   "MELILLA": 22,
+   "LANZAROTE": 21,
+   "FUERTEVENTURA": 16,
+   "CEUTA": 13
   },
   "subastas_judiciales.procedimiento": {
    "ORGA": 536
@@ -1414,5 +1478,5 @@
    "SUBSUELO": 1
   }
  },
- "texto": "328 campos enumerados · 43.6% de los valores con etiqueta · 267 campos con códigos sin traducir"
+ "texto": "342 campos enumerados · 38.5% de los valores con etiqueta · 276 campos con códigos sin traducir"
 }
