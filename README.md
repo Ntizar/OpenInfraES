@@ -1,22 +1,33 @@
-# OpenInfraES — la infraestructura de España, en datos
+# OpenInfraES
 
-[Estado del sistema](estado.html) · [Diagnóstico JSON](ESTADO.json) · [Operación](docs/HERMES.md) · [Relevo](docs/HANDOFF.md)
+Explora infraestructuras de España en un mapa, consulta la procedencia de cada dato y cruza información territorial desde un asistente.
+
+**[Abrir el visor](https://openinfraes-ntizar-ntizar.apps.nan.builders/)** · [Catálogo](https://openinfraes-ntizar-ntizar.apps.nan.builders/catalogo.html) · [Estado del servicio](https://openinfraes-ntizar-ntizar.apps.nan.builders/api/salud) · [Conectar por MCP](#consultar-el-mcp) · [Visor estático](https://ntizar.github.io/OpenInfraES/)
+
+**368 capas en 26 grupos temáticos** · 996.322 objetos · 1.825 campos distintos · 40 organismos · sin clave de API
 
 ![OpenInfraES — el visor con embalses y depuradoras sobre el centro de España](docs/img/visor.png)
 
-[Madrid en el mapa](https://openinfraes-ntizar-ntizar.apps.nan.builders/#madrid) · **[Comparador de Madrid](https://openinfraes-ntizar-ntizar.apps.nan.builders/madrid.html)** · [Fuentes y método](docs/ATLAS-MADRID.md) · 179 municipios, 21 distritos y 131 barrios.
-[Fichas GIS por municipio, provincia y comunidad](docs/GIS.md) · [Tasación de vivienda libre en Madrid](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=9&lat=40.53&lng=-3.81&c=madrid-tasacion) · MCP `es.gis.ficha`
+## Empieza por una pregunta
 
+- **¿Qué hay en mi municipio?** Abre las [fichas GIS](docs/GIS.md) o consulta `es.gis.ficha` por municipio, provincia o comunidad.
+- **¿Cómo se compara Madrid?** Explora los [179 municipios, 21 distritos y 131 barrios](https://openinfraes-ntizar-ntizar.apps.nan.builders/madrid.html) y revisa la [metodología](docs/ATLAS-MADRID.md).
+- **¿Dónde se concentra la potencia instalada?** Abre una de estas capas y pulsa sobre una central para consultar su ficha. Para reproducir la selección desde un asistente, usa `es.plantas.buscar` con el argumento `tecnologia`.
 
-**Visor:** <https://openinfraes-ntizar-ntizar.apps.nan.builders> · **Copia estática:** <https://ntizar.github.io/OpenInfraES/>
+| Capa del visor | Valor de `tecnologia` |
+|---|---|
+| [Bombeo hidráulico](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=6&lat=40&lng=-3.7&c=gen-bombeo) | `pumped_hydro` |
+| [Solar termoeléctrica](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=6&lat=40&lng=-3.7&c=gen-termosolar) | `solar_thermal` |
+| [Cogeneración](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=6&lat=40&lng=-3.7&c=gen-cogeneracion) | `cogeneration` |
+| [Ciclos combinados](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=6&lat=40&lng=-3.7&c=gen-ciclos) | `ccgt` |
+| [Fotovoltaica](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=6&lat=40&lng=-3.7&c=gen-fv) | `solar_pv` |
+| [Eólica](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=6&lat=40&lng=-3.7&c=gen-eolica) | `wind` |
 
-**362 capas en 26 grupos temáticos** · 996.322 objetos · 1.825 campos distintos · 40 organismos · sin clave de API
+Prueba `{"tecnologia":"solar_pv","provincia":"Madrid","min_mw":10}` para buscar fotovoltaicas de al menos 10 MW en Madrid. Para Canarias, desplaza el mapa hasta el archipiélago.
 
-OpenInfraES permite explorar infraestructuras de España, cruzar capas y consultar los datos desde un asistente. El visor muestra los objetos sobre el mapa. El servidor MCP permite contarlos, filtrarlos y recuperar su procedencia.
+Las seis capas filtran el [inventario de centrales](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=8&lat=40.4&lng=-3.7&c=plantas) de REE y ELECTRA. Evita sumarlas al inventario completo. Los MW indican potencia instalada. Para conocer la energía almacenada en un bombeo harían falta datos en MWh. La cobertura es parcial y el catálogo restringe la reutilización de [datos de REE](https://www.ree.es/es/aviso-legal).
 
-- [Abrir el visor](https://openinfraes-ntizar-ntizar.apps.nan.builders/) y [consultar el catálogo](https://openinfraes-ntizar-ntizar.apps.nan.builders/catalogo.html).
-- [Conectar un asistente](https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp) o [probar una consulta](#consultar-el-mcp).
-- [Comprobar el servicio](https://openinfraes-ntizar-ntizar.apps.nan.builders/api/salud) y [ver el historial del monitor](https://github.com/Ntizar/OpenInfraES/actions/workflows/monitor.yml).
+[Diagnóstico del repositorio](ESTADO.json) · [Monitor](https://github.com/Ntizar/OpenInfraES/actions/workflows/monitor.yml) · [Operación](docs/HERMES.md) · [Relevo](docs/HANDOFF.md)
 
 **Antes de citar una cifra**, comprueba el ámbito, la fecha de medición, la cobertura y la licencia de la fuente. Una capa puede estar disponible aunque sus datos hayan caducado. Las entradas del catálogo incluyen productos que no se dibujan como capas independientes.
 
@@ -432,7 +443,7 @@ El monitor está programado dos veces por hora. Una versión inesperada, una cif
 
 | | |
 |---|---|
-| Capas en el visor | **362** |
+| Capas en el visor | **368** |
 | Grupos temáticos | **26** |
 | Objetos | **996.322** |
 | Campos distintos documentados | **1.825** |

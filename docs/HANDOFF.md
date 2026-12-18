@@ -46,3 +46,7 @@ El índice 932 contiene 1.763 rutas ALSA. El pipeline de gtfs-espana registra sh
 ## NAP y chat de viajes · feat/nap-viajes sobre 62734cf
 
 Acceso general desde Transporte y ?nap=. Sin accesos comerciales destacados. Pruebas a 375 y 1280 px con Metro de Madrid y consulta Sol → Atocha a mediodía. Se corrige el homónimo Sol en Granollers mediante las dos paradas en la misma secuencia. API y es.transporte.nap aceptan vista=directas con origen, destino y opcionalmente red, q, offset y limit (hasta 10 por página). Hay 163 redes cruzables por nombre y ocho índices de minutos por ruta en tp/indices.tar.gz. Las franjas por línea no acreditan sentido ni servicio en una fecha. Sin enlace empresa-red en la copia parcial. Comprobar la activación del catálogo autenticado en NaN.
+
+## Generación · 19 de diciembre · base 7ab8c62
+
+Seis vistas gen-* de plantas, sin descargas adicionales. El catálogo hereda la restricción REE y describe el filtro. Consultar por es.plantas.buscar y tecnologia. Prueba local sobre 5.797 registros y sintaxis JS. Catálogo regenerado con campos previos en caché, también actualiza tres etiquetas de transporte. Revisar CI, móvil y servicio real antes de fusionar. Continuidad del PR 15.
