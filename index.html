@@ -4832,9 +4832,11 @@ async function indicadoresLocales(cod, nodo){
     const v=d.consumos[cod]?.[k];
     if(!v) continue;
     const [year,pc,sum,prev]=v;
+    const estadoLocal = d.estado_fuentes?.[k];
+    const notaLocal = estadoLocal ? [estadoLocal.estado,estadoLocal.motivo,estadoLocal.comprobado].filter(Boolean).join(" · ") : "Actualización sin verificar";
     html+=`<div style="margin-top:10px">${label} · ${year}<br><strong>${n(pc)} ${u}/hab.</strong>
     ${prev ? ' · '+(pc>prev?'+':'')+n((pc/prev-1)*100)+' % frente a '+(year-1):''}
-    <div class="pd-nota">${n(sum)} ${total} en total · ${link(d.fuentes[k],k==="agua"?"Canal de Isabel II · CM":"Comunidad de Madrid")}</div></div>`;
+    <div class="pd-nota">${n(sum)} ${total} en total · ${link(d.fuentes[k],k==="agua"?"Canal de Isabel II · CM":"Comunidad de Madrid")}<br>${esc(notaLocal)}</div></div>`;
   }
   if(d.consumos[cod]) html+='<div class="pd-nota">Facturación anual de todos los usos por residente. La cobertura del Canal puede ser parcial.</div>';
   nodo.innerHTML=html;

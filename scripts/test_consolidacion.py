@@ -111,3 +111,21 @@ class Consolidacion(unittest.TestCase):
         m = servidor_nan.mcp_mod()
         self.assertTrue(m.t_datos_fuente({"capa": "../datos"})["isError"])
         self.assertEqual(m.consultar_fuentes("aforos")["integridad"]["estado"], "coincide")
+
+    def test_fuentes_municipales_independientes(self):
+        import tempfile
+        from unittest.mock import patch
+        from urllib.error import HTTPError
+        from scripts import consumos_locales as c
+        with tempfile.TemporaryDirectory() as carpeta:
+            path = Path(carpeta) / "consumos.json"
+            luz = [2023, 10, 100, None]
+            path.write_text(json.dumps({"consumos":{"28079":{"luz":luz}}}))
+            with patch("builtins.print"), patch.object(c, "destino", path), patch.object(c, "descargar", side_effect=[
+                    ({"28079":[2025, 11, 120, None]}, "https://datos.comunidad.madrid/"),
+                    HTTPError("https://datos.comunidad.madrid/", 404, "", {}, None)]):
+                c.generar()
+            d = json.loads(path.read_bytes())
+            self.assertEqual(d["consumos"]["28079"]["luz"], luz)
+            self.assertEqual(d["estado_fuentes"]["luz"]["motivo"], "HTTP 404")
+            self.assertEqual(d["estado_fuentes"]["agua"]["estado"], "actualizado")

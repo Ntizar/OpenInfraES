@@ -122,3 +122,21 @@
   }
   inicio().catch(()=>{$('cuenta').textContent='No se pudo leer el directorio de fuentes.';});
 })();
+
+(async () => {
+  const panel = document.getElementById('municipales');
+  try {
+    const d = await obtener('datos/consumos_locales.json');
+    for (const [k,label] of [['agua','Agua facturada'],['luz','Electricidad facturada']]) {
+      const f = d.estado_fuentes?.[k];
+      const p = document.createElement('p'), a = document.createElement('a');
+      a.textContent = label;
+      if (d.fuentes[k]?.startsWith('https://datos.comunidad.madrid/')) a.href = d.fuentes[k];
+      const anios = Object.values(d.consumos).map(x=>x[k]?.[0]).filter(Number.isInteger);
+      const intervalo = [...new Set(anios)].sort().join(', ');
+      p.append(a, ' · ', [f?.estado || 'sin verificar', f?.motivo, anios.length+' municipios',
+        intervalo, f?.comprobado && 'Comprobado '+f.comprobado].filter(Boolean).join(' · '));
+      panel.append(p);
+    }
+  } catch { panel.textContent = 'Sin verificación de consumos municipales.'; }
+})();
