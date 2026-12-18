@@ -1113,7 +1113,7 @@ def t_nap(args):
         d = consultar(args)
     except (ValueError, TypeError, OSError):
         return error("es.transporte.nap", "Consulta incorrecta o directorio no disponible")
-    texto = f"{d['total']} resultados. " + (d["aviso"] if d["consulta"] else "Copia GTFS parcial sin vínculo empresa-red.")
+    texto = f"{d['total']} resultados. " + (d["aviso"] if d.get("consulta") or args.get("vista")=="lineas" else "Copia GTFS parcial sin vínculo empresa-red.")
     return responder("es.transporte.nap", texto, d, ["gtfs"], [], t0)
 
 
@@ -5129,9 +5129,10 @@ HERRAMIENTAS = [
     {
         "name": "es.transporte.nap",
         "fn": t_nap,
-        "description": "Directorio NAP por empresa, territorio, modo o red. Ficheros GTFS, GTFS RT y SIRI declarados, fechas e índices disponibles. Pagina con siguiente.",
+        "description": "Directorio NAP por empresa, territorio, modo o red. Para líneas usa vista=lineas, red=932 para ALSA, q para código o paradas y ruta para obtener la secuencia. Ficheros GTFS, GTFS RT y SIRI declarados, fechas e índices disponibles. Pagina con siguiente.",
         "inputSchema": {"type": "object", "properties": {
-            "vista": {"type": "string", "enum": ["redes", "empresas"]},
+            "vista": {"type": "string", "enum": ["redes", "empresas", "lineas"]},
+            "red": {"type": "integer"}, "ruta": {"type": "string"},
             "q": {"type": "string"}, "formato": {"type": "string"},
             "limit": {"type": "integer", "minimum": 1, "maximum": 50},
             "offset": {"type": "integer", "minimum": 0}}},
@@ -5140,7 +5141,7 @@ HERRAMIENTAS = [
     {
         "name": "es.transporte.vivo",
         "fn": t_transporte_vivo,
-        "description": "Vehículos de Renfe en vivo por GTFS-RT (posición, línea, vehículo y última actualización), "
+        "description": "Últimas posiciones registradas por GTFS-RT (posición, línea, vehículo y última actualización), "
                        "filtrable por línea u operador. Declara que su licencia sigue pendiente en el catálogo.",
         "inputSchema": {
             "type": "object",

@@ -308,16 +308,17 @@
     velo.addEventListener("click", (e) => { if (e.target === velo) panel(false); });
     $("#tp-x").addEventListener("click", () => panel(false));
     velo.querySelectorAll("input[data-g]").forEach((i) => {
-      i.addEventListener("change", (e) => poner(e.target.dataset.g, e.target.checked));
+      i.addEventListener("change", (e) => activar(e.target.dataset.g, e.target.checked));
     });
 
     pintaEstado();
     // Deep link: ?transporte=paradas,rail,ferry,aereo
+    if (new URLSearchParams(location.search).has("nap")) buscar(new URLSearchParams(location.search).get("nap").slice(0,160));
     const pedido = new URLSearchParams(location.search).get("transporte");
     if (pedido) {
       pedido.split(",").forEach((q) => {
         const k = q.trim();
-        if (estado[k] !== undefined) poner(k, true);
+        if (estado[k] !== undefined) activar(k, true);
       });
       panel(true);
     }
@@ -459,6 +460,23 @@
     });
   }
 
+  let borrarRuta;
+  function limpiarRuta() {
+    if (borrarRuta) borrarRuta();
+    borrarRuta=null;
+  }
+  function activar(k,on) {
+    return window.OpenInfraES.ia[on ? "encender" : "apagar"]("tm-"+k);
+  }
+  function buscar(q) {
+    panel(true);
+    const root=$("#tp-nap");
+    root.querySelector("input").value=q;
+    root.querySelectorAll("select").forEach(s=>s.selectedIndex=0);
+    if (root.open) root.ontoggle();
+    else root.open=true;
+    root.scrollIntoView({block:"start"});
+  }
   function directorio(root) {
     const campo = root.querySelector("input");
     const [vista, formato] = root.querySelectorAll("select");
@@ -481,6 +499,71 @@
       if (!r.ok) throw Error();
       return r.json();
     }
+    async function lineas(zona,id) {
+      zona.textContent="Cargando líneas…";
+      try {
+        const [l,p]=await Promise.all(["lineas","paradas"].map(k=>json("datos/gtfs/"+k+"/"+id+".json")));
+        const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+        const nombre=k=>p[k]?.[0] || "Sin ficha · "+k;
+        const rutas=Object.entries(l).map(([rid,[codigo,,ids]])=>({
+          rid,codigo,ids,texto:norm([codigo,rid,...ids.map(nombre)].join(" "))
+        }));
+        zona.replaceChildren();
+        nodo(zona,"small",Object.keys(p).length.toLocaleString("es-ES")+" paradas con ficha local · secuencia representativa por ruta");
+        const filtro=nodo(zona,"input","");
+        filtro.placeholder="Línea o paradas del recorrido";
+        filtro.setAttribute("aria-label",filtro.placeholder);
+        const lista=nodo(zona,"div","");
+        function pintar(inicio=0) {
+          const palabras=norm(filtro.value).trim().split(/\s+/);
+          const sel=rutas.filter(r=>palabras.every(w=>r.texto.includes(w)));
+          lista.replaceChildren();
+          nodo(lista,"small",sel.length ? (inicio+1)+"–"+Math.min(inicio+8,sel.length)+" de "+sel.length+" rutas GTFS" : "Sin coincidencias");
+          for (const {rid,codigo,ids} of sel.slice(inicio,inicio+8)) {
+            const ficha=nodo(lista,"details","");
+            nodo(ficha,"summary",(codigo||rid)+" · "+nombre(ids[0])+" → "+nombre(ids.at(-1)));
+            nodo(ficha,"small","Ruta "+rid+" · "+ids.length+" paradas en la secuencia indexada");
+            const puntos=ids.map((k,i)=>({i,k,v:p[k]})).filter(({v})=>Number.isFinite(v?.[1])&&Number.isFinite(v?.[2]));
+            if (puntos.length) boton(ficha,"Ver "+puntos.length+" paradas en el mapa",()=>{
+              const m=mapa();
+              limpiarRuta();
+              for (const capa of ["tm-paradas","paradas-autobus"]) {
+                if (document.querySelector('[data-capa="'+capa+'"]:checked')) window.OpenInfraES.ia.apagar(capa);
+              }
+              const grupo=L.featureGroup();
+              for (const {i,k,v} of puntos) {
+                const titulo=(i+1)+". "+nombre(k);
+                const marca=L.circleMarker([v[1],v[2]],{radius:i===0||i===ids.length-1?8:5,color:"#fff",weight:2,fillColor:"#0073b5",fillOpacity:1});
+                marca.bindTooltip(esc(titulo)).on("click",e=>{
+                  L.DomEvent.stopPropagation(e.originalEvent);
+                  consultaParada(v[1],v[2]);
+                }).addTo(grupo);
+              }
+              grupo.addTo(m);
+              m.fitBounds(grupo.getBounds(),{padding:[35,55],maxZoom:15});
+              const quitar=L.control({position:"bottomleft"});
+              quitar.onAdd=()=>{
+                const div=L.DomUtil.create("div");
+                L.DomEvent.disableClickPropagation(div);
+                const b=boton(div,(codigo||rid)+" · Quitar paradas ×",limpiarRuta);
+                b.style.cssText="background:#073754;color:white;padding:10px;border:0;border-radius:6px;max-width:65vw";
+                return div;
+              };
+              quitar.addTo(m);
+              borrarRuta=()=>{grupo.remove();quitar.remove();};
+              panel(false);
+              if (typeof plegarHud==="function") plegarHud(false);
+            });
+            const orden=nodo(ficha,"ol","");
+            ids.forEach(k=>nodo(orden,"li",nombre(k)));
+          }
+          if (inicio) boton(lista,"Anteriores",()=>pintar(inicio-8));
+          if (inicio+8<sel.length) boton(lista,"Más rutas",()=>pintar(inicio+8));
+        }
+        filtro.oninput=()=>pintar();
+        pintar();
+      } catch {zona.textContent="No se pudieron cargar las líneas de esta red.";}
+    }
     async function paradas(padre, id) {
       padre.textContent = "Cargando paradas…";
       try {
@@ -499,7 +582,7 @@
             const ficha = nodo(filas, "details", "");
             nodo(ficha, "summary", nombre);
             if (Number.isFinite(lat) && Number.isFinite(lon)) boton(ficha, "Ver en mapa", () => {
-              poner("paradas", true);
+              activar("paradas", true);
               panel(false);
               mapa().setView([lat,lon],17);
               consultaParada(lat,lon);
@@ -564,6 +647,12 @@
           }
           const a = nodo(ficha,"a","Ficha oficial ↗");
           a.href=r.ficha; a.target="_blank"; a.rel="noopener noreferrer";
+          if (["lineas","paradas"].every(k=>r.indices.includes(k))) {
+            const zona=nodo(ficha,"div","");
+            if (r.id===932) nodo(ficha,"small","ALSA · paradas ordenadas, sin trazado de carretera en este índice.");
+            if (d.total===1) {ficha.open=true;lineas(zona,r.id);}
+            else boton(zona,"Buscar líneas",()=>lineas(zona,r.id));
+          }
           if (["paradas","horarios"].every(k=>r.indices.includes(k))) {
             const zona = nodo(ficha,"div","");
             boton(zona,"Paradas y franjas GTFS",()=>paradas(zona,r.id));
@@ -573,6 +662,8 @@
         if (d.siguiente!=null) boton(lista,"Siguiente",()=>cargar(d.siguiente));
       } catch { if (v===version) lista.textContent="Directorio no disponible en este servidor."; }
     }
+    const alsa=boton(root,"Ver líneas ALSA",()=>buscar("ALSA"));
+    lista.before(alsa);
     campo.oninput=()=>{clearTimeout(timer); timer=setTimeout(()=>cargar(),220);};
     vista.onchange=formato.onchange=()=>cargar();
     root.ontoggle=()=>{
@@ -586,7 +677,7 @@
           const edad=Date.now()-t;
           nodo(aside,"div",f.operador+" · GTFS-RT · "+(!f.timestamp_feed || !Number.isFinite(edad) ?
             "sin hora de actualización" : f.vehiculos+" vehículos · "+t.toLocaleString("es-ES")+
-            (edad>300000 || edad<0 ? " · fuera de ventana" : " · actualización reciente")));
+            (edad>300000 || edad<0 ? " · posición histórica (>5 min o reloj desajustado)" : " · actualización reciente")));
         }
       }).catch(()=>{root.querySelector("aside").textContent="Renfe · sin hora de actualización";});
     };
@@ -602,7 +693,7 @@
 
   window.OpenInfraES = window.OpenInfraES || {};
   window.OpenInfraES.transporte = {
-    poner,
+    poner, buscar, limpiarRuta,
     panel,
     estado: () => ({ ...estado }),
     hayMotor,

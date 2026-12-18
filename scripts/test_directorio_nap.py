@@ -29,3 +29,15 @@ class Directorio(unittest.TestCase):
             d = nap.consultar(dict(q="Cercanias renfe"))
             self.assertIsNone(d["consulta"])
             self.assertIn("horarios", d["resultados"][0]["indices"])
+
+    def test_alsa(self):
+        args = dict(vista="lineas", red=932)
+        d = nap.consultar(dict(args, q="716 Valencia Onteniente", limit=1))
+        self.assertGreaterEqual(d["total"], 2)
+        self.assertEqual(d["siguiente"], 1)
+        primera = d["resultados"][0]
+        self.assertNotIn("secuencia", primera)
+        detalle = nap.consultar(dict(args, ruta=primera["ruta"]))["resultados"][0]
+        self.assertEqual(len(detalle["secuencia"]), primera["paradas"])
+        with self.assertRaises(ValueError):
+            nap.consultar(dict(args, red="../932"))

@@ -739,12 +739,14 @@ class Handler(BaseHTTPRequestHandler):
             from scripts.directorio_nap import consultar
             from urllib.parse import parse_qs, urlsplit
             try:
-                q = parse_qs(urlsplit(self.path).query, max_num_fields=5)
-                if set(q) - {"vista", "q", "formato", "limit", "offset"} or any(len(v) != 1 for v in q.values()):
+                q = parse_qs(urlsplit(self.path).query, max_num_fields=7)
+                if set(q) - {"vista", "q", "formato", "limit", "offset", "red", "ruta"} or any(len(v) != 1 for v in q.values()):
                     raise ValueError
                 return self._json(consultar({k: v[0] for k, v in q.items()}))
+            except FileNotFoundError:
+                return self._json({"error": "Red sin índices locales"}, 404)
             except ValueError:
-                return self._json({"error": "Revisa vista, q, formato, limit (1–50) y offset"}, 400)
+                return self._json({"error": "Revisa red, vista, q, formato, limit (1–50) y offset"}, 400)
             except OSError:
                 return self._json({"error": "Directorio no disponible"}, 503)
         if ruta == "/api/fuentes":

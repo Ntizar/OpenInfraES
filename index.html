@@ -2334,7 +2334,7 @@ const CAPAS = [
   /* Transporte del NAP en teselas vectoriales (207.943 paradas, 31.970 rutas). Vivían en un panel
      aparte que se abría con el botón 🚌 —un segundo visor dentro del visor—; ahora son capas del
      catálogo de siempre, y los agentes las encienden con la misma acción `capa` que las demás. */
-  { id:"tm-paradas", grupo:"Transporte", label:"Paradas de toda España · NAP", tipo:"tm", tm:"paradas",
+  { id:"tm-paradas", grupo:"Transporte", label:"Paradas · todos los modos (NAP)", tipo:"tm", tm:"paradas",
     on:false, color:"#94a3b8", objetos:207943, nota:"207.943 paradas de todas las redes" },
   { id:"tm-bus", grupo:"Transporte", label:"Líneas de autobús · NAP", tipo:"tm", tm:"bus",
     on:false, color:"#f59e0b", objetos:31970, nota:"rutas de autobús de todas las redes" },
@@ -2461,7 +2461,7 @@ const CAPAS = [
   /* --- Paradas y estaciones de autobús (OSM). Las paradas de una ciudad son cientos: se piden por
      área de municipio en las capitales, no de toda España (serían 200.000). `ciudad` permite
      contar y filtrar por término municipal desde el asistente. --- */
-  { id:"paradas-autobus", grupo:"Transporte", label:"Paradas de autobús (NAP)", tipo:"punto", on:false,
+  { id:"paradas-autobus", grupo:"Transporte", label:"Paradas · solo autobús (NAP)", tipo:"punto", on:false,
     color:"#3b82f6", fichero:"datos/paradas_autobus.geojson", carpeta:"datos/paradas-autobus",
     campo:"provincia", radio:3, zoomMin:11, popupTitulo:"nombre",
     campos:["municipio","provincia","red"],
@@ -2500,9 +2500,9 @@ const CAPAS = [
     zoomMin:6, popupTitulo:"nombre" },
   { id:"estaciones-cercanias", grupo:"Tiempo real", label:"Estaciones de Cercanías (salidas en vivo)", tipo:"punto", on:false,
     color:"#a78bfa", fichero:"datos/estaciones-cercanias.geojson", radio:4.5, zoomMin:8 },
-  { id:"gtfsrt", grupo:"Tiempo real", label:"Vehículos en vivo (GTFS-RT)", tipo:"punto", on:false,
+  { id:"gtfsrt", grupo:"Tiempo real", label:"Últimas posiciones (GTFS-RT)", tipo:"punto", on:false,
     color:"#facc15", fichero:"datos/gtfsrt_vehiculos.geojson", radio:4.6, zoomMin:6,
-    zoomDetalle:8, popupTitulo:"linea" },
+    zoomDetalle:8, popupTitulo:"linea", campos:["operador","ultima","vehiculo","velocidad"], etiquetas:{ultima:"Última posición",velocidad:"Velocidad (km/h)"} },
   /* --- aire de la última hora: el visor ya tenía las estaciones (dónde miden), no lo que marcan.
      Índice 1-6 = peor contaminante de esa hora. `parcial` es una estación que midió menos
      contaminantes de los que puede: el índice sigue valiendo, pero se dice. --- */
@@ -3174,6 +3174,13 @@ Object.entries(grupos).sort(([a],[b]) => a.localeCompare(b, "es")).forEach(([nom
     `${c.tipo === "poligono" ? "border-color:" + colorSeguro(c.color, "#94a3b8") : ""}"></span>` +
     `<span class="txt">${esc(c.label)}</span><span class="n" id="n-${esc(c.id)}"></span>` +
     `<button class="inf" data-info="${esc(c.id)}" title="Qué es esta capa" aria-label="Qué es esta capa">i</button></label>`).join("");
+  if (nombre === "Transporte") {
+    const rutas = document.createElement("button");
+    rutas.className = "chip";
+    rutas.textContent = "Buscar líneas y paradas · ALSA y otras redes";
+    rutas.onclick = () => window.OpenInfraES.transporte.buscar(/\balsa\b/i.test(qc?.value || "") ? "ALSA" : "");
+    d.querySelector(".grupo-t").after(rutas);
+  }
   if (nombre === "Madrid") {
     const comparar = document.createElement("button");
     comparar.className = "chip";
@@ -3306,7 +3313,7 @@ $("#comparar").onclick = () => {
 barraAB.onclick = e => { if (e.target.dataset.modo) modoAB(e.target.dataset.modo); };
 document.addEventListener("keydown", e => { if (e.key === "Escape" && respaldo) modoAB("salir"); });
 
-const aliasCapa = {l400:"electricidad electrica alta tension transporte red eléctrica", l220:"electricidad electrica alta tension transporte red eléctrica",carburantes:"gasolina gasolineras diesel gasoleo", "dgt-electrolineras":"recarga coche electrico cargadores", "eolicos":"molinos viento", solares:"fotovoltaica paneles", embalses:"pantanos", "rios-mtn":"cauces hidrografia"};
+const aliasCapa = {"tm-bus":"alsa autobuses líneas interurbanas",l400:"electricidad electrica alta tension transporte red eléctrica", l220:"electricidad electrica alta tension transporte red eléctrica",carburantes:"gasolina gasolineras diesel gasoleo", "dgt-electrolineras":"recarga coche electrico cargadores", "eolicos":"molinos viento", solares:"fotovoltaica paneles", embalses:"pantanos", "rios-mtn":"cauces hidrografia"};
 function indexarCapas() {
   for (const c of CAPAS) {
     const meta = window.CATALOGO?.capas[c.id];
@@ -3676,7 +3683,7 @@ function indicadores(D) {
   /* ── transporte ─────────────────────────────────────────────────────────── */
   if (agr.trenes) {
     anade({ id: "trenes", dominio: "transporte", icono: "🚆",
-      valor: nf(agr.trenes.vehiculos), etiqueta: "trenes en circulación ahora",
+      valor: nf(agr.trenes.vehiculos), etiqueta: "vehículos con posición registrada",
       ventana: "instante · posiciones GTFS-Realtime",
       detalle: [["Vehículos con posición", nf(agr.trenes.vehiculos)],
                 ["Operadores", (agr.trenes.operadores || []).join(", ") || "—"]],
@@ -6403,6 +6410,11 @@ function ponerCapa(id, on, silencioso) {
   const c = CAPAS.find(x => x.id === id);
   const chk = document.querySelector('[data-capa="' + id + '"]');
   if (!c || !chk) return false;
+  if (on && (id === "tm-paradas" || id === "paradas-autobus")) {
+    window.OpenInfraES?.transporte?.limpiarRuta();
+    const otra = id === "tm-paradas" ? "paradas-autobus" : "tm-paradas";
+    if (controles.get(otra)?.checked) ponerCapa(otra, false, silencioso);
+  }
   if (chk.checked !== on) chk.checked = on;
   /* Teselas vectoriales del NAP: las pinta transporte-mapa.js en su propio canvas. No pasan por
      `datos[]` ni por el turno de capas de puntos, así que se delega y se vuelve. */
@@ -7556,7 +7568,7 @@ setTimeout(estado, 200);
 <script src="transporte/vendor/pmtiles.js?v=2026-11-29a"></script>
 <script src="vendor/protomaps-leaflet.js?v=2026-11-29a"></script>
 <script src="ia.js?v=2026-12-12b"></script>
-<script src="transporte-mapa.js?v=2026-12-18nap"></script>
+<script src="transporte-mapa.js?v=2026-12-18rutas"></script>
 <script>
 /* Fusión: familias de capas que describen la misma entidad. Se carga aparte para no bloquear el mapa. */
 window.FUSION = null;
