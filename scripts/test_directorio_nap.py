@@ -41,3 +41,32 @@ class Directorio(unittest.TestCase):
         self.assertEqual(len(detalle["secuencia"]), primera["paradas"])
         with self.assertRaises(ValueError):
             nap.consultar(dict(args, red="../932"))
+
+    def test_sentido_y_horario(self):
+        for a,b in (("Valencia", "Onteniente"), ("Onteniente", "Valencia")):
+            d = nap.consultar(dict(vista="directas", origen=a, destino=b, q="716", red=932))
+            self.assertEqual(d["total"], 1)
+            self.assertEqual(d["resultados"][0]["origen"], a)
+        d = nap.consultar(dict(vista="directas", origen="Santander", destino="Madrid", red=897))
+        self.assertTrue(any(h.get("pasos") for r in d["resultados"] for h in r["horarios_origen"]))
+
+    def test_homonimos(self):
+        import chat_openinfra as ci
+        from scripts import mcp_openinfra as m
+        filas, _ = m.resumen_directas(dict(origen="Sol", destino="Atocha"))
+        a = dict(tipo="parada", lat=41.61, lon=2.29)
+        b = dict(tipo="parada", lat=40.41, lon=-3.69)
+        o,d = m._anclar_paradas(ci,a,b,"Sol","Atocha",filas)
+        self.assertLess(ci._dist_km(o["lat"],o["lon"],d["lat"],d["lon"]), 3)
+        self.assertEqual(o["red"], d["red"])
+
+    def test_consulta_linea_chat(self):
+        import servidor_nan
+        d = servidor_nan.consulta_panel_nap("Viaje. Consulta en el NAP la red 897, ruta 1422317000GL026 y sus horarios.")
+        self.assertIn("Santander", d["texto"])
+        self.assertIn("Laborable", d["texto"])
+        self.assertIn("16:10", d["texto"])
+
+    def test_peticion_incompleta(self):
+        with self.assertRaises(ValueError):
+            nap.consultar(dict(vista="directas", origen="Sol"))

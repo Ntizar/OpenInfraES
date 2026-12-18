@@ -1113,7 +1113,7 @@ def t_nap(args):
         d = consultar(args)
     except (ValueError, TypeError, OSError):
         return error("es.transporte.nap", "Consulta incorrecta o directorio no disponible")
-    texto = f"{d['total']} resultados. " + (d["aviso"] if d.get("consulta") or args.get("vista")=="lineas" else "Copia GTFS parcial sin vínculo empresa-red.")
+    texto = f"{d['total']} resultados. " + (d["aviso"] if d.get("consulta") or args.get("vista") in ("lineas", "directas") else "Copia GTFS parcial sin vínculo empresa-red.")
     return responder("es.transporte.nap", texto, d, ["gtfs"], [], t0)
 
 
@@ -3318,6 +3318,55 @@ def _antes_vuelo() -> int:
         return 45
 
 
+def resumen_directas(args):
+    """Evidencia independiente del cálculo de combinaciones y tiempos de viaje."""
+    a, b = args.get("origen"), args.get("destino")
+    if not a or not b:
+        return [], ""
+    r = t_nap(dict(vista="directas", origen=a, destino=b, limit=3))
+    filas = (r.get("structuredData") or {}).get("resultados", [])
+    if not filas:
+        return [], ""
+    lineas = []
+    for f in filas:
+        codigo = f["linea"] or ""
+        if codigo == f["ruta"] or re.fullmatch(r"\d{5,}[A-Za-z]+\d+", codigo):
+            codigo = ""
+        s = str(f["nombre"] or f["red"]) + (" · " + codigo if codigo else "")
+        s += f" ({f['origen']} → {f['destino']})"
+        if s not in lineas:
+            lineas.append(s)
+    return filas, " Líneas con ambas paradas en ese orden en el NAP: " + "; ".join(lineas) + ". Comprueba la salida para el día de viaje."
+
+
+def _anclar_paradas(ci, origen, destino, a, b, filas):
+    """Una secuencia compartida permite desambiguar topónimos sin depender del orden del índice."""
+    compatibles = []
+    for r in filas:
+        if ci._norm(r["origen"]) != ci._norm(a) or ci._norm(r["destino"]) != ci._norm(b):
+            continue
+        extremos = []
+        for punto, campo in ((origen, "subida"), (destino, "bajada")):
+            coords = r.get(campo)
+            if not coords:
+                break
+            distancia = ci._dist_km(punto["lat"], punto["lon"], *coords)
+            if punto.get("tipo") == "municipio" and distancia > 35:
+                break
+            extremos.append((distancia, coords))
+        if len(extremos) == 2:
+            compatibles.append((sum(x[0] for x in extremos), r, extremos))
+    if not compatibles:
+        return origen, destino
+    _, r, extremos = min(compatibles, key=lambda x:x[0])
+    def ajustar(punto, k, i):
+        if punto.get("tipo") != "parada":
+            return punto
+        lat, lon = extremos[i][1]
+        return dict(punto, lat=lat, lon=lon, red=str(r["red"]), id=r[k])
+    return ajustar(origen, "parada", 0), ajustar(destino, "parada_destino", 1)
+
+
 def t_transporte_ruta(args: dict) -> dict:
     """La mejor forma de ir de donde estás a un sitio, con los horarios del GTFS del repo.
 
@@ -3363,6 +3412,8 @@ def t_transporte_ruta(args: dict) -> dict:
     hora = (args.get("hora") or "").strip() or None
     if hora and not re.fullmatch(r"(?:[01]?[0-9]|2[0-3]):[0-5][0-9]", hora):
         return error("es.transporte.ruta", "Hora inválida. Usa HH:MM de 00:00 a 23:59")
+    directas, nota_nap = resumen_directas(args)
+    o, d = _anclar_paradas(ci, o, d, origen_txt, destino_txt, directas)
     try:
         opciones = ci.rutas_tp(o, d, hora=hora, tope=3)
     except Exception as e:  # noqa: BLE001
@@ -3375,14 +3426,10 @@ def t_transporte_ruta(args: dict) -> dict:
     bici = round(km / 15 * 60)
 
     if not opciones:
-        return responder(
-            "es.transporte.ruta",
-            (f"De {o['nombre']} a {d['nombre']} ({km:.1f} km) no hay combinación de transporte "
-             f"público en este momento con los horarios cargados. A pie son {andando} min y en "
-             f"bici {bici} min (estimación sobre la distancia en línea recta)."),
-            {"verbo": "ruta", "origen": o["nombre"], "destino": d["nombre"], "opciones": [],
-             "a_pie_min": andando, "bici_min": bici},
-            [], t0=t0)
+        return responder("es.transporte.ruta",
+                         f"No he podido calcular una combinación de {o['nombre']} a {d['nombre']} con los horarios disponibles." + nota_nap,
+                         {"verbo": "ruta", "origen": o["nombre"], "destino": d["nombre"],
+                          "opciones": [], "directas_nap": directas}, ["gtfs"], t0=t0)
 
     acciones = []
     partes = []
@@ -3419,17 +3466,15 @@ def t_transporte_ruta(args: dict) -> dict:
             "principal": i == 0,
         })
     texto = (f"{o['nombre']} → {d['nombre']}. " + ". ".join(partes)
-             + f". A pie son {andando} min ({km:.1f} km) y en bici {bici} min, estimados sobre la "
-               "distancia en línea recta y SIN dibujar: en el mapa solo van las opciones de "
-               "transporte público.")
+             + ". Horas del planificador GTFS, estimadas en los tramos por frecuencia." + nota_nap)
     return responder("es.transporte.ruta", texto,
-                     {"verbo": "ruta", "acciones": acciones,
+                     {"verbo": "ruta", "acciones": acciones, "directas_nap": directas,
                       "origen": o["nombre"], "destino": d["nombre"],
                       "opciones": [{"lineas": x["lineas"], "salida": x["salida"],
                                     "llega": x["llega"], "min": x["min"]} for x in opciones],
                       "a_pie_min": andando, "bici_min": bici, "km": round(km, 1),
                       "acciones_debug": [a["tipo"] for a in acciones]},
-                     [], t0=t0)
+                     ["gtfs"], t0=t0)
 
 
 def t_viaje_barato(args: dict) -> dict:
@@ -5129,9 +5174,10 @@ HERRAMIENTAS = [
     {
         "name": "es.transporte.nap",
         "fn": t_nap,
-        "description": "Directorio NAP por empresa, territorio, modo o red. Para líneas usa vista=lineas, red=932 para ALSA, q para código o paradas y ruta para obtener la secuencia. Ficheros GTFS, GTFS RT y SIRI declarados, fechas e índices disponibles. Pagina con siguiente.",
+        "description": "Directorio NAP por empresa, territorio, modo o red. Para líneas usa vista=lineas, red con el ID del directorio, q para código o paradas y ruta para obtener la secuencia. Con vista=directas, origen y destino busca en todas las redes en orden de paso y ofrece franjas orientativas. q filtra por red o línea. Pagina con siguiente.",
         "inputSchema": {"type": "object", "properties": {
-            "vista": {"type": "string", "enum": ["redes", "empresas", "lineas"]},
+            "vista": {"type": "string", "enum": ["redes", "empresas", "lineas", "directas"]},
+            "origen": {"type": "string"}, "destino": {"type": "string"},
             "red": {"type": "integer"}, "ruta": {"type": "string"},
             "q": {"type": "string"}, "formato": {"type": "string"},
             "limit": {"type": "integer", "minimum": 1, "maximum": 50},

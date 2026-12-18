@@ -184,6 +184,11 @@
         burbuja(q ? "Ubicación lista: puedo buscar a tu alrededor." : "Sigue sin ubicación.", "el");
       });
     };
+    window.addEventListener("nap-viaje", e=>{
+      if (typeof e.detail !== "string") return;
+      alterna(true);
+      envia(e.detail.slice(0,600));
+    });
     $("#ia-x").onclick = () => alterna(false);
 
     // En móvil el permiso de ubicación casi nunca llega en el arranque: Safari/iOS lo pide con
