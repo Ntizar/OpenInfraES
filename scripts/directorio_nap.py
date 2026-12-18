@@ -71,16 +71,51 @@ def refrescar():
             time.sleep(86400)
 
 
+def consultar_lineas(args, q, offset, limit):
+    cid = str(args.get("red", ""))
+    if not cid.isascii() or not cid.isdecimal() or len(cid) > 7 or args.get("formato"):
+        raise ValueError("Indica el identificador de red GTFS")
+    base = DATOS / "gtfs"
+    lineas = json.loads((base / "lineas" / (cid + ".json")).read_text())
+    paradas = json.loads((base / "paradas" / (cid + ".json")).read_text())
+    terminos = normaliza(q).split()
+    ruta = str(args.get("ruta", ""))
+    filas = []
+    total = 0
+    for rid, (codigo, modo, ids) in lineas.items():
+        if ruta and ruta != rid:
+            continue
+        nombres = [(paradas.get(k) or [None])[0] for k in ids]
+        if terminos:
+            texto = normaliza(" ".join([rid, codigo or "", *filter(None, nombres)]))
+            if not all(t in texto for t in terminos):
+                continue
+        total += 1
+        if not offset < total <= offset + limit:
+            continue
+        fila = dict(ruta=rid, linea=codigo, modo=modo, paradas=len(ids),
+                    primera=nombres[0] if ids else None, ultima=nombres[-1] if ids else None)
+        if ruta:
+            fila["secuencia"] = [dict(id=k, nombre=n) for k, n in zip(ids, nombres)]
+        filas.append(fila)
+    return dict(red=int(cid), total=total, offset=offset, resultados=filas,
+                siguiente=offset+limit if offset+limit < total else None,
+                fuente="https://nap.transportes.gob.es/ConjuntoDato/Detail/" + cid,
+                aviso="Secuencia GTFS representativa, hasta 400 paradas. No acredita trazado ni servicio para una fecha.")
+
+
 def consultar(args):
     q = args.get("q", "")
     formato = args.get("formato", "")
     vista = args.get("vista", "redes")
-    if (vista not in ("redes", "empresas") or not isinstance(q, str)
+    if (vista not in ("redes", "empresas", "lineas") or not isinstance(q, str)
             or not isinstance(formato, str) or len(q) > 160 or len(formato) > 50):
         raise ValueError("Consulta no válida")
     offset, limit = int(str(args.get("offset", 0))), int(str(args.get("limit", 10)))
     if not 0 <= offset <= 100000 or not 1 <= limit <= 50:
         raise ValueError("Paginación no válida")
+    if vista == "lineas":
+        return consultar_lineas(args, q, offset, limit)
     d = leer()
     redes = d["redes"]
     formatos = sorted({f["tipoFicheroNombre"] for r in redes for f in r["archivos"] if f["tipoFicheroNombre"]})

@@ -38,3 +38,7 @@ scripts/consumos_locales.py actualiza por separado agua y luz y conserva la seri
 ## Directorio NAP · rama feat/nap-directorio sobre fd614ea
 
 Revisar docs/nap.md. Pruebas locales de API, MCP, Chromium móvil y GTFS-RT sintético con dos fuentes. Base de 169 redes y 128 nombres, con 163 redes que tienen los tres índices. Pendiente comprobar NAP_API_KEY en el despliegue, contrastar el catálogo y la cobertura real de RT con los operadores. Los índices horarios dependen aún del pipeline externo. No publicar secretos.
+
+## Líneas NAP y paradas · feat/nap-rutas sobre 6402dc8
+
+El índice 932 contiene 1.763 rutas ALSA. El pipeline de gtfs-espana registra shape_pts=0. El visor muestra la secuencia disponible y solo geolocaliza fichas con coordenadas. El directorio evita superponer paradas de ruta, todas y solo bus. Probar ?nap=ALSA y buscar 716 Valencia Onteniente. Para API y MCP usar vista=lineas, red=932, q=716 y después ruta con el identificador devuelto. Pendiente obtener trazados oficiales y credenciales NAP para ampliar la base parcial.

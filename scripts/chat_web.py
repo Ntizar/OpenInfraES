@@ -220,7 +220,7 @@ CATEGORIAS = (
      ("es.transporte.cerca", "es.transporte.ruta", "es.visor.cerca")),
     ("viaje",
      r"\b(avion|avión|vuelo|vuelos|aeropuerto|volar|tren|trenes|ave|transbord|c[oó]mo ir|"
-     r"c[oó]mo llego|como ir|como llego|c[oó]mo voy|como voy|ruta|tardo|gtfs|nap|operadores|en vivo|"
+     r"c[oó]mo llego|como ir|como llego|c[oó]mo voy|como voy|ruta|tardo|gtfs|nap|alsa|operadores|en vivo|"
      r"cercan[ií]as)\b",
      ("es.transporte.ruta", "es.transporte.vivo", "es.transporte.nap", "es.visor.ruta")),
     ("barato",
