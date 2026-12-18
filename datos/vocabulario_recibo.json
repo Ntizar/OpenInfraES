@@ -2,14 +2,14 @@
  "capa": "vocabulario",
  "titulo": "Vocabulario de códigos de las fuentes",
  "fuente": "datos/vocabulario.json (a mano) medido sobre los GeoJSON publicados",
- "generado": "2026-12-17T22:10:40Z",
+ "generado": "2026-12-18T06:21:46Z",
  "campos_declarados": 26,
  "codigos_comunes": 9,
  "sin_diccionario": 9,
  "campos_enumerados": 376,
  "campos_con_diccionario": 75,
  "campos_con_huecos": 304,
- "valores": 447469,
+ "valores": 447442,
  "cobertura_pct": 37.15,
  "huecos": {
   "aeropuertos-evaluacion.nationalco": {
@@ -1658,5 +1658,5 @@
    "SUBSUELO": 1
   }
  },
- "texto": "376 campos enumerados · 37.2% de los valores con etiqueta · 304 campos con códigos sin traducir"
+ "texto": "376 campos enumerados · 37.1% de los valores con etiqueta · 304 campos con códigos sin traducir"
 }
