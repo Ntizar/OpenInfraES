@@ -205,7 +205,7 @@ En la VM, configura **todos** los crons (vivo, diario, semanal) para que pasen p
 bash /ruta/OpenInfraES/scripts/refresco_con_bloqueo.sh bash ~/.hermes/scripts/openinfra-semanal.sh
 ```
 
-Usa la misma forma para los otros dos crons. El bloqueo cubre desde la descarga hasta el commit/push. En cada cron, termina todas las descargas y transformaciones **antes** de ejecutar `python scripts/huellas.py --sellar` y luego `python scripts/validar.py`. No vuelvas a modificar datos entre sellado y publicación. Si falla un productor, conserva la pareja anterior; no selles una descarga incompleta ni tapes una discrepancia de huella. Los recibos con estado heredado indican el último dato bueno, no un dato recién medido.
+Usa la misma forma para los otros dos crons. El bloqueo cubre desde la descarga hasta el commit/push. En cada cron, sigue la [secuencia de prevalidación](docs/HERMES.md) antes de descargar y antes de sellar. La validación final es obligatoria. No vuelvas a modificar datos entre sellado y publicación. Si falla un productor, conserva la pareja anterior; no selles una descarga incompleta ni tapes una discrepancia de huella. Los recibos con estado heredado indican el último dato bueno, no un dato recién medido.
 
 ## Capas visibles y perfil municipal
 
@@ -437,7 +437,7 @@ El monitor está programado dos veces por hora. Una versión inesperada, una cif
 | Entradas en el catálogo | **383** |
 | Organismos citados | **40** |
 | Capas servidas por WMS (imagen) | 12 |
-| Tamaño de `datos/` | 869 MB |
+| Tamaño de `datos/` | 870 MB |
 
 El refresco horario intenta actualizar las series de energía, tráfico, meteorología y horarios. Cada fuente tiene su propia frecuencia y puede fallar. La resolución de cinco minutos de una serie no implica que la copia publicada tenga cinco minutos de antigüedad. Para REE y ENTSO-E, el MCP advierte cuando la edad supera 90 minutos. El boletín de Meteoalarm y los polígonos de AEMET se comprueban por separado.
 

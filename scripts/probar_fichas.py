@@ -39,6 +39,7 @@ with sync_playwright() as pw:
         assert d["coordenadas"] == [2.75749, 42.121] and d["fuente"] and d["catalogo"]
         n = sum("/datos/fuentes.json" in u for u in peticiones)
         assert n == 1, n
+        assert sum("/datos/catalogo.json" in u for u in peticiones) == 1
         pagina.goto(base+"estado.html")
         pagina.wait_for_function("document.querySelector('#aviso').textContent.startsWith('Diagnóstico')")
         assert pagina.evaluate("document.documentElement.scrollWidth <= innerWidth")

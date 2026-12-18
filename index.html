@@ -3818,7 +3818,7 @@ function pintarKPIs() {
   const v = VER_DATOS;
   const pide = f => fetch("datos/" + f + "?v=" + v).then(r => r.json()).catch(() => null);
   Promise.all([pide("entsoe_mix.json"), pide("omie_precio.json"), pide("ree_vivo.json"),
-               pide("aemet_zonas.geojson"), pide("catalogo.json"), pide("agregados.json"),
+               pide("aemet_zonas.geojson"), metadatos("catalogo").catch(() => null), pide("agregados.json"),
                pide("clima_recibo.json"), pide("clima_provincias.geojson")])
     .then(([mix, omie, vivo, aemet, cat, agr, clima, prov]) => {
       window.__KPI = { mix, omie, vivo, aemet, cat, agr, clima, prov };
@@ -7247,7 +7247,10 @@ function aplicarUrl() {
 
 pintarKPIs();
 setTimeout(pintarKPIs, 2500);   // segundo pase, ya con el catalogo
-setInterval(pintarKPIs, 5 * 60 * 1000);
+setInterval(() => {
+  pendientesMetadatos.delete("catalogo");
+  pintarKPIs();
+}, 5 * 60 * 1000);
 fetch("datos/ine_recibo.json?v=" + VER_DATOS).then(r => r.json())
   .then(d => { window.__cortes = d.cortes || {}; }).catch(() => {});
 // cada capa con cuartiles guarda los suyos en SU recibo; la leyenda los lee de aquí
