@@ -1,11 +1,11 @@
 {
  "paso": 0.05,
- "generado": "2026-12-18T08:42:40Z",
+ "generado": "2026-12-18T09:42:41Z",
  "capas": {
   "gtfsrt": {
-   "total": 442,
-   "celdas": 214,
-   "bytes": 3216
+   "total": 407,
+   "celdas": 199,
+   "bytes": 3004
   },
   "calidad-aire-vivo": {
    "total": 538,
@@ -21,6 +21,11 @@
    "total": 72,
    "celdas": 64,
    "bytes": 1013
+  },
+  "patrimonio-ign": {
+   "total": 20116,
+   "celdas": 8157,
+   "bytes": 121286
   }
  }
 }
