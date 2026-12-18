@@ -484,7 +484,7 @@
     async function paradas(padre, id) {
       padre.textContent = "Cargando paradas…";
       try {
-        const [p, h] = await Promise.all(["paradas","horarios"].map(k => json("/datos/gtfs/"+k+"/"+id+".json")));
+        const [p, h] = await Promise.all(["paradas","horarios"].map(k => json("datos/gtfs/"+k+"/"+id+".json")));
         padre.replaceChildren();
         const buscar = nodo(padre, "input", "");
         buscar.placeholder = "Buscar parada";
@@ -525,12 +525,27 @@
       const params = new URLSearchParams({q:campo.value,vista:vista.value,formato:formato.value,offset,limit:8});
       lista.textContent = "Consultando…";
       try {
-        const d = await json("/api/nap?"+params);
+        const d = await json("api/nap?"+params).catch(async () => {
+          const base = await json("datos/nap_base.json");
+          const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+          const consulta = norm(params.get("q")).trim().split(/\s+/);
+          const filas = base[params.get("vista")].filter(r => {
+            const texto = norm(typeof r==="string" ? r : [r.nombre,r.id,...r.modos].join(" "));
+            return consulta.every(t=>texto.includes(t));
+          });
+          return {redes:base.redes.length, empresas:base.empresas.length, formatos:["GTFS-ZIP"],
+            resultados:filas.slice(offset,offset+8).map(r=>typeof r==="string" ? r :
+              {...r,ficha:"https://nap.transportes.gob.es/ConjuntoDato/Detail/"+r.id}),
+            total:filas.length,siguiente:offset+8<filas.length ? offset+8 : null};
+        });
         if (v !== version) return;
         resumen.textContent = d.redes+" redes · "+d.empresas+" operadores · " +
           (d.consulta ? "NAP consultado el "+new Date(d.consulta).toLocaleString("es-ES") :
           "Copia parcial GTFS sin asociación empresa-red");
-        if (formato.length===1) d.formatos.forEach(f=>formato.add(new Option(f,f)));
+        const previo=formato.value;
+        formato.length=1;
+        d.formatos.forEach(f=>formato.add(new Option(f,f)));
+        if (d.formatos.includes(previo)) formato.value=previo;
         lista.replaceChildren();
         nodo(lista,"small",d.total ? (offset+1)+"–"+(offset+d.resultados.length)+" de "+d.total : "Sin resultados");
         for (const r of d.resultados) {
@@ -563,7 +578,7 @@
     root.ontoggle=()=>{
       if (!root.open) return;
       cargar();
-      json("/datos/gtfsrt_recibo.json").then(d=>{
+      json("datos/gtfsrt_recibo.json").then(d=>{
         const aside=root.querySelector("aside");
         aside.replaceChildren();
         for (const f of Object.values(d.feeds)) {

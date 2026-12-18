@@ -13,6 +13,9 @@ def generar(repo):
                           operadores=[], archivos=[dict(tipoFicheroNombre="GTFS-ZIP", ficheroId=r["fichero"],
                           numeroViajes=r["viajes"], numeroRutas=r["rutas"], numeroParadas=r["paradas"],
                           fechaActualizacion=r["actualizado"], validado=r["valido"])]))
+    for red in redes:
+        red["indices"] = [k for k in ("lineas", "paradas", "horarios")
+                          if (Path(__file__).resolve().parents[1] / "datos" / "gtfs" / k / f'{red["id"]}.json').is_file()]
     empresas = sorted(set(json.loads((repo / "operadores.json").read_text())) - {"(sin operador)"})
     return dict(fuente="https://github.com/Ntizar/gtfs-espana/tree/" + sha,
                 consulta=None, redes=redes, empresas=empresas)
