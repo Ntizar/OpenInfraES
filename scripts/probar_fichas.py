@@ -42,7 +42,14 @@ with sync_playwright() as pw:
         assert sum("/datos/catalogo.json" in u for u in peticiones) == 1
         pagina.goto(base+"estado.html")
         pagina.wait_for_function("document.querySelector('#aviso').textContent.startsWith('Diagnóstico')")
+        pagina.locator("#buscar").fill("aforos")
+        pagina.locator('#lista a[href$="capa=aforos"]').click()
+        pagina.locator("#ficha h2").wait_for()
+        assert "Fuente original" in pagina.locator("#ficha").inner_text()
         assert pagina.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        pagina.locator("#ficha button").click()
+        pagina.locator("#buscar").fill("zz_sin_resultados_zz")
+        assert pagina.locator("#lista a").count() == 0
         assert not errores, errores
         print(ancho, "OK", n, "petición a fuentes.json")
         pagina.close()

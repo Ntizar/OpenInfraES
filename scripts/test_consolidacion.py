@@ -37,6 +37,12 @@ class Consolidacion(unittest.TestCase):
 
         cat = get("datos/catalogo.json")["capas"]
         api = get("api/mcp")
+        fuentes = get("api/fuentes")["capas"]
+        self.assertEqual({x["id"] for x in fuentes if x["catalogo"]}, set(cat))
+        ficha = get("api/fuentes?capa=aforos")
+        rpc = get("api/mcp", {"jsonrpc":"2.0", "id":4, "method":"tools/call",
+                  "params":{"name":"es.datos.fuente","arguments":{"capa":"aforos"}}})
+        self.assertEqual(ficha, rpc["result"]["structuredContent"])
         self.assertEqual(api["capas"], len(cat))
         for familia in lagos.FAMILIAS:
             d = get(f"indicadores/series-{familia}.json")
@@ -96,3 +102,30 @@ class Consolidacion(unittest.TestCase):
             with self.assertRaises(ValueError):
                 guardar(ruta, {"agua": 3})
             self.assertEqual(ruta.read_text(), "{")
+
+    def test_fuentes(self):
+        from scripts.estado_fuente import resumen, web
+        self.assertIsNone(web("javascript:alert(1)"))
+        self.assertEqual(resumen("x", {}, {}, {})["vigencia"], "sin verificar")
+        self.assertEqual(resumen("x", dict(ttl_segundos=10, edad_dias=0, caducado=False), {}, {})["vigencia"], "en plazo")
+        m = servidor_nan.mcp_mod()
+        self.assertTrue(m.t_datos_fuente({"capa": "../datos"})["isError"])
+        self.assertEqual(m.consultar_fuentes("aforos")["integridad"]["estado"], "coincide")
+
+    def test_fuentes_municipales_independientes(self):
+        import tempfile
+        from unittest.mock import patch
+        from urllib.error import HTTPError
+        from scripts import consumos_locales as c
+        with tempfile.TemporaryDirectory() as carpeta:
+            path = Path(carpeta) / "consumos.json"
+            luz = [2023, 10, 100, None]
+            path.write_text(json.dumps({"consumos":{"28079":{"luz":luz}}}))
+            with patch("builtins.print"), patch.object(c, "destino", path), patch.object(c, "descargar", side_effect=[
+                    ({"28079":[2025, 11, 120, None]}, "https://datos.comunidad.madrid/"),
+                    HTTPError("https://datos.comunidad.madrid/", 404, "", {}, None)]):
+                c.generar()
+            d = json.loads(path.read_bytes())
+            self.assertEqual(d["consumos"]["28079"]["luz"], luz)
+            self.assertEqual(d["estado_fuentes"]["luz"]["motivo"], "HTTP 404")
+            self.assertEqual(d["estado_fuentes"]["agua"]["estado"], "actualizado")

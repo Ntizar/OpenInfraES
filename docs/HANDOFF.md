@@ -28,3 +28,9 @@ Chromium con ancho de 390 px y eventos táctiles, comparando el HTML de e67d948 
 ## Incidencia del primer refresco tras el PR 15
 
 El run 50264595299 se detuvo antes de publicar. scripts/agregados.py reemplazaba agregados.json, que también contiene las huellas de cinco CSV generados por agregar.py. El refresco de indicadores conserva ahora las huellas anteriores bajo bloqueo y con escritura atómica. No genera firmas nuevas. Reproducción en checkout aislado con la publicación 54aed9c de datos-vivos. Probar también el caso de CSV alterado. La verificación previa sigue siendo obligatoria.
+
+## 18 de diciembre · directorio de procedencia
+
+En estado.html?capa=aforos se puede consultar el detalle. El servidor y es.datos.fuente comparten scripts/estado_fuente.py. La vigencia usa el TTL del catálogo activo. La huella comprueba el archivo base para la revisión atendida, no la disponibilidad externa ni la exactitud del contenido. En Pages se muestra una copia sin verificación en directo. Probar scripts/probar_fichas.py tanto con servidor_nan.Handler como con HTTP estático.
+
+scripts/consumos_locales.py actualiza por separado agua y luz y conserva la serie anterior si una fuente falla o pierde cobertura. estado_fuentes registra el intento y la última descarga conocida. La fuente de electricidad sigue pendiente de sustitución oficial. No combinar indicadores autonómicos CNAE con los municipales.

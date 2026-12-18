@@ -465,6 +465,26 @@ def _miles(n):
 # --------------------------------------------------------------------------
 
 
+def consultar_fuentes(cid=None):
+    from scripts.estado_fuente import consultar
+    return consultar(sys.modules[__name__], cid)
+
+
+def t_datos_fuente(args):
+    tool = "es.datos.fuente"
+    cid = args.get("capa")
+    if not isinstance(cid, str) or not cid:
+        return error(tool, "Indica el identificador de capa")
+    try:
+        d = consultar_fuentes(cid)
+    except KeyError:
+        return error(tool, "Capa desconocida", "Consulta es.capa.lista o es.datos.catalogo")
+    texto = (f"{d['titulo']} · {d['organismo'] or 'organismo desconocido'} · "
+             f"vigencia {d['vigencia']} · integridad {d['integridad']['estado']}. "
+             "Acceso al servicio externo sin verificar.")
+    return responder(tool, texto, d, [cid] if d["catalogo"] else [])
+
+
 def t_datos_catalogo(args: dict) -> dict:
     t0 = time.time()
     c = catalogo()
@@ -4570,6 +4590,11 @@ def t_lagos(args):
 
 
 HERRAMIENTAS = [
+    {
+        "name": "es.datos.fuente", "fn": t_datos_fuente, "ejemplo": {"capa": "aforos"},
+     "description": "Procedencia de una capa, fechas, vigencia según TTL, licencia, método y SHA-256 del archivo base frente al recibo. No sondea el servicio externo.",
+     "inputSchema": {"type": "object", "required": ["capa"], "additionalProperties": False,
+                     "properties": {"capa": {"type": "string", "minLength": 1}}}},
     {
         "name": "es.agua.lagos", "fn": t_lagos,
         "ejemplo": {"familia": "fosforo-total", "limite": 2},

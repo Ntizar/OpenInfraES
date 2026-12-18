@@ -735,6 +735,21 @@ class Handler(BaseHTTPRequestHandler):
 
     # --- API ---
     def api(self, ruta):
+        if ruta == "/api/fuentes":
+            from urllib.parse import parse_qs, urlsplit
+            q = parse_qs(urlsplit(self.path).query, keep_blank_values=True)
+            if set(q) - {"capa"} or len(q.get("capa", [])) > 1:
+                return self._json({"error": "Usa un único parámetro capa"}, 400)
+            mod = mcp_mod()
+            if mod is None:
+                return self._json({"error": "Catálogo no disponible"}, 503)
+            try:
+                datos = mod.consultar_fuentes(q.get("capa", [None])[0])
+            except KeyError:
+                return self._json({"error": "Capa desconocida"}, 404)
+            except (OSError, ValueError, mod.FaltaFichero):
+                return self._json({"error": "No se pudo leer el catálogo"}, 503)
+            return self._json(datos)
         if ruta == "/api/salud":
             ram, disco = {}, {}
             try:

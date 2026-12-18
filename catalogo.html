@@ -80,6 +80,7 @@
   <div class="fila1">
     <h1>Catálogo de datos · <b>OpenInfraES</b></h1>
     <span class="cifras" id="cifras"></span>
+    <a class="volver" href="estado.html">Fuentes y estado</a>
     <a class="volver" href="index.html">← volver al visor</a>
   </div>
   <div class="controles">
@@ -174,6 +175,7 @@ function pinta() {
       (filas ? "<table><thead><tr><th>Campo</th><th>Qué es</th><th>Tipo</th><th>Ejemplo</th></tr></thead><tbody>" +
         filas + "</tbody></table>" : "") +
       '<div class="acciones">' +
+      '<a href="estado.html?capa=' + encodeURIComponent(c.id) + '">Fuente y estado del dato</a>' +
       '<a href="index.html#c=' + c.id + '">Abrir esta capa en el visor →</a>' +
       (c.fichero ? '<a href="' + c.fichero + '" download>Descargar GeoJSON (' + kb(c.kb) + ")</a>" : "") +
       '<a href="#" class="copiar" data-id="' + c.id + '">Copiar id</a>' +
