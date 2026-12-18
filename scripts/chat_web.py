@@ -216,11 +216,12 @@ NUCLEO = (
 CATEGORIAS = (
     ("transporte_cerca",
      r"\b(cerca|parada|paradas|metro|bus|buses|cercan[ií]as|autob[uú]s|linea de|lineas de|"
-     r"salida|salidas|pr[oó]xim[oa]s?|horario)\b",
-     ("es.transporte.cerca", "es.visor.cerca")),
+     r"salida|salidas|pr[oó]xim[oa]s?|horario|estaci[oó]n|estaciones|apeadero)\b",
+     ("es.transporte.cerca", "es.transporte.ruta", "es.visor.cerca")),
     ("viaje",
      r"\b(avion|avión|vuelo|vuelos|aeropuerto|volar|tren|trenes|ave|transbord|c[oó]mo ir|"
-     r"c[oó]mo llego|como ir|como llego|c[oó]mo voy|como voy|ruta|tardo|gtfs|nap|operadores|en vivo)\b",
+     r"c[oó]mo llego|como ir|como llego|c[oó]mo voy|como voy|ruta|tardo|gtfs|nap|operadores|en vivo|"
+     r"cercan[ií]as)\b",
      ("es.transporte.ruta", "es.transporte.vivo", "es.transporte.nap", "es.visor.ruta")),
     ("barato",
      r"\b(barat[oa]s?|cu[aá]nto cuesta ir|precio de ir|precio del viaje)\b",
@@ -229,6 +230,7 @@ CATEGORIAS = (
      r"\b(luz|mwh|omie|potencia|instalada|solar|eolic[oa]s?|e[oó]lica|e[oó]licas|nuclear|bombeo|"
      r"parque|parques|tecnolog[ií]a|mix|demanda|co2|emisi[oó]n|interconex|francia|"
      r"subestaci[oó]n|subestaciones|alta tensi[oó]n|kv|gasoducto|gas|generaci[oó]n|central|"
+     r"el[eé]ctric[oa]s?|red el[eé]ctrica|tendido|"
      r"centrales|t[eé]rmic|ciclo combinado|electrolinera|recarga|cargar|carga el coche|"
      r"hidro|biomasa|renovable)\b",
      ("es.energia.estado_ahora", "es.energia.mix_tecnologia", "es.energia.precio_cuarto_hora",
@@ -262,7 +264,7 @@ CATEGORIAS = (
      r"quita|pon|a[nñ]ade|dibuja|foto|c[aá]mara|km \d)\b",
      ("es.visor.volar", "es.visor.capa", "es.visor.cerca", "es.visor.camara", "es.visor.ruta")),
     ("catalogo",
-     r"\b(capa|capas|cat[aá]logo|fuente|fuentes|procedencia|ttl|caducad|caducadas|actualiz|"
+     r"\b(capa|capas|cat[aá]logo|fuente|fuentes|procedencia|ttl|caduc\w*|actualiz\w*|"
      r"c[aó]mo va espa|ayuda|qu[eé] puedes|qu[eé] se puede|preguntar|wms|cobertura|estudio|"
      r"cruzar|solapa|puedo responder)\b",
      ("es.datos.catalogo", "es.datos.salud", "es.datos.fuente", "es.capa.lista",

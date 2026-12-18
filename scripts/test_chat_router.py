@@ -60,6 +60,10 @@ class TestPreguntas(unittest.TestCase):
         ("exporta los embalses a csv", "es.exportar"),
         ("¿qué capas están caducadas?", "es.datos.salud"),
         ("¿qué avisos meteorológicos hay hoy?", "es.clima.avisos"),
+        # huecos que la batería de producción del 18-dic destapó: «eléctrica» y «estaciones»
+        ("¿cuándo se actualizó la red eléctrica?", "es.datos.fuente"),
+        ("¿cuándo se actualizó la red eléctrica?", "es.energia.estado_ahora"),
+        ("estaciones de cercanías de Alcalá de Henares", "es.transporte.ruta"),
     ]
 
     def test_las_herramientas_que_toca(self):
