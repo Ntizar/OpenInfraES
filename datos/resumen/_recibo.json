@@ -1,11 +1,11 @@
 {
  "paso": 0.05,
- "generado": "2026-12-18T09:42:41Z",
+ "generado": "2026-12-18T10:42:48Z",
  "capas": {
   "gtfsrt": {
-   "total": 407,
-   "celdas": 199,
-   "bytes": 3004
+   "total": 402,
+   "celdas": 195,
+   "bytes": 2934
   },
   "calidad-aire-vivo": {
    "total": 538,
@@ -18,14 +18,9 @@
    "bytes": 296
   },
   "sismos": {
-   "total": 72,
-   "celdas": 64,
-   "bytes": 1013
-  },
-  "patrimonio-ign": {
-   "total": 20116,
-   "celdas": 8157,
-   "bytes": 121286
+   "total": 73,
+   "celdas": 65,
+   "bytes": 1029
   }
  }
 }
