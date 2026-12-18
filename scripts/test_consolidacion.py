@@ -78,3 +78,21 @@ class Consolidacion(unittest.TestCase):
             if cid == "patrimonio-ign":
                 partes.update(elementos(ruta))
         self.assertEqual(partes, elementos("datos/patrimonio_ign.geojson"))
+
+    def test_refresco_kpi_conserva_recibo_csv(self):
+        import tempfile
+        from scripts.agregados import guardar
+        with tempfile.TemporaryDirectory() as carpeta:
+            ruta = Path(carpeta) / "agregados.json"
+            base = {"huellas": {"a.csv": "original"}, "huellas_bytes": 4, "sellado": "previo"}
+            ruta.write_text(json.dumps(dict(base, agua=1)))
+            guardar(ruta, {"agua": 2})
+            nuevo = json.loads(ruta.read_bytes())
+            self.assertEqual(nuevo, dict(base, agua=2))
+            prevalidar.comprobar(Path("a.csv"), nuevo, base, "original")
+            with self.assertRaises(ValueError):
+                prevalidar.comprobar(Path("a.csv"), nuevo, base, "alterado")
+            ruta.write_text("{")
+            with self.assertRaises(ValueError):
+                guardar(ruta, {"agua": 3})
+            self.assertEqual(ruta.read_text(), "{")

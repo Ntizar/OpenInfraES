@@ -14,6 +14,12 @@ capa no está, su bloque no aparece y el indicador no se pinta (no se inventa un
 import datetime
 import json
 import os
+from pathlib import Path
+
+if __package__:
+    from .publicar_geojson import atomico, bloqueo_huellas
+else:
+    from publicar_geojson import atomico, bloqueo_huellas
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATOS = os.path.join(RAIZ, "datos")
@@ -24,7 +30,8 @@ def lee(nombre):
     if not os.path.exists(ruta):
         return None
     try:
-        return json.load(open(ruta, encoding="utf-8"))
+        with open(ruta, encoding="utf-8") as f:
+            return json.load(f)
     except Exception:
         return None
 
@@ -128,6 +135,21 @@ def bloque_carburantes():
     return salida
 
 
+def guardar(ruta, salida):
+    # agregados.json es también el recibo de los CSV de agregar.py.
+    # El refresco de indicadores no produce esos CSV ni puede volver a firmarlos.
+    with bloqueo_huellas(RAIZ):
+        anterior = json.loads(ruta.read_bytes()) if ruta.exists() else {}
+        if not isinstance(anterior, dict):
+            raise ValueError("Recibo de agregados ilegible")
+        datos = dict(salida)
+        for campo in ("huellas", "huellas_bytes", "sellado"):
+            if campo in anterior:
+                datos[campo] = anterior[campo]
+        atomico(ruta, json.dumps(datos, ensure_ascii=False, allow_nan=False,
+                                 separators=(",", ":")).encode())
+
+
 def main():
     salida = {
         "generado": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -145,7 +167,7 @@ def main():
                             "provincias", "fuente", "nota")}
     salida = {k: v for k, v in salida.items() if v is not None}
     ruta = os.path.join(DATOS, "agregados.json")
-    json.dump(salida, open(ruta, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    guardar(Path(ruta), salida)
     agua = salida.get("agua") or {}
     print("agregados: %d bloques · embalses %s %% · sismos %s · carburante %s €/l"
           % (len(salida) - 2, agua.get("pct", "-"), (salida.get("sismos") or {}).get("n", "-"),
