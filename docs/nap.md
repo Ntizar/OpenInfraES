@@ -152,3 +152,11 @@ Salida: `datos/nap_paradas_<etiqueta>.geojson` (paradas con coordenadas) y
 `datos/nap_<etiqueta>_recibo.json` (líneas, frecuencias, método empleado).
 
 La clave vive en `.env` como `NAP_API_KEY`. Nunca en el repositorio.
+
+## Directorio del visor y del MCP · diciembre de 2026
+
+En el servidor define NAP_API_KEY como secreto de entorno y reinicia. Un hilo consulta Fichero/GetList y Operador al arrancar y cada 24 horas. Ante error vuelve a intentarlo a los 30 minutos. No envía la clave al navegador. Si faltan datos o cae más del 20 % del número de redes o empresas, conserva la última copia de DATOS/directorio-nap.json. Comprueba consulta y fuente en /api/nap. Una fecha nula indica la base parcial de GTFS España, sin correspondencia empresa-red. Regenera esta base con python scripts/base_nap.py ../gtfs-espana desde un checkout limpio del proyecto hermano.
+
+Usa /api/nap?vista=empresas&limit=10&offset=0 o /api/nap?q=Renfe y es.transporte.nap con los mismos parámetros. El filtro formato compara el nombre literal del NAP. Las fichas muestran el catálogo y su fecha. Los horarios son perfiles orientativos del paquete local de gtfs-espana, que se actualiza por separado. Una actualización del catálogo no descarga de nuevo los ZIP ni acredita vigencia para un día festivo.
+
+El proceso externo scripts/gtfsrt.py admite GTFS_RT_FEEDS como variable de entorno JSON con claves por proveedor y campos operador, url (posiciones HTTPS protobuf), url_retrasos y url_avisos opcionales. Usa únicamente fuentes autorizadas. Las direcciones adicionales no se incluyen en el recibo. Ejecuta sin --feed para el paquete completo. Si falla una fuente de posiciones se conserva el paquete anterior. La aplicación distingue observaciones de hasta cinco minutos de las anteriores. Un recurso anunciado por el NAP no acredita una conexión activa. El cron horario existente no garantiza seguimiento continuo.

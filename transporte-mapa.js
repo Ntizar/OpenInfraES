@@ -219,6 +219,16 @@
   }
 
   const CSS = `
+  #tp-nap{font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+  #tp-nap summary{padding:9px 0;cursor:pointer;border-top:1px solid #475569}
+  #tp-nap details details{padding-left:10px}
+  #tp-nap small,#tp-nap b{display:block;margin:4px 0}
+  #tp-nap small,#tp-nap aside,#tp-nap p{font-size:12px;color:#b4c5dc}
+  #tp-nap a{color:#fbbf24}
+  #tp-nap button,#tp-nap select,#tp-caja #tp-nap input{box-sizing:border-box;max-width:100%;width:auto;height:auto;min-height:40px;padding:7px;margin:3px 4px 3px 0;background:#19263c;border:1px solid #475569;color:#edf2fa;border-radius:6px;font-size:14px}
+  #tp-caja #tp-nap input{width:100%;font-size:16px}
+  #tp-nap button{cursor:pointer}
+
   #tp-velo{position:fixed;inset:0;z-index:1400;display:none;align-items:center;justify-content:center;
     background:rgba(4,8,15,.62);padding:16px}
   #tp-velo.on{display:flex}
@@ -283,9 +293,17 @@
           <label><input type="checkbox" data-g="${g.id}">
             <span>${g.nombre}<small>${g.detalle}</small></span></label>`).join("")}
         <div class="tp-est" id="tp-estado">sin capas de transporte</div>
+        <details id="tp-nap"><summary>Directorio NAP y horarios</summary>
+          <aside></aside><p></p>
+          <input type="search" aria-label="Buscar en el NAP" placeholder="Empresa, red o territorio" maxlength="160">
+          <select aria-label="Vista"><option value="redes">Redes</option><option value="empresas">Empresas</option></select>
+          <select aria-label="Formato"><option value="">Todo formato</option></select>
+          <section aria-live="polite"></section>
+        </details>
         <div class="pie">Paradas y líneas: GTFS del NAP. Vuelos: arcos AECFA entre aeropuertos.</div>
       </div>`;
     document.body.appendChild(velo);
+    directorio($("#tp-nap"));
 
     velo.addEventListener("click", (e) => { if (e.target === velo) panel(false); });
     $("#tp-x").addEventListener("click", () => panel(false));
@@ -439,6 +457,124 @@
       if (!algo) return;
       consultaParada(e.latlng.lat, e.latlng.lng);
     });
+  }
+
+  function directorio(root) {
+    const campo = root.querySelector("input");
+    const [vista, formato] = root.querySelectorAll("select");
+    const lista = root.querySelector("section");
+    const resumen = root.querySelector("p");
+    let version = 0, timer;
+    function nodo(padre, tipo, texto) {
+      const n = document.createElement(tipo);
+      n.textContent = texto;
+      padre.append(n);
+      return n;
+    }
+    function boton(padre, texto, accion) {
+      const b = nodo(padre, "button", texto);
+      b.onclick = accion;
+      return b;
+    }
+    async function json(url) {
+      const r = await fetch(url);
+      if (!r.ok) throw Error();
+      return r.json();
+    }
+    async function paradas(padre, id) {
+      padre.textContent = "Cargando paradas…";
+      try {
+        const [p, h] = await Promise.all(["paradas","horarios"].map(k => json("/datos/gtfs/"+k+"/"+id+".json")));
+        padre.replaceChildren();
+        const buscar = nodo(padre, "input", "");
+        buscar.placeholder = "Buscar parada";
+        buscar.setAttribute("aria-label", buscar.placeholder);
+        const filas = nodo(padre, "div", "");
+        const datos = Object.entries(p);
+        function mostrar(inicio=0) {
+          filas.replaceChildren();
+          const visibles = datos.filter(([k,v]) => String(v[0]).toLowerCase().includes(buscar.value.toLowerCase()));
+          nodo(filas, "small", visibles.length ? (inicio+1)+"–"+Math.min(inicio+8,visibles.length)+" de "+visibles.length+" paradas" : "Sin paradas");
+          for (const [k,[nombre,lat,lon]] of visibles.slice(inicio,inicio+8)) {
+            const ficha = nodo(filas, "details", "");
+            nodo(ficha, "summary", nombre);
+            if (Number.isFinite(lat) && Number.isFinite(lon)) boton(ficha, "Ver en mapa", () => {
+              poner("paradas", true);
+              panel(false);
+              mapa().setView([lat,lon],17);
+              consultaParada(lat,lon);
+            });
+            if (!h[k]?.length) nodo(ficha,"small","Sin horarios indexados");
+            for (const [linea,,dias] of h[k] || []) {
+              nodo(ficha,"b", linea ? "Línea " + linea : "Línea sin identificar");
+              ["Laborable","Sábado","Domingo"].forEach((dia,i) => {
+                const f = dias[i];
+                nodo(ficha,"small",dia + " · " + (f?.[1] ? f[1]+"–"+f[2]+(f[3] ? " · ≈"+f[3]+" min" : "") : "sin datos"));
+              });
+            }
+          }
+          if (inicio) boton(filas,"Anteriores",()=>mostrar(inicio-8));
+          if (inicio+8<visibles.length) boton(filas,"Más paradas",()=>mostrar(inicio+8));
+        }
+        buscar.oninput = ()=>mostrar();
+        mostrar();
+      } catch { padre.textContent = "No se pudieron leer los índices de esta red."; }
+    }
+    async function cargar(offset=0) {
+      const v = ++version;
+      const params = new URLSearchParams({q:campo.value,vista:vista.value,formato:formato.value,offset,limit:8});
+      lista.textContent = "Consultando…";
+      try {
+        const d = await json("/api/nap?"+params);
+        if (v !== version) return;
+        resumen.textContent = d.redes+" redes · "+d.empresas+" operadores · " +
+          (d.consulta ? "NAP consultado el "+new Date(d.consulta).toLocaleString("es-ES") :
+          "Copia parcial GTFS sin asociación empresa-red");
+        if (formato.length===1) d.formatos.forEach(f=>formato.add(new Option(f,f)));
+        lista.replaceChildren();
+        nodo(lista,"small",d.total ? (offset+1)+"–"+(offset+d.resultados.length)+" de "+d.total : "Sin resultados");
+        for (const r of d.resultados) {
+          if (typeof r==="string") {
+            if (d.consulta) boton(lista,r,()=>{vista.value="redes";campo.value=r;cargar();});
+            else nodo(lista,"div",r);
+            continue;
+          }
+          const ficha = nodo(lista,"details","");
+          nodo(ficha,"summary",r.nombre+(r.obsoleto ? " · obsoleto":""));
+          nodo(ficha,"small",r.operadores.join(" · "));
+          for (const f of r.archivos) {
+            nodo(ficha,"b",f.tipoFicheroNombre+" · "+(f.fechaActualizacion?.slice(0,10)||"sin fecha"));
+            if (/GTFS RT|SIRI/i.test(f.tipoFicheroNombre)) nodo(ficha,"small","Recurso anunciado · conexión sin verificar");
+            if (f.tipoFicheroNombre==="GTFS-ZIP") nodo(ficha,"small",(f.numeroRutas??"—")+" rutas · "+(f.numeroParadas??"—")+" paradas · "+(f.numeroViajes??"—")+" viajes");
+          }
+          const a = nodo(ficha,"a","Ficha oficial ↗");
+          a.href=r.ficha; a.target="_blank"; a.rel="noopener noreferrer";
+          if (["paradas","horarios"].every(k=>r.indices.includes(k))) {
+            const zona = nodo(ficha,"div","");
+            boton(zona,"Paradas y franjas GTFS",()=>paradas(zona,r.id));
+          } else nodo(ficha,"small","Sin índice local completo");
+        }
+        if (offset) boton(lista,"Anterior",()=>cargar(offset-8));
+        if (d.siguiente!=null) boton(lista,"Siguiente",()=>cargar(d.siguiente));
+      } catch { if (v===version) lista.textContent="Directorio no disponible en este servidor."; }
+    }
+    campo.oninput=()=>{clearTimeout(timer); timer=setTimeout(()=>cargar(),220);};
+    vista.onchange=formato.onchange=()=>cargar();
+    root.ontoggle=()=>{
+      if (!root.open) return;
+      cargar();
+      json("/datos/gtfsrt_recibo.json").then(d=>{
+        const aside=root.querySelector("aside");
+        aside.replaceChildren();
+        for (const f of Object.values(d.feeds)) {
+          const t=new Date(f.timestamp_feed);
+          const edad=Date.now()-t;
+          nodo(aside,"div",f.operador+" · GTFS-RT · "+(!f.timestamp_feed || !Number.isFinite(edad) ?
+            "sin hora de actualización" : f.vehiculos+" vehículos · "+t.toLocaleString("es-ES")+
+            (edad>300000 || edad<0 ? " · fuera de ventana" : " · actualización reciente")));
+        }
+      }).catch(()=>{root.querySelector("aside").textContent="Renfe · sin hora de actualización";});
+    };
   }
 
   function panel(on) {
