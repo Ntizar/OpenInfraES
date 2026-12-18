@@ -24,3 +24,7 @@ Conservar la versión previa en NaN. Si falla el despliegue, restaurar esa image
 Patrimonio IGN declaraba 108 partes sobre 66 rutas. El fichero base coincide con su SHA previo. Se han reconstruido 42 partes con 2.003 elementos antes sobrescritos. Las 66 anteriores conservan sus bytes. El test compara todos los atributos y geometrías con multiplicidad contra el original (20.116 elementos). Solo se ha recalculado el recibo de esta familia. scripts/auditar_capas.py resuelve los índices y deja 23 GeoJSON candidatos para clasificar, entre ellos originales simplificados, inventarios oficiales y derivados. No eliminarlos automáticamente.
 
 Chromium con ancho de 390 px y eventos táctiles, comparando el HTML de e67d948 con esta rama sobre el mismo servidor local, hizo dos peticiones a fuentes.json y dos a catalogo.json en el arranque anterior y una por fichero tras consolidar. La prueba adicional con pedirParte leyó 108 rutas y 20.116 registros con los recuentos del índice. Se verificó HTTP 206. No se midió tiempo de carga en red móvil.
+
+## Incidencia del primer refresco tras el PR 15
+
+El run 50264595299 se detuvo antes de publicar. scripts/agregados.py reemplazaba agregados.json, que también contiene las huellas de cinco CSV generados por agregar.py. El refresco de indicadores conserva ahora las huellas anteriores bajo bloqueo y con escritura atómica. No genera firmas nuevas. Reproducción en checkout aislado con la publicación 54aed9c de datos-vivos. Probar también el caso de CSV alterado. La verificación previa sigue siendo obligatoria.
