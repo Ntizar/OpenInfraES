@@ -188,9 +188,110 @@ for h in mcp.HERRAMIENTAS:
         "function": {"name": api, "description": h["description"], "parameters": h["inputSchema"]},
     })
 
+# --------------------------------------------------------------------------
+# Router de herramientas: el catálogo entero va siempre, pero no en cada pregunta
+# --------------------------------------------------------------------------
+# Medido el 18-dic-2026 con la muestra 0-29 de la batería y el mismo gateway:
+#   catálogo completo (46): 27/30 · 34.073 tok de mediana · 5,62 s de mediana
+#   con router (9-23):      28/30 · 15.148 tok de mediana · 4,76 s de mediana
+# Cada salto reenvía todas las definiciones (~8.900 tok) y el modelo elige peor
+# entre 46 que entre una docena. El router es lo que permite que el MCP siga
+# creciendo sin hacer el chat más lento y más caro.
+#
+# Reglas:
+# - El NÚCLEO (leer y contar capas, ficha municipal, salud de los datos, mover el
+#   mapa) va siempre.
+# - Cada CATEGORÍA se añade solo si la pregunta toca su vocabulario.
+# - Si la pregunta no toca ninguna, se queda el núcleo; y si la herramienta que
+#   elige el modelo falla, los saltos siguientes ven el catálogo COMPLETO: un
+#   router no puede ser nunca la razón de que una pregunta se quede sin dato.
+# - Toda herramienta del MCP tiene que estar en el núcleo o en una categoría:
+#   lo vigila scripts/test_chat_router.py, y si se añade una sin sitio se pone rojo.
+
+NUCLEO = (
+    "es.capa.lista", "es.capa.esquema", "es.capa.agregado", "es.capa.consulta", "es.capa.cerca",
+    "es.geo.municipio", "es.datos.salud", "es.visor.volar", "es.visor.capa",
+)
+
+CATEGORIAS = (
+    ("transporte_cerca",
+     r"\b(cerca|parada|paradas|metro|bus|buses|cercan[ií]as|autob[uú]s|linea de|lineas de|"
+     r"salida|salidas|pr[oó]xim[oa]s?|horario)\b",
+     ("es.transporte.cerca", "es.visor.cerca")),
+    ("viaje",
+     r"\b(avion|avión|vuelo|vuelos|aeropuerto|volar|tren|trenes|ave|transbord|c[oó]mo ir|"
+     r"c[oó]mo llego|como ir|como llego|c[oó]mo voy|como voy|ruta|tardo|gtfs|en vivo)\b",
+     ("es.transporte.ruta", "es.transporte.vivo", "es.visor.ruta")),
+    ("barato",
+     r"\b(barat[oa]s?|cu[aá]nto cuesta ir|precio de ir|precio del viaje)\b",
+     ("es.viaje.barato", "es.transporte.ruta")),
+    ("energia",
+     r"\b(luz|mwh|omie|potencia|instalada|solar|eolic[oa]s?|e[oó]lica|e[oó]licas|nuclear|bombeo|"
+     r"parque|parques|tecnolog[ií]a|mix|demanda|co2|emisi[oó]n|interconex|francia|"
+     r"subestaci[oó]n|subestaciones|alta tensi[oó]n|kv|gasoducto|gas|generaci[oó]n|central|"
+     r"centrales|t[eé]rmic|ciclo combinado|electrolinera|recarga|cargar|carga el coche|"
+     r"hidro|biomasa|renovable)\b",
+     ("es.energia.estado_ahora", "es.energia.mix_tecnologia", "es.energia.precio_cuarto_hora",
+      "es.metricas", "es.plantas.buscar", "es.red.cerca", "es.red.resumen_punto")),
+    ("agua",
+     r"\b(agua|embalse|embalses|hm3|hm³|lago|lagos|presa|presas|sequ[ií]a|edar|depuradora|"
+     r"depuradoras|consumo de agua)\b",
+     ("es.agua.embalses", "es.agua.lagos", "es.metricas")),
+    ("clima",
+     r"\b(aviso|avisos|meteorol[oó]gic|aemet|clima|lluvia|tormenta|nieve|alerta|inundaci[oó]n|"
+     r"incendio|incendios|riesgo)\b",
+     ("es.clima.avisos",)),
+    ("ine",
+     r"\b(poblaci[oó]n|habitantes|densidad|paro|pib|ipc|renta|vivienda|alquiler|hogar|"
+     r"econom[ií]a|deuda|presupuesto|contrato|contratos|sepe|municipio|municipios|provincia|"
+     r"provincias|comunidad|espa[nñ]a|espan|estad[ií]stica|sueldo|salario|hipoteca|turismo|"
+     r"hotel|empresa|serie|hist[oó]rico|indicador|evoluci[oó]n|ficha|tasado|tasaci[oó]n)\b",
+     ("es.ine.resumen", "es.ine.indicador", "es.ine.territorio", "es.ine.buscar",
+      "es.ine.serie", "es.ine.lista", "es.geo.renta", "es.espana.catalogo",
+      "es.espana.consultar", "es.gis.ficha")),
+    ("madrid",
+     r"\b(madrid|distrito|barrio|distritos|barrios|alcal[aá]|carabanchel|chamber[ií]|"
+     r"vallecas|hortaleza)\b",
+     ("es.madrid.ficha", "es.madrid.indicadores", "es.madrid.comparar", "es.madrid.trafico",
+      "es.gis.ficha")),
+    ("exportar",
+     r"\b(exporta|exportar|exporte|csv|geojson|descarg|enlace|enlace para)\b",
+     ("es.exportar",)),
+    ("visor",
+     r"\b(ll[eé]vame|ve a|ir a|ens[eé][nñ]ame|mu[eé]strame|muestra|abre|enciende|apaga|"
+     r"quita|pon|a[nñ]ade|dibuja|foto|c[aá]mara|km \d)\b",
+     ("es.visor.volar", "es.visor.capa", "es.visor.cerca", "es.visor.camara", "es.visor.ruta")),
+    ("catalogo",
+     r"\b(capa|capas|cat[aá]logo|fuente|fuentes|procedencia|ttl|caducad|caducadas|actualiz|"
+     r"c[aó]mo va espa|ayuda|qu[eé] puedes|qu[eé] se puede|preguntar|wms|cobertura|estudio|"
+     r"cruzar|solapa|puedo responder)\b",
+     ("es.datos.catalogo", "es.datos.salud", "es.datos.fuente", "es.capa.lista",
+      "es.ayuda.preguntas", "es.puedo_responder", "es.espana.catalogo",
+      "es.estudio.cobertura")),
+)
+
+_RX_CATEGORIAS = tuple((rx, herrs) for _, rx, herrs in CATEGORIAS)
+
+
+def nombres_para(pregunta: str) -> set[str]:
+    """Nombres MCP que ve el modelo para esta pregunta (el núcleo más lo que toque)."""
+    t = (pregunta or "").lower()
+    quiere = set(NUCLEO)
+    for rx, herrs in _RX_CATEGORIAS:
+        if re.search(rx, t):
+            quiere.update(herrs)
+    return quiere
+
+
+def herramientas_para(pregunta: str) -> list[dict]:
+    """El subconjunto de HERRAMIENTAS_API que se le ofrece al modelo en este turno."""
+    quiere = nombres_para(pregunta)
+    return [h for h in HERRAMIENTAS_API if MAPA_NOMBRES.get(h["function"]["name"]) in quiere]
+
 
 def llamar_modelo(mensajes: list, con_herramientas: bool = True,
-                  forzar_herramienta: bool = False, max_tokens: int = 4096) -> dict:
+                  forzar_herramienta: bool = False, max_tokens: int = 4096,
+                  tools: list | None = None) -> dict:
     cuerpo = {
         "model": MODELO,
         "messages": mensajes,
@@ -202,7 +303,7 @@ def llamar_modelo(mensajes: list, con_herramientas: bool = True,
     if "qwen" in MODELO.lower():
         cuerpo["extra_body"] = {"enable_thinking": False}
     if con_herramientas:
-        cuerpo["tools"] = HERRAMIENTAS_API
+        cuerpo["tools"] = tools if tools is not None else HERRAMIENTAS_API
         cuerpo["tool_choice"] = "required" if forzar_herramienta else "auto"
     ultimo: Exception | None = None
     for url in URLES_LLM:
@@ -305,8 +406,22 @@ def limpia_respuesta(texto: str) -> str:
 
 
 def _es_saludo(texto: str) -> bool:
-    """Para un «hola» no se fuerza ninguna herramienta: no hay dato que buscar."""
-    return bool(_SALUDOS.match(texto or "")) and len(texto or "") < 90
+    """Para un «hola» no se fuerza ninguna herramienta: no hay dato que buscar.
+
+    Ojo: la comprobación NO puede ser solo «empieza por hola»: «hola, ¿cuántos habitantes
+    tiene Soria?» empieza por hola y es una pregunta de datos. Se quita el saludo y, si
+    queda algo con contenido, no es un saludo.
+    """
+    t = (texto or "").strip()
+    if not t or len(t) >= 90 or not _SALUDOS.match(t):
+        return False
+    resto = _SALUDOS.sub("", t, count=1)
+    resto = re.sub(r"[^a-záéíóúñü ]", " ", resto.lower())
+    vacias = {"de", "la", "el", "en", "que", "a", "y", "o", "por", "para", "favor", "gracias",
+              "adios", "adiós", "buenas", "buenos", "tal", "hey", "muy", "días", "dias",
+              "noches", "tardes"}
+    palabras = [p for p in resto.split() if p not in vacias]
+    return len(palabras) <= 1
 
 
 _CON_LAT: set[str] = set()
@@ -341,16 +456,26 @@ def responder(mensajes_usuario: list, contexto: str = "",
     uso = {"prompt_tokens": 0, "completion_tokens": 0}
     respuesta_texto = ""
 
+    # Router: el saludo no necesita 46 definiciones; una pregunta, solo su vocabulario.
+    # Si la herramienta que elige el modelo falla, se abre el catálogo completo para los
+    # saltos siguientes (un router no puede dejar una pregunta sin dato).
+    ultima = mensajes_usuario[-1]["content"] if mensajes_usuario else ""
+    saludo = _es_saludo(ultima)
+    tools_turno = [] if saludo else herramientas_para(ultima)
+    catalogo_completo = False
+
     for salto in range(MAX_SALTOS):
-        llm = llamar_modelo(mensajes, con_herramientas=(salto < MAX_SALTOS - 1))
+        tools = HERRAMIENTAS_API if catalogo_completo else tools_turno
+        llm = llamar_modelo(mensajes, con_herramientas=(salto < MAX_SALTOS - 1) and bool(tools),
+                            tools=tools or None)
         # Caso medido con Qwen 3.6: el modelo a veces contesta de memoria sin abrir ninguna herramienta
         # (o se queda en blanco). Se le obliga a usar una y se reintenta una sola vez.
         primera = (llm.get("choices") or [{}])[0].get("message") or {}
-        if salto == 0 and not primera.get("tool_calls") and not _es_saludo(mensajes[-1]["content"]):
+        if salto == 0 and not primera.get("tool_calls") and not saludo:
             u0 = llm.get("usage") or {}
             uso["prompt_tokens"] += u0.get("prompt_tokens") or 0
             uso["completion_tokens"] += u0.get("completion_tokens") or 0
-            llm = llamar_modelo(mensajes, forzar_herramienta=True)
+            llm = llamar_modelo(mensajes, forzar_herramienta=True, tools=tools or None)
         u = llm.get("usage") or {}
         uso["prompt_tokens"] += u.get("prompt_tokens") or 0
         uso["completion_tokens"] += u.get("completion_tokens") or 0
@@ -399,6 +524,10 @@ def responder(mensajes_usuario: list, contexto: str = "",
                 res, ms, real = ejecutar_herramienta(fn.get("name"), args)
                 if not res.get("isError"):
                     consultas[clave] = res, real
+                elif not catalogo_completo:
+                    # El router se quedó corto o la herramienta falló: los saltos que
+                    # queden ven el catálogo entero, para que la pregunta tenga su dato.
+                    catalogo_completo = True
             for f in fuentes_turno(res):
                 fuentes[f["capa"]] = f
             citados += (res.get("meta") or {}).get("citedIds") or []
