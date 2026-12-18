@@ -46,3 +46,20 @@ jobs:
         # llamada por herramienta comprobando el contenido. Si una capa falta o el
         # framing se rompe, esto se pone rojo antes que el agente que lo use.
         run: python scripts/mcp_openinfra.py --test
+      - name: Comprobar índices derivados y generar diagnóstico
+        run: |
+          python scripts/series_lagos.py --check
+          python scripts/estado.py
+      - name: Conservar diagnóstico del commit
+        uses: actions/upload-artifact@v4
+        with:
+          name: estado-${{ github.sha }}
+          path: ESTADO.json
+      - name: Fichas y exportación en Chromium
+        if: github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'chore(datos)')
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          python -m http.server 8765 --bind 127.0.0.1 &
+          trap 'kill $!' EXIT
+          python scripts/probar_fichas.py

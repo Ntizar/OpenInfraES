@@ -57,6 +57,9 @@ jobs:
             python canal_datos.py restaurar "$RUNNER_TEMP/anterior.zip"
           fi
 
+      - name: Verificar la publicación restaurada antes de modificarla
+        run: python scripts/prevalidar.py "$RUNNER_TEMP/recibos.json" --inicio
+
       - name: Renta municipal
         if: github.event_name == 'workflow_dispatch' || github.event.schedule == '23 5 3 * *'
         run: python scripts/ine_municipios.py --si-caduca
@@ -141,21 +144,12 @@ jobs:
         continue-on-error: true
         run: python scripts/horarios_frecuencia.py
 
-      - name: Sellar huellas
-        # La huella tiene que escribirse DESPUES de generar y ANTES de commitear: es lo que
-        # demuestra que el GeoJSON publicado es el que declara su recibo. Si se sella antes de
-        # generar, firma el fichero de ayer; si no se sella, validar.yml pone rojo main a la
-        # hora siguiente. Idempotente: si nada cambio, no toca ningun recibo.
-        run: python scripts/huellas.py --sellar
-
-      - name: Validador
-        # El validador NO puede congelar el dato. Pasó: la DGT añadió el código DATEX
-        # `heavyTraffic`, el validador salió rojo por «código sin traducir» y el paso de commit
-        # nunca se ejecutó: los paneles «en vivo» se quedaron tres horas con la demanda de las
-        # 15:25 y sin decirlo. El gate estricto es validar.yml, que corre en cada push; aquí el
-        # rojo deja un aviso en la ejecución pero los datos se publican igual.
-        continue-on-error: true
-        run: python scripts/validar.py
+      - name: Verificar procedencia antes del sellado y validar antes del push
+        run: |
+          python scripts/prevalidar.py "$RUNNER_TEMP/recibos.json"
+          python scripts/huellas.py --sellar
+          python scripts/huellas.py --resumen
+          python scripts/validar.py
 
       - name: Comprobar contratos antes de publicar los datos
         run: python -m unittest scripts.test_contratos scripts.test_canal scripts.test_capas_atlas
