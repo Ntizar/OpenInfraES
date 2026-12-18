@@ -8,7 +8,42 @@ a{color:#075b60}h1{font-size:1.75rem}p,summary{padding:8px 0;margin:0}
 summary{cursor:pointer;border-top:1px solid #bdcbce}pre{white-space:pre-wrap;overflow-wrap:anywhere}
 </style>
 <nav><a href="./">OpenInfraES · Mapa</a><a href="catalogo.html">Catálogo</a><a href="ESTADO.json">JSON</a></nav>
-<main><h1>Estado del sistema</h1><p id="aviso" role="status">Comprobando…</p><section id="datos"></section></main>
+<main><h1>Estado del sistema</h1><p id="aviso" role="status">Comprobando…</p><style>
+*{box-sizing:border-box}
+nav,.filtros,.acciones{display:flex;flex-wrap:wrap;gap:12px}
+h1,h2{line-height:1.2}
+#directorio{margin:24px 0 36px}
+#directorio :is(button,input,select){font:inherit;background:white;color:#133b40;min-height:44px;border:1px solid #97adaf;padding:8px;max-width:100%}
+#directorio button{cursor:pointer}
+#buscar{flex:1;min-width:min(240px,100%)}
+#lista a{display:grid;grid-template-columns:1fr 10rem;gap:4px 12px;border-top:1px solid #c9d6d6;padding:10px 0;text-decoration:none}
+#lista a:hover b,#lista a:focus b{text-decoration:underline}
+#lista small{grid-column:1/-1;color:#405963}
+#lista span{text-align:right}
+#directorio [data-alerta]{color:#963712}
+#directorio :is(a,dd,b,small){overflow-wrap:anywhere}
+#ficha{border-left:3px solid #086563;padding:0 16px;margin:20px 0;scroll-margin-top:12px}
+#ficha:empty{display:none}
+#ficha dl{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:8px}
+#ficha dt{color:#45636a}#ficha dd{margin:0}
+.acciones a{padding:9px 0;display:inline-block}
+@media(max-width:600px){#lista a,#ficha dl{grid-template-columns:1fr}#lista span{text-align:left}#ficha dt{font-size:.87rem;font-weight:bold}#ficha dd{margin-bottom:5px}}
+</style>
+<section id="directorio" aria-label="Consulta de fuentes">
+<h2>Fuentes por capa</h2>
+<p>Consulta el origen, las fechas y la licencia. Al abrir una ficha se compara el archivo base con su recibo. El plazo de actualización no indica si el proveedor responde ahora.</p>
+<div id="ficha" tabindex="-1"></div>
+<div class="filtros">
+<input type="search" id="buscar" aria-label="Buscar capa, identificador u organismo" placeholder="Capa, identificador u organismo">
+<select id="filtro" aria-label="Filtrar por estado">
+<option value="">Todos los estados</option><option>desactualizado</option><option>en plazo</option><option>sin verificar</option>
+<option value="url">Sin enlace original</option><option value="lic">Licencia pendiente</option><option value="fecha">Sin fecha de referencia</option><option value="fuera">Sin ID en el visor</option>
+</select>
+</div>
+<p id="cuenta" role="status">Cargando fuentes…</p>
+<div id="lista"></div><button id="mas" hidden>Mostrar otras 20</button>
+</section>
+<h2>Diagnóstico general</h2><section id="datos"></section></main>
 <script>
 const caja=document.querySelector('#datos'), aviso=document.querySelector('#aviso');
 function fila(t,v){
@@ -48,4 +83,4 @@ async function cargar(){
  lista('SHA-256 de archivos del visor',d.sha256);lista('Sin verificar',d.no_verificado);
 }
 cargar().catch(()=>aviso.textContent='Error al consultar el diagnóstico');
-</script></html>
+</script><script src="fuentes-estado.js"></script></html>

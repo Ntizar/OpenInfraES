@@ -4942,7 +4942,7 @@ function abrirPanelDato(p, c, latlng) {
 
   // fuente oficial de la capa
   const f = c.fuenteAtlas || FUENTES?.capas?.[c.id];
-  let pie = "";
+  let pie = `<a href="estado.html?capa=${encodeURIComponent(c.id)}" target="_blank" rel="noopener">Fuente y estado del dato ↗</a>`;
   if (f) {
     const urlF = urlSegura(f.url);
     const enlace = urlF
@@ -4953,8 +4953,8 @@ function abrirPanelDato(p, c, latlng) {
     // De dónde salió el dato: API, PDF, otro mapa, fichero u OSM. Va en la ficha, no enterrado.
     if (f.origen_txt) pie += `<span class="pd-fuente">origen: ${esc(f.origen_txt)}` +
       (f.origen_detalle ? ` · ${esc(f.origen_detalle)}` : "") + `</span>`;
-    if (f.actualizado || f.descargado)
-      pie += `<span class="pd-fuente">dato: ${esc(f.actualizado || f.descargado)}</span>`;
+    if (f.fecha_dato || f.actualizado) pie += `<span class="pd-fuente">Referencia · ${esc(f.fecha_dato || f.actualizado)}</span>`;
+    if (f.descargado) pie += `<span class="pd-fuente">Descarga · ${esc(f.descargado)}</span>`;
   }
   if (p.cod_ine_municipio) {
     // el municipio no se hereda "a ojo": se encaja por geometría contra el polígono oficial
@@ -6773,7 +6773,7 @@ function pintarFuentes() {
   const directas = new Set(window.CATALOGO?.con_enlace_productor || []);
   const filas = [...CAPAS].sort((a,b) => (orden.get(a.id) ?? Infinity) - (orden.get(b.id) ?? Infinity)).map(c => {
     const f = FUENTES.capas[c.id] || {};
-    const n = conteo[c.id] || f.features;
+    const n = conteo[c.id] ?? f.features;
     const act = f.fecha_dato || f.actualizado || "—";
     return `<tr class="fila-f" data-f="${esc(c.id)}"><td><b>${esc(c.label)}</b><br><span class="lic">${esc(c.grupo)}</span></td>
       <td><b>${esc(f.organismo || f.fuente || "—")}</b>${
@@ -6782,7 +6782,7 @@ function pintarFuentes() {
       <td><b>${esc(f.origen_txt || "—")}</b><br><span class="lic">${esc(f.origen_detalle || "")}</span></td>
       <td>${esc(act)}</td>
       <td><span class="lic">${esc(f.licencia || "—")}</span></td>
-      <td class="c">${n ? n.toLocaleString("es-ES") : "—"}</td></tr>`;
+      <td class="c">${n != null ? n.toLocaleString("es-ES") : "—"}</td></tr>`;
   }).join("");
   tabla.innerHTML = filas;
   // al pinchar una fila se despliega la cadena de procedencia
@@ -6806,6 +6806,10 @@ function pintarFuentes() {
         " · <span class='fl'>descarga:</span> " + esc(f.fecha_descarga || f.descargado || "—") +
         (cd.nota ? "<span class='nota'>" + esc(cd.nota) + "</span>" : "") +
         "</div></td>";
+      const detalleFuente = document.createElement("a");
+      detalleFuente.href = "estado.html?capa=" + encodeURIComponent(id);
+      detalleFuente.textContent = "Consultar vigencia, licencia y recibo";
+      fila.querySelector(".cadena").append(document.createElement("br"), detalleFuente);
       if (/^https?:\/\//i.test(f.url || "")) {
         const enlace = document.createElement("a");
         enlace.href = f.url;
