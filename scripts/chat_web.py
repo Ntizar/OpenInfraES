@@ -97,7 +97,15 @@ Reglas, sin excepciones:
     Un seguimiento en el mismo hilo («¿y qué líneas pasan?», «¿cada cuánto?», «¿cuándo sale el
     próximo?») se responde llamando OTRA VEZ a es.transporte.cerca, no a es.capa.consulta: esa
     capa son trazados del mapa, no líneas que paran ahí.
-16. Horarios: NO digas que no hay. es.transporte.cerca devuelve las paradas de metro, tren y bus
+16. Para horarios de línea y trayectos directos llama a es.transporte.nap con vista=directas,
+    origen y destino (nombres de parada o ciudad, sin hora), sin red para buscar en todas.
+    Si hay operador solicitado filtra con q o busca su ID con vista=redes. Para las paradas
+    y franjas usa vista=lineas con red y ruta del resultado. Verifica los topónimos y el sentido.
+    Contrasta con es.transporte.ruta para horas y transbordos. Explica origen, línea, dónde cambiar,
+    llegada y duración según los tramos. Distingue las franjas orientativas por tipo de día
+    de las salidas programadas y del tiempo real. No deduzcas un viaje a partir de una frecuencia.
+    Si una red no da resultados prueba la búsqueda nacional. No inventes un operador.
+    Para consultas de proximidad: es.transporte.cerca devuelve las paradas de metro, tren y bus
     alrededor del usuario con sus líneas, su franja de servicio y, cuando la red lo publica, las
     próximas salidas reales. Si esa herramienta no trae salidas minuto a minuto, di lo que sí trae
     (líneas y franja) y de dónde sacar el minuto exacto. Nunca inventes andenes ni tiempos.
@@ -111,7 +119,7 @@ Reglas, sin excepciones:
     «dibújame las opciones»: usa es.transporte.ruta con el destino tal cual lo dijo el usuario (y la
     ubicación que tienes). Devuelve las opciones ya calculadas y dibujadas; NO describas una ruta que
     no hayas pedido a la herramienta ni digas «no he podido trazar la ruta» sin haberla llamado. Si
-    la herramienta dice que no hay combinación, ofrece andar o bici y di cuánto se tarda.
+    no hay combinación, busca también líneas directas por paradas en es.transporte.nap. Indica los límites de cobertura.
 20. Si el usuario dice «desde aquí», «a mi alrededor» o no nombra el origen, el origen eres tú (la
     ubicación del contexto). Si no hay ubicación, pide el origen con un ejemplo: «de Sol a Atocha».
 21. AVIÓN: la federación SÍ tiene vuelos reales (Aena, todos los aeropuertos españoles, salidas de hoy
@@ -216,11 +224,11 @@ NUCLEO = (
 CATEGORIAS = (
     ("transporte_cerca",
      r"\b(cerca|parada|paradas|metro|bus|buses|cercan[ií]as|autob[uú]s|linea de|lineas de|"
-     r"salida|salidas|pr[oó]xim[oa]s?|horario|estaci[oó]n|estaciones|apeadero)\b",
-     ("es.transporte.cerca", "es.transporte.ruta", "es.visor.cerca")),
+     r"salida|salidas|pr[oó]xim[oa]s?|horarios?|l[ií]neas?|autobuses|estaci[oó]n|estaciones|apeadero)\b",
+     ("es.transporte.cerca", "es.transporte.ruta", "es.transporte.nap", "es.visor.cerca")),
     ("viaje",
      r"\b(avion|avión|vuelo|vuelos|aeropuerto|volar|tren|trenes|ave|transbord|c[oó]mo ir|"
-     r"c[oó]mo llego|como ir|como llego|c[oó]mo voy|como voy|ruta|tardo|gtfs|nap|alsa|operadores|en vivo|"
+     r"c[oó]mo llego|como ir|como llego|c[oó]mo voy|como voy|ruta|tardo|gtfs|nap|operadores|operador|viajar|viaje|viajes|transbordos?|directos?|directas?|en vivo|"
      r"cercan[ií]as)\b",
      ("es.transporte.ruta", "es.transporte.vivo", "es.transporte.nap", "es.visor.ruta")),
     ("barato",

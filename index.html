@@ -3177,8 +3177,8 @@ Object.entries(grupos).sort(([a],[b]) => a.localeCompare(b, "es")).forEach(([nom
   if (nombre === "Transporte") {
     const rutas = document.createElement("button");
     rutas.className = "chip";
-    rutas.textContent = "Buscar líneas y paradas · ALSA y otras redes";
-    rutas.onclick = () => window.OpenInfraES.transporte.buscar(/\balsa\b/i.test(qc?.value || "") ? "ALSA" : "");
+    rutas.textContent = "NAP · Redes y horarios";
+    rutas.onclick = () => window.OpenInfraES.transporte.buscar("");
     d.querySelector(".grupo-t").after(rutas);
   }
   if (nombre === "Madrid") {
@@ -3313,7 +3313,7 @@ $("#comparar").onclick = () => {
 barraAB.onclick = e => { if (e.target.dataset.modo) modoAB(e.target.dataset.modo); };
 document.addEventListener("keydown", e => { if (e.key === "Escape" && respaldo) modoAB("salir"); });
 
-const aliasCapa = {"tm-bus":"alsa autobuses líneas interurbanas",l400:"electricidad electrica alta tension transporte red eléctrica", l220:"electricidad electrica alta tension transporte red eléctrica",carburantes:"gasolina gasolineras diesel gasoleo", "dgt-electrolineras":"recarga coche electrico cargadores", "eolicos":"molinos viento", solares:"fotovoltaica paneles", embalses:"pantanos", "rios-mtn":"cauces hidrografia"};
+const aliasCapa = {"tm-bus":"nap autobuses líneas interurbanas",l400:"electricidad electrica alta tension transporte red eléctrica", l220:"electricidad electrica alta tension transporte red eléctrica",carburantes:"gasolina gasolineras diesel gasoleo", "dgt-electrolineras":"recarga coche electrico cargadores", "eolicos":"molinos viento", solares:"fotovoltaica paneles", embalses:"pantanos", "rios-mtn":"cauces hidrografia"};
 function indexarCapas() {
   for (const c of CAPAS) {
     const meta = window.CATALOGO?.capas[c.id];
@@ -7567,8 +7567,8 @@ setTimeout(estado, 200);
 </script>
 <script src="transporte/vendor/pmtiles.js?v=2026-11-29a"></script>
 <script src="vendor/protomaps-leaflet.js?v=2026-11-29a"></script>
-<script src="ia.js?v=2026-12-12b"></script>
-<script src="transporte-mapa.js?v=2026-12-18rutas"></script>
+<script src="ia.js?v=2026-12-18viajes"></script>
+<script src="transporte-mapa.js?v=2026-12-18viajes"></script>
 <script>
 /* Fusión: familias de capas que describen la misma entidad. Se carga aparte para no bloquear el mapa. */
 window.FUSION = null;

@@ -42,3 +42,7 @@ Revisar docs/nap.md. Pruebas locales de API, MCP, Chromium móvil y GTFS-RT sint
 ## Líneas NAP y paradas · feat/nap-rutas sobre 6402dc8
 
 El índice 932 contiene 1.763 rutas ALSA. El pipeline de gtfs-espana registra shape_pts=0. El visor muestra la secuencia disponible y solo geolocaliza fichas con coordenadas. El directorio evita superponer paradas de ruta, todas y solo bus. Probar ?nap=ALSA y buscar 716 Valencia Onteniente. Para API y MCP usar vista=lineas, red=932, q=716 y después ruta con el identificador devuelto. Pendiente obtener trazados oficiales y credenciales NAP para ampliar la base parcial.
+
+## NAP y chat de viajes · feat/nap-viajes sobre 62734cf
+
+Acceso general desde Transporte y ?nap=. Sin accesos comerciales destacados. Pruebas a 375 y 1280 px con Metro de Madrid y consulta Sol → Atocha a mediodía. Se corrige el homónimo Sol en Granollers mediante las dos paradas en la misma secuencia. API y es.transporte.nap aceptan vista=directas con origen, destino y opcionalmente red, q, offset y limit (hasta 10 por página). Hay 163 redes cruzables por nombre y ocho índices de minutos por ruta en tp/indices.tar.gz. Las franjas por línea no acreditan sentido ni servicio en una fecha. Sin enlace empresa-red en la copia parcial. Comprobar la activación del catálogo autenticado en NaN.

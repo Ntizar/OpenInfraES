@@ -228,6 +228,16 @@
   #tp-nap button,#tp-nap select,#tp-caja #tp-nap input{box-sizing:border-box;max-width:100%;width:auto;height:auto;min-height:40px;padding:7px;margin:3px 4px 3px 0;background:#19263c;border:1px solid #475569;color:#edf2fa;border-radius:6px;font-size:14px}
   #tp-caja #tp-nap input{width:100%;font-size:16px}
   #tp-nap button{cursor:pointer}
+  #tp-caja.nap{width:min(540px,100%);box-sizing:border-box}
+  #tp-caja.nap > :not(#tp-cabeza):not(#tp-nap){display:none}
+  #tp-caja.nap #tp-nap > summary{display:none}
+  #tp-nap form{border-bottom:1px solid #475569;padding:8px 0 14px;margin-bottom:12px}
+  #tp-nap form button{background:#fbbf24;color:#111827;font-weight:600}
+  #tp-nap form output{display:block}
+  #tp-nap section details{padding:3px 0}
+  #tp-nap ol{padding-left:30px}
+  #tp-nap ol details summary{padding:5px 0}
+  #tp-caja.nap #tp-cabeza{position:sticky;top:-16px;background:var(--panel-solido,#0f1729);z-index:2;padding:8px 0}
 
   #tp-velo{position:fixed;inset:0;z-index:1400;display:none;align-items:center;justify-content:center;
     background:rgba(4,8,15,.62);padding:16px}
@@ -294,11 +304,19 @@
             <span>${g.nombre}<small>${g.detalle}</small></span></label>`).join("")}
         <div class="tp-est" id="tp-estado">sin capas de transporte</div>
         <details id="tp-nap"><summary>Directorio NAP y horarios</summary>
-          <aside></aside><p></p>
+          <form>
+            <b>Planificar un viaje</b>
+            <input name="origen" aria-label="Origen" placeholder="Origen · parada o municipio" maxlength="100" required>
+            <input name="destino" aria-label="Destino" placeholder="Destino · parada o municipio" maxlength="100" required>
+            <input name="hora" type="time" aria-label="Hora de salida" style="width:125px">
+            <button type="submit">Consultar al chat</button>
+            <small>Sin hora se busca una salida desde ahora.</small><output></output>
+          </form>
+          <b>Redes, líneas y horarios</b><p></p>
           <input type="search" aria-label="Buscar en el NAP" placeholder="Empresa, red o territorio" maxlength="160">
           <select aria-label="Vista"><option value="redes">Redes</option><option value="empresas">Empresas</option></select>
           <select aria-label="Formato"><option value="">Todo formato</option></select>
-          <section aria-live="polite"></section>
+          <section aria-live="polite"></section><aside></aside>
         </details>
         <div class="pie">Paradas y líneas: GTFS del NAP. Vuelos: arcos AECFA entre aeropuertos.</div>
       </div>`;
@@ -470,15 +488,17 @@
   }
   function buscar(q) {
     panel(true);
+    $("#tp-caja").classList.add("nap");
+    $("#tp-cabeza h4").textContent="Punto de Acceso Nacional";
     const root=$("#tp-nap");
-    root.querySelector("input").value=q;
+    root.querySelector("input[type=search]").value=q;
     root.querySelectorAll("select").forEach(s=>s.selectedIndex=0);
     if (root.open) root.ontoggle();
     else root.open=true;
-    root.scrollIntoView({block:"start"});
+    $("#tp-caja").scrollTop=0;
   }
   function directorio(root) {
-    const campo = root.querySelector("input");
+    const campo = root.querySelector("input[type=search]");
     const [vista, formato] = root.querySelectorAll("select");
     const lista = root.querySelector("section");
     const resumen = root.querySelector("p");
@@ -499,10 +519,77 @@
       if (!r.ok) throw Error();
       return r.json();
     }
-    async function lineas(zona,id) {
+    function mostrarHoras(el,datos) {
+      el.replaceChildren();
+      if (!datos.length) nodo(el,"small","Sin horarios para esta línea en el índice de la parada.");
+      for (const f of datos) {
+        nodo(el,"small",f.dia+" · "+(f.pasos ? f.pasos.join(" · ") :
+          f.primera+"–"+f.ultima+(f.frecuencia_min ? " · ≈"+f.frecuencia_min+" min" : "")));
+      }
+    }
+    function preguntar(texto) {
+      if (location.hostname.endsWith(".github.io")) {
+        window.open("https://openinfraes-ntizar-ntizar.apps.nan.builders/?ia="+encodeURIComponent(texto),"_blank","noopener");
+        return;
+      }
+      panel(false);
+      window.dispatchEvent(new CustomEvent("nap-viaje",{detail:texto}));
+    }
+    const form=root.querySelector("form");
+    form.onsubmit=e=>{
+      e.preventDefault();
+      const f=new FormData(form);
+      const a=f.get("origen").trim(), b=f.get("destino").trim();
+      if (!a || !b || a===b) {
+        form.querySelector("output").textContent="Indica dos paradas distintas.";
+        return;
+      }
+      form.querySelector("output").textContent="";
+      preguntar("¿Cómo voy en transporte público de "+a+" a "+b+
+        (f.get("hora") ? " a las "+f.get("hora") : " ahora")+
+        "? Compara líneas directas del NAP y alternativas con transbordos.");
+    };
+    function horariosDeRuta(ficha,id,rid,codigo,ids,nombre) {
+      let carga;
+      nodo(ficha,"small","Abre una parada para consultar sus horarios. Las franjas son orientativas y pueden agrupar sentidos.");
+      const orden=nodo(ficha,"ol","");
+      for (const k of ids) {
+        const d=nodo(nodo(orden,"li",""),"details","");
+        nodo(d,"summary",nombre(k));
+        const el=nodo(d,"div","");
+        d.ontoggle=async()=>{
+          if (!d.open) return;
+          el.textContent="Consultando…";
+          try {
+            carga ||= json("api/nap?"+new URLSearchParams({vista:"lineas",red:id,ruta:rid}))
+              .then(r=>{
+                const sec=r.resultados[0].secuencia;
+                if (!sec.length || !sec[0].horarios) throw Error();
+                return new Map(sec.map(s=>[s.id,s.horarios]));
+              }).catch(async()=>{
+                const h=await json("datos/gtfs/horarios/"+id+".json");
+                const m=new Map();
+                for (const sid of ids) {
+                  const franjas=[];
+                  for (const [c,,dias] of h[sid]||[]) if (codigo && c===codigo) {
+                    dias.forEach((f,i)=>{if(f) franjas.push({dia:["Laborable","Sábado","Domingo"][i],
+                      primera:f[1],ultima:f[2],frecuencia_min:f[3]});});
+                  }
+                  m.set(sid,franjas);
+                }
+                return m;
+              });
+            mostrarHoras(el,(await carga).get(k)||[]);
+          } catch { carga=null; el.textContent="No se pudo consultar la parada. Vuelve a abrirla para reintentar."; }
+        };
+      }
+    }
+    async function lineas(zona,id,conParadas) {
       zona.textContent="Cargando líneas…";
       try {
-        const [l,p]=await Promise.all(["lineas","paradas"].map(k=>json("datos/gtfs/"+k+"/"+id+".json")));
+        const [l,p]=await Promise.all([json("datos/gtfs/lineas/"+id+".json"),
+          conParadas ? json("datos/gtfs/paradas/"+id+".json") : {}]);
+        if (!Object.keys(l).length) {zona.textContent="Red sin secuencias de paradas en el índice.";return;}
         const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
         const nombre=k=>p[k]?.[0] || "Sin ficha · "+k;
         const rutas=Object.entries(l).map(([rid,[codigo,,ids]])=>({
@@ -554,8 +641,10 @@
               panel(false);
               if (typeof plegarHud==="function") plegarHud(false);
             });
-            const orden=nodo(ficha,"ol","");
-            ids.forEach(k=>nodo(orden,"li",nombre(k)));
+            if (p[ids[0]] && p[ids.at(-1)]) boton(ficha,"Consultar viaje en el chat",()=>
+              preguntar("¿Cómo voy de "+nombre(ids[0])+" a "+nombre(ids.at(-1))+" en la línea "+(codigo||rid)+
+                "? Consulta en el NAP la red "+id+", ruta "+rid+" y sus horarios."));
+            horariosDeRuta(ficha,id,rid,codigo,ids,nombre);
           }
           if (inicio) boton(lista,"Anteriores",()=>pintar(inicio-8));
           if (inicio+8<sel.length) boton(lista,"Más rutas",()=>pintar(inicio+8));
@@ -647,23 +736,21 @@
           }
           const a = nodo(ficha,"a","Ficha oficial ↗");
           a.href=r.ficha; a.target="_blank"; a.rel="noopener noreferrer";
-          if (["lineas","paradas"].every(k=>r.indices.includes(k))) {
+          if (r.indices.includes("lineas")) {
             const zona=nodo(ficha,"div","");
-            if (r.id===932) nodo(ficha,"small","ALSA · paradas ordenadas, sin trazado de carretera en este índice.");
-            if (d.total===1) {ficha.open=true;lineas(zona,r.id);}
-            else boton(zona,"Buscar líneas",()=>lineas(zona,r.id));
+            if (d.total===1) {ficha.open=true;lineas(zona,r.id,r.indices.includes("paradas"));}
+            else boton(zona,"Buscar líneas",()=>lineas(zona,r.id,r.indices.includes("paradas")));
           }
           if (["paradas","horarios"].every(k=>r.indices.includes(k))) {
             const zona = nodo(ficha,"div","");
             boton(zona,"Paradas y franjas GTFS",()=>paradas(zona,r.id));
           } else nodo(ficha,"small","Sin índice local completo");
         }
+        if (!d.total) nodo(lista,"small","Prueba con otra red, localidad o nombre de operador.");
         if (offset) boton(lista,"Anterior",()=>cargar(offset-8));
         if (d.siguiente!=null) boton(lista,"Siguiente",()=>cargar(d.siguiente));
       } catch { if (v===version) lista.textContent="Directorio no disponible en este servidor."; }
     }
-    const alsa=boton(root,"Ver líneas ALSA",()=>buscar("ALSA"));
-    lista.before(alsa);
     campo.oninput=()=>{clearTimeout(timer); timer=setTimeout(()=>cargar(),220);};
     vista.onchange=formato.onchange=()=>cargar();
     root.ontoggle=()=>{
@@ -688,6 +775,10 @@
     if (!v) return "sin panel";
     v.classList.toggle("on", !!on);
     if (on) pintaEstado();
+    else {
+      $("#tp-caja").classList.remove("nap");
+      $("#tp-cabeza h4").textContent="Transporte público";
+    }
     return "ok";
   }
 

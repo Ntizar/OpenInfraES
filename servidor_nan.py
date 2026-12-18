@@ -290,6 +290,48 @@ def pensar(pregunta: str, historial: list, lat: float | None = None,
         return dict(r)
 
 
+def consulta_panel_nap(pregunta):
+    """Los formularios también funcionan cuando el proveedor del modelo no responde."""
+    viaje = re.fullmatch(r"¿Cómo voy en transporte público de (.{2,100}?) a (.{2,100}?)(?: a las (\d\d:\d\d)| ahora)\? Compara líneas directas del NAP y alternativas con transbordos\.", pregunta)
+    linea = re.search(r" Consulta en el NAP la red (\d+), ruta (.{1,80}) y sus horarios\.$", pregunta)
+    if not viaje and not linea:
+        return None
+    m = mcp_mod()
+    if not m:
+        return None
+    if viaje:
+        origen, destino, hora = viaje.groups()
+        args = dict(origen=origen, destino=destino, hora=hora)
+        r = atender_viaje("es.transporte.ruta", args, m.t_transporte_ruta, espera=35)
+        datos = r.get("structuredData") or {}
+        texto = r["content"][0]["text"].split("\n\nFuentes:")[0]
+        if not datos.get("opciones") and not datos.get("directas_nap"):
+            _, nota = m.resumen_directas(args)
+            texto += nota
+        return dict(texto=texto, verbo="responder", acciones=datos.get("acciones", []), via="nap")
+    red, rid = linea.groups()
+    d = m.t_nap(dict(vista="lineas", red=red, ruta=rid)).get("structuredData") or {}
+    if not d.get("resultados"):
+        return dict(texto="No encuentro esa ruta en el índice local.", via="nap", acciones=[])
+    f = d["resultados"][0]
+    sec = f["secuencia"]
+    texto = f"{f['linea'] or rid} · {f['primera']} → {f['ultima']}. {len(sec)} paradas indexadas."
+    for h in sec[0]["horarios"][:6]:
+        if "pasos" in h:
+            detalle = ", ".join(h["pasos"][:12]) + ("…" if len(h["pasos"]) > 12 else "")
+        else:
+            detalle = f"{h['primera']}–{h['ultima']}"
+            if h.get("frecuencia_min"):
+                detalle += f" · cada {h['frecuencia_min']} min aprox."
+        texto += f"\n{h['dia'].capitalize()} · {detalle}"
+    if not sec[0]["horarios"]:
+        texto += " Sin horas para esta línea en la parada inicial."
+    else:
+        texto += "\nPerfil de la parada inicial. Las franjas pueden agrupar sentidos. Confirma la fecha con el operador."
+    return dict(texto=texto, verbo="responder", via="nap", acciones=[],
+                fuentes=[dict(organismo="NAP", capa="Red "+red, enlace_productor=d["fuente"])])
+
+
 def normaliza_historial(crudo) -> list:
     """El hilo que manda el navegador: solo user/assistant, texto corto y como mucho 6 turnos."""
     if not isinstance(crudo, list):
@@ -651,6 +693,10 @@ class Handler(BaseHTTPRequestHandler):
         if not pregunta:
             return self._json({"error": "falta la pregunta"}, 400)
 
+        viaje_nap = consulta_panel_nap(pregunta)
+        if viaje_nap is not None:
+            return self._json(viaje_nap)
+
         lat = cuerpo.get("lat")
         lon = cuerpo.get("lon")
         lat = float(lat) if lat is not None else None
@@ -739,8 +785,8 @@ class Handler(BaseHTTPRequestHandler):
             from scripts.directorio_nap import consultar
             from urllib.parse import parse_qs, urlsplit
             try:
-                q = parse_qs(urlsplit(self.path).query, max_num_fields=7)
-                if set(q) - {"vista", "q", "formato", "limit", "offset", "red", "ruta"} or any(len(v) != 1 for v in q.values()):
+                q = parse_qs(urlsplit(self.path).query, max_num_fields=9)
+                if set(q) - {"vista", "q", "formato", "limit", "offset", "red", "ruta", "origen", "destino"} or any(len(v) != 1 for v in q.values()):
                     raise ValueError
                 return self._json(consultar({k: v[0] for k, v in q.items()}))
             except FileNotFoundError:
