@@ -4544,7 +4544,34 @@ def t_espana_consultar(args: dict) -> dict:
 
 
 _ESCALA_MADRID = {"type": "string", "enum": ["municipio", "distrito", "barrio"]}
+def t_lagos(args):
+    tool = "es.agua.lagos"
+    familia = args.get("familia")
+    inicio, limite = args.get("inicio", 0), args.get("limite", 10)
+    estacion = args.get("estacion")
+    if (familia not in ("fosforo-total", "grado-trofico") or type(inicio) != int
+            or inicio < 0 or type(limite) != int or not 1 <= limite <= 50
+            or (estacion is not None and not isinstance(estacion, str))):
+        return error(tool, "Revisa familia, estación, inicio o límite (1 a 50)")
+    d = json.loads((RAIZ / "indicadores" / f"series-{familia}.json").read_text(encoding="utf-8"))
+    filas = [r for r in d.pop("series") if estacion is None or r[0] == estacion]
+    d.update(total=len(filas), inicio=inicio, series=filas[inicio:inicio+limite],
+             siguiente=inicio+limite if inicio+limite < len(filas) else None)
+    return responder(tool, f"{len(filas)} series MITECO. Años {d['anios']}. Nulo indica ausencia.",
+                     d, [f"miteco-agua-iasup-{familia}-{a}" for a in d["anios"]])
+
+
 HERRAMIENTAS = [
+    {
+        "name": "es.agua.lagos", "fn": t_lagos,
+        "ejemplo": {"familia": "fosforo-total", "limite": 2},
+        "description": "Series MITECO en lagos por estación, parámetro y unidad. 2020–2022 y 2024. Sin interpolación. Inicio desde cero.",
+        "inputSchema": {"type": "object", "required": ["familia"], "additionalProperties": False,
+                        "properties": {"familia": {"type": "string", "enum": ["fosforo-total", "grado-trofico"]},
+                                       "estacion": {"type": "string"},
+                                       "inicio": {"type": "integer", "minimum": 0},
+                                       "limite": {"type": "integer", "minimum": 1, "maximum": 50}}},
+    },
     {
         "name": "es.gis.ficha",
         "fn": t_gis_ficha,

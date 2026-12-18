@@ -4910,7 +4910,7 @@ function abrirPanelDato(p, c, latlng) {
     claves.push(k);
   }
   for (const k of Object.keys(p)) {
-    if (claves.length >= 26) break;
+
     if (CAMPOS_OCULTOS.has(k) || claves.includes(k)) continue;
     if (k.indexOf("color") === 0 || k.indexOf("tramo_") === 0) continue;
     if (k.endsWith("__f") || k.endsWith("__v")) continue;
@@ -4985,6 +4985,13 @@ function abrirPanelDato(p, c, latlng) {
     pie += `<a href="https://www.google.com/maps?q=${la},${lo}" target="_blank" rel="noopener">Ver en mapa ↗</a>`;
   }
 
+  const familiaLago = /^miteco-agua-iasup-(fosforo-total|grado-trofico)-(202[0124])$/.exec(c.id);
+  const linksRegistro = Object.entries(p).filter(([k,v]) =>
+    /url|web|enlace|link|fuente|source|ficha|document/i.test(k) &&
+    typeof v === "string" && /^https?:\/\//i.test(v.trim()) && urlSegura(v));
+  for (const [k,v] of linksRegistro)
+    pie += `<a href="${esc(urlSegura(v))}" target="_blank" rel="noopener noreferrer">${esc(k)} ↗</a>`;
+  if (!urlSegura(f?.url)) pie += '<span>Sin URL de fuente documentada</span>';
   const btnJson = `<a href="#" id="pd-json">Descargar este dato (JSON) ↓</a>`;
   const btnCsv = `<a href="#" id="pd-csv">Descargar la capa (CSV) ↓</a>`;
 
@@ -5033,6 +5040,8 @@ function abrirPanelDato(p, c, latlng) {
     (codMun ? '<div data-local></div>' : "") +
     foto +
     (hl ? `<div class="pd-hl">${hl}</div>` : "") +
+    (familiaLago ? '<details data-serie><summary>Serie histórica · MITECO</summary><div style="white-space:pre-line"></div></details>' : "") +
+    '<details data-original><summary>Todos los atributos disponibles</summary></details>' +
     (filas ? `<div class="pd-grid">${filas}</div>` : "") +
     (codMun ? '<div data-gis></div>' : "") +
     blkIne +
@@ -5060,12 +5069,48 @@ function abrirPanelDato(p, c, latlng) {
     };
   });
 
+  const original = cuerpo.querySelector("[data-original]");
+  original.ontoggle = () => {
+    if (original.open && !original.querySelector("pre")) {
+      const pre = document.createElement("pre");
+      pre.style.cssText = "white-space:pre-wrap;overflow-wrap:anywhere";
+      pre.textContent = JSON.stringify(p, null, 2);
+      original.append(pre);
+    }
+  };
+  const serie = cuerpo.querySelector("[data-serie]");
+  let historico = null;
+  if (serie) serie.ontoggle = async () => {
+    if (!serie.open || serie.dataset.cargando || historico) return;
+    serie.dataset.cargando = "1";
+    const salida = serie.querySelector("div");
+    salida.textContent = "Consultando…";
+    try {
+      const resp = await fetch("indicadores/series-" + familiaLago[1] + ".json");
+      if (!resp.ok) throw Error(resp.status);
+      const d = await resp.json();
+      const fila = d.series.find(r => r[0] === String(p.cod_estacion) &&
+        r[1] === String(p.cod_parame) && r[2] === String(p.unidades));
+      if (!fila) {
+        salida.textContent = "Sin serie comparable. " + d.metodo;
+        return;
+      }
+      const valores = Object.fromEntries(d.anios.map((a,i) => [a, fila[3][i]]));
+      historico = {valores, unidad:fila[2], fuentes:d.fuentes, metodo:d.metodo};
+      salida.textContent = Object.entries(valores).map(([a,v]) =>
+        a + " · " + (v == null ? "sin dato" : v + " " + fila[2])).join("\n") + "\n" + d.metodo;
+    } catch {
+      salida.textContent = "Histórico no disponible. Cierra y abre para reintentar.";
+    } finally { delete serie.dataset.cargando; }
+  };
   const bj = document.getElementById("pd-json");
   if (bj) bj.onclick = ev => {
     ev.preventDefault();
     descargar(`${(c.id || "dato")}.json`,
       JSON.stringify({ capa: c.id, grupo: c.grupo, etiqueta: c.label,
-        coordenadas: latlng ? [latlng.lng, latlng.lat] : null, propiedades: p }, null, 2),
+        coordenadas: lat != null && lon != null ? [lon,lat] : null, propiedades: p,
+        fuente: f || null, catalogo: cat || null, enlaces: Object.fromEntries(linksRegistro),
+        historico }, null, 2),
       "application/json");
   };
   const bc = document.getElementById("pd-csv");
