@@ -14,6 +14,12 @@
   ¿cuántos habitantes tiene Soria?» es una pregunta, no un saludo.
 - `scripts/test_chat_router.py`: cobertura (toda herramienta del MCP está en el núcleo o en una
   categoría), casos por dominio, subconjunto del catálogo y regresión de peso. 71 unittest VERDE.
+- Batería de 100 contra producción tras el despliegue: **96/100**, mediana 6,04 s (antes 6,75),
+  p95 14,3 s (antes 16,9), prompt de mediana 17.837 tok (antes 36.442, −51 %), 2,20 M tok en
+  total (antes 4,10 M, −46 %). Fallos nuevos: 26 (Barcelona, variabilidad del modelo), 38
+  (cercanías de Alcalá, bucle de capa.consulta), 42 (red eléctrica, ambigua: contestó la capa en
+  vivo). Resueltos: 19, 20 y 95. La pasada destapó dos huecos de vocabulario (`eléctrica`,
+  `estación`), y que `\b` no cortaba dentro de «actualizó»: corregidos y con caso en el test.
 
 ## 18 de diciembre de 2026 · consolidación parcial
 
