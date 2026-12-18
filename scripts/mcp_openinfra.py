@@ -1103,6 +1103,20 @@ def t_clima_avisos(args: dict) -> dict:
     return responder("es.clima.avisos", texto, datos, [], [], t0, vivos=[fuente])
 
 
+def t_nap(args):
+    try:
+        from scripts.directorio_nap import consultar
+    except ModuleNotFoundError:
+        from directorio_nap import consultar
+    t0 = time.time()
+    try:
+        d = consultar(args)
+    except (ValueError, TypeError, OSError):
+        return error("es.transporte.nap", "Consulta incorrecta o directorio no disponible")
+    texto = f"{d['total']} resultados. " + (d["aviso"] if d["consulta"] else "Copia GTFS parcial sin vínculo empresa-red.")
+    return responder("es.transporte.nap", texto, d, ["gtfs"], [], t0)
+
+
 def t_transporte_vivo(args: dict) -> dict:
     t0 = time.time()
     d = cargar_json("gtfsrt_vehiculos.geojson")
@@ -1126,11 +1140,11 @@ def t_transporte_vivo(args: dict) -> dict:
         "porLinea": dict(sorted(por_linea.items(), key=lambda kv: -kv[1])[:15]),
         "ultimaPosicion": ultima,
         "muestra": sel[: int(args.get("limit") or 8)],
-        "nota": "GTFS-RT de Renfe (NAP). La licencia está pendiente de evaluar en el catálogo: "
+        "nota": "GTFS-RT directo de Renfe. La licencia está pendiente de evaluar en el catálogo: "
                 "no se sirve como dato público hasta cerrarlo.",
     }
     texto = (
-        f"{len(sel)} vehículos en vivo (última posición {ultima})"
+        f"{len(sel)} vehículos registrados (última posición {ultima})"
         + (f" — líneas: {', '.join(f'{k}×{v}' for k, v in list(datos['porLinea'].items())[:6])}." if sel else ".")
     )
     if not d["features"]:
@@ -5111,6 +5125,17 @@ HERRAMIENTAS = [
             },
         },
         "ejemplo": {"nivel": "naranja"},
+    },
+    {
+        "name": "es.transporte.nap",
+        "fn": t_nap,
+        "description": "Directorio NAP por empresa, territorio, modo o red. Ficheros GTFS, GTFS RT y SIRI declarados, fechas e índices disponibles. Pagina con siguiente.",
+        "inputSchema": {"type": "object", "properties": {
+            "vista": {"type": "string", "enum": ["redes", "empresas"]},
+            "q": {"type": "string"}, "formato": {"type": "string"},
+            "limit": {"type": "integer", "minimum": 1, "maximum": 50},
+            "offset": {"type": "integer", "minimum": 0}}},
+        "ejemplo": {"q": "Renfe"},
     },
     {
         "name": "es.transporte.vivo",

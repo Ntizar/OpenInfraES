@@ -34,3 +34,7 @@ El run 50264595299 se detuvo antes de publicar. scripts/agregados.py reemplazaba
 En estado.html?capa=aforos se puede consultar el detalle. El servidor y es.datos.fuente comparten scripts/estado_fuente.py. La vigencia usa el TTL del catálogo activo. La huella comprueba el archivo base para la revisión atendida, no la disponibilidad externa ni la exactitud del contenido. En Pages se muestra una copia sin verificación en directo. Probar scripts/probar_fichas.py tanto con servidor_nan.Handler como con HTTP estático.
 
 scripts/consumos_locales.py actualiza por separado agua y luz y conserva la serie anterior si una fuente falla o pierde cobertura. estado_fuentes registra el intento y la última descarga conocida. La fuente de electricidad sigue pendiente de sustitución oficial. No combinar indicadores autonómicos CNAE con los municipales.
+
+## Directorio NAP · rama feat/nap-directorio sobre fd614ea
+
+Revisar docs/nap.md. Pruebas locales de API, MCP, Chromium móvil y GTFS-RT sintético con dos fuentes. Base de 169 redes y 128 nombres, con 163 redes que tienen los tres índices. Pendiente comprobar NAP_API_KEY en el despliegue, contrastar el catálogo y la cobertura real de RT con los operadores. Los índices horarios dependen aún del pipeline externo. No publicar secretos.

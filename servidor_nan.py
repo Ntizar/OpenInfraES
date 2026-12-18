@@ -735,6 +735,18 @@ class Handler(BaseHTTPRequestHandler):
 
     # --- API ---
     def api(self, ruta):
+        if ruta == "/api/nap":
+            from scripts.directorio_nap import consultar
+            from urllib.parse import parse_qs, urlsplit
+            try:
+                q = parse_qs(urlsplit(self.path).query, max_num_fields=5)
+                if set(q) - {"vista", "q", "formato", "limit", "offset"} or any(len(v) != 1 for v in q.values()):
+                    raise ValueError
+                return self._json(consultar({k: v[0] for k, v in q.items()}))
+            except ValueError:
+                return self._json({"error": "Revisa vista, q, formato, limit (1–50) y offset"}, 400)
+            except OSError:
+                return self._json({"error": "Directorio no disponible"}, 503)
         if ruta == "/api/fuentes":
             from urllib.parse import parse_qs, urlsplit
             q = parse_qs(urlsplit(self.path).query, keep_blank_values=True)
@@ -895,6 +907,9 @@ def main():
     os.makedirs(DATOS, exist_ok=True)
     prepara_indices()
     canal_datos.iniciar(DATOS)
+    if os.getenv("NAP_API_KEY"):
+        from scripts.directorio_nap import refrescar
+        threading.Thread(target=refrescar, daemon=True).start()
     import threading
     threading.Thread(target=precalienta_transporte, daemon=True).start()
     srv = ThreadingHTTPServer(("0.0.0.0", PUERTO), Handler)

@@ -47,6 +47,18 @@ FEEDS = {
 }
 
 
+def configurar():
+    """Fuentes autorizadas por el administrador, nunca desde parámetros HTTP."""
+    from urllib.parse import urlsplit
+    for clave, feed in json.loads(os.getenv("GTFS_RT_FEEDS", "{}")).items():
+        if not feed.get("operador") or not feed.get("url"):
+            raise ValueError("Falta operador o URL de posiciones")
+        for campo in ("url", "url_retrasos", "url_avisos"):
+            if feed.get(campo) and urlsplit(feed[campo]).scheme != "https":
+                raise ValueError("GTFS RT requiere HTTPS")
+        FEEDS[clave] = dict(feed, estado="abierto", privado=True)
+
+
 def trae(url, intentos=3):
     """Descarga el protobuf. Renfe sirve 200 con 0 bytes si se le llama en ráfaga."""
     import time
@@ -167,13 +179,16 @@ def avisos(clave):
 
 def main():
     ap = argparse.ArgumentParser(description="GTFS-Realtime · vehículos en vivo")
-    ap.add_argument("--feed", default="renfe")
+    ap.add_argument("--feed")
     ap.add_argument("--detalle", action="store_true")
     ap.add_argument("--todos", action="store_true")
     a = ap.parse_args()
+    configurar()
 
     claves = [k for k, v in FEEDS.items() if v.get("url") and v["estado"] == "abierto"] \
-        if a.todos else [a.feed]
+        if a.todos or not a.feed else [a.feed]
+    if any(k not in FEEDS or FEEDS[k]["estado"] != "abierto" for k in claves):
+        ap.error("Feed sin configurar")
     if a.todos:
         print("  feeds abiertos: %s" % ", ".join(claves))
 
@@ -183,13 +198,15 @@ def main():
     for k in claves:
         try:
             feats, ts = vehiculos(k)
+            if not feats:
+                raise ValueError("Sin posiciones válidas")
             todos.extend(feats)
             lineas = sorted({f["properties"]["linea"] for f in feats if f["properties"]["linea"]})
-            recibo["feeds"][k] = {"operador": FEEDS[k]["operador"], "url": FEEDS[k]["url"],
+            recibo["feeds"][k] = {"operador": FEEDS[k]["operador"], "url": None if FEEDS[k].get("privado") else FEEDS[k]["url"],
                                   "vehiculos": len(feats), "lineas": len(lineas),
                                   "timestamp_feed": hora(ts)}
             print("  %-10s %4d vehículos · %3d líneas" % (FEEDS[k]["operador"], len(feats), len(lineas)))
-            if a.detalle:
+            if a.detalle and FEEDS[k].get("url_retrasos") and FEEDS[k].get("url_avisos"):
                 ret = retrasos(k)
                 avi = avisos(k)
                 recibo["feeds"][k]["retrasos"] = ret[:12]
@@ -198,9 +215,14 @@ def main():
                     "%s %+ds" % (r["linea"], r["retraso_medio_s"]) for r in ret[:5]))
                 print("    avisos: %d" % len(avi))
         except Exception as e:
-            recibo["feeds"][k] = {"operador": FEEDS[k]["operador"], "error": str(e)[:120]}
-            print("  %-10s ERROR %s" % (FEEDS[k]["operador"], str(e)[:80]))
+            if k in recibo["feeds"]:
+                recibo["feeds"][k]["error_detalle"] = type(e).__name__
+                continue
+            recibo["feeds"][k] = {"operador": FEEDS[k]["operador"], "error": type(e).__name__}
+            print("  %-10s ERROR %s" % (FEEDS[k]["operador"], type(e).__name__))
 
+    if any("error" in feed for feed in recibo["feeds"].values()):
+        raise SystemExit("Fallo GTFS RT: se conserva el último paquete completo")
     json.dump({"type": "FeatureCollection", "features": todos},
               open(os.path.join(DEST, "gtfsrt_vehiculos.geojson"), "w", encoding="utf-8"),
               ensure_ascii=False)
