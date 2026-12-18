@@ -1028,6 +1028,7 @@
   organismo sale, de cuándo es y qué licencia tiene. Eso es lo que la hace reutilizable en cualquier otro
   proyecto sin repetir el trabajo.</p>
 
+  <p><a href="estado.html">Estado del sistema y procedencia</a></p>
   <div class="cifras">
     <div class="cifra"><b id="n-capas">—</b><span>capas en el visor</span></div>
     <div class="cifra"><b id="n-catalogo">—</b><span>en el catálogo</span></div>
@@ -4990,7 +4991,7 @@ function abrirPanelDato(p, c, latlng) {
     /url|web|enlace|link|fuente|source|ficha|document/i.test(k) &&
     typeof v === "string" && /^https?:\/\//i.test(v.trim()) && urlSegura(v));
   for (const [k,v] of linksRegistro)
-    pie += `<a href="${esc(urlSegura(v))}" target="_blank" rel="noopener noreferrer">${esc(k)} ↗</a>`;
+    pie += `<a href="${urlSegura(v)}" target="_blank" rel="noopener noreferrer">${esc(k)} ↗</a>`;
   if (!urlSegura(f?.url)) pie += '<span>Sin URL de fuente documentada</span>';
   const btnJson = `<a href="#" id="pd-json">Descargar este dato (JSON) ↓</a>`;
   const btnCsv = `<a href="#" id="pd-csv">Descargar la capa (CSV) ↓</a>`;
@@ -5851,13 +5852,23 @@ const TOPE_PUNTOS = MOVIL ? 8 : 12;
 const TOPE_MARCAS = MOVIL ? 220 : 400;
 let REINTENTO = null;        // temporizador de reintento cuando algo no cupo por la caché de 2,5 s
 const PESO_CAPA = {};        // id -> bytes de GeoJSON que ocupa ahora (reserva incluida)
+const pendientesMetadatos = new Map();
+function metadatos(nombre) {
+  if (!pendientesMetadatos.has(nombre)) {
+    const peticion = fetch("datos/" + nombre + ".json?v=" + VER_DATOS)
+      .then(r => { if (!r.ok) throw Error(r.status); return r.json(); })
+      .catch(e => { pendientesMetadatos.delete(nombre); console.warn(nombre, e); throw e; });
+    pendientesMetadatos.set(nombre, peticion);
+  }
+  return pendientesMetadatos.get(nombre);
+}
 const ESTIMADO = {};         // id -> lo que costará, de fuentes.json (features × bytes/tipo)
 let PESO = 0;                // suma de PESO_CAPA
 
 // Media de bytes por objeto según el tipo de geometría (medida sobre datos/*.geojson).
 const BYTES_OBJETO = { punto: 260, linea: 900, poligono: 1500 };
 
-fetch("datos/fuentes.json?v=" + VER_DATOS).then(r => r.json()).then(d => {
+metadatos("fuentes").then(d => {
   const caps = d.capas || {};
   for (const c of CAPAS) {
     const f = caps[c.id] || {};
@@ -6750,9 +6761,9 @@ cajaQ.addEventListener("input", () => {
 
 /* ---------------- panel de fuentes ---------------- */
 let FUENTES = null;
-fetch("datos/fuentes.json?v=" + VER_DATOS).then(r => r.json()).then(d => { FUENTES = d; }).catch(() => {});
+metadatos("fuentes").then(d => { FUENTES = d; }).catch(() => {});
 window.CATALOGO = null;
-fetch("datos/catalogo.json?v=" + VER_DATOS).then(r => r.json())
+metadatos("catalogo")
   .then(d => { window.CATALOGO = d; indexarCapas(); aplicaAmbito(); }).catch(() => {});
 
 function pintarFuentes() {
@@ -6834,7 +6845,7 @@ function pintarProyecto() {
   const p = document.getElementById("proyecto"); if (p) p.scrollTop = 0;
   const nc = document.getElementById("n-capas"), no = document.getElementById("n-obj");
   if (nc) nc.textContent = CAPAS.length;                    // se cuenta del propio visor, no del catalogo
-  fetch("datos/fuentes.json?v=" + VER_DATOS).then(r => r.json()).then(d => {
+  metadatos("fuentes").then(d => {
     const capasCat = d.capas || {};
     const obj = capasUnicas(capasCat).reduce((a, c) => a + (c.v.features || 0), 0);
     const ncat = document.getElementById("n-catalogo");
@@ -6842,7 +6853,7 @@ function pintarProyecto() {
     if (no) no.textContent = obj > 9999 ? Math.round(obj / 1000) + "k" : obj;
   }).catch(() => {});
   // organismos y sus chips salen del catalogo: una lista escrita a mano se queda vieja al 2º commit
-  fetch("datos/catalogo.json?v=" + VER_DATOS).then(r => r.json()).then(d => {
+  metadatos("catalogo").then(d => {
     const capas = d.capas || {};
     const cuenta = {};
     Object.values(capas).forEach(c => { const o = c.organismo; if (o) cuenta[o] = (cuenta[o] || 0) + 1; });

@@ -1,0 +1,804 @@
+{
+ "generado": "2026-12-18T09:03:19+00:00",
+ "catalogo": "2026-12-17T22:08:59",
+ "sha_catalogo": "3731115b5961b8d9170327844b5554cbb92b8288d06aa00a0d12ddf8714c5d18",
+ "estado": "degradado",
+ "alcance": "Integridad y procedencia del checkout. Los recuentos del catálogo pueden solaparse.",
+ "capas": 383,
+ "capas_visor": 362,
+ "solo_catalogo": [
+  "agua-embalsada",
+  "almacenamiento-petrolifero",
+  "clima",
+  "electricidad-interconexiones",
+  "gas-almacenamiento",
+  "gas-regasificacion",
+  "hidrogeno-produccion",
+  "hidrogeno-red",
+  "inundacion-costera",
+  "inundacion-costera-t500",
+  "inundacion-t10",
+  "inundacion-t100",
+  "inundacion-t50",
+  "inundacion-t500",
+  "irewater-edar",
+  "miteco-agua-canales",
+  "miteco-agua-estado-masas-aguasub-2027-global",
+  "miteco-agua-estado-masas-aguasub-2027-qui",
+  "miteco-agua-estado-quim-masas-aguaspf-2021-a",
+  "miteco-agua-estado-quim-masas-aguasub-2021",
+  "parques-eolicos",
+  "plantas-solares",
+  "puertos-interes-general",
+  "red-electrica",
+  "residuos-radiactivos",
+  "terminales-aeropuerto",
+  "terminales-mercancias",
+  "terminales-portuarias"
+ ],
+ "solo_visor": [
+  "cantabria",
+  "masas-agua-sub",
+  "tm-aereo",
+  "tm-bus",
+  "tm-ferry",
+  "tm-paradas",
+  "tm-rail"
+ ],
+ "registros_declarados": 1129809,
+ "sin_recuento": [
+  "gasgen",
+  "gasoductos",
+  "hidro",
+  "inundacion-costera",
+  "inundacion-costera-t500",
+  "inundacion-t10",
+  "inundacion-t100",
+  "inundacion-t50",
+  "inundacion-t500",
+  "l220",
+  "l400",
+  "miteco-agua-canales",
+  "miteco-agua-estado-masas-aguasub-2027-global",
+  "miteco-agua-estado-masas-aguasub-2027-qui",
+  "miteco-agua-estado-quim-masas-aguaspf-2021-a",
+  "miteco-agua-estado-quim-masas-aguasub-2021",
+  "peajes",
+  "resto",
+  "rios"
+ ],
+ "organismos": [
+  "AEMET",
+  "ANU RE100",
+  "Adif",
+  "Ayuntamiento de Madrid",
+  "CNMC",
+  "CORES",
+  "CSN",
+  "Cabildo de Tenerife",
+  "Cabildo de Tenerife · Servicio Técnico de Carreteras y Movilidad (2025) y Generalitat de Catalunya · Servei Català de Trànsit (2022)",
+  "Comunidad de Madrid",
+  "Copernicus EMS",
+  "DGT",
+  "EMSC-CSEM",
+  "ENRESA",
+  "Enagás",
+  "GDACS — Comisión Europea (JRC)",
+  "Gobierno Vasco",
+  "Gobierno de Canarias",
+  "I-ReWater HUB",
+  "IDENA",
+  "IGME · QAFI",
+  "IGN",
+  "INE",
+  "INE / Eurostat",
+  "Interior",
+  "Justicia",
+  "MAPA",
+  "MINHAP",
+  "MITECO",
+  "MITMA",
+  "MIVAU",
+  "MPTMD",
+  "NASA FIRMS",
+  "Open-Meteo",
+  "OpenStreetMap",
+  "OurAirports",
+  "Puertos del Estado",
+  "REE",
+  "Renfe",
+  "SEPE"
+ ],
+ "campos": 1774,
+ "caducadas_en_catalogo": [
+  "carburantes"
+ ],
+ "sin_url_catalogo": [
+  "ciclismo-madrid",
+  "ine-densidad",
+  "trafico-imd"
+ ],
+ "huellas": {
+  "ficheros": 948,
+  "con_huella": 932,
+  "sin_sellar": 0,
+  "linaje": 785,
+  "licencia": 779,
+  "errores": [],
+  "avisos": [],
+  "deuda": [
+   [
+    "sin_url",
+    "datos/adif_tramos_recibo.json",
+    1
+   ],
+   [
+    "sin_licencia",
+    "datos/adif_tramos_recibo.json",
+    1
+   ],
+   [
+    "sin_licencia",
+    "datos/aeropuertos_recibo.json",
+    1
+   ],
+   [
+    "sin_fecha",
+    "datos/aeropuertos_recibo.json",
+    1
+   ],
+   [
+    "sin_url",
+    "datos/agregados.json",
+    5
+   ],
+   [
+    "sin_licencia",
+    "datos/agregados.json",
+    5
+   ],
+   [
+    "sin_licencia",
+    "datos/alertas-gdacs_recibo.json",
+    1
+   ],
+   [
+    "sin_fecha",
+    "datos/alertas-gdacs_recibo.json",
+    1
+   ],
+   [
+    "sin_url",
+    "datos/carburantes_recibo.json",
+    53
+   ],
+   [
+    "sin_licencia",
+    "datos/carburantes_recibo.json",
+    53
+   ],
+   [
+    "sin_fecha",
+    "datos/carburantes_recibo.json",
+    53
+   ],
+   [
+    "sin_url",
+    "datos/ciclismo_madrid_recibo.json",
+    1
+   ],
+   [
+    "sin_fecha",
+    "datos/demarcaciones_recibo.json",
+    1
+   ],
+   [
+    "sin_recibo",
+    "datos/desaladoras.geojson",
+    1
+   ],
+   [
+    "sin_licencia",
+    "datos/dgt_electrolineras_recibo.json",
+    53
+   ],
+   [
+    "sin_fecha",
+    "datos/dgt_electrolineras_recibo.json",
+    53
+   ],
+   [
+    "sin_fecha",
+    "datos/dgt_camaras_recibo.json",
+    1
+   ],
+   [
+    "sin_recibo",
+    "datos/edar.geojson",
+    1
+   ],
+   [
+    "sin_url",
+    "datos/estaciones-cercanias_recibo.json",
+    1
+   ],
+   [
+    "sin_licencia",
+    "datos/estaciones-cercanias_recibo.json",
+    1
+   ],
+   [
+    "sin_fecha",
+    "datos/estaciones-cercanias_recibo.json",
+    1
+   ],
+   [
+    "sin_recibo",
+    "datos/etap.geojson",
+    1
+   ],
+   [
+    "sin_recibo",
+    "datos/gasoductos.geojson",
+    1
+   ],
+   [
+    "sin_recibo",
+    "datos/gtfsrt_vehiculos.geojson",
+    1
+   ],
+   [
+    "sin_url",
+    "datos/hermes/_recibo_hermes.json",
+    7
+   ],
+   [
+    "sin_fecha",
+    "datos/hermes/_recibo_hermes.json",
+    7
+   ],
+   [
+    "sin_url",
+    "datos/irewater_hib_edar_recibo.json",
+    1
+   ],
+   [
+    "sin_licencia",
+    "datos/irewater_hib_edar_recibo.json",
+    1
+   ],
+   [
+    "sin_url",
+    "datos/irewater_hib_nuts2_recibo.json",
+    1
+   ],
+   [
+    "sin_licencia",
+    "datos/irewater_hib_nuts2_recibo.json",
+    1
+   ],
+   [
+    "sin_recibo",
+    "datos/lineas_hv.geojson",
+    1
+   ],
+   [
+    "sin_url",
+    "datos/municipios_recibo.json",
+    53
+   ],
+   [
+    "sin_url",
+    "datos/nap_lineas_cercanias-renfe_recibo.json",
+    1
+   ],
+   [
+    "sin_licencia",
+    "datos/nap_lineas_cercanias-renfe_recibo.json",
+    1
+   ],
+   [
+    "sin_url",
+    "datos/nap_lineas_metro-madrid_recibo.json",
+    1
+   ],
+   [
+    "sin_licencia",
+    "datos/nap_lineas_metro-madrid_recibo.json",
+    1
+   ],
+   [
+    "sin_recibo",
+    "datos/nap_paradas_cercanias-renfe.geojson",
+    1
+   ],
+   [
+    "sin_recibo",
+    "datos/nap_paradas_metro-madrid.geojson",
+    1
+   ],
+   [
+    "sin_recibo",
+    "datos/nap_paradas_renfe-ave.geojson",
+    1
+   ],
+   [
+    "sin_recibo",
+    "datos/nuts2_es.geojson",
+    1
+   ],
+   [
+    "sin_recibo",
+    "datos/nuts3_es.geojson",
+    1
+   ],
+   [
+    "sin_licencia",
+    "datos/oficial/_recibo_oficial.json",
+    14
+   ],
+   [
+    "sin_fecha",
+    "datos/oficial/_recibo_oficial.json",
+    14
+   ],
+   [
+    "sin_recibo",
+    "datos/peajes_cabinas.geojson",
+    1
+   ],
+   [
+    "sin_recibo",
+    "datos/peajes_tramos.geojson",
+    1
+   ],
+   [
+    "sin_url",
+    "datos/perfil_municipal_recibo.json",
+    1
+   ],
+   [
+    "sin_recibo",
+    "datos/plantas.geojson",
+    1
+   ],
+   [
+    "sin_fecha",
+    "datos/puentes_rce_recibo.json",
+    1
+   ],
+   [
+    "sin_url",
+    "datos/simplificado/_recibo.json",
+    19
+   ],
+   [
+    "sin_licencia",
+    "datos/simplificado/_recibo.json",
+    19
+   ],
+   [
+    "sin_fecha",
+    "datos/simplificado/_recibo.json",
+    19
+   ],
+   [
+    "sin_url",
+    "datos/sismos_recibo.json",
+    1
+   ],
+   [
+    "sin_licencia",
+    "datos/sismos_recibo.json",
+    1
+   ],
+   [
+    "sin_fecha",
+    "datos/sismos_recibo.json",
+    1
+   ],
+   [
+    "sin_url",
+    "datos/trafico_imd_recibo.json",
+    1
+   ],
+   [
+    "sin_recibo",
+    "datos/trasvases-union.geojson",
+    1
+   ],
+   [
+    "sin_recibo",
+    "datos/trenes.geojson",
+    1
+   ],
+   [
+    "sin_fecha",
+    "datos/tuneles_rce_recibo.json",
+    1
+   ]
+  ],
+  "saldadas": [
+   [
+    "sin_recibo",
+    "datos/agua-conducciones.geojson"
+   ],
+   [
+    "sin_recibo",
+    "datos/estaciones_autobus.geojson"
+   ],
+   [
+    "sin_url",
+    "datos/oficial/_recibo_oficial.json"
+   ]
+  ],
+  "duplicados": {
+   "ad91d86a38bfe475e9592be5c6621be1b8f5539d28d216266fa794143a79e762": [
+    "datos/gtfsrt_vehiculos.geojson",
+    "datos/trenes.geojson"
+   ],
+   "7f9cdc1d9b2dcc278f2ae4f084767b78bc6cf142455778f3073d950c78853a1d": [
+    "datos/miteco-agua-concmedia-no3-aguasup-2023.geojson",
+    "datos/miteco-agua-esttrofico-no3-aguasup-2023.geojson",
+    "datos/miteco-agua-redcontrol-no3-aguasup-2023.geojson"
+   ],
+   "d1ee9b0b068039c3ac14a74362969a643d6f99ed04a8d38635acf2ea34272380": [
+    "datos/miteco-agua-estado-cuant-masas-aguasub-2021.geojson",
+    "datos/miteco-agua-estado-quim-masas-aguasub-2021.geojson"
+   ],
+   "11fee6343bb03eb45e7c8e1025e1370abd21bebcb7c3280f7214d1010b8574ce": [
+    "datos/miteco-agua-estado-eco-masas-aguaspf-2021-a.geojson",
+    "datos/miteco-agua-estado-quim-masas-aguaspf-2021-a.geojson"
+   ],
+   "a83761b4b280ac1a08d58a3cd385a8d5079be55dd6d1a46dd2756902b55d86d5": [
+    "datos/miteco-agua-estado-masas-aguaspf-2027-a-global.geojson",
+    "datos/miteco-agua-estado-masas-aguaspf-2027-a-qui.geojson"
+   ],
+   "ae17607e0d8af2033e3fce9497523362ae9a100d95d0e858e8f9d2de4d5aceca": [
+    "datos/miteco-agua-estado-masas-aguasub-2027-global.geojson",
+    "datos/miteco-agua-estado-masas-aguasub-2027-qui.geojson",
+    "datos/miteco-agua-estado-masas-aguasub-2027.geojson"
+   ]
+  }
+ },
+ "sha256": {
+  "datos/simplificado/lineas_hv.geojson": "c8c34a37e7e97e3e188de95d2309c56d1470964ed813cc85736449edba8e2d99",
+  "datos/simplificado/red-electrica.geojson": "d7ff3556ac2ac596b321273579590bd28eb580f20dbae33ac0b65608165ced86",
+  "datos/oficial/electricidad-interconexiones.geojson": "f305c8d12c11cbb60c3ab50bedb5151aab04eff29c385a05bdfadcfac886534a",
+  "datos/phes_inf.geojson": "b08d60a294fb8d62699f643b5439500ea76924028ad5bae628d89a6a95741f0b",
+  "datos/phes_sup.geojson": "c2eed3f5d77d3b114e9aae6bcbcbc27e8e59c0d2d2a2baec122b38475d7754b7",
+  "datos/phes_presa.geojson": "35e76cbef7dd6bf99c48243a9f022825abfbbc8fec3b8156a83b52aaf7aec381",
+  "datos/phes_tunel.geojson": "e528de6a837cd687624928a3ceb26c6bd8f8693d91804d6863b842b1b6214802",
+  "datos/phes_anu_espana.geojson": "d416f61bdfa5e40e91082fea343e1f4991b3d776398aad74bd7a8762a2a15196",
+  "datos/plantas.geojson": "c7382d1be21f0c1fed6b2943bb494b9f5335f9a1975a23e7409c2412fe0e6e4d",
+  "datos/simplificado/parques-eolicos.geojson": "be3cbc677f0045d45e3d09b449acd32b4de62513c511dbb715b145cd1e763ae1",
+  "datos/simplificado/plantas-solares.geojson": "46131ddd1446fe0b2092da0fa48c28366e08e1021dde263d8b2a6754d34b71b5",
+  "datos/simplificado/residuos-radiactivos.geojson": "24867d176fee7699ca54af4e9be29a45b44156e0c10d83d64368b913a29b9c01",
+  "datos/oficial/nuclear.geojson": "388f29685df343c4bb1fb2fc6ac6add85bd814523268967e07d3490001fb74fe",
+  "datos/simplificado/gasoductos.geojson": "1ca136ffed9688066e0c251f7dbe454516463734e1a4662e1451a720361fb7b1",
+  "datos/simplificado/almacenamiento-petrolifero.geojson": "d913468d00cd76628522749e6378c67309c4670550e96cdd9c85f37388278b48",
+  "datos/simplificado/hidrogeno-red.geojson": "eb3cb7596fef9831a78e0dd0670a6c06ad9eb623f13bd7f7405f3fbc3a13546c",
+  "datos/oficial/gas-regasificacion.geojson": "849c7c685caf4fe1bf2578d3ee838e3caa5a477133a1633156dd5e67fd267c27",
+  "datos/oficial/gas-almacenamiento.geojson": "775da418fa5f173a83781fd4d425f7c76bd65fc183cdeb7279d2f15bf57bd085",
+  "datos/oficial/refinerias.geojson": "a4bea677c340f7dad70189c31999c9e891880d420604c2f72733be2c923a93e0",
+  "datos/simplificado/agua-embalsada.geojson": "0c2ca590837a98f20ad2a874f67ea3889f5fa8184a487262cbc8e762f53b24ba",
+  "datos/demarcaciones.geojson": "e49d6f94c4aac5ebd6c35a9074512c35c25f12350c4d1d77ceed6e46cffa72bd",
+  "datos/oficial/desaladoras.geojson": "0548e9c5d7a35752151b735db7765a0c46e46ba0762849605d4d55e094e9cb47",
+  "datos/municipios.geojson": "cc0878b1ab84e3b01e56d4e5741212c98243fb34f2fa7254d1aba7fc455858ea",
+  "datos/cantabria.geojson": "dd298b37fc212caa0f29f7e5d33e3abe72393364a145aaecafddf977ccc45ce0",
+  "datos/cantabria-municipios.geojson": "a260ba4dd760383b4558e36f76510d08fdc73d190404fea21e9f01149b636862",
+  "datos/simplificado/agua-conducciones.geojson": "6007d669e1e3bf7159134f0fa46ed57b97b5b67f342369ce257273da0a1b25ca",
+  "datos/simplificado/canales-miteco.geojson": "974037c3a1ad802c882acbde1cfe458894269760d40f7cd37088570bc58894ba",
+  "datos/simplificado/miteco-agua-estado-masas-aguasub-2027-global.geojson": "55fc1ae2feb90748c0d4e66939a3ea56712e81283cf11a1a0d446dc08b648fd0",
+  "datos/simplificado/irewater_hib_nuts2.geojson": "4b3590279b75a24c0b03443814f5ce2036167f6002f1d1c1716a9765b484949e",
+  "datos/hermes/pistas-aeropuerto.geojson": "373e09272d84ed1b5df6bcfac39592a3af9dde2bea9082a9f41eaa31b4fe7d7d",
+  "datos/clima_provincias.geojson": "e5ab208e748b328f8cb829589e8fe747c49ea363a890cd7bb0e97128e242e763",
+  "datos/simplificado/generacion-electrica-provincia.geojson": "95a959418ddda40e8f4a68dc3fed24b156a901ce04498009f7ec4b1214933d8a",
+  "datos/oficial/gas-interconexiones.geojson": "991297b624ba3696f360389b5d7e9c518e9de1a95340899a3d7c771a7e30b030",
+  "datos/simplificado/conducciones-combustible.geojson": "d1fd6701203cf5cf1d54c2ede44813fa0604ef2932cd6904625a013694e1a079",
+  "datos/nucleos.geojson": "73c4f3c9c8416e1f5c6e51aaa300d3a6f4624b361abbc5f3ecc9a818711233bd",
+  "datos/nuts2_es.geojson": "c366f6bb49129f1ca66766017d8e8221ade81e36e63dfbdf169c2d0bfba1c82c",
+  "datos/nuts3_es.geojson": "769a76db37a6fe1d124bc36bfb22a4ec922ea2c01e9b6f31e83b52280d25224a",
+  "datos/madrid-tasacion.geojson": "8107b9fcfacfacd5ea54a86572f16ce4babfcf4866b1ac5857f62abf5f3fc2bc",
+  "datos/gis-provincia.geojson": "ef6d55ec0a2d7821704b61cdc3625094e508ec67af08d9cf89a719d2bea4d635",
+  "datos/gis-ccaa.geojson": "a75ccabf08b6ccf878ce5370c813fd6960bbd08f39308024d4e318921aeea716",
+  "datos/edar_unificado.geojson": "d60145f891ef4d356c7f06d76d51a125d62f4383dd58decad0ccd10281c99f64",
+  "datos/etap.geojson": "080b25542dfd4304f42a4693556c46bb0a8bb37de20dfd7170ec00bc2cb60d43",
+  "datos/simplificado/trasvases-union.geojson": "659edfc2fcf7234806fccc75b954fb4a33f16f667418096008c37cdd0cbd9061",
+  "datos/simplificado/rios.geojson": "c17e156516755012deb3eaecc0edaea3e18d3eae89cc3e41bc3f611a6c81f63f",
+  "datos/perfil_municipal.geojson": "f85fe3f233be4f682506c0810c63c040e5fbbe5b96c4e03e25a479ee27ab0f7e",
+  "datos/deuda_municipal.geojson": "9d39834dfad83d16408ca65a634f6c6bb7a62b9b81571824c51256352fe905b5",
+  "datos/vivienda_turistica.geojson": "5a75790a41f960dddf45b95474edc7d5780c55bc84956ed0e8f2abc22b260487",
+  "datos/tejido_productivo.geojson": "d0076a7f6e3e8937c4e1dbb528008b8381e223c306a17ab90e22518bde6fac69",
+  "datos/denominaciones-origen.geojson": "5520a018690d2e9057185824d8dc98a36a5f63fbef01a3498d981b97e991e439",
+  "datos/paro_registrado.geojson": "b1f195c743cc60b04b81d12ae90856de9611a3f0777236f4290c7d17dc59ca00",
+  "datos/contratos_municipal.geojson": "91f31a28201ebd62badf305a8aee021b214b3904d851ac40945a898e6cfc9fff",
+  "datos/nitratos_aguasubterraneas.geojson": "7e8d056c607157038432c819dd126cdc888e866a520ef41e3793146631f9d020",
+  "datos/vertidos.geojson": "2bb4f9fe7a89377effe9f4b63741487e416e8d6d00ca7cb9faeb3f0219d6983a",
+  "datos/oficial/hidrogeno-produccion.geojson": "35784e4019676affc6d73db86df4cee36f87f021c48d8c49dfb0c16b8eb41132",
+  "datos/hermes/carreteras.geojson": "14544adb49221b43537167aba269ede1a900b9b4bdd22f3448b8c3768d51cd5d",
+  "datos/trafico_imd.geojson": "f33927a97d87745a177bbaedc81a3e7ca643429092c4571a584a76071323ec0b",
+  "datos/ciclismo_madrid.geojson": "db7d192f111303e4a371a852120d21b9ea02a6e18c26a6240c8e3f21f68c6284",
+  "datos/trafico_ccaa.geojson": "23c7ce25fb17eabcac298e6f5f8a443a6c135d10901d18b4a1639671f9add0f4",
+  "datos/trafico_estaciones.geojson": "76f0608e64a6d54769a5a468eb5d6b533b9cf5f6cdbb54c39977e694c6b49e6e",
+  "datos/hermes/puertos-interes-general.geojson": "935ebe478f833b6fb025b1e70add258df9d4da2dc490581d1bc3090918f8999e",
+  "datos/puertos_zonas.geojson": "0baaf96bf207feb6497bf86a097b4e0627da86d2a85e9d0a3d33a3c4c5cdd925",
+  "datos/navarra_eolicos.geojson": "576fe9a7bb1f24977afc53886bfbcf7da1bcd77ac42f298a0960bc73a08f040a",
+  "datos/madrid-dgt.geojson": "c8ec2349c3852056111f2e9313ad54b87d04a84a791cf5cfc4a17b11947dbae5",
+  "datos/madrid-distritos.geojson": "ee3a06154ae08b4345518edbf0c461a602ad47c402b5d9896258e774c36455f6",
+  "datos/madrid-barrios.geojson": "ebbc9f3ed44a6796aafe7568eca3ad696649fa55a6253de5132b23a0741e6eb7",
+  "datos/madrid-cuadricula.geojson": "501be8c694da50fd82168d4948ee33b79a0d0520375feeb2beb463f2a0ac8469",
+  "datos/madrid-vivienda.geojson": "fdb4b3d1c79c3483beaff2d7d75f4f4280d6dac03903c0c15c428cdadbb970e1",
+  "datos/madrid-afiliacion.geojson": "392ba8184a15cdbfe0208e652fb9a45d6523335d2d4b0a3595c7ebd173f08e28",
+  "datos/madrid-dea.geojson": "f5ddd337b381752b820eaada85f0200b54a3ee93974220f5835f79b2ca025c64",
+  "datos/madrid-educacion.geojson": "8d3a48076bb6068a2d3686fe6d7eec09b2bf290c1fa38d15833d301cc714033d",
+  "datos/madrid_semaforos.geojson": "074995db955292bbb8495b8399d85276641bbc630ee89c7cb011ccc36dfc47af",
+  "datos/faros.geojson": "061500aaaa1b2a09d3377de4931570942f7369e1c3a09c4c3c78b664ff8ca230",
+  "datos/hermes/terminales-portuarias.geojson": "93ca7d3e2918f3d92d3aa43957f64f4ac51a4ee3f498e5d7701c1e4b0b5fa463",
+  "datos/hermes/terminales-aeropuerto.geojson": "f7d7013f8eff7f3bee802fb089740318e1ea52508d5638c5f9a81522b70a1318",
+  "datos/hermes/terminales-mercancias.geojson": "745c167e425b6c7e81293072f8d1c6bff64467de52da2e5b10d42527bfce2f85",
+  "datos/dgt_camaras.geojson": "a7e2b1229271e9733b60908d4cf07c4394966f64c68b04f8b25be2c16f0ee526",
+  "datos/sct_camaras.geojson": "933c31a7b5f450c0506bd3d663621421dfdea099f83c5ddcc0a8c6ed49a3dc53",
+  "datos/euskadi_camaras.geojson": "9b947c7f69d2d1c9c78bed623c3aecc54a9fc262a112c504713cddb7bb972129",
+  "datos/dgt_paneles.geojson": "cecaa76a1a4e8c3812195ee735edc2d3de5368133411db87350416535ec94e71",
+  "datos/dgt_incidencias.geojson": "e244b28bb4f1ebdeb384508f2c48f08c6b30a51fb6951c3e5db5391855e12309",
+  "datos/dgt_electrolineras.geojson": "fb6910124cdb1c34106fdf7a8da77bdc912d9fdd96cf82513599bc7c1abb0e24",
+  "datos/dgt_municipal.geojson": "1ae13d338cbb33a99540e84588e152c3541dbde9682b6ef920db77af9843d610",
+  "datos/paradas_autobus.geojson": "57b9c862e42496b14a3a841bea63eb8e2966823b34e3443f9ce4d5acc75748ac",
+  "datos/estaciones_autobus.geojson": "e290a3bc51f9959e267229032fb84c2bfd84d9d184e4482582956df4dacf552b",
+  "datos/carburantes.geojson": "8318a9a949d3e633a1c50e378005e2900c7a324f4dcf22e1b2e6882e2bacd5bb",
+  "datos/nap_lineas_metro-madrid.geojson": "13c4a8b65b63b928effdc2614b06547c0326b17c07cb9d908caa9495fff962c0",
+  "datos/nap_lineas_cercanias-renfe.geojson": "8940fbde3091d6a86a6ceb5c01ecf6d906b451caaf4104b6939747e283b0c79f",
+  "datos/adif_tramos.geojson": "e27c5427aee44aa979b272ecd80b465fd92a3fd88d609a6edbad190766a8261e",
+  "datos/nap_paradas_metro-madrid.geojson": "2bdc05f4cdc8757baeac64737e63953ab3189597538e040872cd476be3597a90",
+  "datos/nap_paradas_cercanias-renfe.geojson": "a7bbcb344480eeb0a9605c0c0f9b293548cc33963627602911917a0ddd741ccf",
+  "datos/nap_paradas_renfe-ave.geojson": "76c6317568759266d8392822dcd091924c26f10890c92c3abcb7faf30ec946cf",
+  "datos/estaciones-cercanias.geojson": "31a41e73858af43b4ef0b23ef468008557170770c234d422fad6b4708f74e097",
+  "datos/gtfsrt_vehiculos.geojson": "ad91d86a38bfe475e9592be5c6621be1b8f5539d28d216266fa794143a79e762",
+  "datos/calidad_aire_vivo.geojson": "cfdf906c0af01216fb414f478d301f525d437768bf4679578902f002e8038712",
+  "datos/incendios_activos.geojson": "fcd4961f4341b5b45d98fdd8d6d8faad9376c0b4e95748936395de89bdc5b8b8",
+  "datos/aemet_zonas.geojson": "619bc23fb451d01117ccc8b1647ade1147ee21265bf22d13559f16da80a84429",
+  "datos/sismos.geojson": "2c0638a221c23a27b46e8f424be49167a500684e39c5f87fe986287080ab7912",
+  "datos/hermes/estaciones-gas.geojson": "81dca3a229e8083e2cbe46689da7e815680048abfba78caed09e609b46b25e1f",
+  "datos/peajes_tramos.geojson": "d846b000610d657057b4d34498fc5bb9fbd475bc66faaa0ec228aac0ed9edfc3",
+  "datos/peajes_cabinas.geojson": "ecf8c42659ac459fe3fc8c5a4bd9e4774a37c27af7c140eff55e8850051ccc11",
+  "datos/aeropuertos.geojson": "08ab4b8b61a22c6fb4a9d02cb020fe5bff59b7e68167ac26f46885977969a774",
+  "datos/otle_aeropuertos.geojson": "ea1dae2c9e7414f4c1d6a26fcbb76a8132ccddbec00de6e43a59336c45122484",
+  "datos/otle_puertos.geojson": "bd5fe40559c323c2dbf8a62daf9362c5c007c19dc80e113c9780807e5eb2ac82",
+  "datos/alertas-gdacs.geojson": "0fde0535759e33d17320f2f183d8884686619ea2cdcfe8db6040f26818b616d7",
+  "datos/incendios_effis.geojson": "bdae1b8d0a61b5c331ae1a3d20f61a458fb96ef88483e048df7466c8d40bc77d",
+  "datos/fallas_qafi.geojson": "a236fb0f309b7dc9604be8130681749455bc85c086a46deaae0900161bb32300",
+  "datos/aforos.geojson": "a9c08c58c2c9ebed97703f7dc672c07bbcb144ce10b566d6f1a6b0b92a66c392",
+  "datos/canales-miteco.geojson": "1bb20e63a12b22e94c81d7d18fb5f3a258e008f9410e7d88fee530addad4dc4a",
+  "datos/calidad-aire-estaciones.geojson": "170e7e338fb91bf0071a8123a07b5d9db48d89601187f3d924170e5ac58527bc",
+  "datos/masas-subterraneas.geojson": "dfa3f07bacf4575c15c0d20aa163069cec35ff98ae62921ab0969bae6591ee96",
+  "datos/rios_mtn.geojson": "79d45758aedd3d2a3258ab2689c4d49fbf367523cb1e01cacb9e5db2a37f4d19",
+  "datos/presas.geojson": "819785806b1ff2292765d3e1ff1f2861ec7c13e971bde8aa98bcb46772c92d44",
+  "datos/humedales.geojson": "c7835e2eb2a0a09acc8f355974de3ac43d18ae695c76dc624aa53745b87f52fa",
+  "datos/tuneles_rce.geojson": "80f3bd6c7b2f73359582998b5be2f32b8450b8ce3bc0b80a940d82c73e5691a1",
+  "datos/puentes_rce.geojson": "2084dabbab56e7bb885abf84ea17e0343694d161103af36a52c25ada57dda0ae",
+  "datos/vias_verdes_ign.geojson": "93abf940c80987f1c2ab2a8b99e3e73cdbea241e6d5d890ee954224e29ea78a9",
+  "datos/caminos-naturales.geojson": "59820993a22352af680a1851af835dbf6454495db6b02274fffaba1563c4eab4",
+  "datos/caminos-naturales-poi.geojson": "b66fbe582ac10ffaa26930cafaf6d4d26c16c59e4099097b2492b0fe57dcd051",
+  "datos/caminos_santiago_ign.geojson": "e21527e733a637e5bcfc7ab2562bebd936d41822579dec0b39b0aaa5f0c12924",
+  "datos/cable_ign.geojson": "510c67f7f096891563342b8963daa8ac300a39e7b97b3d28934f243bf0b5f5ed",
+  "datos/ferris_ign.geojson": "6c98604f3cfd18e4e29cc1743be45cfedb32a417a3c8e69db14b8fcaf211ae68",
+  "datos/aviacion_ligera_ign.geojson": "6f66263582ff516636bb78340ca98a46791f564cacbcf570bb1dc04af274c691",
+  "datos/patrimonio_ign.geojson": "9622823350eaa6c257d4a7da4210da46172bf3a6bf31093b4056857eed8e0f1f",
+  "datos/sanidad_ign.geojson": "640f61da95262a059686d19370241cef5218a4c89e96e34b448e1138e0705085",
+  "datos/residencias_ign.geojson": "53c7bce45cdf2668e45d626488db7be044ffe8c80fa127b431e3a22435266e94",
+  "datos/depositos_ign.geojson": "8df19944b05a254e49b97f801d00940a57f6f90a117ff161045d34a8c172a4d4",
+  "datos/ciudad_aparcamientos.geojson": "a2cbe5436b236658cd31062712fd8e789b068705a23e2300bc90704a7a1323b0",
+  "datos/ciudad_cementerios.geojson": "d019383f1a2c0de2921dd435c11f2a9550c256f4846a2b98a1dfa8eb93ec7342",
+  "datos/ciudad_zonas-verdes.geojson": "152817e13e5e0dc72f7d9c667cbfe90b9bdd80be6ad0ebcf303e56f09b5fc4f2",
+  "datos/ciudad_deportivas.geojson": "492032e3c7ad3950c5b681f91ba4a8a38ea6d9cdbdf70de7a679973a07937ad7",
+  "datos/ciudad_comercio.geojson": "5a3321e847ae0be9d4e434b7162b60ab024194f0f6563962c428e76c70383291",
+  "datos/ciudad_ferias.geojson": "22d7682ca2c78c0649f9d2cf11e7bacba581f90602f0e19907f4201ce0e5b498",
+  "datos/ciudad_recreo.geojson": "f22edabb685a8e8187b65dda3c616346b25c1e6c5e28defb3eb551b714304a24",
+  "datos/ciudad_docencia.geojson": "7b03b2dcdf2cc64c59e7fb279384f448d15407e30ac947c1d82d48ba58a35eb7",
+  "datos/ciudad_antenas.geojson": "df919c8cc05781dc04e266552920db5ae139751fa3e080562f5c1aa753867e47",
+  "datos/ciudad_mineria.geojson": "2a8dbdb0806eeaab0a0b7200a57be305c85c247bdf6a1056d257d4941e9b8177",
+  "datos/ciudad_singulares.geojson": "caf65a5cd469ab572847ef6ea98550b43766000f97bc5f2b2c8fd0fd923940ae",
+  "datos/ciudad_logistica.geojson": "5d01de3755fbd3de78ffdebb3e510d624ef2b9a33cdfd404f54cdc03bc2a1ee5",
+  "datos/ciudad_ciencia.geojson": "a425f06f485cc194997051e3dc96538eddcc58dd862fe1142e318f3d5f83a784",
+  "datos/ciudad_acuicultura.geojson": "0cc75d856ded330aa6063961e71790a255b7329ecadc8631263d7952d918d70d",
+  "datos/alojamiento_ign.geojson": "cbb94aa2b03b4446fe692bdac83a76a41ad93d3c3913b000fc2ee0dba5e52b7e",
+  "datos/ocio_ign.geojson": "0a2e10e428a2d7bb886a2bb81773826ecef0aec13a233d9b866dcf6108e4bef0",
+  "datos/cimas_ign.geojson": "8543394627e78316a88ffbc854b0659c6ef93c4b78e15d86b9d856bf2a8a666c",
+  "datos/sierras_ign.geojson": "c0ff54a7faafb67a7ab11691f241f5b73fd786c5c8d205e57d7232b7bbfd055a",
+  "datos/dpmt.geojson": "db6cde5212c53926dd0131aec44cdd6a0f6eb7fcfc0cfe1976349f0ba6856cf6",
+  "datos/espacios_protegidos.geojson": "ad8d492bad134704b95a93d5df886c9fac3a380f79e08b5c90727319bc296c3a",
+  "datos/red_natura.geojson": "81eb92a53f725b777751e365dfcc0577eb90a2248776671e9922d94a6ae00085",
+  "datos/clima_viento.geojson": "f04bb4a2afd2d2524ef6adb084ad47d7f31cbbfcdf67cb9978b00f48a75cf790",
+  "datos/miteco-aemet-estaciones-auto.geojson": "72cf2db3e9500d7711b2b8bec25d1f9937aaf3412a889ff64685dee15abbe652",
+  "datos/miteco-agua-zi-presasdemolidas.geojson": "9beb059efc5bd5cfdbf5c9cd7f11bd476e3b66805be2093a9e5769274cda1ee9",
+  "datos/miteco-agua-aprov-hidro-toma.geojson": "701cf2a2198dd0c7cacd6a210c9b155b686b39df18f21f28b1fb57cbe58d24c2",
+  "datos/miteco-agua-manantiales.geojson": "201678dbb8e74de6c4f61fa4b1fd454e2bd146cf19b05b6f02f0a89798f9173d",
+  "datos/miteco-agua-aprov-hidro-central.geojson": "c55a1fb1d8d53f79811b48bab382a8c7bdde17edcdb6aeff3e4912f749d16493",
+  "datos/miteco-agua-aprov-hidro-restitucion.geojson": "c3ad7b8481d7ac93650f4551bd6dc306b6cfab5cb1bd08a837179a25094095c9",
+  "datos/miteco-agua-dph-deslindado.geojson": "64edd8c7f4f82598d817d73705a705f0fda6c257daed457849da6f034dd89383",
+  "datos/miteco-agua-zi-constescalapeces.geojson": "a89cd7491fc455ed995933c19347020a37bcab8bdccaefe1d8584dbb65847901",
+  "datos/miteco-agua-zi-pryrestauracionrios.geojson": "73d18e5bce81e965038e3c29330570abe161a9a936fdaf18e530935d503b3084",
+  "datos/miteco-agua-uudd-urbana-2027-p.geojson": "388150662a6016b12ff77f7ecb2ab2273ff76cca8fa82a41250da4c547d96c27",
+  "datos/miteco-agua-zonas-sensibles-q2023-a.geojson": "a88ee9cc9f39e427a585930abfbec6eb01047a9a463a3c618ccdffb9b8d2485a",
+  "datos/miteco-agua-rios-princ.geojson": "8449abbe3b04cac9683427398740abe53ff34d79a3457f295c8b426174568026",
+  "datos/miteco-agua-pertigas-erhin.geojson": "52221b7e23e92f6b5e63b873e8dd78debb4ae41125066d15c21a35075708a29a",
+  "datos/miteco-agua-zonprot-moluscos-2027.geojson": "1fa1b9f25a71167526378d6dc48462a3326399965fe00322bb4819cda7211d6f",
+  "datos/miteco-agua-masas-aguasub-nbec-2027.geojson": "471f218a39f3297a16b32f1d276254fc68c00d7ba51ca3d677fe75a4791c8a94",
+  "datos/miteco-agua-cuencashidro-rnf-decl.geojson": "907bf3fffa156bddc0c9e6f3e54f307e987713aaf0785326fab2ff7ee9d3fc0e",
+  "datos/miteco-agua-iasup-fosforo-total-2024.geojson": "f8309cbf52508fc125a8fd897e1cc43e63e4c2306e4e62a2afb81f647f6acac2",
+  "datos/miteco-agua-horizontes-masas-aguasub-2027.geojson": "67694f6135035beb1b06d1b484f40cff9a351487a115adfc4c8ff92d13c4b96f",
+  "datos/miteco-agua-subcuencas-nivales.geojson": "c9ab5a2efe91ef5caafdf3cb2cf2702bca18f83d7ae3ac8078826c588a6063d6",
+  "datos/miteco-agua-sectorizacion-riparia.geojson": "bf39386d4e0850234a3820de3feb3fdce99fa1901c82b034d920a06ebee6af6f",
+  "datos/miteco-agua-rns-decl.geojson": "3367eed2c8039571a746534f6dd7cde352ef520e5cc15d7d86af7b1f449cb127",
+  "datos/miteco-agua-rns-decl-manantial.geojson": "20d1a51feb17bed26832c54ed305b92fc621fbf3e6774cfddb001a798718d584",
+  "datos/miteco-agua-zi-dana-dph-propuesto.geojson": "ad49f924bbd5c133b16773e154d3fc91940c8034563c21d8212b4c2088ba53e4",
+  "datos/miteco-costas-estaciones-seguimiento.geojson": "e0e185f98d247f3a20ab66f553cefe79eccf249d4b8c951982542b1838795d97",
+  "datos/miteco-costas-zim-poblacion-afect-q500.geojson": "cbb963c32bbcd0bfd4d2be3d2f9a6aab58d577b96ec8967e7b94bbf2b10c3d6f",
+  "datos/miteco-costas-pr-ive-mediterraneo.geojson": "ac18dcbb344508ebdb279cc1e276c848556c6a4f64050dc292260074b6631032",
+  "datos/miteco-costas-pr-ivs-mediterraneo.geojson": "2ff1d4336aa99047682e0a480ed9f298790f1edbad92aef0563e9521897e0c79",
+  "datos/miteco-costas-pr-re-mediterraneo.geojson": "623e97d6655df77af5e3d9f917a2ec1b87ce99cef564862530aea055829a6ace",
+  "datos/miteco-costas-pr-rs-mediterraneo.geojson": "5214d85494ff835308a259c5db309632d0edb1b34b3e17822672aefa7872cdcf",
+  "datos/miteco-costas-pr-sde-crudo-mediterraneo.geojson": "b7b85ea0ab4d476582698630d76a3a458b7e8a99a2d43ec95355b8753d24635f",
+  "datos/miteco-costas-pr-sde-fuelpesado-mediterraneo.geojson": "340f89e8c2fa39fce4ab255d025ed456a4c8c47c578ad1dd8b60a0dcd5613fc0",
+  "datos/miteco-costas-pr-sde-gasoil-mediterraneo.geojson": "f54215d0cb33e3ab2f0e33afca66b9b151cfc33c86be7ae3a0444d0b9f06c637",
+  "datos/miteco-costas-pr-sds-crudo-mediterraneo.geojson": "4ce54b19ece73daae03b25fce108b81655f1392f7759edeca7049b179cd8a878",
+  "datos/miteco-costas-pr-sds-fuelpesado-mediterraneo.geojson": "7ae3e8675144c83b52eb38b11a8841f8abdba9303045cad570d8daffa567512b",
+  "datos/miteco-costas-pr-sds-gasoil-mediterraneo.geojson": "9c1ad215027232f9d6a5463a602ef7465c51615e065e4796639bd538e1269339",
+  "datos/miteco-costas-pr-sev-gasoil-mediterraneo.geojson": "1fbeb5af97a47fddd34bfb7c20ed00016596cd1cb06ead1c0baa9fe9ca1e1580",
+  "datos/miteco-costas-pr-tramosfichas-mediterraneo.geojson": "936dbba5e27bc13e01fb2f7ae364170e272ba068644728e5327035f57c885e86",
+  "datos/miteco-costas-pr-vol-gasoil-mediterraneo.geojson": "3f7effd3b1365d3f0cc8336bb1c67a6f19dc5c0ef0565edc64d7baa98bfa9b55",
+  "datos/miteco-costas-poem-alto-pot-aridos-zapea.geojson": "3648f45d23eafddb445b677e5a29f455fb1e2af1380b43716f329d8368ee6b91",
+  "datos/miteco-costas-pr-ive-noratlantico.geojson": "d4ad4a89f8947cf6219b13d07774c59040d747b4578f0d1cb67fd803caf8553c",
+  "datos/miteco-costas-pr-ivs-noratlantico.geojson": "e04d0e9f1136f937608d9fe53312ebb236a054fc2f4230756b24dbbd04db6cfb",
+  "datos/miteco-costas-pr-re-noratlantico.geojson": "86fc1e79c9657818726c0ec47eb211365bbb96b5aa691850596449943c23de05",
+  "datos/miteco-costas-pr-rs-noratlantico.geojson": "555ad51d01ad8ae151cea2137df215071050dcfbcca2ed342505fd63afe0c105",
+  "datos/miteco-costas-pr-tramosfichas-noratlantico.geojson": "118090fc65887da8562f42782faf15ffec1188ba7d531d33c587b92428224b35",
+  "datos/miteco-costas-dpmt-terrenos-incluidos.geojson": "ee7ac42acfdcb8de1118748fd09a4e27df5f7c2dcc6c53ee510a807fbd05b55b",
+  "datos/miteco-costas-areas-marinas.geojson": "fc2fdfac083e93008de283a1b025cd71f7f7a8a2de455a0820c70f3b2e7fb30f",
+  "datos/miteco-costas-pr-ive-canarias.geojson": "7c9afce2138043ca30448efea6b328189b59fde7012c4ac7c5a715b51bc78df3",
+  "datos/miteco-costas-pr-ivs-canarias.geojson": "712fe23ec6a49dee5dda60f07db4ff025ed1a9d8aa6a3ec648bb3e9daeced656",
+  "datos/miteco-costas-pr-re-canarias.geojson": "52322f23798f1eb72f78179fba9c248bae0de90911200859f889df2707d1d06b",
+  "datos/miteco-costas-pr-rs-canarias.geojson": "0f480be5a44f81f14a9e5a116874040a2b7de92c1ecddb7cf2409a2d26cc3110",
+  "datos/miteco-costas-pr-tramosfichas-canarias.geojson": "cfabb7c16d5c3f8f6502ff59fe0053a434e6dcbdc1c8c7ae2ccd86e192599758",
+  "datos/miteco-costas-transectos-de-seguimiento.geojson": "fdf5fd85d65eeecff6f3c373d18aeb948640e7864ad40045a31d38d767a109cf",
+  "datos/miteco-costas-servidumbre-proteccion.geojson": "864627875944a28ebb77acc4fef16e0741c356f6f627d5b9bf64107909f4c57c",
+  "datos/miteco-costas-poem-alto-pot-act-por-zapap.geojson": "cfda41b581b32b84570ac21d8b06a9d239493d3b4047552aac389a2699a886ae",
+  "datos/miteco-costas-poem-uso-prio-aridos-zupea.geojson": "3ac4f86ca50f3203e416e887d5c8cb0d8ec61e91973e174a33b542b7a21774b9",
+  "datos/miteco-costas-poem-uso-prio-pat-cul-zuppc.geojson": "a788364350ef3a61d7069c7e97ed231388c72cbafee9f03f84ab60b0c6ae40c1",
+  "datos/miteco-ea-re-inst-gst-industrias-extr.geojson": "a0c1b2547ad7d0b26b5f3c9b439225d8fd2a8842510d74f3ad43e89ac4d8cfe7",
+  "datos/miteco-ea-re-poblacion-aislada.geojson": "1ddc0750de9c9bc76860b0e541bafd06a86bfdbf739a2418ea53bdfa64dd1708",
+  "datos/miteco-ea-mer-ferrocarril-lden.geojson": "e4ae890fd481559d9cacbcebc9702645740cfd7a86dba1e61904546934fa1348",
+  "datos/miteco-ea-ca-red-estaciones.geojson": "4df9cf81db1a6e1d1a6c86db5eb8386496301f1fdea24ab81ea72292602099c4",
+  "datos/miteco-ea-ei-gp-combustion.geojson": "2944e1229a1879d76ca1576e0f8dfa802df1c6d7ce7c34969003f48add1b8c1d",
+  "datos/miteco-ea-mer-ferrocarril-ln.geojson": "5cb419cb8098c1db5ee4bc4dcfc1323976dbfc839f30c83a4a7f26e064549391",
+  "datos/miteco-ea-ume-carretera.geojson": "97da0ad3c64bd80574b41ed84401208f8a8286c3de3c51e6e0ff5e72edbe06f5",
+  "datos/miteco-ea-re-vertedero.geojson": "df312c31ce520fca6440aab80df57631e3bbae772c18d3972678ecf5e1402fd6",
+  "datos/miteco-ea-mer-ferrocarril-ld.geojson": "5f22050f3fe5b3ac1d0064f8cf9702a8bcead85324bfdf6cc15276e314a7b38e",
+  "datos/miteco-ea-mer-aeropuerto-lden.geojson": "c97a70a84cc9907774ea91661bc06c534e09296845d687ed9bc838da96682cdb",
+  "datos/miteco-ea-mer-ferrocarril-le.geojson": "47bfe6832390c11b3d7cbe536dcf089a54cc2a2d759dbc4427e285197560930e",
+  "datos/miteco-ea-mer-aeropuerto-ln.geojson": "01bd571d2b325174f107f5c66d22ccbf3d617ccb6389915a1647bb0f7028b557",
+  "datos/miteco-ea-mer-aeropuerto-ld.geojson": "be1a3566d7235f9082c161de4f0b2ced858ea43377aa6524385be741fb53a707",
+  "datos/miteco-ea-ei-incineracion.geojson": "677b17b3fa57fdaacaf2342f768f332b51b681672a6ecfac2473f3b732441d0b",
+  "datos/miteco-ea-mer-aeropuerto-le.geojson": "0a6034c90c339803927a7788df8d0c9e622a3d65a90edd828f45fd51950025d2",
+  "datos/miteco-ea-ca-red-seguimiento-cont-atm.geojson": "834f96a6865445261cf2ff4f49c15f17147c03479b8cdb5d3996853f83595583",
+  "datos/miteco-ea-ume-ferrocarril.geojson": "60a0590e51d2a696f37d79b1fbf1d19feb2831e2a2460f018737b33f28655876",
+  "datos/miteco-ea-ume-aglomeracion.geojson": "952a8b11bb70c505a66d2e8269e4be4bbc4f636dcf5b11af45a07993fd3ed22f",
+  "datos/miteco-reto-proyectossingulares.geojson": "9e083770caabfea7ce027d3890c17494a8af4c437d19412f1e3c885ff560458a",
+  "datos/miteco-aemet-estaciones-pluv.geojson": "0a855989cbc768f20c5c032faf59359ea6a22ad8dff56f6376d04ea0084efa9b",
+  "datos/miteco-agua-concmedia-no3-aguasup-2023.geojson": "7f9cdc1d9b2dcc278f2ae4f084767b78bc6cf142455778f3073d950c78853a1d",
+  "datos/miteco-agua-esttrofico-no3-aguasup-2023.geojson": "7f9cdc1d9b2dcc278f2ae4f084767b78bc6cf142455778f3073d950c78853a1d",
+  "datos/miteco-agua-redcontrol-no3-aguasup-2023.geojson": "7f9cdc1d9b2dcc278f2ae4f084767b78bc6cf142455778f3073d950c78853a1d",
+  "datos/miteco-agua-grado-eutrofizacion-2019.geojson": "88c69bdc97846ef7bf8e86a31a3f2442b21a774fb050796f74e7a7571dc8e170",
+  "datos/miteco-agua-subcuencas-mspf.geojson": "5cb35a843e356e41bae78043b0ddd25461f149250e8226bd51a534d1670998ba",
+  "datos/miteco-agua-iasub-intrusion-salina-2022.geojson": "0a95a38f384f78afdf5e558b9387fa92764ad1952914d631d6ddfc9dce55c53f",
+  "datos/miteco-agua-iasub-intrusion-salina-2020.geojson": "8627a592d55ab3b8d5ed698ef2e6391f997499a05a55274bc935d57eff675f3b",
+  "datos/miteco-costas-pr-sde-crudo-canarias.geojson": "f60e801c148e265cbfa9cb24e50ab2bc6ff6971f30d38e466f153aa42214d8cc",
+  "datos/miteco-costas-pr-sds-crudo-canarias.geojson": "67e55bdcd965b7903f948fdc29cea217bc58f2f4dfec4f18f07ee1904749ebd8",
+  "datos/miteco-costas-pr-sev-crudo-canarias.geojson": "560d65a90ad45c3b64203a2b842139266f64c3ca641c2aff97471f01cd261fa7",
+  "datos/miteco-costas-pr-vol-crudo-canarias.geojson": "237aa033faf243e4bb2fdfdb8fa69fc24939aae0ff409e9e9a8dcb6edcb030b2",
+  "datos/miteco-costas-zim-area-imp-medamb-q100.geojson": "a5790b84baf532652471ffe1bfb1c385eee1b36966b8b4e7d9fbbcdf4353bbd4",
+  "datos/miteco-costas-zim-poblacion-afect-q100.geojson": "a0a445b1fa1690f67ca624cb721ecec5b409e62d82d854224fdaca8ebd34c786",
+  "datos/miteco-costas-zim-ptos-esp-import-q100.geojson": "8b579c30ce8b1738dedf96992ca7185019439b815d139a94a4087c6d7417e94d",
+  "datos/miteco-agua-iasub-plaguicidas-2020.geojson": "0b77258116cfa806864b0fc9e5348bcec5e3f98ce962ef9288a06fca420e0df5",
+  "datos/miteco-agua-iasup-grado-trofico-2020.geojson": "c980be2fbfc28fceb028c0cef3dc622b759defbac12774375469ce9f75451381",
+  "datos/miteco-agua-masas-aguaspf-a.geojson": "4b9f8efbb2b4ce15c6bfbcb90fa0e52cd6e8d8d5d2ad891a45cb6a5dee6c8bb7",
+  "datos/miteco-agua-zi-arpsi.geojson": "b474ba70ba48fd898b8f3c50173971225561c5a9f038b61d287a2286be4ae41e",
+  "datos/miteco-agua-iasup-amonio-2024.geojson": "92c16d9be0ab8a06a77562023c601e2e2e5fc35ea3fff5ffa89ea648e6250210",
+  "datos/miteco-agua-iasup-fosfatos-2024.geojson": "755bed863c78ae99bab29133cf6721c0c3226d7778e064ef067b132ae66f7226",
+  "datos/miteco-agua-iasup-plaguicidas-2022.geojson": "00666ab31e768f91e225154fc441bb47e3b641254643f49f392b34a7c9545cc4",
+  "datos/miteco-agua-aguasbanio24.geojson": "56684c9612ba6afece2b3b414286e856dc61ba36aae3ec4963a6c21589c5368b",
+  "datos/miteco-agua-iasup-fitobentos-2022.geojson": "16bfdfa2f0e897bbb64344ff0899d3661cd623b602a15334dcb09fd6430819f4",
+  "datos/miteco-agua-iasup-macroinvertebrados-2022.geojson": "fd7d61856dc7a6402fdf906bfc54a9c4371401003411ee10f6565735021310a8",
+  "datos/miteco-agua-afloramientos.geojson": "8e8b27c838b73bd25ed49b9d5b51bee6e9131b843280df696dd025b4d28da906",
+  "datos/miteco-agua-iasub-plaguicidas-2022.geojson": "a83b17035b850967da1582b089969b3bf9c3b2d2552768f376c156a9344bba24",
+  "datos/miteco-agua-estado-masas-aguasub-2027.geojson": "ae17607e0d8af2033e3fce9497523362ae9a100d95d0e858e8f9d2de4d5aceca",
+  "datos/miteco-agua-estado-cuant-masas-aguasub-2021.geojson": "d1ee9b0b068039c3ac14a74362969a643d6f99ed04a8d38635acf2ea34272380",
+  "datos/miteco-agua-masas-aguaspf-2015-a.geojson": "862af8054f37c5e6d4d1af54e00cb976953ea20981f47d86744b81aa77c644ce",
+  "datos/miteco-agua-excepcion-masas-aguaspf-a-oma.geojson": "1d6e1658dd2d9d9a7fe8f7561f2a7e70b2cff685a7c07970d91a47a3342361c0",
+  "datos/miteco-agua-excepcion-masas-aguasub.geojson": "c858b46a41f6adae1d0dc10280ea607f41e6f604d9044b17934a0fbc78c31dae",
+  "datos/miteco-agua-iasup-fosforo-total-2020.geojson": "beffd03435babc4fe465b667a5d0bab3d25d4f24dcec1ab0c72bece907480f95",
+  "datos/miteco-agua-iasup-fosforo-total-2021.geojson": "16a2ce6cd1c017d6596e972f4dd753aff81eda18a172a06851c429891c5e16bf",
+  "datos/miteco-agua-iasup-fosforo-total-2022.geojson": "a9793db2f94c646dbeb7d9f4a5551cc65877d12f3d449536d470b14650f9bb8e",
+  "datos/miteco-agua-iasup-grado-trofico-2021.geojson": "c54088f01ff37d721a5222416e21c5ad0f78813ed0de0ce5e5c9e376ddcb6762",
+  "datos/miteco-agua-iasup-grado-trofico-2022.geojson": "3256eb41f3ba995fd30ab241d2bcf5dd91e812fb58e423561f7823cf951a9308",
+  "datos/miteco-agua-iasup-macroinvertebrados-2023.geojson": "ebb0694ad2fc6a221971f90f494f1e357e5d280800ff9c90ab129de9ccfb2b6b",
+  "datos/miteco-agua-masas-aguasub-2005.geojson": "2f361c094e77dc83b13e4842558d6b97c5cca2fdf0567a017d821e50f331d03d",
+  "datos/miteco-cc-mc-inst-com-der-emision.geojson": "97183a0805ddbe31873d3461a8962a6123bdbb42345bbe0c7b7aac4deba6f10e",
+  "datos/miteco-agua-estado-eco-masas-aguaspf-2021-a.geojson": "11fee6343bb03eb45e7c8e1025e1370abd21bebcb7c3280f7214d1010b8574ce",
+  "datos/miteco-agua-zonas-sensibles-inter-2019-a.geojson": "b392ed474d6da3eddf5bded0403258da50f5efa749125eb980b959c0e60a8e4d",
+  "datos/miteco-agua-zonas-sensibles-inter-2023-a.geojson": "e32d796a331ae39501dd1ee03b628de3bd77c4f32f6fab95b920fc9469a0bb95",
+  "datos/miteco-agua-zonas-sensibles-q2011-a.geojson": "54ec0bd02aead7d44db94930d19f1257cb7edaf8d803462cf0a2123cdde7f8d0",
+  "datos/miteco-agua-zonas-vulnerables-2011.geojson": "51480496658edcba7694727fbfd82d8f14d27733c88e672ee09cc47925080d36",
+  "datos/miteco-agua-zonas-vulnerables-2015.geojson": "f543e060fd44878c43e14b29e7d6af61a1f8fc7e19c6aaa77d63d63fe9554a19",
+  "datos/miteco-agua-zonas-vulnerables-2021.geojson": "f385a12e1d2ad41b194656245d0dc7a499a47a9ee5cb55ed2ec2813ea6c1f8bf",
+  "datos/miteco-agua-zonprot-moluscos-2015.geojson": "934bd818281ff0494b55cf20a62b4389182a77d46ec762ba0d5f86b5fe941650",
+  "datos/miteco-agua-zonprot-potables-2015-l.geojson": "d30c4786cc1cd5e43e9ef479971d03c202d18886d91f190362cc99da5290dbd5",
+  "datos/miteco-agua-zonsen-captacion-inter-2019.geojson": "6cc805289b83288a1f2c75f2fb5919fd6d0a300873db27af2439196efa9f5f40",
+  "datos/miteco-agua-zonsen-captacion-inter-2023.geojson": "f3b32c346bbd826e1ffc8ce810b416e275332649749e0db459679167b2abec17",
+  "datos/miteco-agua-iasub-plaguicidas-2021.geojson": "e49cfd2182f1de8e5bf41c3c70373ef23fec68c9efb9304d8ce376c6af2ade95",
+  "datos/miteco-agua-aguasbanio25.geojson": "9ce988ce7eafc0a13c15b6d2b6723caea1a69c64494c3433855686b6eeaac909",
+  "datos/miteco-agua-iasub-intrusion-salina-2024.geojson": "b2b817c79f179337c3f41f8fc4149ec50ff586f4c352735670d72d876c08be11",
+  "datos/miteco-agua-iasub-nitratos-2024.geojson": "7cea15111cd15e7dfb1af8cdd49039a9af9f00bfe0b7ed75fa6f1574ac43932d",
+  "datos/miteco-agua-iasub-plaguicidas-2024.geojson": "0c1860f05b998b3a35430089b8d0ecf1f3148aade6883a2a24c6e291571cbde7",
+  "datos/miteco-agua-iasup-fitobentos-2024.geojson": "d47aa4eebefdf5fcc984b0e6d3da9ea0b97df8ac50ad52c8f7dc2c43a09b4653",
+  "datos/miteco-agua-iasup-grado-trofico-2024.geojson": "b1efa5e94d0c1b62bc76018246337d75855d04d0602c4867ef85a2606f01f851",
+  "datos/miteco-agua-iasup-macroinvertebrados-2024.geojson": "d93a90ee174bdc2d266860d386efcf2fdd424e774c0d9223387b0dbf3aba0c32",
+  "datos/miteco-agua-iasup-nitratos-2024.geojson": "86e1b980c259b67c2094739f9698d39b16e7d9036715870c8a122013573f1b8e",
+  "datos/miteco-agua-iasup-plaguicidas-2024.geojson": "fc41fb8d99c06736498d6166e2460117f0c9e605361b89aa5f4c27f0d4414446",
+  "datos/miteco-aemet-estaciones-comp.geojson": "2bcc66e434702c8029c12fb566159edb0ffcb41e3f5465d354d463f67320e4bb",
+  "datos/miteco-agua-zonas-vulnerables-2026.geojson": "1f0381e02232f5c2acd94d700c0cf55ede23446e802b1b4444225a3ffe7324b1",
+  "datos/valor_tasado.geojson": "9a6650bbc4a9963d6e20ca53db3a902740b0183149a6b0c1822a7227d0011127",
+  "datos/precio_suelo.geojson": "692f1fa8846aa816810f3b04bd58970da76e7502429e5988e65301652aeb3e2d",
+  "datos/vivienda_protegida.geojson": "e045f87e76fb168a28d3702e13ead3597c0d4c451dd8d681ad72b58ad9363074",
+  "datos/parque_viviendas.geojson": "20d3762ff914b6d9de823c33a986667e4ced85a9a1985863adec7fadeca28b2c",
+  "datos/demanda_calefaccion.geojson": "8d718bb2dfb98f474883daeb5b27bfd2798586f151ff1f2d45e490735ba0877c",
+  "datos/demanda_calef_vivienda.geojson": "241be8f4d6da70e931ed8abfa2a497bdfe0805b2810b90c59a500fad07f171e9",
+  "datos/superficie_media_vivienda.geojson": "de62acf58f8623592c572100b82be1cf3717143536e914b43ca8fcc02ac95b3c",
+  "datos/subastas_judiciales.geojson": "fd21d3581d1ce1ff03b018b3e8d4b58bbf5c3b3ab01347ad6578281a61e94048",
+  "datos/telecom_geografico.geojson": "59ddaa51475a8318548c1a9a490f942a0ed2be1326f46d8816842179bda79334",
+  "datos/flota_espanola.geojson": "c9c0766b2d5f7644f55ba497ad54f17428d948c6f9f50117f94daf7bc90ac5b2",
+  "datos/recarga_vehiculos.geojson": "29e09a73608824702bcaaf67abaf0d2697d02f8cc0b4c13fe321aeb9c1fe85be",
+  "datos/guardia_civil_dependencias.geojson": "33fee65b440e69b8970def0262e344e25134e6d8b766add00ac8806edbb4b3a9",
+  "datos/zonas-portuarias.geojson": "aecb841b7a199f45390abf986182be280bb3d71a542db2f2b3447180987ce21c",
+  "datos/caladas-portuarias.geojson": "1021d9d29d09eff6ff8d81193dbfd86200171c7be3b0a2a2abd6dcc9b7f959e8",
+  "datos/instalaciones-emision.geojson": "de1974cf854c0d6a2d1545cc5768941619efcdb28828ec3ad1a2dc237f36e579",
+  "datos/estaciones-calidad-aire.geojson": "9265a235c94c8759d5aa3342d05f020785bf5892166c7ae4267cb65b0dc7dd34",
+  "datos/aeropuertos-evaluacion.geojson": "3c35940402894deef7bf6d47505c094f6099e49e5d62917a5d2f4429af42ccbc",
+  "datos/aglomeraciones-ruido.geojson": "dca577dbe36cc4dde2037a5d785c471fe71926722f9464a5dcf415ff7ebabed2",
+  "datos/ruido-aeropuertos-lden.geojson": "decddd72d8338fb675610681edca74ef1a1a75549856da14ce84bbcccb8cebfc",
+  "datos/demarcaciones-marinas.geojson": "853a8f616061d659cdc485ac08d07d0a7d4394760e3e93624b784f2b8135ef70",
+  "datos/poem-ambito.geojson": "6a701a943dd7c51d03f5f52220e4cb73c1193da8365cab09c1f76cb1071423e5",
+  "datos/sondeos-catalogo.geojson": "0d9ce4823db46983f1082d580d42151ba39d3b1bba24bf453e01a56be73540f0",
+  "datos/censo-vertidos.geojson": "b78900a09b11e30d2c3019a24fbea4d30beccd2d033a3417331c400b8011cc1c",
+  "datos/catastro-minero.geojson": "a122afe4f9db1fa5e59ffae678fc450857850c0a631e04b63f73170255f6086c",
+  "datos/ganado-pac-madrid.geojson": "87e25734326ca505c7bfb66e088c6ff985eb7406af4df6a193bec7a5b6d5b580",
+  "datos/clases-agrologicas-madrid.geojson": "91dcf591d566cb0a5e147bc020cbec1abef847160b5e40ce9f32791d69530310",
+  "datos/vegetacion-madrid-1998.geojson": "160c3eb0cfb66a2263646688cae2cd5f4fb1c9c4c13ae79d584ce19498cb02eb",
+  "datos/calidad-paisaje-madrid.geojson": "1e465b7e87766f4be8cb05d8ce60844970f9a12809198f2c08263015fc193a5b",
+  "datos/fragilidad-paisaje-madrid.geojson": "60187a668ec50817934a2b00860c6641cf2a182f25cba446f0acfe36c9dad97d",
+  "datos/parque-forestal-madrid.geojson": "cc094cf684961765b7c826da9753e1d05abeef78d7862a37c84816f706df0e4b",
+  "datos/fosas-guerra-civil.geojson": "ae4729d25b1baab54b44269fd38517df3ed7c8535f982cc41cec33a9f767af0c",
+  "datos/bombardeos-euskadi.geojson": "3dc7b675975b88fa4e74fc059458fc7140e655e33516205b755f85b94cb9dc58",
+  "datos/cofradias-pescadores-canarias.geojson": "d3f1ddb5c0e9bb34553b37e73280117ebd91b27baf27aba5e005969d4107f10e",
+  "datos/comarcas-vina-tenerife.geojson": "847cb66ef5bc46c482af7035b97c9fcaf684ca03423af3e233046ec421aa685a",
+  "datos/miteco-agua-masas-aguaspf-2027-a.geojson": "9fdd2d845209cd1b2faf3fea5e20ec8db08dff410019e1242898e84902df7d9a",
+  "datos/miteco-agua-uudd-urbana-2027-a.geojson": "ae59c189e4078b24edf2ec3ada8db4eed4150cc22289b94c369cbeef8b01fca3",
+  "datos/miteco-agua-masas-aguasub-2027.geojson": "e1a07408ce49cea2434763f5279e87757f203073a1417460782cd073ccdb8d79",
+  "datos/miteco-costas-zim-laminas-q100.geojson": "997c01df14a66037674f1864f17586b265860ebcaf855eac9ed03106353c5b16",
+  "datos/miteco-agua-masas-aguaspf-2021-a.geojson": "547e40d0adf04a75126cb59a405303c1244d1525c7c38cbd896719d1ead8ee7e",
+  "datos/miteco-agua-estado-masas-aguaspf-2027-a-global.geojson": "a83761b4b280ac1a08d58a3cd385a8d5079be55dd6d1a46dd2756902b55d86d5",
+  "datos/miteco-agua-estado-masas-aguaspf-2027-a-qui.geojson": "a83761b4b280ac1a08d58a3cd385a8d5079be55dd6d1a46dd2756902b55d86d5",
+  "datos/miteco-agua-zonas-vulnerables-2019.geojson": "637a6c84dcb847766c2b55072a7fba9bd080ce8edbe21bf3bcbe925bb8db6881",
+  "datos/miteco-agua-zi-laminas-q50.geojson": "1e3af721c47424b3f77822adfe81110d59aad2afbb035ef662eddefa3af8e2f5"
+ },
+ "no_verificado": [
+  "Hermes",
+  "commit desplegado",
+  "fuentes externas",
+  "cobertura espacial",
+  "última y próxima ejecución",
+  "pruebas en producción",
+  "errores JS de otros usuarios"
+ ]
+}

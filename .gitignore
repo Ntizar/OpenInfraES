@@ -76,3 +76,6 @@ datos/store/*_recibo.json
 datos/duplicados.json
 datos/gtfs/cache/
 datos/gtfs/.listo
+
+!/ESTADO.json
+!/estado.html

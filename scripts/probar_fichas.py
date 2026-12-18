@@ -1,0 +1,48 @@
+"""Prueba con Chromium sobre el visor servido localmente."""
+import json
+import os
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+base = os.getenv("OPENINFRA_URL", "http://127.0.0.1:8765/")
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM"))
+    for ancho in (390, 820, 1440):
+        pagina = browser.new_page(viewport={"width": ancho, "height": 850})
+        pagina.set_default_timeout(12000)
+        errores, peticiones = [], []
+        pagina.on("pageerror", lambda e: errores.append(str(e)))
+        pagina.on("request", lambda r: peticiones.append(r.url))
+        if os.getenv("LEAFLET_LOCAL"):
+            pagina.route("**/leaflet.js", lambda r: r.fulfill(
+                path=os.environ["LEAFLET_LOCAL"], content_type="application/javascript",
+                headers={"access-control-allow-origin": "*"}))
+        pagina.goto(base, wait_until="domcontentloaded")
+        pagina.wait_for_function("window.CATALOGO && typeof FUENTES !== 'undefined' && FUENTES")
+        pagina.evaluate("""async () => {
+          const c=CAPAS.find(x=>x.id==='miteco-agua-iasup-fosforo-total-2024');
+          const f=(await (await fetch(c.fichero)).json()).features.find(x=>x.properties.cod_estacion==='045040100');
+          const p={...f.properties,url:'https://example.org/?a=1&b=2',link:'javascript:alert(1)'};
+          for(let i=0;i<35;i++)p['atributo'+i]=i;
+          abrirFicha(p,c,[42.121,2.75749]);
+        }""")
+        pagina.locator("[data-original] summary").click()
+        assert "atributo34" in pagina.locator("[data-original] pre").inner_text()
+        pagina.locator("[data-serie] summary").click()
+        pagina.wait_for_function("document.querySelector('[data-serie] div').textContent.includes('0.0058')")
+        assert pagina.locator('#panel-dato-cuerpo a[href^="javascript:"]').count() == 0
+        assert pagina.locator('#panel-dato-cuerpo a[href^="https://example.org"]').first.get_attribute("href").endswith("&b=2")
+        with pagina.expect_download() as descarga:
+            pagina.locator("#pd-json").click()
+        d = json.loads(Path(descarga.value.path()).read_bytes())
+        assert d["historico"]["valores"]["2024"] == d["propiedades"]["promediode"]
+        assert d["coordenadas"] == [2.75749, 42.121] and d["fuente"] and d["catalogo"]
+        n = sum("/datos/fuentes.json" in u for u in peticiones)
+        assert n == 1, n
+        pagina.goto(base+"estado.html")
+        pagina.wait_for_function("document.querySelector('#aviso').textContent.startsWith('Diagnóstico')")
+        assert pagina.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        assert not errores, errores
+        print(ancho, "OK", n, "petición a fuentes.json")
+        pagina.close()
+    browser.close()

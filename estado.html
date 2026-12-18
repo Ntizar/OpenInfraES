@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estado · OpenInfraES</title>
+<style>
+body{max-width:880px;margin:auto;padding:20px;font:16px/1.5 system-ui;color:#172c39}
+nav{display:flex;gap:20px;border-bottom:3px solid #086563;padding:12px 0}
+a{color:#075b60}h1{font-size:1.75rem}p,summary{padding:8px 0;margin:0}
+summary{cursor:pointer;border-top:1px solid #bdcbce}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<nav><a href="./">OpenInfraES · Mapa</a><a href="catalogo.html">Catálogo</a><a href="ESTADO.json">JSON</a></nav>
+<main><h1>Estado del sistema</h1><p id="aviso" role="status">Comprobando…</p><section id="datos"></section></main>
+<script>
+const caja=document.querySelector('#datos'), aviso=document.querySelector('#aviso');
+function fila(t,v){
+ const n=document.createElement('p');n.textContent=t+' · '+v;caja.append(n);return n;
+}
+function lista(t,v){
+ const n=document.createElement('details'),s=document.createElement('summary'),p=document.createElement('pre');
+ s.textContent=t+' · '+Object.keys(v).length;p.textContent=Array.isArray(v)?v.join('\n'):JSON.stringify(v,null,2);
+ n.append(s,p);caja.append(n);
+}
+async function obtener(url){
+ const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(10000)});
+ if(!r.ok)throw Error(r.status);
+ return r.json();
+}
+async function cargar(){
+ const d=await obtener('ESTADO.json');
+ aviso.textContent='Diagnóstico '+d.estado+' · '+d.generado;
+ fila('Alcance',d.alcance);
+ fila('Catálogo',d.capas+' entradas · '+d.capas_visor+' en el índice del visor · '+d.campos+' campos distintos');
+ fila('Registros declarados',d.registros_declarados.toLocaleString('es-ES'));
+ fila('Integridad',d.huellas.con_huella+' archivos con huella de '+d.huellas.ficheros+' examinados');
+ for(const [t,url,val] of [
+  ['API','/api/salud',x=>x.sitio==='OpenInfraES'&&x.estado==='ok'?'responde':'respuesta inesperada'],
+  ['MCP · metadatos','/api/mcp',x=>x.servidor==='mcp-openinfra'?x.herramientas+' herramientas · '+x.capas+' capas':'respuesta inesperada'],
+  ['Catálogo servido','datos/catalogo.json',x=>x.generado===d.catalogo&&x.total===d.capas?'misma fecha y recuento':'diagnóstico desactualizado']]){
+  const n=fila(t,'consultando…'),inicio=performance.now();
+  obtener(url).then(x=>n.textContent=t+' · '+val(x)+' · '+Math.round(performance.now()-inicio)+' ms')
+   .catch(()=>n.textContent=t+' · no verificado (fallo de consulta)');
+ }
+ lista('Caducadas al generar el catálogo',d.caducadas_en_catalogo);
+ lista('Sin recuento',d.sin_recuento);lista('Organismos',d.organismos);
+ lista('Sin endpoint en catálogo',d.sin_url_catalogo);
+ lista('ID solo en catálogo',d.solo_catalogo);lista('ID solo en visor',d.solo_visor);
+ lista('Errores de integridad',d.huellas.errores);lista('Deuda registrada',d.huellas.deuda);
+ lista('Grupos de archivos idénticos',d.huellas.duplicados);
+ lista('SHA-256 de archivos del visor',d.sha256);lista('Sin verificar',d.no_verificado);
+}
+cargar().catch(()=>aviso.textContent='Error al consultar el diagnóstico');
+</script></html>
