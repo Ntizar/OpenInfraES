@@ -37,6 +37,12 @@ class Consolidacion(unittest.TestCase):
 
         cat = get("datos/catalogo.json")["capas"]
         api = get("api/mcp")
+        fuentes = get("api/fuentes")["capas"]
+        self.assertEqual({x["id"] for x in fuentes if x["catalogo"]}, set(cat))
+        ficha = get("api/fuentes?capa=aforos")
+        rpc = get("api/mcp", {"jsonrpc":"2.0", "id":4, "method":"tools/call",
+                  "params":{"name":"es.datos.fuente","arguments":{"capa":"aforos"}}})
+        self.assertEqual(ficha, rpc["result"]["structuredContent"])
         self.assertEqual(api["capas"], len(cat))
         for familia in lagos.FAMILIAS:
             d = get(f"indicadores/series-{familia}.json")
@@ -96,3 +102,12 @@ class Consolidacion(unittest.TestCase):
             with self.assertRaises(ValueError):
                 guardar(ruta, {"agua": 3})
             self.assertEqual(ruta.read_text(), "{")
+
+    def test_fuentes(self):
+        from scripts.estado_fuente import resumen, web
+        self.assertIsNone(web("javascript:alert(1)"))
+        self.assertEqual(resumen("x", {}, {}, {})["vigencia"], "sin verificar")
+        self.assertEqual(resumen("x", dict(ttl_segundos=10, edad_dias=0, caducado=False), {}, {})["vigencia"], "en plazo")
+        m = servidor_nan.mcp_mod()
+        self.assertTrue(m.t_datos_fuente({"capa": "../datos"})["isError"])
+        self.assertEqual(m.consultar_fuentes("aforos")["integridad"]["estado"], "coincide")
