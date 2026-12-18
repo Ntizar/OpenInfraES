@@ -484,7 +484,10 @@ def t_datos_catalogo(args: dict) -> dict:
         original = c["capas"].get(destino) or x
         unicas.setdefault(original["id"], original)
     capas = sorted(unicas.values(), key=prioridad)
-    limite = int(args.get("limit") or 40)
+    inicio, limite = args.get("offset", 0), args.get("limit", 40)
+    if type(inicio) != int or inicio < 0 or type(limite) != int or not 1 <= limite <= 1000:
+        return error("es.datos.catalogo", "offset debe ser entero no negativo y limit entero de 1 a 1000")
+
     filas = [
         {
             "id": x["id"],
@@ -500,12 +503,13 @@ def t_datos_catalogo(args: dict) -> dict:
             "edad_dias": x.get("edad_dias"),
             "caducado": x.get("caducado"),
         }
-        for x in capas[:limite]
+        for x in capas[inicio:inicio+limite]
     ]
     datos = {
         "totalCapas": len(c["capas"]),
         "coincidencias": len(capas),
-        "devueltas": len(filas),
+        "offset": inicio, "siguiente": inicio+limite if inicio+limite < len(capas) else None,
+             "devueltas": len(filas),
         "resumen": c.get("resumen"),
         "capas": filas,
     }
@@ -1960,10 +1964,13 @@ def t_capa_lista(args: dict) -> dict:
                 break
     cat = catalogo()["capas"]
     devueltas.sort(key=lambda c: prioridad(cat.get(c["id"], c)))
-    limite = max(1, min(int(args.get("limit") or 25), len(capas)))
+    inicio, limite = args.get("offset", 0), args.get("limit", 25)
+    if type(inicio) != int or inicio < 0 or type(limite) != int or not 1 <= limite <= 1000:
+        return error("es.capa.lista", "offset debe ser entero no negativo y limit entero de 1 a 1000")
+
     con_campos = args.get("campos") is not False
     filas = []
-    for c in devueltas[:limite]:
+    for c in devueltas[inicio:inicio+limite]:
         dic = _esquema_de(c["id"])
         fila = {"id": c["id"], "grupo": c.get("grupo"), "subgrupo": c.get("subgrupo"), "etiqueta": c.get("etiqueta"),
                 "fichero": c.get("rel"), "objetos": c.get("objetos"),
@@ -1990,6 +1997,7 @@ def t_capa_lista(args: dict) -> dict:
     else:
         datos_sugerencia = None
     datos = {"totalCapas": len(capas), "coincidencias": len(devueltas),
+             "offset": inicio, "siguiente": inicio+limite if inicio+limite < len(devueltas) else None,
              "devueltas": len(filas), "grupos": grupos, "capas": filas,
              "nota": "campos = los del primer objeto leído; el tipo es el del JSON, no el del dato"}
     if datos_sugerencia:
@@ -4944,7 +4952,8 @@ HERRAMIENTAS = [
                 "solo_oficiales": {"type": "boolean", "description": "Solo capas de organismo productor"},
                 "solo_caducadas": {"type": "boolean", "description": "Solo capas fuera de su TTL"},
                 "licencia_pendiente": {"type": "boolean", "description": "Solo capas originales con licencia pendiente de evaluación"},
-                "limit": {"type": "number", "description": "Máximo de capas a devolver (por defecto 40)"},
+                "offset": {"type": "integer", "minimum": 0, "description": "Desde cero. Continuar con siguiente hasta recibir null."},
+                "limit": {"type": "integer", "minimum": 1, "maximum": 1000, "description": "Máximo de capas a devolver (por defecto 40)"},
             },
         },
         "ejemplo": {},
@@ -5139,7 +5148,8 @@ HERRAMIENTAS = [
             "properties": {
                 "filtro": {"type": "string", "description": "Texto libre: 'cementerio', 'incendio', 'patrimonio'..."},
                 "grupo": {"type": "string", "description": "Grupo del visor: 'Ciudad', 'Riesgo', 'Agua'..."},
-                "limit": {"type": "number", "description": "Cuántas capas devolver (por defecto 25)"},
+                "offset": {"type": "integer", "minimum": 0, "description": "Desde cero. Continuar con siguiente hasta recibir null."},
+                "limit": {"type": "integer", "minimum": 1, "maximum": 1000, "description": "Cuántas capas devolver (por defecto 25)"},
                 "campos": {"type": "boolean", "description": "Incluir los campos de cada capa (por defecto sí)"},
             },
         },

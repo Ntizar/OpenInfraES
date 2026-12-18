@@ -50,3 +50,14 @@ class Consolidacion(unittest.TestCase):
             self.assertEqual(r["total"], len(d["series"]))
             self.assertEqual(r["siguiente"], 3)
             self.assertTrue(consulta(limite=0)["isError"])
+
+    def test_paginas(self):
+        mcp = servidor_nan.mcp_mod()
+        for consulta in (mcp.t_capa_lista, mcp.t_datos_catalogo):
+            def pagina(i, n):
+                return consulta({"offset": i, "limit": n, "campos": False})["structuredData"]
+            primera = pagina(0, 3)
+            segunda = pagina(primera["siguiente"], 3)
+            self.assertEqual(primera["capas"]+segunda["capas"], pagina(0, 6)["capas"])
+            self.assertTrue(consulta({"offset": -1})["isError"])
+            self.assertIsNone(pagina(primera["coincidencias"], 1)["siguiente"])
