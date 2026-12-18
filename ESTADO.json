@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-18T09:03:19+00:00",
+ "generado": "2026-12-18T09:11:16+00:00",
  "catalogo": "2026-12-17T22:08:59",
  "sha_catalogo": "3731115b5961b8d9170327844b5554cbb92b8288d06aa00a0d12ddf8714c5d18",
  "estado": "degradado",
@@ -119,27 +119,22 @@
   "trafico-imd"
  ],
  "huellas": {
-  "ficheros": 948,
-  "con_huella": 932,
+  "ficheros": 990,
+  "con_huella": 974,
   "sin_sellar": 0,
-  "linaje": 785,
-  "licencia": 779,
+  "linaje": 827,
+  "licencia": 821,
   "errores": [],
   "avisos": [],
   "deuda": [
    [
+    "sin_licencia",
+    "datos/adif_tramos_recibo.json",
+    1
+   ],
+   [
     "sin_url",
     "datos/adif_tramos_recibo.json",
-    1
-   ],
-   [
-    "sin_licencia",
-    "datos/adif_tramos_recibo.json",
-    1
-   ],
-   [
-    "sin_licencia",
-    "datos/aeropuertos_recibo.json",
     1
    ],
    [
@@ -148,14 +143,24 @@
     1
    ],
    [
-    "sin_url",
-    "datos/agregados.json",
-    5
+    "sin_licencia",
+    "datos/aeropuertos_recibo.json",
+    1
    ],
    [
     "sin_licencia",
     "datos/agregados.json",
     5
+   ],
+   [
+    "sin_url",
+    "datos/agregados.json",
+    5
+   ],
+   [
+    "sin_fecha",
+    "datos/alertas-gdacs_recibo.json",
+    1
    ],
    [
     "sin_licencia",
@@ -164,11 +169,6 @@
    ],
    [
     "sin_fecha",
-    "datos/alertas-gdacs_recibo.json",
-    1
-   ],
-   [
-    "sin_url",
     "datos/carburantes_recibo.json",
     53
    ],
@@ -178,7 +178,7 @@
     53
    ],
    [
-    "sin_fecha",
+    "sin_url",
     "datos/carburantes_recibo.json",
     53
    ],
@@ -198,12 +198,12 @@
     1
    ],
    [
-    "sin_licencia",
+    "sin_fecha",
     "datos/dgt_electrolineras_recibo.json",
     53
    ],
    [
-    "sin_fecha",
+    "sin_licencia",
     "datos/dgt_electrolineras_recibo.json",
     53
    ],
@@ -218,7 +218,7 @@
     1
    ],
    [
-    "sin_url",
+    "sin_fecha",
     "datos/estaciones-cercanias_recibo.json",
     1
    ],
@@ -228,7 +228,7 @@
     1
    ],
    [
-    "sin_fecha",
+    "sin_url",
     "datos/estaciones-cercanias_recibo.json",
     1
    ],
@@ -248,19 +248,14 @@
     1
    ],
    [
-    "sin_url",
-    "datos/hermes/_recibo_hermes.json",
-    7
-   ],
-   [
     "sin_fecha",
     "datos/hermes/_recibo_hermes.json",
     7
    ],
    [
     "sin_url",
-    "datos/irewater_hib_edar_recibo.json",
-    1
+    "datos/hermes/_recibo_hermes.json",
+    7
    ],
    [
     "sin_licencia",
@@ -269,11 +264,16 @@
    ],
    [
     "sin_url",
-    "datos/irewater_hib_nuts2_recibo.json",
+    "datos/irewater_hib_edar_recibo.json",
     1
    ],
    [
     "sin_licencia",
+    "datos/irewater_hib_nuts2_recibo.json",
+    1
+   ],
+   [
+    "sin_url",
     "datos/irewater_hib_nuts2_recibo.json",
     1
    ],
@@ -288,22 +288,22 @@
     53
    ],
    [
-    "sin_url",
-    "datos/nap_lineas_cercanias-renfe_recibo.json",
-    1
-   ],
-   [
     "sin_licencia",
     "datos/nap_lineas_cercanias-renfe_recibo.json",
     1
    ],
    [
     "sin_url",
+    "datos/nap_lineas_cercanias-renfe_recibo.json",
+    1
+   ],
+   [
+    "sin_licencia",
     "datos/nap_lineas_metro-madrid_recibo.json",
     1
    ],
    [
-    "sin_licencia",
+    "sin_url",
     "datos/nap_lineas_metro-madrid_recibo.json",
     1
    ],
@@ -333,12 +333,12 @@
     1
    ],
    [
-    "sin_licencia",
+    "sin_fecha",
     "datos/oficial/_recibo_oficial.json",
     14
    ],
    [
-    "sin_fecha",
+    "sin_licencia",
     "datos/oficial/_recibo_oficial.json",
     14
    ],
@@ -368,7 +368,7 @@
     1
    ],
    [
-    "sin_url",
+    "sin_fecha",
     "datos/simplificado/_recibo.json",
     19
    ],
@@ -378,12 +378,12 @@
     19
    ],
    [
-    "sin_fecha",
+    "sin_url",
     "datos/simplificado/_recibo.json",
     19
    ],
    [
-    "sin_url",
+    "sin_fecha",
     "datos/sismos_recibo.json",
     1
    ],
@@ -393,7 +393,7 @@
     1
    ],
    [
-    "sin_fecha",
+    "sin_url",
     "datos/sismos_recibo.json",
     1
    ],

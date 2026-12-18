@@ -46,6 +46,24 @@ def slug(texto):
     return s or "sin-nombre"
 
 
+def identificadores(grupos):
+    # La última variante ordenada era la que sobrevivía en el archivo antiguo.
+    # Reservar todos los nombres naturales antes de asignar sufijos.
+    ocupados = {slug(v) for v in grupos}
+    usados, ids = set(), {}
+    for valor in sorted(grupos, reverse=True):
+        base = clave = slug(valor)
+        n = 1
+        while clave in usados:
+            n += 1
+            clave = f"{base}-{n}"
+            if clave in ocupados:
+                clave = base
+        usados.add(clave)
+        ids[valor] = clave
+    return ids
+
+
 def caja(geom):
     x0 = y0 = 1e9
     x1 = y1 = -1e9
@@ -85,10 +103,11 @@ def partir(capa, fichero, campo, campo_etiqueta):
         shutil.rmtree(carpeta)
     os.makedirs(carpeta)
 
+    ids = identificadores(grupos)
     partes = []
     for valor, fs in sorted(grupos.items()):
         etiqueta = str((fs[0].get("properties") or {}).get(campo_etiqueta) or valor)
-        nombre = slug(valor) + ".geojson"
+        nombre = ids[valor] + ".geojson"
         cajas = [c for c in (caja(f.get("geometry")) for f in fs) if c]
         bbox = None
         if cajas:
@@ -97,7 +116,7 @@ def partir(capa, fichero, campo, campo_etiqueta):
         with open(os.path.join(carpeta, nombre), "w", encoding="utf-8") as fh:
             json.dump({"type": "FeatureCollection", "features": fs}, fh,
                       ensure_ascii=False, separators=(",", ":"))
-        partes.append({"slug": slug(valor), "valor": valor, "etiqueta": etiqueta,
+        partes.append({"slug": ids[valor], "valor": valor, "etiqueta": etiqueta,
                        "fichero": nombre, "n": len(fs), "bbox": bbox,
                        "bytes": os.path.getsize(os.path.join(carpeta, nombre))})
     indice = {"capa": capa, "base": fichero, "campo": campo, "total": len(feats),

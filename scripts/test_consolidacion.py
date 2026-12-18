@@ -61,3 +61,20 @@ class Consolidacion(unittest.TestCase):
             self.assertEqual(primera["capas"]+segunda["capas"], pagina(0, 6)["capas"])
             self.assertTrue(consulta({"offset": -1})["isError"])
             self.assertIsNone(pagina(primera["coincidencias"], 1)["siguiente"])
+
+    def test_particiones(self):
+        from collections import Counter
+        from scripts import partir, auditar_capas
+        valores = ["Ávila", "AVILA", "avila", "avila-2"]
+        ids = partir.identificadores(valores)
+        self.assertEqual(len(set(ids.values())), len(valores))
+        self.assertEqual(ids, partir.identificadores(valores[::-1]))
+        rutas = auditar_capas.partes_del_visor()
+        def elementos(path):
+            return Counter(json.dumps(x, sort_keys=True) for x in json.loads(
+                (lagos.RAIZ / path).read_bytes())["features"])
+        partes = Counter()
+        for ruta, cid in rutas.items():
+            if cid == "patrimonio-ign":
+                partes.update(elementos(ruta))
+        self.assertEqual(partes, elementos("datos/patrimonio_ign.geojson"))

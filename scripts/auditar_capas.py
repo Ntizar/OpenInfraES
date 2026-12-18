@@ -22,7 +22,7 @@ BLOQUE = re.compile(r'\{\s*id:"([^"]+)"(.*?)\n\s*\},?\n', re.S)
 
 
 def capas_del_visor():
-    """El inventario sale de datos/capas.json (lo genera capas.py desde index.html).
+    """El inventario sale de datos/capas.json (lo genera catalogo_ia.py desde index.html).
 
     Parsear el HTML a mano con regex falla: hay capas con funciones dentro (`filtro: f => {...}`)
     y los bloques anidados rompen cualquier conteo de llaves.
@@ -58,6 +58,33 @@ def ficheros_de_datos():
     return sorted(fuera, key=lambda x: -x["mb"])
 
 
+def partes_del_visor():
+    """Resuelve los índices declarados y rechaza rutas repetidas o ausentes."""
+    if __package__:
+        from .catalogo_ia import _parsea_visor
+    else:
+        from catalogo_ia import _parsea_visor
+    archivos = {}
+    for cid, capa in _parsea_visor().items():
+        carpeta = capa.get("carpeta")
+        if not carpeta:
+            continue
+        with open(os.path.join(RAIZ, carpeta, "index.json"), encoding="utf-8") as f:
+            idx = json.load(f)
+        if idx["capa"] != cid or sum(p["n"] for p in idx["partes"]) != idx["total"]:
+            raise ValueError(f"{cid}: índice incoherente")
+        slugs = set()
+        for p in idx["partes"]:
+            ruta = carpeta + "/" + p["fichero"]
+            if ruta in archivos or p["slug"] in slugs:
+                raise ValueError(f"{cid}: parte repetida {ruta}")
+            if not os.path.isfile(os.path.join(RAIZ, ruta)):
+                raise ValueError(f"{cid}: falta {ruta}")
+            slugs.add(p["slug"])
+            archivos[ruta] = cid
+    return archivos
+
+
 def main() -> int:
     capas = capas_del_visor()
     fich = ficheros_de_datos()
@@ -67,7 +94,8 @@ def main() -> int:
             por_fichero[c["fichero"]].append(c)
 
     # 1) ficheros que existen y ninguna capa enseña
-    huerfanos = [f for f in fich if f["fichero"] and f["fichero"] not in por_fichero]
+    partes = partes_del_visor()
+    huerfanos = [f for f in fich if f["fichero"] and f["fichero"] not in por_fichero and f["fichero"] not in partes]
     # 2) un mismo fichero en dos capas = el mismo dato dos veces
     repetidos = {k: v for k, v in por_fichero.items() if len(v) > 1}
     # 3) capas que declaran un fichero que no existe
@@ -88,7 +116,7 @@ def main() -> int:
     res = {
         "capas": len(capas),
         "ficheros": len(fich),
-        "huerfanos": huerfanos,
+        "huerfanos": huerfanos, "partes": len(partes),
         "repetidos": [{"fichero": k, "capas": [x["id"] for x in v]} for k, v in repetidos.items()],
         "rotas": [c["id"] for c in rotas],
         "tematicos": tematicos,
@@ -98,7 +126,7 @@ def main() -> int:
         return 0
 
     print(f"capas en el visor: {res['capas']} · ficheros de datos: {res['ficheros']}")
-    print(f"\n== DATOS QUE EXISTEN Y NO SE VEN ({len(huerfanos)})")
+    print(f"\n== ARCHIVOS SIN REFERENCIA DIRECTA O POR PARTES ({len(huerfanos)})")
     for f in huerfanos:
         print(f"   {f['mb']:>7.2f} MB  {f['fichero']}   [{f['fuente'] or 'sin fuente en el recibo'}]")
     print(f"\n== EL MISMO FICHERO EN DOS CAPAS ({len(repetidos)})")
