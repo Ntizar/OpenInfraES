@@ -1,5 +1,7 @@
 # OpenInfraES — la infraestructura de España, en datos
 
+[Estado del sistema](estado.html) · [Diagnóstico JSON](ESTADO.json) · [Operación](docs/HERMES.md) · [Relevo](docs/HANDOFF.md)
+
 ![OpenInfraES — el visor con embalses y depuradoras sobre el centro de España](docs/img/visor.png)
 
 [Madrid en el mapa](https://openinfraes-ntizar-ntizar.apps.nan.builders/#madrid) · **[Comparador de Madrid](https://openinfraes-ntizar-ntizar.apps.nan.builders/madrid.html)** · [Fuentes y método](docs/ATLAS-MADRID.md) · 179 municipios, 21 distritos y 131 barrios.
@@ -203,7 +205,7 @@ En la VM, configura **todos** los crons (vivo, diario, semanal) para que pasen p
 bash /ruta/OpenInfraES/scripts/refresco_con_bloqueo.sh bash ~/.hermes/scripts/openinfra-semanal.sh
 ```
 
-Usa la misma forma para los otros dos crons. El bloqueo cubre desde la descarga hasta el commit/push. En cada cron, termina todas las descargas y transformaciones **antes** de ejecutar `python scripts/huellas.py --sellar` y luego `python scripts/validar.py`. No vuelvas a modificar datos entre sellado y publicación. Si falla un productor, conserva la pareja anterior; no selles una descarga incompleta ni tapes una discrepancia de huella. Los recibos con estado heredado indican el último dato bueno, no un dato recién medido.
+Usa la misma forma para los otros dos crons. El bloqueo cubre desde la descarga hasta el commit/push. En cada cron, sigue la [secuencia de prevalidación](docs/HERMES.md) antes de descargar y antes de sellar. La validación final es obligatoria. No vuelvas a modificar datos entre sellado y publicación. Si falla un productor, conserva la pareja anterior; no selles una descarga incompleta ni tapes una discrepancia de huella. Los recibos con estado heredado indican el último dato bueno, no un dato recién medido.
 
 ## Capas visibles y perfil municipal
 
@@ -369,7 +371,9 @@ curl -sS https://openinfraes-ntizar-ntizar.apps.nan.builders/api/chat \
 
 ## Consultar el MCP
 
-La URL del conector es `https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp`. Con GET se abre la guía de conexión. Con POST se envían peticiones JSON-RPC 2.0. El registro incluye 44 herramientas sobre las mismas capas del visor y otros productos, incluidas las seis del INE y las dos que federan el MCP de ¿Cómo va España? Consulta `tools/list` para conocer el inventario exacto y los argumentos de cada herramienta.
+Para recorrer las capas, usa `es.capa.lista` con `{"campos":false,"limit":25,"offset":0}` y continúa con `siguiente` hasta recibir null. Para el histórico de fósforo, llama a `es.agua.lagos` con `{"familia":"fosforo-total","estacion":"045040100"}`. Las fichas de las capas anuales permiten consultar la misma serie.
+
+La URL del conector es `https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp`. Con GET se abre la guía de conexión. Con POST se envían peticiones JSON-RPC 2.0. El registro incluye 45 herramientas sobre las mismas capas del visor y otros productos, incluidas las seis del INE y las dos que federan el MCP de ¿Cómo va España? Consulta `tools/list` para conocer el inventario exacto y los argumentos de cada herramienta.
 
 ```bash
 curl -sS https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp \
@@ -433,7 +437,7 @@ El monitor está programado dos veces por hora. Una versión inesperada, una cif
 | Entradas en el catálogo | **383** |
 | Organismos citados | **40** |
 | Capas servidas por WMS (imagen) | 12 |
-| Tamaño de `datos/` | 869 MB |
+| Tamaño de `datos/` | 870 MB |
 
 El refresco horario intenta actualizar las series de energía, tráfico, meteorología y horarios. Cada fuente tiene su propia frecuencia y puede fallar. La resolución de cinco minutos de una serie no implica que la copia publicada tenga cinco minutos de antigüedad. Para REE y ENTSO-E, el MCP advierte cuando la edad supera 90 minutos. El boletín de Meteoalarm y los polígonos de AEMET se comprueban por separado.
 

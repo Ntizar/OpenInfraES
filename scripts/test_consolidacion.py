@@ -1,0 +1,80 @@
+import json
+import threading
+import unittest
+from pathlib import Path
+from urllib.request import urlopen, Request
+from http.server import ThreadingHTTPServer
+
+import servidor_nan
+from scripts import series_lagos as lagos
+from scripts import prevalidar
+
+
+class Consolidacion(unittest.TestCase):
+    def test_sin_recibo_nuevo(self):
+        recibo = {"sha256": "anterior"}
+        with self.assertRaisesRegex(ValueError, "sin recibo"):
+            prevalidar.comprobar(Path("capa.geojson"), recibo, recibo.copy(), "nuevo")
+
+    def test_lagos(self):
+        for familia in lagos.FAMILIAS:
+            d = lagos.indice(familia)
+            self.assertGreater(d["objetos"], 0)
+            self.assertEqual(d["objetos"], len(d["series"]))
+            self.assertEqual(len(set(tuple(r[:3]) for r in d["series"])), len(d["series"]))
+
+    def test_http(self):
+        server = ThreadingHTTPServer(("127.0.0.1", 0), servidor_nan.Handler)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        base = f"http://127.0.0.1:{server.server_port}/"
+
+        def get(ruta, body=None):
+            data = json.dumps(body).encode() if body else None
+            with urlopen(Request(base+ruta, data, {"Content-Type":"application/json"}), timeout=15) as r:
+                return json.load(r)
+
+        cat = get("datos/catalogo.json")["capas"]
+        api = get("api/mcp")
+        self.assertEqual(api["capas"], len(cat))
+        for familia in lagos.FAMILIAS:
+            d = get(f"indicadores/series-{familia}.json")
+            for a in d["anios"]:
+                self.assertIn(f"miteco-agua-iasup-{familia}-{a}", cat)
+            def consulta(**args):
+                return get("api/mcp", {"jsonrpc":"2.0", "id":1, "method":"tools/call",
+                           "params":{"name":"es.agua.lagos","arguments":{"familia":familia, **args}}})["result"]
+            r = consulta(inicio=1, limite=2)["structuredContent"]
+            self.assertEqual(r["series"], d["series"][1:3])
+            self.assertEqual(r["total"], len(d["series"]))
+            self.assertEqual(r["siguiente"], 3)
+            self.assertTrue(consulta(limite=0)["isError"])
+
+    def test_paginas(self):
+        mcp = servidor_nan.mcp_mod()
+        for consulta in (mcp.t_capa_lista, mcp.t_datos_catalogo):
+            def pagina(i, n):
+                return consulta({"offset": i, "limit": n, "campos": False})["structuredData"]
+            primera = pagina(0, 3)
+            segunda = pagina(primera["siguiente"], 3)
+            self.assertEqual(primera["capas"]+segunda["capas"], pagina(0, 6)["capas"])
+            self.assertTrue(consulta({"offset": -1})["isError"])
+            self.assertIsNone(pagina(primera["coincidencias"], 1)["siguiente"])
+
+    def test_particiones(self):
+        from collections import Counter
+        from scripts import partir, auditar_capas
+        valores = ["Ávila", "AVILA", "avila", "avila-2"]
+        ids = partir.identificadores(valores)
+        self.assertEqual(len(set(ids.values())), len(valores))
+        self.assertEqual(ids, partir.identificadores(valores[::-1]))
+        rutas = auditar_capas.partes_del_visor()
+        def elementos(path):
+            return Counter(json.dumps(x, sort_keys=True) for x in json.loads(
+                (lagos.RAIZ / path).read_bytes())["features"])
+        partes = Counter()
+        for ruta, cid in rutas.items():
+            if cid == "patrimonio-ign":
+                partes.update(elementos(ruta))
+        self.assertEqual(partes, elementos("datos/patrimonio_ign.geojson"))

@@ -72,7 +72,8 @@ def _campo(bloque: str, nombre: str):
 
 
 def _parsea_visor() -> dict[str, dict]:
-    html = open(INDEX, encoding="utf-8").read()
+    with open(INDEX, encoding="utf-8") as f:
+        html = f.read()
     out = {}
     for b in _bloque_capas(html):
         cid = _campo(b, "id")
@@ -84,6 +85,7 @@ def _parsea_visor() -> dict[str, dict]:
             "etiqueta": _campo(b, "label"),
             "tipo": _campo(b, "tipo"),
             "fichero": _campo(b, "fichero"),
+            "carpeta": _campo(b, "carpeta"),
             "color": _campo(b, "color"),
             "titulo": _campo(b, "popupTitulo"),
             "color_campo": _campo(b, "colorCampo"),

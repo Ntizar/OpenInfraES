@@ -484,7 +484,10 @@ def t_datos_catalogo(args: dict) -> dict:
         original = c["capas"].get(destino) or x
         unicas.setdefault(original["id"], original)
     capas = sorted(unicas.values(), key=prioridad)
-    limite = int(args.get("limit") or 40)
+    inicio, limite = args.get("offset", 0), args.get("limit", 40)
+    if type(inicio) != int or inicio < 0 or type(limite) != int or not 1 <= limite <= 1000:
+        return error("es.datos.catalogo", "offset debe ser entero no negativo y limit entero de 1 a 1000")
+
     filas = [
         {
             "id": x["id"],
@@ -500,12 +503,13 @@ def t_datos_catalogo(args: dict) -> dict:
             "edad_dias": x.get("edad_dias"),
             "caducado": x.get("caducado"),
         }
-        for x in capas[:limite]
+        for x in capas[inicio:inicio+limite]
     ]
     datos = {
         "totalCapas": len(c["capas"]),
         "coincidencias": len(capas),
-        "devueltas": len(filas),
+        "offset": inicio, "siguiente": inicio+limite if inicio+limite < len(capas) else None,
+             "devueltas": len(filas),
         "resumen": c.get("resumen"),
         "capas": filas,
     }
@@ -1960,10 +1964,13 @@ def t_capa_lista(args: dict) -> dict:
                 break
     cat = catalogo()["capas"]
     devueltas.sort(key=lambda c: prioridad(cat.get(c["id"], c)))
-    limite = max(1, min(int(args.get("limit") or 25), len(capas)))
+    inicio, limite = args.get("offset", 0), args.get("limit", 25)
+    if type(inicio) != int or inicio < 0 or type(limite) != int or not 1 <= limite <= 1000:
+        return error("es.capa.lista", "offset debe ser entero no negativo y limit entero de 1 a 1000")
+
     con_campos = args.get("campos") is not False
     filas = []
-    for c in devueltas[:limite]:
+    for c in devueltas[inicio:inicio+limite]:
         dic = _esquema_de(c["id"])
         fila = {"id": c["id"], "grupo": c.get("grupo"), "subgrupo": c.get("subgrupo"), "etiqueta": c.get("etiqueta"),
                 "fichero": c.get("rel"), "objetos": c.get("objetos"),
@@ -1990,6 +1997,7 @@ def t_capa_lista(args: dict) -> dict:
     else:
         datos_sugerencia = None
     datos = {"totalCapas": len(capas), "coincidencias": len(devueltas),
+             "offset": inicio, "siguiente": inicio+limite if inicio+limite < len(devueltas) else None,
              "devueltas": len(filas), "grupos": grupos, "capas": filas,
              "nota": "campos = los del primer objeto leído; el tipo es el del JSON, no el del dato"}
     if datos_sugerencia:
@@ -4544,7 +4552,34 @@ def t_espana_consultar(args: dict) -> dict:
 
 
 _ESCALA_MADRID = {"type": "string", "enum": ["municipio", "distrito", "barrio"]}
+def t_lagos(args):
+    tool = "es.agua.lagos"
+    familia = args.get("familia")
+    inicio, limite = args.get("inicio", 0), args.get("limite", 10)
+    estacion = args.get("estacion")
+    if (familia not in ("fosforo-total", "grado-trofico") or type(inicio) != int
+            or inicio < 0 or type(limite) != int or not 1 <= limite <= 50
+            or (estacion is not None and not isinstance(estacion, str))):
+        return error(tool, "Revisa familia, estación, inicio o límite (1 a 50)")
+    d = json.loads((RAIZ / "indicadores" / f"series-{familia}.json").read_text(encoding="utf-8"))
+    filas = [r for r in d.pop("series") if estacion is None or r[0] == estacion]
+    d.update(total=len(filas), inicio=inicio, series=filas[inicio:inicio+limite],
+             siguiente=inicio+limite if inicio+limite < len(filas) else None)
+    return responder(tool, f"{len(filas)} series MITECO. Años {d['anios']}. Nulo indica ausencia.",
+                     d, [f"miteco-agua-iasup-{familia}-{a}" for a in d["anios"]])
+
+
 HERRAMIENTAS = [
+    {
+        "name": "es.agua.lagos", "fn": t_lagos,
+        "ejemplo": {"familia": "fosforo-total", "limite": 2},
+        "description": "Series MITECO en lagos por estación, parámetro y unidad. 2020–2022 y 2024. Sin interpolación. Inicio desde cero.",
+        "inputSchema": {"type": "object", "required": ["familia"], "additionalProperties": False,
+                        "properties": {"familia": {"type": "string", "enum": ["fosforo-total", "grado-trofico"]},
+                                       "estacion": {"type": "string"},
+                                       "inicio": {"type": "integer", "minimum": 0},
+                                       "limite": {"type": "integer", "minimum": 1, "maximum": 50}}},
+    },
     {
         "name": "es.gis.ficha",
         "fn": t_gis_ficha,
@@ -4917,7 +4952,8 @@ HERRAMIENTAS = [
                 "solo_oficiales": {"type": "boolean", "description": "Solo capas de organismo productor"},
                 "solo_caducadas": {"type": "boolean", "description": "Solo capas fuera de su TTL"},
                 "licencia_pendiente": {"type": "boolean", "description": "Solo capas originales con licencia pendiente de evaluación"},
-                "limit": {"type": "number", "description": "Máximo de capas a devolver (por defecto 40)"},
+                "offset": {"type": "integer", "minimum": 0, "description": "Desde cero. Continuar con siguiente hasta recibir null."},
+                "limit": {"type": "integer", "minimum": 1, "maximum": 1000, "description": "Máximo de capas a devolver (por defecto 40)"},
             },
         },
         "ejemplo": {},
@@ -5112,7 +5148,8 @@ HERRAMIENTAS = [
             "properties": {
                 "filtro": {"type": "string", "description": "Texto libre: 'cementerio', 'incendio', 'patrimonio'..."},
                 "grupo": {"type": "string", "description": "Grupo del visor: 'Ciudad', 'Riesgo', 'Agua'..."},
-                "limit": {"type": "number", "description": "Cuántas capas devolver (por defecto 25)"},
+                "offset": {"type": "integer", "minimum": 0, "description": "Desde cero. Continuar con siguiente hasta recibir null."},
+                "limit": {"type": "integer", "minimum": 1, "maximum": 1000, "description": "Cuántas capas devolver (por defecto 25)"},
                 "campos": {"type": "boolean", "description": "Incluir los campos de cada capa (por defecto sí)"},
             },
         },

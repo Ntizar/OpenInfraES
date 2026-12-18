@@ -1,0 +1,26 @@
+# Relevo · PR 15 · base e67d948
+
+Lectura inicial de las 12 ramas originales incluida main y 13 PR (12 cerrados y el #7 abierto). No se ha eliminado ninguna rama.
+
+- Ya antecesoras de main · capas-visibles-20261214, codex/auditoria-provincial, codex/territorio-v1, codex/visor-unico, feat/viaje-barato, fix/controles-mapa y fix/visor-movil.
+- estudios-cobertura-mcp coincide en scripts con 2a263fc. Las tres capas de feat/caminos-naturales-dop y la actualización mensual están en main. No recuperar el trabajo antiguo de Actions por separado.
+- datos-vivos es un canal de publicación independiente. Restauración ensayada en checkout aislado, 301 recibos examinados. No se ha ejecutado un ciclo de descargas en la VM.
+- mejora/fichas-y-capas (#7) se adapta sin importar revision/index.html. Se recuperan los scripts, la ficha y las series. SignA es experimental. No se han publicado equipamientos nuevos.
+
+## Reproducción
+
+Ejecutar scripts/series_lagos.py --check con Python 3.12. Las ocho capas MITECO de 2020, 2021, 2022 y 2024 generan índices en indicadores/. Se comprueban huella, recuento, organismo, licencia declarada y dominio. Pendiente cotejo externo de términos. Agrupar por estación, parámetro y unidad, mínimo dos años, sin duplicados anuales y desplazamiento aproximado máximo de 100 m respecto al último punto. Sin interpolación. No sumar estas series al inventario de observaciones originales.
+
+Pruebas locales de esta rama · 59 unittest, validación de datos, compilación, autochequeo de 45 herramientas y Chromium 390/820/1440 con Leaflet 1.9.4 local verificado por SRI. La prueba abre la ficha por función con datos reales y atributos de prueba. No cubre gestos ni un dispositivo físico. Ejecutar scripts/auditar_procedencia.py --json /tmp/fichas.json para reproducir los dos avisos de geometría en 170 capas puntuales.
+
+El estado versionado es una foto y el artefacto de CI corresponde al SHA del run. Los datos vivos pueden diferir. Ver BACKLOG.md. Comprobar el resultado actualizado en el PR antes de asumir un despliegue.
+
+## Reversión
+
+Conservar la versión previa en NaN. Si falla el despliegue, restaurar esa imagen o revertir el commit de integración en una rama de main con git revert (añadir -m 1 si es merge), pasar CI y fusionar. No reescribir main. Para datos, regenerar el paquete desde la última versión validada y publicar como nuevo commit del canal. Contrastar /api/salud, /api/mcp, /estado.html, visor y descargas.
+
+## Particiones del visor
+
+Patrimonio IGN declaraba 108 partes sobre 66 rutas. El fichero base coincide con su SHA previo. Se han reconstruido 42 partes con 2.003 elementos antes sobrescritos. Las 66 anteriores conservan sus bytes. El test compara todos los atributos y geometrías con multiplicidad contra el original (20.116 elementos). Solo se ha recalculado el recibo de esta familia. scripts/auditar_capas.py resuelve los índices y deja 23 GeoJSON candidatos para clasificar, entre ellos originales simplificados, inventarios oficiales y derivados. No eliminarlos automáticamente.
+
+Chromium con ancho de 390 px y eventos táctiles, comparando el HTML de e67d948 con esta rama sobre el mismo servidor local, hizo dos peticiones a fuentes.json y dos a catalogo.json en el arranque anterior y una por fichero tras consolidar. La prueba adicional con pedirParte leyó 108 rutas y 20.116 registros con los recuentos del índice. Se verificó HTTP 206. No se midió tiempo de carga en red móvil.
