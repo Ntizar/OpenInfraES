@@ -20,6 +20,31 @@ with sync_playwright() as pw:
         pagina.goto(base, wait_until="domcontentloaded")
         pagina.wait_for_function("window.CATALOGO && typeof FUENTES !== 'undefined' && FUENTES")
         pagina.evaluate("""async () => {
+          const check=(ok,id)=>{ if(!ok) throw Error('Contrato de capa: '+id) };
+          check(new Set(CAPAS.map(c=>c.id)).size===CAPAS.length,'duplicados');
+          for(const c of CAPAS){
+            if(c.tipo==='wms'){
+              check(c.url && c.wmsCapa && consultaWMS(c,mapa.getCenter(),8).includes('GetFeatureInfo'),c.id);
+            } else if(c.tipo!=='tm'){
+              check(c.colorPorEscala || c.colorCampo || (c.color && c.leyendaSimple),c.id);
+            }
+          }
+          const plantas=(await (await fetch('datos/plantas.geojson')).json()).features;
+          for(const c of CAPAS.filter(c=>c.fuenteBase==='plantas'||c.id==='suelos-espana')){
+            const filas=c.filtro ? plantas.filter(c.filtro) : (await (await fetch(c.fichero)).json()).features;
+            const prev=datos[c.id];
+            datos[c.id]=filas;
+            check(filas.length && bloqueLeyenda(c) && bloqueResumen(c.id).includes('class="dist"'),c.id);
+            if(c.id==='suelos-espana') check(filas.every(f=>c.colores[f.properties.orden_suelo]),c.id);
+            abrirFicha(filas[0].properties,c,mapa.getCenter());
+            const panel=document.querySelector('#panel-dato');
+            check(!panel.hidden && panel.innerText.includes(filas[0].properties[c.popupTitulo]),c.id);
+            document.querySelector('#panel-dato-x').click();
+            datos[c.id]=prev;
+          }
+          INFO_CAPA=null;
+        }""")
+        pagina.evaluate("""async () => {
           const c=CAPAS.find(x=>x.id==='miteco-agua-iasup-fosforo-total-2024');
           const f=(await (await fetch(c.fichero)).json()).features.find(x=>x.properties.cod_estacion==='045040100');
           const p={...f.properties,url:'https://example.org/?a=1&b=2',link:'javascript:alert(1)'};
@@ -40,6 +65,33 @@ with sync_playwright() as pw:
         n = sum("/datos/fuentes.json" in u for u in peticiones)
         assert n == 1, n
         assert sum("/datos/catalogo.json" in u for u in peticiones) == 1
+        # La primera apertura no descarga el atlas ni las tablas de contexto.
+        pagina.evaluate("""abrirFicha({cod_ine:'28079',nombre:'Madrid'},
+          CAPAS.find(c=>c.id==='municipios'),[40,-3])""")
+        assert not any('/indice/territorios' in u or '/indice/cee.json' in u or
+                       '/datos/ine/municipios.json' in u for u in peticiones)
+        pagina.locator('[data-territorio]>summary').click()
+        selector = pagina.locator('[data-territorio] select')
+        for value in ('distrito/01','barrio/011','municipio/28079'):
+            selector.select_option(value)
+        pagina.locator('[data-territorio] details summary').first.click()
+        pagina.locator('[data-territorio] details .pd-k').first.wait_for()
+        assert sum('/indice/territorios.json' in u for u in peticiones)==1
+        assert sum('/indice/cee.json' in u for u in peticiones)==1
+        assert pagina.locator('[data-territorio]').evaluate('x=>x.scrollWidth<=x.clientWidth')
+        assert not any('/indice/catastro.json' in u for u in peticiones)
+        pagina.locator('[data-territorio] details summary').last.click()
+        zips=pagina.locator('[data-territorio] a[href$=".zip"]')
+        zips.first.wait_for()
+        assert zips.count()==3 and all('28900' in a.get_attribute('href') for a in zips.all())
+        for key in ('local','ine','gis'):
+            pagina.locator('[data-ampliar="'+key+'"] summary').click()
+            pagina.locator('[data-ampliar="'+key+'"] .pd-sec').first.wait_for()
+        pagina.goto(base+"catalogo.html#fuentes")
+        pagina.locator('#portal').select_option('es')
+        pagina.locator('#q').fill('catastro edificios')
+        pagina.locator('#externas article details summary').click()
+        assert pagina.locator('#externas article details a').count()>=2
         pagina.goto(base+"estado.html")
         pagina.wait_for_function("document.querySelector('#aviso').textContent.startsWith('Diagnóstico')")
         pagina.locator("#buscar").fill("aforos")

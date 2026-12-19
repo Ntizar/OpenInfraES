@@ -344,6 +344,15 @@ TTL_PREFIJOS = {
     "clima-": (31536000, "anual (normales climáticas)", "foto"),
     "clima": (31536000, "anual (normales climáticas)", "foto"),
     "trafico-": (31536000, "anual (aforos de tráfico)", "foto"),
+    # Geología y suelos 1:1.000.000 (IGME / IGN, dic-2026): mapas de referencia; se editan
+    # por décadas, no por campaña. TTL anual para que no salgan como caducados.
+    "geologia-": (31536000, "anual (IGME, mapa geológico 1:1.000.000)", "foto"),
+    "permeabilidad-": (31536000, "anual (IGME, permeabilidad 1:1.000.000)", "foto"),
+    "karst-": (31536000, "anual (IGME, karst 1:1.000.000)", "foto"),
+    "arcillas-": (31536000, "anual (IGME, arcillas expansivas 1:1.000.000)", "foto"),
+    "lugares-interes-": (31536000, "anual (IGME, IELIG)", "foto"),
+    "movimientos-terreno": (31536000, "anual (IGME, BDMOVES)", "foto"),
+    "suelos-": (31536000, "anual (IGN, mapa de suelos 1:1.000.000)", "foto"),
 }
 
 # Capas que publican una VENTANA de los N últimos días, no una foto: la «fecha del dato» de esos

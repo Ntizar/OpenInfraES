@@ -1,39 +1,38 @@
-# OpenInfraES
+# OpenInfraES — la infraestructura de España, en datos
 
-Explora infraestructuras de España en un mapa, consulta la procedencia de cada dato y cruza información territorial desde un asistente.
-
-**[Abrir el visor](https://openinfraes-ntizar-ntizar.apps.nan.builders/)** · [Catálogo](https://openinfraes-ntizar-ntizar.apps.nan.builders/catalogo.html) · [Estado del servicio](https://openinfraes-ntizar-ntizar.apps.nan.builders/api/salud) · [Conectar por MCP](#consultar-el-mcp) · [Visor estático](https://ntizar.github.io/OpenInfraES/)
-
-**368 capas en 26 grupos temáticos** · 996.322 objetos · 1.825 campos distintos · 40 organismos · sin clave de API
+[Estado del sistema](estado.html) · [Diagnóstico JSON](ESTADO.json) · [Operación](docs/HERMES.md) · [Relevo](docs/HANDOFF.md)
 
 ![OpenInfraES — el visor con embalses y depuradoras sobre el centro de España](docs/img/visor.png)
 
-## Empieza por una pregunta
+[Madrid en el mapa](https://openinfraes-ntizar-ntizar.apps.nan.builders/#madrid) · **[Comparador de Madrid](https://openinfraes-ntizar-ntizar.apps.nan.builders/madrid.html)** · [Fuentes y método](docs/ATLAS-MADRID.md) · 179 municipios, 21 distritos y 131 barrios.
+[Fichas GIS por municipio, provincia y comunidad](docs/GIS.md) · [Tasación de vivienda libre en Madrid](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=9&lat=40.53&lng=-3.81&c=madrid-tasacion) · MCP `es.gis.ficha`
 
-- **¿Qué hay en mi municipio?** Abre las [fichas GIS](docs/GIS.md) o consulta `es.gis.ficha` por municipio, provincia o comunidad.
-- **¿Cómo se compara Madrid?** Explora los [179 municipios, 21 distritos y 131 barrios](https://openinfraes-ntizar-ntizar.apps.nan.builders/madrid.html) y revisa la [metodología](docs/ATLAS-MADRID.md).
-- **¿Dónde se concentra la potencia instalada?** Abre una de estas capas y pulsa sobre una central para consultar su ficha. Para reproducir la selección desde un asistente, usa `es.plantas.buscar` con el argumento `tecnologia`.
 
-| Capa del visor | Valor de `tecnologia` |
-|---|---|
-| [Bombeo hidráulico](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=6&lat=40&lng=-3.7&c=gen-bombeo) | `pumped_hydro` |
-| [Solar termoeléctrica](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=6&lat=40&lng=-3.7&c=gen-termosolar) | `solar_thermal` |
-| [Cogeneración](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=6&lat=40&lng=-3.7&c=gen-cogeneracion) | `cogeneration` |
-| [Ciclos combinados](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=6&lat=40&lng=-3.7&c=gen-ciclos) | `ccgt` |
-| [Fotovoltaica](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=6&lat=40&lng=-3.7&c=gen-fv) | `solar_pv` |
-| [Eólica](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=6&lat=40&lng=-3.7&c=gen-eolica) | `wind` |
+[Índice de fuentes externas](https://openinfraes-ntizar-ntizar.apps.nan.builders/catalogo.html#fuentes) · [Guía de consulta y actualización](docs/INDICE.md)
 
-Prueba `{"tecnologia":"solar_pv","provincia":"Madrid","min_mw":10}` para buscar fotovoltaicas de al menos 10 MW en Madrid. Para Canarias, desplaza el mapa hasta el archipiélago.
+Busca por palabras y formato en las fuentes de España y los catálogos de la Comunidad y el Ayuntamiento de Madrid. Usa el filtro España para localizar Catastro, INE, IGN, transporte, energía y fuentes internacionales con cobertura española. En el MCP utiliza `es.fuentes.buscar` para localizar una ficha y sus descargas, y `es.madrid.certificados` para consultar la distribución de calificaciones energéticas por municipio. Las referencias externas se contabilizan aparte de las capas del visor.
 
-Las seis capas filtran el [inventario de centrales](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=8&lat=40.4&lng=-3.7&c=plantas) de REE y ELECTRA. Evita sumarlas al inventario completo. Los MW indican potencia instalada. Para conocer la energía almacenada en un bombeo harían falta datos en MWh. La cobertura es parcial y el catálogo restringe la reutilización de [datos de REE](https://www.ree.es/es/aviso-legal).
+**Fichas territoriales de Madrid.** Busca un municipio y despliega su ficha. En Madrid capital puedes navegar por distritos y barrios dentro del panel. Los 179 municipios enlazan las descargas INSPIRE de edificios, parcelas y direcciones. Cada indicador enlaza a su fuente. El selector cambia el territorio de consulta y conserva la vista del mapa. En el MCP usa `es.madrid.ficha` con `{"escala":"barrio","codigo":"011"}` para consultar Palacio y su relación con Centro.
 
-[Diagnóstico del repositorio](ESTADO.json) · [Monitor](https://github.com/Ntizar/OpenInfraES/actions/workflows/monitor.yml) · [Operación](docs/HERMES.md) · [Relevo](docs/HANDOFF.md)
+**Visor:** <https://openinfraes-ntizar-ntizar.apps.nan.builders> · **Copia estática:** <https://ntizar.github.io/OpenInfraES/>
+
+**375 capas indexadas en 27 grupos temáticos y 12 servicios WMS** · 1.033.142 objetos · 1.856 campos distintos · 41 organismos · sin clave de API
+
+OpenInfraES permite explorar infraestructuras de España, cruzar capas y consultar los datos desde un asistente. El visor muestra los objetos sobre el mapa. El servidor MCP permite contarlos, filtrarlos y recuperar su procedencia.
+
+- [Abrir el visor](https://openinfraes-ntizar-ntizar.apps.nan.builders/) y [consultar el catálogo](https://openinfraes-ntizar-ntizar.apps.nan.builders/catalogo.html).
+- [Conectar un asistente](https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp) o [probar una consulta](#consultar-el-mcp).
+- [Comprobar el servicio](https://openinfraes-ntizar-ntizar.apps.nan.builders/api/salud) y [ver el historial del monitor](https://github.com/Ntizar/OpenInfraES/actions/workflows/monitor.yml).
 
 **Antes de citar una cifra**, comprueba el ámbito, la fecha de medición, la cobertura y la licencia de la fuente. Una capa puede estar disponible aunque sus datos hayan caducado. Las entradas del catálogo incluyen productos que no se dibujan como capas independientes.
 
 > Hecho con ❤️ por David Antizar · datos © los organismos citados y los colaboradores de OpenStreetMap (ODbL)
 
 ---
+
+Las seis vistas eléctricas comparten la fuente de plantas de REE y ELECTRA. Filtran por tecnología y no se suman al inventario. Uso informativo con reutilización restringida.
+
+[Bombeo hidráulico](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=7&lat=40.3&lng=-3.7&c=gen-bombeo) · [Solar termoeléctrica](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=7&lat=40.3&lng=-3.7&c=gen-termosolar) · [Cogeneración](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=7&lat=40.3&lng=-3.7&c=gen-cogeneracion) · [Ciclos combinados](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=7&lat=40.3&lng=-3.7&c=gen-ciclos) · [Fotovoltaica](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=7&lat=40.3&lng=-3.7&c=gen-fv) · [Eólica](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=7&lat=40.3&lng=-3.7&c=gen-eolica)
 
 ## Madrid desde el MCP
 
@@ -60,7 +59,7 @@ En la respuesta estructurada, cada indicador de la ficha incluye `valor`, `unida
 
 ## Madrid en el mapa
 
-Abre [Madrid](https://openinfraes-ntizar-ntizar.apps.nan.builders/#madrid) desde la barra del visor o desde **Más → Madrid** en móvil. También puedes desplegar **Capas → Madrid**. El mapa conserva su tema, las capas activas y los controles de comparación.
+Abre [Madrid](https://openinfraes-ntizar-ntizar.apps.nan.builders/#madrid) o selecciona Madrid en Indicadores territoriales. El mapa conserva su tema, las capas activas y los controles de comparación.
 
 1. Elige la escala. El corte actual ofrece 131 indicadores para 179 municipios, 146 para 21 distritos y 122 para 131 barrios. Son 254 claves distintas, algunas compartidas entre escalas.
 2. Busca dentro del selector y pulsa **Añadir al mapa**. Por ejemplo, abre [agua por habitante](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=8&lat=40.53&lng=-3.81&c=atlas-municipio-agua_hab) o [electricidad por habitante](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=8&lat=40.53&lng=-3.81&c=atlas-municipio-luz_hab). Cada escala reutiliza su geometría. El color representa hasta cinco grupos por cuantiles. El gris indica ausencia de dato.
@@ -71,7 +70,7 @@ Abre [Madrid](https://openinfraes-ntizar-ntizar.apps.nan.builders/#madrid) desde
 El flujo de datos ejecuta `python scripts/consumos_locales.py` y después `python scripts/madrid_series.py` desde la raíz para incorporar consumos y la última tasación local al atlas. Las demás series mantienen su corte hasta regenerar el atlas con sus fuentes. Consulta [metodología y limitaciones](docs/ATLAS-MADRID.md). Verifica la integración con `python scripts/test_atlas_madrid.py`. La copia de GitHub Pages permite consultar el mapa y el CSV. El MCP se sirve en NaN.
 
 
-El grupo **Madrid** reúne [ocho capas con sus fuentes y campos de consulta](docs/ATLAS-MADRID.md#capas-del-grupo-madrid-en-el-visor-general). Incluye siniestros con víctimas por municipio, expedientes de la Policía Municipal por distrito, barrio y celda de 250 m, compraventas de vivienda, afiliación, desfibriladores y centros educativos. Para contar siniestros en el MCP, suma el campo indicado en la ficha. Contar los polígonos devuelve el número de territorios.
+Los grupos de tráfico, vivienda, economía, sanidad y equipamientos reúnen [ocho capas con sus fuentes y campos de consulta](docs/ATLAS-MADRID.md#capas-del-grupo-madrid-en-el-visor-general). Incluyen siniestros con víctimas por municipio, expedientes de la Policía Municipal por distrito, barrio y celda de 250 m, compraventas de vivienda, afiliación, desfibriladores y centros educativos. Para contar siniestros en el MCP, suma el campo indicado en la ficha. Contar los polígonos devuelve el número de territorios.
 
 ## En imágenes
 
@@ -386,7 +385,7 @@ curl -sS https://openinfraes-ntizar-ntizar.apps.nan.builders/api/chat \
 
 Para recorrer las capas, usa `es.capa.lista` con `{"campos":false,"limit":25,"offset":0}` y continúa con `siguiente` hasta recibir null. Para el histórico de fósforo, llama a `es.agua.lagos` con `{"familia":"fosforo-total","estacion":"045040100"}`. Las fichas de las capas anuales permiten consultar la misma serie.
 
-La URL del conector es `https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp`. Con GET se abre la guía de conexión. Con POST se envían peticiones JSON-RPC 2.0. El registro incluye 47 herramientas sobre las mismas capas del visor y otros productos, incluidas las seis del INE y las dos que federan el MCP de ¿Cómo va España? Consulta `tools/list` para conocer el inventario exacto y los argumentos de cada herramienta.
+La URL del conector es `https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp`. Con GET se abre la guía de conexión. Con POST se envían peticiones JSON-RPC 2.0. El registro incluye 50 herramientas sobre las mismas capas del visor y otros productos, incluidas las seis del INE y las dos que federan el MCP de ¿Cómo va España? Consulta `tools/list` para conocer el inventario exacto y los argumentos de cada herramienta.
 
 ```bash
 curl -sS https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp \
@@ -443,14 +442,14 @@ El monitor está programado dos veces por hora. Una versión inesperada, una cif
 
 | | |
 |---|---|
-| Capas en el visor | **368** |
-| Grupos temáticos | **26** |
-| Objetos | **996.322** |
-| Campos distintos documentados | **1.825** |
-| Entradas en el catálogo | **383** |
-| Organismos citados | **40** |
+| Capas en el visor | **387** (375 indexadas y 12 WMS) |
+| Grupos temáticos | **28** |
+| Objetos | **1.033.142** |
+| Campos distintos documentados | **1.856** |
+| Entradas en el catálogo | **390** |
+| Organismos citados | **41** |
 | Capas servidas por WMS (imagen) | 12 |
-| Tamaño de `datos/` | 870 MB |
+| Tamaño de `datos/` | 892 MB |
 
 El refresco horario intenta actualizar las series de energía, tráfico, meteorología y horarios. Cada fuente tiene su propia frecuencia y puede fallar. La resolución de cinco minutos de una serie no implica que la copia publicada tenga cinco minutos de antigüedad. Para REE y ENTSO-E, el MCP advierte cuando la edad supera 90 minutos. El boletín de Meteoalarm y los polígonos de AEMET se comprueban por separado.
 

@@ -1,0 +1,782 @@
+[
+  {
+    "id": "es:datos",
+    "titulo": "Catálogo nacional de datos abiertos y API",
+    "organismo": "datos.gob.es",
+    "enlace": "https://datos.gob.es/es/catalogo",
+    "estado": "Directorio externo",
+    "licencia": null,
+    "licencia_url": null,
+    "fecha_ficha": null,
+    "etiquetas": [
+      "administraciones",
+      "reutilización"
+    ],
+    "enlaces": [
+      [
+        "HTML",
+        "Catálogo nacional de datos abiertos y API",
+        "https://datos.gob.es/es/catalogo"
+      ],
+      [
+        "JSON",
+        "API del catálogo",
+        "https://datos.gob.es/apidata/catalog/dataset.json"
+      ]
+    ]
+  },
+  {
+    "id": "es:catastro-edificios",
+    "titulo": "Edificios y construcciones · Catastro INSPIRE",
+    "organismo": "Dirección General del Catastro y organismos forales",
+    "enlace": "https://www.catastro.hacienda.gob.es/INSPIRE/buildings/ES.SDGC.BU.atom.xml",
+    "estado": "Directorio territorial · cobertura según gerencia y régimen foral",
+    "licencia": null,
+    "licencia_url": null,
+    "fecha_ficha": null,
+    "etiquetas": [
+      "geometría",
+      "GML",
+      "inmueble",
+      "catastro"
+    ],
+    "enlaces": [
+      [
+        "ATOM",
+        "Edificios y construcciones · Catastro INSPIRE",
+        "https://www.catastro.hacienda.gob.es/INSPIRE/buildings/ES.SDGC.BU.atom.xml"
+      ],
+      [
+        "HTML",
+        "Cartografía catastral",
+        "https://www.catastro.hacienda.gob.es/webinspire/index.html"
+      ]
+    ]
+  },
+  {
+    "id": "es:catastro-parcelas",
+    "titulo": "Parcelas catastrales · Catastro INSPIRE",
+    "organismo": "Dirección General del Catastro y organismos forales",
+    "enlace": "https://www.catastro.hacienda.gob.es/INSPIRE/CadastralParcels/ES.SDGC.CP.atom.xml",
+    "estado": "Directorio territorial · cobertura según gerencia y régimen foral",
+    "licencia": null,
+    "licencia_url": null,
+    "fecha_ficha": null,
+    "etiquetas": [
+      "geometría",
+      "GML",
+      "inmueble",
+      "catastro"
+    ],
+    "enlaces": [
+      [
+        "ATOM",
+        "Parcelas catastrales · Catastro INSPIRE",
+        "https://www.catastro.hacienda.gob.es/INSPIRE/CadastralParcels/ES.SDGC.CP.atom.xml"
+      ],
+      [
+        "HTML",
+        "Cartografía catastral",
+        "https://www.catastro.hacienda.gob.es/webinspire/index.html"
+      ]
+    ]
+  },
+  {
+    "id": "es:catastro-direcciones",
+    "titulo": "Direcciones y portales · Catastro INSPIRE",
+    "organismo": "Dirección General del Catastro y organismos forales",
+    "enlace": "https://www.catastro.hacienda.gob.es/INSPIRE/Addresses/ES.SDGC.AD.atom.xml",
+    "estado": "Directorio territorial · cobertura según gerencia y régimen foral",
+    "licencia": null,
+    "licencia_url": null,
+    "fecha_ficha": null,
+    "etiquetas": [
+      "geometría",
+      "GML",
+      "inmueble",
+      "catastro"
+    ],
+    "enlaces": [
+      [
+        "ATOM",
+        "Direcciones y portales · Catastro INSPIRE",
+        "https://www.catastro.hacienda.gob.es/INSPIRE/Addresses/ES.SDGC.AD.atom.xml"
+      ],
+      [
+        "HTML",
+        "Cartografía catastral",
+        "https://www.catastro.hacienda.gob.es/webinspire/index.html"
+      ]
+    ]
+  },
+  {
+    "id": "es:cnig",
+    "titulo": "Centro de descargas de cartografía, relieve y LiDAR",
+    "organismo": "CNIG",
+    "enlace": "https://centrodedescargas.cnig.es/CentroDescargas/",
+    "estado": "Acceso sin verificar · HTTP 503 en la revisión",
+    "licencia": null,
+    "licencia_url": null,
+    "fecha_ficha": null,
+    "etiquetas": [],
+    "enlaces": [
+      [
+        "HTML",
+        "Centro de descargas de cartografía, relieve y LiDAR",
+        "https://centrodedescargas.cnig.es/CentroDescargas/"
+      ]
+    ]
+  },
+  {
+    "id": "es:ign",
+    "titulo": "Servicios geográficos y cartografía del IGN",
+    "organismo": "IGN",
+    "enlace": "https://www.ign.es/web/ign/portal/ide-area-nodo-ide-ign",
+    "estado": "Directorio externo",
+    "licencia": null,
+    "licencia_url": null,
+    "fecha_ficha": null,
+    "etiquetas": [
+      "WMS",
+      "WFS",
+      "IDE"
+    ],
+    "enlaces": [
+      [
+        "HTML",
+        "Servicios geográficos y cartografía del IGN",
+        "https://www.ign.es/web/ign/portal/ide-area-nodo-ide-ign"
+      ]
+    ]
+  },
+  {
+    "id": "es:lidar",
+    "titulo": "LiDAR y modelos digitales del terreno · PNOA",
+    "organismo": "IGN",
+    "enlace": "https://pnoa.ign.es/web/portal/pnoa-lidar",
+    "estado": "Directorio externo",
+    "licencia": null,
+    "licencia_url": null,
+    "fecha_ficha": null,
+    "etiquetas": [
+      "MDT",
+      "pendiente",
+      "elevación",
+      "relieve"
+    ],
+    "enlaces": [
+      [
+        "HTML",
+        "LiDAR y modelos digitales del terreno · PNOA",
+        "https://pnoa.ign.es/web/portal/pnoa-lidar"
+      ]
+    ]
+  },
+  {
+    "id": "es:pnoa",
+    "titulo": "Ortofotos y vuelos históricos · PNOA",
+    "organismo": "IGN",
+    "enlace": "https://pnoa.ign.es/web/portal/pnoa-imagen",
+    "estado": "Directorio externo",
+    "licencia": null,
+    "licencia_url": null,
+    "fecha_ficha": null,
+    "etiquetas": [],
+    "enlaces": [
+      [
+        "HTML",
+        "Ortofotos y vuelos históricos · PNOA",
+        "https://pnoa.ign.es/web/portal/pnoa-imagen"
+      ],
+      [
+        "WMS",
+        "Ortoimagen de máxima actualidad",
+        "https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&request=GetCapabilities"
+      ]
+    ]
+  },
+  {
+    "id": "es:ine",
+    "titulo": "Estadísticas y series nacionales · API JSON",
+    "organismo": "INE",
+    "enlace": "https://www.ine.es/dyngs/DataLab/manual.html?cid=45",
+    "estado": "Directorio externo",
+    "licencia": null,
+    "licencia_url": null,
+    "fecha_ficha": null,
+    "etiquetas": [
+      "población",
+      "demografía",
+      "economía"
+    ],
+    "enlaces": [
+      [
+        "HTML",
+        "Estadísticas y series nacionales · API JSON",
+        "https://www.ine.es/dyngs/DataLab/manual.html?cid=45"
+      ]
+    ]
+  },
+  {
+    "id": "es:renta",
+    "titulo": "Atlas de distribución de renta de los hogares",
+    "organismo": "INE",
+    "enlace": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736177088&menu=ultiDatos&idp=1254735976608",
+    "estado": "Directorio externo",
+    "licencia": null,
+    "licencia_url": null,
+    "fecha_ficha": null,
+    "etiquetas": [
+      "ADRH",
+      "secciones",
+      "renta",
+      "mediana"
+    ],
+    "enlaces": [
+      [
+        "HTML",
+        "Atlas de distribución de renta de los hogares",
+        "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736177088&menu=ultiDatos&idp=1254735976608"
+      ]
+    ]
+  },
+  {
+    "id": "es:censo",
+    "titulo": "Censo anual de población",
+    "organismo": "INE",
+    "enlace": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176992&idp=1254735572981&menu=resultados",
+    "estado": "Directorio externo",
+    "licencia": null,
+    "licencia_url": null,
+    "fecha_ficha": null,
+    "etiquetas": [
+      "habitantes",
+      "edades",
+      "demografía"
+    ],
+    "enlaces": [
+      [
+        "HTML",
+        "Censo anual de población",
+        "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176992&idp=1254735572981&menu=resultados"
+      ]
+    ]
+  },
+  {
+    "id": "es:secciones",
+    "titulo": "Cartografía de secciones censales",
+    "organismo": "INE",
+    "enlace": "https://www.ine.es/dyngs/DAB/es/index.htm?cid=1389",
+    "estado": "Directorio externo",
+    "licencia": null,
+    "licencia_url": null,
+    "fecha_ficha": null,
+    "etiquetas": [
+      "límites",
+      "barrios"
+    ],
+    "enlaces": [
+      [
+        "HTML",
+        "Cartografía de secciones censales",
+        "https://www.ine.es/dyngs/DAB/es/index.htm?cid=1389"
+      ]
+    ]
+  },
+  {
+    "id": "es:nap",
+    "titulo": "Punto de Acceso Nacional de transporte multimodal",
+    "organismo": "Ministerio de Transportes",
+    "enlace": "https://nap.transportes.gob.es/",
+    "estado": "Acceso automatizado bloqueado en la revisión · HTTP 403",
+    "licencia": null,
+    "licencia_url": null,
+    "fecha_ficha": null,
+    "etiquetas": [
+      "GTFS",
+      "horarios",
+      "autobús",
+      "tren",
+      "movilidad"
+    ],
+    "enlaces": [
+      [
+        "HTML",
+        "Punto de Acceso Nacional de transporte multimodal",
+        "https://nap.transportes.gob.es/"
+      ]
+    ]
+  },
+  {
+    "id": "es:renfe",
+    "titulo": "Ferrocarril y horarios GTFS · Renfe Data",
+    "organismo": "Renfe",
+    "enlace": "https://data.renfe.com/",
+    "estado": "Directorio externo",
+    "licencia": null,
+    "licencia_url": null,
+    "fecha_ficha": null,
+    "etiquetas": [
+      "cercanías",
+      "posiciones",
+      "trenes",
+      "GTFS-RT"
+    ],
+    "enlaces": [
+      [
+        "HTML",
+        "Ferrocarril y horarios GTFS · Renfe Data",
+        "https://data.renfe.com/"
+      ],
+      [
+        "GTFS-RT",
+        "Posiciones de vehículos",
+        "https://gtfsrt.renfe.com/vehicle_positions.pb"
+      ],
+      [
+        "GTFS-RT",
+        "Actualizaciones de viajes",
+        "https://gtfsrt.renfe.com/trip_updates.pb"
+      ],
+      [
+        "GTFS-RT",
+        "Avisos",
+        "https://gtfsrt.renfe.com/alerts.pb"
+      ]
+    ]
+  },
+  {
+    "id": "es:gbfs",
+    "titulo": "Bicicletas públicas y movilidad compartida · directorio GBFS",
+    "organismo": "MobilityData",
+    "enlace": "https://github.com/MobilityData/gbfs/blob/master/systems.csv",
+    "estado": "Directorio internacional · filtrar por ES y comprobar cada operador",
+    "licencia": null,
+    "licencia_url": null,
+    "fecha_ficha": null,
+    "etiquetas": [
+      "bici",
+      "estaciones",
+      "alquiler"
+    ],
+    "enlaces": [
+      [
+        "HTML",
+        "Bicicletas públicas y movilidad compartida · directorio GBFS",
+        "https://github.com/MobilityData/gbfs/blob/master/systems.csv"
+      ],
+      [
+        "CSV",
+        "Sistemas GBFS",
+        "https://raw.githubusercontent.com/MobilityData/gbfs/master/systems.csv"
+      ]
+    ]
+  },
+  {
+    "id": "es:dgt",
+    "titulo": "Tráfico, incidencias, cámaras y recarga eléctrica",
+    "organismo": "DGT",
+    "enlace": "https://nap.dgt.es/",
+    "estado": "Directorio externo",
+    "licencia": null,
+    "licencia_url": null,
+    "fecha_ficha": null,
+    "etiquetas": [
+      "NAP",
+      "carreteras",
+      "movilidad"
+    ],
+    "enlaces": [
+      [
+        "HTML",
+        "Tráfico, incidencias, cámaras y recarga eléctrica",
+        "https://nap.dgt.es/"
+      ]
+    ]
+  },
+  {
+    "id": "es:imd",
+    "titulo": "Mapa de tráfico 2021 · tramos y aforos de carreteras",
+    "organismo": "Dirección General de Carreteras",
+    "enlace": "https://services1.arcgis.com/nCKYwcSONQTkPA4K/arcgis/rest/services/Mapa_de_tr%C3%A1fico_de_la_DGC_2021/FeatureServer/2",
+    "estado": "Directorio externo",
+    "licencia": null,
+    "licencia_url": null,
+    "fecha_ficha": null,
+    "etiquetas": [
+      "IMD",
+      "tráfico",
+      "intensidad"
+    ],
+    "enlaces": [
+      [
+        "ArcGIS",
+        "Mapa de tráfico 2021 · tramos y aforos de carreteras",
+        "https://services1.arcgis.com/nCKYwcSONQTkPA4K/arcgis/rest/services/Mapa_de_tr%C3%A1fico_de_la_DGC_2021/FeatureServer/2"
+      ]
+    ]
+  },
+  {
+    "id": "es:osm",
+    "titulo": "OpenStreetMap España · extractos de Geofabrik",
+    "organismo": "OpenStreetMap contributors / Geofabrik",
+    "enlace": "https://download.geofabrik.de/europe/spain.html",
+    "estado": "Directorio externo",
+    "licencia": "ODbL 1.0",
+    "licencia_url": "https://www.openstreetmap.org/copyright",
+    "fecha_ficha": null,
+    "etiquetas": [
+      "OSM",
+      "POI",
+      "farmacias",
+      "comercios",
+      "aceras",
+      "rampas",
+      "ascensores",
+      "restauración",
+      "pasos",
+      "peatones",
+      "bancos"
+    ],
+    "enlaces": [
+      [
+        "HTML",
+        "OpenStreetMap España · extractos de Geofabrik",
+        "https://download.geofabrik.de/europe/spain.html"
+      ],
+      [
+        "PBF",
+        "Extracto nacional",
+        "https://download.geofabrik.de/europe/spain/spain-latest.osm.pbf"
+      ],
+      [
+        "HTML",
+        "Atribución y licencia",
+        "https://www.openstreetmap.org/copyright"
+      ]
+    ]
+  },
+  {
+    "id": "es:adsb",
+    "titulo": "Aeronaves en vuelo · ADS-B",
+    "organismo": "adsb.lol",
+    "enlace": "https://api.adsb.lol/docs",
+    "estado": "Servicio internacional · cobertura según receptores",
+    "licencia": null,
+    "licencia_url": null,
+    "fecha_ficha": null,
+    "etiquetas": [
+      "aviones",
+      "posición"
+    ],
+    "enlaces": [
+      [
+        "HTML",
+        "Aeronaves en vuelo · ADS-B",
+        "https://api.adsb.lol/docs"
+      ]
+    ]
+  },
+  {
+    "id": "es:ais",
+    "titulo": "Tráfico marítimo · barcos y posiciones AIS",
+    "organismo": "AISStream",
+    "enlace": "https://aisstream.io/",
+    "estado": "Sin altas nuevas · cierre anunciado para el 31/12/2026",
+    "licencia": null,
+    "licencia_url": null,
+    "fecha_ficha": null,
+    "etiquetas": [
+      "buques",
+      "navegación"
+    ],
+    "enlaces": [
+      [
+        "HTML",
+        "Tráfico marítimo · barcos y posiciones AIS",
+        "https://aisstream.io/"
+      ]
+    ]
+  },
+  {
+    "id": "es:flota",
+    "titulo": "Situación de la flota española",
+    "organismo": "MAPA",
+    "enlace": "https://servicio.mapa.gob.es/ckan/datastore/dump/618355ac-d554-4bee-8206-a7d643c8e18f",
+    "estado": "Flota pesquera · no representa todo el tráfico marítimo",
+    "licencia": null,
+    "licencia_url": null,
+    "fecha_ficha": null,
+    "etiquetas": [
+      "pesca",
+      "buques",
+      "barcos"
+    ],
+    "enlaces": [
+      [
+        "CSV",
+        "Situación de la flota española",
+        "https://servicio.mapa.gob.es/ckan/datastore/dump/618355ac-d554-4bee-8206-a7d643c8e18f"
+      ]
+    ]
+  },
+  {
+    "id": "es:wikidata",
+    "titulo": "Patrimonio, edificios y referencias históricas",
+    "organismo": "Wikidata",
+    "enlace": "https://www.wikidata.org/wiki/Wikidata:Data_access",
+    "estado": "Directorio externo",
+    "licencia": "CC0 para datos estructurados",
+    "licencia_url": null,
+    "fecha_ficha": null,
+    "etiquetas": [],
+    "enlaces": [
+      [
+        "HTML",
+        "Patrimonio, edificios y referencias históricas",
+        "https://www.wikidata.org/wiki/Wikidata:Data_access"
+      ],
+      [
+        "SPARQL",
+        "Servicio de consultas",
+        "https://query.wikidata.org/"
+      ]
+    ]
+  },
+  {
+    "id": "es:commons",
+    "titulo": "Fotografías, imágenes históricas y archivos multimedia",
+    "organismo": "Wikimedia Commons",
+    "enlace": "https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia",
+    "estado": "Directorio externo",
+    "licencia": "Comprobar la licencia de cada obra",
+    "licencia_url": null,
+    "fecha_ficha": null,
+    "etiquetas": [],
+    "enlaces": [
+      [
+        "HTML",
+        "Fotografías, imágenes históricas y archivos multimedia",
+        "https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia"
+      ],
+      [
+        "API",
+        "API de medios",
+        "https://commons.wikimedia.org/w/api.php"
+      ]
+    ]
+  },
+  {
+    "id": "es:wikipedia",
+    "titulo": "Historia y documentación enciclopédica",
+    "organismo": "Wikipedia",
+    "enlace": "https://es.wikipedia.org/wiki/Especial:ApiSandbox",
+    "estado": "Directorio externo",
+    "licencia": null,
+    "licencia_url": null,
+    "fecha_ficha": null,
+    "etiquetas": [
+      "patrimonio",
+      "cultura"
+    ],
+    "enlaces": [
+      [
+        "HTML",
+        "Historia y documentación enciclopédica",
+        "https://es.wikipedia.org/wiki/Especial:ApiSandbox"
+      ],
+      [
+        "API",
+        "API en español",
+        "https://es.wikipedia.org/w/api.php"
+      ]
+    ]
+  },
+  {
+    "id": "es:ruido",
+    "titulo": "Mapas estratégicos de ruido ambiental · SICA",
+    "organismo": "CEDEX",
+    "enlace": "https://sicaweb.cedex.es/",
+    "estado": "Acceso sin verificar · HTTP 503 en la revisión",
+    "licencia": null,
+    "licencia_url": null,
+    "fecha_ficha": null,
+    "etiquetas": [
+      "Lden",
+      "Ln",
+      "acústica"
+    ],
+    "enlaces": [
+      [
+        "HTML",
+        "Mapas estratégicos de ruido ambiental · SICA",
+        "https://sicaweb.cedex.es/"
+      ]
+    ]
+  },
+  {
+    "id": "es:inundacion",
+    "titulo": "Sistema Nacional de Cartografía de Zonas Inundables",
+    "organismo": "MITECO",
+    "enlace": "https://sig.mapama.gob.es/snczi/",
+    "estado": "Directorio externo",
+    "licencia": null,
+    "licencia_url": null,
+    "fecha_ficha": null,
+    "etiquetas": [
+      "SNCZI",
+      "inundación",
+      "riesgo",
+      "ríos"
+    ],
+    "enlaces": [
+      [
+        "HTML",
+        "Sistema Nacional de Cartografía de Zonas Inundables",
+        "https://sig.mapama.gob.es/snczi/"
+      ],
+      [
+        "OGC",
+        "Zona inundable fluvial T100",
+        "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:Zi_laminas_q100"
+      ]
+    ]
+  },
+  {
+    "id": "es:aire",
+    "titulo": "Calidad del aire y contaminación atmosférica",
+    "organismo": "MITECO",
+    "enlace": "https://www.miteco.gob.es/es/calidad-y-evaluacion-ambiental/temas/atmosfera-y-calidad-del-aire/calidad-del-aire.html",
+    "estado": "Directorio externo",
+    "licencia": null,
+    "licencia_url": null,
+    "fecha_ficha": null,
+    "etiquetas": [
+      "ICA",
+      "estaciones"
+    ],
+    "enlaces": [
+      [
+        "HTML",
+        "Calidad del aire y contaminación atmosférica",
+        "https://www.miteco.gob.es/es/calidad-y-evaluacion-ambiental/temas/atmosfera-y-calidad-del-aire/calidad-del-aire.html"
+      ],
+      [
+        "CSV",
+        "Índice de calidad del aire",
+        "https://ica.miteco.es/datos/ica-ultima-hora.csv"
+      ]
+    ]
+  },
+  {
+    "id": "es:aemet",
+    "titulo": "Meteorología, observaciones y predicciones",
+    "organismo": "AEMET",
+    "enlace": "https://opendata.aemet.es/centrodedescargas/inicio",
+    "estado": "OpenData · la API requiere clave",
+    "licencia": null,
+    "licencia_url": null,
+    "fecha_ficha": null,
+    "etiquetas": [
+      "clima",
+      "temperatura",
+      "lluvia"
+    ],
+    "enlaces": [
+      [
+        "HTML",
+        "Meteorología, observaciones y predicciones",
+        "https://opendata.aemet.es/centrodedescargas/inicio"
+      ]
+    ]
+  },
+  {
+    "id": "es:energia",
+    "titulo": "Geoportal de certificados de eficiencia energética de edificios",
+    "organismo": "MITECO",
+    "enlace": "https://edificioseficientes.gob.es/es/",
+    "estado": "Visor · consultar cobertura autonómica",
+    "licencia": null,
+    "licencia_url": null,
+    "fecha_ficha": null,
+    "etiquetas": [
+      "CEE",
+      "rehabilitación",
+      "consumo",
+      "emisiones"
+    ],
+    "enlaces": [
+      [
+        "HTML",
+        "Geoportal de certificados de eficiencia energética de edificios",
+        "https://edificioseficientes.gob.es/es/"
+      ]
+    ]
+  },
+  {
+    "id": "es:pvgis",
+    "titulo": "Radiación solar y estimación de producción fotovoltaica",
+    "organismo": "JRC · Comisión Europea",
+    "enlace": "https://re.jrc.ec.europa.eu/pvg_tools/es/",
+    "estado": "Modelo solar · no determina superficie útil de tejado",
+    "licencia": null,
+    "licencia_url": null,
+    "fecha_ficha": null,
+    "etiquetas": [
+      "PVGIS",
+      "irradiación",
+      "autoconsumo",
+      "cubiertas"
+    ],
+    "enlaces": [
+      [
+        "HTML",
+        "Radiación solar y estimación de producción fotovoltaica",
+        "https://re.jrc.ec.europa.eu/pvg_tools/es/"
+      ]
+    ]
+  },
+  {
+    "id": "es:servicios",
+    "titulo": "Servicios, centros sanitarios, docencia y comercio",
+    "organismo": "IGN",
+    "enlace": "https://serviciosgis.ign.es/servicios/rest/services/Signa/05_servicios_industria/MapServer",
+    "estado": "Directorio externo",
+    "licencia": null,
+    "licencia_url": null,
+    "fecha_ficha": null,
+    "etiquetas": [
+      "hospitales",
+      "salud",
+      "colegios",
+      "equipamientos"
+    ],
+    "enlaces": [
+      [
+        "ArcGIS",
+        "Servicios, centros sanitarios, docencia y comercio",
+        "https://serviciosgis.ign.es/servicios/rest/services/Signa/05_servicios_industria/MapServer"
+      ]
+    ]
+  },
+  {
+    "id": "es:patrimonio",
+    "titulo": "Construcciones, patrimonio y ocio",
+    "organismo": "IGN",
+    "enlace": "https://serviciosgis.ign.es/servicios/rest/services/Signa/03_construcciones_otros/MapServer",
+    "estado": "Directorio externo",
+    "licencia": null,
+    "licencia_url": null,
+    "fecha_ficha": null,
+    "etiquetas": [
+      "monumentos"
+    ],
+    "enlaces": [
+      [
+        "ArcGIS",
+        "Construcciones, patrimonio y ocio",
+        "https://serviciosgis.ign.es/servicios/rest/services/Signa/03_construcciones_otros/MapServer"
+      ]
+    ]
+  }
+]

@@ -2,15 +2,15 @@
  "capa": "vocabulario",
  "titulo": "Vocabulario de códigos de las fuentes",
  "fuente": "datos/vocabulario.json (a mano) medido sobre los GeoJSON publicados",
- "generado": "2026-12-18T06:21:46Z",
+ "generado": "2026-12-19T06:21:44Z",
  "campos_declarados": 26,
  "codigos_comunes": 9,
  "sin_diccionario": 9,
- "campos_enumerados": 376,
+ "campos_enumerados": 382,
  "campos_con_diccionario": 75,
- "campos_con_huecos": 304,
- "valores": 447442,
- "cobertura_pct": 37.15,
+ "campos_con_huecos": 310,
+ "valores": 488553,
+ "cobertura_pct": 34.03,
  "huecos": {
   "aeropuertos-evaluacion.nationalco": {
    "A_LEBL": 1,
@@ -216,6 +216,39 @@
    "VOLANTA": 63,
    "RASCO": 41
   },
+  "geologia-1m.eon_era": {
+   "CENOZOICO": 6040,
+   "PALEOZOICO": 5418,
+   "MESOZOICO": 4595,
+   "PROTEROZOICO": 703
+  },
+  "geologia-1m.sistema": {
+   "NEOGENO": 2612,
+   "CRETACICO": 1955,
+   "CUATERNARIO": 1827,
+   "ORDOVICICO": 1469,
+   "TRIASICO": 1078,
+   "JURASICO": 579,
+   "PALEOGENO": 463,
+   "CARBONIFERO": 462,
+   "CAMBRICO": 363,
+   "SILURICO": 308,
+   "RIFEENSE": 108,
+   "VENDIENSE": 90,
+   "PERMICO": 1
+  },
+  "geologia-1m.serie": {
+   "MIOCENO": 2361,
+   "PLEISTOCENO": 1323,
+   "LIAS": 579,
+   "HOLOCENO": 504,
+   "KEUPER": 400,
+   "PLIOCENO": 251,
+   "EOCENO": 100
+  },
+  "geologia-1m.piso": {
+   "MESSINIENSE": 194
+  },
   "guardia_civil_dependencias.direccion": {
    "VILLARDOMPARDO": 1,
    "ANDALUCIA": 1,
@@ -246,6 +279,11 @@
   },
   "lineas_hv.name": {
    "MAT": 1
+  },
+  "lugares-interes-geologico.unidad_geotectonica": {
+   "CALIZAS": 10,
+   "PIZARRAS": 1,
+   "CUATERNARIO": 1
   },
   "miteco-aemet-estaciones-auto.amt_ds_datum": {
    "ETRS89": 757,
@@ -1622,7 +1660,7 @@
    "A_LEBB": 5
   },
   "sismos.region": {
-   "FRANCE": 2
+   "FRANCE": 1
   },
   "sondeos-catalogo.nom_demar": {
    "EBRO": 1126,
@@ -1641,6 +1679,18 @@
   "subastas_judiciales.procedimiento": {
    "ORGA": 536
   },
+  "suelos-espana.orden_suelo": {
+   "ENTISOL": 3057,
+   "INCEPTISOL": 2508,
+   "ALFISOL": 890,
+   "ARIDISOL": 460,
+   "VERTISOL": 235,
+   "MOLLISOL": 67,
+   "SPODOSOL": 34,
+   "ULTISOL": 26,
+   "ANDISOL": 14,
+   "HISTOSOL": 3
+  },
   "trafico_estaciones.tipo": {
    "CHIO": 1
   },
@@ -1658,5 +1708,5 @@
    "SUBSUELO": 1
   }
  },
- "texto": "376 campos enumerados · 37.1% de los valores con etiqueta · 304 campos con códigos sin traducir"
+ "texto": "382 campos enumerados · 34.0% de los valores con etiqueta · 310 campos con códigos sin traducir"
 }

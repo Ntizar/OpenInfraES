@@ -115,6 +115,23 @@ CADENAS = {
                               "OGC API Features del propio ministerio",
                               "Colección alimentacion:CDZ_CalidadDiferenciada. Es la zona de producción "
                               "declarada, no la finca ni la bodega."),
+    # --- geología y suelos 1:1.000.000 (IGME / IGN, dic-2026)
+    "geologia-1m": ("IGME-CSIC — Mapa Geológico de España 1:1.000.000", "ArcGIS REST del IGME (query)",
+                    "Servicio de mapas del IGME, sin clave; se pide GeoJSON paginado por objectIds."),
+    "permeabilidad-1m": ("IGME-CSIC — Mapa Hidrogeológico de España 1:1.000.000", "ArcGIS REST del IGME (query)",
+                         "Permeabilidad de las formaciones; no es piezometría."),
+    "karst-1m": ("IGME-CSIC — Mapa del Karst de España 1:1.000.000", "ArcGIS REST del IGME (query)", ""),
+    "arcillas-expansivas-1m": ("IGME-CSIC — Mapa previsor de riesgo por expansividad de arcillas 1:1.000.000",
+                               "ArcGIS REST del IGME (query)",
+                               "El código 0-4 se traduce a texto con la leyenda del servicio."),
+    "lugares-interes-geologico": ("IGME-CSIC — Inventario Español de Lugares de Interés Geológico (IELIG)",
+                                  "ArcGIS REST del IGME (query)", ""),
+    "movimientos-terreno": ("IGME-CSIC — BDMOVES (Base de Datos de Movimientos del Terreno)",
+                            "ArcGIS REST del IGME (query)",
+                            "Inventario de eventos ya ocurridos, no un mapa de susceptibilidad."),
+    "suelos-espana": ("IGN — Atlas Nacional de España (Mapa de Suelos de España 1:1.000.000)",
+                      "Feature Service público en ArcGIS Online (copia del ANE)",
+                      "La descarga oficial en shapefile está en el Centro de Descargas del CNIG."),
 }
 
 

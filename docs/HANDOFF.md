@@ -47,6 +47,20 @@ El índice 932 contiene 1.763 rutas ALSA. El pipeline de gtfs-espana registra sh
 
 Acceso general desde Transporte y ?nap=. Sin accesos comerciales destacados. Pruebas a 375 y 1280 px con Metro de Madrid y consulta Sol → Atocha a mediodía. Se corrige el homónimo Sol en Granollers mediante las dos paradas en la misma secuencia. API y es.transporte.nap aceptan vista=directas con origen, destino y opcionalmente red, q, offset y limit (hasta 10 por página). Hay 163 redes cruzables por nombre y ocho índices de minutos por ruta en tp/indices.tar.gz. Las franjas por línea no acreditan sentido ni servicio en una fecha. Sin enlace empresa-red en la copia parcial. Comprobar la activación del catálogo autenticado en NaN.
 
-## Generación · 19 de diciembre · base 7ab8c62
+## Índice de fuentes · base 8db9d2f
 
-Seis vistas gen-* de plantas, sin descargas adicionales. El catálogo hereda la restricción REE y describe el filtro. Consultar por es.plantas.buscar y tecnologia. Prueba local sobre 5.797 registros y sintaxis JS. Catálogo regenerado con campos previos en caché, también actualiza tres etiquetas de transporte. Revisar CI, móvil y servicio real antes de fusionar. Continuidad del PR 15.
+Rama feat/indice-fuentes-madrid. [Operación y límites](INDICE.md). Se mantiene independiente del PR abierto sobre generación eléctrica. Muestreo 19/12/2026 de los dos portales completos, 2.955 fichas y 16.151 recursos. De 148.881 filas CEEE, 13.778 sin asignar y 177 municipios con coincidencia. Pendiente revisar variantes municipales, ampliar años y contrastar el despliegue. Pruebas locales de 83 casos, 49 herramientas, buscador a 390 y 1280 px y fichas a 390, 820 y 1440 px. El diagnóstico general previo sigue degradado.
+
+### PR 22 · objetos territoriales sobre 70b628f
+
+La ficha usa ES:28:escala:codigo y mantiene los ceros iniciales. Para Madrid capital, distrito y barrio se puede navegar en ambos sentidos. El código municipal relaciona una instalación con su entorno, sin imputar indicadores del territorio a la instalación. El registro CEEE solo se enlaza al municipio. El cambio en el selector conserva el mapa y la exportación del elemento seleccionado.
+
+El resumen de 331 territorios se regenera con madrid_series.py o python scripts/objetos_madrid.py. Publicar indice/territorios.json junto al atlas. test_atlas_madrid comprueba la concordancia y un límite de 50 KB. probar_fichas.py comprueba carga diferida y navegación en Chromium. La consulta en móvil se ha emulado, sin medir FPS en dispositivos físicos. No hay infraestructura 3D añadida.
+
+### PR 22 · directorio nacional sobre 0ca4d00
+
+El filtro es de es.fuentes.buscar incorpora 32 referencias y 48 accesos directos. Los tres directorios de Catastro añaden 167 entradas territoriales entre productos, con 537 enlaces ZIP en los 179 municipios madrileños. No se validó el contenido de cada archivo. Véase [operación del índice](INDICE.md) para regeneración y límites. 86 pruebas unitarias y pruebas Chromium a 390, 820 y 1440 px, incluido el acceso a los enlaces desde la ficha sin carga al inicio. Comprobar la actualización de NaN tras la fusión.
+
+## Control del visor y generación eléctrica
+
+Ejecutar python -m unittest discover -s scripts -p 'test_contrato_capas.py' y node scripts/test_visor_suelos.cjs. Las seis vistas gen-* reutilizan plantas.geojson. Mantener el filtro de igualdad simple reconocido por el MCP, la fuente base y la licencia restringida. No agregar los totales de estas vistas. Los WMS se consultan en el visor y quedan fuera del inventario de objetos.

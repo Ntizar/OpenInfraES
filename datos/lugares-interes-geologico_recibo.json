@@ -1,0 +1,23 @@
+{
+ "capa": "lugares-interes-geologico",
+ "titulo": "Lugares de interés geológico (IELIG)",
+ "fuente": "IGME",
+ "editor": "IGME-CSIC · Inventario Español de Lugares de Interés Geológico (IELIG)",
+ "producto": "ArcGIS REST /query paginado · 1.735 puntos; solo los de confidencialidad pública que sirve la capa del IELIG",
+ "url": "https://mapas.igme.es/gis/rest/services/BasesDatos/IGME_IELIG/MapServer/1",
+ "licencia": "Reutilización Ley 37/2007 · IGME (con atribución)",
+ "crs": "EPSG:4326 (el servicio está en ETRS89/4258; convertido por outSR)",
+ "features": 1735,
+ "descargado": "2026-12-19",
+ "metodo": "ArcGIS REST /query paginado · 1.735 puntos; solo los de confidencialidad pública que sirve la capa del IELIG",
+ "servicio": "https://mapas.igme.es/gis/rest/services/BasesDatos/IGME_IELIG/MapServer/1/query",
+ "lote": 800,
+ "simplificacion_grados": 3e-05,
+ "nota": "Patrimonio geológico: lugar, interés principal y secundario, unidad geológica y descripción del afloramiento.",
+ "aviso": "El punto marca el lugar del inventario; el perímetro protegido no va en esta capa.",
+ "atribucion": "© IGME-CSIC · Inventario Español de Lugares de Interés Geológico (IELIG)",
+ "sha256": "165a2c753077124c849be9ce7832862441c0b5e5d4b1b9d0bfe60a504c5f56f8",
+ "bytes": 1138167,
+ "huella_de": "lugares-interes-geologico.geojson",
+ "sellado": "2026-12-19T00:33:06"
+}

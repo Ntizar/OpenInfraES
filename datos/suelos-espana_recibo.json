@@ -1,0 +1,23 @@
+{
+ "capa": "suelos-espana",
+ "titulo": "Tipos de suelo · España 1:1.000.000 (IGN)",
+ "fuente": "IGN",
+ "editor": "IGN · Atlas Nacional de España · Mapa de Suelos de España 1:1.000.000",
+ "producto": "ArcGIS Feature Service público (f=geojson, outSR=4326, paginado de 2.000 en 2.000, maxAllowableOffset=0,002°) · 7.294 polígonos",
+ "url": "https://services4.arcgis.com/bFQCiZqoe0LrqfWM/arcgis/rest/services/Suelos_de_Espa%C3%B1a/FeatureServer/0",
+ "licencia": "CC BY 4.0 · IGN · Atlas Nacional de España (scne.es)",
+ "crs": "EPSG:4326 (el servicio está en ETRS89/4258; convertido por outSR)",
+ "features": 7294,
+ "descargado": "2026-12-19",
+ "metodo": "ArcGIS Feature Service público (f=geojson, outSR=4326, paginado de 2.000 en 2.000, maxAllowableOffset=0,002°) · 7.294 polígonos",
+ "servicio": "https://services4.arcgis.com/bFQCiZqoe0LrqfWM/arcgis/rest/services/Suelos_de_Espa%C3%B1a/FeatureServer/0/query",
+ "lote": 200,
+ "simplificacion_grados": 0.002,
+ "nota": "Suelos clasificados con Soil Taxonomy (USDA): orden, suborden y gran grupo (ALFISOL · CALCIXEREPT · TORRIORTHENT).",
+ "aviso": "Edición de los datos del IGN del Atlas Nacional de España en un servicio público de ArcGIS Online (la descarga oficial en shapefile está en el Centro de Descargas del CNIG). Escala 1:1.000.000: no sustituye a una calicata ni al mapa de suelos de la CCAA.",
+ "atribucion": "© IGN · Atlas Nacional de España (CC BY 4.0)",
+ "sha256": "5aff29ebdb2970a0e70cab1477c1441758b2c3b1c08a7c894e0fba29a90f0858",
+ "bytes": 5569067,
+ "huella_de": "suelos-espana.geojson",
+ "sellado": "2026-12-19T00:34:22"
+}

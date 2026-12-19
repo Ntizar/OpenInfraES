@@ -472,6 +472,11 @@
     background:rgba(56,189,248,.07); border-radius:0 4px 4px 0; font-size:12.8px; line-height:1.45;
     color:var(--tinta); }
   #panel-dato .pd-nota { font-size:10.6px; color:var(--tenue); line-height:1.45; margin:6px 0 8px; }
+  #panel-dato [data-territorio] {margin:9px 0;padding:8px 10px;border:1px solid var(--borde);border-radius:8px;overflow-wrap:anywhere}
+  #panel-dato [data-ampliar] summary, #panel-dato [data-territorio] summary {cursor:pointer;padding:7px 0;font-weight:600}
+  #panel-dato [data-territorio] select {display:block;width:100%;margin-top:7px;padding:8px;background:var(--panel-solido);color:inherit;border:1px solid var(--borde);border-radius:6px}
+  #panel-dato [data-territorio] a {color:inherit;text-decoration:underline;text-underline-offset:3px;min-width:0}
+  #panel-dato [data-territorio] .pd-k {display:grid;grid-template-columns:1fr auto;gap:8px}
   #panel-dato .pd-sec { margin:11px 0 3px; font-size:9.8px; text-transform:uppercase; letter-spacing:.09em;
     color:var(--suave); }
   #panel-dato .pd-cerca { display:flex; flex-direction:column; }
@@ -482,6 +487,13 @@
   #panel-dato .pd-cerca a em { font-style:normal; color:var(--suave); font-size:10px;
     text-transform:uppercase; letter-spacing:.06em; }
   #panel-dato .pd-cerca a b { color:var(--suave); font-weight:500; font-variant-numeric:tabular-nums; }
+  /* consulta por punto: chips de radio y cursor de mira mientras se espera el clic */
+  #panel-dato .pd-radio { display:flex; gap:6px; flex-wrap:wrap; margin:2px 0 9px; }
+  #panel-dato .pd-radio button { font:inherit; font-size:11px; padding:3px 10px; border-radius:12px;
+    border:1px solid var(--borde); background:transparent; color:var(--tinta); cursor:pointer; }
+  #panel-dato .pd-radio button.on { background:var(--cian); color:var(--fondo); border-color:var(--cian); }
+  body.modo-punto .leaflet-container { cursor:crosshair; }
+  #panel-dato .pd-cerca a em.pd-n { font-style:normal; color:var(--suave); font-size:10px; }
 
   /* filtro de capa (comunidad, provincia...): vive en el panel, debajo de la lista */
   #filtro-capa { padding:9px 16px 11px; border-top:1px solid var(--borde);
@@ -960,6 +972,7 @@
   </div>
   <div id="acciones">
     <button id="btn-estado" title="Estado del sistema eléctrico: en vivo, del día y previsión"><b>⚡</b>Energía</button>
+    <button id="btn-punto" title="Consulta por punto: toca el mapa y sale qué hay alrededor" aria-pressed="false"><b>⌖</b>Punto</button>
 
     <button id="btn-volver" title="Volver a la vista anterior del mapa"><b>⟲</b>Volver</button>
     <button id="btn-fuentes" title="Fuentes y fecha de los datos"><b>ⓘ</b>Fuentes</button>
@@ -1708,15 +1721,19 @@ const RESUMEN_NUM = {
 function analizarCapa(id) {
   const feats = datos[id];
   if (!feats || !feats.length) return null;
-  const cat = {}, num = {};
-  const CAMPOS = Object.keys(RESUMEN_CAT), NUMS = Object.keys(RESUMEN_NUM);
+  const cat = Object.create(null), num = {};
+  const def = CAPAS.find(c => c.id === id);
+  const extra = Object.keys(feats[0].properties || {}).filter(k => !/^(id|fid|codigo|url|color|tramo_|geom|nombre|name)/i.test(k) && typeof feats[0].properties[k] === "string").slice(0,20);
+  const CAMPOS = [...new Set([def?.colorCampo, ...Object.keys(RESUMEN_CAT), ...extra].filter(Boolean))], NUMS = Object.keys(RESUMEN_NUM);
   for (const f of feats) {
     const p = f.properties || {};
     for (const k of CAMPOS) {
+      if (cat[k] === null) continue;
       const v = p[k];
       if (v !== undefined && v !== null && v !== "") {
-        cat[k] = cat[k] || {};
-        const key = String(v).slice(0, 42);
+        cat[k] ||= Object.create(null);
+        const key = String(v);
+        if (key.length > 100 || (!cat[k][key] && Object.keys(cat[k]).length >= 80)) { cat[k] = null; continue; }
         cat[k][key] = (cat[k][key] || 0) + 1;
       }
     }
@@ -1738,18 +1755,20 @@ function bloqueResumen(id) {
   let h = "";
   // categoricos: top 5 por campo, maximo 2 campos para no hacer un muro
   let nCat = 0;
+  if (id === "suelos-espana") h += '<div class="nota">Polígonos por categoría · el recuento no representa superficie.</div>';
   for (const [k, mapa] of Object.entries(a.cat)) {
     if (nCat >= 2) break;
+    if (!mapa) continue;
     const pares = Object.entries(mapa).sort((x, y) => y[1] - x[1]);
     if (pares.length < 2 || pares.length > 80) continue;
     nCat++;
-    h += `<div class="sub" style="margin-top:12px">${esc((capa && capa.id.startsWith("terr-") && capa.etiquetas?.[k]) || RESUMEN_CAT[k])}</div>`;
+    h += `<div class="sub" style="margin-top:12px">${esc(capa?.etiquetas?.[k] || RESUMEN_CAT[k] || k.replaceAll("_"," "))}</div>`;
     const max = pares[0][1];
-    h += '<div class="dist">' + pares.slice(0, 6).map(([v, n]) =>
+    h += '<div class="dist">' + pares.slice(0, id === "suelos-espana" ? 10 : 6).map(([v, n]) =>
       `<div class="dl"><span class="dn">${esc(v)}</span>` +
       `<span class="db"><span style="width:${Math.max(3, 100 * n / max)}%"></span></span>` +
       `<span class="dv">${nf(n)}</span></div>`).join("") + '</div>';
-    if (pares.length > 6) h += `<div class="nota">y ${pares.length - 6} más</div>`;
+    if (pares.length > (id === "suelos-espana" ? 10 : 6)) h += `<div class="nota">y ${pares.length - (id === "suelos-espana" ? 10 : 6)} más</div>`;
   }
   // numericos: min, mediana, max
   let nNum = 0;
@@ -1774,7 +1793,7 @@ function abrirInfoCapa(id) {
   const c = CAPAS.find(x => x.id === id);
   if (!c) return;
   const f = c.fuenteAtlas || (FUENTES && FUENTES.capas && FUENTES.capas[c.fuenteBase || id]) || {};
-  const n = conteo[id] ?? (c.fuenteBase ? null : f.features);
+  const n = conteo[id] || f.features;
   let h = `<h4>${esc(c.label)}</h4><div class="sub">${esc(c.grupo)}</div>`;
   h += `<span class="cifra-g">${n != null ? nf(n) : "—"}</span>`;
   h += `<div class="dato"><span>objetos</span><span>${n != null ? nf(n) : "aún sin cargar"}</span></div>`;
@@ -1785,7 +1804,9 @@ function abrirInfoCapa(id) {
   if (f.metodo) h += `<div class="dato"><span>cómo</span><span>${esc(String(f.metodo).slice(0,44))}</span></div>`;
   const urlFuente = urlSegura(f.url);
   if (urlFuente) h += `<div class="nota"><a href="${urlFuente}" target="_blank" rel="noopener">fuente oficial ↗</a></div>`;
-  h += bloqueResumen(id);
+  h += bloqueResumen(id) || (c.tipo === "wms"
+    ? '<div class="nota">Imagen WMS. Pulsa sobre el mapa para consultar la fuente. Sin recuento local.</div>'
+    : '<div class="nota">Sin distribución disponible. Los gráficos requieren datos cargados y categorías comparables.</div>');
   h += `<div class="nota">${c.tipo === "punto" ? "Puntos" : c.tipo === "linea" ? "Líneas" : "Polígonos"}` +
        `${c.ocultaHasta ? " · se dibuja a partir de zoom " + c.ocultaHasta
                         : c.zoomMin ? " · aparece desde zoom " + c.zoomMin : ""}. ` +
@@ -1934,38 +1955,38 @@ const CAPAS = [
             "municipality","autonomous_region","status"] },
   { id:"gen-bombeo", grupo:"Generación", label:"Bombeo hidráulico · potencia instalada", tipo:"punto", on:false,
     color:"#0891b2", fichero:"datos/plantas.geojson", fuenteBase:"plantas", tecnologia:"pumped_hydro",
-    filtro:f => f.properties?.technology_normalized === "pumped_hydro",
-    magnitud:"installed_capacity_mw", radioMin:3, radioMax:10, opacidad:.8, popupTitulo:"name",
+    filtro:f => f.properties.technology_normalized === "pumped_hydro",
+    leyendaSimple:true, radioPorMagnitud:true, escala:{campo:"installed_capacity_mw",min:0.5,max:2000,unidad:"MW",log:true}, radioMin:3, radioMax:10, opacidad:.8, popupTitulo:"name",
     campos:["name","technology_normalized","installed_capacity_mw","owner","municipality","province","status"],
     nota:"MW instalados · REE y ELECTRA · uso informativo, reutilización restringida" },
   { id:"gen-termosolar", grupo:"Generación", label:"Solar termoeléctrica · potencia instalada", tipo:"punto", on:false,
     color:"#ea580c", fichero:"datos/plantas.geojson", fuenteBase:"plantas", tecnologia:"solar_thermal",
-    filtro:f => f.properties?.technology_normalized === "solar_thermal",
-    magnitud:"installed_capacity_mw", radioMin:3, radioMax:10, opacidad:.8, popupTitulo:"name",
+    filtro:f => f.properties.technology_normalized === "solar_thermal",
+    leyendaSimple:true, radioPorMagnitud:true, escala:{campo:"installed_capacity_mw",min:0.5,max:2000,unidad:"MW",log:true}, radioMin:3, radioMax:10, opacidad:.8, popupTitulo:"name",
     campos:["name","technology_normalized","installed_capacity_mw","owner","municipality","province","status"],
     nota:"MW instalados · REE y ELECTRA · uso informativo, reutilización restringida" },
   { id:"gen-cogeneracion", grupo:"Generación", label:"Cogeneración · potencia instalada", tipo:"punto", on:false,
     color:"#db2777", fichero:"datos/plantas.geojson", fuenteBase:"plantas", tecnologia:"cogeneration",
-    filtro:f => f.properties?.technology_normalized === "cogeneration",
-    magnitud:"installed_capacity_mw", radioMin:3, radioMax:10, opacidad:.8, popupTitulo:"name",
+    filtro:f => f.properties.technology_normalized === "cogeneration",
+    leyendaSimple:true, radioPorMagnitud:true, escala:{campo:"installed_capacity_mw",min:0.5,max:2000,unidad:"MW",log:true}, radioMin:3, radioMax:10, opacidad:.8, popupTitulo:"name",
     campos:["name","technology_normalized","installed_capacity_mw","owner","municipality","province","status"],
     nota:"MW instalados · REE y ELECTRA · uso informativo, reutilización restringida" },
   { id:"gen-ciclos", grupo:"Generación", label:"Ciclos combinados · potencia instalada", tipo:"punto", on:false,
     color:"#9333ea", fichero:"datos/plantas.geojson", fuenteBase:"plantas", tecnologia:"ccgt",
-    filtro:f => f.properties?.technology_normalized === "ccgt",
-    magnitud:"installed_capacity_mw", radioMin:3, radioMax:10, opacidad:.8, popupTitulo:"name",
+    filtro:f => f.properties.technology_normalized === "ccgt",
+    leyendaSimple:true, radioPorMagnitud:true, escala:{campo:"installed_capacity_mw",min:0.5,max:2000,unidad:"MW",log:true}, radioMin:3, radioMax:10, opacidad:.8, popupTitulo:"name",
     campos:["name","technology_normalized","installed_capacity_mw","owner","municipality","province","status"],
     nota:"MW instalados · REE y ELECTRA · uso informativo, reutilización restringida" },
   { id:"gen-fv", grupo:"Generación", label:"Fotovoltaica · potencia instalada", tipo:"punto", on:false,
     color:"#eab308", fichero:"datos/plantas.geojson", fuenteBase:"plantas", tecnologia:"solar_pv",
-    filtro:f => f.properties?.technology_normalized === "solar_pv",
-    magnitud:"installed_capacity_mw", radioMin:3, radioMax:10, opacidad:.8, popupTitulo:"name",
+    filtro:f => f.properties.technology_normalized === "solar_pv",
+    leyendaSimple:true, radioPorMagnitud:true, escala:{campo:"installed_capacity_mw",min:0.5,max:2000,unidad:"MW",log:true}, radioMin:3, radioMax:10, opacidad:.8, popupTitulo:"name",
     campos:["name","technology_normalized","installed_capacity_mw","owner","municipality","province","status"],
     nota:"MW instalados · REE y ELECTRA · uso informativo, reutilización restringida" },
   { id:"gen-eolica", grupo:"Generación", label:"Eólica · potencia instalada", tipo:"punto", on:false,
     color:"#0d9488", fichero:"datos/plantas.geojson", fuenteBase:"plantas", tecnologia:"wind",
-    filtro:f => f.properties?.technology_normalized === "wind",
-    magnitud:"installed_capacity_mw", radioMin:3, radioMax:10, opacidad:.8, popupTitulo:"name",
+    filtro:f => f.properties.technology_normalized === "wind",
+    leyendaSimple:true, radioPorMagnitud:true, escala:{campo:"installed_capacity_mw",min:0.5,max:2000,unidad:"MW",log:true}, radioMin:3, radioMax:10, opacidad:.8, popupTitulo:"name",
     campos:["name","technology_normalized","installed_capacity_mw","owner","municipality","province","status"],
     nota:"MW instalados · REE y ELECTRA · uso informativo, reutilización restringida" },
   { id:"hidro", grupo:"Generación", label:"Hidráulicas", tipo:"punto", on:false, color:"#22d3ee",
@@ -2396,35 +2417,35 @@ const CAPAS = [
     etiquetas:{parque:"Parque", modelo:"Modelo", potencia_mw:"Potencia unitaria (MW)",
                rotor_m:"Diámetro de rotor (m)", buje_m:"Altura de buje (m)", alta:"Fecha de alta"} },
   /* ATLAS_MADRID_INICIO */
-  { id:"madrid-dgt", grupo:"Madrid", label:"Siniestros con víctimas · municipios 2024", tipo:"poligono", on:false,
+  { id:"madrid-dgt", grupo:"DGT · Tráfico", label:"Madrid · Siniestros con víctimas · municipios 2024", tipo:"poligono", on:false,
     color:"#f97316", fichero:"datos/madrid-dgt.geojson", zoomMin:8, radio:4, peso:1, opacidad:0.68,
     colorCampo:"tramo", colores:{"< 1":"#fef3c7","1–9":"#fdba74","10–49":"#f97316","50–199":"#dc2626","≥ 200":"#881337","Sin dato":"#94a3b8"}, popupTitulo:"nombre",
     campos:["siniestros_con_victimas","fallecidos","hospitalizados","no_hospitalizados","bicicletas_fallecidos","bicicletas_heridos_graves","bicicletas_heridos_leves","vmp_fallecidos","vmp_heridos_graves","vmp_heridos_leves","ciclomotores_fallecidos","ciclomotores_heridos_graves","ciclomotores_heridos_leves","motocicletas_fallecidos","motocicletas_heridos_graves","motocicletas_heridos_leves","turismos_fallecidos","turismos_heridos_graves","turismos_heridos_leves","furgonetas_fallecidos","furgonetas_heridos_graves","furgonetas_heridos_leves","camiones_fallecidos","camiones_heridos_graves","camiones_heridos_leves","autobus_fallecidos","autobus_heridos_graves","autobus_heridos_leves","otros_fallecidos","otros_heridos_graves","otros_heridos_leves","peatones_fallecidos","peatones_heridos_graves","peatones_heridos_leves","codigo","area_km2"], etiquetas:{"siniestros_con_victimas":"Siniestros con víctimas","fallecidos":"Fallecidos","hospitalizados":"Hospitalizados","no_hospitalizados":"No hospitalizados","bicicletas_fallecidos":"Bicicletas Fallecidos","bicicletas_heridos_graves":"Bicicletas Heridos Graves","bicicletas_heridos_leves":"Bicicletas Heridos Leves","vmp_fallecidos":"VMP Fallecidos","vmp_heridos_graves":"VMP Heridos Graves","vmp_heridos_leves":"VMP Heridos Leves","ciclomotores_fallecidos":"Ciclomotores Fallecidos","ciclomotores_heridos_graves":"Ciclomotores Heridos Graves","ciclomotores_heridos_leves":"Ciclomotores Heridos Leves","motocicletas_fallecidos":"Motocicletas Fallecidos","motocicletas_heridos_graves":"Motocicletas Heridos Graves","motocicletas_heridos_leves":"Motocicletas Heridos Leves","turismos_fallecidos":"Turismos Fallecidos","turismos_heridos_graves":"Turismos Heridos Graves","turismos_heridos_leves":"Turismos Heridos Leves","furgonetas_fallecidos":"Furgonetas Fallecidos","furgonetas_heridos_graves":"Furgonetas Heridos Graves","furgonetas_heridos_leves":"Furgonetas Heridos Leves","camiones_fallecidos":"Camiones Fallecidos","camiones_heridos_graves":"Camiones Heridos Graves","camiones_heridos_leves":"Camiones Heridos Leves","autobus_fallecidos":"Autobús Fallecidos","autobus_heridos_graves":"Autobús Heridos Graves","autobus_heridos_leves":"Autobús Heridos Leves","otros_fallecidos":"Otros Fallecidos","otros_heridos_graves":"Otros Heridos Graves","otros_heridos_leves":"Otros Heridos Leves","peatones_fallecidos":"Peatones Fallecidos","peatones_heridos_graves":"Peatones Heridos Graves","peatones_heridos_leves":"Peatones Heridos Leves","codigo":"Código","area_km2":"Superficie (km²)","nocturnos":"Siniestros de 22 a 6 h","con_vmu":"Con VMU","ingresos_mas_24h":"Ingresos de más de 24 h","fallecidos_24h":"Fallecidos a 24 h","con_peaton":"Con peatón","personas_implicadas_filas":"Personas implicadas (filas)","con_lesividad_1_a_7":"Siniestros con lesividad 1 a 7"} },
-  { id:"madrid-distritos", grupo:"Madrid", label:"Siniestros por distrito · 2025", tipo:"poligono", on:false,
+  { id:"madrid-distritos", grupo:"DGT · Tráfico", label:"Madrid · Siniestros por distrito · 2025", tipo:"poligono", on:false,
     color:"#f97316", fichero:"datos/madrid-distritos.geojson", zoomMin:8, radio:4, peso:1, opacidad:0.68,
     colorCampo:"tramo", colores:{"< 500":"#fef3c7","500–799":"#fdba74","800–1199":"#f97316","1200–1599":"#dc2626","≥ 1600":"#881337","Sin dato":"#94a3b8"}, popupTitulo:"nombre",
     campos:["siniestros","fallecidos_24h","ingresos_mas_24h","con_peaton","con_bicicleta","con_vmu","con_motocicleta","positivo_alcohol","nocturnos","personas_implicadas_filas","con_lesividad_1_a_7","siniestros_2024","siniestros_2023","codigo","area_km2"], etiquetas:{"siniestros":"Siniestros","fallecidos_24h":"Fallecidos a 24 h","ingresos_mas_24h":"Ingresos de más de 24 h","con_peaton":"Con peatón","con_bicicleta":"Con bicicleta","con_vmu":"Con VMU","con_motocicleta":"Con motocicleta","positivo_alcohol":"Positivo alcohol","nocturnos":"Siniestros de 22 a 6 h","personas_implicadas_filas":"Personas implicadas (filas)","con_lesividad_1_a_7":"Siniestros con lesividad 1 a 7","siniestros_2024":"Siniestros 2024","siniestros_2023":"Siniestros 2023","codigo":"Código","area_km2":"Superficie (km²)","siniestros_con_victimas":"Siniestros con víctimas"} },
-  { id:"madrid-barrios", grupo:"Madrid", label:"Siniestros por barrio · 2025", tipo:"poligono", on:false,
+  { id:"madrid-barrios", grupo:"DGT · Tráfico", label:"Madrid · Siniestros por barrio · 2025", tipo:"poligono", on:false,
     color:"#f97316", fichero:"datos/madrid-barrios.geojson", zoomMin:8, radio:4, peso:1, opacidad:0.68,
     colorCampo:"tramo", colores:{"< 50":"#fef3c7","50–99":"#fdba74","100–199":"#f97316","200–399":"#dc2626","≥ 400":"#881337","Sin dato":"#94a3b8"}, popupTitulo:"nombre",
     campos:["siniestros","fallecidos_24h","ingresos_mas_24h","con_peaton","con_bicicleta","con_vmu","con_motocicleta","positivo_alcohol","nocturnos","personas_implicadas_filas","con_lesividad_1_a_7","siniestros_2024","siniestros_2023","codigo","area_km2","distrito"], etiquetas:{"siniestros":"Siniestros","fallecidos_24h":"Fallecidos a 24 h","ingresos_mas_24h":"Ingresos de más de 24 h","con_peaton":"Con peatón","con_bicicleta":"Con bicicleta","con_vmu":"Con VMU","con_motocicleta":"Con motocicleta","positivo_alcohol":"Positivo alcohol","nocturnos":"Siniestros de 22 a 6 h","personas_implicadas_filas":"Personas implicadas (filas)","con_lesividad_1_a_7":"Siniestros con lesividad 1 a 7","siniestros_2024":"Siniestros 2024","siniestros_2023":"Siniestros 2023","codigo":"Código","area_km2":"Superficie (km²)","distrito":"Distrito","siniestros_con_victimas":"Siniestros con víctimas"} },
-  { id:"madrid-cuadricula", grupo:"Madrid", label:"Siniestros en celdas de 250 m · 2025", tipo:"punto", on:false,
+  { id:"madrid-cuadricula", grupo:"DGT · Tráfico", label:"Madrid · Siniestros en celdas de 250 m · 2025", tipo:"punto", on:false,
     color:"#f97316", fichero:"datos/madrid-cuadricula.geojson", zoomMin:12, radio:4, peso:1, opacidad:0.68,
     colorCampo:"tramo", colores:{"< 2":"#fef3c7","2–4":"#fdba74","5–9":"#f97316","10–24":"#dc2626","≥ 25":"#881337","Sin dato":"#94a3b8"}, popupTitulo:"nombre",
     campos:["siniestros"], etiquetas:{"siniestros":"Siniestros","area_km2":"Superficie (km²)","nocturnos":"Siniestros de 22 a 6 h","con_vmu":"Con VMU","ingresos_mas_24h":"Ingresos de más de 24 h","fallecidos_24h":"Fallecidos a 24 h","codigo":"Código","con_peaton":"Con peatón","siniestros_con_victimas":"Siniestros con víctimas","personas_implicadas_filas":"Personas implicadas (filas)","con_lesividad_1_a_7":"Siniestros con lesividad 1 a 7"} },
-  { id:"madrid-vivienda", grupo:"Madrid", label:"Compraventas de vivienda · 2025", tipo:"poligono", on:false,
+  { id:"madrid-vivienda", grupo:"Vivienda", label:"Madrid · Compraventas de vivienda · 2025", tipo:"poligono", on:false,
     color:"#3b82f6", fichero:"datos/madrid-vivienda.geojson", zoomMin:8, radio:4, peso:1, opacidad:0.68,
     colorCampo:"tramo", colores:{"< 10":"#dbeafe","10–49":"#93c5fd","50–199":"#3b82f6","200–999":"#1d4ed8","≥ 1000":"#312e81","Sin dato":"#94a3b8"}, popupTitulo:"nombre",
     campos:["compraventas","nueva","usada","nueva_2024","usada_2024","nueva_2023","usada_2023","nueva_2022","usada_2022","nueva_2021","usada_2021","nueva_2020","usada_2020","codigo","area_km2"], etiquetas:{"compraventas":"Compraventas","nueva":"Nueva","usada":"Usada","nueva_2024":"Vivienda nueva 2024","usada_2024":"Segunda mano 2024","nueva_2023":"Vivienda nueva 2023","usada_2023":"Segunda mano 2023","nueva_2022":"Vivienda nueva 2022","usada_2022":"Segunda mano 2022","nueva_2021":"Vivienda nueva 2021","usada_2021":"Segunda mano 2021","nueva_2020":"Vivienda nueva 2020","usada_2020":"Segunda mano 2020","codigo":"Código","area_km2":"Superficie (km²)","nocturnos":"Siniestros de 22 a 6 h","con_vmu":"Con VMU","ingresos_mas_24h":"Ingresos de más de 24 h","fallecidos_24h":"Fallecidos a 24 h","con_peaton":"Con peatón","siniestros_con_victimas":"Siniestros con víctimas","personas_implicadas_filas":"Personas implicadas (filas)","con_lesividad_1_a_7":"Siniestros con lesividad 1 a 7"} },
-  { id:"madrid-afiliacion", grupo:"Madrid", label:"Afiliación a la Seguridad Social · dic 2025", tipo:"poligono", on:false,
+  { id:"madrid-afiliacion", grupo:"Economía", label:"Madrid · Afiliación a la Seguridad Social · dic 2025", tipo:"poligono", on:false,
     color:"#3b82f6", fichero:"datos/madrid-afiliacion.geojson", zoomMin:8, radio:4, peso:1, opacidad:0.68,
     colorCampo:"tramo", colores:{"< 500":"#dbeafe","500–1999":"#93c5fd","2000–9999":"#3b82f6","10000–49999":"#1d4ed8","≥ 50000":"#312e81","Sin dato":"#94a3b8"}, popupTitulo:"nombre",
     campos:["afiliados","codigo","area_km2"], etiquetas:{"afiliados":"Afiliados","codigo":"Código","area_km2":"Superficie (km²)","nocturnos":"Siniestros de 22 a 6 h","con_vmu":"Con VMU","ingresos_mas_24h":"Ingresos de más de 24 h","fallecidos_24h":"Fallecidos a 24 h","con_peaton":"Con peatón","siniestros_con_victimas":"Siniestros con víctimas","personas_implicadas_filas":"Personas implicadas (filas)","con_lesividad_1_a_7":"Siniestros con lesividad 1 a 7"} },
-  { id:"madrid-dea", grupo:"Madrid", label:"Desfibriladores externos por municipio", tipo:"poligono", on:false,
+  { id:"madrid-dea", grupo:"Sanidad", label:"Madrid · Desfibriladores externos por municipio", tipo:"poligono", on:false,
     color:"#3b82f6", fichero:"datos/madrid-dea.geojson", zoomMin:8, radio:4, peso:1, opacidad:0.68,
     colorCampo:"tramo", colores:{"< 5":"#dbeafe","5–19":"#93c5fd","20–49":"#3b82f6","50–199":"#1d4ed8","≥ 200":"#312e81","Sin dato":"#94a3b8"}, popupTitulo:"nombre",
     campos:["desfibriladores","codigo","area_km2"], etiquetas:{"desfibriladores":"Desfibriladores","codigo":"Código","area_km2":"Superficie (km²)","nocturnos":"Siniestros de 22 a 6 h","con_vmu":"Con VMU","ingresos_mas_24h":"Ingresos de más de 24 h","fallecidos_24h":"Fallecidos a 24 h","con_peaton":"Con peatón","siniestros_con_victimas":"Siniestros con víctimas","personas_implicadas_filas":"Personas implicadas (filas)","con_lesividad_1_a_7":"Siniestros con lesividad 1 a 7"} },
-  { id:"madrid-educacion", grupo:"Madrid", label:"Centros educativos por municipio", tipo:"poligono", on:false,
+  { id:"madrid-educacion", grupo:"Equipamientos", label:"Madrid · Centros educativos por municipio", tipo:"poligono", on:false,
     color:"#3b82f6", fichero:"datos/madrid-educacion.geojson", zoomMin:8, radio:4, peso:1, opacidad:0.68,
     colorCampo:"tramo", colores:{"< 2":"#dbeafe","2–4":"#93c5fd","5–19":"#3b82f6","20–99":"#1d4ed8","≥ 100":"#312e81","Sin dato":"#94a3b8"}, popupTitulo:"nombre",
     campos:["centros","codigo","area_km2"], etiquetas:{"centros":"Centros","codigo":"Código","area_km2":"Superficie (km²)","nocturnos":"Siniestros de 22 a 6 h","con_vmu":"Con VMU","ingresos_mas_24h":"Ingresos de más de 24 h","fallecidos_24h":"Fallecidos a 24 h","con_peaton":"Con peatón","siniestros_con_victimas":"Siniestros con víctimas","personas_implicadas_filas":"Personas implicadas (filas)","con_lesividad_1_a_7":"Siniestros con lesividad 1 a 7"} },
@@ -3159,7 +3180,44 @@ const CAPAS = [
 {id:"miteco-agua-estado-masas-aguaspf-2027-a-global",grupo:"Agua",label:"Estado global de masas superficiales (2027)",tipo:"poligono",color:"#0ea5e9",fichero:"datos/miteco-agua-estado-masas-aguaspf-2027-a-global.geojson",popupTitulo:"nombre_masa",tituloFijo:"Estado global de masas superficiales (2027)",campos:{nombre_masa:"nombre_masa",cod_masa:"cod_masa",cod_demarc:"cod_demarc",nom_demarc:"nom_demarc",categoria:"categoria",naturldad:"naturldad",asoc_zp:"asoc_zp",zp_bano:"zp_bano"},etiquetas:{nombre_masa:"Masa de agua",cod_masa:"Código de masa",cod_demarc:"Demarcación",nom_demarc:"Nom demarc",categoria:"Categoría",naturldad:"Naturldad",asoc_zp:"Asoc zp",zp_bano:"Zp bano"},zoomMin:7,on:false},
 {id:"miteco-agua-estado-masas-aguaspf-2027-a-qui",grupo:"Agua",label:"Estado químico de masas superficiales (2027)",tipo:"poligono",color:"#0ea5e9",fichero:"datos/miteco-agua-estado-masas-aguaspf-2027-a-qui.geojson",popupTitulo:"nombre_masa",tituloFijo:"Estado químico de masas superficiales (2027)",campos:{nombre_masa:"nombre_masa",cod_masa:"cod_masa",cod_demarc:"cod_demarc",nom_demarc:"nom_demarc",categoria:"categoria",naturldad:"naturldad",asoc_zp:"asoc_zp",zp_bano:"zp_bano"},etiquetas:{nombre_masa:"Masa de agua",cod_masa:"Código de masa",cod_demarc:"Demarcación",nom_demarc:"Nom demarc",categoria:"Categoría",naturldad:"Naturldad",asoc_zp:"Asoc zp",zp_bano:"Zp bano"},zoomMin:7,on:false},
 {id:"miteco-agua-zonas-vulnerables-2019",grupo:"Agua",subgrupo:"Calidad del agua",label:"Zonas vulnerables a nitratos (2019)",tipo:"poligono",color:"#14b8a6",fichero:"datos/miteco-agua-zonas-vulnerables-2019.geojson",popupTitulo:"tituloFijo",tituloFijo:"Zonas vulnerables a nitratos (2019)",campos:{cod_zv:"cod_zv",nom_zv:"nom_zv",f_design:"f_design",sup_km2:"sup_km2"},etiquetas:{cod_zv:"Cod zv",nom_zv:"Nom zv",f_design:"F design",sup_km2:"Sup km2"},zoomMin:7,on:false},
-{id:"miteco-agua-zi-laminas-q50",grupo:"Riesgo de inundación",label:"Z.I. de inundación frecuente (T=50 años) de origen fluvial",tipo:"poligono",color:"#3b82f6",fichero:"datos/miteco-agua-zi-laminas-q50.geojson",popupTitulo:"tituloFijo",tituloFijo:"Z.I. de inundación frecuente (T=50 años) de origen fluvial",campos:{tipo_zona:"tipo_zona",tipo_est:"tipo_est",fecha_apro:"fecha_apro",fecha_geo:"fecha_geo",id_zona:"id_zona",zona:"zona",rio:"rio",long_km:"long_km"},etiquetas:{tipo_zona:"Tipo de zona",tipo_est:"Tipo de estación",fecha_apro:"Fecha apro",fecha_geo:"Fecha geo",id_zona:"Zona",zona:"Zona",rio:"Río",long_km:"Long km"},zoomMin:7,on:false}
+{id:"miteco-agua-zi-laminas-q50",grupo:"Riesgo de inundación",label:"Z.I. de inundación frecuente (T=50 años) de origen fluvial",tipo:"poligono",color:"#3b82f6",fichero:"datos/miteco-agua-zi-laminas-q50.geojson",popupTitulo:"tituloFijo",tituloFijo:"Z.I. de inundación frecuente (T=50 años) de origen fluvial",campos:{tipo_zona:"tipo_zona",tipo_est:"tipo_est",fecha_apro:"fecha_apro",fecha_geo:"fecha_geo",id_zona:"id_zona",zona:"zona",rio:"rio",long_km:"long_km"},etiquetas:{tipo_zona:"Tipo de zona",tipo_est:"Tipo de estación",fecha_apro:"Fecha apro",fecha_geo:"Fecha geo",id_zona:"Zona",zona:"Zona",rio:"Río",long_km:"Long km"},zoomMin:7,on:false},
+
+  // === Geología y suelos 1:1.000.000 (IGME + IGN; 19-dic-2026) ===
+  { id:"geologia-1m", grupo:"Geología", label:"Litología · Mapa Geológico 1:1.000.000", tipo:"poligono", on:false,
+    color:"#a16207", fichero:"datos/geologia-1m.geojson", opacidad:0.35, peso:1, zoomMin:7, popupTitulo:"litologia_generica",
+    campos:{sigla:"sigla",dominio:"dominio",litologia_generica:"litologia_generica",litologia:"litologia",eon_era:"eon_era",sistema:"sistema",serie:"serie",piso:"piso"},
+    etiquetas:{sigla:"Sigla",dominio:"Dominio geológico",litologia_generica:"Litología genérica",litologia:"Litología específica",eon_era:"Eón / era",sistema:"Sistema",serie:"Serie",piso:"Piso"},
+    nota:"Unidades cartográficas del Mapa Geológico de España 1:1.000.000 (IGME-CSIC): litología genérica y específica y edad (eón-era, sistema, serie, piso). Escala de contexto: los contactos son aproximados y no valen para cimentar; el detalle es el MAGNA 1:50.000." },
+  { id:"permeabilidad-1m", grupo:"Geología", label:"Permeabilidad del terreno 1:1.000.000", tipo:"poligono", on:false,
+    color:"#0284c7", fichero:"datos/permeabilidad-1m.geojson", opacidad:0.35, peso:1, zoomMin:7, popupTitulo:"clase_permeabilidad",
+    campos:{clase_permeabilidad:"clase_permeabilidad",permeabilidad:"permeabilidad"},
+    etiquetas:{clase_permeabilidad:"Clase de permeabilidad",permeabilidad:"Permeabilidad del terreno"},
+    nota:"Permeabilidad de las formaciones del Mapa Hidrogeológico de España 1:1.000.000 (IGME-CSIC): clase (A-1 … D-2) y descripción. Dice si el terreno deja pasar el agua, no a qué profundidad está." },
+  { id:"karst-1m", grupo:"Geología", label:"Karst de España 1:1.000.000", tipo:"poligono", on:false,
+    color:"#7c3aed", fichero:"datos/karst-1m.geojson", opacidad:0.35, peso:1, zoomMin:7, popupTitulo:"naturaleza_karst",
+    campos:{naturaleza_karst:"naturaleza_karst",karstificacion:"karstificacion"},
+    etiquetas:{naturaleza_karst:"Naturaleza de la roca",karstificacion:"Grado de karstificación"},
+    nota:"Litologías karstificables y grado de karstificación del Mapa del Karst de España 1:1.000.000 (IGME-CSIC). Zonas susceptibles de karst: no localiza cuevas ni simas concretas." },
+  { id:"arcillas-expansivas-1m", grupo:"Geología", label:"Arcillas expansivas · riesgo 1:1.000.000", tipo:"poligono", on:false,
+    color:"#dc2626", fichero:"datos/arcillas-expansivas-1m.geojson", opacidad:0.35, peso:1, zoomMin:7, popupTitulo:"riesgo_expansividad",
+    campos:{riesgo_expansividad:"riesgo_expansividad",descripcion:"descripcion"},
+    etiquetas:{riesgo_expansividad:"Riesgo de expansividad",descripcion:"Descripción (IGME)"},
+    nota:"Mapa previsor del riesgo por expansividad de arcillas 1:1.000.000 (IGME-CSIC): de «sin arcillas» a «alto a muy alto». Señala zonas a revisar; no sustituye al ensayo del terreno ni a un estudio geotécnico." },
+  { id:"lugares-interes-geologico", grupo:"Geología", label:"Lugares de interés geológico (IELIG)", tipo:"punto", on:false,
+    color:"#0d9488", fichero:"datos/lugares-interes-geologico.geojson", radio:5, zoomMin:9, popupTitulo:"nombre",
+    campos:{codigo_ielig:"codigo_ielig",nombre:"nombre",interes_principal:"interes_principal",interes_secundario:"interes_secundario",unidad_geologica:"unidad_geologica",unidad_geotectonica:"unidad_geotectonica",descripcion:"descripcion"},
+    etiquetas:{codigo_ielig:"Código IELIG",nombre:"Nombre",interes_principal:"Interés principal",interes_secundario:"Interés secundario",unidad_geologica:"Unidad geológica",unidad_geotectonica:"Unidad geotectónica",descripcion:"Descripción"},
+    nota:"Inventario Español de Lugares de Interés Geológico (IELIG, IGME-CSIC): afloramientos y rasgos de valor geológico, con su interés principal y su unidad." },
+  { id:"movimientos-terreno", grupo:"Geología", label:"Movimientos del terreno registrados (BDMOVES)", tipo:"punto", on:false,
+    color:"#b91c1c", fichero:"datos/movimientos-terreno.geojson", radio:4, zoomMin:8, popupTitulo:"nombre",
+    campos:{nombre:"nombre",tipo_movimiento:"tipo_movimiento",certeza_coordenadas:"certeza_coordenadas",velocidad_movimiento:"velocidad_movimiento",estado_movimiento:"estado_movimiento",fecha_inicio:"fecha_inicio",cota_coronacion:"cota_coronacion",longitud_max_m:"longitud_max_m",area_m2:"area_m2",num_muertos:"num_muertos",num_heridos:"num_heridos"},
+    etiquetas:{nombre:"Nombre",tipo_movimiento:"Tipo de movimiento",certeza_coordenadas:"Certeza de la coordenada",velocidad_movimiento:"Velocidad",estado_movimiento:"Estado",fecha_inicio:"Fecha de inicio",cota_coronacion:"Cota de coronación (m)",longitud_max_m:"Longitud máxima (m)",area_m2:"Área afectada (m²)",num_muertos:"Víctimas mortales",num_heridos:"Heridos"},
+    nota:"Eventos de movimiento del terreno registrados en BDMOVES (IGME-CSIC): deslizamientos, flujos, desprendimientos, subsidencias y colapsos. Es un inventario de lo ya ocurrido, no un mapa de susceptibilidad." },
+  { id:"suelos-espana", grupo:"Suelos", label:"Tipos de suelo · España 1:1.000.000 (IGN)", tipo:"poligono", on:false,
+    colorCampo:"orden_suelo", colores:{ENTISOL:"#e9ba62",INCEPTISOL:"#b65c38",ALFISOL:"#537f43",ARIDISOL:"#ed8745",VERTISOL:"#7560a3",MOLLISOL:"#42302a",SPODOSOL:"#4576b5",ULTISOL:"#be417c",ANDISOL:"#218c87",HISTOSOL:"#8b9632"}, color:"#854d0e", fichero:"datos/suelos-espana.geojson", opacidad:0.35, peso:1, zoomMin:7, popupTitulo:"orden_suelo",
+    campos:{orden_suelo:"orden_suelo",suborden_suelo:"suborden_suelo",grupo_suelo:"grupo_suelo"},
+    etiquetas:{orden_suelo:"Orden de suelo (Soil Taxonomy)",suborden_suelo:"Suborden",grupo_suelo:"Gran grupo"},
+    nota:"Mapa de Suelos de España 1:1.000.000 (IGN, Atlas Nacional de España), clasificación Soil Taxonomy (USDA): orden, suborden y gran grupo. Escala de país: no sustituye a una calicata ni al mapa de suelos de la CCAA." }
 ];
 
 /* ---------------- banda de zoom: la regla que hace fino el visor ----------------
@@ -3185,6 +3243,7 @@ const VER_DATOS = "2026-12-18partes1";
 const grupos = {}, capas = {}, conteo = {}, elementos = {}, datos = {}, INDICE = [];
 let INFO_CAPA = null;   // la capa cuyo resumen está abierto en el panel derecho (no se suelta)
 CAPAS.forEach(c => {
+  if (c.color && !c.colorCampo && !c.colorPorEscala && c.tipo !== "tm" && c.tipo !== "wms") c.leyendaSimple ??= true;
   (grupos[c.grupo] = grupos[c.grupo] || []).push(c);
   capas[c.id] = L.layerGroup();
   conteo[c.id] = 0; elementos[c.id] = []; datos[c.id] = null;
@@ -3216,13 +3275,6 @@ Object.entries(grupos).sort(([a],[b]) => a.localeCompare(b, "es")).forEach(([nom
     rutas.textContent = "NAP · Redes y horarios";
     rutas.onclick = () => window.OpenInfraES.transporte.buscar("");
     d.querySelector(".grupo-t").after(rutas);
-  }
-  if (nombre === "Madrid") {
-    const comparar = document.createElement("button");
-    comparar.className = "chip";
-    comparar.textContent = "Indicadores territoriales y CSV";
-    comparar.onclick = () => territorio.madrid();
-    d.querySelector(".grupo-t").after(comparar);
   }
   const carpeta = d.querySelector(".carpeta");
   carpeta.setAttribute("aria-expanded", String(!d.classList.contains("cerrado")));
@@ -4827,7 +4879,7 @@ function pedirIneMunicipio(alLlegar) {
       INE_MUN.datos = d;
       INE_MUN.esperando.splice(0).forEach(f => f());
     })
-    .catch(() => {})
+    .catch(() => { INE_MUN.esperando.splice(0).forEach(f => f()); })
     .finally(() => { INE_MUN.pidiendo = false; });
 }
 function codMunicipio(p) {
@@ -4933,14 +4985,16 @@ function abrirPanelDato(p, c, latlng) {
   const panel = document.getElementById("panel-dato");
   const cuerpo = document.getElementById("panel-dato-cuerpo");
   if (!panel || !cuerpo) return;
+  delete panel.dataset.punto;   // una ficha normal sustituye al dossier de punto
+  quitaMarcaPunto();
 
   // en una incidencia no hay nombre: el título útil es la vía y su punto kilométrico
   const viaTit = p.carretera
     ? p.carretera + ((p.km ?? p.kilometro ?? p.distancia) != null ? " · km " + (p.km ?? p.kilometro ?? p.distancia) : "")
     : null;
-  const titulo = p.nombre || p.name || p.nombre_oficial || p.nom_demar || viaTit || p.puerto || p.municipio ||
+  const titulo = p[c.popupTitulo] || p.nombre || p.name || p.nombre_oficial || p.nom_demar || viaTit || p.puerto || p.municipio ||
                  (p.mensaje ? p.mensaje + (p.carretera ? " — " + p.carretera : "") : null) ||
-                 p.lugar || "Sin nombre";
+                 p.lugar || c.label || "Sin nombre";
 
   // atributos: los declarados por la capa primero, luego el resto.
   // `campos` llega del catálogo de DOS formas: lista de campos (las capas nuevas) u objeto
@@ -5068,13 +5122,12 @@ function abrirPanelDato(p, c, latlng) {
         `<div class="pd-nota">Cada valor conserva su fuente y su fecha; no se funden en un dato único.</div>`;
     }
   }
-  /* INE: si el dato trae municipio, la ficha enseña la renta de su municipio. La primera vez los
-     datos aún no están; cuando llegan se repinta la ficha (una sola vez: `dataset.ine`). */
-  const codMun = codMunicipio(p) || (c.id.startsWith("madrid-") && /^28[0-9]{3}$/.test(p.codigo) ? p.codigo : null);
-  const blkIne = bloqueIne(p);
-  if (codMun && !blkIne) pedirIneMunicipio(() => {
-    if (!panel.hidden && panel.dataset.ine !== codMun) abrirPanelDato(p, c, latlng);
-  });
+  const escalaLocal = c.id==="madrid-barrios" || c.id.startsWith("atlas-barrio-") ? "barrio"
+    : c.id==="madrid-distritos" || c.id.startsWith("atlas-distrito-") ? "distrito" : "municipio";
+  const codMun = codMunicipio(p) || (c.id.startsWith("madrid-") && /^28[0-9]{3}$/.test(p.codigo) ? String(p.codigo) : null);
+  const localId = escalaLocal==="municipio" ? codMun : String(p.codigo);
+  const disponible = ({municipio:/^28[0-9]{3}$/,distrito:/^[0-9]{2}$/,barrio:/^[0-9]{3}$/})[escalaLocal].test(localId);
+  const ampliar = (clave,titulo) => codMun ? '<details data-ampliar="'+clave+'"><summary>'+titulo+'</summary><div></div></details>' : "";
   // una coordenada municipal no es la de la instalación: se dice en la ficha, no se supone
   const precision = (p.geo_precision === "municipio")
     ? "Coordenada del núcleo municipal, no de la instalación: la distancia real puede ser mayor."
@@ -5083,14 +5136,16 @@ function abrirPanelDato(p, c, latlng) {
     `<h3>${esc(titulo)}</h3>` +
     `<div class="pd-cap"><b>${esc(c.grupo)}</b> · ${esc(c.label)}</div>` +
     (resumen ? `<div class="pd-res">${esc(resumen)}</div>` : "") +
-    (codMun ? '<div data-local></div>' : "") +
+    (disponible ? '<details data-territorio><summary>Ficha del '+escalaLocal+' · '+esc(localId)+'</summary><div></div></details>' : "") +
+
     foto +
     (hl ? `<div class="pd-hl">${hl}</div>` : "") +
     (familiaLago ? '<details data-serie><summary>Serie histórica · MITECO</summary><div style="white-space:pre-line"></div></details>' : "") +
     '<details data-original><summary>Todos los atributos disponibles</summary></details>' +
     (filas ? `<div class="pd-grid">${filas}</div>` : "") +
-    (codMun ? '<div data-gis></div>' : "") +
-    blkIne +
+    ampliar("local","Población y consumos municipales") +
+    ampliar("gis",codMun?.startsWith("28")?"Territorio y tasación de vivienda":"Provincia y comunidad autónoma") +
+    ampliar("ine","Renta municipal · INE") +
     (cerca.length
       ? `<div class="pd-sec">A menos de 30 km · capas ya cargadas</div><div class="pd-cerca">` +
         cerca.map(x =>
@@ -5166,15 +5221,325 @@ function abrirPanelDato(p, c, latlng) {
   };
 
   panel.hidden = false;
-  if(codMun) fichaTerritorial(codMun,cuerpo.querySelector("[data-gis]"));
-  if(codMun) indicadoresLocales(codMun,cuerpo.querySelector("[data-local]"));
-  panel.dataset.ine = blkIne ? codMun : "";
+  for (const detalle of cuerpo.querySelectorAll("[data-ampliar]")) {
+    detalle.ontoggle=async()=>{
+      if (!detalle.open || detalle.dataset.ocupado) return;
+      detalle.dataset.ocupado="1";
+      const destino=detalle.querySelector("div");
+      destino.textContent="Cargando…";
+      try {
+        if (detalle.dataset.ampliar==="ine") {
+          await new Promise(resolve=>pedirIneMunicipio(resolve));
+          if (!INE_MUN.datos) throw Error("INE");
+          destino.innerHTML=bloqueIne({cod_ine:codMun}) || "Sin dato de renta para este municipio.";
+        } else if (detalle.dataset.ampliar==="gis") {
+          await fichaTerritorial(codMun,destino);
+          if (!referenciasGIS) throw Error("GIS");
+        } else {
+          await indicadoresLocales(codMun,destino);
+          if (!cargaLocal) throw Error("Consumos");
+        }
+        if (destino.textContent==="Cargando…") destino.textContent="Sin datos municipales disponibles.";
+        detalle.ontoggle=null;
+      } catch {
+        destino.textContent="No disponible. Cierra y abre para reintentar.";
+        delete detalle.dataset.ocupado;
+      }
+    };
+  }
+  const local = cuerpo.querySelector("[data-territorio]");
+  if (local) local.ontoggle=async()=>{
+    if (!local.open || local.dataset.ocupado) return;
+    local.dataset.ocupado="1";
+    const salida=local.querySelector("div");
+    salida.textContent="Cargando ficha…";
+    try {
+      const modulo=await import("./indice/territorios.js?v="+VER_DATOS);
+      await modulo.mostrar(salida,escalaLocal,localId,VER_DATOS);
+      local.ontoggle=null;
+    } catch {
+      delete local.dataset.ocupado;
+      salida.textContent="Ficha no disponible. Cierra y abre para reintentar.";
+    }
+  };
   const x = document.getElementById("panel-dato-x");
   if (x) x.onclick = () => { panel.hidden = true; actualizarLeyenda(); };
 }
 
 
+/* ---------------- consulta por punto: «¿qué hay aquí?» ----------------
+   Un clic en el mapa y sale el dossier de lo que hay alrededor, agrupado por tema y ordenado
+   por distancia. Se consulta sobre las capas YA cargadas (lo que el visor tiene en memoria) y
+   el recibo dice cuántas son de cuántas. Distancias en línea recta: puntos por haversine,
+   líneas al segmento más cercano, polígonos 0 si el punto cae dentro y si no al vértice más
+   cercano del contorno. Mismo criterio que el MCP (es.punto.resumen): una sola cifra. */
+let PUNTO_ACTUAL = null;    // {lat, lon, radio}
+let MODO_PUNTO = false;
+let MARCA_PUNTO = null;
+const R_TIERRA_KM = 6371.0088;
+
+function puntoEnAnillo(lat, lon, anillo) {
+  let dentro = false;
+  for (let i = 0, j = anillo.length - 1; i < anillo.length; j = i++) {
+    const xi = anillo[i][0], yi = anillo[i][1], xj = anillo[j][0], yj = anillo[j][1];
+    if (((yi > lat) !== (yj > lat)) && (lon < (xj - xi) * (lat - yi) / (yj - yi) + xi)) dentro = !dentro;
+  }
+  return dentro;
+}
+function localKm(lat0, lon0, lat, lon) {
+  return [(lon - lon0) * _RAD * Math.cos((lat + lat0) / 2 * _RAD) * R_TIERRA_KM,
+          (lat - lat0) * _RAD * R_TIERRA_KM];
+}
+function distSegKm(lat, lon, a, b) {
+  const [ax, ay] = localKm(lat, lon, a[1], a[0]);
+  const [bx, by] = localKm(lat, lon, b[1], b[0]);
+  const dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy;
+  let t = l2 ? -(ax * dx + ay * dy) / l2 : 0;
+  t = Math.max(0, Math.min(1, t));
+  return Math.hypot(ax + t * dx, ay + t * dy);
+}
+function distLineaKm(lat, lon, coords) {
+  if (!coords || !coords.length) return null;
+  if (coords.length === 1) return distKm(lat, lon, coords[0][1], coords[0][0]);
+  let m = Infinity;
+  for (let i = 1; i < coords.length; i++) {
+    const d = distSegKm(lat, lon, coords[i - 1], coords[i]);
+    if (d < m) m = d;
+  }
+  return m;
+}
+function distPoligonoKm(lat, lon, anillos) {
+  for (const anillo of anillos) if (puntoEnAnillo(lat, lon, anillo)) return 0;
+  let m = Infinity;
+  for (const anillo of anillos) for (const p of anillo) {
+    const d = distKm(lat, lon, p[1], p[0]);
+    if (d < m) m = d;
+  }
+  return isFinite(m) ? m : null;
+}
+function distGeomKm(g, lat, lon) {
+  if (!g || !g.coordinates) return null;
+  const t = g.type, c = g.coordinates;
+  if (t === "Point") return distKm(lat, lon, c[1], c[0]);
+  if (t === "MultiPoint") {
+    let m = Infinity;
+    for (const p of c) { const d = distKm(lat, lon, p[1], p[0]); if (d < m) m = d; }
+    return isFinite(m) ? m : null;
+  }
+  if (t === "LineString") return distLineaKm(lat, lon, c);
+  if (t === "MultiLineString") {
+    let m = Infinity;
+    for (const l of c) { const d = distLineaKm(lat, lon, l); if (d !== null && d < m) m = d; }
+    return isFinite(m) ? m : null;
+  }
+  if (t === "Polygon") return distPoligonoKm(lat, lon, c);
+  if (t === "MultiPolygon") {
+    let m = Infinity;
+    for (const pg of c) { const d = distPoligonoKm(lat, lon, pg); if (d !== null && d < m) m = d; }
+    return isFinite(m) ? m : null;
+  }
+  return null;
+}
+function fmtDistKm(km) {
+  return km < 1 ? Math.round(km * 1000) + " m" : km.toFixed(1).replace(".", ",") + " km";
+}
+
+function activarModoPunto(si) {
+  MODO_PUNTO = si === undefined ? !MODO_PUNTO : !!si;
+  document.body.classList.toggle("modo-punto", MODO_PUNTO);
+  const b = document.getElementById("btn-punto");
+  if (b) {
+    b.classList.toggle("on", MODO_PUNTO);
+    b.setAttribute("aria-pressed", MODO_PUNTO ? "true" : "false");
+    b.title = MODO_PUNTO ? "Toca el mapa donde quieras consultar"
+                         : "Consulta por punto: toca el mapa y sale qué hay alrededor";
+  }
+  if (MODO_PUNTO && matchMedia("(max-width:820px)").matches) plegarHud(false);
+}
+function quitaMarcaPunto() {
+  if (MARCA_PUNTO) { try { mapa.removeLayer(MARCA_PUNTO); } catch (e) {} MARCA_PUNTO = null; }
+}
+function ponMarcaPunto(lat, lon) {
+  quitaMarcaPunto();
+  MARCA_PUNTO = L.circleMarker([lat, lon], { radius: 6, color: "#22d3ee", weight: 2,
+    fillColor: "#22d3ee", fillOpacity: 0.25 }).addTo(mapa);
+  if (MARCA_PUNTO.bringToFront) MARCA_PUNTO.bringToFront();
+}
+
+/* Barrido de las capas cargadas: hasta 3 objetos por capa dentro del radio. */
+function cercaniaPunto(lat, lon, radio) {
+  const hallazgos = [];
+  let nCapas = 0, parcial = false;
+  const t0 = performance.now();
+  const dLat = radio / 110.57 + 1e-4;
+  const dLon = radio / (111.32 * Math.max(0.2, Math.cos(lat * _RAD))) + 1e-4;
+  for (const o of CAPAS) {
+    const feats = datos[o.id];
+    if (!feats || !feats.length) continue;
+    nCapas++;
+    const b = o.__bbox;
+    if (b && (b[1] > lat + dLat || b[3] < lat - dLat || b[0] > lon + dLon || b[2] < lon - dLon)) continue;
+    if (performance.now() - t0 > 700) { parcial = true; break; }
+    const mejores = [];
+    let n = 0;
+    for (let i = 0; i < feats.length; i++) {
+      const d = distGeomKm(feats[i].geometry, lat, lon);
+      if (d === null || d > radio) continue;
+      n++;
+      if (mejores.length < 3) { mejores.push([d, i]); mejores.sort((x, y) => x[0] - y[0]); }
+      else if (d < mejores[2][0]) { mejores[2] = [d, i]; mejores.sort((x, y) => x[0] - y[0]); }
+    }
+    if (n) hallazgos.push({ o, n, mejores });
+  }
+  hallazgos.sort((x, y) => x.mejores[0][0] - y.mejores[0][0]);
+  return { hallazgos, nCapas, parcial };
+}
+
+/* Si el dossier está abierto y acaba de llegar una capa, se repinta solo (con rebote). */
+let DOSSIER_TURNO = null;
+function refrescarDossierPunto() {
+  const pd = document.getElementById("panel-dato");
+  if (!PUNTO_ACTUAL || !pd || pd.hidden || pd.dataset.punto !== "1") return;
+  clearTimeout(DOSSIER_TURNO);
+  DOSSIER_TURNO = setTimeout(() => {
+    const p = document.getElementById("panel-dato");
+    if (PUNTO_ACTUAL && p && !p.hidden && p.dataset.punto === "1") pintarDossierPunto();
+  }, 350);
+}
+
+function consultaPunto(lat, lon, radio) {
+  if (!isFinite(lat) || !isFinite(lon)) return;
+  PUNTO_ACTUAL = { lat: Number(lat), lon: Number(lon),
+                   radio: radio || (PUNTO_ACTUAL && PUNTO_ACTUAL.radio) || 1 };
+  pintarDossierPunto();
+}
+
+function pintarDossierPunto() {
+  if (!PUNTO_ACTUAL) return;
+  const panel = document.getElementById("panel-dato");
+  const cuerpo = document.getElementById("panel-dato-cuerpo");
+  if (!panel || !cuerpo) return;
+  const { lat, lon, radio } = PUNTO_ACTUAL;
+  const { hallazgos, nCapas, parcial } = cercaniaPunto(lat, lon, radio);
+  const nObj = hallazgos.reduce((a, h) => a + h.n, 0);
+  const radios = [[0.25, "250 m"], [1, "1 km"], [5, "5 km"], [25, "25 km"]];
+  const chips = radios.map(([r, t]) =>
+    `<button type="button" data-radio="${r}"${r === radio ? ' class="on"' : ""}>${t}</button>`).join("");
+  let html = `<h3>Qué hay en este punto</h3>` +
+    `<div class="pd-cap"><b>Consulta por punto</b> · ${lat.toFixed(5)}, ${lon.toFixed(5)}</div>` +
+    `<div class="pd-radio" role="group" aria-label="Radio">${chips}</div>` +
+    `<div class="pd-res">` + (nObj
+      ? `${nObj} ${nObj === 1 ? "objeto" : "objetos"} en ${hallazgos.length} ${hallazgos.length === 1 ? "capa" : "capas"} de las ${nCapas} cargadas`
+      : `Nada en las ${nCapas} ${nCapas === 1 ? "capa cargada" : "capas cargadas"}`) + `</div>`;
+  if (!hallazgos.length) {
+    html += `<div class="pd-nota">` + (nCapas
+      ? `Ninguna capa cargada tiene objetos a menos de ${fmtDistKm(radio)}. Prueba un radio mayor o enciende más grupos en Capas.`
+      : `Todavía no hay capas cargadas en el mapa. Enciende algún grupo en Capas y vuelve a consultar este punto.`) +
+      `</div>`;
+  } else {
+    for (const h of hallazgos.slice(0, 16)) {
+      let items = "";
+      for (const [d, i] of h.mejores) {
+        const f = datos[h.o.id] && datos[h.o.id][i];
+        const p = (f && f.properties) || {};
+        const nm = nombreDe(p, h.o) || ("Objeto " + (i + 1));
+        items += `<a href="#" data-dossier="${esc(h.o.id)}" data-i="${i}">` +
+          `<span>${esc(nm)}</span><b>${fmtDistKm(d)}</b></a>`;
+      }
+      html += `<div class="pd-sec">${esc(h.o.grupo || "Otras")} · ${esc(h.o.label)}` +
+        (h.n > 1 ? ` — ${h.n}` : "") + `</div><div class="pd-cerca">${items}</div>`;
+    }
+  }
+  html += `<div class="pd-nota">Distancias en línea recta, sobre las capas cargadas (${nCapas} de ${CAPAS.length})` +
+    (parcial ? "; el barrido se cortó por tiempo" : "") +
+    `. El mismo punto por API: <b>es.punto.resumen</b>.</div>` +
+    `<div class="pd-pie"><a href="#" id="pd-punto-enlace">Copiar enlace a este punto ⧉</a></div>`;
+  cuerpo.innerHTML = html;
+  panel.hidden = false;
+  panel.dataset.punto = "1";
+  ponMarcaPunto(lat, lon);
+  cuerpo.querySelectorAll("[data-radio]").forEach(b => b.onclick = () => {
+    PUNTO_ACTUAL.radio = parseFloat(b.dataset.radio);
+    pintarDossierPunto();
+  });
+  cuerpo.querySelectorAll("[data-dossier]").forEach(a => a.onclick = ev => {
+    ev.preventDefault();
+    const def = CAPAS.find(x => x.id === a.dataset.dossier);
+    const f = datos[a.dataset.dossier] && datos[a.dataset.dossier][Number(a.dataset.i)];
+    if (!def || !f) return;
+    abrirPanelDato(f.properties || {}, def, L.latLng(lat, lon));
+  });
+  const enl = document.getElementById("pd-punto-enlace");
+  if (enl) enl.onclick = async ev => {
+    ev.preventDefault();
+    const url = location.origin + location.pathname + estadoUrl();
+    try { await navigator.clipboard.writeText(url); enl.textContent = "✓ Enlace copiado"; }
+    catch (e) { prompt("Copia el enlace:", url); }
+    setTimeout(() => { enl.textContent = "Copiar enlace a este punto ⧉"; }, 1600);
+  };
+  const x = document.getElementById("panel-dato-x");
+  if (x) x.onclick = () => {
+    panel.hidden = true; PUNTO_ACTUAL = null; delete panel.dataset.punto;
+    quitaMarcaPunto(); actualizarLeyenda();
+  };
+}
+
+document.getElementById("btn-punto").addEventListener("click", () => activarModoPunto());
+// Las capas WMS son imágenes. Consultar el píxel en el CRS de la petición.
+function consultaWMS(c, ll, zoom) {
+  const centro = mapa.project(ll, zoom);
+  const a = mapa.unproject(centro.subtract([128,128]), zoom);
+  const b = mapa.unproject(centro.add([128,128]), zoom);
+  const moderna = c.version === "1.3.0";
+  const u = new URL(c.url);
+  const params = {SERVICE:"WMS", REQUEST:"GetFeatureInfo", VERSION:c.version || "1.1.1",
+    LAYERS:c.wmsCapa, QUERY_LAYERS:c.wmsCapa, WIDTH:256, HEIGHT:256, STYLES:"",
+    FORMAT:c.formato || "image/png", INFO_FORMAT:"application/json", FEATURE_COUNT:5,
+    ...(moderna ? {CRS:"EPSG:4326",I:128,J:128,BBOX:[b.lat,a.lng,a.lat,b.lng]}
+                : {SRS:"EPSG:4326",X:128,Y:128,BBOX:[a.lng,b.lat,b.lng,a.lat]})};
+  for (const [k,v] of Object.entries(params)) u.searchParams.set(k,v);
+  return u.href;
+}
+mapa.on("click", e => {
+  if (MODO_PUNTO || e.sourceTarget !== mapa || e.originalEvent?._stopped) return;
+  const activas = CAPAS.filter(c => c.tipo === "wms" && mapa.hasLayer(capas[c.id]) && capas[c.id].getLayers().length);
+  if (!activas.length) return;
+  const caja = document.createElement("div");
+  caja.className = "ficha";
+  for (const c of activas) {
+    const titulo = document.createElement("h4"), info = document.createElement("div"), link = document.createElement("a");
+    titulo.textContent = c.label;
+    info.textContent = "Consultando atributos…";
+    link.href = consultaWMS(c,e.latlng,mapa.getZoom());
+    link.target = "_blank"; link.rel = "noopener";
+    link.textContent = "Consulta original · " + new URL(c.url).hostname;
+    caja.append(titulo,info,link);
+    fetch(link.href, {signal:AbortSignal.timeout?.(8000)}).then(r => r.json()).then(d => {
+      if (!Array.isArray(d.features)) throw Error();
+      info.innerText = d.features.map(f => Object.entries(f.properties || {})
+        .filter(([,v]) => v != null && typeof v !== "object")
+        .map(([k,v]) => k + " · " + v).join("\n")).join("\n\n") ||
+        "La fuente no devuelve atributos en este punto.";
+    }).catch(() => {info.textContent = "No se pudo consultar la fuente en formato JSON. " + (c.nota || c.atribucion || "");});
+  }
+  L.popup({maxHeight:280,maxWidth:310}).setLatLng(e.latlng).setContent(caja).openOn(mapa);
+});
+
+mapa.on("click", e => {
+  if (!MODO_PUNTO) return;
+  activarModoPunto(false);
+  consultaPunto(+e.latlng.lat.toFixed(5), +e.latlng.lng.toFixed(5));
+});
+
 function abrirFicha(p, c, latlng) {
+  // en modo «consulta por punto» cualquier clic es «este punto», no la ficha de lo pinzado
+  if (MODO_PUNTO) {
+    activarModoPunto(false);
+    const la = latlng ? (latlng.lat !== undefined ? latlng.lat : latlng[0]) : null;
+    const lo = latlng ? (latlng.lng !== undefined ? latlng.lng : latlng[1]) : null;
+    if (la !== null && lo !== null) consultaPunto(+Number(la).toFixed(5), +Number(lo).toFixed(5));
+    return;
+  }
   abrirPanelDato(p, c, latlng);
   // sin popup: el panel de abajo ya muestra el dato y los dos a la vez eran redundantes
   if (c.apiCaudal) consultarCaudal(p);
@@ -5787,7 +6152,7 @@ function objetoVector(c, grande, destino) {
           },
           onEachFeature: (f, layer) => {
             elementos[c.id].push(layer);
-            layer.on("click", e => { abrirFicha(f.properties, c, e.latlng); L.DomEvent.stopPropagation(e); });
+            layer.on("click", e => { abrirFicha(f.properties || {}, c, e.latlng); L.DomEvent.stopPropagation(e); });
           },
           /* Una capa de líneas puede traer puntos sueltos: la red de hidrógeno son tres
              hidroductos y cinco estaciones de compresión, y sin `pointToLayer` Leaflet pinta
@@ -6243,6 +6608,7 @@ function dibujarPartes(c) {
     : c.__feats;
   datos[c.id] = sub;
   conteo[c.id] = sub.length;
+  refrescarDossierPunto();
   /* Al final de la cola, no aquí: `pintarVector` de una capa grande monta miles de objetos y
      congela el hilo; la cola los reparte en trozos de 8 ms. */
   if (c.tipo === "punto") { c.__nivel = undefined; c.__vista = c.__zonaGrupos = null; }
@@ -6412,6 +6778,7 @@ function cargar(c) {
       indexar(c, feats);
 
       datos[c.id] = feats;      // siempre: el panel derecho analiza el GeoJSON al abrirse
+      refrescarDossierPunto();  // si hay una consulta por punto abierta, que cuente esta capa
       c.__feats = feats;        // la copia completa: el filtro repinta desde aqui, sin red
       c.__bbox = cajaDeFeatsDiferida(c, feats);
       if (c.colorCampo) actualizarLeyenda();
@@ -7264,9 +7631,13 @@ function abrirMadrid(){
 function estadoUrl() {
   const c = mapa.getCenter();
   const activas = CAPAS.filter(x => document.querySelector(`[data-capa="${x.id}"]`)?.checked).map(x => x.id);
+  // con el dossier de un punto abierto, el enlace lo lleva: «mándame una ubicación»
+  const pd = document.getElementById("panel-dato");
+  const punto = (PUNTO_ACTUAL && pd && !pd.hidden && pd.dataset.punto === "1")
+    ? "&p=" + PUNTO_ACTUAL.lat.toFixed(5) + "," + PUNTO_ACTUAL.lon.toFixed(5) + "," + PUNTO_ACTUAL.radio : "";
   return "#z=" + mapa.getZoom().toFixed(2) + "&lat=" + c.lat.toFixed(4) + "&lng=" + c.lng.toFixed(4) +
          "&c=" + activas.join(",") + "&b=" + (document.documentElement.dataset.base || "lineas") +
-         "&t=" + (document.documentElement.dataset.tema || "oscuro");
+         "&t=" + (document.documentElement.dataset.tema || "oscuro") + punto;
 }
 $("#btn-enlace").addEventListener("click", async () => {
   const url = location.origin + location.pathname + estadoUrl();
@@ -7296,6 +7667,18 @@ function aplicarUrl() {
   const b = p.get("b"), t = p.get("t");
   if (b) { sel.value = b; ponerBase(b); }
   if (t) document.documentElement.dataset.tema = t;
+  const pu = p.get("p");
+  if (pu) {
+    const [pla, plo, pr] = pu.split(",").map(Number);
+    if (isFinite(pla) && isFinite(plo)) {
+      consultaPunto(pla, plo, isFinite(pr) ? pr : 1);
+      // las capas del enlace se cargan después: segundo pase cuando lleguen
+      setTimeout(() => {
+        const pd = document.getElementById("panel-dato");
+        if (PUNTO_ACTUAL && pd && pd.dataset.punto === "1") pintarDossierPunto();
+      }, 2500);
+    }
+  }
   return true;
 }
 
@@ -7357,6 +7740,15 @@ window.OpenInfraES = {
       .slice(0, 6).map(c => c.id + " " + Math.round(c.__ms) + "ms")
   }),
   volver: () => volverVista(),
+  /* Consulta por punto, la misma que el botón ⌖ Punto: dossier de lo que hay alrededor. */
+  consultaPunto(lat, lon, radio) {
+    if (typeof lat !== "number" || typeof lon !== "number") return "faltan lat y lon";
+    activarModoPunto(false);
+    consultaPunto(lat, lon, radio || 1);
+    const cuerpo = document.getElementById("panel-dato-cuerpo");
+    return { objetos: cuerpo ? cuerpo.querySelectorAll("[data-dossier]").length : 0,
+             texto: cuerpo ? cuerpo.querySelector(".pd-res")?.textContent : null };
+  },
   historial: () => HIST_VISTAS.slice(),
   abrir(capaId, i = 0, zoom = 11) {
     if (!capas[capaId]) return "sin capa";

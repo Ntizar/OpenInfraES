@@ -485,6 +485,44 @@ def t_datos_fuente(args):
     return responder(tool, texto, d, [cid] if d["catalogo"] else [])
 
 
+def t_fuentes_buscar(args):
+    from scripts.indice_fuentes import buscar, PORTALES
+    tool = 'es.fuentes.buscar'
+    try:
+        d = buscar(args)
+    except (ValueError, OSError) as exc:
+        return error(tool, str(exc))
+    fichas = [d['ficha']] if d['ficha'] else d['resultados']
+    fuentes = [dict(capa=f['id'], organismo=f['organismo'], producto=f['titulo'],
+                    licencia=f['licencia'], licencia_url=f['licencia_url'], url=f['enlace']) for f in fichas]
+    if not fuentes:
+        fuentes = [dict(producto='Portal CKAN', url=u) for k,u in PORTALES.items()
+                   if not args.get('portal') or args['portal']==k]
+    if not fuentes:
+        fuentes = [dict(producto='Índice de fuentes de OpenInfraES', url=VISOR+'catalogo.html#fuentes')]
+    texto = (d['ficha']['estado']+'. ' if d['ficha'] else '') + f"{d['total']} {'recursos' if d['ficha'] else 'fichas'}. {d['aviso']}"
+    for x in d['resultados']:
+        texto += '\n' + (f"{x['nombre']} · {x['formato']} · {x['url']}" if d['ficha']
+                         else f"{x['id']} · {x['titulo']} · {x['estado']}")
+    return responder(tool, texto, d, [], vivos=fuentes)
+
+
+def t_madrid_cee(args):
+    from scripts.indice_fuentes import indice
+    tool = 'es.madrid.certificados'
+    codigo = args.get('codigo','total')
+    a = indice('cee')
+    if not isinstance(codigo,str) or codigo not in a['grupos']:
+        return error(tool, 'Sin correspondencia en el fichero. No equivale a cero. Usa código INE de cinco dígitos.')
+    g = a['grupos'][codigo]
+    d = dict(g, codigo=codigo, aviso=a['aviso'], fecha_recurso=a['fecha_recurso'], fuente=a['fuente'],
+             url=a['url'], sin_asignar=a['grupos'].get('sin_asignar',{}).get('registros',0))
+    texto = (f"{g['nombre']} · {g['registros']} registros. Consumo {dict(g['consumo'])}. "
+             f"Emisiones {dict(g['emisiones'])}. {a['aviso']} Sin municipio asignado en el fichero: {d['sin_asignar']}.")
+    return responder(tool, texto, d, [], vivos=[dict(organismo='Comunidad de Madrid', producto='Registro CEEE 2026',
+                     url=a['fuente'], licencia='CC BY 4.0', licencia_url='https://creativecommons.org/licenses/by/4.0/')])
+
+
 def t_datos_catalogo(args: dict) -> dict:
     t0 = time.time()
     c = catalogo()
@@ -526,7 +564,7 @@ def t_datos_catalogo(args: dict) -> dict:
         for x in capas[inicio:inicio+limite]
     ]
     datos = {
-        "totalCapas": len(c["capas"]),
+        "indice_externo": "es.fuentes.buscar", "totalCapas": len(c["capas"]),
         "coincidencias": len(capas),
         "offset": inicio, "siguiente": inicio+limite if inicio+limite < len(capas) else None,
              "devueltas": len(filas),
@@ -1468,6 +1506,46 @@ def _bbox_geom(geom) -> list | None:
     return caja if visto[0] else None
 
 
+def _bbox_rapida(geom) -> tuple | None:
+    """(oeste, sur, este, norte) de la geometría sin recursión ni min()/max() por punto.
+
+    Mismo resultado que `_bbox_geom` pero recorriendo las anidaciones conocidas de GeoJSON
+    con bucles directos: en las capas de polígonos grandes (geología, suelos, EFFIS, espacios
+    protegidos) es la parte que se lleva el tiempo de una consulta por punto.
+    """
+    if not geom:
+        return None
+    tipo = geom.get("type")
+    c = geom.get("coordinates")
+    if not c:
+        return None
+    if tipo == "Point":
+        return (c[0], c[1], c[0], c[1])
+    x0 = y0 = float("inf")
+    x1 = y1 = float("-inf")
+    if tipo in ("MultiPoint", "LineString"):
+        grupos = (c,)
+    elif tipo in ("MultiLineString", "Polygon"):
+        grupos = c
+    elif tipo == "MultiPolygon":
+        grupos = (anillo for poly in c for anillo in poly)
+    else:
+        return _bbox_geom(geom)
+    for anillo in grupos:
+        for p in anillo:
+            x = p[0]
+            y = p[1]
+            if x < x0:
+                x0 = x
+            if x > x1:
+                x1 = x
+            if y < y0:
+                y0 = y
+            if y > y1:
+                y1 = y
+    return (x0, y0, x1, y1) if x0 != float("inf") else None
+
+
 def _en_recuadro(geom, bbox) -> bool:
     """¿La geometría toca el recuadro [oeste, sur, este, norte]?"""
     caja = _bbox_geom(geom)
@@ -1739,7 +1817,7 @@ def _capas_visor() -> list[dict]:
     ini = html.index("const CAPAS = [")
     bloque = html[ini:html.index("\n];", ini)]
     marcas = [(m.start(), m.group(1))
-              for m in re.finditer(r'\{\s*id:\s*"([a-z0-9\-_.]+)"', bloque)]
+              for m in re.finditer(r'\{\s*id:\s*"([a-z0-9\-_.]+)"(?=\s*,\s*grupo:)', bloque)]
     cat = catalogo()["capas"]
     capas = []
     for i, (pos, cid) in enumerate(marcas):
@@ -1749,17 +1827,27 @@ def _capas_visor() -> list[dict]:
             m = re.search(campo + r':\s*"([^"]+)"', trozo[:900])
             if m:
                 c["etiqueta" if campo == "label" else campo] = m.group(1)
+        # filtro de igualdad simple del visor (`filtro:f => f.properties.X === valor`): dos capas
+        # que comparten geojson (l400/l220 sobre lineas_hv) tienen que traer solo sus objetos
+        mf = re.search(r'filtro:\s*f\s*=>\s*f\.properties\.(\w+)\s*===\s*("([^"]*)"|-?\d+(?:\.\d+)?)',
+                       trozo[:1400])
+        if mf:
+            c["igual"] = {mf.group(1): mf.group(3) if mf.group(3) is not None else json.loads(mf.group(2))}
         fichero = c.get("fichero") or ""
         if c.get("tipo") == "wms":
             # Capa de imagen: se pinta en el visor, pero no hay objetos que consultar. Si entra
             # aquí, el agente ofrecería «cuenta los objetos de la zona inundable» y mentiría.
             continue
         c["rel"] = fichero[len("datos/"):] if fichero.startswith("datos/") else None
-        meta = cat.get(cid) or {}
+        base = "plantas" if fichero == "datos/plantas.geojson" and "technology_normalized" in c.get("igual", {}) else cid
+        meta = cat.get(base) or {}
         for clave, campo_cat in (("objetos", "features"), ("organismo", "organismo"),
                                  ("caducado", "caducado"), ("fecha_dato", "fecha_dato"),
                                  ("titulo", "titulo")):
             c[clave] = meta.get(campo_cat)
+        if base != cid:
+            c["objetos"] = None  # el total del fichero no es el del filtro
+            c["capa_base"] = base
         capas.append(c)
     for anterior in list(_cache):
         if isinstance(anterior, tuple) and anterior[0] == "__capas__":
@@ -2510,6 +2598,8 @@ def t_capa_cerca(args: dict) -> dict:
         props = f.get("properties") or {}
         if not _pasa(props, filtros):
             continue
+        if c.get("igual") and not _pasa(props, c["igual"]):
+            continue
         caja = _bbox_geom(f.get("geometry"))
         if caja and (caja[1] - lat) * 111 > radio * 1.5 and (caja[3] - lat) * 111 > radio * 1.5:
             continue
@@ -2547,6 +2637,149 @@ def t_capa_cerca(args: dict) -> dict:
                 if cerca else ". Ninguno")
              + (". Recuento parcial (cortado a 25 s)" if parcial else ""))
     return responder("es.capa.cerca", texto, datos, [c["id"]], [c["id"]], t0)
+
+
+# ---------------------------------------------------------------------------------------------
+# Consulta por punto: un punto -> todas las capas de emplazamiento de golpe.
+#
+# Es la «spatial query» de ESA Analytics traducida a este catálogo: manda una ubicación y recibes
+# el inventario de lo que hay alrededor. Las capas se eligen por lo que pesa para decidir un
+# emplazamiento (riesgos, agua, energía, transporte, protección, patrimonio, servicios) y se dice
+# cuántas se han mirado. Cualquier otra capa va capa a capa con es.capa.cerca.
+# ---------------------------------------------------------------------------------------------
+CAPAS_EMP = (
+    "fallas-qafi", "sismos", "aemet-zonas", "alertas-gdacs",
+    "arcillas-expansivas-1m", "karst-1m", "movimientos-terreno", "geologia-1m",
+    "permeabilidad-1m", "suelos-espana",
+    "miteco-agua-zi-arpsi", "miteco-agua-zi-laminas-q50", "miteco-agua-zi-dana-dph-propuesto",
+    "incendios-effis",
+    "espacios-protegidos", "red-natura", "humedales", "dpmt",
+    "aglomeraciones-ruido", "ruido-aeropuertos-lden", "miteco-ea-mer-ferrocarril-lden",
+    "demarcaciones", "embalses", "presas", "edar", "etap", "desaladoras",
+    "aforos", "rios", "rios-mtn", "masas-subterraneas",
+    "plantas", "subestaciones", "l400", "l220", "interelec",
+    "gasoductos", "conducciones-combustible", "regas", "gasalm", "refinerias", "h2red",
+    "eolicos", "solares",
+    "puentes-rce", "trafico-imd", "peajes", "nap-lineas-cercanias", "nap-lineas-metro",
+    "patrimonio-ign", "sanidad-ign", "ciudad-mineria", "ciudad-logistica",
+    "dgt-electrolineras", "carburantes",
+)
+
+
+def _nombre_objeto(props: dict) -> str | None:
+    for k in ("nombre", "name", "titulo", "rotulo", "estacion", "id"):
+        v = props.get(k)
+        if v not in (None, ""):
+            return str(v)
+    return None
+
+
+def t_punto_resumen(args: dict) -> dict:
+    """«¿Qué hay en este punto?»: todo lo que rodea a una ubicación, en una sola llamada."""
+    t0 = time.time()
+    try:
+        lat, lon = float(args["lat"]), float(args["lon"])
+    except (KeyError, TypeError, ValueError):
+        return error("es.punto.resumen", "faltan lat y lon",
+                     "pasa lat y lon en WGS84, por ejemplo lat 40.4168 y lon -3.7038")
+    radio = max(0.05, min(float(args.get("radio_km") or 1), 25.0))
+    limite = max(1, min(int(args.get("limite") or 12), 40))      # capas en la respuesta
+    por_capa = max(1, min(int(args.get("por_capa") or 2), 5))    # objetos por capa
+    solo = args.get("capas")
+    ids = ([str(x) for x in solo] if isinstance(solo, list) else [str(solo)]) if solo else list(CAPAS_EMP)
+    # un mismo geojson viste varias capas (l400/l220): se recorre UNA vez y se reparte
+    por_rel: dict[str, list[dict]] = {}
+    desconocidas: list[str] = []
+    for cid in ids:
+        try:
+            c = _capa_por_id(cid)
+            rel = _rel(c)
+        except Exception:        # noqa: BLE001 — un id que no existe no tumba la consulta
+            desconocidas.append(cid)
+            continue
+        por_rel.setdefault(rel, []).append(c)
+    caja_tiempo = t0 + float(args.get("presupuesto_s") or 12)
+    parcial = False
+    hallazgos: list[dict] = []
+    for rel, capas_rel in por_rel.items():
+        n_obj = [0] * len(capas_rel)
+        cerca: list[list[tuple[float, dict]]] = [[] for _ in capas_rel]
+        try:
+            for f in _objetos_de(rel):
+                if time.time() > caja_tiempo:
+                    parcial = True
+                    break
+                geom = f.get("geometry")
+                caja = _bbox_rapida(geom)
+                if caja and (caja[1] - lat) * 111 > radio * 1.5 and (caja[3] - lat) * 111 > radio * 1.5:
+                    continue
+                if caja and (lat - caja[3]) * 111 > radio * 1.5 and (lat - caja[1]) * 111 > radio * 1.5:
+                    continue
+                d = _dist_geom_km(lat, lon, geom)
+                if d is None or d > radio:
+                    continue
+                props = f.get("properties") or {}
+                for i, c in enumerate(capas_rel):
+                    if c.get("igual") and not _pasa(props, c["igual"]):
+                        continue
+                    n_obj[i] += 1
+                    nombre = _nombre_objeto(props)
+                    cercanas = cerca[i]
+                    if len(cercanas) >= por_capa and d >= cercanas[-1][0]:
+                        continue
+                    if nombre and any(o["nombre"] == nombre for _, o in cercanas):
+                        continue        # la misma línea partida en tramos cuenta una vez como nombre
+                    cercanas.append((d, {"nombre": nombre, "distancia_km": round(d, 2)}))
+                    cercanas.sort(key=lambda x: x[0])
+                    del cercanas[por_capa:]
+        except Exception as e:      # noqa: BLE001 — un fichero roto no hunde la consulta entera
+            parcial = True
+            desconocidas.append(f"{rel}: {type(e).__name__}")
+        for i, c in enumerate(capas_rel):
+            if n_obj[i]:
+                hallazgos.append({"capa": c["id"], "etiqueta": c.get("etiqueta"),
+                                  "grupo": c.get("grupo"), "n": n_obj[i],
+                                  "objetos": [o for _, o in cerca[i]]})
+        if parcial and time.time() > caja_tiempo:
+            break
+    hallazgos.sort(key=lambda h: h["objetos"][0]["distancia_km"] if h["objetos"] else 9e9)
+    total = sum(h["n"] for h in hallazgos)
+
+    def dist(km: float) -> str:
+        return f"{int(round(km * 1000))} m" if km < 1 else f"{km:.1f} km".replace(".", ",")
+
+    lineas = []
+    for h in hallazgos[:limite]:
+        con_nombre = [o for o in h["objetos"][:por_capa] if o["nombre"]]
+        if con_nombre:
+            detalle = "; ".join(f"{o['nombre']} a {dist(o['distancia_km'])}" for o in con_nombre)
+        else:
+            detalle = f"más cercano a {dist(h['objetos'][0]['distancia_km'])}"
+        lineas.append(f"- {h['etiqueta']} ({h['grupo']}): {h['n']} · {detalle}")
+    texto = (f"Alrededor de ({lat}, {lon}), en {radio:g} km: {total} objetos en {len(hallazgos)} "
+             f"capas de las {len(ids)} de emplazamiento consultadas.")
+    if lineas:
+        texto += " " + " ".join(lineas)
+    else:
+        texto += (" Ninguna capa de emplazamiento tiene objetos en ese radio. Para una capa "
+                  "concreta: es.capa.cerca con su id.")
+    if len(hallazgos) > limite:
+        texto += f" Y {len(hallazgos) - limite} capas más con algo."
+    if parcial:
+        texto += " Recuento PARCIAL: se cortó por tiempo o un fichero falló."
+    datos = {
+        "punto": {"lat": lat, "lon": lon}, "radio_km": radio,
+        "objetos": total, "capas_con_algo": len(hallazgos),
+        "capas_consultadas": len(ids),
+        "parcial": parcial,
+        "capas": hallazgos[:limite],
+        "desconocidas": desconocidas or None,
+        "nota": ("distancias en línea recta; en polígonos 0 si el punto cae dentro y si no al "
+                 "vértice más cercano del contorno; solo capas de emplazamiento (pasa 'capas' "
+                 "para otras)"),
+    }
+    fuentes = [h["capa"] for h in hallazgos[:limite]] or ids[:1]
+    return responder("es.punto.resumen", texto, datos, fuentes, fuentes, t0)
 
 
 # Palabras que no identifican nada. Sin esta lista corta («en», «de»), un alias como
@@ -2729,6 +2962,13 @@ INTENCIONES = [
     (("paro registrado", "tasa de paro", "parados", "parado", "desempleo", "desemplead",
       "paro por mil", "paro juvenil"),
      "es.geo.municipio", "ficha del municipio con el paro registrado del SEPE (mensual)"),
+    (("qué hay en este punto", "que hay en este punto", "qué hay cerca", "que hay cerca",
+      "qué hay alrededor", "que hay alrededor", "emplazamiento", "inteligencia de ubicación",
+      "inteligencia de ubicacion", "informe de ubicación", "informe de ubicacion",
+      "dossier de un punto", "dossier de la zona", "entorno de un punto", "qué tengo cerca",
+      "que tengo cerca", "resumen de un punto", "resumen del punto"),
+     "es.punto.resumen", "todo lo que hay alrededor de un punto (lat + lon): las 55 capas de "
+                         "emplazamiento en una sola llamada"),
     (("precio", "luz", "omie", "pool", "€/mwh", "euros el mwh"),
      "es.energia.precio_cuarto_hora", "precio del mercado diario OMIE por cuartos de hora"),
     (("demanda", "generacion", "generación", "mix", "co2", "emisiones", "renovable", "ahora"),
@@ -4393,10 +4633,29 @@ def t_madrid_ficha(args):
         urls[url] = {"titulo": info["nombre"], "url": url}
         valores[key] = dict(valor=row.get(key), nombre=info["nombre"], unidad=info["unidad"],
                             url=url, capa=info["capa"], mapa=info["mapa"])
-    ficha = dict(codigo=codigo, escala=escala, nombre=row["nombre"], corte=atlas["fecha"],
+    from scripts.objetos_madrid import vinculos, GRUPOS
+    objeto = vinculos(escala, codigo, atlas["datos"])
+    objeto["grupos"] = {g: [k for k in ks if k in valores] for g,ks in GRUPOS.items()}
+    if escala == "municipio":
+        from scripts.indice_fuentes import indice
+        cee = indice("cee")
+        objeto["catastro"] = indice("catastro")["madrid"].get(codigo)
+        urls["catastro"] = dict(producto="Catastro INSPIRE", url="https://www.catastro.hacienda.gob.es/webinspire/index.html")
+        objeto["certificados"] = dict(fichero=2026, datos=cee["grupos"].get(codigo),
+                                       aviso=cee["aviso"], fuente=cee["fuente"])
+        urls[cee["fuente"]] = dict(producto="Registro CEEE 2026", url=cee["fuente"])
+    ficha = dict(objeto=objeto, codigo=codigo, escala=escala, nombre=row["nombre"], corte=atlas["fecha"],
                  referencias={k:v for k,v in row.items() if k.startswith("ref")},
                  indicadores=valores)
     texto = [f"{row['nombre']} · {escala} {codigo} · {len(valores)} indicadores"]
+    texto.append(objeto["id"] + " · " + str(len(objeto["contiene"])) + " subdivisiones enlazadas")
+    if objeto["pertenece_a"]:
+        texto.append("Pertenece a " + objeto["pertenece_a"]["nombre"])
+    if escala == "municipio":
+        if objeto['catastro']:
+            texto.append("Catastro · descargas ZIP de edificios, parcelas y direcciones en objeto.catastro.")
+        g = objeto["certificados"]["datos"]
+        texto.append(("CEEE 2026 · " + str(g["registros"]) + " filas" if g else "CEEE 2026 · sin dato municipal") + ". " + cee["aviso"])
     texto.extend(f"{v['nombre']} · {v['valor']} {v['unidad']}" for v in valores.values()
                  if v["valor"] is not None)
     return responder(tool, "\n".join(texto), ficha, [], vivos=list(urls.values()))
@@ -4678,7 +4937,7 @@ HERRAMIENTAS = [
         "name": "es.madrid.ficha",
         "fn": t_madrid_ficha,
         "ejemplo": {"codigo":"28079"},
-        "description": "Ficha completa del atlas con fuentes, unidades y capas. Por defecto Madrid capital. Códigos de municipio, distrito o barrio conservando ceros iniciales.",
+        "description": "Ficha territorial con identificador, relaciones municipio/distrito/barrio, grupos de indicadores, fuentes y certificados municipales del fichero 2026. Por defecto Madrid capital. Códigos de municipio, distrito o barrio conservando ceros iniciales.",
         "inputSchema": {"type":"object","properties":{"escala":_ESCALA_MADRID,"codigo":{"type":"string"}}},
     },
     {
@@ -5024,9 +5283,24 @@ HERRAMIENTAS = [
         "ejemplo": {"pregunta": "¿cuánta potencia eólica hay en Zamora?"},
     },
     {
+        "name":"es.fuentes.buscar", "fn":t_fuentes_buscar,
+        "description":"Descubre fuentes externas por palabras y formato. Portal es para España, incluidos servicios internacionales y directorios forales. Usa id es:catastro-edificios y filtro Madrid para ver su gerencia. Portal cam autonómico o madrid municipal. Repite con id de ficha para paginar sus recursos y URL. La fecha es de la ficha. Para capas integradas usa es.datos.catalogo.",
+        "ejemplo":{"filtro":"certificados eficiencia energética","portal":"cam"},
+        "inputSchema":{"type":"object","properties":{
+            "portal":{"type":"string","enum":["es","cam","madrid"]},"filtro":{"type":"string"},
+            "id":{"type":"string"},"formato":{"type":"string"},"offset":{"type":"integer","minimum":0},
+            "limit":{"type":"integer","minimum":1,"maximum":30}}}
+    },
+    {
+        "name":"es.madrid.certificados", "fn":t_madrid_cee,
+        "description":"Filas del fichero CEEE 2026 de Madrid por letra de consumo y emisiones. Código INE municipal, total (por defecto) o sin_asignar. No son inmuebles únicos.",
+        "ejemplo":{"codigo":"28079"},
+        "inputSchema":{"type":"object","properties":{"codigo":{"type":"string"}}}
+    },
+    {
         "name": "es.datos.catalogo",
         "fn": t_datos_catalogo,
-        "description": "Lista las capas de OpenInfraES con su organismo productor, su licencia, su fecha de dato "
+        "description": "Para referencias externas consulta es.fuentes.buscar. Lista las capas de OpenInfraES con su organismo productor, su licencia, su fecha de dato "
                        "y si está caducada. Es el índice de la federación: úsalo antes de preguntar por una fuente "
                        "concreta. Filtra por texto (filtro), solo oficiales, solo caducadas o solo licencia pendiente.",
         "inputSchema": {
@@ -5336,6 +5610,29 @@ HERRAMIENTAS = [
             "required": ["id", "lat", "lon"],
         },
         "ejemplo": {"id": "ciudad-cementerios", "lat": 42.3439, "lon": -3.6969, "radio_km": 15},
+    },
+    {
+        "name": "es.punto.resumen",
+        "fn": t_punto_resumen,
+        "description": "QUÉ HAY EN ESTE PUNTO: da lat y lon y en UNA llamada devuelve el inventario de lo "
+                       "que hay alrededor en las 55 capas de emplazamiento (riesgos naturales, geología, "
+                       "agua, energía, transporte, protección, patrimonio, servicios), agrupado por capa, "
+                       "con recuento y los objetos más cercanos con su distancia. Es «mándame una "
+                       "ubicación y te digo qué hay»; para una sola capa concreta usa es.capa.cerca.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "lat": {"type": "number", "description": "Latitud WGS84"},
+                "lon": {"type": "number", "description": "Longitud WGS84"},
+                "radio_km": {"type": "number", "description": "Radio en km (por defecto 1; máximo 25)"},
+                "capas": {"type": "array", "items": {"type": "string"},
+                          "description": "Ids de capa a consultar en vez de las de emplazamiento"},
+                "limite": {"type": "number", "description": "Cuántas capas devolver (por defecto 12)"},
+                "por_capa": {"type": "number", "description": "Objetos por capa (por defecto 2)"},
+            },
+            "required": ["lat", "lon"],
+        },
+        "ejemplo": {"lat": 40.4168, "lon": -3.7038, "radio_km": 1},
     },
     {
         "name": "es.ayuda.preguntas",

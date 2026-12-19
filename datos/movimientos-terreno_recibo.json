@@ -1,0 +1,23 @@
+{
+ "capa": "movimientos-terreno",
+ "titulo": "Movimientos del terreno registrados (IGME)",
+ "fuente": "IGME",
+ "editor": "IGME-CSIC · BDMOVES · Base de Datos de Movimientos del Terreno",
+ "producto": "ArcGIS REST /query paginado · 4.533 eventos observados (deslizamientos, flujos, desprendimientos, subsidencias y colapsos)",
+ "url": "https://mapas.igme.es/gis/rest/services/BasesDatos/IGME_BDMoves_ES/MapServer/0",
+ "licencia": "Reutilización Ley 37/2007 · IGME (con atribución)",
+ "crs": "EPSG:4326 (el servicio está en ETRS89/4258; convertido por outSR)",
+ "features": 4533,
+ "descargado": "2026-12-19",
+ "metodo": "ArcGIS REST /query paginado · 4.533 eventos observados (deslizamientos, flujos, desprendimientos, subsidencias y colapsos)",
+ "servicio": "https://mapas.igme.es/gis/rest/services/BasesDatos/IGME_BDMoves_ES/MapServer/0/query",
+ "lote": 800,
+ "simplificacion_grados": 3e-05,
+ "nota": "Eventos de movimiento del terreno registrados en BDMOVES: nombre, tipo, velocidad, estado, área y longitud máxima, daños y víctimas si constan.",
+ "aviso": "Es un inventario de lo que ya ha pasado, no un mapa de susceptibilidad: donde no hay evento no significa que no pueda ocurrir.",
+ "atribucion": "© IGME-CSIC · Base de Datos de Movimientos del Terreno",
+ "sha256": "0b6946d268a585cd5685258a578b8d15039d48dbed5126d5f373255cf57159b3",
+ "bytes": 1400077,
+ "huella_de": "movimientos-terreno.geojson",
+ "sellado": "2026-12-19T00:33:34"
+}

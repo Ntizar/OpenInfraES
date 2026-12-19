@@ -1,0 +1,23 @@
+{
+ "capa": "permeabilidad-1m",
+ "titulo": "Permeabilidad del terreno 1:1.000.000 (IGME)",
+ "fuente": "IGME",
+ "editor": "IGME-CSIC · Mapa Hidrogeológico de España 1:1.000.000 (permeabilidad)",
+ "producto": "ArcGIS REST /query paginado · 2.310 polígonos de permeabilidad (clase y descripción)",
+ "url": "https://mapas.igme.es/gis/rest/services/Cartografia_Tematica/IGME_Permeabilidad_1M/MapServer/2",
+ "licencia": "Reutilización Ley 37/2007 · IGME (con atribución)",
+ "crs": "EPSG:4326 (el servicio está en ETRS89/4258; convertido por outSR)",
+ "features": 2310,
+ "descargado": "2026-12-19",
+ "metodo": "ArcGIS REST /query paginado · 2.310 polígonos de permeabilidad (clase y descripción)",
+ "servicio": "https://mapas.igme.es/gis/rest/services/Cartografia_Tematica/IGME_Permeabilidad_1M/MapServer/2/query",
+ "lote": 800,
+ "simplificacion_grados": 0.004,
+ "nota": "Clase de permeabilidad del terreno según el Mapa Hidrogeológico 1:1.000.000: clase (p. ej. A-1, B-2, D-1) y descripción de la permeabilidad.",
+ "aviso": "Describe la permeabilidad de las formaciones, no la profundidad del agua ni el nivel freático. Para caudales hay que ir a piezometría o a los sondeos.",
+ "atribucion": "© IGME-CSIC · Mapa Hidrogeológico de España 1:1.000.000 (permeabilidad)",
+ "sha256": "94d59100213887b8ae50620bb982811503fea25cad07d51de332339407eb2525",
+ "bytes": 1953347,
+ "huella_de": "permeabilidad-1m.geojson",
+ "sellado": "2026-12-19T00:32:54"
+}

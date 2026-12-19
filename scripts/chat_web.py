@@ -261,8 +261,8 @@ CATEGORIAS = (
       "es.espana.consultar", "es.gis.ficha")),
     ("madrid",
      r"\b(madrid|distrito|barrio|distritos|barrios|alcal[aá]|carabanchel|chamber[ií]|"
-     r"vallecas|hortaleza)\b",
-     ("es.madrid.ficha", "es.madrid.indicadores", "es.madrid.comparar", "es.madrid.trafico",
+     r"vallecas|hortaleza|certificados?|ceee)\b",
+     ("es.madrid.certificados", "es.madrid.ficha", "es.madrid.indicadores", "es.madrid.comparar", "es.madrid.trafico",
       "es.gis.ficha")),
     ("exportar",
      r"\b(exporta|exportar|exporte|csv|geojson|descarg|enlace|enlace para)\b",
@@ -272,12 +272,16 @@ CATEGORIAS = (
      r"quita|pon|a[nñ]ade|dibuja|foto|c[aá]mara|km \d)\b",
      ("es.visor.volar", "es.visor.capa", "es.visor.cerca", "es.visor.camara", "es.visor.ruta")),
     ("catalogo",
-     r"\b(capa|capas|cat[aá]logo|fuente|fuentes|procedencia|ttl|caduc\w*|actualiz\w*|"
+     r"\b(capa|capas|cat[aá]logo|fuente|fuentes|datos abiertos|datasets?|procedencia|ttl|caduc\w*|actualiz\w*|"
      r"c[aó]mo va espa|ayuda|qu[eé] puedes|qu[eé] se puede|preguntar|wms|cobertura|estudio|"
      r"cruzar|solapa|puedo responder)\b",
-     ("es.datos.catalogo", "es.datos.salud", "es.datos.fuente", "es.capa.lista",
+     ("es.fuentes.buscar", "es.datos.catalogo", "es.datos.salud", "es.datos.fuente", "es.capa.lista",
       "es.ayuda.preguntas", "es.puedo_responder", "es.espana.catalogo",
       "es.estudio.cobertura")),
+    ("punto",
+     r"(punto|ubicaci[oó]n|emplazamiento|alrededor|entorno|dossier|pol[ií]gono|parcela|finca|"
+     r"qu[eé] hay|cerca de|radio|influencia)",
+     ("es.punto.resumen",)),
 )
 
 _RX_CATEGORIAS = tuple((rx, herrs) for _, rx, herrs in CATEGORIAS)

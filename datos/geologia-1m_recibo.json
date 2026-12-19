@@ -1,0 +1,23 @@
+{
+ "capa": "geologia-1m",
+ "titulo": "Litología · Mapa Geológico 1:1.000.000 (IGME)",
+ "fuente": "IGME",
+ "editor": "IGME-CSIC · Mapa Geológico de España 1:1.000.000",
+ "producto": "ArcGIS REST /query paginado (f=geojson, outSR=4326, maxAllowableOffset=0,004° ≈ 450 m, geometryPrecision=4) · 19.137 unidades cartográficas",
+ "url": "https://mapas.igme.es/gis/rest/services/Cartografia_Geologica/IGME_Geologico_1M/MapServer/4",
+ "licencia": "Reutilización Ley 37/2007 · IGME (con atribución)",
+ "crs": "EPSG:4326 (el servicio está en ETRS89/4258; convertido por outSR)",
+ "features": 19137,
+ "descargado": "2026-12-19",
+ "metodo": "ArcGIS REST /query paginado (f=geojson, outSR=4326, maxAllowableOffset=0,004° ≈ 450 m, geometryPrecision=4) · 19.137 unidades cartográficas",
+ "servicio": "https://mapas.igme.es/gis/rest/services/Cartografia_Geologica/IGME_Geologico_1M/MapServer/4/query",
+ "lote": 800,
+ "simplificacion_grados": 0.004,
+ "nota": "Unidad cartográfica del Mapa Geológico 1:1.000.000: litología genérica y específica y edad (eón-era, sistema, serie, piso). Es la lectura de conjunto, no el detalle del 1:50.000.",
+ "aviso": "A escala 1:1.000.000 los contactos son aproximados: vale para saber qué hay bajo una comarca, no para cimentar. La cartografía de detalle es el MAGNA 1:50.000.",
+ "atribucion": "© IGME-CSIC · Mapa Geológico de España 1:1.000.000",
+ "sha256": "3366e0a90db252aa3c298135994a550d65a6cd666eccb511f9c50ff8918f9bd8",
+ "bytes": 10811057,
+ "huella_de": "geologia-1m.geojson",
+ "sellado": "2026-12-19T00:35:49"
+}

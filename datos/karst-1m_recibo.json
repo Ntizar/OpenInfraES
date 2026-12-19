@@ -1,0 +1,23 @@
+{
+ "capa": "karst-1m",
+ "titulo": "Karst de España 1:1.000.000 (IGME)",
+ "fuente": "IGME",
+ "editor": "IGME-CSIC · Mapa del Karst de España 1:1.000.000",
+ "producto": "ArcGIS REST /query paginado · 1.236 polígonos de intensidad del karst",
+ "url": "https://mapas.igme.es/gis/rest/services/Cartografia_Tematica/IGME_Karst_1M/MapServer/10",
+ "licencia": "Reutilización Ley 37/2007 · IGME (con atribución)",
+ "crs": "EPSG:4326 (el servicio está en ETRS89/4258; convertido por outSR)",
+ "features": 1236,
+ "descargado": "2026-12-19",
+ "metodo": "ArcGIS REST /query paginado · 1.236 polígonos de intensidad del karst",
+ "servicio": "https://mapas.igme.es/gis/rest/services/Cartografia_Tematica/IGME_Karst_1M/MapServer/10/query",
+ "lote": 800,
+ "simplificacion_grados": 0.004,
+ "nota": "Litologías karstificables y grado de karstificación (naturaleza de la roca y descripción de la intensidad).",
+ "aviso": "Zonas susceptibles de karst: no localiza cuevas ni simas concretas.",
+ "atribucion": "© IGME-CSIC · Mapa del Karst de España 1:1.000.000",
+ "sha256": "5aec83f2f0fc593c018377f73fe3b0f3f5612e8f32c2d17a58509ad47749ac4c",
+ "bytes": 954134,
+ "huella_de": "karst-1m.geojson",
+ "sellado": "2026-12-19T00:32:57"
+}
