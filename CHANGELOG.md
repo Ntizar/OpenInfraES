@@ -1,5 +1,26 @@
 # Cambios
 
+## 19 de diciembre de 2026 · geología y suelos a 1:1.000.000 (IGME + IGN)
+
+- `scripts/geologia_suelos.py`: siete capas nuevas, todas descargadas por ArcGIS REST `/query`
+  (sin clave, CORS abierto) y paginadas por `objectIds` (no por `resultOffset`: el offset da 400
+  o desordena entre páginas en estos servicios). La simplificación se hace en el servidor con
+  `maxAllowableOffset` y `geometryPrecision=4`; el recibo guarda la tolerancia usada.
+  - **Geología** (grupo nuevo): `geologia-1m` (19.137 polígonos, litología genérica y específica
+    y edad), `permeabilidad-1m` (2.310), `karst-1m` (1.236), `arcillas-expansivas-1m` (852; el
+    código 0-4 del servicio se traduce a texto con la leyenda del IGME, de «sin arcillas» a «alto
+    a muy alto»), `lugares-interes-geologico` (IELIG, 1.735 puntos) y `movimientos-terreno`
+    (BDMOVES, 4.533 eventos).
+  - **Suelos** (grupo nuevo): `suelos-espana` (7.294 polígonos, Soil Taxonomy: orden, suborden y
+    gran grupo) del Mapa de Suelos de España 1:1.000.000 del IGN.
+- TTM anual por prefijo en `catalogo.py` (`geologia-`, `suelos-`, …): son mapas de referencia y no
+  deben salir caducados; `cadenas.py`, `esquema_campos.py` (SEMANTICA + ALIAS_CAPA para el chat) e
+  `index.html` (bloques CAPAS + etiquetas) al día. `validar.py` VERDE, 79 unittest OK,
+  `mcp_openinfra.py --test` VERDE.
+- Lo que NO entra y por qué: el detalle 1:50.000 (MAGNA 50 / GEODE 50) va hoja a hoja y GEODE no
+  admite `/query`; el WMS de erosión del INES (wms.mapama.gob.es/sig/Biodiversidad/INES...) da
+  400/561 NullReference desde aquí.
+
 ## 18 de diciembre de 2026 · chat: router de herramientas por pregunta
 
 - `scripts/chat_web.py`: el modelo ya no ve las 46 herramientas del MCP en cada salto. Ve el

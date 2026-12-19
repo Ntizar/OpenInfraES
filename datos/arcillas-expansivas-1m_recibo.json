@@ -1,0 +1,23 @@
+{
+ "capa": "arcillas-expansivas-1m",
+ "titulo": "Arcillas expansivas · riesgo 1:1.000.000 (IGME)",
+ "fuente": "IGME",
+ "editor": "IGME-CSIC · Mapa previsor de riesgo por expansividad de arcillas 1:1.000.000",
+ "producto": "ArcGIS REST /query paginado · 852 polígonos de peligrosidad; el código 0-4 del servicio se traduce a texto con la propia leyenda del IGME",
+ "url": "https://mapas.igme.es/gis/rest/services/Cartografia_Tematica/IGME_Arcillas_1M/MapServer/3",
+ "licencia": "Reutilización Ley 37/2007 · IGME (con atribución)",
+ "crs": "EPSG:4326 (el servicio está en ETRS89/4258; convertido por outSR)",
+ "features": 852,
+ "descargado": "2026-12-19",
+ "metodo": "ArcGIS REST /query paginado · 852 polígonos de peligrosidad; el código 0-4 del servicio se traduce a texto con la propia leyenda del IGME",
+ "servicio": "https://mapas.igme.es/gis/rest/services/Cartografia_Tematica/IGME_Arcillas_1M/MapServer/3/query",
+ "lote": 800,
+ "simplificacion_grados": 0.003,
+ "nota": "Riesgo de expansividad de arcillas: nivel (0-4) y descripción. El 0 es «sustrato no arcilloso», el 4 «riesgo alto a muy alto».",
+ "aviso": "Mapa previsor a 1:1.000.000: señala zonas a revisar, no sustituye al ensaye del terreno ni a un estudio geotécnico.",
+ "atribucion": "© IGME-CSIC · Mapa previsor de riesgo por expansividad de arcillas 1:1.000.000",
+ "sha256": "8e5f0aa2266b80b212fa4d800bd57a0d72b9820ba168abcf1f5f9d87615635e5",
+ "bytes": 1140441,
+ "huella_de": "arcillas-expansivas-1m.geojson",
+ "sellado": "2026-12-19T00:33:00"
+}

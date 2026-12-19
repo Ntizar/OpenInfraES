@@ -1,18 +1,20 @@
 {
- "generado": "2026-12-18T09:11:16+00:00",
- "catalogo": "2026-12-17T22:08:59",
- "sha_catalogo": "3731115b5961b8d9170327844b5554cbb92b8288d06aa00a0d12ddf8714c5d18",
+ "generado": "2026-12-19T00:38:55+00:00",
+ "catalogo": "2026-12-19T00:35:55",
+ "sha_catalogo": "bca6fefa05072724075a6fcc4a83ffe8b611cec898f9ae341f14c06bb3b3374f",
  "estado": "degradado",
  "alcance": "Integridad y procedencia del checkout. Los recuentos del catálogo pueden solaparse.",
- "capas": 383,
+ "capas": 390,
  "capas_visor": 362,
  "solo_catalogo": [
   "agua-embalsada",
   "almacenamiento-petrolifero",
+  "arcillas-expansivas-1m",
   "clima",
   "electricidad-interconexiones",
   "gas-almacenamiento",
   "gas-regasificacion",
+  "geologia-1m",
   "hidrogeno-produccion",
   "hidrogeno-red",
   "inundacion-costera",
@@ -22,16 +24,21 @@
   "inundacion-t50",
   "inundacion-t500",
   "irewater-edar",
+  "karst-1m",
+  "lugares-interes-geologico",
   "miteco-agua-canales",
   "miteco-agua-estado-masas-aguasub-2027-global",
   "miteco-agua-estado-masas-aguasub-2027-qui",
   "miteco-agua-estado-quim-masas-aguaspf-2021-a",
   "miteco-agua-estado-quim-masas-aguasub-2021",
+  "movimientos-terreno",
   "parques-eolicos",
+  "permeabilidad-1m",
   "plantas-solares",
   "puertos-interes-general",
   "red-electrica",
   "residuos-radiactivos",
+  "suelos-espana",
   "terminales-aeropuerto",
   "terminales-mercancias",
   "terminales-portuarias"
@@ -45,7 +52,7 @@
   "tm-paradas",
   "tm-rail"
  ],
- "registros_declarados": 1129809,
+ "registros_declarados": 1166629,
  "sin_recuento": [
   "gasgen",
   "gasoductos",
@@ -88,6 +95,7 @@
   "Gobierno de Canarias",
   "I-ReWater HUB",
   "IDENA",
+  "IGME",
   "IGME · QAFI",
   "IGN",
   "INE",
@@ -128,12 +136,12 @@
   "avisos": [],
   "deuda": [
    [
-    "sin_licencia",
+    "sin_url",
     "datos/adif_tramos_recibo.json",
     1
    ],
    [
-    "sin_url",
+    "sin_licencia",
     "datos/adif_tramos_recibo.json",
     1
    ],
@@ -148,12 +156,12 @@
     1
    ],
    [
-    "sin_licencia",
+    "sin_url",
     "datos/agregados.json",
     5
    ],
    [
-    "sin_url",
+    "sin_licencia",
     "datos/agregados.json",
     5
    ],
@@ -173,12 +181,12 @@
     53
    ],
    [
-    "sin_licencia",
+    "sin_url",
     "datos/carburantes_recibo.json",
     53
    ],
    [
-    "sin_url",
+    "sin_licencia",
     "datos/carburantes_recibo.json",
     53
    ],
@@ -223,12 +231,12 @@
     1
    ],
    [
-    "sin_licencia",
+    "sin_url",
     "datos/estaciones-cercanias_recibo.json",
     1
    ],
    [
-    "sin_url",
+    "sin_licencia",
     "datos/estaciones-cercanias_recibo.json",
     1
    ],
@@ -258,22 +266,22 @@
     7
    ],
    [
-    "sin_licencia",
-    "datos/irewater_hib_edar_recibo.json",
-    1
-   ],
-   [
     "sin_url",
     "datos/irewater_hib_edar_recibo.json",
     1
    ],
    [
     "sin_licencia",
+    "datos/irewater_hib_edar_recibo.json",
+    1
+   ],
+   [
+    "sin_url",
     "datos/irewater_hib_nuts2_recibo.json",
     1
    ],
    [
-    "sin_url",
+    "sin_licencia",
     "datos/irewater_hib_nuts2_recibo.json",
     1
    ],
@@ -288,22 +296,22 @@
     53
    ],
    [
-    "sin_licencia",
-    "datos/nap_lineas_cercanias-renfe_recibo.json",
-    1
-   ],
-   [
     "sin_url",
     "datos/nap_lineas_cercanias-renfe_recibo.json",
     1
    ],
    [
     "sin_licencia",
+    "datos/nap_lineas_cercanias-renfe_recibo.json",
+    1
+   ],
+   [
+    "sin_url",
     "datos/nap_lineas_metro-madrid_recibo.json",
     1
    ],
    [
-    "sin_url",
+    "sin_licencia",
     "datos/nap_lineas_metro-madrid_recibo.json",
     1
    ],
@@ -373,12 +381,12 @@
     19
    ],
    [
-    "sin_licencia",
+    "sin_url",
     "datos/simplificado/_recibo.json",
     19
    ],
    [
-    "sin_url",
+    "sin_licencia",
     "datos/simplificado/_recibo.json",
     19
    ],
@@ -388,12 +396,12 @@
     1
    ],
    [
-    "sin_licencia",
+    "sin_url",
     "datos/sismos_recibo.json",
     1
    ],
    [
-    "sin_url",
+    "sin_licencia",
     "datos/sismos_recibo.json",
     1
    ],
@@ -433,7 +441,7 @@
    ]
   ],
   "duplicados": {
-   "ad91d86a38bfe475e9592be5c6621be1b8f5539d28d216266fa794143a79e762": [
+   "9c720d88919faeb8e369b26e39fa8fd6ee4006303535eaa4ca1ad339187eadde": [
     "datos/gtfsrt_vehiculos.geojson",
     "datos/trenes.geojson"
    ],
@@ -492,7 +500,7 @@
   "datos/simplificado/miteco-agua-estado-masas-aguasub-2027-global.geojson": "55fc1ae2feb90748c0d4e66939a3ea56712e81283cf11a1a0d446dc08b648fd0",
   "datos/simplificado/irewater_hib_nuts2.geojson": "4b3590279b75a24c0b03443814f5ce2036167f6002f1d1c1716a9765b484949e",
   "datos/hermes/pistas-aeropuerto.geojson": "373e09272d84ed1b5df6bcfac39592a3af9dde2bea9082a9f41eaa31b4fe7d7d",
-  "datos/clima_provincias.geojson": "e5ab208e748b328f8cb829589e8fe747c49ea363a890cd7bb0e97128e242e763",
+  "datos/clima_provincias.geojson": "7816f5bac37e5ca80dfb6406de86cf6a70fb4c79efbbfdfa2a008e745953cca3",
   "datos/simplificado/generacion-electrica-provincia.geojson": "95a959418ddda40e8f4a68dc3fed24b156a901ce04498009f7ec4b1214933d8a",
   "datos/oficial/gas-interconexiones.geojson": "991297b624ba3696f360389b5d7e9c518e9de1a95340899a3d7c771a7e30b030",
   "datos/simplificado/conducciones-combustible.geojson": "d1fd6701203cf5cf1d54c2ede44813fa0604ef2932cd6904625a013694e1a079",
@@ -554,11 +562,11 @@
   "datos/nap_paradas_cercanias-renfe.geojson": "a7bbcb344480eeb0a9605c0c0f9b293548cc33963627602911917a0ddd741ccf",
   "datos/nap_paradas_renfe-ave.geojson": "76c6317568759266d8392822dcd091924c26f10890c92c3abcb7faf30ec946cf",
   "datos/estaciones-cercanias.geojson": "31a41e73858af43b4ef0b23ef468008557170770c234d422fad6b4708f74e097",
-  "datos/gtfsrt_vehiculos.geojson": "ad91d86a38bfe475e9592be5c6621be1b8f5539d28d216266fa794143a79e762",
-  "datos/calidad_aire_vivo.geojson": "cfdf906c0af01216fb414f478d301f525d437768bf4679578902f002e8038712",
-  "datos/incendios_activos.geojson": "fcd4961f4341b5b45d98fdd8d6d8faad9376c0b4e95748936395de89bdc5b8b8",
+  "datos/gtfsrt_vehiculos.geojson": "9c720d88919faeb8e369b26e39fa8fd6ee4006303535eaa4ca1ad339187eadde",
+  "datos/calidad_aire_vivo.geojson": "87add90744fed438f79ca415b7f0111c9ee4fe0e25f8f7a51856eda4bf740201",
+  "datos/incendios_activos.geojson": "cc42bca8b372d400e6bc185f76fa1a486293a57b27d0f94c9710b2f599727ecc",
   "datos/aemet_zonas.geojson": "619bc23fb451d01117ccc8b1647ade1147ee21265bf22d13559f16da80a84429",
-  "datos/sismos.geojson": "2c0638a221c23a27b46e8f424be49167a500684e39c5f87fe986287080ab7912",
+  "datos/sismos.geojson": "b91ea35855972d5e7bc95106f78fe53ea44af64a1160c5d0976310e84b6cc4c5",
   "datos/hermes/estaciones-gas.geojson": "81dca3a229e8083e2cbe46689da7e815680048abfba78caed09e609b46b25e1f",
   "datos/peajes_tramos.geojson": "d846b000610d657057b4d34498fc5bb9fbd475bc66faaa0ec228aac0ed9edfc3",
   "datos/peajes_cabinas.geojson": "ecf8c42659ac459fe3fc8c5a4bd9e4774a37c27af7c140eff55e8850051ccc11",
@@ -609,7 +617,7 @@
   "datos/dpmt.geojson": "db6cde5212c53926dd0131aec44cdd6a0f6eb7fcfc0cfe1976349f0ba6856cf6",
   "datos/espacios_protegidos.geojson": "ad8d492bad134704b95a93d5df886c9fac3a380f79e08b5c90727319bc296c3a",
   "datos/red_natura.geojson": "81eb92a53f725b777751e365dfcc0577eb90a2248776671e9922d94a6ae00085",
-  "datos/clima_viento.geojson": "f04bb4a2afd2d2524ef6adb084ad47d7f31cbbfcdf67cb9978b00f48a75cf790",
+  "datos/clima_viento.geojson": "d87c6102e2358242ff524ce5b4891282f2d8f1c09b1f760eb432f6e37effe2d9",
   "datos/miteco-aemet-estaciones-auto.geojson": "72cf2db3e9500d7711b2b8bec25d1f9937aaf3412a889ff64685dee15abbe652",
   "datos/miteco-agua-zi-presasdemolidas.geojson": "9beb059efc5bd5cfdbf5c9cd7f11bd476e3b66805be2093a9e5769274cda1ee9",
   "datos/miteco-agua-aprov-hidro-toma.geojson": "701cf2a2198dd0c7cacd6a210c9b155b686b39df18f21f28b1fb57cbe58d24c2",
