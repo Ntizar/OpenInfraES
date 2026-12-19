@@ -1721,15 +1721,19 @@ const RESUMEN_NUM = {
 function analizarCapa(id) {
   const feats = datos[id];
   if (!feats || !feats.length) return null;
-  const cat = {}, num = {};
-  const CAMPOS = Object.keys(RESUMEN_CAT), NUMS = Object.keys(RESUMEN_NUM);
+  const cat = Object.create(null), num = {};
+  const def = CAPAS.find(c => c.id === id);
+  const extra = Object.keys(feats[0].properties || {}).filter(k => !/^(id|fid|codigo|url|color|tramo_|geom|nombre|name)/i.test(k) && typeof feats[0].properties[k] === "string").slice(0,20);
+  const CAMPOS = [...new Set([def?.colorCampo, ...Object.keys(RESUMEN_CAT), ...extra].filter(Boolean))], NUMS = Object.keys(RESUMEN_NUM);
   for (const f of feats) {
     const p = f.properties || {};
     for (const k of CAMPOS) {
+      if (cat[k] === null) continue;
       const v = p[k];
       if (v !== undefined && v !== null && v !== "") {
-        cat[k] = cat[k] || {};
-        const key = String(v).slice(0, 42);
+        cat[k] ||= Object.create(null);
+        const key = String(v);
+        if (key.length > 100 || (!cat[k][key] && Object.keys(cat[k]).length >= 80)) { cat[k] = null; continue; }
         cat[k][key] = (cat[k][key] || 0) + 1;
       }
     }
@@ -1751,18 +1755,20 @@ function bloqueResumen(id) {
   let h = "";
   // categoricos: top 5 por campo, maximo 2 campos para no hacer un muro
   let nCat = 0;
+  if (id === "suelos-espana") h += '<div class="nota">Polígonos por categoría · el recuento no representa superficie.</div>';
   for (const [k, mapa] of Object.entries(a.cat)) {
     if (nCat >= 2) break;
+    if (!mapa) continue;
     const pares = Object.entries(mapa).sort((x, y) => y[1] - x[1]);
     if (pares.length < 2 || pares.length > 80) continue;
     nCat++;
-    h += `<div class="sub" style="margin-top:12px">${esc((capa && capa.id.startsWith("terr-") && capa.etiquetas?.[k]) || RESUMEN_CAT[k])}</div>`;
+    h += `<div class="sub" style="margin-top:12px">${esc(capa?.etiquetas?.[k] || RESUMEN_CAT[k] || k.replaceAll("_"," "))}</div>`;
     const max = pares[0][1];
-    h += '<div class="dist">' + pares.slice(0, 6).map(([v, n]) =>
+    h += '<div class="dist">' + pares.slice(0, id === "suelos-espana" ? 10 : 6).map(([v, n]) =>
       `<div class="dl"><span class="dn">${esc(v)}</span>` +
       `<span class="db"><span style="width:${Math.max(3, 100 * n / max)}%"></span></span>` +
       `<span class="dv">${nf(n)}</span></div>`).join("") + '</div>';
-    if (pares.length > 6) h += `<div class="nota">y ${pares.length - 6} más</div>`;
+    if (pares.length > (id === "suelos-espana" ? 10 : 6)) h += `<div class="nota">y ${pares.length - (id === "suelos-espana" ? 10 : 6)} más</div>`;
   }
   // numericos: min, mediana, max
   let nNum = 0;
@@ -1798,7 +1804,9 @@ function abrirInfoCapa(id) {
   if (f.metodo) h += `<div class="dato"><span>cómo</span><span>${esc(String(f.metodo).slice(0,44))}</span></div>`;
   const urlFuente = urlSegura(f.url);
   if (urlFuente) h += `<div class="nota"><a href="${urlFuente}" target="_blank" rel="noopener">fuente oficial ↗</a></div>`;
-  h += bloqueResumen(id);
+  h += bloqueResumen(id) || (c.tipo === "wms"
+    ? '<div class="nota">Imagen WMS. Pulsa sobre el mapa para consultar la fuente. Sin recuento local.</div>'
+    : '<div class="nota">Sin distribución disponible. Los gráficos requieren datos cargados y categorías comparables.</div>');
   h += `<div class="nota">${c.tipo === "punto" ? "Puntos" : c.tipo === "linea" ? "Líneas" : "Polígonos"}` +
        `${c.ocultaHasta ? " · se dibuja a partir de zoom " + c.ocultaHasta
                         : c.zoomMin ? " · aparece desde zoom " + c.zoomMin : ""}. ` +
@@ -2373,35 +2381,35 @@ const CAPAS = [
     etiquetas:{parque:"Parque", modelo:"Modelo", potencia_mw:"Potencia unitaria (MW)",
                rotor_m:"Diámetro de rotor (m)", buje_m:"Altura de buje (m)", alta:"Fecha de alta"} },
   /* ATLAS_MADRID_INICIO */
-  { id:"madrid-dgt", grupo:"Madrid", label:"Siniestros con víctimas · municipios 2024", tipo:"poligono", on:false,
+  { id:"madrid-dgt", grupo:"DGT · Tráfico", label:"Madrid · Siniestros con víctimas · municipios 2024", tipo:"poligono", on:false,
     color:"#f97316", fichero:"datos/madrid-dgt.geojson", zoomMin:8, radio:4, peso:1, opacidad:0.68,
     colorCampo:"tramo", colores:{"< 1":"#fef3c7","1–9":"#fdba74","10–49":"#f97316","50–199":"#dc2626","≥ 200":"#881337","Sin dato":"#94a3b8"}, popupTitulo:"nombre",
     campos:["siniestros_con_victimas","fallecidos","hospitalizados","no_hospitalizados","bicicletas_fallecidos","bicicletas_heridos_graves","bicicletas_heridos_leves","vmp_fallecidos","vmp_heridos_graves","vmp_heridos_leves","ciclomotores_fallecidos","ciclomotores_heridos_graves","ciclomotores_heridos_leves","motocicletas_fallecidos","motocicletas_heridos_graves","motocicletas_heridos_leves","turismos_fallecidos","turismos_heridos_graves","turismos_heridos_leves","furgonetas_fallecidos","furgonetas_heridos_graves","furgonetas_heridos_leves","camiones_fallecidos","camiones_heridos_graves","camiones_heridos_leves","autobus_fallecidos","autobus_heridos_graves","autobus_heridos_leves","otros_fallecidos","otros_heridos_graves","otros_heridos_leves","peatones_fallecidos","peatones_heridos_graves","peatones_heridos_leves","codigo","area_km2"], etiquetas:{"siniestros_con_victimas":"Siniestros con víctimas","fallecidos":"Fallecidos","hospitalizados":"Hospitalizados","no_hospitalizados":"No hospitalizados","bicicletas_fallecidos":"Bicicletas Fallecidos","bicicletas_heridos_graves":"Bicicletas Heridos Graves","bicicletas_heridos_leves":"Bicicletas Heridos Leves","vmp_fallecidos":"VMP Fallecidos","vmp_heridos_graves":"VMP Heridos Graves","vmp_heridos_leves":"VMP Heridos Leves","ciclomotores_fallecidos":"Ciclomotores Fallecidos","ciclomotores_heridos_graves":"Ciclomotores Heridos Graves","ciclomotores_heridos_leves":"Ciclomotores Heridos Leves","motocicletas_fallecidos":"Motocicletas Fallecidos","motocicletas_heridos_graves":"Motocicletas Heridos Graves","motocicletas_heridos_leves":"Motocicletas Heridos Leves","turismos_fallecidos":"Turismos Fallecidos","turismos_heridos_graves":"Turismos Heridos Graves","turismos_heridos_leves":"Turismos Heridos Leves","furgonetas_fallecidos":"Furgonetas Fallecidos","furgonetas_heridos_graves":"Furgonetas Heridos Graves","furgonetas_heridos_leves":"Furgonetas Heridos Leves","camiones_fallecidos":"Camiones Fallecidos","camiones_heridos_graves":"Camiones Heridos Graves","camiones_heridos_leves":"Camiones Heridos Leves","autobus_fallecidos":"Autobús Fallecidos","autobus_heridos_graves":"Autobús Heridos Graves","autobus_heridos_leves":"Autobús Heridos Leves","otros_fallecidos":"Otros Fallecidos","otros_heridos_graves":"Otros Heridos Graves","otros_heridos_leves":"Otros Heridos Leves","peatones_fallecidos":"Peatones Fallecidos","peatones_heridos_graves":"Peatones Heridos Graves","peatones_heridos_leves":"Peatones Heridos Leves","codigo":"Código","area_km2":"Superficie (km²)","nocturnos":"Siniestros de 22 a 6 h","con_vmu":"Con VMU","ingresos_mas_24h":"Ingresos de más de 24 h","fallecidos_24h":"Fallecidos a 24 h","con_peaton":"Con peatón","personas_implicadas_filas":"Personas implicadas (filas)","con_lesividad_1_a_7":"Siniestros con lesividad 1 a 7"} },
-  { id:"madrid-distritos", grupo:"Madrid", label:"Siniestros por distrito · 2025", tipo:"poligono", on:false,
+  { id:"madrid-distritos", grupo:"DGT · Tráfico", label:"Madrid · Siniestros por distrito · 2025", tipo:"poligono", on:false,
     color:"#f97316", fichero:"datos/madrid-distritos.geojson", zoomMin:8, radio:4, peso:1, opacidad:0.68,
     colorCampo:"tramo", colores:{"< 500":"#fef3c7","500–799":"#fdba74","800–1199":"#f97316","1200–1599":"#dc2626","≥ 1600":"#881337","Sin dato":"#94a3b8"}, popupTitulo:"nombre",
     campos:["siniestros","fallecidos_24h","ingresos_mas_24h","con_peaton","con_bicicleta","con_vmu","con_motocicleta","positivo_alcohol","nocturnos","personas_implicadas_filas","con_lesividad_1_a_7","siniestros_2024","siniestros_2023","codigo","area_km2"], etiquetas:{"siniestros":"Siniestros","fallecidos_24h":"Fallecidos a 24 h","ingresos_mas_24h":"Ingresos de más de 24 h","con_peaton":"Con peatón","con_bicicleta":"Con bicicleta","con_vmu":"Con VMU","con_motocicleta":"Con motocicleta","positivo_alcohol":"Positivo alcohol","nocturnos":"Siniestros de 22 a 6 h","personas_implicadas_filas":"Personas implicadas (filas)","con_lesividad_1_a_7":"Siniestros con lesividad 1 a 7","siniestros_2024":"Siniestros 2024","siniestros_2023":"Siniestros 2023","codigo":"Código","area_km2":"Superficie (km²)","siniestros_con_victimas":"Siniestros con víctimas"} },
-  { id:"madrid-barrios", grupo:"Madrid", label:"Siniestros por barrio · 2025", tipo:"poligono", on:false,
+  { id:"madrid-barrios", grupo:"DGT · Tráfico", label:"Madrid · Siniestros por barrio · 2025", tipo:"poligono", on:false,
     color:"#f97316", fichero:"datos/madrid-barrios.geojson", zoomMin:8, radio:4, peso:1, opacidad:0.68,
     colorCampo:"tramo", colores:{"< 50":"#fef3c7","50–99":"#fdba74","100–199":"#f97316","200–399":"#dc2626","≥ 400":"#881337","Sin dato":"#94a3b8"}, popupTitulo:"nombre",
     campos:["siniestros","fallecidos_24h","ingresos_mas_24h","con_peaton","con_bicicleta","con_vmu","con_motocicleta","positivo_alcohol","nocturnos","personas_implicadas_filas","con_lesividad_1_a_7","siniestros_2024","siniestros_2023","codigo","area_km2","distrito"], etiquetas:{"siniestros":"Siniestros","fallecidos_24h":"Fallecidos a 24 h","ingresos_mas_24h":"Ingresos de más de 24 h","con_peaton":"Con peatón","con_bicicleta":"Con bicicleta","con_vmu":"Con VMU","con_motocicleta":"Con motocicleta","positivo_alcohol":"Positivo alcohol","nocturnos":"Siniestros de 22 a 6 h","personas_implicadas_filas":"Personas implicadas (filas)","con_lesividad_1_a_7":"Siniestros con lesividad 1 a 7","siniestros_2024":"Siniestros 2024","siniestros_2023":"Siniestros 2023","codigo":"Código","area_km2":"Superficie (km²)","distrito":"Distrito","siniestros_con_victimas":"Siniestros con víctimas"} },
-  { id:"madrid-cuadricula", grupo:"Madrid", label:"Siniestros en celdas de 250 m · 2025", tipo:"punto", on:false,
+  { id:"madrid-cuadricula", grupo:"DGT · Tráfico", label:"Madrid · Siniestros en celdas de 250 m · 2025", tipo:"punto", on:false,
     color:"#f97316", fichero:"datos/madrid-cuadricula.geojson", zoomMin:12, radio:4, peso:1, opacidad:0.68,
     colorCampo:"tramo", colores:{"< 2":"#fef3c7","2–4":"#fdba74","5–9":"#f97316","10–24":"#dc2626","≥ 25":"#881337","Sin dato":"#94a3b8"}, popupTitulo:"nombre",
     campos:["siniestros"], etiquetas:{"siniestros":"Siniestros","area_km2":"Superficie (km²)","nocturnos":"Siniestros de 22 a 6 h","con_vmu":"Con VMU","ingresos_mas_24h":"Ingresos de más de 24 h","fallecidos_24h":"Fallecidos a 24 h","codigo":"Código","con_peaton":"Con peatón","siniestros_con_victimas":"Siniestros con víctimas","personas_implicadas_filas":"Personas implicadas (filas)","con_lesividad_1_a_7":"Siniestros con lesividad 1 a 7"} },
-  { id:"madrid-vivienda", grupo:"Madrid", label:"Compraventas de vivienda · 2025", tipo:"poligono", on:false,
+  { id:"madrid-vivienda", grupo:"Vivienda", label:"Madrid · Compraventas de vivienda · 2025", tipo:"poligono", on:false,
     color:"#3b82f6", fichero:"datos/madrid-vivienda.geojson", zoomMin:8, radio:4, peso:1, opacidad:0.68,
     colorCampo:"tramo", colores:{"< 10":"#dbeafe","10–49":"#93c5fd","50–199":"#3b82f6","200–999":"#1d4ed8","≥ 1000":"#312e81","Sin dato":"#94a3b8"}, popupTitulo:"nombre",
     campos:["compraventas","nueva","usada","nueva_2024","usada_2024","nueva_2023","usada_2023","nueva_2022","usada_2022","nueva_2021","usada_2021","nueva_2020","usada_2020","codigo","area_km2"], etiquetas:{"compraventas":"Compraventas","nueva":"Nueva","usada":"Usada","nueva_2024":"Vivienda nueva 2024","usada_2024":"Segunda mano 2024","nueva_2023":"Vivienda nueva 2023","usada_2023":"Segunda mano 2023","nueva_2022":"Vivienda nueva 2022","usada_2022":"Segunda mano 2022","nueva_2021":"Vivienda nueva 2021","usada_2021":"Segunda mano 2021","nueva_2020":"Vivienda nueva 2020","usada_2020":"Segunda mano 2020","codigo":"Código","area_km2":"Superficie (km²)","nocturnos":"Siniestros de 22 a 6 h","con_vmu":"Con VMU","ingresos_mas_24h":"Ingresos de más de 24 h","fallecidos_24h":"Fallecidos a 24 h","con_peaton":"Con peatón","siniestros_con_victimas":"Siniestros con víctimas","personas_implicadas_filas":"Personas implicadas (filas)","con_lesividad_1_a_7":"Siniestros con lesividad 1 a 7"} },
-  { id:"madrid-afiliacion", grupo:"Madrid", label:"Afiliación a la Seguridad Social · dic 2025", tipo:"poligono", on:false,
+  { id:"madrid-afiliacion", grupo:"Economía", label:"Madrid · Afiliación a la Seguridad Social · dic 2025", tipo:"poligono", on:false,
     color:"#3b82f6", fichero:"datos/madrid-afiliacion.geojson", zoomMin:8, radio:4, peso:1, opacidad:0.68,
     colorCampo:"tramo", colores:{"< 500":"#dbeafe","500–1999":"#93c5fd","2000–9999":"#3b82f6","10000–49999":"#1d4ed8","≥ 50000":"#312e81","Sin dato":"#94a3b8"}, popupTitulo:"nombre",
     campos:["afiliados","codigo","area_km2"], etiquetas:{"afiliados":"Afiliados","codigo":"Código","area_km2":"Superficie (km²)","nocturnos":"Siniestros de 22 a 6 h","con_vmu":"Con VMU","ingresos_mas_24h":"Ingresos de más de 24 h","fallecidos_24h":"Fallecidos a 24 h","con_peaton":"Con peatón","siniestros_con_victimas":"Siniestros con víctimas","personas_implicadas_filas":"Personas implicadas (filas)","con_lesividad_1_a_7":"Siniestros con lesividad 1 a 7"} },
-  { id:"madrid-dea", grupo:"Madrid", label:"Desfibriladores externos por municipio", tipo:"poligono", on:false,
+  { id:"madrid-dea", grupo:"Sanidad", label:"Madrid · Desfibriladores externos por municipio", tipo:"poligono", on:false,
     color:"#3b82f6", fichero:"datos/madrid-dea.geojson", zoomMin:8, radio:4, peso:1, opacidad:0.68,
     colorCampo:"tramo", colores:{"< 5":"#dbeafe","5–19":"#93c5fd","20–49":"#3b82f6","50–199":"#1d4ed8","≥ 200":"#312e81","Sin dato":"#94a3b8"}, popupTitulo:"nombre",
     campos:["desfibriladores","codigo","area_km2"], etiquetas:{"desfibriladores":"Desfibriladores","codigo":"Código","area_km2":"Superficie (km²)","nocturnos":"Siniestros de 22 a 6 h","con_vmu":"Con VMU","ingresos_mas_24h":"Ingresos de más de 24 h","fallecidos_24h":"Fallecidos a 24 h","con_peaton":"Con peatón","siniestros_con_victimas":"Siniestros con víctimas","personas_implicadas_filas":"Personas implicadas (filas)","con_lesividad_1_a_7":"Siniestros con lesividad 1 a 7"} },
-  { id:"madrid-educacion", grupo:"Madrid", label:"Centros educativos por municipio", tipo:"poligono", on:false,
+  { id:"madrid-educacion", grupo:"Equipamientos", label:"Madrid · Centros educativos por municipio", tipo:"poligono", on:false,
     color:"#3b82f6", fichero:"datos/madrid-educacion.geojson", zoomMin:8, radio:4, peso:1, opacidad:0.68,
     colorCampo:"tramo", colores:{"< 2":"#dbeafe","2–4":"#93c5fd","5–19":"#3b82f6","20–99":"#1d4ed8","≥ 100":"#312e81","Sin dato":"#94a3b8"}, popupTitulo:"nombre",
     campos:["centros","codigo","area_km2"], etiquetas:{"centros":"Centros","codigo":"Código","area_km2":"Superficie (km²)","nocturnos":"Siniestros de 22 a 6 h","con_vmu":"Con VMU","ingresos_mas_24h":"Ingresos de más de 24 h","fallecidos_24h":"Fallecidos a 24 h","con_peaton":"Con peatón","siniestros_con_victimas":"Siniestros con víctimas","personas_implicadas_filas":"Personas implicadas (filas)","con_lesividad_1_a_7":"Siniestros con lesividad 1 a 7"} },
@@ -3170,7 +3178,7 @@ const CAPAS = [
     etiquetas:{nombre:"Nombre",tipo_movimiento:"Tipo de movimiento",certeza_coordenadas:"Certeza de la coordenada",velocidad_movimiento:"Velocidad",estado_movimiento:"Estado",fecha_inicio:"Fecha de inicio",cota_coronacion:"Cota de coronación (m)",longitud_max_m:"Longitud máxima (m)",area_m2:"Área afectada (m²)",num_muertos:"Víctimas mortales",num_heridos:"Heridos"},
     nota:"Eventos de movimiento del terreno registrados en BDMOVES (IGME-CSIC): deslizamientos, flujos, desprendimientos, subsidencias y colapsos. Es un inventario de lo ya ocurrido, no un mapa de susceptibilidad." },
   { id:"suelos-espana", grupo:"Suelos", label:"Tipos de suelo · España 1:1.000.000 (IGN)", tipo:"poligono", on:false,
-    color:"#854d0e", fichero:"datos/suelos-espana.geojson", opacidad:0.35, peso:1, zoomMin:7, popupTitulo:"orden_suelo",
+    colorCampo:"orden_suelo", colores:{ENTISOL:"#e9ba62",INCEPTISOL:"#b65c38",ALFISOL:"#537f43",ARIDISOL:"#ed8745",VERTISOL:"#7560a3",MOLLISOL:"#42302a",SPODOSOL:"#4576b5",ULTISOL:"#be417c",ANDISOL:"#218c87",HISTOSOL:"#8b9632"}, color:"#854d0e", fichero:"datos/suelos-espana.geojson", opacidad:0.35, peso:1, zoomMin:7, popupTitulo:"orden_suelo",
     campos:{orden_suelo:"orden_suelo",suborden_suelo:"suborden_suelo",grupo_suelo:"grupo_suelo"},
     etiquetas:{orden_suelo:"Orden de suelo (Soil Taxonomy)",suborden_suelo:"Suborden",grupo_suelo:"Gran grupo"},
     nota:"Mapa de Suelos de España 1:1.000.000 (IGN, Atlas Nacional de España), clasificación Soil Taxonomy (USDA): orden, suborden y gran grupo. Escala de país: no sustituye a una calicata ni al mapa de suelos de la CCAA." }
@@ -3230,13 +3238,6 @@ Object.entries(grupos).sort(([a],[b]) => a.localeCompare(b, "es")).forEach(([nom
     rutas.textContent = "NAP · Redes y horarios";
     rutas.onclick = () => window.OpenInfraES.transporte.buscar("");
     d.querySelector(".grupo-t").after(rutas);
-  }
-  if (nombre === "Madrid") {
-    const comparar = document.createElement("button");
-    comparar.className = "chip";
-    comparar.textContent = "Indicadores territoriales y CSV";
-    comparar.onclick = () => territorio.madrid();
-    d.querySelector(".grupo-t").after(comparar);
   }
   const carpeta = d.querySelector(".carpeta");
   carpeta.setAttribute("aria-expanded", String(!d.classList.contains("cerrado")));
@@ -4954,9 +4955,9 @@ function abrirPanelDato(p, c, latlng) {
   const viaTit = p.carretera
     ? p.carretera + ((p.km ?? p.kilometro ?? p.distancia) != null ? " · km " + (p.km ?? p.kilometro ?? p.distancia) : "")
     : null;
-  const titulo = p.nombre || p.name || p.nombre_oficial || p.nom_demar || viaTit || p.puerto || p.municipio ||
+  const titulo = p[c.popupTitulo] || p.nombre || p.name || p.nombre_oficial || p.nom_demar || viaTit || p.puerto || p.municipio ||
                  (p.mensaje ? p.mensaje + (p.carretera ? " — " + p.carretera : "") : null) ||
-                 p.lugar || "Sin nombre";
+                 p.lugar || c.label || "Sin nombre";
 
   // atributos: los declarados por la capa primero, luego el resto.
   // `campos` llega del catálogo de DOS formas: lista de campos (las capas nuevas) u objeto
@@ -5447,6 +5448,46 @@ function pintarDossierPunto() {
 }
 
 document.getElementById("btn-punto").addEventListener("click", () => activarModoPunto());
+// Las capas WMS son imágenes. Consultar el píxel en el CRS de la petición.
+function consultaWMS(c, ll, zoom) {
+  const centro = mapa.project(ll, zoom);
+  const a = mapa.unproject(centro.subtract([128,128]), zoom);
+  const b = mapa.unproject(centro.add([128,128]), zoom);
+  const moderna = c.version === "1.3.0";
+  const u = new URL(c.url);
+  const params = {SERVICE:"WMS", REQUEST:"GetFeatureInfo", VERSION:c.version || "1.1.1",
+    LAYERS:c.wmsCapa, QUERY_LAYERS:c.wmsCapa, WIDTH:256, HEIGHT:256, STYLES:"",
+    FORMAT:c.formato || "image/png", INFO_FORMAT:"application/json", FEATURE_COUNT:5,
+    ...(moderna ? {CRS:"EPSG:4326",I:128,J:128,BBOX:[b.lat,a.lng,a.lat,b.lng]}
+                : {SRS:"EPSG:4326",X:128,Y:128,BBOX:[a.lng,b.lat,b.lng,a.lat]})};
+  for (const [k,v] of Object.entries(params)) u.searchParams.set(k,v);
+  return u.href;
+}
+mapa.on("click", e => {
+  if (MODO_PUNTO || e.sourceTarget !== mapa || e.originalEvent?._stopped) return;
+  const activas = CAPAS.filter(c => c.tipo === "wms" && mapa.hasLayer(capas[c.id]) && capas[c.id].getLayers().length);
+  if (!activas.length) return;
+  const caja = document.createElement("div");
+  caja.className = "ficha";
+  for (const c of activas) {
+    const titulo = document.createElement("h4"), info = document.createElement("div"), link = document.createElement("a");
+    titulo.textContent = c.label;
+    info.textContent = "Consultando atributos…";
+    link.href = consultaWMS(c,e.latlng,mapa.getZoom());
+    link.target = "_blank"; link.rel = "noopener";
+    link.textContent = "Consulta original · " + new URL(c.url).hostname;
+    caja.append(titulo,info,link);
+    fetch(link.href, {signal:AbortSignal.timeout?.(8000)}).then(r => r.json()).then(d => {
+      if (!Array.isArray(d.features)) throw Error();
+      info.innerText = d.features.map(f => Object.entries(f.properties || {})
+        .filter(([,v]) => v != null && typeof v !== "object")
+        .map(([k,v]) => k + " · " + v).join("\n")).join("\n\n") ||
+        "La fuente no devuelve atributos en este punto.";
+    }).catch(() => {info.textContent = "No se pudo consultar la fuente en formato JSON. " + (c.nota || c.atribucion || "");});
+  }
+  L.popup({maxHeight:280,maxWidth:310}).setLatLng(e.latlng).setContent(caja).openOn(mapa);
+});
+
 mapa.on("click", e => {
   if (!MODO_PUNTO) return;
   activarModoPunto(false);
@@ -6074,7 +6115,7 @@ function objetoVector(c, grande, destino) {
           },
           onEachFeature: (f, layer) => {
             elementos[c.id].push(layer);
-            layer.on("click", e => { abrirFicha(f.properties, c, e.latlng); L.DomEvent.stopPropagation(e); });
+            layer.on("click", e => { abrirFicha(f.properties || {}, c, e.latlng); L.DomEvent.stopPropagation(e); });
           },
           /* Una capa de líneas puede traer puntos sueltos: la red de hidrógeno son tres
              hidroductos y cinco estaciones de compresión, y sin `pointToLayer` Leaflet pinta
