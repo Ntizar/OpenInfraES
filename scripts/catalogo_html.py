@@ -115,7 +115,7 @@ PLANTILLA = """<!doctype html>
   </div>
   <div class="controles">
     <select id="indice" aria-label="Tipo de consulta"><option value="">Capas del visor</option><option value="externas">Fuentes externas</option></select>
-    <select id="portal" aria-label="Portal"><option value="">Todos los portales</option><option value="cam">Comunidad de Madrid</option><option value="madrid">Ayuntamiento de Madrid</option></select>
+    <select id="portal" aria-label="Portal"><option value="">Todos los portales</option><option value="es">España · fuentes nacionales</option><option value="cam">Comunidad de Madrid</option><option value="madrid">Ayuntamiento de Madrid</option></select>
     <select id="formato" aria-label="Formato"><option value="">Todos los formatos</option></select>
     <input type="search" aria-label="Buscar" id="q" placeholder="Buscar capa, campo, organismo… (pulsa /)" autocomplete="off">
     <label class="tog"><input type="checkbox" id="oficial"> solo fuente oficial</label>

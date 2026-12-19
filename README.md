@@ -10,9 +10,9 @@
 
 [Índice de fuentes externas](https://openinfraes-ntizar-ntizar.apps.nan.builders/catalogo.html#fuentes) · [Guía de consulta y actualización](docs/INDICE.md)
 
-Busca conjuntos de la Comunidad y el Ayuntamiento de Madrid por palabras y formato. En el MCP utiliza `es.fuentes.buscar` para localizar una ficha y sus descargas, y `es.madrid.certificados` para consultar la distribución de calificaciones energéticas por municipio. Las referencias externas se contabilizan aparte de las capas del visor.
+Busca por palabras y formato en las fuentes de España y los catálogos de la Comunidad y el Ayuntamiento de Madrid. Usa el filtro España para localizar Catastro, INE, IGN, transporte, energía y fuentes internacionales con cobertura española. En el MCP utiliza `es.fuentes.buscar` para localizar una ficha y sus descargas, y `es.madrid.certificados` para consultar la distribución de calificaciones energéticas por municipio. Las referencias externas se contabilizan aparte de las capas del visor.
 
-**Fichas territoriales de Madrid.** Busca un municipio y despliega su ficha. En Madrid capital puedes navegar por distritos y barrios dentro del panel. Cada indicador enlaza a su fuente. El selector cambia el territorio de consulta y conserva la vista del mapa. En el MCP usa `es.madrid.ficha` con `{"escala":"barrio","codigo":"011"}` para consultar Palacio y su relación con Centro.
+**Fichas territoriales de Madrid.** Busca un municipio y despliega su ficha. En Madrid capital puedes navegar por distritos y barrios dentro del panel. Los 179 municipios enlazan las descargas INSPIRE de edificios, parcelas y direcciones. Cada indicador enlaza a su fuente. El selector cambia el territorio de consulta y conserva la vista del mapa. En el MCP usa `es.madrid.ficha` con `{"escala":"barrio","codigo":"011"}` para consultar Palacio y su relación con Centro.
 
 **Visor:** <https://openinfraes-ntizar-ntizar.apps.nan.builders> · **Copia estática:** <https://ntizar.github.io/OpenInfraES/>
 

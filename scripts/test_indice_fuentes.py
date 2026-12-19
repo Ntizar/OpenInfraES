@@ -33,3 +33,25 @@ class TestIndice(unittest.TestCase):
         with self.assertRaises(ValueError):
             list(paquetes('https://example.org',lambda _:json.dumps(
                 {'success':True,'result':{'count':2,'results':[{'id':'x'}]}})))
+
+    def test_nacionales(self):
+        ofertas = buscar({'portal':'es','filtro':'catastro edificios'})
+        self.assertEqual(ofertas['total'],1)
+        oficinas = buscar({'id':'es:catastro-edificios','filtro':'Madrid','formato':'ATOM'})
+        self.assertEqual(oficinas['total'],1)
+        self.assertIn('/28/',oficinas['resultados'][0]['url'])
+        self.assertIn('31/12/2026',buscar({'id':'es:ais'})['ficha']['estado'])
+        self.assertTrue(all(f['enlace'].startswith('https://') for f in indice('nacionales')))
+
+    def test_catastro(self):
+        import mcp_openinfra as m
+        a = indice('catastro')['madrid']
+        self.assertEqual(set(a),set(m._atlas_madrid()['datos']['municipio']))
+        self.assertEqual(len({x['codigo_catastro'] for x in a.values()}),179)
+        for ine,f in a.items():
+            for k in ('edificios','parcelas','direcciones'):
+                self.assertTrue(f[k].endswith('.'+f['codigo_catastro']+'.zip'))
+        self.assertEqual(a['28020']['codigo_catastro'],'28021')
+        self.assertEqual(a['28021']['codigo_catastro'],'28020')
+        obj=m.t_madrid_ficha({'codigo':'28079'})['structuredData']['objeto']
+        self.assertEqual(obj['catastro']['codigo_catastro'],'28900')

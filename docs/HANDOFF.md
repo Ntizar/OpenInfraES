@@ -56,3 +56,7 @@ Rama feat/indice-fuentes-madrid. [Operación y límites](INDICE.md). Se mantiene
 La ficha usa ES:28:escala:codigo y mantiene los ceros iniciales. Para Madrid capital, distrito y barrio se puede navegar en ambos sentidos. El código municipal relaciona una instalación con su entorno, sin imputar indicadores del territorio a la instalación. El registro CEEE solo se enlaza al municipio. El cambio en el selector conserva el mapa y la exportación del elemento seleccionado.
 
 El resumen de 331 territorios se regenera con madrid_series.py o python scripts/objetos_madrid.py. Publicar indice/territorios.json junto al atlas. test_atlas_madrid comprueba la concordancia y un límite de 50 KB. probar_fichas.py comprueba carga diferida y navegación en Chromium. La consulta en móvil se ha emulado, sin medir FPS en dispositivos físicos. No hay infraestructura 3D añadida.
+
+### PR 22 · directorio nacional sobre 0ca4d00
+
+El filtro es de es.fuentes.buscar incorpora 32 referencias y 48 accesos directos. Los tres directorios de Catastro añaden 167 entradas territoriales entre productos, con 537 enlaces ZIP en los 179 municipios madrileños. No se validó el contenido de cada archivo. Véase [operación del índice](INDICE.md) para regeneración y límites. 86 pruebas unitarias y pruebas Chromium a 390, 820 y 1440 px, incluido el acceso a los enlaces desde la ficha sin carga al inicio. Comprobar la actualización de NaN tras la fusión.

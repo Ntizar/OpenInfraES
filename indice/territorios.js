@@ -43,6 +43,28 @@ function energia(codigo,version) {
   };
   return caja;
 }
+function catastro(codigo,version){
+  const bloque=nodo("details","");
+  const salida=nodo("div","");
+  bloque.append(nodo("summary","Catastro · edificios, parcelas y direcciones"),salida);
+  bloque.ontoggle=async()=>{
+    if(!bloque.open) return;
+    salida.textContent="Buscando descargas…";
+    try {
+      const ficha=(await cargar("catastro",version)).madrid[codigo];
+      if(!bloque.isConnected) return;
+      salida.textContent="INE "+codigo+" · Catastro "+ficha.codigo_catastro;
+      for(const tipo of ["edificios","parcelas","direcciones"]){
+        const p=nodo("p","");
+        p.append(fuente(ficha[tipo],"ZIP · "+tipo));
+        salida.append(p);
+      }
+      salida.append(fuente("https://www.catastro.hacienda.gob.es/webinspire/index.html","Catastro INSPIRE"));
+      bloque.ontoggle=null;
+    } catch {salida.textContent="Cierra y abre para reintentar."}
+  };
+  return bloque;
+}
 export async function mostrar(caja,nivel,codigo,version){
   const {niveles,grupos,fecha}=await cargar("territorios",version);
   function ver(tipo,id){
@@ -74,7 +96,7 @@ export async function mostrar(caja,nivel,codigo,version){
         caja.append(fila(fuente(url,titulo),numero(v)+(v==null||unidad==="registros"?"":" "+unidad)));
       }
     }
-    if(tipo==="municipio") caja.append(energia(id,version));
+    if(tipo==="municipio") caja.append(energia(id,version),catastro(id,version));
   }
   ver(nivel,codigo);
 }

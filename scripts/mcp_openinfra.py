@@ -498,7 +498,9 @@ def t_fuentes_buscar(args):
     if not fuentes:
         fuentes = [dict(producto='Portal CKAN', url=u) for k,u in PORTALES.items()
                    if not args.get('portal') or args['portal']==k]
-    texto = f"{d['total']} {'recursos' if d['ficha'] else 'fichas'}. {d['aviso']}"
+    if not fuentes:
+        fuentes = [dict(producto='Índice de fuentes de OpenInfraES', url=VISOR+'catalogo.html#fuentes')]
+    texto = (d['ficha']['estado']+'. ' if d['ficha'] else '') + f"{d['total']} {'recursos' if d['ficha'] else 'fichas'}. {d['aviso']}"
     for x in d['resultados']:
         texto += '\n' + (f"{x['nombre']} · {x['formato']} · {x['url']}" if d['ficha']
                          else f"{x['id']} · {x['titulo']} · {x['estado']}")
@@ -4435,6 +4437,8 @@ def t_madrid_ficha(args):
     if escala == "municipio":
         from scripts.indice_fuentes import indice
         cee = indice("cee")
+        objeto["catastro"] = indice("catastro")["madrid"].get(codigo)
+        urls["catastro"] = dict(producto="Catastro INSPIRE", url="https://www.catastro.hacienda.gob.es/webinspire/index.html")
         objeto["certificados"] = dict(fichero=2026, datos=cee["grupos"].get(codigo),
                                        aviso=cee["aviso"], fuente=cee["fuente"])
         urls[cee["fuente"]] = dict(producto="Registro CEEE 2026", url=cee["fuente"])
@@ -4446,6 +4450,8 @@ def t_madrid_ficha(args):
     if objeto["pertenece_a"]:
         texto.append("Pertenece a " + objeto["pertenece_a"]["nombre"])
     if escala == "municipio":
+        if objeto['catastro']:
+            texto.append("Catastro · descargas ZIP de edificios, parcelas y direcciones en objeto.catastro.")
         g = objeto["certificados"]["datos"]
         texto.append(("CEEE 2026 · " + str(g["registros"]) + " filas" if g else "CEEE 2026 · sin dato municipal") + ". " + cee["aviso"])
     texto.extend(f"{v['nombre']} · {v['valor']} {v['unidad']}" for v in valores.values()
@@ -5076,10 +5082,10 @@ HERRAMIENTAS = [
     },
     {
         "name":"es.fuentes.buscar", "fn":t_fuentes_buscar,
-        "description":"Descubre fichas oficiales externas de Madrid por palabras y formato. Portal cam autonómico o madrid municipal. Repite con id de ficha para paginar sus recursos y URL. La fecha es de la ficha. Para capas integradas usa es.datos.catalogo.",
+        "description":"Descubre fuentes externas por palabras y formato. Portal es para España, incluidos servicios internacionales y directorios forales. Usa id es:catastro-edificios y filtro Madrid para ver su gerencia. Portal cam autonómico o madrid municipal. Repite con id de ficha para paginar sus recursos y URL. La fecha es de la ficha. Para capas integradas usa es.datos.catalogo.",
         "ejemplo":{"filtro":"certificados eficiencia energética","portal":"cam"},
         "inputSchema":{"type":"object","properties":{
-            "portal":{"type":"string","enum":["cam","madrid"]},"filtro":{"type":"string"},
+            "portal":{"type":"string","enum":["es","cam","madrid"]},"filtro":{"type":"string"},
             "id":{"type":"string"},"formato":{"type":"string"},"offset":{"type":"integer","minimum":0},
             "limit":{"type":"integer","minimum":1,"maximum":30}}}
     },

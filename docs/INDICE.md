@@ -22,3 +22,19 @@ Los portales [autonómico](https://datos.comunidad.madrid/) y [municipal](https:
 Ejecutar en un checkout de trabajo `python scripts/indice_fuentes.py` y después `python -m unittest scripts.test_indice_fuentes`. Revisar cambios de licencias, caídas de cobertura, filas sin asignar y fechas antes de publicar juntos los tres JSON de indice/. Reiniciar el MCP para vaciar la caché. No hay cron nuevo. El generador rechaza páginas repetidas, cambios de total y ausencia del recurso CEEE 2026 antes de escribir. Al cambiar de ejercicio revisar el esquema y añadir una serie independiente.
 
 Para ampliar a otra administración CKAN, revisar primero licencia, paginación y estructura de recursos. Añadir su URL y código estable en PORTALES, el filtro en el generador del catálogo y el esquema y descripción MCP. Para otros formatos implementar un adaptador que produzca la misma ficha y probarlo contra la fuente. No atribuir datos nacionales a un municipio sin una clave o geometría comprobable.
+
+## España y Catastro
+
+El filtro España del catálogo y `es.fuentes.buscar` con `{"portal":"es"}` consultan la selección revisada en [nacionales.json](../indice/nacionales.json). Incluye directorios y servicios de ámbito nacional o internacional aplicables en España. La presencia en el índice no acredita cobertura de cada municipio, disponibilidad actual, permiso de redistribución ni integración como capa. Las fichas nacionales sin fecha de modificación llevan un valor nulo. La fecha del índice CKAN solo corresponde a los portales madrileños.
+
+| Consulta | Resultado |
+|---|---|
+| `es.fuentes.buscar` con `{"portal":"es","formato":"ATOM"}` | Directorios catastrales |
+| `es.fuentes.buscar` con `{"id":"es:catastro-edificios","filtro":"Madrid"}` | Servicio de la gerencia de Madrid |
+| `es.madrid.ficha` con `{"codigo":"28079"}` | Tres enlaces ZIP en objeto.catastro junto al código catastral 28900 |
+
+La selección nacional se edita por separado del refresco CKAN. En los recuentos generales se cuentan sus accesos principales. Las entradas territoriales de los ATOM aparecen al abrir cada directorio en el MCP y se paginan aparte. Para regenerarlas, ejecutar `python scripts/catastro_indice.py` y después `python -m unittest discover -s scripts -p 'test_indice_fuentes.py'`. Revisar cambios de dominio, cobertura y equivalencias antes de publicar. El generador comprueba tres directorios estatales y tres de Madrid, incluidos enlaces forales cuando los ofrece la fuente. Solo publica el índice de enlaces. Los ZIP no se descargan al navegar.
+
+Los nombres de Madrid se cruzan con el atlas INE tras normalizar artículos, acentos y signos. El único topónimo truncado se resuelve explícitamente para Gargantilla del Lozoya y Pinilla de Buitrago. La generación se interrumpe si falta algún municipio, hay duplicados o no coinciden los códigos catastrales entre productos. El ayuntamiento y la gerencia catastral pueden usar identificadores distintos.
+
+En la revisión de diciembre de 2026 se detectaron bloqueos al consultar el NAP y respuestas 503 en CNIG y SICA. El [aviso de AISStream](https://aisstream.io/) indica que ya no hay altas y anuncia el cierre del servicio para el 31 de diciembre de 2026. No se debe usar esta referencia como garantía de un flujo disponible.

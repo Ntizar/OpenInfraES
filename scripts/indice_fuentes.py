@@ -108,9 +108,18 @@ def generar(descargar=leer):
         tmp.replace(path)
 
 
-@lru_cache(maxsize=3)
+@lru_cache(maxsize=6)
 def indice(nombre):
-    return json.loads((OUT/(nombre+'.json')).read_text())
+    datos = json.loads((OUT/(nombre+'.json')).read_text())
+    if nombre in ('fuentes','recursos'):
+        for original in indice('nacionales'):
+            f = original.copy()
+            enlaces = f.pop('enlaces')
+            if nombre=='fuentes':
+                datos['fichas'].append(dict(f,formatos=sorted({x[0] for x in enlaces}), recursos=len(enlaces)))
+            else:
+                datos[f['id']] = enlaces
+    return datos
 
 
 def buscar(args):
@@ -120,7 +129,7 @@ def buscar(args):
     if any(not isinstance(args.get(k,''),str) for k in ('portal','filtro','formato','id')):
         raise ValueError('Filtros de texto obligatorios si se indican')
     portal = args.get('portal','')
-    if portal and portal not in PORTALES:
+    if portal and portal!='es' and portal not in PORTALES:
         raise ValueError('Portal desconocido')
     cat = indice('fuentes')
     fmt = args.get('formato','').upper()
@@ -128,7 +137,13 @@ def buscar(args):
         ficha = next((f for f in cat['fichas'] if f['id']==args['id']),None)
         if not ficha or (portal and not ficha['id'].startswith(portal+':')):
             raise ValueError('Ficha desconocida para ese portal')
-        rows = [dict(formato=t,nombre=n,url=u) for t,n,u in indice('recursos')[ficha['id']] if not fmt or fmt==t]
+        enlaces = indice('recursos')[ficha['id']]
+        if ficha['id'].startswith('es:catastro-'):
+            tema = ficha['id'].split('-')[-1]
+            enlaces = enlaces + [['ATOM',n,u] for n,u in indice('catastro')['oficinas'][tema]]
+        tokens = normal(args.get('filtro','')).split()
+        rows = [dict(formato=t,nombre=n,url=u) for t,n,u in enlaces
+                if (not fmt or fmt==t) and all(p in normal(n) for p in tokens)]
     else:
         ficha = None
         palabras = normal(args.get('filtro','')).split()
@@ -141,7 +156,7 @@ def buscar(args):
                 rows.append(f)
     return dict(fecha_indice=cat['fecha'], ficha=ficha, total=len(rows), resultados=rows[inicio:inicio+limite],
                 siguiente=inicio+limite if inicio+limite<len(rows) else None,
-                aviso='El portal identifica al publicador. Verifica territorio, periodo y licencia en origen. El número de fichas o recursos no cuenta objetos del mapa.')
+                aviso='España incluye servicios internacionales con cobertura variable. Las gerencias catastrales se desglosan al consultar su ficha. Verifica territorio, periodo y licencia en origen. El número de fichas o recursos no cuenta objetos del mapa.')
 
 
 if __name__ == '__main__':
