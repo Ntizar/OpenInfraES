@@ -1,11 +1,11 @@
 {
  "paso": 0.05,
- "generado": "2026-12-19T00:42:41Z",
+ "generado": "2026-12-19T01:42:42Z",
  "capas": {
   "calidad-aire-vivo": {
-   "total": 542,
-   "celdas": 422,
-   "bytes": 6354
+   "total": 493,
+   "celdas": 391,
+   "bytes": 5860
   },
   "incendios-activos": {
    "total": 18,
@@ -16,16 +16,6 @@
    "total": 65,
    "celdas": 59,
    "bytes": 941
-  },
-  "lugares-interes-geologico": {
-   "total": 1735,
-   "celdas": 1112,
-   "bytes": 16612
-  },
-  "movimientos-terreno": {
-   "total": 4533,
-   "celdas": 1453,
-   "bytes": 21873
   }
  }
 }
