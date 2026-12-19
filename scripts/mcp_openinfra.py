@@ -1506,6 +1506,46 @@ def _bbox_geom(geom) -> list | None:
     return caja if visto[0] else None
 
 
+def _bbox_rapida(geom) -> tuple | None:
+    """(oeste, sur, este, norte) de la geometría sin recursión ni min()/max() por punto.
+
+    Mismo resultado que `_bbox_geom` pero recorriendo las anidaciones conocidas de GeoJSON
+    con bucles directos: en las capas de polígonos grandes (geología, suelos, EFFIS, espacios
+    protegidos) es la parte que se lleva el tiempo de una consulta por punto.
+    """
+    if not geom:
+        return None
+    tipo = geom.get("type")
+    c = geom.get("coordinates")
+    if not c:
+        return None
+    if tipo == "Point":
+        return (c[0], c[1], c[0], c[1])
+    x0 = y0 = float("inf")
+    x1 = y1 = float("-inf")
+    if tipo in ("MultiPoint", "LineString"):
+        grupos = (c,)
+    elif tipo in ("MultiLineString", "Polygon"):
+        grupos = c
+    elif tipo == "MultiPolygon":
+        grupos = (anillo for poly in c for anillo in poly)
+    else:
+        return _bbox_geom(geom)
+    for anillo in grupos:
+        for p in anillo:
+            x = p[0]
+            y = p[1]
+            if x < x0:
+                x0 = x
+            if x > x1:
+                x1 = x
+            if y < y0:
+                y0 = y
+            if y > y1:
+                y1 = y
+    return (x0, y0, x1, y1) if x0 != float("inf") else None
+
+
 def _en_recuadro(geom, bbox) -> bool:
     """¿La geometría toca el recuadro [oeste, sur, este, norte]?"""
     caja = _bbox_geom(geom)
@@ -2666,7 +2706,7 @@ def t_punto_resumen(args: dict) -> dict:
                     parcial = True
                     break
                 geom = f.get("geometry")
-                caja = _bbox_geom(geom)
+                caja = _bbox_rapida(geom)
                 if caja and (caja[1] - lat) * 111 > radio * 1.5 and (caja[3] - lat) * 111 > radio * 1.5:
                     continue
                 if caja and (lat - caja[3]) * 111 > radio * 1.5 and (lat - caja[1]) * 111 > radio * 1.5:
