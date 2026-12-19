@@ -23,12 +23,15 @@ class ContratoCapas(unittest.TestCase):
             self.assertEqual(len(filas), len(ids))
             self.assertEqual({c["id"] for c in filas}, ids)
         catalogo = leer("datos/catalogo.json")["capas"]
+        fuentes = leer("datos/fuentes.json")["capas"]
         for c in indice:
             cid = c["id"]
             with self.subTest(capa=cid):
                 for k in ("grupo", "tipo", "etiqueta"):
                     self.assertTrue(c[k])
                     self.assertEqual(c[k], visor[cid][k])
+                if c["tipo"] != "tm":
+                    self.assertIn(cid, fuentes)
                 if c["tipo"] != "tm" and cid not in {"cantabria", "masas-agua-sub"}:
                     fuente = catalogo[c.get("capa_base", cid)]
                     self.assertTrue(fuente.get("organismo"))

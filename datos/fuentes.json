@@ -10750,6 +10750,43 @@
    "filtro": {
     "technology_normalized": "wind"
    }
+  },
+  "masas-agua-sub": {
+   "capa": "masas-agua-sub",
+   "titulo": "Estado masas de agua subterránea (2027)",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "Ministerio para la Transición Ecológica y el Reto Demográfico",
+   "organismo": null,
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:estado_masas_aguasub_2027_global",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+   "origen": "api",
+   "fecha": "2026-12-03",
+   "descargado": "2026-12-03",
+   "actualizado": "2026-12-03",
+   "origen_txt": "API OGC",
+   "nota": "Colección agua:estado_masas_aguasub_2027_global del GeoServidor del MITECO. 804 objetos.",
+   "publica_via": "Ministerio para la Transición Ecológica y el Reto Demográfico",
+   "cadena": {
+    "productor": "no declarado por el editor",
+    "publica": "Ministerio para la Transición Ecológica y el Reto Demográfico",
+    "consume": "OpenInfraES (descarga directa del fichero)",
+    "nota": ""
+   },
+   "fecha_dato": null,
+   "fecha_publicacion": "2026-12-03",
+   "fecha_descarga": "2026-12-03"
+  },
+  "cantabria": {
+   "capa": "cantabria",
+   "titulo": "Cantabria (CCAA)",
+   "fuente": "Eurostat GISCO",
+   "editor": "Eurostat GISCO",
+   "url": "https://gisco-services.ec.europa.eu/distribution/v2/nuts/",
+   "licencia": "Eurostat GISCO NUTS · CC BY 4.0 · https://ec.europa.eu/eurostat/understanding/europe-statistical-areas",
+   "descargado": "2026-12-17",
+   "metodo": "Límite autonómico de Cantabria · NUTS"
   }
  },
  "simplificacion": {
@@ -10925,6 +10962,6 @@
    "kb": 6
   }
  },
- "total_capas": 396,
+ "total_capas": 398,
  "nota_cadena": "Cada capa declara productor (quien genera el dato), publica (quien lo sirve tal como lo consumimos) y consume (nosotros). Son tres fechas distintas: la del dato, la de publicación y la de descarga."
 }

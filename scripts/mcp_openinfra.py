@@ -6088,9 +6088,14 @@ def autochequeo() -> int:
             json.dumps({"jsonrpc": "2.0", "id": 11, "method": "tools/call",
                         "params": {"name": h["name"], "arguments": h.get("ejemplo", {})}}, ensure_ascii=False),
         ]) + "\n"
-        p2 = subprocess.run([sys.executable, __file__], input=entrada, capture_output=True,
-                            text=True, encoding="utf-8", timeout=300)
-        out = [ln for ln in p2.stdout.splitlines() if ln.strip()]
+        # Una segunda lectura ante un timeout transitorio del proveedor de viajes.
+        for intento in range(2):
+            p2 = subprocess.run([sys.executable, __file__], input=entrada, capture_output=True,
+                                text=True, encoding="utf-8", timeout=300)
+            out = [ln for ln in p2.stdout.splitlines() if ln.strip()]
+            if intento or h["name"] != "es.viaje.barato" or "TimeoutError" not in p2.stdout:
+                break
+            print("  Reintento de es.viaje.barato por timeout externo")
         if len(out) < 2:
             fallos.append(f"{h['name']}: sin respuesta")
             print(f"  FALLO {h['name']}: sin respuesta")
