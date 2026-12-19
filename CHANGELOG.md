@@ -1,5 +1,29 @@
 # Cambios
 
+## 19 de diciembre de 2026 · consulta por punto: un clic y qué hay alrededor
+
+- **Visor (`index.html`)**: botón nuevo **⌖ Punto** en la barra de acciones (en móvil, dentro de
+  «Más»). Se pulsa, se toca el mapa y el panel derecho abre el **dossier del emplazamiento**: los
+  objetos que rodean el punto agrupados por tema y capa, ordenados por distancia, con chips de
+  radio (250 m · 1 km · 5 km · 25 km), marcador en el mapa y recuento honesto («N objetos en M
+  capas de las K cargadas»). Cada fila abre la ficha de ese objeto. Distancias en línea recta
+  (haversine; líneas al segmento más cercano; polígonos 0 si el punto cae dentro y si no al vértice
+  más cercano). Se consulta sobre las capas ya cargadas en memoria —rechazo rápido por `__bbox`,
+  tope de 700 ms de barrido— y el dossier se repinta solo cuando termina de cargar una capa.
+- **Enlace con sitio**: `estadoUrl()` añade `&p=lat,lon,radio` con el dossier abierto y
+  `aplicarUrl()` lo vuelve a abrir al entrar: «mándame una ubicación» también funciona aquí.
+- **MCP (`es.punto.resumen`)**: el mismo criterio en el servidor sobre **55 capas de emplazamiento**
+  (riesgos y geología, agua, energía, transporte, protección, patrimonio, servicios): un punto y un
+  radio → recuento por capa, los más cercanos y su distancia; `capas` para consultar otras,
+  presupuesto de 12 s con marca `parcial`. Categoría nueva «punto» en el router del chat
+  (`scripts/chat_web.py`).
+- **Filtro de igualdad del visor en el MCP**: `_capas_visor()` lee `filtro: f => f.properties.X === v`
+  y lo aplica en `es.punto.resumen` y `es.capa.cerca`: `l400`/`l220`, que comparten
+  `lineas_hv.geojson`, ya no mezclan tensiones.
+- `validar.py` VERDE, 86 unittest OK, `mcp_openinfra.py --test` VERDE (50 herramientas). Visor
+  probado en chrome-headless-shell a 1280 y 390 px: botón, clic en mapa, chips, ficha desde el
+  dossier y enlace `&p=`; 0 errores de página y sin desborde horizontal.
+
 ## 19 de diciembre de 2026 · geología y suelos a 1:1.000.000 (IGME + IGN)
 
 - `scripts/geologia_suelos.py`: siete capas nuevas, todas descargadas por ArcGIS REST `/query`

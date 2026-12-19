@@ -1787,6 +1787,12 @@ def _capas_visor() -> list[dict]:
             m = re.search(campo + r':\s*"([^"]+)"', trozo[:900])
             if m:
                 c["etiqueta" if campo == "label" else campo] = m.group(1)
+        # filtro de igualdad simple del visor (`filtro:f => f.properties.X === valor`): dos capas
+        # que comparten geojson (l400/l220 sobre lineas_hv) tienen que traer solo sus objetos
+        mf = re.search(r'filtro:\s*f\s*=>\s*f\.properties\.(\w+)\s*===\s*("([^"]*)"|-?\d+(?:\.\d+)?)',
+                       trozo[:1400])
+        if mf:
+            c["igual"] = {mf.group(1): mf.group(3) if mf.group(3) is not None else json.loads(mf.group(2))}
         fichero = c.get("fichero") or ""
         if c.get("tipo") == "wms":
             # Capa de imagen: se pinta en el visor, pero no hay objetos que consultar. Si entra
@@ -2548,6 +2554,8 @@ def t_capa_cerca(args: dict) -> dict:
         props = f.get("properties") or {}
         if not _pasa(props, filtros):
             continue
+        if c.get("igual") and not _pasa(props, c["igual"]):
+            continue
         caja = _bbox_geom(f.get("geometry"))
         if caja and (caja[1] - lat) * 111 > radio * 1.5 and (caja[3] - lat) * 111 > radio * 1.5:
             continue
@@ -2585,6 +2593,149 @@ def t_capa_cerca(args: dict) -> dict:
                 if cerca else ". Ninguno")
              + (". Recuento parcial (cortado a 25 s)" if parcial else ""))
     return responder("es.capa.cerca", texto, datos, [c["id"]], [c["id"]], t0)
+
+
+# ---------------------------------------------------------------------------------------------
+# Consulta por punto: un punto -> todas las capas de emplazamiento de golpe.
+#
+# Es la «spatial query» de ESA Analytics traducida a este catálogo: manda una ubicación y recibes
+# el inventario de lo que hay alrededor. Las capas se eligen por lo que pesa para decidir un
+# emplazamiento (riesgos, agua, energía, transporte, protección, patrimonio, servicios) y se dice
+# cuántas se han mirado. Cualquier otra capa va capa a capa con es.capa.cerca.
+# ---------------------------------------------------------------------------------------------
+CAPAS_EMP = (
+    "fallas-qafi", "sismos", "aemet-zonas", "alertas-gdacs",
+    "arcillas-expansivas-1m", "karst-1m", "movimientos-terreno", "geologia-1m",
+    "permeabilidad-1m", "suelos-espana",
+    "miteco-agua-zi-arpsi", "miteco-agua-zi-laminas-q50", "miteco-agua-zi-dana-dph-propuesto",
+    "incendios-effis",
+    "espacios-protegidos", "red-natura", "humedales", "dpmt",
+    "aglomeraciones-ruido", "ruido-aeropuertos-lden", "miteco-ea-mer-ferrocarril-lden",
+    "demarcaciones", "embalses", "presas", "edar", "etap", "desaladoras",
+    "aforos", "rios", "rios-mtn", "masas-subterraneas",
+    "plantas", "subestaciones", "l400", "l220", "interelec",
+    "gasoductos", "conducciones-combustible", "regas", "gasalm", "refinerias", "h2red",
+    "eolicos", "solares",
+    "puentes-rce", "trafico-imd", "peajes", "nap-lineas-cercanias", "nap-lineas-metro",
+    "patrimonio-ign", "sanidad-ign", "ciudad-mineria", "ciudad-logistica",
+    "dgt-electrolineras", "carburantes",
+)
+
+
+def _nombre_objeto(props: dict) -> str | None:
+    for k in ("nombre", "name", "titulo", "rotulo", "estacion", "id"):
+        v = props.get(k)
+        if v not in (None, ""):
+            return str(v)
+    return None
+
+
+def t_punto_resumen(args: dict) -> dict:
+    """«¿Qué hay en este punto?»: todo lo que rodea a una ubicación, en una sola llamada."""
+    t0 = time.time()
+    try:
+        lat, lon = float(args["lat"]), float(args["lon"])
+    except (KeyError, TypeError, ValueError):
+        return error("es.punto.resumen", "faltan lat y lon",
+                     "pasa lat y lon en WGS84, por ejemplo lat 40.4168 y lon -3.7038")
+    radio = max(0.05, min(float(args.get("radio_km") or 1), 25.0))
+    limite = max(1, min(int(args.get("limite") or 12), 40))      # capas en la respuesta
+    por_capa = max(1, min(int(args.get("por_capa") or 2), 5))    # objetos por capa
+    solo = args.get("capas")
+    ids = ([str(x) for x in solo] if isinstance(solo, list) else [str(solo)]) if solo else list(CAPAS_EMP)
+    # un mismo geojson viste varias capas (l400/l220): se recorre UNA vez y se reparte
+    por_rel: dict[str, list[dict]] = {}
+    desconocidas: list[str] = []
+    for cid in ids:
+        try:
+            c = _capa_por_id(cid)
+            rel = _rel(c)
+        except Exception:        # noqa: BLE001 — un id que no existe no tumba la consulta
+            desconocidas.append(cid)
+            continue
+        por_rel.setdefault(rel, []).append(c)
+    caja_tiempo = t0 + float(args.get("presupuesto_s") or 12)
+    parcial = False
+    hallazgos: list[dict] = []
+    for rel, capas_rel in por_rel.items():
+        n_obj = [0] * len(capas_rel)
+        cerca: list[list[tuple[float, dict]]] = [[] for _ in capas_rel]
+        try:
+            for f in _objetos_de(rel):
+                if time.time() > caja_tiempo:
+                    parcial = True
+                    break
+                geom = f.get("geometry")
+                caja = _bbox_geom(geom)
+                if caja and (caja[1] - lat) * 111 > radio * 1.5 and (caja[3] - lat) * 111 > radio * 1.5:
+                    continue
+                if caja and (lat - caja[3]) * 111 > radio * 1.5 and (lat - caja[1]) * 111 > radio * 1.5:
+                    continue
+                d = _dist_geom_km(lat, lon, geom)
+                if d is None or d > radio:
+                    continue
+                props = f.get("properties") or {}
+                for i, c in enumerate(capas_rel):
+                    if c.get("igual") and not _pasa(props, c["igual"]):
+                        continue
+                    n_obj[i] += 1
+                    nombre = _nombre_objeto(props)
+                    cercanas = cerca[i]
+                    if len(cercanas) >= por_capa and d >= cercanas[-1][0]:
+                        continue
+                    if nombre and any(o["nombre"] == nombre for _, o in cercanas):
+                        continue        # la misma línea partida en tramos cuenta una vez como nombre
+                    cercanas.append((d, {"nombre": nombre, "distancia_km": round(d, 2)}))
+                    cercanas.sort(key=lambda x: x[0])
+                    del cercanas[por_capa:]
+        except Exception as e:      # noqa: BLE001 — un fichero roto no hunde la consulta entera
+            parcial = True
+            desconocidas.append(f"{rel}: {type(e).__name__}")
+        for i, c in enumerate(capas_rel):
+            if n_obj[i]:
+                hallazgos.append({"capa": c["id"], "etiqueta": c.get("etiqueta"),
+                                  "grupo": c.get("grupo"), "n": n_obj[i],
+                                  "objetos": [o for _, o in cerca[i]]})
+        if parcial and time.time() > caja_tiempo:
+            break
+    hallazgos.sort(key=lambda h: h["objetos"][0]["distancia_km"] if h["objetos"] else 9e9)
+    total = sum(h["n"] for h in hallazgos)
+
+    def dist(km: float) -> str:
+        return f"{int(round(km * 1000))} m" if km < 1 else f"{km:.1f} km".replace(".", ",")
+
+    lineas = []
+    for h in hallazgos[:limite]:
+        con_nombre = [o for o in h["objetos"][:por_capa] if o["nombre"]]
+        if con_nombre:
+            detalle = "; ".join(f"{o['nombre']} a {dist(o['distancia_km'])}" for o in con_nombre)
+        else:
+            detalle = f"más cercano a {dist(h['objetos'][0]['distancia_km'])}"
+        lineas.append(f"- {h['etiqueta']} ({h['grupo']}): {h['n']} · {detalle}")
+    texto = (f"Alrededor de ({lat}, {lon}), en {radio:g} km: {total} objetos en {len(hallazgos)} "
+             f"capas de las {len(ids)} de emplazamiento consultadas.")
+    if lineas:
+        texto += " " + " ".join(lineas)
+    else:
+        texto += (" Ninguna capa de emplazamiento tiene objetos en ese radio. Para una capa "
+                  "concreta: es.capa.cerca con su id.")
+    if len(hallazgos) > limite:
+        texto += f" Y {len(hallazgos) - limite} capas más con algo."
+    if parcial:
+        texto += " Recuento PARCIAL: se cortó por tiempo o un fichero falló."
+    datos = {
+        "punto": {"lat": lat, "lon": lon}, "radio_km": radio,
+        "objetos": total, "capas_con_algo": len(hallazgos),
+        "capas_consultadas": len(ids),
+        "parcial": parcial,
+        "capas": hallazgos[:limite],
+        "desconocidas": desconocidas or None,
+        "nota": ("distancias en línea recta; en polígonos 0 si el punto cae dentro y si no al "
+                 "vértice más cercano del contorno; solo capas de emplazamiento (pasa 'capas' "
+                 "para otras)"),
+    }
+    fuentes = [h["capa"] for h in hallazgos[:limite]] or ids[:1]
+    return responder("es.punto.resumen", texto, datos, fuentes, fuentes, t0)
 
 
 # Palabras que no identifican nada. Sin esta lista corta («en», «de»), un alias como
@@ -2767,6 +2918,13 @@ INTENCIONES = [
     (("paro registrado", "tasa de paro", "parados", "parado", "desempleo", "desemplead",
       "paro por mil", "paro juvenil"),
      "es.geo.municipio", "ficha del municipio con el paro registrado del SEPE (mensual)"),
+    (("qué hay en este punto", "que hay en este punto", "qué hay cerca", "que hay cerca",
+      "qué hay alrededor", "que hay alrededor", "emplazamiento", "inteligencia de ubicación",
+      "inteligencia de ubicacion", "informe de ubicación", "informe de ubicacion",
+      "dossier de un punto", "dossier de la zona", "entorno de un punto", "qué tengo cerca",
+      "que tengo cerca", "resumen de un punto", "resumen del punto"),
+     "es.punto.resumen", "todo lo que hay alrededor de un punto (lat + lon): las 55 capas de "
+                         "emplazamiento en una sola llamada"),
     (("precio", "luz", "omie", "pool", "€/mwh", "euros el mwh"),
      "es.energia.precio_cuarto_hora", "precio del mercado diario OMIE por cuartos de hora"),
     (("demanda", "generacion", "generación", "mix", "co2", "emisiones", "renovable", "ahora"),
@@ -5408,6 +5566,29 @@ HERRAMIENTAS = [
             "required": ["id", "lat", "lon"],
         },
         "ejemplo": {"id": "ciudad-cementerios", "lat": 42.3439, "lon": -3.6969, "radio_km": 15},
+    },
+    {
+        "name": "es.punto.resumen",
+        "fn": t_punto_resumen,
+        "description": "QUÉ HAY EN ESTE PUNTO: da lat y lon y en UNA llamada devuelve el inventario de lo "
+                       "que hay alrededor en las 55 capas de emplazamiento (riesgos naturales, geología, "
+                       "agua, energía, transporte, protección, patrimonio, servicios), agrupado por capa, "
+                       "con recuento y los objetos más cercanos con su distancia. Es «mándame una "
+                       "ubicación y te digo qué hay»; para una sola capa concreta usa es.capa.cerca.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "lat": {"type": "number", "description": "Latitud WGS84"},
+                "lon": {"type": "number", "description": "Longitud WGS84"},
+                "radio_km": {"type": "number", "description": "Radio en km (por defecto 1; máximo 25)"},
+                "capas": {"type": "array", "items": {"type": "string"},
+                          "description": "Ids de capa a consultar en vez de las de emplazamiento"},
+                "limite": {"type": "number", "description": "Cuántas capas devolver (por defecto 12)"},
+                "por_capa": {"type": "number", "description": "Objetos por capa (por defecto 2)"},
+            },
+            "required": ["lat", "lon"],
+        },
+        "ejemplo": {"lat": 40.4168, "lon": -3.7038, "radio_km": 1},
     },
     {
         "name": "es.ayuda.preguntas",
