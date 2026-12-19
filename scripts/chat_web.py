@@ -278,6 +278,10 @@ CATEGORIAS = (
      ("es.fuentes.buscar", "es.datos.catalogo", "es.datos.salud", "es.datos.fuente", "es.capa.lista",
       "es.ayuda.preguntas", "es.puedo_responder", "es.espana.catalogo",
       "es.estudio.cobertura")),
+    ("punto",
+     r"(punto|ubicaci[oó]n|emplazamiento|alrededor|entorno|dossier|pol[ií]gono|parcela|finca|"
+     r"qu[eé] hay|cerca de|radio|influencia)",
+     ("es.punto.resumen",)),
 )
 
 _RX_CATEGORIAS = tuple((rx, herrs) for _, rx, herrs in CATEGORIAS)

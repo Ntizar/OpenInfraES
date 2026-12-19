@@ -170,6 +170,7 @@ Cinco reglas, todas nacidas de un error real:
 | `es.capa.consulta` | «¿qué hay en este recuadro / de este tipo?» | GeoJSON de la capa | filtros por campo y bbox, recuento + muestra |
 | `es.capa.agregado` | «¿cuántos X hay en Y?» | GeoJSON de la capa | cuenta/suma/media/mín/máx por zona (provincia o CCAA), campo o bbox |
 | `es.capa.cerca` | «¿qué X tengo cerca?» | GeoJSON de la capa | distancia punto-geometría, ordenado |
+| `es.punto.resumen` | «¿qué hay en este punto?» | 55 capas de emplazamiento (riesgos, geología, agua, energía, transporte, protección, patrimonio, servicios) | inventario alrededor de un punto en una llamada: recuento por capa, los más cercanos y su distancia |
 
 **Por qué existen las cinco últimas.** Hasta ahora las 14 herramientas eran temáticas y cerradas: la
 pregunta «¿cuántos cementerios hay en la provincia de Burgos?» no tenía herramienta, y el modelo o

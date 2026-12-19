@@ -487,6 +487,13 @@
   #panel-dato .pd-cerca a em { font-style:normal; color:var(--suave); font-size:10px;
     text-transform:uppercase; letter-spacing:.06em; }
   #panel-dato .pd-cerca a b { color:var(--suave); font-weight:500; font-variant-numeric:tabular-nums; }
+  /* consulta por punto: chips de radio y cursor de mira mientras se espera el clic */
+  #panel-dato .pd-radio { display:flex; gap:6px; flex-wrap:wrap; margin:2px 0 9px; }
+  #panel-dato .pd-radio button { font:inherit; font-size:11px; padding:3px 10px; border-radius:12px;
+    border:1px solid var(--borde); background:transparent; color:var(--tinta); cursor:pointer; }
+  #panel-dato .pd-radio button.on { background:var(--cian); color:var(--fondo); border-color:var(--cian); }
+  body.modo-punto .leaflet-container { cursor:crosshair; }
+  #panel-dato .pd-cerca a em.pd-n { font-style:normal; color:var(--suave); font-size:10px; }
 
   /* filtro de capa (comunidad, provincia...): vive en el panel, debajo de la lista */
   #filtro-capa { padding:9px 16px 11px; border-top:1px solid var(--borde);
@@ -965,6 +972,7 @@
   </div>
   <div id="acciones">
     <button id="btn-estado" title="Estado del sistema eléctrico: en vivo, del día y previsión"><b>⚡</b>Energía</button>
+    <button id="btn-punto" title="Consulta por punto: toca el mapa y sale qué hay alrededor" aria-pressed="false"><b>⌖</b>Punto</button>
 
     <button id="btn-volver" title="Volver a la vista anterior del mapa"><b>⟲</b>Volver</button>
     <button id="btn-fuentes" title="Fuentes y fecha de los datos"><b>ⓘ</b>Fuentes</button>
@@ -4939,6 +4947,8 @@ function abrirPanelDato(p, c, latlng) {
   const panel = document.getElementById("panel-dato");
   const cuerpo = document.getElementById("panel-dato-cuerpo");
   if (!panel || !cuerpo) return;
+  delete panel.dataset.punto;   // una ficha normal sustituye al dossier de punto
+  quitaMarcaPunto();
 
   // en una incidencia no hay nombre: el título útil es la vía y su punto kilométrico
   const viaTit = p.carretera
@@ -5219,7 +5229,239 @@ function abrirPanelDato(p, c, latlng) {
 }
 
 
+/* ---------------- consulta por punto: «¿qué hay aquí?» ----------------
+   Un clic en el mapa y sale el dossier de lo que hay alrededor, agrupado por tema y ordenado
+   por distancia. Se consulta sobre las capas YA cargadas (lo que el visor tiene en memoria) y
+   el recibo dice cuántas son de cuántas. Distancias en línea recta: puntos por haversine,
+   líneas al segmento más cercano, polígonos 0 si el punto cae dentro y si no al vértice más
+   cercano del contorno. Mismo criterio que el MCP (es.punto.resumen): una sola cifra. */
+let PUNTO_ACTUAL = null;    // {lat, lon, radio}
+let MODO_PUNTO = false;
+let MARCA_PUNTO = null;
+const R_TIERRA_KM = 6371.0088;
+
+function puntoEnAnillo(lat, lon, anillo) {
+  let dentro = false;
+  for (let i = 0, j = anillo.length - 1; i < anillo.length; j = i++) {
+    const xi = anillo[i][0], yi = anillo[i][1], xj = anillo[j][0], yj = anillo[j][1];
+    if (((yi > lat) !== (yj > lat)) && (lon < (xj - xi) * (lat - yi) / (yj - yi) + xi)) dentro = !dentro;
+  }
+  return dentro;
+}
+function localKm(lat0, lon0, lat, lon) {
+  return [(lon - lon0) * _RAD * Math.cos((lat + lat0) / 2 * _RAD) * R_TIERRA_KM,
+          (lat - lat0) * _RAD * R_TIERRA_KM];
+}
+function distSegKm(lat, lon, a, b) {
+  const [ax, ay] = localKm(lat, lon, a[1], a[0]);
+  const [bx, by] = localKm(lat, lon, b[1], b[0]);
+  const dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy;
+  let t = l2 ? -(ax * dx + ay * dy) / l2 : 0;
+  t = Math.max(0, Math.min(1, t));
+  return Math.hypot(ax + t * dx, ay + t * dy);
+}
+function distLineaKm(lat, lon, coords) {
+  if (!coords || !coords.length) return null;
+  if (coords.length === 1) return distKm(lat, lon, coords[0][1], coords[0][0]);
+  let m = Infinity;
+  for (let i = 1; i < coords.length; i++) {
+    const d = distSegKm(lat, lon, coords[i - 1], coords[i]);
+    if (d < m) m = d;
+  }
+  return m;
+}
+function distPoligonoKm(lat, lon, anillos) {
+  for (const anillo of anillos) if (puntoEnAnillo(lat, lon, anillo)) return 0;
+  let m = Infinity;
+  for (const anillo of anillos) for (const p of anillo) {
+    const d = distKm(lat, lon, p[1], p[0]);
+    if (d < m) m = d;
+  }
+  return isFinite(m) ? m : null;
+}
+function distGeomKm(g, lat, lon) {
+  if (!g || !g.coordinates) return null;
+  const t = g.type, c = g.coordinates;
+  if (t === "Point") return distKm(lat, lon, c[1], c[0]);
+  if (t === "MultiPoint") {
+    let m = Infinity;
+    for (const p of c) { const d = distKm(lat, lon, p[1], p[0]); if (d < m) m = d; }
+    return isFinite(m) ? m : null;
+  }
+  if (t === "LineString") return distLineaKm(lat, lon, c);
+  if (t === "MultiLineString") {
+    let m = Infinity;
+    for (const l of c) { const d = distLineaKm(lat, lon, l); if (d !== null && d < m) m = d; }
+    return isFinite(m) ? m : null;
+  }
+  if (t === "Polygon") return distPoligonoKm(lat, lon, c);
+  if (t === "MultiPolygon") {
+    let m = Infinity;
+    for (const pg of c) { const d = distPoligonoKm(lat, lon, pg); if (d !== null && d < m) m = d; }
+    return isFinite(m) ? m : null;
+  }
+  return null;
+}
+function fmtDistKm(km) {
+  return km < 1 ? Math.round(km * 1000) + " m" : km.toFixed(1).replace(".", ",") + " km";
+}
+
+function activarModoPunto(si) {
+  MODO_PUNTO = si === undefined ? !MODO_PUNTO : !!si;
+  document.body.classList.toggle("modo-punto", MODO_PUNTO);
+  const b = document.getElementById("btn-punto");
+  if (b) {
+    b.classList.toggle("on", MODO_PUNTO);
+    b.setAttribute("aria-pressed", MODO_PUNTO ? "true" : "false");
+    b.title = MODO_PUNTO ? "Toca el mapa donde quieras consultar"
+                         : "Consulta por punto: toca el mapa y sale qué hay alrededor";
+  }
+  if (MODO_PUNTO && matchMedia("(max-width:820px)").matches) plegarHud(false);
+}
+function quitaMarcaPunto() {
+  if (MARCA_PUNTO) { try { mapa.removeLayer(MARCA_PUNTO); } catch (e) {} MARCA_PUNTO = null; }
+}
+function ponMarcaPunto(lat, lon) {
+  quitaMarcaPunto();
+  MARCA_PUNTO = L.circleMarker([lat, lon], { radius: 6, color: "#22d3ee", weight: 2,
+    fillColor: "#22d3ee", fillOpacity: 0.25 }).addTo(mapa);
+  if (MARCA_PUNTO.bringToFront) MARCA_PUNTO.bringToFront();
+}
+
+/* Barrido de las capas cargadas: hasta 3 objetos por capa dentro del radio. */
+function cercaniaPunto(lat, lon, radio) {
+  const hallazgos = [];
+  let nCapas = 0, parcial = false;
+  const t0 = performance.now();
+  const dLat = radio / 110.57 + 1e-4;
+  const dLon = radio / (111.32 * Math.max(0.2, Math.cos(lat * _RAD))) + 1e-4;
+  for (const o of CAPAS) {
+    const feats = datos[o.id];
+    if (!feats || !feats.length) continue;
+    nCapas++;
+    const b = o.__bbox;
+    if (b && (b[1] > lat + dLat || b[3] < lat - dLat || b[0] > lon + dLon || b[2] < lon - dLon)) continue;
+    if (performance.now() - t0 > 700) { parcial = true; break; }
+    const mejores = [];
+    let n = 0;
+    for (let i = 0; i < feats.length; i++) {
+      const d = distGeomKm(feats[i].geometry, lat, lon);
+      if (d === null || d > radio) continue;
+      n++;
+      if (mejores.length < 3) { mejores.push([d, i]); mejores.sort((x, y) => x[0] - y[0]); }
+      else if (d < mejores[2][0]) { mejores[2] = [d, i]; mejores.sort((x, y) => x[0] - y[0]); }
+    }
+    if (n) hallazgos.push({ o, n, mejores });
+  }
+  hallazgos.sort((x, y) => x.mejores[0][0] - y.mejores[0][0]);
+  return { hallazgos, nCapas, parcial };
+}
+
+/* Si el dossier está abierto y acaba de llegar una capa, se repinta solo (con rebote). */
+let DOSSIER_TURNO = null;
+function refrescarDossierPunto() {
+  const pd = document.getElementById("panel-dato");
+  if (!PUNTO_ACTUAL || !pd || pd.hidden || pd.dataset.punto !== "1") return;
+  clearTimeout(DOSSIER_TURNO);
+  DOSSIER_TURNO = setTimeout(() => {
+    const p = document.getElementById("panel-dato");
+    if (PUNTO_ACTUAL && p && !p.hidden && p.dataset.punto === "1") pintarDossierPunto();
+  }, 350);
+}
+
+function consultaPunto(lat, lon, radio) {
+  if (!isFinite(lat) || !isFinite(lon)) return;
+  PUNTO_ACTUAL = { lat: Number(lat), lon: Number(lon),
+                   radio: radio || (PUNTO_ACTUAL && PUNTO_ACTUAL.radio) || 1 };
+  pintarDossierPunto();
+}
+
+function pintarDossierPunto() {
+  if (!PUNTO_ACTUAL) return;
+  const panel = document.getElementById("panel-dato");
+  const cuerpo = document.getElementById("panel-dato-cuerpo");
+  if (!panel || !cuerpo) return;
+  const { lat, lon, radio } = PUNTO_ACTUAL;
+  const { hallazgos, nCapas, parcial } = cercaniaPunto(lat, lon, radio);
+  const nObj = hallazgos.reduce((a, h) => a + h.n, 0);
+  const radios = [[0.25, "250 m"], [1, "1 km"], [5, "5 km"], [25, "25 km"]];
+  const chips = radios.map(([r, t]) =>
+    `<button type="button" data-radio="${r}"${r === radio ? ' class="on"' : ""}>${t}</button>`).join("");
+  let html = `<h3>Qué hay en este punto</h3>` +
+    `<div class="pd-cap"><b>Consulta por punto</b> · ${lat.toFixed(5)}, ${lon.toFixed(5)}</div>` +
+    `<div class="pd-radio" role="group" aria-label="Radio">${chips}</div>` +
+    `<div class="pd-res">` + (nObj
+      ? `${nObj} ${nObj === 1 ? "objeto" : "objetos"} en ${hallazgos.length} ${hallazgos.length === 1 ? "capa" : "capas"} de las ${nCapas} cargadas`
+      : `Nada en las ${nCapas} ${nCapas === 1 ? "capa cargada" : "capas cargadas"}`) + `</div>`;
+  if (!hallazgos.length) {
+    html += `<div class="pd-nota">` + (nCapas
+      ? `Ninguna capa cargada tiene objetos a menos de ${fmtDistKm(radio)}. Prueba un radio mayor o enciende más grupos en Capas.`
+      : `Todavía no hay capas cargadas en el mapa. Enciende algún grupo en Capas y vuelve a consultar este punto.`) +
+      `</div>`;
+  } else {
+    for (const h of hallazgos.slice(0, 16)) {
+      let items = "";
+      for (const [d, i] of h.mejores) {
+        const f = datos[h.o.id] && datos[h.o.id][i];
+        const p = (f && f.properties) || {};
+        const nm = nombreDe(p, h.o) || ("Objeto " + (i + 1));
+        items += `<a href="#" data-dossier="${esc(h.o.id)}" data-i="${i}">` +
+          `<span>${esc(nm)}</span><b>${fmtDistKm(d)}</b></a>`;
+      }
+      html += `<div class="pd-sec">${esc(h.o.grupo || "Otras")} · ${esc(h.o.label)}` +
+        (h.n > 1 ? ` — ${h.n}` : "") + `</div><div class="pd-cerca">${items}</div>`;
+    }
+  }
+  html += `<div class="pd-nota">Distancias en línea recta, sobre las capas cargadas (${nCapas} de ${CAPAS.length})` +
+    (parcial ? "; el barrido se cortó por tiempo" : "") +
+    `. El mismo punto por API: <b>es.punto.resumen</b>.</div>` +
+    `<div class="pd-pie"><a href="#" id="pd-punto-enlace">Copiar enlace a este punto ⧉</a></div>`;
+  cuerpo.innerHTML = html;
+  panel.hidden = false;
+  panel.dataset.punto = "1";
+  ponMarcaPunto(lat, lon);
+  cuerpo.querySelectorAll("[data-radio]").forEach(b => b.onclick = () => {
+    PUNTO_ACTUAL.radio = parseFloat(b.dataset.radio);
+    pintarDossierPunto();
+  });
+  cuerpo.querySelectorAll("[data-dossier]").forEach(a => a.onclick = ev => {
+    ev.preventDefault();
+    const def = CAPAS.find(x => x.id === a.dataset.dossier);
+    const f = datos[a.dataset.dossier] && datos[a.dataset.dossier][Number(a.dataset.i)];
+    if (!def || !f) return;
+    abrirPanelDato(f.properties || {}, def, L.latLng(lat, lon));
+  });
+  const enl = document.getElementById("pd-punto-enlace");
+  if (enl) enl.onclick = async ev => {
+    ev.preventDefault();
+    const url = location.origin + location.pathname + estadoUrl();
+    try { await navigator.clipboard.writeText(url); enl.textContent = "✓ Enlace copiado"; }
+    catch (e) { prompt("Copia el enlace:", url); }
+    setTimeout(() => { enl.textContent = "Copiar enlace a este punto ⧉"; }, 1600);
+  };
+  const x = document.getElementById("panel-dato-x");
+  if (x) x.onclick = () => {
+    panel.hidden = true; PUNTO_ACTUAL = null; delete panel.dataset.punto;
+    quitaMarcaPunto(); actualizarLeyenda();
+  };
+}
+
+document.getElementById("btn-punto").addEventListener("click", () => activarModoPunto());
+mapa.on("click", e => {
+  if (!MODO_PUNTO) return;
+  activarModoPunto(false);
+  consultaPunto(+e.latlng.lat.toFixed(5), +e.latlng.lng.toFixed(5));
+});
+
 function abrirFicha(p, c, latlng) {
+  // en modo «consulta por punto» cualquier clic es «este punto», no la ficha de lo pinzado
+  if (MODO_PUNTO) {
+    activarModoPunto(false);
+    const la = latlng ? (latlng.lat !== undefined ? latlng.lat : latlng[0]) : null;
+    const lo = latlng ? (latlng.lng !== undefined ? latlng.lng : latlng[1]) : null;
+    if (la !== null && lo !== null) consultaPunto(+Number(la).toFixed(5), +Number(lo).toFixed(5));
+    return;
+  }
   abrirPanelDato(p, c, latlng);
   // sin popup: el panel de abajo ya muestra el dato y los dos a la vez eran redundantes
   if (c.apiCaudal) consultarCaudal(p);
@@ -6288,6 +6530,7 @@ function dibujarPartes(c) {
     : c.__feats;
   datos[c.id] = sub;
   conteo[c.id] = sub.length;
+  refrescarDossierPunto();
   /* Al final de la cola, no aquí: `pintarVector` de una capa grande monta miles de objetos y
      congela el hilo; la cola los reparte en trozos de 8 ms. */
   if (c.tipo === "punto") { c.__nivel = undefined; c.__vista = c.__zonaGrupos = null; }
@@ -6457,6 +6700,7 @@ function cargar(c) {
       indexar(c, feats);
 
       datos[c.id] = feats;      // siempre: el panel derecho analiza el GeoJSON al abrirse
+      refrescarDossierPunto();  // si hay una consulta por punto abierta, que cuente esta capa
       c.__feats = feats;        // la copia completa: el filtro repinta desde aqui, sin red
       c.__bbox = cajaDeFeatsDiferida(c, feats);
       if (c.colorCampo) actualizarLeyenda();
@@ -7309,9 +7553,13 @@ function abrirMadrid(){
 function estadoUrl() {
   const c = mapa.getCenter();
   const activas = CAPAS.filter(x => document.querySelector(`[data-capa="${x.id}"]`)?.checked).map(x => x.id);
+  // con el dossier de un punto abierto, el enlace lo lleva: «mándame una ubicación»
+  const pd = document.getElementById("panel-dato");
+  const punto = (PUNTO_ACTUAL && pd && !pd.hidden && pd.dataset.punto === "1")
+    ? "&p=" + PUNTO_ACTUAL.lat.toFixed(5) + "," + PUNTO_ACTUAL.lon.toFixed(5) + "," + PUNTO_ACTUAL.radio : "";
   return "#z=" + mapa.getZoom().toFixed(2) + "&lat=" + c.lat.toFixed(4) + "&lng=" + c.lng.toFixed(4) +
          "&c=" + activas.join(",") + "&b=" + (document.documentElement.dataset.base || "lineas") +
-         "&t=" + (document.documentElement.dataset.tema || "oscuro");
+         "&t=" + (document.documentElement.dataset.tema || "oscuro") + punto;
 }
 $("#btn-enlace").addEventListener("click", async () => {
   const url = location.origin + location.pathname + estadoUrl();
@@ -7341,6 +7589,18 @@ function aplicarUrl() {
   const b = p.get("b"), t = p.get("t");
   if (b) { sel.value = b; ponerBase(b); }
   if (t) document.documentElement.dataset.tema = t;
+  const pu = p.get("p");
+  if (pu) {
+    const [pla, plo, pr] = pu.split(",").map(Number);
+    if (isFinite(pla) && isFinite(plo)) {
+      consultaPunto(pla, plo, isFinite(pr) ? pr : 1);
+      // las capas del enlace se cargan después: segundo pase cuando lleguen
+      setTimeout(() => {
+        const pd = document.getElementById("panel-dato");
+        if (PUNTO_ACTUAL && pd && pd.dataset.punto === "1") pintarDossierPunto();
+      }, 2500);
+    }
+  }
   return true;
 }
 
@@ -7402,6 +7662,15 @@ window.OpenInfraES = {
       .slice(0, 6).map(c => c.id + " " + Math.round(c.__ms) + "ms")
   }),
   volver: () => volverVista(),
+  /* Consulta por punto, la misma que el botón ⌖ Punto: dossier de lo que hay alrededor. */
+  consultaPunto(lat, lon, radio) {
+    if (typeof lat !== "number" || typeof lon !== "number") return "faltan lat y lon";
+    activarModoPunto(false);
+    consultaPunto(lat, lon, radio || 1);
+    const cuerpo = document.getElementById("panel-dato-cuerpo");
+    return { objetos: cuerpo ? cuerpo.querySelectorAll("[data-dossier]").length : 0,
+             texto: cuerpo ? cuerpo.querySelector(".pd-res")?.textContent : null };
+  },
   historial: () => HIST_VISTAS.slice(),
   abrir(capaId, i = 0, zoom = 11) {
     if (!capas[capaId]) return "sin capa";
