@@ -12,6 +12,8 @@
 
 Busca conjuntos de la Comunidad y el Ayuntamiento de Madrid por palabras y formato. En el MCP utiliza `es.fuentes.buscar` para localizar una ficha y sus descargas, y `es.madrid.certificados` para consultar la distribución de calificaciones energéticas por municipio. Las referencias externas se contabilizan aparte de las capas del visor.
 
+**Fichas territoriales de Madrid.** Busca un municipio y despliega su ficha. En Madrid capital puedes navegar por distritos y barrios dentro del panel. Cada indicador enlaza a su fuente. El selector cambia el territorio de consulta y conserva la vista del mapa. En el MCP usa `es.madrid.ficha` con `{"escala":"barrio","codigo":"011"}` para consultar Palacio y su relación con Centro.
+
 **Visor:** <https://openinfraes-ntizar-ntizar.apps.nan.builders> · **Copia estática:** <https://ntizar.github.io/OpenInfraES/>
 
 **369 capas en 28 grupos temáticos** · 1.033.142 objetos · 1.856 campos distintos · 41 organismos · sin clave de API

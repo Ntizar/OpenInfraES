@@ -4429,10 +4429,25 @@ def t_madrid_ficha(args):
         urls[url] = {"titulo": info["nombre"], "url": url}
         valores[key] = dict(valor=row.get(key), nombre=info["nombre"], unidad=info["unidad"],
                             url=url, capa=info["capa"], mapa=info["mapa"])
-    ficha = dict(codigo=codigo, escala=escala, nombre=row["nombre"], corte=atlas["fecha"],
+    from scripts.objetos_madrid import vinculos, GRUPOS
+    objeto = vinculos(escala, codigo, atlas["datos"])
+    objeto["grupos"] = {g: [k for k in ks if k in valores] for g,ks in GRUPOS.items()}
+    if escala == "municipio":
+        from scripts.indice_fuentes import indice
+        cee = indice("cee")
+        objeto["certificados"] = dict(fichero=2026, datos=cee["grupos"].get(codigo),
+                                       aviso=cee["aviso"], fuente=cee["fuente"])
+        urls[cee["fuente"]] = dict(producto="Registro CEEE 2026", url=cee["fuente"])
+    ficha = dict(objeto=objeto, codigo=codigo, escala=escala, nombre=row["nombre"], corte=atlas["fecha"],
                  referencias={k:v for k,v in row.items() if k.startswith("ref")},
                  indicadores=valores)
     texto = [f"{row['nombre']} · {escala} {codigo} · {len(valores)} indicadores"]
+    texto.append(objeto["id"] + " · " + str(len(objeto["contiene"])) + " subdivisiones enlazadas")
+    if objeto["pertenece_a"]:
+        texto.append("Pertenece a " + objeto["pertenece_a"]["nombre"])
+    if escala == "municipio":
+        g = objeto["certificados"]["datos"]
+        texto.append(("CEEE 2026 · " + str(g["registros"]) + " filas" if g else "CEEE 2026 · sin dato municipal") + ". " + cee["aviso"])
     texto.extend(f"{v['nombre']} · {v['valor']} {v['unidad']}" for v in valores.values()
                  if v["valor"] is not None)
     return responder(tool, "\n".join(texto), ficha, [], vivos=list(urls.values()))
@@ -4714,7 +4729,7 @@ HERRAMIENTAS = [
         "name": "es.madrid.ficha",
         "fn": t_madrid_ficha,
         "ejemplo": {"codigo":"28079"},
-        "description": "Ficha completa del atlas con fuentes, unidades y capas. Por defecto Madrid capital. Códigos de municipio, distrito o barrio conservando ceros iniciales.",
+        "description": "Ficha territorial con identificador, relaciones municipio/distrito/barrio, grupos de indicadores, fuentes y certificados municipales del fichero 2026. Por defecto Madrid capital. Códigos de municipio, distrito o barrio conservando ceros iniciales.",
         "inputSchema": {"type":"object","properties":{"escala":_ESCALA_MADRID,"codigo":{"type":"string"}}},
     },
     {

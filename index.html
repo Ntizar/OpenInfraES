@@ -472,6 +472,11 @@
     background:rgba(56,189,248,.07); border-radius:0 4px 4px 0; font-size:12.8px; line-height:1.45;
     color:var(--tinta); }
   #panel-dato .pd-nota { font-size:10.6px; color:var(--tenue); line-height:1.45; margin:6px 0 8px; }
+  #panel-dato [data-territorio] {margin:9px 0;padding:8px 10px;border:1px solid var(--borde);border-radius:8px;overflow-wrap:anywhere}
+  #panel-dato [data-ampliar] summary, #panel-dato [data-territorio] summary {cursor:pointer;padding:7px 0;font-weight:600}
+  #panel-dato [data-territorio] select {display:block;width:100%;margin-top:7px;padding:8px;background:var(--panel-solido);color:inherit;border:1px solid var(--borde);border-radius:6px}
+  #panel-dato [data-territorio] a {color:inherit;text-decoration:underline;text-underline-offset:3px;min-width:0}
+  #panel-dato [data-territorio] .pd-k {display:grid;grid-template-columns:1fr auto;gap:8px}
   #panel-dato .pd-sec { margin:11px 0 3px; font-size:9.8px; text-transform:uppercase; letter-spacing:.09em;
     color:var(--suave); }
   #panel-dato .pd-cerca { display:flex; flex-direction:column; }
@@ -4828,7 +4833,7 @@ function pedirIneMunicipio(alLlegar) {
       INE_MUN.datos = d;
       INE_MUN.esperando.splice(0).forEach(f => f());
     })
-    .catch(() => {})
+    .catch(() => { INE_MUN.esperando.splice(0).forEach(f => f()); })
     .finally(() => { INE_MUN.pidiendo = false; });
 }
 function codMunicipio(p) {
@@ -5069,13 +5074,12 @@ function abrirPanelDato(p, c, latlng) {
         `<div class="pd-nota">Cada valor conserva su fuente y su fecha; no se funden en un dato único.</div>`;
     }
   }
-  /* INE: si el dato trae municipio, la ficha enseña la renta de su municipio. La primera vez los
-     datos aún no están; cuando llegan se repinta la ficha (una sola vez: `dataset.ine`). */
-  const codMun = codMunicipio(p) || (c.id.startsWith("madrid-") && /^28[0-9]{3}$/.test(p.codigo) ? p.codigo : null);
-  const blkIne = bloqueIne(p);
-  if (codMun && !blkIne) pedirIneMunicipio(() => {
-    if (!panel.hidden && panel.dataset.ine !== codMun) abrirPanelDato(p, c, latlng);
-  });
+  const escalaLocal = c.id==="madrid-barrios" || c.id.startsWith("atlas-barrio-") ? "barrio"
+    : c.id==="madrid-distritos" || c.id.startsWith("atlas-distrito-") ? "distrito" : "municipio";
+  const codMun = codMunicipio(p) || (c.id.startsWith("madrid-") && /^28[0-9]{3}$/.test(p.codigo) ? String(p.codigo) : null);
+  const localId = escalaLocal==="municipio" ? codMun : String(p.codigo);
+  const disponible = ({municipio:/^28[0-9]{3}$/,distrito:/^[0-9]{2}$/,barrio:/^[0-9]{3}$/})[escalaLocal].test(localId);
+  const ampliar = (clave,titulo) => codMun ? '<details data-ampliar="'+clave+'"><summary>'+titulo+'</summary><div></div></details>' : "";
   // una coordenada municipal no es la de la instalación: se dice en la ficha, no se supone
   const precision = (p.geo_precision === "municipio")
     ? "Coordenada del núcleo municipal, no de la instalación: la distancia real puede ser mayor."
@@ -5084,14 +5088,16 @@ function abrirPanelDato(p, c, latlng) {
     `<h3>${esc(titulo)}</h3>` +
     `<div class="pd-cap"><b>${esc(c.grupo)}</b> · ${esc(c.label)}</div>` +
     (resumen ? `<div class="pd-res">${esc(resumen)}</div>` : "") +
-    (codMun ? '<div data-local></div>' : "") +
+    (disponible ? '<details data-territorio><summary>Ficha del '+escalaLocal+' · '+esc(localId)+'</summary><div></div></details>' : "") +
+
     foto +
     (hl ? `<div class="pd-hl">${hl}</div>` : "") +
     (familiaLago ? '<details data-serie><summary>Serie histórica · MITECO</summary><div style="white-space:pre-line"></div></details>' : "") +
     '<details data-original><summary>Todos los atributos disponibles</summary></details>' +
     (filas ? `<div class="pd-grid">${filas}</div>` : "") +
-    (codMun ? '<div data-gis></div>' : "") +
-    blkIne +
+    ampliar("local","Población y consumos municipales") +
+    ampliar("gis",codMun?.startsWith("28")?"Territorio y tasación de vivienda":"Provincia y comunidad autónoma") +
+    ampliar("ine","Renta municipal · INE") +
     (cerca.length
       ? `<div class="pd-sec">A menos de 30 km · capas ya cargadas</div><div class="pd-cerca">` +
         cerca.map(x =>
@@ -5167,9 +5173,47 @@ function abrirPanelDato(p, c, latlng) {
   };
 
   panel.hidden = false;
-  if(codMun) fichaTerritorial(codMun,cuerpo.querySelector("[data-gis]"));
-  if(codMun) indicadoresLocales(codMun,cuerpo.querySelector("[data-local]"));
-  panel.dataset.ine = blkIne ? codMun : "";
+  for (const detalle of cuerpo.querySelectorAll("[data-ampliar]")) {
+    detalle.ontoggle=async()=>{
+      if (!detalle.open || detalle.dataset.ocupado) return;
+      detalle.dataset.ocupado="1";
+      const destino=detalle.querySelector("div");
+      destino.textContent="Cargando…";
+      try {
+        if (detalle.dataset.ampliar==="ine") {
+          await new Promise(resolve=>pedirIneMunicipio(resolve));
+          if (!INE_MUN.datos) throw Error("INE");
+          destino.innerHTML=bloqueIne({cod_ine:codMun}) || "Sin dato de renta para este municipio.";
+        } else if (detalle.dataset.ampliar==="gis") {
+          await fichaTerritorial(codMun,destino);
+          if (!referenciasGIS) throw Error("GIS");
+        } else {
+          await indicadoresLocales(codMun,destino);
+          if (!cargaLocal) throw Error("Consumos");
+        }
+        if (destino.textContent==="Cargando…") destino.textContent="Sin datos municipales disponibles.";
+        detalle.ontoggle=null;
+      } catch {
+        destino.textContent="No disponible. Cierra y abre para reintentar.";
+        delete detalle.dataset.ocupado;
+      }
+    };
+  }
+  const local = cuerpo.querySelector("[data-territorio]");
+  if (local) local.ontoggle=async()=>{
+    if (!local.open || local.dataset.ocupado) return;
+    local.dataset.ocupado="1";
+    const salida=local.querySelector("div");
+    salida.textContent="Cargando ficha…";
+    try {
+      const modulo=await import("./indice/territorios.js?v="+VER_DATOS);
+      await modulo.mostrar(salida,escalaLocal,localId,VER_DATOS);
+      local.ontoggle=null;
+    } catch {
+      delete local.dataset.ocupado;
+      salida.textContent="Ficha no disponible. Cierra y abre para reintentar.";
+    }
+  };
   const x = document.getElementById("panel-dato-x");
   if (x) x.onclick = () => { panel.hidden = true; actualizarLeyenda(); };
 }
