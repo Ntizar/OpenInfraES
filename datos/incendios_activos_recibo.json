@@ -51,7 +51,7 @@
  ],
  "frp_total_mw": 85.6,
  "sondas_fallidas": [],
- "descargado": "2026-12-19T07:42:39Z",
+ "descargado": "2026-12-19T08:42:37Z",
  "ttl_horas": 3,
  "metodo": "CSV público por región (sin clave) → recorte por caja → filtro de confianza → agrupación greedy a 3 km → punto por foco con FRP máximo y total",
  "aviso": "Teledetección, no parte oficial: una quema agrícola o una industria también sale como píxel caliente. La caja peninsular puede incluir focos de Portugal o del sur de Francia en la raya.",
@@ -59,5 +59,5 @@
  "sha256": "9a94a00d94ccd512c4f54bd55792ba02afef057d272ebde2cef29050cf56e127",
  "bytes": 5115,
  "huella_de": "incendios_activos.geojson",
- "sellado": "2026-12-19T07:42:42+00:00"
+ "sellado": "2026-12-19T08:42:40+00:00"
 }
