@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-19T00:36:43Z",
+"generado": "2026-12-19T06:22:30Z",
 "regla": "nacional si >= 20 provincias o bbox > 45% de España; ccaa si una sola comunidad; provincia si una sola; el resto, parcial",
 "capas": {
 "l400": {
@@ -6824,21 +6824,47 @@
 "etiqueta": "España",
 "motivo": "capa dinámica: su cobertura de hoy no es su ámbito",
 "provincias": [
+"01",
+"03",
+"08",
+"11",
+"12",
+"17",
 "19",
+"20",
+"24",
+"25",
 "28",
-"33"
+"29",
+"30",
+"33",
+"39",
+"41",
+"43",
+"45",
+"46",
+"48",
+"50"
 ],
 "ccaa": [
+"Andalucía",
+"Aragón",
+"Cantabria",
+"Castilla y León",
 "Castilla-La Mancha",
+"Cataluña",
+"Comunidad Valenciana",
 "Comunidad de Madrid",
-"Principado de Asturias"
+"País Vasco",
+"Principado de Asturias",
+"Región de Murcia"
 ],
-"features": 7,
+"features": 295,
 "bbox": [
--5.9227,
-40.4713,
--3.1823,
-43.5614
+-6.2881,
+36.4087,
+3.1579,
+43.5846
 ]
 },
 "calidad-aire-vivo": {
@@ -6905,7 +6931,7 @@
 "Principado de Asturias",
 "Región de Murcia"
 ],
-"features": 543,
+"features": 539,
 "bbox": [
 -17.7755,
 27.7726,
@@ -6918,12 +6944,10 @@
 "etiqueta": "España",
 "motivo": "capa dinámica: su cobertura de hoy no es su ámbito",
 "provincias": [
-"04",
 "07",
 "08",
 "13",
 "14",
-"15",
 "30",
 "33",
 "43"
@@ -6932,17 +6956,16 @@
 "Andalucía",
 "Castilla-La Mancha",
 "Cataluña",
-"Galicia",
 "Illes Balears",
 "Principado de Asturias",
 "Región de Murcia"
 ],
 "features": 18,
 "bbox": [
--8.438,
-35.8063,
+-5.8519,
+35.8096,
 3.2707,
-43.5404
+43.5602
 ]
 },
 "aemet-zonas": {
@@ -6990,21 +7013,18 @@
 "06",
 "07",
 "10",
-"16",
 "17",
 "18",
 "21",
 "22",
 "24",
 "25",
-"27",
 "29",
 "30",
 "31",
 "32",
 "33",
 "35",
-"36",
 "38",
 "44",
 "51",
@@ -7015,7 +7035,6 @@
 "Aragón",
 "Canarias",
 "Castilla y León",
-"Castilla-La Mancha",
 "Cataluña",
 "Ceuta",
 "Comunidad Valenciana",
@@ -7027,7 +7046,7 @@
 "Principado de Asturias",
 "Región de Murcia"
 ],
-"features": 79,
+"features": 66,
 "bbox": [
 -18.1,
 27.9184,
@@ -10327,10 +10346,10 @@
 ],
 "features": 242,
 "bbox": [
--18.34,
-27.38,
-3.91,
-43.78
+-18.35,
+27.39,
+3.92,
+43.79
 ]
 },
 "miteco-aemet-estaciones-auto": {
