@@ -1113,7 +1113,7 @@
 <script src="seguridad.js?v=2026-11-29a"></script>
 <script src="territorio/espana.js?v=unico1"></script>
 <script src="territorio/municipios.js?v=unico1"></script>
-<script src="territorio/visor.js?v=unico1"></script>
+<script src="territorio/visor.js?v=limites2"></script>
 <script>
 /* ---------------------------------------------------------------------------------------------
    VISOR DE OPENINFRAES · un solo fichero, sin build, sin framework.
@@ -3311,6 +3311,16 @@ const btAmb = $("#qc-amb");
 const sinTildes = s => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 const mesa = $("#mesa"), barraAB = $("#comparador");
 const controles = new Map([...panel.querySelectorAll("[data-capa]")].map(el => [el.dataset.capa, el]));
+// Las delimitaciones se gestionan desde Indicadores territoriales, fuera del filtro temático.
+// El control municipal antiguo conserva las URLs guardadas y la gestión desde Activas.
+const limitesTerritoriales = document.createElement("div");
+limitesTerritoriales.hidden = true;
+document.body.append(limitesTerritoriales);
+const limiteCantabria = controles.get("cantabria").closest(".fila");
+const grupoCantabria = limiteCantabria.closest(".grupo");
+limitesTerritoriales.append(limiteCantabria, controles.get("cantabria-municipios").closest(".fila"));
+grupoCantabria.remove();
+delete grupos.Cantabria;
 const seleccionadas = () => CAPAS.filter(c => controles.get(c.id)?.checked);
 let pareja = [], respaldo = null, firmaMesa = null;
 function abrirMesa(ver) {
@@ -7694,7 +7704,11 @@ fetch("datos/ine_recibo.json?v=" + VER_DATOS).then(r => r.json())
 fetch("datos/municipios_recibo.json?v=" + VER_DATOS).then(r => r.json())
   .then(d => { window.__cortes = Object.assign(window.__cortes || {}, d.cortes || {}); }).catch(() => {});
 
-const territorio=iniciarTerritorio();
+const territorio=iniciarTerritorio(codigo => {
+  if (codigo === "39") $("#selector-atlas").after(limiteCantabria);
+  else limitesTerritoriales.append(limiteCantabria);
+});
+limiteCantabria.querySelector(".txt").textContent = "Límite autonómico";
 const vistasTerritorio=(new URLSearchParams(location.hash.slice(1)).get("c")||"").split(",").filter(v=>/^terr-\d\d-(municipio|distrito|barrio)-[a-z0-9]+$/.test(v));
 const vistasAtlas=(new URLSearchParams(location.hash.slice(1)).get("c")||"").split(",").filter(v=>v.startsWith("atlas-"));
 if(vistasAtlas.length||vistasTerritorio.length) Promise.allSettled([...vistasTerritorio.map(territorio.restaurar),...(vistasAtlas.length?[atlasMadrid().then(a=>{

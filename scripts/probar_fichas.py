@@ -87,6 +87,21 @@ with sync_playwright() as pw:
         for key in ('local','ine','gis'):
             pagina.locator('[data-ampliar="'+key+'"] summary').click()
             pagina.locator('[data-ampliar="'+key+'"] .pd-sec').first.wait_for()
+        pagina.reload(wait_until="domcontentloaded")
+        pagina.wait_for_function("typeof abrirMadrid==='function' && document.querySelector('#territorial')")
+        pagina.evaluate("""async () => {
+          if(document.querySelector('#capas [data-grupo="Cantabria"], #capas [data-fila="cantabria-municipios"]'))
+            throw Error('Cantabria duplicada en temas');
+          if(!controles.has('cantabria-municipios')) throw Error('Falta compatibilidad municipal');
+          abrirMadrid();
+        }""")
+        pagina.wait_for_function("Array.from(document.querySelector('#prov-atlas').options).some(o=>o.value==='39')")
+        pagina.locator('#prov-atlas').select_option('39')
+        limite = pagina.locator('#territorial [data-fila="cantabria"]')
+        limite.wait_for(state='visible')
+        assert '102' in pagina.locator('#prov-atlas option:checked').text_content()
+        pagina.locator('#prov-atlas').select_option('28')
+        limite.wait_for(state='detached')
         pagina.goto(base+"catalogo.html#fuentes")
         pagina.locator('#portal').select_option('es')
         pagina.locator('#q').fill('catastro edificios')
