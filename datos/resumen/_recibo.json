@@ -1,16 +1,46 @@
 {
  "paso": 0.05,
- "generado": "2026-12-19T14:42:41Z",
+ "generado": "2026-12-19T15:42:41Z",
  "capas": {
+  "gen-bombeo": {
+   "total": 5797,
+   "celdas": 3718,
+   "bytes": 55436
+  },
+  "gen-termosolar": {
+   "total": 5797,
+   "celdas": 3718,
+   "bytes": 55440
+  },
+  "gen-cogeneracion": {
+   "total": 5797,
+   "celdas": 3718,
+   "bytes": 55442
+  },
+  "gen-ciclos": {
+   "total": 5797,
+   "celdas": 3718,
+   "bytes": 55436
+  },
+  "gen-fv": {
+   "total": 5797,
+   "celdas": 3718,
+   "bytes": 55432
+  },
+  "gen-eolica": {
+   "total": 5797,
+   "celdas": 3718,
+   "bytes": 55436
+  },
   "gtfsrt": {
-   "total": 366,
-   "celdas": 179,
-   "bytes": 2690
+   "total": 376,
+   "celdas": 192,
+   "bytes": 2883
   },
   "calidad-aire-vivo": {
-   "total": 525,
-   "celdas": 408,
-   "bytes": 6145
+   "total": 478,
+   "celdas": 378,
+   "bytes": 5666
   },
   "incendios-activos": {
    "total": 19,
