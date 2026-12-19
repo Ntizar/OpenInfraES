@@ -164,7 +164,14 @@ def main():
 
     capas, sin_fichero = capas_del_visor(), []
     salida, resumen, rotos = {}, {}, []
+    from vistas_plantas import vistas, cobertura
+    for cid, _, _, filas in vistas():
+        salida[cid] = cobertura(filas, CCAA, UMBRAL_NACIONAL, UMBRAL_BBOX)
+        nivel = salida[cid]["ambito"]
+        resumen[nivel] = resumen.get(nivel, 0) + 1
     for c in capas:
+        if c["id"] in salida:
+            continue
         if c["carpeta"]:
             salida[c["id"]] = {"ambito": "nacional", "etiqueta": "España",
                                "motivo": "capa troceada por provincia: cubre el país",

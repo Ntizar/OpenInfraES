@@ -231,6 +231,8 @@ PATRONES = [
      lambda m, v: f"{m.group(1)}{v['capas']} capas en {v['grupos']} grupos temáticos**"),
     (r"(Con )(\d+)( capas en \d+\n)", lambda m, v: f"{m.group(1)}{v['capas']} capas en {v['grupos']}\n"),
     # tablas de estado
+    (r"\| Capas en el visor \| \*\*\d+\*\* \(\d+ indexadas y \d+ WMS\) \|",
+     lambda m, v: f"| Capas en el visor | **{v['capas']+v['wms']}** ({v['capas']} indexadas y {v['wms']} WMS) |"),
     (r"(\| Capas en el visor \| \*\*)(\d+)(\*\* \|)",
      lambda m, v: f"{m.group(1)}{v['capas']}{m.group(3)}"),
     (r"(\| Objetos \| \*\*)([\d.]+)(\*\* \|)",

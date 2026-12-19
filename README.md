@@ -16,7 +16,7 @@ Busca por palabras y formato en las fuentes de España y los catálogos de la Co
 
 **Visor:** <https://openinfraes-ntizar-ntizar.apps.nan.builders> · **Copia estática:** <https://ntizar.github.io/OpenInfraES/>
 
-**375 capas indexadas en 27 grupos temáticos y 12 servicios WMS** · 1.033.142 objetos · 1.856 campos distintos · 41 organismos · sin clave de API
+**375 capas en 27 grupos temáticos** · 1.033.142 objetos · 1.856 campos distintos · 41 organismos · sin clave de API
 
 OpenInfraES permite explorar infraestructuras de España, cruzar capas y consultar los datos desde un asistente. El visor muestra los objetos sobre el mapa. El servidor MCP permite contarlos, filtrarlos y recuperar su procedencia.
 
@@ -443,7 +443,7 @@ El monitor está programado dos veces por hora. Una versión inesperada, una cif
 | | |
 |---|---|
 | Capas en el visor | **387** (375 indexadas y 12 WMS) |
-| Grupos temáticos | **28** |
+| Grupos temáticos | **27** |
 | Objetos | **1.033.142** |
 | Campos distintos documentados | **1.856** |
 | Entradas en el catálogo | **390** |

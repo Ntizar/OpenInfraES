@@ -99,6 +99,7 @@ def parsea_visor() -> dict[str, dict]:
             continue
         out[cid] = {
             "grupo": _campo(b, "grupo"),
+            "tecnologia": _campo(b, "tecnologia"),
             "etiqueta": _campo(b, "label"),
             "tipo": _campo(b, "tipo"),
             "fichero": _campo(b, "fichero"),
@@ -957,7 +958,12 @@ def mide(capa: dict, etiquetas_global: dict[str, str], tope: int) -> dict:
     t0 = time.time()
     for ruta in ficheros:
         cuota = max(1, tope // max(1, len(ficheros)))
-        for obj in _objetos_stream(ruta, cuota):
+        tec = capa.get("tecnologia")
+        for obj in _objetos_stream(ruta, 10**9 if tec else cuota):
+            if tec and (obj.get("properties") or {}).get("technology_normalized") != tec:
+                continue
+            if tec and n_obj >= tope:
+                break
             n_obj += 1
             if obj.get("geometry"):
                 with_geom += 1
@@ -1125,7 +1131,7 @@ def construye(tope: int) -> dict:
     for cid, v in visor.items():
         if v.get("tipo") == "wms":
             continue                      # imagen servida por otro: no hay campos que medir
-        base = cat.get(cid) or {}
+        base = cat.get("plantas" if v.get("tecnologia") else cid) or {}
         fte = fuentes.get(cid) or {}
         capa = dict(v)
         capa["id"] = cid
@@ -1148,7 +1154,7 @@ def construye(tope: int) -> dict:
             "actualizado": fte.get("actualizado"),
             "descargado": fte.get("descargado"),
             "frecuencia": base.get("frecuencia_fuente"),
-            "features": base.get("features"),
+            "features": fte.get("features") if v.get("tecnologia") else base.get("features"),
             "muestra": m["muestra"],
             "clave_territorial": m["clave_territorial"],
             "cruce": m["cruce"],

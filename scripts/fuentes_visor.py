@@ -362,6 +362,9 @@ def main():
             "url": url, "metodo": metodo,
         }
 
+        from vistas_plantas import completar_fuentes
+        completar_fuentes(fuentes)
+
     # paradas de Cercanias del NAP
     ruta_ec = os.path.join(DATOS, "estaciones-cercanias.geojson")
     if os.path.exists(ruta_ec):
