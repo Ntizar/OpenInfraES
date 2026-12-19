@@ -8,6 +8,12 @@
 [Fichas GIS por municipio, provincia y comunidad](docs/GIS.md) · [Tasación de vivienda libre en Madrid](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=9&lat=40.53&lng=-3.81&c=madrid-tasacion) · MCP `es.gis.ficha`
 
 
+[Índice de fuentes externas](https://openinfraes-ntizar-ntizar.apps.nan.builders/catalogo.html#fuentes) · [Guía de consulta y actualización](docs/INDICE.md)
+
+Busca por palabras y formato en las fuentes de España y los catálogos de la Comunidad y el Ayuntamiento de Madrid. Usa el filtro España para localizar Catastro, INE, IGN, transporte, energía y fuentes internacionales con cobertura española. En el MCP utiliza `es.fuentes.buscar` para localizar una ficha y sus descargas, y `es.madrid.certificados` para consultar la distribución de calificaciones energéticas por municipio. Las referencias externas se contabilizan aparte de las capas del visor.
+
+**Fichas territoriales de Madrid.** Busca un municipio y despliega su ficha. En Madrid capital puedes navegar por distritos y barrios dentro del panel. Los 179 municipios enlazan las descargas INSPIRE de edificios, parcelas y direcciones. Cada indicador enlaza a su fuente. El selector cambia el territorio de consulta y conserva la vista del mapa. En el MCP usa `es.madrid.ficha` con `{"escala":"barrio","codigo":"011"}` para consultar Palacio y su relación con Centro.
+
 **Visor:** <https://openinfraes-ntizar-ntizar.apps.nan.builders> · **Copia estática:** <https://ntizar.github.io/OpenInfraES/>
 
 **369 capas en 28 grupos temáticos** · 1.033.142 objetos · 1.856 campos distintos · 41 organismos · sin clave de API
@@ -375,7 +381,7 @@ curl -sS https://openinfraes-ntizar-ntizar.apps.nan.builders/api/chat \
 
 Para recorrer las capas, usa `es.capa.lista` con `{"campos":false,"limit":25,"offset":0}` y continúa con `siguiente` hasta recibir null. Para el histórico de fósforo, llama a `es.agua.lagos` con `{"familia":"fosforo-total","estacion":"045040100"}`. Las fichas de las capas anuales permiten consultar la misma serie.
 
-La URL del conector es `https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp`. Con GET se abre la guía de conexión. Con POST se envían peticiones JSON-RPC 2.0. El registro incluye 47 herramientas sobre las mismas capas del visor y otros productos, incluidas las seis del INE y las dos que federan el MCP de ¿Cómo va España? Consulta `tools/list` para conocer el inventario exacto y los argumentos de cada herramienta.
+La URL del conector es `https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp`. Con GET se abre la guía de conexión. Con POST se envían peticiones JSON-RPC 2.0. El registro incluye 49 herramientas sobre las mismas capas del visor y otros productos, incluidas las seis del INE y las dos que federan el MCP de ¿Cómo va España? Consulta `tools/list` para conocer el inventario exacto y los argumentos de cada herramienta.
 
 ```bash
 curl -sS https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp \

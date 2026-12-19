@@ -35,6 +35,11 @@ def actualizar():
         serie('tasacion_'+key, f"Tasación · {label} · {tas['fecha_dato']}",
               '%' if key.endswith('pct') else '€/m²', tas['url'],
               {f['properties']['cod_ine']:f['properties'][key] for f in precios['features']})
+    if __package__:
+        from .objetos_madrid import escribir
+    else:
+        from objetos_madrid import escribir
+    escribir(atlas)
     path.write_text(json.dumps(atlas,ensure_ascii=False,separators=(',',':'),allow_nan=False))
 
 

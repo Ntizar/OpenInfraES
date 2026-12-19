@@ -46,3 +46,17 @@ El índice 932 contiene 1.763 rutas ALSA. El pipeline de gtfs-espana registra sh
 ## NAP y chat de viajes · feat/nap-viajes sobre 62734cf
 
 Acceso general desde Transporte y ?nap=. Sin accesos comerciales destacados. Pruebas a 375 y 1280 px con Metro de Madrid y consulta Sol → Atocha a mediodía. Se corrige el homónimo Sol en Granollers mediante las dos paradas en la misma secuencia. API y es.transporte.nap aceptan vista=directas con origen, destino y opcionalmente red, q, offset y limit (hasta 10 por página). Hay 163 redes cruzables por nombre y ocho índices de minutos por ruta en tp/indices.tar.gz. Las franjas por línea no acreditan sentido ni servicio en una fecha. Sin enlace empresa-red en la copia parcial. Comprobar la activación del catálogo autenticado en NaN.
+
+## Índice de fuentes · base 8db9d2f
+
+Rama feat/indice-fuentes-madrid. [Operación y límites](INDICE.md). Se mantiene independiente del PR abierto sobre generación eléctrica. Muestreo 19/12/2026 de los dos portales completos, 2.955 fichas y 16.151 recursos. De 148.881 filas CEEE, 13.778 sin asignar y 177 municipios con coincidencia. Pendiente revisar variantes municipales, ampliar años y contrastar el despliegue. Pruebas locales de 83 casos, 49 herramientas, buscador a 390 y 1280 px y fichas a 390, 820 y 1440 px. El diagnóstico general previo sigue degradado.
+
+### PR 22 · objetos territoriales sobre 70b628f
+
+La ficha usa ES:28:escala:codigo y mantiene los ceros iniciales. Para Madrid capital, distrito y barrio se puede navegar en ambos sentidos. El código municipal relaciona una instalación con su entorno, sin imputar indicadores del territorio a la instalación. El registro CEEE solo se enlaza al municipio. El cambio en el selector conserva el mapa y la exportación del elemento seleccionado.
+
+El resumen de 331 territorios se regenera con madrid_series.py o python scripts/objetos_madrid.py. Publicar indice/territorios.json junto al atlas. test_atlas_madrid comprueba la concordancia y un límite de 50 KB. probar_fichas.py comprueba carga diferida y navegación en Chromium. La consulta en móvil se ha emulado, sin medir FPS en dispositivos físicos. No hay infraestructura 3D añadida.
+
+### PR 22 · directorio nacional sobre 0ca4d00
+
+El filtro es de es.fuentes.buscar incorpora 32 referencias y 48 accesos directos. Los tres directorios de Catastro añaden 167 entradas territoriales entre productos, con 537 enlaces ZIP en los 179 municipios madrileños. No se validó el contenido de cada archivo. Véase [operación del índice](INDICE.md) para regeneración y límites. 86 pruebas unitarias y pruebas Chromium a 390, 820 y 1440 px, incluido el acceso a los enlaces desde la ficha sin carga al inicio. Comprobar la actualización de NaN tras la fusión.

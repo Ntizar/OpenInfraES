@@ -40,6 +40,33 @@ with sync_playwright() as pw:
         n = sum("/datos/fuentes.json" in u for u in peticiones)
         assert n == 1, n
         assert sum("/datos/catalogo.json" in u for u in peticiones) == 1
+        # La primera apertura no descarga el atlas ni las tablas de contexto.
+        pagina.evaluate("""abrirFicha({cod_ine:'28079',nombre:'Madrid'},
+          CAPAS.find(c=>c.id==='municipios'),[40,-3])""")
+        assert not any('/indice/territorios' in u or '/indice/cee.json' in u or
+                       '/datos/ine/municipios.json' in u for u in peticiones)
+        pagina.locator('[data-territorio]>summary').click()
+        selector = pagina.locator('[data-territorio] select')
+        for value in ('distrito/01','barrio/011','municipio/28079'):
+            selector.select_option(value)
+        pagina.locator('[data-territorio] details summary').first.click()
+        pagina.locator('[data-territorio] details .pd-k').first.wait_for()
+        assert sum('/indice/territorios.json' in u for u in peticiones)==1
+        assert sum('/indice/cee.json' in u for u in peticiones)==1
+        assert pagina.locator('[data-territorio]').evaluate('x=>x.scrollWidth<=x.clientWidth')
+        assert not any('/indice/catastro.json' in u for u in peticiones)
+        pagina.locator('[data-territorio] details summary').last.click()
+        zips=pagina.locator('[data-territorio] a[href$=".zip"]')
+        zips.first.wait_for()
+        assert zips.count()==3 and all('28900' in a.get_attribute('href') for a in zips.all())
+        for key in ('local','ine','gis'):
+            pagina.locator('[data-ampliar="'+key+'"] summary').click()
+            pagina.locator('[data-ampliar="'+key+'"] .pd-sec').first.wait_for()
+        pagina.goto(base+"catalogo.html#fuentes")
+        pagina.locator('#portal').select_option('es')
+        pagina.locator('#q').fill('catastro edificios')
+        pagina.locator('#externas article details summary').click()
+        assert pagina.locator('#externas article details a').count()>=2
         pagina.goto(base+"estado.html")
         pagina.wait_for_function("document.querySelector('#aviso').textContent.startsWith('Diagnóstico')")
         pagina.locator("#buscar").fill("aforos")

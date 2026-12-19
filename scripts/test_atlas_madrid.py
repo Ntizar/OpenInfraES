@@ -40,5 +40,27 @@ class Madrid(unittest.TestCase):
         self.assertTrue(r['isError'])
 
 
+class ObjetosTerritoriales(unittest.TestCase):
+    def test_objetos(self):
+        from scripts.objetos_madrid import compacto, vinculos, ROOT
+        import json
+        atlas = m._atlas_madrid()
+        path = ROOT/'indice/territorios.json'
+        self.assertLess(path.stat().st_size,50000)
+        data = json.loads(path.read_text())
+        self.assertEqual(compacto(atlas),data)
+        for nivel,rows in atlas['datos'].items():
+            for codigo,row in rows.items():
+                obj = vinculos(nivel,codigo,atlas['datos'])
+                if nivel=='barrio':
+                    self.assertEqual(obj['pertenece_a']['nombre'],row['distrito'])
+                for hijo in obj['contiene']:
+                    _,_,tipo,c = hijo['id'].split(':')
+                    self.assertEqual(vinculos(tipo,c,atlas['datos'])['pertenece_a']['id'],obj['id'])
+        for codigo in ('28079','28071'):
+            obj=m.t_madrid_ficha(dict(codigo=codigo))['structuredData']['objeto']
+            self.assertEqual(bool(obj['certificados']['datos']),codigo=='28079')
+
+
 if __name__ == '__main__':
     unittest.main()

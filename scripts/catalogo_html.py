@@ -94,6 +94,15 @@ PLANTILLA = """<!doctype html>
   .vacio { color:var(--tenue); padding:30px 0; text-align:center; }
   footer { max-width:1180px; margin:0 auto; padding:0 18px 40px; color:var(--tenue); font-size:12px; }
   @media (max-width:620px) { .num { margin-left:0; } h1 { font-size:16px; } }
+  #externas, #portal, #formato {display:none}
+  .modo-externo #externas {display:block;overflow-wrap:anywhere}
+  .modo-externo #portal,.modo-externo #formato {display:inline-block}
+  .modo-externo #lista,.modo-externo #cuenta,.modo-externo #grupos,.modo-externo .tog {display:none}
+  #externas article {padding:16px 0;border-bottom:1px solid var(--borde)}
+  #externas a {color:var(--cian);font-weight:600}
+  #externas small {display:block;color:var(--suave);margin-bottom:8px}
+  select,#externas button {background:var(--panel);color:var(--tinta);border:1px solid var(--borde);border-radius:6px;padding:9px;max-width:100%;margin:2px;cursor:pointer}
+  #externas button:disabled {opacity:.5}
 </style>
 </head>
 <body>
@@ -105,7 +114,10 @@ PLANTILLA = """<!doctype html>
     <a class="volver" href="index.html">← volver al visor</a>
   </div>
   <div class="controles">
-    <input type="search" id="q" placeholder="Buscar capa, campo, organismo… (pulsa /)" autocomplete="off">
+    <select id="indice" aria-label="Tipo de consulta"><option value="">Capas del visor</option><option value="externas">Fuentes externas</option></select>
+    <select id="portal" aria-label="Portal"><option value="">Todos los portales</option><option value="es">España · fuentes nacionales</option><option value="cam">Comunidad de Madrid</option><option value="madrid">Ayuntamiento de Madrid</option></select>
+    <select id="formato" aria-label="Formato"><option value="">Todos los formatos</option></select>
+    <input type="search" aria-label="Buscar" id="q" placeholder="Buscar capa, campo, organismo… (pulsa /)" autocomplete="off">
     <label class="tog"><input type="checkbox" id="oficial"> solo fuente oficial</label>
     <label class="tog"><input type="checkbox" id="conDatos"> con datos</label>
     <label class="tog"><input type="checkbox" id="internos"> campos internos</label>
@@ -113,11 +125,12 @@ PLANTILLA = """<!doctype html>
   <div class="controles" id="grupos"></div>
 </header>
 <main>
+  <section id="externas" aria-live="polite"></section>
   <div class="cuenta" id="cuenta"></div>
   <div id="lista"></div>
 </main>
 <footer>
-  Todo lo que se ve aquí sale de <code>datos/capas.json</code> y <code>datos/esquema.json</code>,
+  Las fuentes externas proceden de los portales oficiales. Las capas del visor salen de <code>datos/capas.json</code> y <code>datos/esquema.json</code>,
   generados desde los ficheros. Ninguna cifra está escrita a mano. Los datos son de sus organismos;
   los derivados de OpenStreetMap, ODbL.
 </footer>
@@ -177,6 +190,7 @@ function casa(c) {
 }
 
 function pinta() {
+  if ($("#indice").value) return;
   const lista = CAPAS.filter(casa);
   const trozos = [];
   for (const c of lista) {
@@ -219,6 +233,7 @@ document.addEventListener("click", e => {
   setTimeout(() => { a.textContent = antes; }, 1200);
 });
 </script>
+<script src="indice/buscador.js"></script>
 </body>
 </html>
 """

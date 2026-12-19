@@ -485,6 +485,44 @@ def t_datos_fuente(args):
     return responder(tool, texto, d, [cid] if d["catalogo"] else [])
 
 
+def t_fuentes_buscar(args):
+    from scripts.indice_fuentes import buscar, PORTALES
+    tool = 'es.fuentes.buscar'
+    try:
+        d = buscar(args)
+    except (ValueError, OSError) as exc:
+        return error(tool, str(exc))
+    fichas = [d['ficha']] if d['ficha'] else d['resultados']
+    fuentes = [dict(capa=f['id'], organismo=f['organismo'], producto=f['titulo'],
+                    licencia=f['licencia'], licencia_url=f['licencia_url'], url=f['enlace']) for f in fichas]
+    if not fuentes:
+        fuentes = [dict(producto='Portal CKAN', url=u) for k,u in PORTALES.items()
+                   if not args.get('portal') or args['portal']==k]
+    if not fuentes:
+        fuentes = [dict(producto='Índice de fuentes de OpenInfraES', url=VISOR+'catalogo.html#fuentes')]
+    texto = (d['ficha']['estado']+'. ' if d['ficha'] else '') + f"{d['total']} {'recursos' if d['ficha'] else 'fichas'}. {d['aviso']}"
+    for x in d['resultados']:
+        texto += '\n' + (f"{x['nombre']} · {x['formato']} · {x['url']}" if d['ficha']
+                         else f"{x['id']} · {x['titulo']} · {x['estado']}")
+    return responder(tool, texto, d, [], vivos=fuentes)
+
+
+def t_madrid_cee(args):
+    from scripts.indice_fuentes import indice
+    tool = 'es.madrid.certificados'
+    codigo = args.get('codigo','total')
+    a = indice('cee')
+    if not isinstance(codigo,str) or codigo not in a['grupos']:
+        return error(tool, 'Sin correspondencia en el fichero. No equivale a cero. Usa código INE de cinco dígitos.')
+    g = a['grupos'][codigo]
+    d = dict(g, codigo=codigo, aviso=a['aviso'], fecha_recurso=a['fecha_recurso'], fuente=a['fuente'],
+             url=a['url'], sin_asignar=a['grupos'].get('sin_asignar',{}).get('registros',0))
+    texto = (f"{g['nombre']} · {g['registros']} registros. Consumo {dict(g['consumo'])}. "
+             f"Emisiones {dict(g['emisiones'])}. {a['aviso']} Sin municipio asignado en el fichero: {d['sin_asignar']}.")
+    return responder(tool, texto, d, [], vivos=[dict(organismo='Comunidad de Madrid', producto='Registro CEEE 2026',
+                     url=a['fuente'], licencia='CC BY 4.0', licencia_url='https://creativecommons.org/licenses/by/4.0/')])
+
+
 def t_datos_catalogo(args: dict) -> dict:
     t0 = time.time()
     c = catalogo()
@@ -526,7 +564,7 @@ def t_datos_catalogo(args: dict) -> dict:
         for x in capas[inicio:inicio+limite]
     ]
     datos = {
-        "totalCapas": len(c["capas"]),
+        "indice_externo": "es.fuentes.buscar", "totalCapas": len(c["capas"]),
         "coincidencias": len(capas),
         "offset": inicio, "siguiente": inicio+limite if inicio+limite < len(capas) else None,
              "devueltas": len(filas),
@@ -4393,10 +4431,29 @@ def t_madrid_ficha(args):
         urls[url] = {"titulo": info["nombre"], "url": url}
         valores[key] = dict(valor=row.get(key), nombre=info["nombre"], unidad=info["unidad"],
                             url=url, capa=info["capa"], mapa=info["mapa"])
-    ficha = dict(codigo=codigo, escala=escala, nombre=row["nombre"], corte=atlas["fecha"],
+    from scripts.objetos_madrid import vinculos, GRUPOS
+    objeto = vinculos(escala, codigo, atlas["datos"])
+    objeto["grupos"] = {g: [k for k in ks if k in valores] for g,ks in GRUPOS.items()}
+    if escala == "municipio":
+        from scripts.indice_fuentes import indice
+        cee = indice("cee")
+        objeto["catastro"] = indice("catastro")["madrid"].get(codigo)
+        urls["catastro"] = dict(producto="Catastro INSPIRE", url="https://www.catastro.hacienda.gob.es/webinspire/index.html")
+        objeto["certificados"] = dict(fichero=2026, datos=cee["grupos"].get(codigo),
+                                       aviso=cee["aviso"], fuente=cee["fuente"])
+        urls[cee["fuente"]] = dict(producto="Registro CEEE 2026", url=cee["fuente"])
+    ficha = dict(objeto=objeto, codigo=codigo, escala=escala, nombre=row["nombre"], corte=atlas["fecha"],
                  referencias={k:v for k,v in row.items() if k.startswith("ref")},
                  indicadores=valores)
     texto = [f"{row['nombre']} · {escala} {codigo} · {len(valores)} indicadores"]
+    texto.append(objeto["id"] + " · " + str(len(objeto["contiene"])) + " subdivisiones enlazadas")
+    if objeto["pertenece_a"]:
+        texto.append("Pertenece a " + objeto["pertenece_a"]["nombre"])
+    if escala == "municipio":
+        if objeto['catastro']:
+            texto.append("Catastro · descargas ZIP de edificios, parcelas y direcciones en objeto.catastro.")
+        g = objeto["certificados"]["datos"]
+        texto.append(("CEEE 2026 · " + str(g["registros"]) + " filas" if g else "CEEE 2026 · sin dato municipal") + ". " + cee["aviso"])
     texto.extend(f"{v['nombre']} · {v['valor']} {v['unidad']}" for v in valores.values()
                  if v["valor"] is not None)
     return responder(tool, "\n".join(texto), ficha, [], vivos=list(urls.values()))
@@ -4678,7 +4735,7 @@ HERRAMIENTAS = [
         "name": "es.madrid.ficha",
         "fn": t_madrid_ficha,
         "ejemplo": {"codigo":"28079"},
-        "description": "Ficha completa del atlas con fuentes, unidades y capas. Por defecto Madrid capital. Códigos de municipio, distrito o barrio conservando ceros iniciales.",
+        "description": "Ficha territorial con identificador, relaciones municipio/distrito/barrio, grupos de indicadores, fuentes y certificados municipales del fichero 2026. Por defecto Madrid capital. Códigos de municipio, distrito o barrio conservando ceros iniciales.",
         "inputSchema": {"type":"object","properties":{"escala":_ESCALA_MADRID,"codigo":{"type":"string"}}},
     },
     {
@@ -5024,9 +5081,24 @@ HERRAMIENTAS = [
         "ejemplo": {"pregunta": "¿cuánta potencia eólica hay en Zamora?"},
     },
     {
+        "name":"es.fuentes.buscar", "fn":t_fuentes_buscar,
+        "description":"Descubre fuentes externas por palabras y formato. Portal es para España, incluidos servicios internacionales y directorios forales. Usa id es:catastro-edificios y filtro Madrid para ver su gerencia. Portal cam autonómico o madrid municipal. Repite con id de ficha para paginar sus recursos y URL. La fecha es de la ficha. Para capas integradas usa es.datos.catalogo.",
+        "ejemplo":{"filtro":"certificados eficiencia energética","portal":"cam"},
+        "inputSchema":{"type":"object","properties":{
+            "portal":{"type":"string","enum":["es","cam","madrid"]},"filtro":{"type":"string"},
+            "id":{"type":"string"},"formato":{"type":"string"},"offset":{"type":"integer","minimum":0},
+            "limit":{"type":"integer","minimum":1,"maximum":30}}}
+    },
+    {
+        "name":"es.madrid.certificados", "fn":t_madrid_cee,
+        "description":"Filas del fichero CEEE 2026 de Madrid por letra de consumo y emisiones. Código INE municipal, total (por defecto) o sin_asignar. No son inmuebles únicos.",
+        "ejemplo":{"codigo":"28079"},
+        "inputSchema":{"type":"object","properties":{"codigo":{"type":"string"}}}
+    },
+    {
         "name": "es.datos.catalogo",
         "fn": t_datos_catalogo,
-        "description": "Lista las capas de OpenInfraES con su organismo productor, su licencia, su fecha de dato "
+        "description": "Para referencias externas consulta es.fuentes.buscar. Lista las capas de OpenInfraES con su organismo productor, su licencia, su fecha de dato "
                        "y si está caducada. Es el índice de la federación: úsalo antes de preguntar por una fuente "
                        "concreta. Filtra por texto (filtro), solo oficiales, solo caducadas o solo licencia pendiente.",
         "inputSchema": {
