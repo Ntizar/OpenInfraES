@@ -452,7 +452,7 @@ El monitor está programado dos veces por hora. Una versión inesperada, una cif
 | Entradas en el catálogo | **390** |
 | Organismos citados | **41** |
 | Capas servidas por WMS (imagen) | 12 |
-| Tamaño de `datos/` | 893 MB |
+| Tamaño de `datos/` | 892 MB |
 
 El refresco horario intenta actualizar las series de energía, tráfico, meteorología y horarios. Cada fuente tiene su propia frecuencia y puede fallar. La resolución de cinco minutos de una serie no implica que la copia publicada tenga cinco minutos de antigüedad. Para REE y ENTSO-E, el MCP advierte cuando la edad supera 90 minutos. El boletín de Meteoalarm y los polígonos de AEMET se comprueban por separado.
 
