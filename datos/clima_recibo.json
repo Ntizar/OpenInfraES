@@ -3,18 +3,18 @@
  "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
  "url": "https://open-meteo.com/",
  "licencia": "CC BY 4.0",
- "descargado": "2026-12-19T01:42:41Z",
- "actualizado": "2026-12-19T02:30",
+ "descargado": "2026-12-19T02:42:41Z",
+ "actualizado": "2026-12-19T03:30",
  "features": 52,
  "barbas": 242,
  "provincias": 52,
- "temperatura_media": 10.4,
+ "temperatura_media": 10.5,
  "mas_caliente": {
   "provincia": "Ceuta",
-  "temperatura": 16.3
+  "temperatura": 16.0
  },
  "mas_frio": {
-  "provincia": "Barcelona",
+  "provincia": "Huesca",
   "temperatura": 4.2
  },
  "nota": "Modelo interpolado, no estación oficial. Los avisos oficiales son la capa aemet-zonas.",
