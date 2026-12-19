@@ -16,7 +16,7 @@ Busca por palabras y formato en las fuentes de España y los catálogos de la Co
 
 **Visor:** <https://openinfraes-ntizar-ntizar.apps.nan.builders> · **Copia estática:** <https://ntizar.github.io/OpenInfraES/>
 
-**369 capas en 28 grupos temáticos** · 1.033.142 objetos · 1.856 campos distintos · 41 organismos · sin clave de API
+**369 capas en 27 grupos temáticos** · 1.033.142 objetos · 1.856 campos distintos · 41 organismos · sin clave de API
 
 OpenInfraES permite explorar infraestructuras de España, cruzar capas y consultar los datos desde un asistente. El visor muestra los objetos sobre el mapa. El servidor MCP permite contarlos, filtrarlos y recuperar su procedencia.
 
@@ -55,7 +55,7 @@ En la respuesta estructurada, cada indicador de la ficha incluye `valor`, `unida
 
 ## Madrid en el mapa
 
-Abre [Madrid](https://openinfraes-ntizar-ntizar.apps.nan.builders/#madrid) desde la barra del visor o desde **Más → Madrid** en móvil. También puedes desplegar **Capas → Madrid**. El mapa conserva su tema, las capas activas y los controles de comparación.
+Abre [Madrid](https://openinfraes-ntizar-ntizar.apps.nan.builders/#madrid) o selecciona Madrid en Indicadores territoriales. El mapa conserva su tema, las capas activas y los controles de comparación.
 
 1. Elige la escala. El corte actual ofrece 131 indicadores para 179 municipios, 146 para 21 distritos y 122 para 131 barrios. Son 254 claves distintas, algunas compartidas entre escalas.
 2. Busca dentro del selector y pulsa **Añadir al mapa**. Por ejemplo, abre [agua por habitante](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=8&lat=40.53&lng=-3.81&c=atlas-municipio-agua_hab) o [electricidad por habitante](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=8&lat=40.53&lng=-3.81&c=atlas-municipio-luz_hab). Cada escala reutiliza su geometría. El color representa hasta cinco grupos por cuantiles. El gris indica ausencia de dato.
@@ -66,7 +66,7 @@ Abre [Madrid](https://openinfraes-ntizar-ntizar.apps.nan.builders/#madrid) desde
 El flujo de datos ejecuta `python scripts/consumos_locales.py` y después `python scripts/madrid_series.py` desde la raíz para incorporar consumos y la última tasación local al atlas. Las demás series mantienen su corte hasta regenerar el atlas con sus fuentes. Consulta [metodología y limitaciones](docs/ATLAS-MADRID.md). Verifica la integración con `python scripts/test_atlas_madrid.py`. La copia de GitHub Pages permite consultar el mapa y el CSV. El MCP se sirve en NaN.
 
 
-El grupo **Madrid** reúne [ocho capas con sus fuentes y campos de consulta](docs/ATLAS-MADRID.md#capas-del-grupo-madrid-en-el-visor-general). Incluye siniestros con víctimas por municipio, expedientes de la Policía Municipal por distrito, barrio y celda de 250 m, compraventas de vivienda, afiliación, desfibriladores y centros educativos. Para contar siniestros en el MCP, suma el campo indicado en la ficha. Contar los polígonos devuelve el número de territorios.
+Los grupos de tráfico, vivienda, economía, sanidad y equipamientos reúnen [ocho capas con sus fuentes y campos de consulta](docs/ATLAS-MADRID.md#capas-del-grupo-madrid-en-el-visor-general). Incluyen siniestros con víctimas por municipio, expedientes de la Policía Municipal por distrito, barrio y celda de 250 m, compraventas de vivienda, afiliación, desfibriladores y centros educativos. Para contar siniestros en el MCP, suma el campo indicado en la ficha. Contar los polígonos devuelve el número de territorios.
 
 ## En imágenes
 
