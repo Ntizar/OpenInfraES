@@ -360,7 +360,8 @@ def main() -> int:
     resumen = ["| Grupo | Capas | Objetos |", "|---|---:|---:|"]
     for g, v in sorted(grupos.items(), key=lambda kv: -totales.get(kv[0], (0, 0))[0]):
         n, s = totales.get(g, (len(v), 0))
-        resumen.append(f"| **{g}** | {n} | {objetos(s)} |")
+        titulo = "Referencias territoriales" if g == "Cantabria" else g
+        resumen.append(f"| **{titulo}** | {n} | {objetos(s)} |")
     resumen.append(f"| **Total** | **{len(filas)}** | **{objetos(total_obj)}** |")
     _reescribe_readme("\n".join(resumen))
 

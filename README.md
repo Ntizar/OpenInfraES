@@ -16,7 +16,7 @@ Busca por palabras y formato en las fuentes de España y los catálogos de la Co
 
 **Visor:** <https://openinfraes-ntizar-ntizar.apps.nan.builders> · **Copia estática:** <https://ntizar.github.io/OpenInfraES/>
 
-**375 capas en 27 grupos temáticos** · 1.033.142 objetos · 1.856 campos distintos · 41 organismos · sin clave de API
+**375 capas en 26 grupos temáticos** · 1.033.142 objetos · 1.856 campos distintos · 41 organismos · sin clave de API
 
 OpenInfraES permite explorar infraestructuras de España, cruzar capas y consultar los datos desde un asistente. El visor muestra los objetos sobre el mapa. El servidor MCP permite contarlos, filtrarlos y recuperar su procedencia.
 
@@ -252,29 +252,32 @@ Consulta las [colecciones del MITECO y su estado de incorporación](docs/DATOS-C
 | **Transporte** | 41 | 276.149 |
 | **Medio ambiente** | 31 | 31.124 |
 | **Demografía** | 28 | 62.489 |
+| **Generación** | 16 | 10.004 |
+| **Vivienda** | 11 | 8.850 |
+| **DGT · Tráfico** | 11 | 27.397 |
 | **Servicios** | 11 | 179.871 |
-| **Generación** | 10 | 10.004 |
-| **Vivienda** | 10 | 8.671 |
 | **Ciudad** | 9 | 56.808 |
+| **Economía** | 9 | 26.208 |
 | **Gas** | 8 | 851 |
-| **Economía** | 8 | 26.029 |
-| **Madrid** | 8 | 4.302 |
 | **Clima** | 7 | 4.867 |
-| **DGT · Tráfico** | 7 | 23.811 |
 | **Almacenamiento** | 6 | 4.721 |
-| **Tiempo real** | 5 | 12.716 |
+| **Geología** | 6 | 29.803 |
+| **Tiempo real** | 5 | 12.439 |
 | **Riesgo** | 5 | 10.250 |
 | **Red eléctrica** | 4 | 5.593 |
+| **Sanidad** | 3 | 4.130 |
+| **Equipamientos** | 3 | 3.719 |
 | **Patrimonio** | 3 | 26.630 |
 | **Riesgo de inundación** | 3 | 6.467 |
 | **Agricultura** | 3 | 11.992 |
-| **Cantabria** | 2 | 103 |
-| **Sanidad** | 2 | 3.951 |
-| **Equipamientos** | 2 | 3.540 |
+| **Referencias territoriales** | 2 | 103 |
 | **Relieve** | 2 | 19.739 |
 | **Mar** | 1 | 14.724 |
-| **Total** | **361** | **996.322** |
+| **Suelos** | 1 | 7.294 |
+| **Total** | **375** | **1.033.142** |
 <!-- INDICE:FIN -->
+
+Para consultar los 102 municipios de Cantabria, abre **Indicadores territoriales** y selecciona Cantabria. El límite autonómico está disponible en ese mismo selector.
 
 **Transporte** — paradas de autobús del NAP, metro y cercanías, red de Adif y AVE, puertos y
 terminales, aeropuertos y aeródromos, peajes y cabinas, túneles y puentes, IMD por tramo, vías
@@ -443,7 +446,7 @@ El monitor está programado dos veces por hora. Una versión inesperada, una cif
 | | |
 |---|---|
 | Capas en el visor | **387** (375 indexadas y 12 WMS) |
-| Grupos temáticos | **27** |
+| Grupos temáticos | **26** |
 | Objetos | **1.033.142** |
 | Campos distintos documentados | **1.856** |
 | Entradas en el catálogo | **390** |

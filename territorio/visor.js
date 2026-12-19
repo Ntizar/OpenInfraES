@@ -1,6 +1,6 @@
 // Adaptación del perfil municipal al registro de capas del visor principal.
 function pct(x,y){return y?100*x/y:null}
-function iniciarTerritorio(){
+function iniciarTerritorio(alCambiarProvincia=()=>{}){
  const box=document.createElement('details')
  box.id='territorial'
  box.className='grupo'
@@ -119,6 +119,7 @@ function iniciarTerritorio(){
    }catch(e){if(seq===turno)nota.textContent='No se pudo cargar. Vuelve a abrir el panel para reintentar.'}
  }
  function niveles(){
+   alCambiarProvincia(prov.value)
    nivel.replaceChildren(new Option('Municipios','municipio'))
    if(prov.value==='28')nivel.append(new Option('Distritos de Madrid','distrito'),new Option('Barrios de Madrid','barrio'))
    cambiar()

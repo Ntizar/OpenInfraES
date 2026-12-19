@@ -193,7 +193,7 @@ def medidas():
     detalle = objetos_por_grupo(capas, cat)
     return {
         "capas": len(capas),
-        "grupos": len({c["grupo"] for c in capas}),
+        "grupos": len({c["grupo"] for c in capas} - {"Cantabria"}),
         "entradas": len(json.load(open(os.path.join(DATOS, "catalogo.json"), encoding="utf-8"))["capas"]),
         "fichas": len(cat),
         "organismos": organismos,
