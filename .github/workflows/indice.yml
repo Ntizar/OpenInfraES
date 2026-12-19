@@ -1,0 +1,57 @@
+name: Índice territorial y README
+on:
+  schedule:
+    - cron: '18 3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'datos/**'
+      - 'indice/**'
+      - 'index.html'
+      - 'scripts/**'
+      - 'README.md'
+      - '.github/workflows/indice.yml'
+permissions:
+  contents: write
+concurrency:
+  group: indice-territorial
+  cancel-in-progress: false
+jobs:
+  actualizar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Renovar fuentes y verificar descargas
+        if: github.event_name != 'push'
+        run: |
+          python scripts/indice_fuentes.py
+          python scripts/catastro_indice.py
+          python scripts/servicios_indice.py
+          python scripts/gbfs_indice.py
+          python scripts/verificar_indice.py
+          python scripts/verificar_recursos.py
+      - name: Calcular, contrastar y publicar sin sobrescribir cambios concurrentes
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- indice/*.json
+          if ! git diff --cached --quiet; then git commit -m 'chore(datos): refrescar directorio y controles de acceso'; fi
+          git fetch origin main
+          git rebase origin/main
+          python scripts/objetos_madrid.py
+          python scripts/cifras.py
+          python scripts/cifras.py --check
+          python -m unittest discover -s scripts -p 'test_*.py'
+          git add -- indice/territorios.json README.md docs/BIBLIOTECA.md docs/PROYECTO.md
+          if ! git diff --cached --quiet; then git commit -m 'docs: sincronizar inventario y fichas con los datos'; fi
+          git push origin HEAD:main
