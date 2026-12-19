@@ -16,7 +16,7 @@ Universos que se miden, y no se mezclan (la auditoría los separa a propósito):
   grupos             valores distintos de `grupo` en ese array
   objetos por grupo  features de los ficheros que usa el grupo, sin contar dos veces el mismo
                      fichero (hay capas que son dos filtros del mismo GeoJSON: 400 y 220 kV)
-  entradas catálogo  claves de datos/fuentes.json
+  entradas catálogo  claves de datos/catalogo.json
   organismos         organismos canónicos de datos/catalogo.json
 """
 import json
@@ -194,7 +194,8 @@ def medidas():
     return {
         "capas": len(capas),
         "grupos": len({c["grupo"] for c in capas}),
-        "entradas": len(cat),
+        "entradas": len(json.load(open(os.path.join(DATOS, "catalogo.json"), encoding="utf-8"))["capas"]),
+        "fichas": len(cat),
         "organismos": organismos,
         "wms": len(todas) - len(capas),
         "objetos": sum(o for _, _, o in detalle),
@@ -231,6 +232,8 @@ PATRONES = [
      lambda m, v: f"{m.group(1)}{v['capas']} capas en {v['grupos']} grupos temáticos**"),
     (r"(Con )(\d+)( capas en \d+\n)", lambda m, v: f"{m.group(1)}{v['capas']} capas en {v['grupos']}\n"),
     # tablas de estado
+    (r"\| Capas en el visor \| \*\*\d+\*\* \(\d+ indexadas y \d+ WMS\) \|",
+     lambda m, v: f"| Capas en el visor | **{v['capas']+v['wms']}** ({v['capas']} indexadas y {v['wms']} WMS) |"),
     (r"(\| Capas en el visor \| \*\*)(\d+)(\*\* \|)",
      lambda m, v: f"{m.group(1)}{v['capas']}{m.group(3)}"),
     (r"(\| Objetos \| \*\*)([\d.]+)(\*\* \|)",
@@ -258,7 +261,7 @@ PATRONES = [
     (r"(\| Grupos temáticos \| \*\*)(\d+)(\*\*)",
      lambda m, v: f"{m.group(1)}{v['grupos']}{m.group(3)}"),
     (r"(\| Capas documentadas en `fuentes.json` \| \*\*)(\d+)(\*\* \|)",
-     lambda m, v: f"{m.group(1)}{v['entradas']}{m.group(3)}"),
+     lambda m, v: f"{m.group(1)}{v['fichas']}{m.group(3)}"),
     (r"(\| Organismos citados \| \*\*)(\d+)(\*\*)",
      lambda m, v: f"{m.group(1)}{v['organismos']}{m.group(3)}"),
     # README, inventario y catálogo en las tablas de ficheros

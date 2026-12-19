@@ -10564,6 +10564,229 @@
    "fecha_dato": null,
    "fecha_publicacion": "2026-12-03",
    "fecha_descarga": "2026-12-03"
+  },
+  "gen-bombeo": {
+   "capa": "gen-bombeo",
+   "titulo": "Bombeo hidráulico · potencia instalada",
+   "fuente": "REE · Registro administrativo de instalaciones de producción",
+   "editor": "REE · Registro administrativo de instalaciones de producción",
+   "licencia": "condiciones del editor",
+   "actualizado": null,
+   "descargado": "2026-12-19",
+   "features": 9,
+   "url": "https://www.ree.es",
+   "metodo": "registro RAIPEE cruzado con ELECTRA",
+   "origen": "elaborado",
+   "origen_txt": "Elaborado",
+   "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes",
+   "bytes": 3881762,
+   "organismo": null,
+   "publica_via": "REE · Registro administrativo de instalaciones de producción",
+   "cadena": {
+    "productor": "no declarado por el editor",
+    "publica": "REE · Registro administrativo de instalaciones de producción",
+    "consume": "OpenInfraES (descarga directa del fichero)",
+    "nota": ""
+   },
+   "fecha_dato": null,
+   "fecha_publicacion": null,
+   "fecha_descarga": "2026-12-19",
+   "capa_base": "plantas",
+   "filtro": {
+    "technology_normalized": "pumped_hydro"
+   }
+  },
+  "gen-termosolar": {
+   "capa": "gen-termosolar",
+   "titulo": "Solar termoeléctrica · potencia instalada",
+   "fuente": "REE · Registro administrativo de instalaciones de producción",
+   "editor": "REE · Registro administrativo de instalaciones de producción",
+   "licencia": "condiciones del editor",
+   "actualizado": null,
+   "descargado": "2026-12-19",
+   "features": 51,
+   "url": "https://www.ree.es",
+   "metodo": "registro RAIPEE cruzado con ELECTRA",
+   "origen": "elaborado",
+   "origen_txt": "Elaborado",
+   "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes",
+   "bytes": 3881762,
+   "organismo": null,
+   "publica_via": "REE · Registro administrativo de instalaciones de producción",
+   "cadena": {
+    "productor": "no declarado por el editor",
+    "publica": "REE · Registro administrativo de instalaciones de producción",
+    "consume": "OpenInfraES (descarga directa del fichero)",
+    "nota": ""
+   },
+   "fecha_dato": null,
+   "fecha_publicacion": null,
+   "fecha_descarga": "2026-12-19",
+   "capa_base": "plantas",
+   "filtro": {
+    "technology_normalized": "solar_thermal"
+   }
+  },
+  "gen-cogeneracion": {
+   "capa": "gen-cogeneracion",
+   "titulo": "Cogeneración · potencia instalada",
+   "fuente": "REE · Registro administrativo de instalaciones de producción",
+   "editor": "REE · Registro administrativo de instalaciones de producción",
+   "licencia": "condiciones del editor",
+   "actualizado": null,
+   "descargado": "2026-12-19",
+   "features": 859,
+   "url": "https://www.ree.es",
+   "metodo": "registro RAIPEE cruzado con ELECTRA",
+   "origen": "elaborado",
+   "origen_txt": "Elaborado",
+   "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes",
+   "bytes": 3881762,
+   "organismo": null,
+   "publica_via": "REE · Registro administrativo de instalaciones de producción",
+   "cadena": {
+    "productor": "no declarado por el editor",
+    "publica": "REE · Registro administrativo de instalaciones de producción",
+    "consume": "OpenInfraES (descarga directa del fichero)",
+    "nota": ""
+   },
+   "fecha_dato": null,
+   "fecha_publicacion": null,
+   "fecha_descarga": "2026-12-19",
+   "capa_base": "plantas",
+   "filtro": {
+    "technology_normalized": "cogeneration"
+   }
+  },
+  "gen-ciclos": {
+   "capa": "gen-ciclos",
+   "titulo": "Ciclos combinados · potencia instalada",
+   "fuente": "REE · Registro administrativo de instalaciones de producción",
+   "editor": "REE · Registro administrativo de instalaciones de producción",
+   "licencia": "condiciones del editor",
+   "actualizado": null,
+   "descargado": "2026-12-19",
+   "features": 29,
+   "url": "https://www.ree.es",
+   "metodo": "registro RAIPEE cruzado con ELECTRA",
+   "origen": "elaborado",
+   "origen_txt": "Elaborado",
+   "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes",
+   "bytes": 3881762,
+   "organismo": null,
+   "publica_via": "REE · Registro administrativo de instalaciones de producción",
+   "cadena": {
+    "productor": "no declarado por el editor",
+    "publica": "REE · Registro administrativo de instalaciones de producción",
+    "consume": "OpenInfraES (descarga directa del fichero)",
+    "nota": ""
+   },
+   "fecha_dato": null,
+   "fecha_publicacion": null,
+   "fecha_descarga": "2026-12-19",
+   "capa_base": "plantas",
+   "filtro": {
+    "technology_normalized": "ccgt"
+   }
+  },
+  "gen-fv": {
+   "capa": "gen-fv",
+   "titulo": "Fotovoltaica · potencia instalada",
+   "fuente": "REE · Registro administrativo de instalaciones de producción",
+   "editor": "REE · Registro administrativo de instalaciones de producción",
+   "licencia": "condiciones del editor",
+   "actualizado": null,
+   "descargado": "2026-12-19",
+   "features": 2292,
+   "url": "https://www.ree.es",
+   "metodo": "registro RAIPEE cruzado con ELECTRA",
+   "origen": "elaborado",
+   "origen_txt": "Elaborado",
+   "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes",
+   "bytes": 3881762,
+   "organismo": null,
+   "publica_via": "REE · Registro administrativo de instalaciones de producción",
+   "cadena": {
+    "productor": "no declarado por el editor",
+    "publica": "REE · Registro administrativo de instalaciones de producción",
+    "consume": "OpenInfraES (descarga directa del fichero)",
+    "nota": ""
+   },
+   "fecha_dato": null,
+   "fecha_publicacion": null,
+   "fecha_descarga": "2026-12-19",
+   "capa_base": "plantas",
+   "filtro": {
+    "technology_normalized": "solar_pv"
+   }
+  },
+  "gen-eolica": {
+   "capa": "gen-eolica",
+   "titulo": "Eólica · potencia instalada",
+   "fuente": "REE · Registro administrativo de instalaciones de producción",
+   "editor": "REE · Registro administrativo de instalaciones de producción",
+   "licencia": "condiciones del editor",
+   "actualizado": null,
+   "descargado": "2026-12-19",
+   "features": 1144,
+   "url": "https://www.ree.es",
+   "metodo": "registro RAIPEE cruzado con ELECTRA",
+   "origen": "elaborado",
+   "origen_txt": "Elaborado",
+   "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes",
+   "bytes": 3881762,
+   "organismo": null,
+   "publica_via": "REE · Registro administrativo de instalaciones de producción",
+   "cadena": {
+    "productor": "no declarado por el editor",
+    "publica": "REE · Registro administrativo de instalaciones de producción",
+    "consume": "OpenInfraES (descarga directa del fichero)",
+    "nota": ""
+   },
+   "fecha_dato": null,
+   "fecha_publicacion": null,
+   "fecha_descarga": "2026-12-19",
+   "capa_base": "plantas",
+   "filtro": {
+    "technology_normalized": "wind"
+   }
+  },
+  "masas-agua-sub": {
+   "capa": "masas-agua-sub",
+   "titulo": "Estado masas de agua subterránea (2027)",
+   "fuente": "MITECO · GeoServidor OGC API",
+   "editor": "Ministerio para la Transición Ecológica y el Reto Demográfico",
+   "organismo": null,
+   "licencia": "Reutilización Ley 37/2007 con atribución",
+   "licencia_url": "https://www.miteco.gob.es/es/aviso-legal",
+   "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:estado_masas_aguasub_2027_global",
+   "metodo": "OGC API Features (GeoJSON), paginado con startIndex",
+   "origen": "api",
+   "fecha": "2026-12-03",
+   "descargado": "2026-12-03",
+   "actualizado": "2026-12-03",
+   "origen_txt": "API OGC",
+   "nota": "Colección agua:estado_masas_aguasub_2027_global del GeoServidor del MITECO. 804 objetos.",
+   "publica_via": "Ministerio para la Transición Ecológica y el Reto Demográfico",
+   "cadena": {
+    "productor": "no declarado por el editor",
+    "publica": "Ministerio para la Transición Ecológica y el Reto Demográfico",
+    "consume": "OpenInfraES (descarga directa del fichero)",
+    "nota": ""
+   },
+   "fecha_dato": null,
+   "fecha_publicacion": "2026-12-03",
+   "fecha_descarga": "2026-12-03"
+  },
+  "cantabria": {
+   "capa": "cantabria",
+   "titulo": "Cantabria (CCAA)",
+   "fuente": "Eurostat GISCO",
+   "editor": "Eurostat GISCO",
+   "url": "https://gisco-services.ec.europa.eu/distribution/v2/nuts/",
+   "licencia": "Eurostat GISCO NUTS · CC BY 4.0 · https://ec.europa.eu/eurostat/understanding/europe-statistical-areas",
+   "descargado": "2026-12-17",
+   "metodo": "Límite autonómico de Cantabria · NUTS"
   }
  },
  "simplificacion": {
@@ -10614,20 +10837,20 @@
   },
   "residuos-radiactivos.geojson": {
    "id": "oficial/residuos-radiactivos.geojson",
-   "tolerancia": 0.0,
+   "tolerancia": 0,
    "features": 14,
    "vertices_antes": 14,
    "vertices_despues": 14,
-   "ahorro_pct": 0.0,
+   "ahorro_pct": 0,
    "kb": 68
   },
   "almacenamiento-petrolifero.geojson": {
    "id": "oficial/almacenamiento-petrolifero.geojson",
-   "tolerancia": 0.0,
+   "tolerancia": 0,
    "features": 133,
    "vertices_antes": 133,
    "vertices_despues": 133,
-   "ahorro_pct": 0.0,
+   "ahorro_pct": 0,
    "kb": 591
   },
   "red-electrica.geojson": {
@@ -10641,11 +10864,11 @@
   },
   "agua-embalsada.geojson": {
    "id": "oficial/agua-embalsada.geojson",
-   "tolerancia": 0.0,
+   "tolerancia": 0,
    "features": 402,
    "vertices_antes": 402,
    "vertices_despues": 402,
-   "ahorro_pct": 0.0,
+   "ahorro_pct": 0,
    "kb": 843
   },
   "conducciones-combustible.geojson": {
@@ -10681,7 +10904,7 @@
    "features": 792,
    "vertices_antes": 51293,
    "vertices_despues": 21550,
-   "ahorro_pct": 58.0,
+   "ahorro_pct": 58,
    "kb": 710
   },
   "irewater_hib_nuts2.geojson": {
@@ -10690,7 +10913,7 @@
    "features": 16,
    "vertices_antes": 67037,
    "vertices_despues": 15385,
-   "ahorro_pct": 77.0,
+   "ahorro_pct": 77,
    "kb": 342
   },
   "miteco-agua-estado-masas-aguasub-2027-global.geojson": {
@@ -10704,20 +10927,20 @@
   },
   "edar.geojson": {
    "id": "edar.geojson",
-   "tolerancia": 0.0,
+   "tolerancia": 0,
    "features": 3043,
    "vertices_antes": 3043,
    "vertices_despues": 3043,
-   "ahorro_pct": 0.0,
+   "ahorro_pct": 0,
    "kb": 618
   },
   "etap.geojson": {
    "id": "etap.geojson",
-   "tolerancia": 0.0,
+   "tolerancia": 0,
    "features": 1554,
    "vertices_antes": 1554,
    "vertices_despues": 1554,
-   "ahorro_pct": 0.0,
+   "ahorro_pct": 0,
    "kb": 312
   },
   "rios.geojson": {
@@ -10726,7 +10949,7 @@
    "features": 260,
    "vertices_antes": 496676,
    "vertices_despues": 44496,
-   "ahorro_pct": 91.0,
+   "ahorro_pct": 91,
    "kb": 1024
   },
   "trasvases-union.geojson": {
@@ -10735,10 +10958,10 @@
    "features": 3,
    "vertices_antes": 863,
    "vertices_despues": 216,
-   "ahorro_pct": 75.0,
+   "ahorro_pct": 75,
    "kb": 6
   }
  },
- "total_capas": 390,
+ "total_capas": 398,
  "nota_cadena": "Cada capa declara productor (quien genera el dato), publica (quien lo sirve tal como lo consumimos) y consume (nosotros). Son tres fechas distintas: la del dato, la de publicación y la de descarga."
 }

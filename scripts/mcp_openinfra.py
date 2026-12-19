@@ -1817,7 +1817,7 @@ def _capas_visor() -> list[dict]:
     ini = html.index("const CAPAS = [")
     bloque = html[ini:html.index("\n];", ini)]
     marcas = [(m.start(), m.group(1))
-              for m in re.finditer(r'\{\s*id:\s*"([a-z0-9\-_.]+)"', bloque)]
+              for m in re.finditer(r'\{\s*id:\s*"([a-z0-9\-_.]+)"(?=\s*,\s*grupo:)', bloque)]
     cat = catalogo()["capas"]
     capas = []
     for i, (pos, cid) in enumerate(marcas):
@@ -1839,11 +1839,15 @@ def _capas_visor() -> list[dict]:
             # aquí, el agente ofrecería «cuenta los objetos de la zona inundable» y mentiría.
             continue
         c["rel"] = fichero[len("datos/"):] if fichero.startswith("datos/") else None
-        meta = cat.get(cid) or {}
+        base = "plantas" if fichero == "datos/plantas.geojson" and "technology_normalized" in c.get("igual", {}) else cid
+        meta = cat.get(base) or {}
         for clave, campo_cat in (("objetos", "features"), ("organismo", "organismo"),
                                  ("caducado", "caducado"), ("fecha_dato", "fecha_dato"),
                                  ("titulo", "titulo")):
             c[clave] = meta.get(campo_cat)
+        if base != cid:
+            c["objetos"] = None  # el total del fichero no es el del filtro
+            c["capa_base"] = base
         capas.append(c)
     for anterior in list(_cache):
         if isinstance(anterior, tuple) and anterior[0] == "__capas__":
@@ -6084,9 +6088,14 @@ def autochequeo() -> int:
             json.dumps({"jsonrpc": "2.0", "id": 11, "method": "tools/call",
                         "params": {"name": h["name"], "arguments": h.get("ejemplo", {})}}, ensure_ascii=False),
         ]) + "\n"
-        p2 = subprocess.run([sys.executable, __file__], input=entrada, capture_output=True,
-                            text=True, encoding="utf-8", timeout=300)
-        out = [ln for ln in p2.stdout.splitlines() if ln.strip()]
+        # Una segunda lectura ante un timeout transitorio del proveedor de viajes.
+        for intento in range(2):
+            p2 = subprocess.run([sys.executable, __file__], input=entrada, capture_output=True,
+                                text=True, encoding="utf-8", timeout=300)
+            out = [ln for ln in p2.stdout.splitlines() if ln.strip()]
+            if intento or h["name"] != "es.viaje.barato" or "TimeoutError" not in p2.stdout:
+                break
+            print("  Reintento de es.viaje.barato por timeout externo")
         if len(out) < 2:
             fallos.append(f"{h['name']}: sin respuesta")
             print(f"  FALLO {h['name']}: sin respuesta")

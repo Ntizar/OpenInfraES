@@ -362,6 +362,9 @@ def main():
             "url": url, "metodo": metodo,
         }
 
+        from vistas_plantas import completar_fuentes
+        completar_fuentes(fuentes)
+
     # paradas de Cercanias del NAP
     ruta_ec = os.path.join(DATOS, "estaciones-cercanias.geojson")
     if os.path.exists(ruta_ec):
@@ -991,6 +994,17 @@ def main():
             ficha["origen_detalle"] = ficha["metodo"]
             ficha["actualizado"] = None
 
+    base_sub = "miteco-agua-estado-masas-aguasub-2027-global"
+    if base_sub in fuentes:
+        fuentes["masas-agua-sub"] = dict(fuentes[base_sub], capa="masas-agua-sub",
+                                         titulo="Estado masas de agua subterránea (2027)")
+    recibo = os.path.join(DATOS, "cantabria_recibo.json")
+    if os.path.exists(recibo):
+        with open(recibo, encoding="utf-8") as archivo:
+            r = json.load(archivo)
+        fuentes["cantabria"] = dict(capa="cantabria", titulo="Cantabria (CCAA)",
+            fuente="Eurostat GISCO", editor="Eurostat GISCO", url=r["url"], licencia=r["licencia"],
+            descargado=r["fecha"][:10], metodo="Límite autonómico de Cantabria · NUTS")
     salida = {
         "generado": HOY,
         "nota": "Generado por scripts/fuentes_visor.py desde los recibos reales. "

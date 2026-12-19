@@ -81,6 +81,7 @@ def _parsea_visor() -> dict[str, dict]:
             continue
         out[cid] = {
             "grupo": _campo(b, "grupo"),
+            "tecnologia": _campo(b, "tecnologia"),
             "subgrupo": _campo(b, "subgrupo"),
             "etiqueta": _campo(b, "label"),
             "tipo": _campo(b, "tipo"),
@@ -133,7 +134,8 @@ def construir() -> dict:
     for cid, v in visor.items():
         if v.get("tipo") == "wms":
             continue          # imagen servida por otro: no tiene campos ni responde a consultas
-        base = cat.get(cid) or {}
+        tec = v.get("tecnologia") if v.get("fichero") == "datos/plantas.geojson" else None
+        base = cat.get("plantas" if tec else cid) or {}
         campos = _campos(v.get("fichero"))
         clave = _clave(campos)
         capas.append({
@@ -154,7 +156,8 @@ def construir() -> dict:
             "oficial": base.get("oficial"),
             "jerarquia": base.get("jerarquia"),
             "licencia": (base.get("licencia") or {}).get("estado"),
-            "features": base.get("features"),
+            "features": None if tec else base.get("features"),
+            **({"filtro": {"technology_normalized": tec}, "capa_base": "plantas"} if tec else {}),
             "kb": base.get("kb"),
             "caducado": base.get("caducado"),
             "en_catalogo": bool(base),

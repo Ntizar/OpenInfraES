@@ -20,6 +20,31 @@ with sync_playwright() as pw:
         pagina.goto(base, wait_until="domcontentloaded")
         pagina.wait_for_function("window.CATALOGO && typeof FUENTES !== 'undefined' && FUENTES")
         pagina.evaluate("""async () => {
+          const check=(ok,id)=>{ if(!ok) throw Error('Contrato de capa: '+id) };
+          check(new Set(CAPAS.map(c=>c.id)).size===CAPAS.length,'duplicados');
+          for(const c of CAPAS){
+            if(c.tipo==='wms'){
+              check(c.url && c.wmsCapa && consultaWMS(c,mapa.getCenter(),8).includes('GetFeatureInfo'),c.id);
+            } else if(c.tipo!=='tm'){
+              check(c.colorPorEscala || c.colorCampo || (c.color && c.leyendaSimple),c.id);
+            }
+          }
+          const plantas=(await (await fetch('datos/plantas.geojson')).json()).features;
+          for(const c of CAPAS.filter(c=>c.fuenteBase==='plantas'||c.id==='suelos-espana')){
+            const filas=c.filtro ? plantas.filter(c.filtro) : (await (await fetch(c.fichero)).json()).features;
+            const prev=datos[c.id];
+            datos[c.id]=filas;
+            check(filas.length && bloqueLeyenda(c) && bloqueResumen(c.id).includes('class="dist"'),c.id);
+            if(c.id==='suelos-espana') check(filas.every(f=>c.colores[f.properties.orden_suelo]),c.id);
+            abrirFicha(filas[0].properties,c,mapa.getCenter());
+            const panel=document.querySelector('#panel-dato');
+            check(!panel.hidden && panel.innerText.includes(filas[0].properties[c.popupTitulo]),c.id);
+            document.querySelector('#panel-dato-x').click();
+            datos[c.id]=prev;
+          }
+          INFO_CAPA=null;
+        }""")
+        pagina.evaluate("""async () => {
           const c=CAPAS.find(x=>x.id==='miteco-agua-iasup-fosforo-total-2024');
           const f=(await (await fetch(c.fichero)).json()).features.find(x=>x.properties.cod_estacion==='045040100');
           const p={...f.properties,url:'https://example.org/?a=1&b=2',link:'javascript:alert(1)'};

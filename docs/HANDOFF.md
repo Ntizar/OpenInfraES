@@ -60,3 +60,7 @@ El resumen de 331 territorios se regenera con madrid_series.py o python scripts/
 ### PR 22 · directorio nacional sobre 0ca4d00
 
 El filtro es de es.fuentes.buscar incorpora 32 referencias y 48 accesos directos. Los tres directorios de Catastro añaden 167 entradas territoriales entre productos, con 537 enlaces ZIP en los 179 municipios madrileños. No se validó el contenido de cada archivo. Véase [operación del índice](INDICE.md) para regeneración y límites. 86 pruebas unitarias y pruebas Chromium a 390, 820 y 1440 px, incluido el acceso a los enlaces desde la ficha sin carga al inicio. Comprobar la actualización de NaN tras la fusión.
+
+## Control del visor y generación eléctrica
+
+Ejecutar python -m unittest discover -s scripts -p 'test_contrato_capas.py' y node scripts/test_visor_suelos.cjs. Las seis vistas gen-* reutilizan plantas.geojson. Mantener el filtro de igualdad simple reconocido por el MCP, la fuente base y la licencia restringida. No agregar los totales de estas vistas. Los WMS se consultan en el visor y quedan fuera del inventario de objetos.

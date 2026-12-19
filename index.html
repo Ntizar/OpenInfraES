@@ -1792,7 +1792,7 @@ function abrirInfoCapa(id) {
   cerrarPanelesDerecha("info");
   const c = CAPAS.find(x => x.id === id);
   if (!c) return;
-  const f = c.fuenteAtlas || (FUENTES && FUENTES.capas && FUENTES.capas[id]) || {};
+  const f = c.fuenteAtlas || (FUENTES && FUENTES.capas && FUENTES.capas[c.fuenteBase || id]) || {};
   const n = conteo[id] || f.features;
   let h = `<h4>${esc(c.label)}</h4><div class="sub">${esc(c.grupo)}</div>`;
   h += `<span class="cifra-g">${n != null ? nf(n) : "—"}</span>`;
@@ -1821,7 +1821,7 @@ function abrirInfoGrupo(nombre, lista) {
   const total = lista.reduce((a, c) => a + (conteo[c.id] || 0), 0);
   const orgs = new Set();
   lista.forEach(c => {
-    const f = (FUENTES && FUENTES.capas && FUENTES.capas[c.id]) || {};
+    const f = (FUENTES && FUENTES.capas && FUENTES.capas[c.fuenteBase || c.id]) || {};
     if (f.organismo || f.fuente) orgs.add(f.organismo || f.fuente);
   });
   let h = `<h4>${esc(nombre)}</h4><div class="sub">${lista.length} capas</div>`;
@@ -1953,6 +1953,42 @@ const CAPAS = [
     radioPorMagnitud:true, escala:{ campo:"installed_capacity_mw", min:0.5, max:2000, unidad:"MW", log:true },
     campos:["name","technology_normalized","installed_capacity_mw","owner","province",
             "municipality","autonomous_region","status"] },
+  { id:"gen-bombeo", grupo:"Generación", label:"Bombeo hidráulico · potencia instalada", tipo:"punto", on:false,
+    color:"#0891b2", fichero:"datos/plantas.geojson", fuenteBase:"plantas", tecnologia:"pumped_hydro",
+    filtro:f => f.properties.technology_normalized === "pumped_hydro",
+    leyendaSimple:true, radioPorMagnitud:true, escala:{campo:"installed_capacity_mw",min:0.5,max:2000,unidad:"MW",log:true}, radioMin:3, radioMax:10, opacidad:.8, popupTitulo:"name",
+    campos:["name","technology_normalized","installed_capacity_mw","owner","municipality","province","status"],
+    nota:"MW instalados · REE y ELECTRA · uso informativo, reutilización restringida" },
+  { id:"gen-termosolar", grupo:"Generación", label:"Solar termoeléctrica · potencia instalada", tipo:"punto", on:false,
+    color:"#ea580c", fichero:"datos/plantas.geojson", fuenteBase:"plantas", tecnologia:"solar_thermal",
+    filtro:f => f.properties.technology_normalized === "solar_thermal",
+    leyendaSimple:true, radioPorMagnitud:true, escala:{campo:"installed_capacity_mw",min:0.5,max:2000,unidad:"MW",log:true}, radioMin:3, radioMax:10, opacidad:.8, popupTitulo:"name",
+    campos:["name","technology_normalized","installed_capacity_mw","owner","municipality","province","status"],
+    nota:"MW instalados · REE y ELECTRA · uso informativo, reutilización restringida" },
+  { id:"gen-cogeneracion", grupo:"Generación", label:"Cogeneración · potencia instalada", tipo:"punto", on:false,
+    color:"#db2777", fichero:"datos/plantas.geojson", fuenteBase:"plantas", tecnologia:"cogeneration",
+    filtro:f => f.properties.technology_normalized === "cogeneration",
+    leyendaSimple:true, radioPorMagnitud:true, escala:{campo:"installed_capacity_mw",min:0.5,max:2000,unidad:"MW",log:true}, radioMin:3, radioMax:10, opacidad:.8, popupTitulo:"name",
+    campos:["name","technology_normalized","installed_capacity_mw","owner","municipality","province","status"],
+    nota:"MW instalados · REE y ELECTRA · uso informativo, reutilización restringida" },
+  { id:"gen-ciclos", grupo:"Generación", label:"Ciclos combinados · potencia instalada", tipo:"punto", on:false,
+    color:"#9333ea", fichero:"datos/plantas.geojson", fuenteBase:"plantas", tecnologia:"ccgt",
+    filtro:f => f.properties.technology_normalized === "ccgt",
+    leyendaSimple:true, radioPorMagnitud:true, escala:{campo:"installed_capacity_mw",min:0.5,max:2000,unidad:"MW",log:true}, radioMin:3, radioMax:10, opacidad:.8, popupTitulo:"name",
+    campos:["name","technology_normalized","installed_capacity_mw","owner","municipality","province","status"],
+    nota:"MW instalados · REE y ELECTRA · uso informativo, reutilización restringida" },
+  { id:"gen-fv", grupo:"Generación", label:"Fotovoltaica · potencia instalada", tipo:"punto", on:false,
+    color:"#eab308", fichero:"datos/plantas.geojson", fuenteBase:"plantas", tecnologia:"solar_pv",
+    filtro:f => f.properties.technology_normalized === "solar_pv",
+    leyendaSimple:true, radioPorMagnitud:true, escala:{campo:"installed_capacity_mw",min:0.5,max:2000,unidad:"MW",log:true}, radioMin:3, radioMax:10, opacidad:.8, popupTitulo:"name",
+    campos:["name","technology_normalized","installed_capacity_mw","owner","municipality","province","status"],
+    nota:"MW instalados · REE y ELECTRA · uso informativo, reutilización restringida" },
+  { id:"gen-eolica", grupo:"Generación", label:"Eólica · potencia instalada", tipo:"punto", on:false,
+    color:"#0d9488", fichero:"datos/plantas.geojson", fuenteBase:"plantas", tecnologia:"wind",
+    filtro:f => f.properties.technology_normalized === "wind",
+    leyendaSimple:true, radioPorMagnitud:true, escala:{campo:"installed_capacity_mw",min:0.5,max:2000,unidad:"MW",log:true}, radioMin:3, radioMax:10, opacidad:.8, popupTitulo:"name",
+    campos:["name","technology_normalized","installed_capacity_mw","owner","municipality","province","status"],
+    nota:"MW instalados · REE y ELECTRA · uso informativo, reutilización restringida" },
   { id:"hidro", grupo:"Generación", label:"Hidráulicas", tipo:"punto", on:false, color:"#22d3ee",
     fichero:"datos/plantas.geojson", magnitud:"installed_capacity_mw", radioMin:2.6, radioMax:9, opacidad:.62,
     filtro:f => ["hydro","pumped_hydro"].includes(f.properties.technology_normalized) },
@@ -3207,6 +3243,7 @@ const VER_DATOS = "2026-12-18partes1";
 const grupos = {}, capas = {}, conteo = {}, elementos = {}, datos = {}, INDICE = [];
 let INFO_CAPA = null;   // la capa cuyo resumen está abierto en el panel derecho (no se suelta)
 CAPAS.forEach(c => {
+  if (c.color && !c.colorCampo && !c.colorPorEscala && c.tipo !== "tm" && c.tipo !== "wms") c.leyendaSimple ??= true;
   (grupos[c.grupo] = grupos[c.grupo] || []).push(c);
   capas[c.id] = L.layerGroup();
   conteo[c.id] = 0; elementos[c.id] = []; datos[c.id] = null;
@@ -3367,7 +3404,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && respaldo) 
 const aliasCapa = {"tm-bus":"nap autobuses líneas interurbanas",l400:"electricidad electrica alta tension transporte red eléctrica", l220:"electricidad electrica alta tension transporte red eléctrica",carburantes:"gasolina gasolineras diesel gasoleo", "dgt-electrolineras":"recarga coche electrico cargadores", "eolicos":"molinos viento", solares:"fotovoltaica paneles", embalses:"pantanos", "rios-mtn":"cauces hidrografia"};
 function indexarCapas() {
   for (const c of CAPAS) {
-    const meta = window.CATALOGO?.capas[c.id];
+    const meta = window.CATALOGO?.capas[c.fuenteBase || c.id];
     TEXTO.set(c.id, sinTildes([c.id, c.grupo, c.subgrupo, c.label, aliasCapa[c.id], meta?.organismo, meta?.titulo].join(" ")).replace(/[-_]/g," "));
   }
 }
@@ -5003,7 +5040,7 @@ function abrirPanelDato(p, c, latlng) {
   const cerca = (lat !== null && isFinite(lat) && isFinite(lon)) ? cercanosA(c, lat, lon, 30) : [];
 
   // fuente oficial de la capa
-  const f = c.fuenteAtlas || FUENTES?.capas?.[c.id];
+  const f = c.fuenteAtlas || FUENTES?.capas?.[c.fuenteBase || c.id];
   let pie = `<a href="estado.html?capa=${encodeURIComponent(c.id)}" target="_blank" rel="noopener">Fuente y estado del dato ↗</a>`;
   if (f) {
     const urlF = urlSegura(f.url);
@@ -5024,7 +5061,7 @@ function abrirPanelDato(p, c, latlng) {
            (p.anio_poblacion_municipio ? ` · padrón ${esc(p.anio_poblacion_municipio)}` : "") + `</span>`;
   }
   // contrato del catalogo: licencia en tres estados y caducidad declarada, nunca escondida
-  const cat = (window.CATALOGO && window.CATALOGO.capas) ? window.CATALOGO.capas[c.id] : null;
+  const cat = (window.CATALOGO && window.CATALOGO.capas) ? window.CATALOGO.capas[c.fuenteBase || c.id] : null;
   if (cat) {
     const est = cat.licencia && cat.licencia.estado;
     if (est === "pendiente")
@@ -7152,7 +7189,7 @@ function pintarFuentes() {
   const orden = new Map((window.CATALOGO?.orden_prioridad || []).map((id, i) => [id, i]));
   const directas = new Set(window.CATALOGO?.con_enlace_productor || []);
   const filas = [...CAPAS].sort((a,b) => (orden.get(a.id) ?? Infinity) - (orden.get(b.id) ?? Infinity)).map(c => {
-    const f = FUENTES.capas[c.id] || {};
+    const f = FUENTES.capas[c.fuenteBase || c.id] || {};
     const n = conteo[c.id] ?? f.features;
     const act = f.fecha_dato || f.actualizado || "—";
     return `<tr class="fila-f" data-f="${esc(c.id)}"><td><b>${esc(c.label)}</b><br><span class="lic">${esc(c.grupo)}</span></td>

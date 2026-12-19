@@ -16,7 +16,7 @@ Busca por palabras y formato en las fuentes de España y los catálogos de la Co
 
 **Visor:** <https://openinfraes-ntizar-ntizar.apps.nan.builders> · **Copia estática:** <https://ntizar.github.io/OpenInfraES/>
 
-**369 capas en 27 grupos temáticos** · 1.033.142 objetos · 1.856 campos distintos · 41 organismos · sin clave de API
+**375 capas en 27 grupos temáticos** · 1.033.142 objetos · 1.856 campos distintos · 41 organismos · sin clave de API
 
 OpenInfraES permite explorar infraestructuras de España, cruzar capas y consultar los datos desde un asistente. El visor muestra los objetos sobre el mapa. El servidor MCP permite contarlos, filtrarlos y recuperar su procedencia.
 
@@ -29,6 +29,10 @@ OpenInfraES permite explorar infraestructuras de España, cruzar capas y consult
 > Hecho con ❤️ por David Antizar · datos © los organismos citados y los colaboradores de OpenStreetMap (ODbL)
 
 ---
+
+Las seis vistas eléctricas comparten la fuente de plantas de REE y ELECTRA. Filtran por tecnología y no se suman al inventario. Uso informativo con reutilización restringida.
+
+[Bombeo hidráulico](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=7&lat=40.3&lng=-3.7&c=gen-bombeo) · [Solar termoeléctrica](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=7&lat=40.3&lng=-3.7&c=gen-termosolar) · [Cogeneración](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=7&lat=40.3&lng=-3.7&c=gen-cogeneracion) · [Ciclos combinados](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=7&lat=40.3&lng=-3.7&c=gen-ciclos) · [Fotovoltaica](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=7&lat=40.3&lng=-3.7&c=gen-fv) · [Eólica](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=7&lat=40.3&lng=-3.7&c=gen-eolica)
 
 ## Madrid desde el MCP
 
@@ -438,8 +442,8 @@ El monitor está programado dos veces por hora. Una versión inesperada, una cif
 
 | | |
 |---|---|
-| Capas en el visor | **369** |
-| Grupos temáticos | **28** |
+| Capas en el visor | **387** (375 indexadas y 12 WMS) |
+| Grupos temáticos | **27** |
 | Objetos | **1.033.142** |
 | Campos distintos documentados | **1.856** |
 | Entradas en el catálogo | **390** |
