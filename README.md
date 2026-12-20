@@ -497,3 +497,18 @@ API en el servidor NaN · `GET /api/inundacion?cp=01001` o `?lat=41.658&lon=-0.8
 **Subida topográfica en cm**. Tras consultar el punto de destino pulsa «Elegir punto del río» y toca el cauce a menos de 1,5 km. La API y MCP aceptan además `rio_lat`, `rio_lon` y opcionalmente `cota` absoluta del agua en metros en la referencia vertical del MDT. Ejemplo en Zaragoza · `/api/inundacion?lat=41.65867&lon=-0.87838&rio_lat=41.658&rio_lon=-0.87838`.
 
 Se consulta el [MDT del IGN](https://servicios.idee.es/wcs-inspire/mdt?service=WCS&request=GetCapabilities) a paso aproximado de 5 m. Se busca la menor cota máxima de un camino entre ambas celdas, por cuatro vecinos y con margen de 250 m. Se resta la cota aportada o la del MDT en el punto del cauce, que puede representar el fondo o una lámina histórica. El resultado mínimo es cero. Los centímetros son una unidad de presentación. Cambian con la malla, el punto y las barreras representadas. Se omiten dinámica, drenaje y posibles rodeos externos. No usar para emergencias ni como predicción del nivel de un aforo.
+
+### Cartografía y vuelos históricos
+
+En el selector de fondo están el MTN actual, las primeras ediciones MTN25 y MTN50 y los catastrones. El selector de vuelos permite comparar la ortofoto actual con 26 vuelos o campañas del IGN, desde el americano de 1956–1957 hasta PNOA 2024. El corte se mueve con el deslizador y se guarda en el enlace. La cobertura de cada campaña es parcial. Las zonas blancas no prueban ausencia de edificación. [Ejemplo en Zaragoza](https://ntizar.github.io/OpenInfraES/#z=15&lat=41.6582&lng=-0.8775&b=orto&vuelo=AMS_1956-1957&corte=54).
+
+En Capas se pueden buscar las 24 nuevas imágenes WMS por nombre o año.
+
+- Ocupación del suelo · cubierta y usos actuales, SIOSE 2005, 2009, 2011 y 2014, CORINE 1990, 2000, 2006, 2012 y 2018.
+- Agricultura y medio ambiente · recintos y cultivo declarado SIGPAC desde zoom 16, formaciones, tipo de bosque y usos del Mapa Forestal.
+- Agua y riesgo · red hidrográfica y zona de flujo preferente, distinta de los escenarios por periodo de retorno.
+- Relieve, geología y cartografía · LiDAR, puntos acotados, MAGNA y GEODE 1:50.000, minutas históricas y nombres geográficos.
+
+La ficha enlaza el servicio oficial y la leyenda cuando está publicada. El control Datos cambia la opacidad. Las consultas de atributos dependen de la respuesta y los permisos del servidor de origen. El MCP reconoce los mapas en es.puedo_responder y devuelve el enlace, sin inventar recuentos vectoriales. La fecha de las capas sin edición explícita depende del proveedor.
+
+Inventario de referencia [RustGIS Capas de España](https://github.com/robermaps/rustgis-capas-espana/tree/9578e49). Servicios directos IGN/CNIG y PNOA © IGN CC BY 4.0, CORINE © UE Copernicus, MITECO, FEGA e IGME-CSIC bajo las condiciones de cada organismo. No se redistribuyen teselas.

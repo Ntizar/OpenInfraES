@@ -126,6 +126,13 @@
   #controles-mapa { position:absolute; z-index:830; right:16px; bottom:86px; width:224px;
     padding:8px 11px 9px; background:var(--panel-solido); border:1px solid var(--borde);
     border-radius:6px; box-shadow:0 10px 34px rgba(0,0,0,.5); }
+  #comparar-vuelo { position:fixed; top:0; bottom:0; width:2px; background:white; z-index:999; pointer-events:none; }
+  #comparar-vuelo>div { position:fixed; top:12px; left:50%; transform:translateX(-50%); width:min(340px,88vw);
+    background:var(--panel-solido); color:var(--tinta); border:1px solid var(--borde); border-radius:10px;
+    text-align:center; font-size:12px; padding:8px; pointer-events:auto; box-shadow:0 2px 10px #0004; }
+  #comparar-vuelo button { color:inherit; background:none; border:none; font-size:18px; cursor:pointer; padding:0 8px; }
+  #corte { display:block; margin:4px auto; width:95%; accent-color:var(--cian); }
+  #vuelo { margin-top:5px; }
   #pie { border-top:1px solid var(--borde); padding:7px 0 0; }
   #pie select { width:100%; background:transparent; color:var(--tinta);
     border:1px solid var(--borde); border-radius:2px; padding:6px 8px; font-family:var(--mono);
@@ -996,7 +1003,8 @@
 </div>
 <div id="controles-mapa">
   <div id="opacidad"><label>Datos</label><input id="op" type="range" min="30" max="100" value="100"><b id="opv">100%</b></div>
-  <div id="pie"><select id="base"></select></div>
+  <div id="pie"><select id="base" aria-label="Mapa base"></select>
+    <select id="vuelo" aria-label="Comparar vuelos históricos"><option value="">Comparar vuelos históricos…</option></select></div>
 </div>
 
 <div id="velo-salud" hidden><div id="caja-salud"><button id="salud-x">✕</button><div id="salud-cuerpo"></div></div></div>
@@ -1008,6 +1016,12 @@
 </div></div>
 <div id="kpis"></div>
 <div id="leyenda" hidden></div>
+<div id="comparar-vuelo" hidden>
+  <div><span></span> / PNOA actual <button type="button" aria-label="Cerrar comparación">×</button>
+    <input id="corte" type="range" min="0" max="100" value="50" aria-label="Porcentaje histórico">
+    <small>Cobertura parcial · las zonas en blanco carecen de foto</small>
+  </div>
+</div>
 <div id="panel-dato" hidden>
     <button id="panel-dato-x" title="Cerrar">✕</button>
     <div id="panel-dato-cuerpo"></div>
@@ -1145,9 +1159,17 @@ const BASES_PNOA = "https://www.ign.es/wmts/pnoa-ma?layer=OI.OrthoimageCoverage&
    sin el relleno del ráster, que tapa las capas) y la ortofoto PNOA. Sin teselas de
    OpenStreetMap: el fondo de OSM no era nuestro, tiene política de uso y no aporta nada que el
    IGN no dé mejor en España. */
+function fondoIGN(servicio, capa) {
+  return "https://www.ign.es/wmts/" + servicio + "?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=" +
+    capa + "&STYLE=default&FORMAT=image/jpeg&TILEMATRIXSET=GoogleMapsCompatible&TILEMATRIX={z}&TILECOL={x}&TILEROW={y}";
+}
 const BASES = {
   lineas: ["IGN líneas", IGN("IGNBaseTodo-nofondo", "image/png")],
-  orto: ["IGN ortofoto (PNOA)", BASES_PNOA]
+  orto: ["IGN ortofoto (PNOA)", BASES_PNOA],
+  mtn: ["Mapa Topográfico Nacional", fondoIGN("mapa-raster","MTN")],
+  mtn50: ["MTN50 · primera edición", fondoIGN("primera-edicion-mtn","mtn50-edicion1")],
+  mtn25: ["MTN25 · primera edición", fondoIGN("primera-edicion-mtn","mtn25-edicion1")],
+  catastrones: ["Catastrones históricos", fondoIGN("primera-edicion-mtn","catastrones")]
 };
 
 // Durante la rueda, Canvas dibuja las geometrías visibles. En reposo el SVG
@@ -1592,7 +1614,7 @@ function ponerBase(k) {
   if (capaBase) mapa.removeLayer(capaBase);
   capaBase = L.tileLayer(url, {
     attribution: "© IGN · CC BY 4.0 · datos: REE / MITMA / MITECO / CSN / CORES / Enagás",
-    maxNativeZoom: 18, maxZoom: 19, crossOrigin: true,
+    maxNativeZoom: ["mtn50","mtn25","catastrones","mtn"].includes(k) ? 16 : 18, maxZoom: 19,
     updateWhenZooming: true, keepBuffer: 4
   }).addTo(mapa);
   capaBase.bringToBack();
@@ -1794,6 +1816,19 @@ function abrirInfoCapa(id) {
   const c = CAPAS.find(x => x.id === id);
   if (!c) return;
   const f = c.fuenteAtlas || (FUENTES && FUENTES.capas && FUENTES.capas[c.fuenteBase || id]) || {};
+  if (c.tipo === "wms") {
+    const url = new URL(c.url);
+    url.searchParams.set("SERVICE","WMS");
+    url.searchParams.set("REQUEST","GetCapabilities");
+    document.getElementById("info-der-cuerpo").innerHTML =
+      `<h4>${esc(c.label)}</h4><div class="sub">${esc(c.grupo)} · WMS</div>` +
+      `<p>${esc(c.atribucion || "")}</p><p>Zoom ${c.zoomMin || 0}–${c.zoomMax} · ${esc(c.wmsCapa)}</p>` +
+      `<p>${esc(c.nota || "Imagen del organismo. La cobertura varía por zona y escala. Sin recuento local.")}</p>` +
+      `<a href="${esc(url.href)}" target="_blank" rel="noopener">Servicio oficial ↗</a>` +
+      (c.leyendaWms ? ` · <a target="_blank" rel="noopener" href="${esc(c.leyendaWms)}">Leyenda oficial ↗</a>` : "");
+    INFO_DER.classList.add("on");
+    return;
+  }
   const n = conteo[id] || f.features;
   let h = `<h4>${esc(c.label)}</h4><div class="sub">${esc(c.grupo)}</div>`;
   h += `<span class="cifra-g">${n != null ? nf(n) : "—"}</span>`;
@@ -2880,6 +2915,78 @@ const CAPAS = [
      El sombreado da el volumen que las cimas y las alineaciones no dan; las curvas, el detalle
      fino cuando hace falta medir una cota a ojo. Ninguna de las dos tiene objetos: no cuentan
      en el catálogo de capas con datos. --- */
+  { id:"puntos-acotados", grupo:"Relieve", label:"Puntos acotados", tipo:"wms", on:false,
+    url:"https://servicios.idee.es/wms-inspire/mdt", wmsCapa:"EL.SpotElevation", version:"1.1.1", formato:"image/png", opacidad:.82, zoomMin:13, zoomMax:19,
+    atribucion:"© IGN · CC BY 4.0", infoWms:"application/json", leyendaWms:"https://servicios.idee.es/wms-inspire/mdt/leyendas/puntos_acotados.png" },
+  { id:"lidar", grupo:"Relieve", label:"Mapa LiDAR · superficies y vegetación", tipo:"wms", on:false,
+    url:"https://wms-mapa-lidar.idee.es/lidar", wmsCapa:"EL.GridCoverage", version:"1.1.1", formato:"image/png", opacidad:.82, zoomMin:10, zoomMax:19,
+    atribucion:"© IGN · CC BY 4.0", infoWms:"application/json", leyendaWms:"https://wms-mapa-lidar.idee.es/lidar/leyendas/MapaLidar.png" },
+  { id:"planimetrias", grupo:"Cartografía histórica", label:"Planimetrías históricas · minutas del IGN", tipo:"wms", on:false,
+    url:"https://www.ign.es/wms/minutas-cartograficas", wmsCapa:"Minutas", version:"1.1.1", formato:"image/png", opacidad:.82, zoomMin:9, zoomMax:19,
+    atribucion:"© IGN · CC BY 4.0", infoWms:"text/plain", leyendaWms:"https://www.ign.es/wms/minutas-cartograficas/leyendas/minutas-cartograficas.png" },
+  { id:"nombres-geograficos", grupo:"Cartografía", label:"Nombres geográficos (NGBE)", tipo:"wms", on:false,
+    url:"https://www.ign.es/wms-inspire/ngbe", wmsCapa:"GN.GeographicalNames", version:"1.1.1", formato:"image/png", opacidad:.82, zoomMin:11, zoomMax:19,
+    atribucion:"© IGN · CC BY 4.0", infoWms:"application/json", leyendaWms:"https://www.ign.es/wms-inspire/ngbe/leyendas/nombres_geograficos.png" },
+  { id:"cubierta-terrestre", grupo:"Ocupación del suelo", label:"Cubierta terrestre · IGN", tipo:"wms", on:false,
+    url:"https://servicios.idee.es/wms-inspire/ocupacion-suelo", wmsCapa:"LC.LandCoverSurfaces", version:"1.1.1", formato:"image/png", opacidad:.82, zoomMin:10, zoomMax:19,
+    atribucion:"© IGN · CC BY 4.0 · CORINE © UE, Copernicus", infoWms:"application/json", leyendaWms:"https://servicios.idee.es/wms-inspire/ocupacion-suelo/leyendas/cubierta-terrestre.png" },
+  { id:"usos-suelo", grupo:"Ocupación del suelo", label:"Usos del suelo · IGN", tipo:"wms", on:false,
+    url:"https://servicios.idee.es/wms-inspire/ocupacion-suelo", wmsCapa:"LU.ExistingLandUse", version:"1.1.1", formato:"image/png", opacidad:.82, zoomMin:10, zoomMax:19,
+    atribucion:"© IGN · CC BY 4.0 · CORINE © UE, Copernicus", infoWms:"application/json", leyendaWms:"https://servicios.idee.es/wms-inspire/ocupacion-suelo/leyendas/lu.existinglanduse.default.png" },
+  { id:"corine-2018", grupo:"Ocupación del suelo", label:"CORINE 2018", tipo:"wms", on:false,
+    url:"https://servicios.idee.es/wms-inspire/ocupacion-suelo-historico", wmsCapa:"corine2018", version:"1.1.1", formato:"image/png", opacidad:.82, zoomMin:9, zoomMax:19,
+    atribucion:"© IGN · CC BY 4.0 · CORINE © UE, Copernicus", infoWms:"application/json", leyendaWms:"https://servicios.idee.es/wms-inspire/ocupacion-suelo/leyendas/corine.png" },
+  { id:"corine-2012", grupo:"Ocupación del suelo", label:"CORINE 2012", tipo:"wms", on:false,
+    url:"https://servicios.idee.es/wms-inspire/ocupacion-suelo-historico", wmsCapa:"corine2012", version:"1.1.1", formato:"image/png", opacidad:.82, zoomMin:9, zoomMax:19,
+    atribucion:"© IGN · CC BY 4.0 · CORINE © UE, Copernicus", infoWms:"application/json", leyendaWms:"https://servicios.idee.es/wms-inspire/ocupacion-suelo/leyendas/corine.png" },
+  { id:"corine-2006", grupo:"Ocupación del suelo", label:"CORINE 2006", tipo:"wms", on:false,
+    url:"https://servicios.idee.es/wms-inspire/ocupacion-suelo-historico", wmsCapa:"corine2006", version:"1.1.1", formato:"image/png", opacidad:.82, zoomMin:9, zoomMax:19,
+    atribucion:"© IGN · CC BY 4.0 · CORINE © UE, Copernicus", infoWms:"application/json", leyendaWms:"https://servicios.idee.es/wms-inspire/ocupacion-suelo/leyendas/corine.png" },
+  { id:"corine-2000", grupo:"Ocupación del suelo", label:"CORINE 2000", tipo:"wms", on:false,
+    url:"https://servicios.idee.es/wms-inspire/ocupacion-suelo-historico", wmsCapa:"corine2000", version:"1.1.1", formato:"image/png", opacidad:.82, zoomMin:9, zoomMax:19,
+    atribucion:"© IGN · CC BY 4.0 · CORINE © UE, Copernicus", infoWms:"application/json", leyendaWms:"https://servicios.idee.es/wms-inspire/ocupacion-suelo/leyendas/corine.png" },
+  { id:"corine-1990", grupo:"Ocupación del suelo", label:"CORINE 1990", tipo:"wms", on:false,
+    url:"https://servicios.idee.es/wms-inspire/ocupacion-suelo-historico", wmsCapa:"corine1990", version:"1.1.1", formato:"image/png", opacidad:.82, zoomMin:9, zoomMax:19,
+    atribucion:"© IGN · CC BY 4.0 · CORINE © UE, Copernicus", infoWms:"application/json", leyendaWms:"https://servicios.idee.es/wms-inspire/ocupacion-suelo/leyendas/corine.png" },
+  { id:"siose-2014", grupo:"Ocupación del suelo", label:"SIOSE 2014", tipo:"wms", on:false,
+    url:"https://servicios.idee.es/wms-inspire/ocupacion-suelo-historico", wmsCapa:"siose2014", version:"1.1.1", formato:"image/png", opacidad:.82, zoomMin:9, zoomMax:19,
+    atribucion:"© IGN · CC BY 4.0 · CORINE © UE, Copernicus", infoWms:"application/json", leyendaWms:"https://servicios.idee.es/wms-inspire/ocupacion-suelo/leyendas/codiige_lc.png" },
+  { id:"siose-2011", grupo:"Ocupación del suelo", label:"SIOSE 2011", tipo:"wms", on:false,
+    url:"https://servicios.idee.es/wms-inspire/ocupacion-suelo-historico", wmsCapa:"siose2011", version:"1.1.1", formato:"image/png", opacidad:.82, zoomMin:9, zoomMax:19,
+    atribucion:"© IGN · CC BY 4.0 · CORINE © UE, Copernicus", infoWms:"application/json", leyendaWms:"https://servicios.idee.es/wms-inspire/ocupacion-suelo/leyendas/codiige_lc.png" },
+  { id:"siose-2009", grupo:"Ocupación del suelo", label:"SIOSE 2009", tipo:"wms", on:false,
+    url:"https://servicios.idee.es/wms-inspire/ocupacion-suelo-historico", wmsCapa:"siose2009", version:"1.1.1", formato:"image/png", opacidad:.82, zoomMin:9, zoomMax:19,
+    atribucion:"© IGN · CC BY 4.0 · CORINE © UE, Copernicus", infoWms:"application/json", leyendaWms:"https://servicios.idee.es/wms-inspire/ocupacion-suelo/leyendas/codiige_lc.png" },
+  { id:"siose-2005", grupo:"Ocupación del suelo", label:"SIOSE 2005", tipo:"wms", on:false,
+    url:"https://servicios.idee.es/wms-inspire/ocupacion-suelo-historico", wmsCapa:"siose2005", version:"1.1.1", formato:"image/png", opacidad:.82, zoomMin:9, zoomMax:19,
+    atribucion:"© IGN · CC BY 4.0 · CORINE © UE, Copernicus", infoWms:"application/json", leyendaWms:"https://servicios.idee.es/wms-inspire/ocupacion-suelo/leyendas/codiige_lc.png" },
+  { id:"mfe-formaciones-arboladas", grupo:"Medio ambiente", label:"Mapa Forestal · formaciones arboladas", tipo:"wms", on:false,
+    url:"https://iepnb.gob.es/geoserver/foto_fija_mfe/wms", wmsCapa:"ff_form_arbolada", version:"1.1.1", formato:"image/png", opacidad:.82, zoomMin:9, zoomMax:19,
+    atribucion:"© MITECO", infoWms:"application/json", leyendaWms:"https://iepnb.gob.es/geoserver/foto_fija_mfe/ows?service=WMS&version=1.3.0&request=GetLegendGraphic&format=image%2Fpng&width=20&height=20&layer=ff_form_arbolada" },
+  { id:"mfe-tipo-bosque", grupo:"Medio ambiente", label:"Mapa Forestal · tipo de bosque", tipo:"wms", on:false,
+    url:"https://iepnb.gob.es/geoserver/foto_fija_mfe/wms", wmsCapa:"ff_tipo_bosque", version:"1.1.1", formato:"image/png", opacidad:.82, zoomMin:9, zoomMax:19,
+    atribucion:"© MITECO", infoWms:"application/json", leyendaWms:"https://iepnb.gob.es/geoserver/foto_fija_mfe/ows?service=WMS&version=1.3.0&request=GetLegendGraphic&format=image%2Fpng&width=20&height=20&layer=ff_tipo_bosque" },
+  { id:"mfe-usos", grupo:"Medio ambiente", label:"Mapa Forestal · usos", tipo:"wms", on:false,
+    url:"https://iepnb.gob.es/geoserver/foto_fija_mfe/wms", wmsCapa:"ff_uso", version:"1.1.1", formato:"image/png", opacidad:.82, zoomMin:9, zoomMax:19,
+    atribucion:"© MITECO", infoWms:"application/json", leyendaWms:"https://iepnb.gob.es/geoserver/foto_fija_mfe/ows?service=WMS&version=1.3.0&request=GetLegendGraphic&format=image%2Fpng&width=20&height=20&layer=ff_uso" },
+  { id:"red-hidrografica", grupo:"Agua", label:"Red hidrográfica", tipo:"wms", on:false,
+    url:"https://servicios.idee.es/wms-inspire/hidrografia", wmsCapa:"HY.Network", version:"1.1.1", formato:"image/png", opacidad:.82, zoomMin:9, zoomMax:19,
+    atribucion:"© IGN · CC BY 4.0", infoWms:"application/json", leyendaWms:"https://servicios.idee.es/wms-inspire/hidrografia/leyendas/red_hidrografica.png" },
+  { id:"zona-flujo-preferente", grupo:"Riesgo de inundación", label:"Zona de flujo preferente · SNCZI", tipo:"wms", on:false,
+    url:"https://gis.miteco.gob.es/geoserver/agua/ZI_Laminas_ZFP/wms", wmsCapa:"ZI_Laminas_ZFP", version:"1.1.1", formato:"image/png", opacidad:.82, zoomMin:9, zoomMax:19,
+    atribucion:"© MITECO", infoWms:"application/json", leyendaWms:"https://gis.miteco.gob.es/geoserver/agua/ZI_Laminas_ZFP/ows?service=WMS&version=1.3.0&request=GetLegendGraphic&format=image%2Fpng&width=20&height=20&layer=ZI_Laminas_ZFP" },
+  { id:"sigpac-recintos", grupo:"Agricultura", label:"Recintos SIGPAC", tipo:"wms", on:false,
+    url:"https://sigpac-hubcloud.es/wms/ows", wmsCapa:"AU.Sigpac:recinto", version:"1.3.0", formato:"image/png", opacidad:.82, zoomMin:16, zoomMax:19,
+    atribucion:"© FEGA · SIGPAC", infoWms:"application/json", leyendaWms:"https://sigpac-hubcloud.es/wms/ows?service=WMS&version=1.3.0&request=GetLegendGraphic&format=image%2Fpng&width=20&height=20&layer=AU.Sigpac%3Arecinto" },
+  { id:"sigpac-cultivo-declarado", grupo:"Agricultura", label:"SIGPAC: cultivo declarado", tipo:"wms", on:false,
+    url:"https://sigpac-hubcloud.es/wms/ows", wmsCapa:"AU.Sigpac:cultivo_declarado", version:"1.3.0", formato:"image/png", opacidad:.82, zoomMin:16, zoomMax:19,
+    atribucion:"© FEGA · SIGPAC", infoWms:"application/json", leyendaWms:"https://sigpac-hubcloud.es/wms/ows?service=WMS&version=1.3.0&request=GetLegendGraphic&format=image%2Fpng&width=20&height=20&layer=AU.Sigpac%3Acultivo_declarado" },
+  { id:"magna-50", grupo:"Geología", label:"MAGNA · Geología 1:50.000", tipo:"wms", on:false,
+    url:"https://mapas.igme.es/gis/services/Cartografia_Geologica/IGME_MAGNA_50/MapServer/WMSServer", wmsCapa:"0", version:"1.1.1", formato:"image/png", opacidad:.82, zoomMin:10, zoomMax:19,
+    atribucion:"© IGME-CSIC", infoWms:"application/geo+json", leyendaWms:"https://mapas.igme.es/gis/services/Cartografia_Geologica/IGME_MAGNA_50/MapServer/WMSServer?request=GetLegendGraphic%26version=1.3.0%26format=image/png%26layer=0" },
+  { id:"geode-50", grupo:"Geología", label:"GEODE · Geología 1:50.000", tipo:"wms", on:false,
+    url:"https://mapas.igme.es/gis/services/Cartografia_Geologica/IGME_Geode_50/MapServer/WMSServer", wmsCapa:"1", version:"1.1.1", formato:"image/png", opacidad:.82, zoomMin:10, zoomMax:19,
+    atribucion:"© IGME-CSIC", infoWms:"application/geo+json", leyendaWms:"https://mapas.igme.es/gis/services/Cartografia_Geologica/IGME_Geode_50/MapServer/WMSServer?request=GetLegendGraphic%26version=1.3.0%26format=image/png%26layer=1" },
   { id:"relieve", grupo:"Relieve", label:"Sombreado del terreno (IGN)", tipo:"wms", on:false,
     url:"https://servicios.idee.es/wms-inspire/mdt", wmsCapa:"EL.ElevationGridCoverage",
     version:"1.1.1", formato:"image/png", opacidad:.55, zoomMin:0, zoomMax:15,
@@ -3524,7 +3631,55 @@ Object.entries(BASES).forEach(([k, v]) => {
   o.value = k; o.textContent = v[0]; if (k === "lineas") o.selected = true;
   sel.appendChild(o);
 });
-sel.addEventListener("change", e => ponerBase(e.target.value));
+const vuelos = new Map([
+  ["AMS_1956-1957","Americano · 1956–1957"],
+  ["Interministerial_1973-1986","Interministerial · 1973–1986"],
+  ["Nacional_1981-1986","Nacional · 1981–1986"],
+  ["OLISTAT","OLISTAT · 1997–1998"], ["SIGPAC","SIGPAC · 1997–2003"],
+  ...Array.from({length:21},(_,i)=>["PNOA"+(2004+i),"PNOA · "+(2004+i)])
+]);
+const vuelo = document.getElementById("vuelo"), corte = document.getElementById("corte");
+const comparar = document.getElementById("comparar-vuelo");
+let vueloActivo = null;
+for (const [id,label] of vuelos) vuelo.add(new Option(label,id));
+function recortarVuelo() {
+  if (!vueloActivo) return;
+  const origen = mapa.containerPointToLayerPoint([0,0]);
+  const tam = mapa.getSize(), x = origen.x, y = origen.y;
+  const fin = Math.round(tam.x*Number(corte.value)/100);
+  const pane = mapa.getPane("vueloPane");
+  pane.style.clipPath = `polygon(${x}px ${y}px,${x+fin}px ${y}px,${x+fin}px ${y+tam.y}px,${x}px ${y+tam.y}px)`;
+  comparar.style.left = fin+"px";
+  corte.setAttribute("aria-valuetext",corte.value+"% histórico");
+}
+function ponerVuelo(id) {
+  if (vueloActivo) mapa.removeLayer(vueloActivo);
+  vueloActivo = null;
+  vuelo.value = vuelos.has(id) ? id : "";
+  comparar.hidden = !vuelo.value;
+  if (!vuelo.value) return;
+  sel.value = "orto";
+  ponerBase("orto");
+  const pane = mapa.getPane("vueloPane") || mapa.createPane("vueloPane");
+  pane.style.zIndex = 280;
+  pane.style.pointerEvents = "none";
+  comparar.querySelector("span").textContent = vuelos.get(id);
+  vueloActivo = L.tileLayer.wms("https://www.ign.es/wms/pnoa-historico",{
+    pane:"vueloPane",layers:id,format:"image/png",transparent:false,version:"1.1.1",
+    crs:L.CRS.EPSG4326,uppercase:true,maxZoom:19,updateWhenZooming:false,
+    attribution:"PNOA histórico © IGN · CC BY 4.0"
+  });
+  const actual = vueloActivo;
+  actual.on("tileerror",()=>{if (actual===vueloActivo) comparar.querySelector("span").textContent="Error de carga · "+vuelos.get(id);});
+  recortarVuelo();
+  actual.addTo(mapa);
+}
+mapa.on("move resize zoomend",recortarVuelo);
+corte.oninput = recortarVuelo;
+vuelo.onchange = () => ponerVuelo(vuelo.value);
+comparar.querySelector("button").onclick = () => ponerVuelo("");
+sel.addEventListener("change", e => {ponerVuelo(""); ponerBase(e.target.value);});
+
 ponerBase("lineas");
 
 /* ---------------- motor ---------------- */
@@ -5607,7 +5762,7 @@ function consultaWMS(c, ll, zoom) {
   const u = new URL(c.url);
   const params = {SERVICE:"WMS", REQUEST:"GetFeatureInfo", VERSION:c.version || "1.1.1",
     LAYERS:c.wmsCapa, QUERY_LAYERS:c.wmsCapa, WIDTH:256, HEIGHT:256, STYLES:"",
-    FORMAT:c.formato || "image/png", INFO_FORMAT:"application/json", FEATURE_COUNT:5,
+    FORMAT:c.formato || "image/png", INFO_FORMAT:c.infoWms || "application/json", FEATURE_COUNT:5,
     ...(moderna ? {CRS:"EPSG:4326",I:128,J:128,BBOX:[b.lat,a.lng,a.lat,b.lng]}
                 : {SRS:"EPSG:4326",X:128,Y:128,BBOX:[a.lng,b.lat,b.lng,a.lat]})};
   for (const [k,v] of Object.entries(params)) u.searchParams.set(k,v);
@@ -5627,13 +5782,26 @@ mapa.on("click", e => {
     link.target = "_blank"; link.rel = "noopener";
     link.textContent = "Consulta original · " + new URL(c.url).hostname;
     caja.append(titulo,info,link);
-    fetch(link.href, {signal:AbortSignal.timeout?.(8000)}).then(r => r.json()).then(d => {
+    if (c.infoWms === "") {
+      info.textContent = "Imagen sin consulta de atributos.";
+      link.href = c.url + "?SERVICE=WMS&REQUEST=GetCapabilities";
+      continue;
+    }
+    fetch(link.href, {signal:AbortSignal.timeout?.(8000)}).then(r => {
+      if (!r.ok) throw Error();
+      return c.infoWms === "text/plain" ? r.text() : r.json();
+    }).then(d => {
+      if (typeof d === "string") {
+        if (/^\s*</.test(d)) throw Error();
+        info.innerText = d.trim().slice(0,2000) || "Sin atributos en este punto.";
+        return;
+      }
       if (!Array.isArray(d.features)) throw Error();
       info.innerText = d.features.map(f => Object.entries(f.properties || {})
         .filter(([,v]) => v != null && typeof v !== "object")
         .map(([k,v]) => k + " · " + v).join("\n")).join("\n\n") ||
         "La fuente no devuelve atributos en este punto.";
-    }).catch(() => {info.textContent = "No se pudo consultar la fuente en formato JSON. " + (c.nota || c.atribucion || "");});
+    }).catch(() => {info.textContent = "No se pudo consultar la fuente. Abre el enlace original. " + (c.nota || c.atribucion || "");});
   }
   L.popup({maxHeight:280,maxWidth:310}).setLatLng(e.latlng).setContent(caja).openOn(mapa);
 });
@@ -6849,7 +7017,14 @@ function cargar(c) {
   }
   if (c.tipo === "wms") {
     cerrarCarga(c);
+    if (!mapa.getPane("wmsPane")) {
+      const pane = mapa.createPane("wmsPane");
+      pane.style.zIndex = 320;
+      pane.style.pointerEvents = "none";
+      pane.style.opacity = Number($("#op").value)/100;
+    }
     const capa = L.tileLayer.wms(c.url, {
+      pane:"wmsPane", maxZoom:19, updateWhenZooming:false,
       layers: c.wmsCapa,
       format: c.formato || "image/png",
       transparent: true,
@@ -7100,7 +7275,11 @@ function aplicarBandaZoom() {
   const turno = new Set(puntos.slice(0, TOPE_PUNTOS));
   for (const c of CAPAS) {
     if (!c.__encendida || !capas[c.id]) continue;
-    const dentro = !fueraDeBanda(c, z) || !!c.__manual;
+    const dentro = !fueraDeBanda(c, z) || (!!c.__manual && c.tipo !== "wms");
+    if (c.tipo === "wms") {
+      const n = document.getElementById("n-"+c.id);
+      if (n) n.textContent = dentro ? "WMS" : (z < c.zoomMin ? "z ≥ "+c.zoomMin : "z ≤ "+c.zoomMax);
+    }
     const debe = dentro && (c.tipo !== "punto" || turno.has(c));
     const esta = mapa.hasLayer(capas[c.id]);
     if (debe && !esta) {
@@ -7696,6 +7875,7 @@ $("#op").addEventListener("input", e => {
   $("#opv").textContent = v + "%";
   const pane = mapa.getPane("overlayPane");
   if (pane) pane.style.opacity = v / 100;
+  if (mapa.getPane("wmsPane")) mapa.getPane("wmsPane").style.opacity = v / 100;
 });
 
 /* ---------------- enlace permanente ---------------- */
@@ -7773,7 +7953,8 @@ function estadoUrl() {
     ? "&p=" + PUNTO_ACTUAL.lat.toFixed(5) + "," + PUNTO_ACTUAL.lon.toFixed(5) + "," + PUNTO_ACTUAL.radio : "";
   return "#z=" + mapa.getZoom().toFixed(2) + "&lat=" + c.lat.toFixed(4) + "&lng=" + c.lng.toFixed(4) +
          "&c=" + activas.join(",") + "&b=" + (document.documentElement.dataset.base || "lineas") +
-         "&t=" + (document.documentElement.dataset.tema || "oscuro") + punto;
+         "&t=" + (document.documentElement.dataset.tema || "oscuro") + punto +
+         (vuelo.value ? "&vuelo="+encodeURIComponent(vuelo.value)+"&corte="+corte.value : "");
 }
 $("#btn-enlace").addEventListener("click", async () => {
   const url = location.origin + location.pathname + estadoUrl();
@@ -7803,6 +7984,10 @@ function aplicarUrl() {
   const b = p.get("b"), t = p.get("t");
   if (b) { sel.value = b; ponerBase(b); }
   if (t) document.documentElement.dataset.tema = t;
+  if (p.has("vuelo")) {
+    corte.value = p.get("corte") || "50";
+    ponerVuelo(p.get("vuelo"));
+  } else if (vueloActivo) ponerVuelo("");
   const pu = p.get("p");
   if (pu) {
     const [pla, plo, pr] = pu.split(",").map(Number);

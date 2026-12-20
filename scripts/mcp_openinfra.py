@@ -3036,18 +3036,29 @@ def t_puedo_responder(args: dict) -> dict:
         return error("es.puedo_responder", "falta la pregunta",
                      "pasa el texto de la pregunta en 'pregunta'")
     q = pregunta.lower()
+    from scripts.mapas_espana import buscar
+    hallazgo = buscar(pregunta)
+    if hallazgo:
+        cid, titulo, url, capa = hallazgo
+        servicio = url + "?SERVICE=WMS&REQUEST=GetCapabilities"
+        texto = (f"{titulo} está disponible como mapa WMS en {enlace_de(cid)}. "
+                 "La cobertura depende de la escala y del lugar. Sin recuento vectorial local.")
+        return responder("es.puedo_responder", texto,
+                         {"answerable": True, "solo_mapa": True, "pregunta": pregunta,
+                          "capas": [cid], "herramientas": ["visor · capas WMS"],
+                          "visor": enlace_de(cid), "capa_wms": capa}, [], t0=t0,
+                         vivos=[dict(flujo=cid, producto=titulo, url=servicio)])
     capas = _capas_que_encajan(pregunta)
     mapa = next((v for v in MAPA_WMS.values() if any(t in q for t in v["temas"])), None)
     # El mapa manda si ninguna capa consultable habla de ese tema: «zonas inundables» hacía
     # encajar `aemet-zonas` por la palabra «zonas», que no dice de qué va la pregunta.
     if mapa and not any("inund" in (c["id"] + " " + (c.get("etiqueta") or "")).lower() for c in capas):
         texto = (f"«{pregunta}» está en el visor como MAPA, no como objetos: {mapa['que']}. "
-                 f"Se enciende en las capas {', '.join(mapa['capas'])}, pero no hay tabla detrás: "
-                 f"no puedo decir si un punto concreto cae dentro ni sumar superficie. Si necesitas "
-                 f"el dato por objeto, hay que traer la fuente vectorial (son cientos de MB).")
+                 f"Capas {', '.join(mapa['capas'])}. Para consultar una ubicación usa "
+                 "es.punto.inundacion con coordenadas o CP. No calcula superficies.")
         return responder("es.puedo_responder", texto,
                          {"answerable": True, "solo_mapa": True, "pregunta": pregunta,
-                          "capas": mapa["capas"], "herramientas": ["visor · capas WMS"]},
+                          "capas": mapa["capas"], "herramientas": ["visor · capas WMS", "es.punto.inundacion"]},
                          [mapa["capas"][0]], [], t0)
     encaja = [(tool, donde) for temas, tool, donde in INTENCIONES
               if any(t in q for t in temas)]

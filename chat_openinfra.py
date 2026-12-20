@@ -3450,6 +3450,10 @@ IMAGEN = {
 
 def _imagen_de(tema):
     """Capa de imagen (WMS) que corresponde al tema, si la hay. Devuelve (ids, descripción)."""
+    from scripts.mapas_espana import buscar
+    hallazgo = buscar(tema)
+    if hallazgo:
+        return [hallazgo[0]], hallazgo[1]
     if tema in IMAGEN:
         return IMAGEN[tema]
     for clave, valor in IMAGEN.items():
