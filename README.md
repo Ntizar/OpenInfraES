@@ -202,7 +202,7 @@ flowchart TD
 
 1. **Medido** — hay fichero, hay recibo y hay número. Se puede contar.
 2. **Servido por otro** — capas `wms`: se pintan pero no cuentan como capa con datos (son imagen, no
-   objetos). Hoy 12, como el ruido del MITECO o el relieve del IGN.
+   objetos). Hoy 36, como el ruido del MITECO o el relieve del IGN.
 3. **No lo tengo** — se dice. Nunca se pone un cero.
 
 ## Refrescos Hermes: integridad y concurrencia
@@ -388,7 +388,7 @@ curl -sS https://openinfraes-ntizar-ntizar.apps.nan.builders/api/chat \
 
 Para recorrer las capas, usa `es.capa.lista` con `{"campos":false,"limit":25,"offset":0}` y continúa con `siguiente` hasta recibir null. Para el histórico de fósforo, llama a `es.agua.lagos` con `{"familia":"fosforo-total","estacion":"045040100"}`. Las fichas de las capas anuales permiten consultar la misma serie.
 
-La URL del conector es `https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp`. Con GET se abre la guía de conexión. Con POST se envían peticiones JSON-RPC 2.0. El registro incluye 50 herramientas sobre las mismas capas del visor y otros productos, incluidas las seis del INE y las dos que federan el MCP de ¿Cómo va España? Consulta `tools/list` para conocer el inventario exacto y los argumentos de cada herramienta.
+La URL del conector es `https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp`. Con GET se abre la guía de conexión. Con POST se envían peticiones JSON-RPC 2.0. El registro incluye 51 herramientas sobre las mismas capas del visor y otros productos, incluidas las seis del INE y las dos que federan el MCP de ¿Cómo va España? Consulta `tools/list` para conocer el inventario exacto y los argumentos de cada herramienta.
 
 ```bash
 curl -sS https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp \
@@ -445,14 +445,14 @@ El monitor está programado dos veces por hora. Una versión inesperada, una cif
 
 | | |
 |---|---|
-| Capas en el visor | **387** (375 indexadas y 12 WMS) |
+| Capas en el visor | **411** (375 indexadas y 36 WMS) |
 | Grupos temáticos | **26** |
 | Objetos | **1.033.142** |
 | Campos distintos documentados | **1.856** |
 | Entradas en el catálogo | **390** |
 | Organismos citados | **41** |
-| Capas servidas por WMS (imagen) | 12 |
-| Tamaño de `datos/` | 893 MB |
+| Capas servidas por WMS (imagen) | 36 |
+| Tamaño de `datos/` | 892 MB |
 
 El refresco horario intenta actualizar las series de energía, tráfico, meteorología y horarios. Cada fuente tiene su propia frecuencia y puede fallar. La resolución de cinco minutos de una serie no implica que la copia publicada tenga cinco minutos de antigüedad. Para REE y ENTSO-E, el MCP advierte cuando la edad supera 90 minutos. El boletín de Meteoalarm y los polígonos de AEMET se comprueban por separado.
 
