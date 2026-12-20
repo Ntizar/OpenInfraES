@@ -4908,8 +4908,22 @@ def t_lagos(args):
 
 
 def t_inundacion(args):
-    from scripts.inundacion import consultar
-    return consultar(args)
+    from scripts.inundacion import consultar, AVISO
+    nombre = "es.punto.inundacion"
+    inicio = time.time()
+    try:
+        datos = consultar(args)
+    except ValueError as exc:
+        return error(nombre, str(exc))
+    fuentes = [
+        dict(flujo="snczi", organismo="MITECO", producto="SNCZI", url="https://sig.mapama.gob.es/snczi/"),
+        dict(flujo="cartociudad", organismo="IGN", producto="CartoCiudad", url="https://www.cartociudad.es/"),
+    ]
+    texto = datos.get("error") or (
+        f"Punto {datos['lat']}, {datos['lon']} · CP de referencia o cercano "
+        f"{datos.get('cp_referencia') or datos.get('cp_cercano') or 'sin determinar'}. "
+        + " · ".join(f"{e['origen']} T{e['retorno']} {e['estado']}" for e in datos["escenarios"]))
+    return responder(nombre, texto + ". " + AVISO, datos, [], t0=inicio, vivos=fuentes)
 
 
 HERRAMIENTAS = [
