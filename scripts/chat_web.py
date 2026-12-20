@@ -247,6 +247,8 @@ CATEGORIAS = (
      r"\b(agua|embalse|embalses|hm3|hm³|lago|lagos|presa|presas|sequ[ií]a|edar|depuradora|"
      r"depuradoras|consumo de agua)\b",
      ("es.agua.embalses", "es.agua.lagos", "es.metricas")),
+    ("inundaciones", r"\b(inundaci[oó]n|inundaciones|inundable|crecida|snczi|riada|desbordamiento)\b",
+     ("es.punto.inundacion",)),
     ("clima",
      r"\b(aviso|avisos|meteorol[oó]gic|aemet|clima|lluvia|tormenta|nieve|alerta|inundaci[oó]n|"
      r"incendio|incendios|riesgo)\b",
