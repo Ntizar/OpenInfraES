@@ -491,7 +491,7 @@
   #panel-dato .pd-radio { display:flex; gap:6px; flex-wrap:wrap; margin:2px 0 9px; }
   #panel-dato .pd-radio button { font:inherit; font-size:11px; padding:3px 10px; border-radius:12px;
     border:1px solid var(--borde); background:transparent; color:var(--tinta); cursor:pointer; }
-  #panel-dato .pd-radio button.on { background:var(--cian); color:var(--fondo); border-color:var(--cian); }
+  #panel-dato .pd-radio button[aria-pressed="true"], #panel-dato .pd-radio button.on { background:var(--cian); color:var(--fondo); border-color:var(--cian); }
   body.modo-punto .leaflet-container { cursor:crosshair; }
   #panel-dato .pd-cerca a em.pd-n { font-style:normal; color:var(--suave); font-size:10px; }
 
@@ -983,7 +983,7 @@
     <button id="btn-proyecto" title="Qué es este proyecto y de dónde sale cada dato"><b>◈</b>Proyecto</button>
     <button id="btn-tema" title="Cambiar tema"><b>◐</b>Tema</button>
   </div>
-  <div id="buscar"><input id="q" type="search" placeholder="Lugar, dirección o instalación…" autocomplete="off"></div>
+  <div id="buscar"><input id="q" type="search" placeholder="Lugar, dirección, CP o instalación…" autocomplete="off"></div>
   <div id="resultados"></div>
   <div id="explorar"><button id="ver-catalogo" aria-pressed="true">Explorar</button><button id="ver-activas" aria-pressed="false">Activas · 0</button></div>
   <div id="buscar-capa"><input id="qc" type="search" aria-label="Buscar capas" placeholder="Capa, tema u organismo…" autocomplete="off"><b id="qc-n" aria-live="polite"></b><button id="qc-amb" class="chip on" type="button">En zona</button></div>
@@ -5417,9 +5417,58 @@ function refrescarDossierPunto() {
   }, 350);
 }
 
-function consultaPunto(lat, lon, radio) {
+function fichaInundacion(p, caja) {
+  const boton = document.createElement("button");
+  boton.type = "button";
+  boton.textContent = "Consultar inundaciones y CP";
+  const salida = document.createElement("div");
+  salida.setAttribute("aria-live","polite");
+  caja.append(boton, salida);
+  boton.onclick = async () => {
+    boton.disabled = true;
+    salida.textContent = "Consultando MITECO e IGN…";
+    const base = location.hostname === "ntizar.github.io" ? "https://openinfraes-ntizar-ntizar.apps.nan.builders" : "";
+    try {
+      p.consulta ||= fetch(base + "/api/inundacion?" + new URLSearchParams({lat:p.lat,lon:p.lon}),
+        {signal:AbortSignal.timeout(18000)}).then(r => r.json());
+      const d = await p.consulta;
+      if (!d.escenarios) throw Error();
+      salida.textContent = (p.cp ? "Punto de referencia del CP " + p.cp :
+        d.cp_cercano ? "CP cercano · " + d.cp_cercano : "CP sin determinar") + " · MITECO / IGN";
+      for (const e of d.escenarios) {
+        const id = e.origen === "Marina" ? "inundacion-costera" + (e.retorno === 500 ? "-t500" : "") : "inundacion-t" + e.retorno;
+        const fila = document.createElement("div");
+        const ver = document.createElement("button");
+        ver.type = "button";
+        ver.textContent = e.origen + " T" + e.retorno + " · " + e.porcentaje_anual.toLocaleString("es-ES") + "% anual";
+        ver.setAttribute("aria-pressed", String(mapa.hasLayer(capas[id])));
+        ver.onclick = () => {
+          const activar = !mapa.hasLayer(capas[id]);
+          ponerCapa(id, activar);
+          ver.setAttribute("aria-pressed", String(mapa.hasLayer(capas[id])));
+          if (activar && mapa.getZoom()<13) mapa.setView([p.lat,p.lon],14);
+        };
+        fila.append(ver, " " + e.estado);
+        salida.append(fila);
+      }
+      salida.append("Pulsa cada escenario para mostrar u ocultar su capa. " + d.aviso);
+      boton.hidden = true;
+      if (d.escenarios.some(e => e.estado === "no disponible")) {
+        p.consulta = null;
+        boton.hidden = false;
+        boton.textContent = "Reintentar consulta";
+      }
+    } catch {
+      p.consulta = null;
+      salida.textContent = "Consulta no disponible. Puedes abrir las capas de Riesgo de inundación.";
+    } finally { boton.disabled = false; }
+  };
+  if (p.consulta || p.abrirCP) { p.abrirCP = false; boton.click(); }
+}
+
+function consultaPunto(lat, lon, radio, cp) {
   if (!isFinite(lat) || !isFinite(lon)) return;
-  PUNTO_ACTUAL = { lat: Number(lat), lon: Number(lon),
+  PUNTO_ACTUAL = { cp, abrirCP:!!cp, lat: Number(lat), lon: Number(lon),
                    radio: radio || (PUNTO_ACTUAL && PUNTO_ACTUAL.radio) || 1 };
   pintarDossierPunto();
 }
@@ -5437,6 +5486,7 @@ function pintarDossierPunto() {
     `<button type="button" data-radio="${r}"${r === radio ? ' class="on"' : ""}>${t}</button>`).join("");
   let html = `<h3>Qué hay en este punto</h3>` +
     `<div class="pd-cap"><b>Consulta por punto</b> · ${lat.toFixed(5)}, ${lon.toFixed(5)}</div>` +
+    `<div id="pd-agua" class="pd-radio" style="display:block;line-height:1.65"></div>` +
     `<div class="pd-radio" role="group" aria-label="Radio">${chips}</div>` +
     `<div class="pd-res">` + (nObj
       ? `${nObj} ${nObj === 1 ? "objeto" : "objetos"} en ${hallazgos.length} ${hallazgos.length === 1 ? "capa" : "capas"} de las ${nCapas} cargadas`
@@ -5467,6 +5517,7 @@ function pintarDossierPunto() {
   cuerpo.innerHTML = html;
   panel.hidden = false;
   panel.dataset.punto = "1";
+  fichaInundacion(PUNTO_ACTUAL, cuerpo.querySelector("#pd-agua"));
   ponMarcaPunto(lat, lon);
   cuerpo.querySelectorAll("[data-radio]").forEach(b => b.onclick = () => {
     PUNTO_ACTUAL.radio = parseFloat(b.dataset.radio);
@@ -7127,13 +7178,36 @@ cajaQ.addEventListener("input", () => {
     const t = cajaQ.value.trim().toLowerCase();
     if (t.length < 2) { cajaR.classList.remove("on"); cajaR.innerHTML = ""; return; }
     // un CP de 5 cifras no se busca por texto: se resuelve a su municipio
-    if (/^[0-5][0-9]{4}$/.test(t) && CP_TABLA) {
-      const m = CP_TABLA[t] || [];
+    if (/^[0-5][0-9]{4}$/.test(t) ) {
+      const m = CP_TABLA?.[t] || [];
       cajaR.innerHTML = m.length
         ? m.map((x, i) => `<div data-cp="${i}">${esc(x[1])}${i === 0 ? "" : " <em>(también)</em>"}` +
             `<span>CP ${esc(t)} · ${esc(x[2] || "")}${x[5] ? " · " + nf(x[5]) + " direcciones" : ""}</span></div>`).join("")
           + (m.length > 1 ? `<div style="color:var(--tenue);padding:6px 10px">Este CP está en ${m.length} municipios: el principal es ${esc(m[0][1])}</div>` : "")
         : `<div style="color:var(--tenue)">CP ${esc(t)} no está en la tabla (cobertura parcial)</div>`;
+      const agua = document.createElement("button");
+      agua.type = "button";
+      agua.style.cssText = "width:100%;padding:12px;background:inherit;color:inherit;text-align:left;cursor:pointer";
+      agua.textContent = "Inundaciones · punto de referencia del CP " + t;
+      cajaR.prepend(agua);
+      agua.onclick = async () => {
+        agua.disabled = true;
+        agua.textContent = "Localizando CP…";
+        try {
+          const r = await fetch("https://www.cartociudad.es/geocoder/api/geocoder/find?id=" + t + "&type=Codpost",
+            {signal:AbortSignal.timeout(10000)});
+          const x = await r.json();
+          if (!agua.isConnected || cajaQ.value.trim() !== t || !cajaR.classList.contains("on")) return;
+          if (x.postalCode !== t || !(x.lat>=27 && x.lat<=44 && x.lng>=-19 && x.lng<=5)) throw Error();
+          cajaR.classList.remove("on");
+          mapa.setView([x.lat,x.lng],15);
+          activarModoPunto(false);
+          consultaPunto(+x.lat,+x.lng,1,t);
+        } catch {
+          agua.disabled = false;
+          agua.textContent = "CP no localizado · Reintentar";
+        }
+      };
       cajaR.classList.add("on");
       cajaR.querySelectorAll("[data-cp]").forEach(d => d.addEventListener("click", () => {
         const x = m[+d.dataset.cp];

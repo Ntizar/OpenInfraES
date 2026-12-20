@@ -4907,7 +4907,22 @@ def t_lagos(args):
                      d, [f"miteco-agua-iasup-{familia}-{a}" for a in d["anios"]])
 
 
+def t_inundacion(args):
+    from scripts.inundacion import consultar
+    return consultar(args)
+
+
 HERRAMIENTAS = [
+    {
+        "name": "es.punto.inundacion", "fn": t_inundacion,
+        "description": "Consulta SNCZI fluvial y marino por lat/lon o punto de referencia de un CP español. Sin coincidencia no excluye peligro.",
+        "inputSchema": {"type": "object", "properties": {
+            "lat": {"type": "number"}, "lon": {"type": "number"},
+            "cp": {"type": "string", "pattern": "^[0-9]{5}$"}},
+            "oneOf": [{"required": ["lat", "lon"]}, {"required": ["cp"]}],
+            "additionalProperties": False},
+        "ejemplo": {"cp": "28015"},
+    },
     {
         "name": "es.datos.fuente", "fn": t_datos_fuente, "ejemplo": {"capa": "aforos"},
      "description": "Procedencia de una capa, fechas, vigencia según TTL, licencia, método y SHA-256 del archivo base frente al recibo. No sondea el servicio externo.",

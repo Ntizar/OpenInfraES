@@ -485,3 +485,11 @@ Los datos son de sus organismos: MITECO, MITMA, IGN, INE, Eurostat, REE, DGT, AE
 Enagás, ENRESA, Renfe, Adif, EMSC-CSEM, I-ReWater HUB, OurAirports, NASA FIRMS y GDACS — cada capa
 lleva su licencia en la ficha. Los datos derivados de OpenStreetMap son **ODbL 1.0** y se atribuyen
 en el visor. El código es de David Antizar.
+
+### Inundaciones por punto o código postal
+
+En **Punto**, toca el mapa y pulsa **Consultar inundaciones y CP**. También puedes buscar cinco cifras y elegir el punto de referencia de CartoCiudad. Comprueba la ubicación exacta en el mapa. El CP cercano procede de geocodificación inversa y puede corresponder al portal más próximo.
+
+Cada botón alterna una capa del [SNCZI](https://sig.mapama.gob.es/snczi/). Los periodos de retorno fluviales son 10, 50, 100 y 500 años y los marinos 100 y 500. El porcentaje anual corresponde al evento de referencia. Se consulta un píxel WMS de aproximadamente un metro, con incertidumbre en los bordes. Sin coincidencia puede indicar falta de estudio. Una fuente fallida se marca como no disponible. No se calcula la superficie del CP, el calado ni la subida del río. No es un sistema de alerta.
+
+API en el servidor NaN · `GET /api/inundacion?cp=01001` o `?lat=41.658&lon=-0.877`. MCP · `es.punto.inundacion` con los mismos parámetros. Consulta bajo demanda a MITECO e IGN, sin fecha de estudio uniforme. Se comparten las coordenadas con ambos servicios.

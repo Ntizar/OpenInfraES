@@ -64,3 +64,7 @@ El filtro es de es.fuentes.buscar incorpora 32 referencias y 48 accesos directos
 ## Control del visor y generación eléctrica
 
 Ejecutar python -m unittest discover -s scripts -p 'test_contrato_capas.py' y node scripts/test_visor_suelos.cjs. Las seis vistas gen-* reutilizan plantas.geojson. Mantener el filtro de igualdad simple reconocido por el MCP, la fuente base y la licencia restringida. No agregar los totales de estas vistas. Los WMS se consultan en el visor y quedan fuera del inventario de objetos.
+
+### Inundaciones · 20 diciembre 2026
+
+Rama feat/inundacion-cp desde f7a8a76. Consulta WMS independiente de capas activas. Ver README. Ejecutar python -m unittest scripts.test_inundacion y validar.yml. Pruebas puntuales del servicio en Zaragoza, Madrid y Valencia. Revisar tiempos y CORS al desplegar servidor antes de Pages. Pendientes validación nacional exhaustiva y delimitación postal. No confundir retorno, calado o cota de desbordamiento.
