@@ -68,3 +68,4 @@ Ejecutar python -m unittest discover -s scripts -p 'test_contrato_capas.py' y no
 ### Inundaciones · 20 diciembre 2026
 
 Rama feat/inundacion-cp desde f7a8a76. Consulta WMS independiente de capas activas. Ver README. Ejecutar python -m unittest scripts.test_inundacion y validar.yml. Pruebas puntuales del servicio en Zaragoza, Madrid y Valencia. Revisar tiempos y CORS al desplegar servidor antes de Pages. Pendientes validación nacional exhaustiva y delimitación postal. No confundir retorno, calado o cota de desbordamiento.
+Actualización PR 27 · Registro en chat, WMS hasta zoom 19, umbral estático MDT con referencia elegida. Validar scripts.test_inundacion y scripts.test_chat_router. La captura de Zaragoza usa ortofoto y WMS T100 reales.

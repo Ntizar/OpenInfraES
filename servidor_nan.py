@@ -787,7 +787,7 @@ class Handler(BaseHTTPRequestHandler):
             if not _mcp_limite(self._mcp_ip()):
                 return self._json({"error": "Demasiadas consultas"}, 429)
             try:
-                q = parse_qs(urlsplit(self.path).query, max_num_fields=2, keep_blank_values=True)
+                q = parse_qs(urlsplit(self.path).query, max_num_fields=5, keep_blank_values=True)
                 resultado = consultar({k: v[0] for k, v in q.items()})
                 return self._json(resultado, 503 if "error" in resultado else 200)
             except ValueError:

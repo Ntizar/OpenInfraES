@@ -4923,6 +4923,12 @@ def t_inundacion(args):
         f"Punto {datos['lat']}, {datos['lon']} · CP de referencia o cercano "
         f"{datos.get('cp_referencia') or datos.get('cp_cercano') or 'sin determinar'}. "
         + " · ".join(f"{e['origen']} T{e['retorno']} {e['estado']}" for e in datos["escenarios"]))
+    if "subida" in datos:
+        u = datos["subida"]
+        fuentes.append(dict(flujo="mdt", organismo="IGN", producto="MDT 5 m",
+                            url="https://servicios.idee.es/wcs-inspire/mdt?service=WCS&request=GetCapabilities"))
+        texto += " · " + (u["error"] if "error" in u else
+                f"Umbral estático +{u['subida_cm']} cm desde {u['referencia']}. {u['aviso']}")
     return responder(nombre, texto + ". " + AVISO, datos, [], t0=inicio, vivos=fuentes)
 
 
@@ -4932,6 +4938,9 @@ HERRAMIENTAS = [
         "description": "Consulta SNCZI fluvial y marino por lat/lon o punto de referencia de un CP español. Sin coincidencia no excluye peligro.",
         "inputSchema": {"type": "object", "properties": {
             "lat": {"type": "number"}, "lon": {"type": "number"},
+            "rio_lat": {"type": "number", "description": "Latitud del punto de referencia en el cauce"},
+            "rio_lon": {"type": "number", "description": "Longitud del cauce para calcular subida estática en cm"},
+            "cota": {"type": "number", "description": "Cota absoluta del agua en metros en la referencia vertical del MDT, nunca lectura relativa de escala"},
             "cp": {"type": "string", "pattern": "^[0-9]{5}$"}},
             "oneOf": [{"required": ["lat", "lon"]}, {"required": ["cp"]}],
             "additionalProperties": False},

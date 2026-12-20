@@ -1345,6 +1345,7 @@ function encolarPintado() {
     .map(x => x.toFixed(3)).join(",");
   for (const c of CAPAS) {
     if (!capas[c.id] || !mapa.hasLayer(capas[c.id])) continue;
+    if (c.tipo === "wms" || c.tipo === "xyz") continue;
     // Sólo se encola lo que de verdad cambia: si el zoom y la vista no movieron el paso, la capa
     // se queda como está y la cola no se llena de trabajo inútil (99 capas → 3 o 4 reales).
     if (c.tipo === "punto") {
@@ -3231,6 +3232,7 @@ const CAPAS = [
    Se puede fijar a mano con `zoomMax:` en la capa cuando la regla de seis no valga. */
 for (const c of CAPAS) {
   const entra = c.ocultaHasta || c.zoomMin || 5;
+  if (c.tipo === "wms" && c.id.startsWith("inundacion-")) c.zoomMax = 19;
   if (!c.zoomMax) c.zoomMax = Math.min(18, entra + 6);
   if (c.zoomMax < entra) c.zoomMax = entra;
 }
@@ -5417,6 +5419,40 @@ function refrescarDossierPunto() {
   }, 350);
 }
 
+let eligiendoRio = null, marcaRio = null;
+function limpiarRio() {
+  eligiendoRio = null;
+  if (marcaRio) marcaRio.remove();
+  marcaRio = null;
+}
+function controlRio(p, caja) {
+  const b = document.createElement("button"), texto = document.createElement("div");
+  b.type = "button";
+  b.textContent = eligiendoRio === p ? "Toca el río en el mapa · Cancelar" : "Elegir punto del río para calcular la subida";
+  b.onclick = () => {
+    eligiendoRio = eligiendoRio === p ? null : p;
+    activarModoPunto(!!eligiendoRio);
+    b.textContent = eligiendoRio ? "Toca el río en el mapa · Cancelar" : "Elegir punto del río";
+  };
+  texto.setAttribute("aria-live","polite");
+  caja.append(b, texto);
+  if (!p.rio) return;
+  texto.textContent = "Calculando el umbral sobre el terreno…";
+  const {lat,lon} = p;
+  const [rio_lat,rio_lon] = p.rio;
+  const base = location.hostname === "ntizar.github.io" ? "https://openinfraes-ntizar-ntizar.apps.nan.builders" : "";
+  p.calculo ||= fetch(base+"/api/inundacion?"+new URLSearchParams({lat,lon,rio_lat,rio_lon}),
+    {signal:AbortSignal.timeout(25000)}).then(r=>r.json());
+  p.calculo.then(d=>{
+    const u=d.subida;
+    if (!u || u.error) throw Error();
+    const titulo=document.createElement("strong");
+    titulo.style.cssText="display:block;font-size:18px;color:var(--cian)";
+    titulo.textContent="+"+u.subida_cm+" cm · umbral topográfico";
+    texto.replaceChildren(titulo, "Cauce "+u.cota_inicial_m.toLocaleString("es-ES")+" m → umbral "+
+      u.cota_umbral_m.toLocaleString("es-ES",{maximumFractionDigits:2})+" m. "+u.aviso);
+  }).catch(()=>{texto.textContent="Sin cálculo. Elige un punto del cauce a menos de 1,5 km y comprueba la cobertura del IGN.";});
+}
 function fichaInundacion(p, caja) {
   const boton = document.createElement("button");
   boton.type = "button";
@@ -5435,6 +5471,7 @@ function fichaInundacion(p, caja) {
       if (!d.escenarios) throw Error();
       salida.textContent = (p.cp ? "Punto de referencia del CP " + p.cp :
         d.cp_cercano ? "CP cercano · " + d.cp_cercano : "CP sin determinar") + " · MITECO / IGN";
+      controlRio(p, salida);
       for (const e of d.escenarios) {
         const id = e.origen === "Marina" ? "inundacion-costera" + (e.retorno === 500 ? "-t500" : "") : "inundacion-t" + e.retorno;
         const fila = document.createElement("div");
@@ -5468,6 +5505,19 @@ function fichaInundacion(p, caja) {
 
 function consultaPunto(lat, lon, radio, cp) {
   if (!isFinite(lat) || !isFinite(lon)) return;
+  if (eligiendoRio && eligiendoRio === PUNTO_ACTUAL) {
+    limpiarRio();
+    PUNTO_ACTUAL.rio = [lat,lon];
+    PUNTO_ACTUAL.calculo = null;
+    marcaRio = L.layerGroup([
+      L.polyline([[PUNTO_ACTUAL.lat,PUNTO_ACTUAL.lon],[lat,lon]],{color:"#fff",weight:2,dashArray:"4 4",interactive:false}),
+      L.circleMarker([lat,lon],{radius:6,color:"#fff",fillColor:"#075985",fillOpacity:1,interactive:false})
+        .bindTooltip("Referencia del río",{permanent:true,direction:"bottom"})
+    ]).addTo(mapa);
+    pintarDossierPunto();
+    return;
+  }
+  limpiarRio();
   PUNTO_ACTUAL = { cp, abrirCP:!!cp, lat: Number(lat), lon: Number(lon),
                    radio: radio || (PUNTO_ACTUAL && PUNTO_ACTUAL.radio) || 1 };
   pintarDossierPunto();
@@ -5490,11 +5540,11 @@ function pintarDossierPunto() {
     `<div class="pd-radio" role="group" aria-label="Radio">${chips}</div>` +
     `<div class="pd-res">` + (nObj
       ? `${nObj} ${nObj === 1 ? "objeto" : "objetos"} en ${hallazgos.length} ${hallazgos.length === 1 ? "capa" : "capas"} de las ${nCapas} cargadas`
-      : `Nada en las ${nCapas} ${nCapas === 1 ? "capa cargada" : "capas cargadas"}`) + `</div>`;
+      : `Sin objetos vectoriales en las ${nCapas} ${nCapas === 1 ? "capa cargada" : "capas cargadas"}`) + `</div>`;
   if (!hallazgos.length) {
     html += `<div class="pd-nota">` + (nCapas
       ? `Ninguna capa cargada tiene objetos a menos de ${fmtDistKm(radio)}. Prueba un radio mayor o enciende más grupos en Capas.`
-      : `Todavía no hay capas cargadas en el mapa. Enciende algún grupo en Capas y vuelve a consultar este punto.`) +
+      : `Las manchas WMS se consultan por separado y quedan fuera del recuento.`) +
       `</div>`;
   } else {
     for (const h of hallazgos.slice(0, 16)) {
@@ -5540,12 +5590,14 @@ function pintarDossierPunto() {
   };
   const x = document.getElementById("panel-dato-x");
   if (x) x.onclick = () => {
+    if (eligiendoRio) activarModoPunto(false);
+    limpiarRio();
     panel.hidden = true; PUNTO_ACTUAL = null; delete panel.dataset.punto;
     quitaMarcaPunto(); actualizarLeyenda();
   };
 }
 
-document.getElementById("btn-punto").addEventListener("click", () => activarModoPunto());
+document.getElementById("btn-punto").addEventListener("click", () => { eligiendoRio=null; activarModoPunto(); });
 // Las capas WMS son imágenes. Consultar el píxel en el CRS de la petición.
 function consultaWMS(c, ll, zoom) {
   const centro = mapa.project(ll, zoom);
