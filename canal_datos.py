@@ -30,6 +30,11 @@ resumen/caminos-naturales-poi.json resumen/dgt-incidencias.json resumen/dgt-pane
 series/aemet_zonas.json series/dgt_incidencias.json series/entsoe_mix.json series/omie_precio.json series/ree_vivo.json
 catalogo.json fuentes.json capas.json agregados.json
 """.split())
+CARBURANTES = {"carburantes.geojson", "carburantes_recibo.json", "resumen/carburantes.json",
+               "carburantes/index.json"} | {
+    "carburantes/" + p.name for p in (BASE / "carburantes").glob("*.geojson")
+}
+ARCHIVOS |= CARBURANTES
 DERIVADOS = {"catalogo.json", "fuentes.json", "capas.json", "agregados.json"}
 _actual = None
 _peticion = contextvars.ContextVar("publicacion")
@@ -75,7 +80,8 @@ def leer(blob):
         raise ValueError("paquete excesivo")
     with zipfile.ZipFile(io.BytesIO(blob)) as z:
         nombres = z.namelist()
-        if len(set(nombres)) != len(nombres) or set(nombres) != ARCHIVOS | {"publicacion.json"}:
+        if len(set(nombres)) != len(nombres) or set(nombres) not in (ARCHIVOS | {"publicacion.json"},
+                (ARCHIVOS - CARBURANTES) | {"publicacion.json"}):
             raise ValueError("inventario inesperado")
         if sum(i.file_size for i in z.infolist()) > 4 * LIMITE:
             raise ValueError("contenido excesivo")
@@ -83,7 +89,7 @@ def leer(blob):
         if meta["formato"] != 1 or not 0 < meta["fecha"] <= time.time()+300:
             raise ValueError("versión o fecha inválida")
         archivos = {}
-        for nombre in ARCHIVOS:
+        for nombre in set(nombres) - {"publicacion.json"}:
             b = z.read(nombre)
             if hashlib.sha256(b).hexdigest() != meta["sha256"][nombre]:
                 raise ValueError("huella inválida: " + nombre)
@@ -104,7 +110,7 @@ def leer(blob):
 
 def restaurar(origen):
     _, archivos = leer(Path(origen).read_bytes())
-    for nombre in ARCHIVOS - DERIVADOS:
+    for nombre in archivos.keys() - DERIVADOS:
         (BASE / nombre).write_bytes(archivos[nombre])
 
 
@@ -133,11 +139,15 @@ def activar(blob, directorio, persistir=True):
         ids = {"aemet-zonas", "clima", "clima-provincias", "clima-temperatura", "clima-viento",
                "dgt-incidencias", "dgt-paneles", "caminos-naturales", "caminos-naturales-poi",
                "denominaciones-origen"}
+        if "carburantes.geojson" in archivos:
+            ids.add("carburantes")
         for k in DERIVADOS:
             base = json.loads((BASE / k).read_bytes())
             nuevo = json.loads(archivos[k])
             if k == "agregados.json":
-                for clave in ("trafico", "clima"):
+                for clave in ("trafico", "clima", "carburantes"):
+                    if clave == "carburantes" and clave not in ids:
+                        continue
                     base[clave] = nuevo[clave]
                 for clave in ("huellas", "huellas_bytes", "sellado"):
                     base.pop(clave, None)

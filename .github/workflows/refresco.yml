@@ -44,7 +44,7 @@ jobs:
           python-version: "3.12"
 
       - name: Dependencias
-        run: pip install --quiet requests
+        run: pip install --quiet requests xlrd==2.0.2
 
       - name: Recuperar la última publicación y las series históricas
         run: |
@@ -97,6 +97,18 @@ jobs:
               echo "::warning title=Fuente caida::$s salio con codigo $rc · se mantiene el fichero anterior"
             fi
           done
+
+      - name: Precios de carburantes y mapas provinciales
+        run: |
+          python scripts/carburantes.py
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from scripts.partir import partir
+          recibo = json.loads(Path("datos/carburantes_recibo.json").read_bytes())
+          if recibo.get("estado") != "heredado":
+              partir("carburantes", "carburantes.geojson", "provincia", "provincia")
+          PY
 
       - name: Catalogo y cifras
         continue-on-error: true

@@ -531,6 +531,23 @@ def main():
                              "url": url, "metodo": met}
 
 
+    if "carburantes" in fuentes:
+        rec = leer("carburantes_recibo.json", {})
+        if rec.get("url"):
+            fuentes["carburantes"]["url"] = rec["url"]
+        if rec.get("url", "").endswith(".xls"):
+            fuentes["carburantes"]["metodo"] = "Excel de estaciones terrestres del Geoportal"
+        if rec.get("estado") == "heredado":
+            fuentes["carburantes"]["aviso"] = "Última descarga válida. " + rec.get("heredado_motivo", "")
+
+    r = leer("corredores_bus_recibo.json", {})
+    if r:
+        fuentes["corredores-bus"] = dict(
+            capa="corredores-bus", titulo="Concesiones de autobús · rutas en proyecto",
+            fuente=r["fuente"], editor="Dirección General de Transporte por Carretera y Ferrocarril",
+            licencia=r["licencia"], features=r["features"], metodo=r["metodo"],
+            descargado=r["generado"], actualizado=None, aviso=r["aviso"],
+            url="https://www.transportes.gob.es/transporte-terrestre")
     r = leer("paradas_autobus_recibo.json", {})
     if r:
         for cid, titulo in (("paradas-autobus", "Paradas de autobús"),

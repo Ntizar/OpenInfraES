@@ -19,7 +19,9 @@ def comprobar(ruta, rec, anterior, digest):
             fs = d.get("features")
             if d.get("type") != "FeatureCollection" or not isinstance(fs, list) or not fs:
                 raise ValueError(f"{ruta}: colección vacía o inválida")
-            if not rec.get("huellas") and rec.get("features", len(fs)) != len(fs):
+            # El total del recibo corresponde al fichero nacional, no a cada provincia.
+            esperado = rec.get("por_fichero", {}).get(ruta.name, rec.get("features", len(fs)))
+            if not rec.get("huellas") and esperado != len(fs):
                 raise ValueError(f"{ruta}: recuento incompatible con el recibo")
 
 

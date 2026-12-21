@@ -2489,6 +2489,9 @@ const CAPAS = [
      catálogo de siempre, y los agentes las encienden con la misma acción `capa` que las demás. */
   { id:"tm-paradas", grupo:"Transporte",subgrupo:"Redes y servicios multimodales", label:"Paradas · todos los modos (NAP)", tipo:"tm", tm:"paradas",
     on:false, color:"#94a3b8", objetos:207943, nota:"207.943 paradas de todas las redes" },
+  { id:"corredores-bus", grupo:"Transporte",subgrupo:"Transporte por autobús", label:"Concesiones de autobús · rutas en proyecto", tipo:"linea", on:false,
+    color:"#0066eb", fichero:"datos/corredores_bus.geojson", peso:3, opacidad:.85,
+    popupTitulo:"nombre", nota:"Anexo III · trazados de proyecto, sin confirmar adjudicación ni servicio" },
   { id:"tm-bus", grupo:"Transporte",subgrupo:"Transporte por autobús", label:"Líneas de autobús · NAP", tipo:"tm", tm:"bus",
     on:false, color:"#f59e0b", objetos:31970, nota:"rutas de autobús de todas las redes" },
   { id:"tm-rail", grupo:"Transporte",subgrupo:"Transporte ferroviario", label:"Tren, metro y tranvía · NAP", tipo:"tm", tm:"rail",
@@ -4046,9 +4049,9 @@ function indicadores(D) {
   if (agr.carburantes) {
     const c = agr.carburantes;
     anade({ id: "carburante", dominio: "transporte", icono: "⛽",
-      valor: nf1(Number(c.gasoleo_mediana)) + " €", etiqueta: "gasóleo A · mediana de hoy",
-      nota: nf(c.n) + " surtidores",
-      ventana: "foto del día · precios comunicados al MITECO",
+      valor: nf1(Number(c.gasoleo_mediana)) + " €", etiqueta: "gasóleo A · mediana",
+      nota: (c.fecha || "Sin fecha") + " · " + nf(c.n) + " surtidores",
+      ventana: "Último dato disponible · " + (c.fecha || "sin fecha") + " · MITECO",
       detalle: [["Gasóleo A · mediana", nf1(Number(c.gasoleo_mediana)) + " €/l"],
                 ["Gasóleo A · mín/máx", nf1(Number(c.gasoleo_min)) + " – " + nf1(Number(c.gasoleo_max)) + " €/l"],
                 ...(c.gasolina_mediana != null
@@ -5357,6 +5360,15 @@ function abrirPanelDato(p, c, latlng) {
   // fuente oficial de la capa
   const f = c.fuenteAtlas || FUENTES?.capas?.[c.fuenteBase || c.id];
   let pie = `<a href="estado.html?capa=${encodeURIComponent(c.id)}" target="_blank" rel="noopener">Fuente y estado del dato ↗</a>`;
+  if (c.id === "corredores-bus") {
+    const boe = (ref, texto) => `<a href="https://www.boe.es/buscar/doc.php?id=BOE-B-${ref}" target="_blank" rel="noopener">${texto} ↗</a>`;
+    if (p.anexo === "C01") {
+      pie += boe("2025-19523", "Anteproyecto de 2025 · corredor 8");
+      pie += boe("2012-28165", "Antecedente de 2012 · formalización VAC-220");
+    } else if (p.anexo === "C02") {
+      pie += boe("2025-13226", "Anteproyecto Madrid–Valencia de 2025 · corredor 12");
+    }
+  }
   if (f) {
     const urlF = urlSegura(f.url);
     const enlace = urlF

@@ -10,6 +10,8 @@ Ojo con el formato: los números vienen con COMA decimal («39,211417») y las c
 llevan espacios y tildes («Precio Gasoleo A», «Longitud (WGS84)»).
 """
 import json
+import math
+from pathlib import Path
 import os
 import subprocess
 import sys
@@ -39,12 +41,44 @@ PRECIOS = {
 }
 
 
+EXCEL = "https://geoportalgasolineras.es/resources/files/preciosEESS_es.xls"
+
+
+def excel(tmp):
+    import xlrd
+    subprocess.run(["curl", "-fsSL", "--max-time", "75", "-o", tmp, EXCEL], check=True)
+    try:
+        sheet = xlrd.open_workbook(tmp).sheet_by_index(0)
+    except xlrd.biffh.XLRDError as exc:
+        raise ValueError("Excel ilegible") from exc
+    fecha = sheet.cell_value(0, 1)
+    campos = {"longitud": "Longitud (WGS84)", "precio gases licuados del petróleo": "Precio GLP",
+              "precio gasóleo a": "Precio Gasoleo A", "precio gasóleo premium": "Precio Gasoleo Premium",
+              "precio biodiésel": "Precio Biodiesel", "precio hidrógeno": "Precio Hidrogeno"}
+    campos.update({k.lower(): k for k in [*PRECIOS, "Latitud", "Provincia", "Municipio", "Rótulo",
+                                         "Horario", "Tipo Venta", "Dirección"]})
+    keys = [campos.get(k.strip().lower()) for k in sheet.row_values(3)]
+    rows = [{k: v for k,v in zip(keys, sheet.row_values(i)) if k} for i in range(4, sheet.nrows)]
+    return {"Fecha": fecha_miteco(fecha).strftime("%d/%m/%Y %H:%M:%S"), "ListaEESSPrecio": rows}
+
+
+def fecha_miteco(s):
+    for fmt in ("%d/%m/%Y %H:%M:%S", "%d/%m/%Y %H:%M"):
+        try:
+            return datetime.datetime.strptime(str(s), fmt)
+        except ValueError:
+            pass
+    raise ValueError("Fecha de MITECO inválida")
+
+
 def num(v):
     if v is None:
         return None
-    s = str(v).strip().replace(".", "").replace(",", ".")
+    s = str(v).strip()
+    if "," in s:
+        s = s.replace(".", "").replace(",", ".")
     try:
-        return round(float(s), 3)
+        return round(float(s), 3) if math.isfinite(float(s)) else None
     except ValueError:
         return None
 
@@ -70,7 +104,7 @@ def descargar(tmp, intentos=2, tope=150):
             if codigo == "200" and os.path.exists(tmp) and os.path.getsize(tmp) > 1000:
                 with open(tmp, "rb") as fh:
                     d = json.loads(fh.read().decode("utf-8-sig"))
-                if d.get("ListaEESSPrecio"):
+                if isinstance(d, dict) and isinstance(d.get("ListaEESSPrecio"), list) and d["ListaEESSPrecio"]:
                     return d, None
                 motivo = "JSON sin estaciones"
         except (subprocess.TimeoutExpired, json.JSONDecodeError, UnicodeDecodeError) as ex:
@@ -101,22 +135,47 @@ def heredar(motivo):
 
 
 def main():
-    tmp = os.path.join(tempfile.gettempdir(), "carburantes_miteco.json")
-    d, motivo = descargar(tmp)
-    if d is None:
-        return heredar(motivo)
+    with tempfile.TemporaryDirectory() as carpeta:
+        tmp = os.path.join(carpeta, "miteco")
+        d, motivo = descargar(tmp, intentos=1)
+        if d:
+            error = publicar(d, URL)
+            if not error:
+                return 0
+            motivo = error
+        try:
+            error = publicar(excel(tmp), EXCEL)
+        except (ImportError, subprocess.CalledProcessError, ValueError, IndexError) as ex:
+            error = str(ex)
+        if error:
+            print("::warning::Sin actualización de carburantes")
+            return heredar(f"{motivo} · Geoportal: {error}")
+        return 0
+
+
+def publicar(d, url):
 
     fecha = d.get("Fecha")
+    rec = Path(DEST.replace(".geojson", "_recibo.json"))
+    anterior = json.loads(rec.read_bytes()) if rec.exists() else {}
+    try:
+        instante = fecha_miteco(fecha)
+        if anterior.get("fecha_dato") and instante < fecha_miteco(anterior["fecha_dato"]):
+            return "fecha anterior al último dato"
+    except ValueError as ex:
+        return str(ex)
     ests = d.get("ListaEESSPrecio", [])
     print("  estaciones en origen: %d · fecha %s" % (len(ests), fecha))
 
     feats, sin_precio = [], 0
     for e in ests:
+        if not isinstance(e, dict):
+            return "estación inválida"
         lat, lon = num(e.get("Latitud")), num(e.get("Longitud (WGS84)"))
         if not lat or not lon or not (-90 < lat < 90 and -20 < lon < 10):
             continue
         precios = {k: num(e.get(origen)) for origen, k in PRECIOS.items()}
-        precios = {k: v for k, v in precios.items() if v is not None}
+        precios = {k: v for k, v in precios.items() if v is not None and v > 0}
         if not precios:
             sin_precio += 1
             continue
@@ -135,7 +194,7 @@ def main():
                       "geometry": {"type": "Point", "coordinates": [lon, lat]}})
 
     gj = {"type": "FeatureCollection", "features": feats}
-    json.dump(gj, open(DEST, "w", encoding="utf-8"), ensure_ascii=False)
+
 
     # estadísticas para el recibo
     diesel = [f["properties"]["gasoleo_a"] for f in feats if "gasoleo_a" in f["properties"]]
@@ -151,8 +210,23 @@ def main():
         m = v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) / 2
         return round(m, 3)
 
+    if any(len(xs) < 0.8 * anterior.get(k, 10000) for xs,k in (
+            (feats, "features"), (diesel, "n_gasoleo_a"), (gas95, "n_gasolina95"))):
+        return "cobertura insuficiente"
+    if not feats or not diesel or not gas95:
+        return "faltan precios nacionales"
+    indice = Path(DEST).with_suffix("") / "index.json"
+    if indice.exists():
+        previas = {p["valor"] for p in json.loads(indice.read_bytes())["partes"]}
+        if {f["properties"]["provincia"] for f in feats} != previas:
+            return "provincias incompletas o distintas"
+    with tempfile.NamedTemporaryFile("w", dir=rec.parent, delete=False, encoding="utf8") as fh:
+        json.dump(gj, fh, ensure_ascii=False, separators=(",", ":"))
+    os.replace(fh.name, DEST)
     kb = os.path.getsize(DEST) / 1024
     recibo = {
+        "url": url, "actualizado": instante.isoformat(),
+        "licencia": "Reutilización con atribución (Ley 37/2007)",
         "features": len(feats), "sin_precio": sin_precio, "fecha_dato": fecha,
         "kb": round(kb), "fuente": "MITECO", "fichero": "carburantes.geojson",
         "gasoleo_a_medio": round(sum(diesel) / len(diesel), 3) if diesel else None,
@@ -170,6 +244,11 @@ def main():
         "con_gnl": sum(1 for f in feats if "gnl" in f["properties"]),
         "con_hidrogeno": sum(1 for f in feats if "hidrogeno" in f["properties"]),
     }
+    if indice.exists():
+        from collections import Counter
+        cantidades = Counter(f["properties"]["provincia"] for f in feats)
+        recibo["por_fichero"] = {p["fichero"]: cantidades[p["valor"]]
+                                 for p in json.loads(indice.read_bytes())["partes"]}
     json.dump(recibo, open(DEST.replace(".geojson", "_recibo.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
 

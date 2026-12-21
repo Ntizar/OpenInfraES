@@ -1129,6 +1129,7 @@
    "features": 11466,
    "url": "https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/",
    "metodo": "GET al JSON de estaciones terrestres; coma decimal",
+   "aviso": "Última descarga válida. HTTP 503",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
@@ -1158,13 +1159,30 @@
    "licencia": "abierta con atribución",
    "actualizado": "2026-12-14",
    "descargado": "2026-12-21",
-   "features": 59,
+   "features": 61,
    "url": "https://www.seismicportal.eu/fdsnws/event/1/query",
    "metodo": "FDSN query con bbox de Espana",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 19528
+   "bytes": 20154
+  },
+  "corredores-bus": {
+   "capa": "corredores-bus",
+   "titulo": "Concesiones de autobús · rutas en proyecto",
+   "fuente": "Ministerio de Transportes y Movilidad Sostenible",
+   "editor": "Dirección General de Transporte por Carretera y Ferrocarril",
+   "licencia": "Reutilización pública sujeta a Ley 37/2007. Condiciones específicas sin verificar.",
+   "features": 542,
+   "metodo": "Itinerario destacado del GeoPDF, ETRS89 UTM 30N a WGS84, simplificación de 12 m.",
+   "descargado": "2026-12-21T15:00:22+00:00",
+   "actualizado": null,
+   "aviso": "Trazados de proyecto. El archivo C01 indica C08 en su cartela. Sin adjudicación verificada.",
+   "url": "https://www.transportes.gob.es/transporte-terrestre",
+   "origen": "pdf",
+   "origen_txt": "PDF",
+   "origen_detalle": "Documento PDF del organismo",
+   "bytes": 19180875
   },
   "paradas-autobus": {
    "capa": "paradas-autobus",
@@ -1223,16 +1241,16 @@
    "fuente": "NASA FIRMS",
    "editor": "NASA LANCE / EOSDIS",
    "licencia": "Datos abiertos NASA (FIRMS/LANCE) · atribución «NASA FIRMS»",
-   "actualizado": "2026-12-21T12:43:11Z",
+   "actualizado": "2026-12-21T14:13:11Z",
    "descargado": "2026-12-21",
-   "features": 5,
+   "features": 12,
    "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/",
    "metodo": "CSV por región de 24 h (MODIS C6.1 y VIIRS NOAA-20), sin clave; píxeles agrupados a 3 km",
    "aviso": "Teledetección, no parte oficial: una quema agrícola o una industria también sale como píxel caliente. La caja peninsular puede incluir focos de Portugal o del sur de Francia en la raya.",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes",
-   "bytes": 1452
+   "bytes": 3425
   },
   "calidad-aire-vivo": {
    "capa": "calidad-aire-vivo",
@@ -1240,16 +1258,16 @@
    "fuente": "MITECO",
    "editor": "MITECO · Índice Nacional de Calidad del Aire",
    "licencia": "Reutilización libre con atribución (© MITECO)",
-   "actualizado": "2026-12-21T11:00:00",
+   "actualizado": "2026-12-21T13:00:00",
    "descargado": "2026-12-21",
-   "features": 524,
+   "features": 531,
    "url": "https://ica.miteco.es/datos/ica-ultima-hora.csv",
    "metodo": "CSV nacional de la última hora; índice ≥10 se divide entre 10 y se marca parcial",
    "aviso": "Datos provisionales y no validados, y el índice es el peor de los contaminantes de esa estación (PM10, PM2,5, O3, NO2, SO2). Una estación «parcial» midió menos contaminantes de los que puede medir.",
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "Fichero descargado del organismo",
-   "bytes": 167379
+   "bytes": 169091
   },
   "peajes": {
    "capa": "peajes",
@@ -1773,15 +1791,15 @@
    "fuente": "Operadores (Renfe)",
    "editor": "GTFS-Realtime",
    "licencia": "condiciones del editor",
-   "actualizado": "2026-12-21T12:43:04",
-   "descargado": "2026-12-21T12:43:13",
-   "features": 468,
+   "actualizado": "2026-12-21T14:13:04",
+   "descargado": "2026-12-21T14:13:12",
+   "features": 477,
    "url": "https://gtfsrt.renfe.com/vehicle_positions.pb",
    "metodo": "protobuf GTFS-RT, refresco continuo",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 133778
+   "bytes": 136065
   },
   "aemet-zonas": {
    "capa": "aemet-zonas",
@@ -1821,15 +1839,15 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-21T13:30",
-   "descargado": "2026-12-21T12:43:13Z",
+   "actualizado": "2026-12-21T15:00",
+   "descargado": "2026-12-21T14:13:13Z",
    "features": 52,
    "url": "https://open-meteo.com/",
    "metodo": "modelo ICON/GFS por provincia sobre el shape de nuts3_es.geojson (consulta en el centroide, pintado en el poligono), paso 15 min",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Interpolación IDW sobre Open-Meteo",
-   "bytes": 48869
+   "bytes": 48883
   },
   "clima-viento": {
    "capa": "clima-viento",
@@ -1837,15 +1855,15 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-21T13:30",
-   "descargado": "2026-12-21T12:43:13Z",
+   "actualizado": "2026-12-21T15:00",
+   "descargado": "2026-12-21T14:13:13Z",
    "features": 52,
    "url": "https://open-meteo.com/",
    "metodo": "interpolacion IDW vectorial sobre rejilla propia, barbas de 2 vertices; rejilla aparte para Canarias",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes",
-   "bytes": 54504
+   "bytes": 54544
   },
   "aeropuertos-evaluacion": {
    "capa": "aeropuertos-evaluacion",
@@ -2372,7 +2390,7 @@
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Interpolación IDW sobre Open-Meteo",
-   "bytes": 48869
+   "bytes": 48883
   },
   "clima": {
    "capa": "clima",
@@ -2380,8 +2398,8 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-21T13:30",
-   "descargado": "2026-12-21T12:43:13Z",
+   "actualizado": "2026-12-21T15:00",
+   "descargado": "2026-12-21T14:13:13Z",
    "features": 52,
    "fecha_dato": null,
    "url": "https://open-meteo.com/",
@@ -6875,5 +6893,5 @@
    "kb": 18
   }
  },
- "total_capas": 399
+ "total_capas": 400
 }

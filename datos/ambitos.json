@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-21T11:08:23Z",
+"generado": "2026-12-21T15:01:11Z",
 "regla": "nacional si >= 20 provincias o bbox > 45% de España; ccaa si una sola comunidad; provincia si una sola; el resto, parcial",
 "capas": {
 "gen-bombeo": {
@@ -5876,6 +5876,76 @@
 "features": null,
 "bbox": null
 },
+"corredores-bus": {
+"ambito": "nacional",
+"etiqueta": "España",
+"provincias": [
+"02",
+"03",
+"04",
+"05",
+"06",
+"08",
+"09",
+"10",
+"12",
+"13",
+"14",
+"15",
+"16",
+"18",
+"19",
+"20",
+"22",
+"23",
+"24",
+"25",
+"26",
+"28",
+"29",
+"30",
+"31",
+"33",
+"34",
+"36",
+"37",
+"39",
+"41",
+"42",
+"43",
+"44",
+"45",
+"46",
+"47",
+"48",
+"49",
+"50"
+],
+"ccaa": [
+"Andalucía",
+"Aragón",
+"Cantabria",
+"Castilla y León",
+"Castilla-La Mancha",
+"Cataluña",
+"Comunidad Valenciana",
+"Comunidad de Madrid",
+"Extremadura",
+"Galicia",
+"La Rioja",
+"Navarra",
+"País Vasco",
+"Principado de Asturias",
+"Región de Murcia"
+],
+"features": 542,
+"bbox": [
+-9.144,
+36.7133,
+2.1398,
+43.576
+]
+},
 "puertos": {
 "ambito": "nacional",
 "etiqueta": "España",
@@ -7250,12 +7320,10 @@
 "29",
 "30",
 "33",
-"34",
 "39",
 "40",
 "41",
 "43",
-"45",
 "46",
 "48",
 "50"
@@ -7274,12 +7342,12 @@
 "Principado de Asturias",
 "Región de Murcia"
 ],
-"features": 396,
+"features": 477,
 "bbox": [
 -8.231,
 36.4087,
 3.1579,
-43.5873
+43.661
 ]
 },
 "calidad-aire-vivo": {
@@ -7344,12 +7412,45 @@
 "Principado de Asturias",
 "Región de Murcia"
 ],
-"features": 523,
+"features": 531,
 "bbox": [
 -17.7755,
 27.7726,
 4.3239,
 43.5705
+]
+},
+"incendios-activos": {
+"ambito": "nacional",
+"etiqueta": "España",
+"motivo": "capa dinámica: su cobertura de hoy no es su ámbito",
+"provincias": [
+"04",
+"06",
+"07",
+"08",
+"11",
+"13",
+"21",
+"24",
+"36",
+"43"
+],
+"ccaa": [
+"Andalucía",
+"Castilla y León",
+"Castilla-La Mancha",
+"Cataluña",
+"Extremadura",
+"Galicia",
+"Illes Balears"
+],
+"features": 12,
+"bbox": [
+-9.0796,
+36.1849,
+3.1237,
+42.4576
 ]
 },
 "aemet-zonas": {
@@ -7431,12 +7532,12 @@
 "Principado de Asturias",
 "Región de Murcia"
 ],
-"features": 56,
+"features": 61,
 "bbox": [
 -18.1,
 27.9184,
 3.9874,
-43.8337
+44.2024
 ]
 },
 "estaciones-gas": {
@@ -10732,8 +10833,8 @@
 "bbox": [
 -18.33,
 27.27,
-3.91,
-43.72
+3.94,
+43.74
 ]
 },
 "miteco-aemet-estaciones-auto": {
@@ -21178,24 +21279,6 @@
 27.739,
 4.3088,
 43.7741
-]
-},
-"incendios-activos": {
-"ambito": "nacional",
-"etiqueta": "España",
-"motivo": "capa dinámica: su cobertura de hoy no es su ámbito",
-"provincias": [
-"07"
-],
-"ccaa": [
-"Illes Balears"
-],
-"features": 2,
-"bbox": [
-2.7307,
-36.521,
-3.4677,
-36.5679
 ]
 }
 }
