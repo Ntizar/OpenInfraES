@@ -1466,7 +1466,7 @@ function encolarPintado() {
     if (c.tipo === "punto") {
       if (c.__paso === pasoPuntos(c, z) && c.__nivel === Math.floor(z) &&
           c.__vista && c.__vista.contains(vista)) continue;
-    } else if (c.__pintadoEn && c.__pintadoEn.contains(vista)) continue;
+    } else if (c.__factor === factorTrazo(z) && c.__pintadoEn && c.__pintadoEn.contains(vista)) continue;
     COLA_PINTADO.push(c);
   }
   COLA_PINTADO.sort((a, b) => (datos[b.id]?.length || 0) - (datos[a.id]?.length || 0));
@@ -3795,20 +3795,12 @@ const CAPAS = [
     nota:"Mapa de Suelos de España 1:1.000.000 (IGN, Atlas Nacional de España), clasificación Soil Taxonomy (USDA): orden, suborden y gran grupo. Escala de país: no sustituye a una calicata ni al mapa de suelos de la CCAA." }
 ];
 
-/* ---------------- banda de zoom: la regla que hace fino el visor ----------------
-   Cada capa vive en una banda [entra, zoomMax]. Entra en `ocultaHasta` (detalle urbano) o en su
-   `zoomMin`, y sale seis niveles más arriba: una capa nacional (zoomMin 6) deja de pintarse a
-   partir de 12, cuando ya sólo se vería una esquina ampliada de sus polígonos; una de calle
-   (ocultaHasta 12) vive hasta 18.
-   Fuera de su banda una capa no se descarga, no se recorta y no se pinta. Es lo que hace que a
-   cada nivel de zoom haya un conjunto distinto —y pequeño— de capas: el mapa no se satura nunca
-   y el presupuesto de memoria da para todo lo que se ve.
-   Se puede fijar a mano con `zoomMax:` en la capa cuando la regla de seis no valga. */
+// Respetar límites explícitos. El detalle disponible no caduca al acercarse.
 for (const c of CAPAS) {
   cartografia.preparar(c);
   const entra = c.ocultaHasta || c.zoomMin || 5;
   if (c.tipo === "wms" && c.id.startsWith("inundacion-")) c.zoomMax = 19;
-  if (!c.zoomMax) c.zoomMax = Math.min(18, entra + 6);
+  if (!c.zoomMax) c.zoomMax = 18;
   if (c.zoomMax < entra) c.zoomMax = entra;
 }
 
@@ -6373,11 +6365,14 @@ const TeselasArcgis = L.TileLayer.extend({
     // HTTP/2; a más zoom, `export` directo al MITMA (HTTP/1.1, 6 en vuelo, sin caché).
     if (coords.z <= 9 && TESELAS_HERMES.has(this.options.id))
       return "datos/teselas-hermes/" + this.options.id + "/" + coords.z + "/" + coords.x + "/" + coords.y + ".png";
-    const z = this._getZoomForUrl(), t = this.getTileSize();
-    const nw = this._crs.pointToLatLng(coords.scaleBy(t), z);
-    const se = this._crs.pointToLatLng(coords.scaleBy(t).add(t), z);
-    const bb = [nw.lng, se.lat, se.lng, nw.lat].map(v => v.toFixed(6)).join(",");
-    return this.options.servicio + "/export?bbox=" + bb + "&bboxSR=4326&imageSR=3857&size=256,256" +
+    // Misma proyección y proporción que la tesela de Leaflet, incluso con zoom fraccionario.
+    const t = this.getTileSize(), p = coords.scaleBy(t);
+    const crs = this._map.options.crs;
+    const nw = crs.project(this._map.unproject(p, coords.z));
+    const se = crs.project(this._map.unproject(p.add(t), coords.z));
+    const bb = [nw.x, se.y, se.x, nw.y].join(",");
+    const lado = L.Browser.retina ? 512 : 256;
+    return this.options.servicio + "/export?bbox=" + bb + "&bboxSR=3857&imageSR=3857&size=" + lado + "," + lado +
       "&format=png24&transparent=true&layers=show:" + this.options.arcgisCapa + "&f=image";
   }
 });
@@ -6922,7 +6917,14 @@ function lienzoDe(c) {
   return c.__lienzo;
 }
 
+// Tres escalas de trazo. Reutilizar geometrías mientras la vista y el estilo sigan vigentes.
+function factorTrazo(z) { return z < 8 ? .62 : z < 12 ? .85 : 1; }
+
 function recortar(c) {
+  if (c.__factor !== factorTrazo(mapa.getZoom())) {
+    c.__claveVista = null;
+    c.__pintadoEn = null;
+  }
   const todo = datos[c.id];
   if (!c.__dibujo || !todo || !todo.length) return;
   /* Capa pequeña (≤ RECORTE_MIN): no hay nada que recortar, se dibuja ENTERA. Antes se salía por
@@ -6987,6 +6989,8 @@ function pintarVector(c, feats) {
 const TROZO_VECTOR = 1500;
 
 function dibujarVector(c, feats) {
+  c.__factor = factorTrazo(mapa.getZoom());
+  c.__tenue = undefined;
   const token = (c.__token = (c.__token || 0) + 1);
   elementos[c.id] = [];
   if (c.__dibujo) capas[c.id].removeLayer(c.__dibujo);
@@ -7005,7 +7009,7 @@ function dibujarVector(c, feats) {
             return w ? w + 2.4 : c.halo;
           };
           L.geoJSON({ type:"FeatureCollection", features:trozo }, {
-            style: (f) => ({ color:"#0b1220", weight:haloDe(f), opacity:.9, fill:false })
+            style: (f) => ({ color:"#0b1220", weight:haloDe(f) * c.__factor, interactive:false, opacity:.9, fill:false })
           }).addTo(destino);
         }
         L.geoJSON({ type:"FeatureCollection", features:trozo },
@@ -7049,7 +7053,7 @@ function objetoVector(c, grande, destino) {
             const trazoPropio = esPoli && c.borde === "propio";
             const trazo = (esPoli && !trazoPropio) ? "rgba(4,7,12,.92)" : col;
             return { color: trazo,
-                     weight: cartografia.geologia[c.id] ? .45 : esPoli ? Math.max(1.2, pesoBase) : peso,
+                     weight: cartografia.geologia[c.id] ? .45 : Math.max(.55, (esPoli ? Math.max(1.2, pesoBase) : peso) * (c.__factor || 1)),
                      opacity: trazoPropio ? .9 : (c.opacidad || .8),
                      fillColor: col, fillOpacity: esPoli ? (c.opacidad || .3) : .12 };
           },
@@ -7257,7 +7261,10 @@ function cajaDeFeats(feats) {
    Es la regla dura del visor: fuera de banda no se descarga, no se recorta y no se pinta. */
 function fueraDeBanda(c, z) {
   const entra = c.ocultaHasta || c.zoomMin || 0;
-  if (z < entra) return "baja";
+  // En una selección manual, zoomMin orienta el estilo vectorial. Los límites
+  // de detalle urbano y los de servicios de imágenes siguen siendo obligatorios.
+  const contexto = c.__manual && !c.ocultaHasta && c.tipo !== "wms" && c.tipo !== "xyz";
+  if (z < entra && !contexto) return "baja";
   if (z > (c.zoomMax || 18)) return "alta";
   return null;
 }
@@ -7265,7 +7272,7 @@ function fueraDeBanda(c, z) {
 /* ¿Esta capa puede verse con la vista y el zoom de ahora? Sin datos todavía, se responde que sí
    (mejor pedir de más que dejar un hueco en el mapa). */
 function seVe(c, vista, z) {
-  if (fueraDeBanda(c, z) && !c.__manual) return false;
+  if (fueraDeBanda(c, z)) return false;
   const b = c.__bbox;
   if (!b) return true;
   return !(b[1] > vista.getNorth() || b[3] < vista.getSouth() ||
@@ -7643,7 +7650,7 @@ function cargar(c) {
       fetch(c.fichero).then(r => r.json()).then(j => {
         c.fechaDato = (j.fecha || "").slice(0, 10);
         montar(c.plantilla.replace("{fecha}", j.fecha_api), {
-          tms: !!j.tms, minZoom: j.zoom_min, maxZoom: j.zoom_max,
+          tms: !!j.tms, minZoom: j.zoom_min, maxNativeZoom: j.zoom_max ?? 18,
           bounds: Array.isArray(j.limites)
             ? L.latLngBounds([j.limites[2], j.limites[1]], [j.limites[0], j.limites[3]]) : null
         });
@@ -7665,7 +7672,9 @@ function cargar(c) {
     }
     const capa = c.servicioArcgis ? new TeselasArcgis(null, {
       pane:"wmsPane", maxZoom:19, updateWhenZooming:false, servicio:c.servicioArcgis, arcgisCapa:c.arcgisCapa, id:c.id,
-      errorTileUrl:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==",
+      // La pirámide local empieza en z6. Las celdas vacías se omiten en disco.
+      minNativeZoom: TESELAS_HERMES.has(c.id) ? 6 : 5,
+      errorTileUrl: L.Util.emptyImageUrl,
       opacity: c.opacidad != null ? c.opacidad : 1, attribution: c.atribucion || "",
       zIndex: c.zIndex != null ? c.zIndex : 350
     }) : L.tileLayer.wms(c.url, {
@@ -7793,7 +7802,7 @@ function ponerCapa(id, on, silencioso) {
       const z = fuera === "baja" ? (c.ocultaHasta || c.zoomMin || 0) : (c.zoomMax || 18);
       if (Math.abs(z - mapa.getZoom()) > 0.01) {
         mapa.setView(mapa.getCenter(), z);
-        avisoZoom(`«${c.label}» se ve desde zoom ${z}: te he acercado`);
+        avisoZoom(`«${c.label}» · zoom ajustado a ${z}`);
       }
     }
     if (c.colorCampo || c.colorPorEscala) { ULTIMA_CON_COLOR = id; window.__leyendaOff = false; }
@@ -7925,7 +7934,7 @@ function aplicarBandaZoom() {
   const puntos = [], vectores = [];
   for (const c of CAPAS) {
     if (!c.__encendida || !capas[c.id]) continue;
-    if (!c.__manual && fueraDeBanda(c, z)) { c.__fondo = false; continue; }
+    if (fueraDeBanda(c, z)) { c.__fondo = false; continue; }
     (c.tipo === "punto" ? puntos : vectores).push(c);
   }
   puntos.sort((a, b) =>
@@ -7936,10 +7945,10 @@ function aplicarBandaZoom() {
   const turno = new Set(puntos.slice(0, TOPE_PUNTOS));
   for (const c of CAPAS) {
     if (!c.__encendida || !capas[c.id]) continue;
-    const dentro = !fueraDeBanda(c, z) || (!!c.__manual && c.tipo !== "wms");
+    const dentro = !fueraDeBanda(c, z);
     if (c.tipo === "wms") {
       const n = document.getElementById("n-"+c.id);
-      if (n) n.textContent = dentro ? "WMS" : (z < c.zoomMin ? "z ≥ "+c.zoomMin : "z ≤ "+c.zoomMax);
+      if (n) n.textContent = dentro ? "WMS" : (fueraDeBanda(c,z) === "baja" ? "z ≥ "+(c.ocultaHasta || c.zoomMin) : "z ≤ "+c.zoomMax);
     }
     const debe = dentro && (c.tipo !== "punto" || turno.has(c));
     const esta = mapa.hasLayer(capas[c.id]);
@@ -7970,11 +7979,11 @@ function estado() {
   for (const c of CAPAS) {
     if (!(c.ocultaHasta || c.zoomMin)) continue;
     const f = document.querySelector('.fila[data-fila="' + CSS.escape(c.id) + '"]');
-    if (f) f.classList.toggle("fuera", zAhora < (c.ocultaHasta || c.zoomMin));
+    if (f) f.classList.toggle("fuera", !!fueraDeBanda(c, zAhora));
   }
   const activas = seleccionadas();
   pintarMesa(activas);
-  $("#volver-mapa").textContent = activas.length ? "Ver mapa · " + activas.length + " activas" : "Ver mapa";
+  $("#volver-mapa").textContent = activas.length ? "Ver mapa · " + activas.length + (activas.length === 1 ? " activa" : " activas") : "Ver mapa";
   $("#s-capas").textContent = activas.length + "/" + CAPAS.length;
   /* sin capas, el boton de capas avisa con un punto: nada de cartel en mitad del mapa */
   document.getElementById("btn-hud")?.classList.toggle("sugerir", activas.length === 0);
