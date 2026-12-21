@@ -5843,7 +5843,7 @@ def manejar(peticion: dict) -> dict | None:
                 "serverInfo": {"name": SERVIDOR, "version": VERSION},
                 "instructions": (
                     "OpenInfraES: agrupador de datos de España (infraestructura, territorio y economía) "
-                    "servido por MCP — 375 capas con objetos, 398 fichas de catálogo, sin clave.\n"
+                    "servido por MCP — más de 375 capas con objetos, sin clave.\n"
                     "1) Si no sabes qué herramienta usar: es.puedo_responder con la pregunta, o "
                     "es.capa.lista → es.capa.esquema → es.capa.consulta / es.capa.agregado / es.capa.cerca. "
                     "Las 5 herramientas es.capa.* cubren todas las capas.\n"
