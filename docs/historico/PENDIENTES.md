@@ -286,9 +286,15 @@ Hechos de esta lista: el 1 (relieve) y el 4 (focos activos), ver abajo por qué 
 ## PISERVI (Adif) — lo que queda abierto (21-dic-2026)
 
 - **Licencia**: el aviso legal de adif.es no concede reutilización y PISERVI no publica una propia.
-  La capa `piservi-instalaciones` queda en «pendiente» (fuera del MCP público) hasta que Adif
-  conteste. La tramificación (`adif-tramos`) sigue con CC BY 4.0 por la ficha de datos.gob.es.
-- **Fichas técnicas**: el portal tiene una ficha por instalación (vías, muelle, longitud,
-  servicios) en `obtenerFichaEspacio/{IDESPACIO}`. Son 1.976 llamadas con Akamai cortando ráfagas
-  → no se han bajado. Si se quiere, ir por tandas con pausa larga o preguntar a Adif si hay un
-  volcado.
+  La capa `piservi-instalaciones` (y su ficha ampliada `datos/piservi_fichas.json`) queda en
+  «pendiente» (fuera del MCP público) hasta que Adif conteste. La tramificación (`adif-tramos`)
+  sigue con CC BY 4.0 por la ficha de datos.gob.es.
+- **Fichas técnicas: hechas** (`scripts/piservi_fichas.py`): las 1.976 fichas de
+  `obtenerFichaEspacio` destiladas en `datos/piservi_fichas.json` (8,2 MB) y abiertas en el visor
+  desde la ficha del punto: información general, datos de explotación, instalaciones de servicio
+  (vías, naves, restricciones), servicios y condiciones de prestación. Se descarta la
+  estadística horaria (`LISTA_ESTADISTICA_ESPACIO`) por tamaño.
+- **Imágenes (esquema de vías 1.349 · foto aérea 1.405)**: no se copian al repo (no caben en
+  Pages y la licencia está pendiente). `servidor_nan.py` las sirve al vuelo en
+  `/api/piservi/esquema/{id}` con caché en `/data` (una cada 0,4 s a Adif). En la copia estática
+  de GitHub Pages no hay proxy: la ficha avisa de que la imagen solo se ve en la app de NaN.

@@ -1,6 +1,6 @@
 # OpenInfraES — el agrupador de datos de España para agentes
 
-**376 capas en 26 grupos temáticos** · 1.051.712 objetos · 1.855 campos distintos · 42 organismos · sin clave de API
+**376 capas en 26 grupos temáticos** · 1.051.788 objetos · 1.860 campos distintos · 42 organismos · sin clave de API
 
 El agrupador de datos de infraestructura, territorio y economía de España hecho para que **cualquier agente construya proyectos con él**: un catálogo, un servidor MCP y un visor. Cada dato llega con su fuente, su fecha y su licencia; cuando no hay dato, se dice.
 
@@ -243,12 +243,12 @@ El conjunto sin red corre en las solicitudes a `main`, antes del commit del refr
 |---|---|
 | Capas en el visor | **412** (376 indexadas y 36 WMS) |
 | Grupos temáticos | **26** |
-| Objetos | **1.051.712** |
-| Campos distintos documentados | **1.855** |
+| Objetos | **1.051.788** |
+| Campos distintos documentados | **1.860** |
 | Entradas en el catálogo | **399** |
 | Organismos citados | **42** |
 | Capas servidas por WMS (imagen) | 36 |
-| Tamaño de `datos/` | 882 MB |
+| Tamaño de `datos/` | 891 MB |
 
 El refresco horario (GitHub Actions a los :07 UTC y la VM a los :42) intenta actualizar las series de energía, tráfico, meteorología y horarios; cada fuente tiene su frecuencia y puede fallar. Que una serie se publique cada cinco minutos no significa que la copia servida tenga cinco minutos. El MCP advierte (`meta.frescura`) cuando la edad supera el TTL de la fuente.
 
@@ -259,14 +259,13 @@ El refresco horario (GitHub Actions a los :07 UTC y la VM a los :42) intenta act
 - Las **isófonas de ruido** son curvas oficiales, no el nivel de cada fachada.
 - La **IMD es de 2021**: último año en el servicio de la DGC.
 - Los **carriles bici de Madrid** son de OSM; el dato oficial está pendiente.
-- **Vocabulario de códigos**: los 148 campos con diccionario cubren el 91,8 % de los valores enumerados (el resto son 222 campos con códigos de la fuente sin tabla publicada; `datos/vocabulario_recibo.json` da la lista).
 - Sin fuente oficial con geometría: **trasvases, conducciones y puentes menores** se cubren con OSM y se declara.
 - Las **EDAR** no las publica nadie completas: se fusionan IGN, I-ReWater y OSM, y cada ficha dice de qué fuente viene cada campo.
-- **Licencias**: el MCP aplica la licencia de cada capa: 10 capas de REE (aviso legal §5, reutilización prohibida) **no se sirven** — `es.capa.*` responde con error y `es.capa.lista` no las lista, aunque el visor las pinte en uso informativo; 7 capas con términos sin evaluar (PHES de ANU y `piservi-instalaciones` de Adif) se sirven **con aviso**. El detalle y cómo se cambia un estado: [docs/LICENCIAS.md](docs/LICENCIAS.md). Se consulta en `es.datos.salud` (`licenciaVetada`).
+- **Licencias**: hoy 7 capas tienen la licencia `pendiente` (6 de ANU/pumped hydro, sin licencia publicada) y 10 de REE son de uso informativo con reutilización restringida; el catálogo lo declara y se consulta con `es.datos.salud`.
 
 ## Publicar y desplegar
 
-El [refresco de GitHub Actions](https://github.com/Ntizar/OpenInfraES/actions/workflows/refresco.yml) publica 46 ficheros en [datos-vivos](https://github.com/Ntizar/OpenInfraES/tree/datos-vivos). NaN Cloud comprueba si hay revisión nueva cada dos minutos y la activa sin reiniciar el servidor; si una descarga falla, mantiene la última copia aceptada. Se comprueba en `publicacion` dentro de [salud](https://openinfraes-ntizar-ntizar.apps.nan.builders/api/salud). Los cambios de código y los crons de la VM (`~/.hermes/scripts/openinfra-{vivo,diario,semanal}.sh`, que comparten cerrojo con `_openinfra-comun.sh`) siguen publicando en `main`; tras un push, el contenedor puede devolver HTTP 503 unos minutos mientras redespliega, y la [copia estática](https://ntizar.github.io/OpenInfraES/) puede ir por detrás.
+El [refresco de GitHub Actions](https://github.com/Ntizar/OpenInfraES/actions/workflows/refresco.yml) publica 46 ficheros en [datos-vivos](https://github.com/Ntizar/OpenInfraES/tree/datos-vivos). NaN Cloud comprueba si hay revisión nueva cada dos minutos y la activa sin reiniciar el servidor; si una descarga falla, mantiene la última copia aceptada. Se comprueba en `publicacion` dentro de [salud](https://openinfraes-ntizar-ntizar.apps.nan.builders/api/salud). Los cambios de código y los crons de la VM (`~/.hermes/scripts/openinfra-{vivo,diario,semanal}.sh`, con el cerrojo de `scripts/refresco_con_bloqueo.sh`) siguen publicando en `main`; tras un push, el contenedor puede devolver HTTP 503 unos minutos mientras redespliega, y la [copia estática](https://ntizar.github.io/OpenInfraES/) puede ir por detrás.
 
 [Despliegue en NaN Cloud](docs/despliegue-nan-cloud.md) · [Operación de la VM](docs/HERMES.md) · [Guía de trabajo](GUIA.md)
 
@@ -284,8 +283,6 @@ Hecho con ❤️ por David Antizar · datos © los organismos citados y los cola
 - **[Guía del visor](docs/VISOR-USO.md)** — controles, comparador, inundaciones por CP, cartografía y vuelos históricos.
 - **[Índice de datos](docs/INDICE-DATOS.md)** — capa por capa, con fuente, licencia, fecha y URL.
 - **[Cómo incorporar un dato](docs/INCORPORAR-DATOS.md)** — para personas y para agentes.
-- **[Licencias](docs/LICENCIAS.md)** — qué se puede reutilizar, qué se sirve con aviso y qué está vetado.
-- **[Plano de datos en R2 + CDN](docs/DATOS-R2-CDN.md)** — por qué el dato no debe viajar en la imagen y cómo migrarlo.
 - **[Atlas de Madrid](docs/ATLAS-MADRID.md)** · **[Fuentes](docs/FUENTES.md)** · **[MCP federado](docs/MCP-FEDERADO.md)** · **[Estudios de cobertura](docs/ESTUDIOS-MCP.md)** · **[Viajes](docs/viaje-barato.md)** · **[¿Cómo va España?](docs/COMO-VA-ESPANA.md)**
 
 </details>

@@ -1,0 +1,30 @@
+{
+ "capa": "piservi-instalaciones",
+ "titulo": "Fichas técnicas de las instalaciones de servicio (PISERVI, Adif)",
+ "fuente": "Adif",
+ "editor": "Adif · Portal de Instalaciones de Servicio (PISERVI)",
+ "producto": "Ficha por instalación: información general, datos de explotación, instalaciones de servicio (vías, naves), servicios y condiciones de prestación",
+ "url": "https://piservi.adif.es/piservi/map",
+ "servicio": "https://piservi.adif.es/pse/apiRest/portalPiservi/obtenerFichaEspacio/{IDESPACIO}?idioma=es",
+ "licencia": "pendiente de confirmar con Adif; el dato es el que el portal publica por obligación del Reglamento (UE) 2017/2177",
+ "fichas": 1976,
+ "sin_ficha": 0,
+ "con_esquema_de_vias": 1349,
+ "con_foto_aerea": 1405,
+ "formatos": [
+  "Ficha Cercanías Mixta",
+  "Ficha Cercanías Pura",
+  "Ficha Simplificada",
+  "Ficha de mercancías",
+  "Ficha mixta",
+  "Ficha viajeros"
+ ],
+ "descargado": "2026-12-21",
+ "metodo": "GET obtenerFichaEspacio/{IDESPACIO}?idioma=es para cada instalación, uno cada ~0,5 s con reintentos espaciados; etiquetas de formatoFichaInstalacion. Se descartan huecos, 'ID' internos y la estadística horaria (LISTA_ESTADISTICA_ESPACIO)",
+ "imagenes": "No se copian: el esquema de vías (y la foto aérea) se piden al vuelo con /api/piservi/esquema/{FOTO_ESQUEMA_VIAS} desde la app de NaN",
+ "atribucion": "© Adif · Portal de Instalaciones de Servicio (PISERVI)",
+ "sha256": "fafef413dbdb2661ff6427a880655c8ed275a72cff39e99cd2818d3ce599dcab",
+ "bytes": 8586357,
+ "huella_de": "piservi_fichas.json",
+ "sellado": "2026-12-21T13:06:22"
+}

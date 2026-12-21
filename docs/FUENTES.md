@@ -252,14 +252,31 @@ sobre la Red, de publicación obligatoria por la Directiva (UE) 2012/34 y el Reg
     el Basic auth público que va en el bundle (`scripts/piservi.py`). Akamai contesta **403** sin
     cabeceras de navegador (UA, Accept, Origin, Referer, `Sec-Fetch-*`) y también en ráfagas: una
     sola llamada con reintentos espaciados.
+  - Ficha técnica de cada instalación: `GET .../obtenerFichaEspacio/{IDESPACIO}?idioma=es`, una
+    a una (1.976 llamadas, ~0,5 s entre ellas, reanudable con caché en `.cache/piservi/`);
+    `scripts/piservi_fichas.py` las guarda destiladas en `datos/piservi_fichas.json` (8,2 MB):
+    información general, datos de explotación, instalaciones de servicio (vías con y sin andén,
+    vías de mercancías con longitud útil, naves, colindantes, restricciones temporales),
+    servicios básicos/auxiliares con prestador y condiciones económicas, condiciones de
+    prestación y los años de la Declaración sobre la Red. Las etiquetas salen de
+    `formatoFichaInstalacion/{IDESPACIO}` (6 formatos de ficha). El visor las abre desde la
+    ficha del punto (`c.fichas` en `index.html`).
+  - Esquema de vías y foto aérea: son imágenes JPEG (~300 KB cada una; las tienen 1.349 y 1.405
+    instalaciones). **No se copian**: el visor las pide a `/api/piservi/esquema/{id}` y
+    `servidor_nan.py` las trae de `.../obtenerImagen/{id}` con caché en `/data` (una cada 0,4 s).
+    Solo funciona en la app de NaN; en la copia estática de Pages se avisa. Motivo: 1.349 ×
+    300 KB no cabe en Pages (límite 1 GB, el repo ya va por 950 MB) y la licencia está pendiente.
 - **Licencia**: **pendiente de confirmar**. La tramificación se declara CC BY 4.0 en la ficha de
   datos.gob.es del WFS de Adif; el aviso legal de adif.es no tiene cláusula de reutilización y el
   portal PISERVI no publica la suya. La capa de instalaciones queda en «pendiente» hasta que Adif
   responda.
 - **Frecuencia**: trimestral declarada (en realidad se renueva con la Declaración sobre la Red).
-- **Alimenta**: `adif-tramos` (1.176 tramos en servicio, 19.298 vértices tras simplificar) y
-  `piservi-instalaciones` (1.976 instalaciones en 8 familias).
+- **Alimenta**: `adif-tramos` (1.176 tramos en servicio, 19.298 vértices tras simplificar),
+  `piservi-instalaciones` (1.976 instalaciones en 8 familias) y su ficha ampliada
+  `datos/piservi_fichas.json` (1.976 fichas; 1.349 con esquema de vías y 1.405 con foto aérea,
+  servidas al vuelo).
 - **Limitaciones**: la tramificación es solo red en servicio (`COD_ESTADO='EX'`) y no dice tráfico
-  (eso es `nap-*`). Las instalaciones dicen dónde y de quién son, no qué trenes paran; la categoría
-  (1-6) solo viene en estaciones de viajeros; las fichas técnicas (vías, longitud, servicios) se
-  piden de una en una al portal y no se han descargado. El WFS de IDEADIF sigue dando 403.
+  (eso es `nap-*`). Las fichas traen el tráfico anual y los servicios que declara Adif
+  (incluida la estadística horaria que se descarta por pesada), no lo que publica cada operador;
+  la categoría (1-6) solo viene en estaciones de viajeros. El WFS de IDEADIF sigue dando 403. Las
+  imágenes (esquema de vías, foto aérea) no están en el repo: solo se ven en la app de NaN.

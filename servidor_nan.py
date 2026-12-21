@@ -11,6 +11,7 @@ Claves:
   primera vez, para no meterlos en la imagen ni en el repo.
 - Puerto 3000, que es el que espera NaN CLOUD.
 """
+import base64
 import json
 import canal_datos
 import contextvars
@@ -418,6 +419,47 @@ def ruta_segura(ruta):
     return destino
 
 
+# --- imágenes de PISERVI (esquema de vías y foto aérea) ---------------------------------------
+# No se copian al repo (son ~1.400 de ~300 KB y GitHub Pages está en su límite): se piden al
+# vuelo a Adif, una cada 0,4 s, y se guardan en /data para no repetir. El id es el
+# FOTO_ESQUEMA_VIAS/FOTO_AEREA que trae datos/piservi_fichas.json.
+PISERVI_IMAGEN = "https://piservi.adif.es/pse/apiRest/portalPiservi/obtenerImagen/"
+PISERVI_CACHE = os.path.join(DATOS, "piservi_imagenes")
+_piservi_cerradura = threading.Lock()
+_piservi_ultima = [0.0]
+
+
+def imagen_piservi(foto):
+    """Bytes de la imagen `foto` de PISERVI; caché en /data, pausa de 0,4 s entre bajadas."""
+    os.makedirs(PISERVI_CACHE, exist_ok=True)
+    destino = os.path.join(PISERVI_CACHE, foto + ".jpg")
+    if os.path.exists(destino):
+        with open(destino, "rb") as f:
+            return f.read()
+    with _piservi_cerradura:
+        if os.path.exists(destino):
+            with open(destino, "rb") as f:
+                return f.read()
+        espera = 0.4 - (time.time() - _piservi_ultima[0])
+        if espera > 0:
+            time.sleep(espera)
+        _piservi_ultima[0] = time.time()
+        from scripts import piservi as pv
+        req = urllib.request.Request(PISERVI_IMAGEN + foto, headers=pv.CABECERAS)
+        with urllib.request.urlopen(req, timeout=30) as r:
+            crudo = r.read().strip()
+        texto = crudo.decode("utf-8", "replace").strip()
+        if texto.startswith('"') and texto.endswith('"'):
+            texto = texto[1:-1]
+        img = base64.b64decode(texto, validate=False)
+        if not (img.startswith(b"\xff\xd8") or img.startswith(b"\x89PNG")):
+            raise ValueError("PISERVI no devolvió una imagen")
+        with open(destino + ".tmp", "wb") as f:
+            f.write(img)
+        os.replace(destino + ".tmp", destino)
+    return img
+
+
 def carga_json(relativo):
     """Índice de transporte en /data, descargado de la web si falta."""
     with _lock:
@@ -781,6 +823,27 @@ class Handler(BaseHTTPRequestHandler):
 
     # --- API ---
     def api(self, ruta):
+        if ruta.startswith("/api/piservi/esquema/"):
+            foto = ruta[len("/api/piservi/esquema/"):]
+            if not re.fullmatch(r"[0-9]{1,9}", foto):
+                return self._json({"error": "Indica el número de imagen de PISERVI"}, 400)
+            if not _mcp_limite(self._mcp_ip()):
+                return self._json({"error": "Demasiadas consultas"}, 429)
+            try:
+                img = imagen_piservi(foto)
+            except urllib.error.HTTPError as e:
+                return self._json({"error": "PISERVI contestó %s" % e.code}, 502)
+            except Exception:  # noqa: BLE001 — red, timeout o imagen inesperada
+                return self._json({"error": "No se pudo traer la imagen de PISERVI"}, 502)
+            self.send_response(200)
+            self.send_header("Content-Type", "image/jpeg")
+            self.send_header("Content-Length", str(len(img)))
+            self.send_header("Cache-Control", "public, max-age=604800")
+            self.send_header("Access-Control-Allow-Origin", "*")
+            self.end_headers()
+            if self.command != "HEAD":
+                self.wfile.write(img)
+            return
         if ruta == "/api/inundacion":
             from scripts.inundacion import consultar
             from urllib.parse import parse_qs, urlsplit

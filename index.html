@@ -486,6 +486,18 @@
   #panel-dato [data-territorio] .pd-k {display:grid;grid-template-columns:1fr auto;gap:8px}
   #panel-dato .pd-sec { margin:11px 0 3px; font-size:9.8px; text-transform:uppercase; letter-spacing:.09em;
     color:var(--suave); }
+  /* ficha ampliada (PISERVI): secciones, tablas y esquema de vías */
+  #panel-dato [data-ficha] summary, #panel-dato [data-ficha2] summary { cursor:pointer; padding:7px 0; font-weight:600; }
+  #panel-dato [data-ficha] .pd-tabla { overflow-x:auto; margin:2px 0 8px; }
+  #panel-dato [data-ficha] table { border-collapse:collapse; font-size:11px; width:100%; }
+  #panel-dato [data-ficha] th { text-align:left; font-weight:600; color:var(--suave); padding:3px 8px 3px 0;
+    border-bottom:1px solid var(--borde); white-space:nowrap; }
+  #panel-dato [data-ficha] td { padding:3px 8px 3px 0; border-bottom:1px dotted var(--borde);
+    vertical-align:top; white-space:nowrap; }
+  #panel-dato [data-ficha] td:last-child { white-space:normal; min-width:110px; }
+  #panel-dato [data-ficha] a { color:var(--cian); }
+  #panel-dato .pd-esquema { display:block; width:100%; height:auto; margin:4px 0 8px;
+    border:1px solid var(--borde); border-radius:6px; background:#fff; }
   #panel-dato .pd-cerca { display:flex; flex-direction:column; }
   #panel-dato .pd-cerca a { display:flex; justify-content:space-between; gap:10px; align-items:baseline;
     color:var(--tinta); text-decoration:none; font-size:12px; padding:3px 0;
@@ -2633,6 +2645,7 @@ const CAPAS = [
   { id:"piservi-instalaciones", grupo:"Transporte", label:"Instalaciones de servicio ferroviario (PISERVI, Adif)", tipo:"punto", on:false,
     color:"#f59e0b", fichero:"datos/piservi_instalaciones.geojson", radio:4.2,
     zoomMin:6, popupTitulo:"nombre", colorCampo:"color", etiquetaCampo:"familia",
+    fichas:"datos/piservi_fichas.json",
     campos:["tipo","usos","titular","municipio","provincia","comunidad","direccion","codigo_postal","categoria","codigo"],
     etiquetas:{tipo:"Tipo de instalación", familia:"Familia", usos:"Usos", titular:"Titular",
       comunidad:"Comunidad autónoma", municipio:"Municipio",
@@ -5225,6 +5238,61 @@ async function fichaTerritorial(cod, nodo) {
   }
 }
 
+/* Ficha ampliada de una instalación (PISERVI): el JSON de la capa (`c.fichas`) trae secciones,
+   etiquetas, tablas y una ficha por id. La imagen del esquema no está en el repo: la sirve el
+   proxy /api/piservi/esquema/{id} de la app de NaN; en la copia estática de Pages no existe y
+   se dice, sin dejar la imagen rota. */
+const FICHAS_AMP = {};
+const FICHA_SIN_IMG = "Imagen no disponible en esta copia: el esquema de vías y la foto aérea se sirven solo desde la app de NaN (openinfraes-ntizar-ntizar.apps.nan.builders) para no copiar 1.400 imágenes de Adif.";
+function fichaAmpliadaHtml(D, f, nombre) {
+  const et = D.etiquetas || {}, c = f.c || {}, t = f.t || {};
+  const sub = s => String(s).replace(/\{a1\}/g, c.a1 || "").replace(/\{a2\}/g, c.a2 || "");
+  const celda = v => {
+    if (v === null || v === undefined || v === "") return "—";
+    const s = String(v);
+    return /^https?:\/\//i.test(s) && urlSegura(s)
+      ? `<a href="${urlSegura(s)}" target="_blank" rel="noopener noreferrer">ver ↗</a>`
+      : esc(s);
+  };
+  let html = f.f ? `<div class="pd-nota">Ficha PISERVI: ${esc(f.f)}</div>` : "";
+  for (const s of D.secciones || []) {
+    let bloque = "";
+    for (const k of s.campos || []) {
+      if (c[k] === undefined || c[k] === null || c[k] === "") continue;
+      bloque += `<div class="pd-k"><span>${esc(et[k] || k)}</span><span>${celda(c[k])}</span></div>`;
+    }
+    for (const tid of s.tablas || []) {
+      const filas = t[tid], def = (D.tablas || {})[tid];
+      if (!filas || !filas.length || !def) continue;
+      const cols = def.columnas || [];
+      bloque += `<div class="pd-sec">${esc(def.titulo || tid)} · ${filas.length}</div>` +
+        `<div class="pd-tabla"><table><tr>${cols.map(x => `<th>${esc(sub(x[1]))}</th>`).join("")}</tr>` +
+        filas.map(r => `<tr>${cols.map((_, i) => `<td>${celda(r[i])}</td>`).join("")}</tr>`).join("") +
+        `</table></div>`;
+    }
+    if (s.imagen) {
+      const alt = nombre ? " · " + String(nombre) : "";
+      if (f.esq) bloque += `<div class="pd-sec">Esquema de vías</div>` +
+        `<img class="pd-esquema" loading="lazy" alt="Esquema de vías${esc(alt)}" src="/api/piservi/esquema/${esc(f.esq)}">`;
+      if (f.foto) bloque += `<details data-ficha2><summary>Foto aérea</summary>` +
+        `<img class="pd-esquema" loading="lazy" alt="Foto aérea${esc(alt)}" src="/api/piservi/esquema/${esc(f.foto)}"></details>`;
+    }
+    if (bloque) html += `<div class="pd-sec">${esc(s.titulo)}</div>${bloque}`;
+  }
+  return html;
+}
+function pintaImagenesFicha(caja) {
+  for (const img of caja.querySelectorAll("img.pd-esquema")) {
+    const fallo = () => {
+      const aviso = document.createElement("div");
+      aviso.className = "pd-nota";
+      aviso.textContent = FICHA_SIN_IMG;
+      img.replaceWith(aviso);
+    };
+    img.addEventListener("error", fallo);
+    if (img.complete && img.naturalWidth === 0) fallo();
+  }
+}
 function abrirPanelDato(p, c, latlng) {
   cerrarPanelesDerecha("dato");
   const panel = document.getElementById("panel-dato");
@@ -5384,6 +5452,7 @@ function abrirPanelDato(p, c, latlng) {
     (disponible ? '<details data-territorio><summary>Ficha del '+escalaLocal+' · '+esc(localId)+'</summary><div></div></details>' : "") +
 
     foto +
+    (c.fichas ? '<details data-ficha><summary>Ficha PISERVI · explotación, vías y servicios</summary><div></div></details>' : "") +
     (hl ? `<div class="pd-hl">${hl}</div>` : "") +
     (familiaLago ? '<details data-serie><summary>Serie histórica · MITECO</summary><div style="white-space:pre-line"></div></details>' : "") +
     '<details data-original><summary>Todos los atributos disponibles</summary></details>' +
@@ -5448,6 +5517,26 @@ function abrirPanelDato(p, c, latlng) {
     } catch {
       salida.textContent = "Histórico no disponible. Cierra y abre para reintentar.";
     } finally { delete serie.dataset.cargando; }
+  };
+  const fichaDet = cuerpo.querySelector("[data-ficha]");
+  if (fichaDet) fichaDet.ontoggle = async () => {
+    if (!fichaDet.open || fichaDet.dataset.ocupado) return;
+    fichaDet.dataset.ocupado = "1";
+    const salida = fichaDet.querySelector("div");
+    salida.textContent = "Cargando ficha de PISERVI…";
+    try {
+      if (!FICHAS_AMP[c.fichas])
+        FICHAS_AMP[c.fichas] = fetch(c.fichas + "?v=" + encodeURIComponent(VER_DATOS))
+          .then(r => { if (!r.ok) throw Error(r.status); return r.json(); });
+      const D = await FICHAS_AMP[c.fichas];
+      const f = D.fichas && D.fichas[String(p.id)];
+      salida.innerHTML = f ? fichaAmpliadaHtml(D, f, p.nombre)
+        : "PISERVI no publica ficha de esta instalación.";
+      pintaImagenesFicha(salida);
+    } catch {
+      salida.textContent = "Ficha de PISERVI no disponible. Cierra y abre para reintentar.";
+      delete fichaDet.dataset.ocupado;
+    }
   };
   const bj = document.getElementById("pd-json");
   if (bj) bj.onclick = ev => {

@@ -709,6 +709,17 @@ def main():
             "url": r.get("url"),
             "metodo": r.get("metodo"),
         }
+        rf = leer("piservi_fichas_recibo.json", {})
+        if rf:
+            fuentes["piservi-instalaciones"]["fichas"] = rf.get("fichas")
+            fuentes["piservi-instalaciones"]["con_esquema_de_vias"] = rf.get("con_esquema_de_vias")
+            fuentes["piservi-instalaciones"]["metodo"] = (
+                (fuentes["piservi-instalaciones"].get("metodo") or "") +
+                "; y la ficha técnica de cada instalación (obtenerFichaEspacio: información "
+                "general, datos de explotación, vías, servicios y condiciones de prestación; "
+                "%s fichas, %s con esquema de vías, que se sirve al vuelo por "
+                "/api/piservi/esquema/{id} sin copiarlo)" %
+                (rf.get("fichas"), rf.get("con_esquema_de_vias")))
 
     # --- DGT: NAP de Trafico (DATEX II) ---
     for capa, fich, titulo, ds in (
