@@ -1,14 +1,14 @@
 {
  "paso": 0.05,
- "generado": "2026-12-21T18:13:20Z",
+ "generado": "2026-12-21T19:13:12Z",
  "capas": {
   "gtfsrt": {
-   "total": 467,
-   "celdas": 212,
-   "bytes": 3189
+   "total": 460,
+   "celdas": 219,
+   "bytes": 3276
   },
   "calidad-aire-vivo": {
-   "total": 531,
+   "total": 530,
    "celdas": 414,
    "bytes": 6235
   },
@@ -21,6 +21,16 @@
    "total": 61,
    "celdas": 55,
    "bytes": 883
+  },
+  "equipamiento-vivienda-provincia": {
+   "total": 52,
+   "celdas": 52,
+   "bytes": 862
+  },
+  "equipamiento-vivienda-municipios": {
+   "total": 151,
+   "celdas": 149,
+   "bytes": 2290
   },
   "portus-estaciones": {
    "total": 241,
