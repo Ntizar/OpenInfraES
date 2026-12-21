@@ -25,7 +25,7 @@ with sync_playwright() as pw:
           for(const c of CAPAS){
             if(c.tipo==='wms'){
               check(c.url && c.wmsCapa && consultaWMS(c,mapa.getCenter(),8).includes('GetFeatureInfo'),c.id);
-            } else if(c.tipo!=='tm'){
+            } else if(c.tipo!=='tm' && c.tipo!=='xyz'){   // tm y xyz son imágenes: sin color propio
               check(c.colorPorEscala || c.colorCampo || (c.color && c.leyendaSimple),c.id);
             }
           }
