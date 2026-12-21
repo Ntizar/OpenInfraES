@@ -1,6 +1,5 @@
 {
  "orden_prioridad": [
-  "gtfsrt",
   "humedales",
   "calidad-aire-vivo",
   "madrid-semaforos",
@@ -244,8 +243,10 @@
   "tejido-productivo",
   "vias-verdes",
   "vivienda-turistica",
+  "gtfsrt",
   "aemet-zonas",
   "carburantes",
+  "clima",
   "espacios-protegidos",
   "adif-tramos",
   "ine-ccaa",
@@ -346,9 +347,6 @@
   "sct-camaras",
   "zonas-portuarias",
   "carreteras",
-  "clima",
-  "clima-temperatura",
-  "clima-viento",
   "estaciones-gas",
   "intermodales",
   "nap-ave",
@@ -366,6 +364,8 @@
   "terminales-puerto",
   "trafico-ccaa",
   "tuneles-rce",
+  "clima-temperatura",
+  "clima-viento",
   "incendios-activos",
   "estaciones-autobus",
   "paradas-autobus",
@@ -401,7 +401,6 @@
   "vivienda-protegida"
  ],
  "con_enlace_productor": [
-  "gtfsrt",
   "humedales",
   "calidad-aire-vivo",
   "madrid-semaforos",
@@ -645,10 +644,11 @@
   "tejido-productivo",
   "vias-verdes",
   "vivienda-turistica",
+  "gtfsrt",
   "aemet-zonas",
   "carburantes"
  ],
- "generado": "2026-12-21T13:15:01",
+ "generado": "2026-12-21T13:54:07",
  "esquema": 1,
  "nota": "Contrato machine-readable del catálogo. La licencia va en tres estados y se aplica en el MCP: «si» se sirve; «pendiente» se sirve con aviso; «no» (reutilización prohibida por el organismo) no se sirve: es.capa.* responde con error y es.capa.lista no la lista.",
  "total": 399,
@@ -656,7 +656,7 @@
   "licencia_si": 382,
   "licencia_pendiente": 7,
   "licencia_vetada": 10,
-  "caducados": 2,
+  "caducados": 5,
   "oficiales": 366,
   "comunitarias": 33,
   "por_jerarquia": {
@@ -680,7 +680,10 @@
   "sin_organismo": [],
   "caducado": [
    "aemet-zonas",
-   "carburantes"
+   "carburantes",
+   "clima-temperatura",
+   "clima-viento",
+   "gtfsrt"
   ],
   "vetada": [
    "electricidad-interconexiones",
@@ -2229,7 +2232,7 @@
    "kb": null,
    "fecha_dato": "2026-12-21T13:30",
    "fecha_descarga": "2026-12-21T12:43:13Z",
-   "edad_dias": -1,
+   "edad_dias": 0,
    "caducado": false
   },
   "clima-provincias": {
@@ -2261,7 +2264,7 @@
    "kb": 47.7,
    "fecha_dato": "2026-12-16T13:30",
    "fecha_descarga": null,
-   "edad_dias": 4,
+   "edad_dias": 5,
    "caducado": false
   },
   "clima-temperatura": {
@@ -2293,8 +2296,8 @@
    "kb": 47.7,
    "fecha_dato": "2026-12-21T13:30",
    "fecha_descarga": "2026-12-21T12:43:13Z",
-   "edad_dias": -1,
-   "caducado": false
+   "edad_dias": 0,
+   "caducado": true
   },
   "clima-viento": {
    "id": "clima-viento",
@@ -2325,8 +2328,8 @@
    "kb": 53.2,
    "fecha_dato": "2026-12-21T13:30",
    "fecha_descarga": "2026-12-21T12:43:13Z",
-   "edad_dias": -1,
-   "caducado": false
+   "edad_dias": 0,
+   "caducado": true
   },
   "cofradias-pescadores-canarias": {
    "id": "cofradias-pescadores-canarias",
@@ -4022,7 +4025,7 @@
    "fecha_dato": "2026-12-21T12:43:04",
    "fecha_descarga": "2026-12-21T12:43:13",
    "edad_dias": 0,
-   "caducado": false
+   "caducado": true
   },
   "guardia-civil-dependencias": {
    "id": "guardia-civil-dependencias",
