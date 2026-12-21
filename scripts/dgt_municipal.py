@@ -111,7 +111,33 @@ def descarga():
             os.replace(tmp, destino)
             ANYO, URL = anyo, u
             return destino
-    raise SystemExit("DGT: ningún libro municipal descargable: " + "; ".join(errores[-4:]))
+    motivo = "ningún libro municipal descargable: " + "; ".join(errores[-4:])
+    if _heredar(motivo):
+        return None
+    raise SystemExit("DGT: " + motivo)
+
+
+def _heredar(motivo):
+    """Sin libro nuevo pero con dato anterior: se conserva y el recibo lo declara (rc=0).
+
+    La DGT devuelve 503 a rachas (medido 21-dic-2026: 2023 y 2024). Que su web esté caída no es
+    que este script se haya roto: sin esto, una tarde de 503 tumbaba el semanal entero.
+    """
+    ruta_gj = os.path.join(DATOS, "dgt_municipal.geojson")
+    ruta_rec = os.path.join(DATOS, "dgt_municipal_recibo.json")
+    if not (os.path.exists(ruta_gj) and os.path.exists(ruta_rec)):
+        return False
+    try:
+        rec = json.load(open(ruta_rec, encoding="utf-8"))
+    except (OSError, ValueError):
+        rec = {}
+    rec["estado"] = "heredado"
+    rec["motivo"] = motivo[:200]
+    rec["heredado_en"] = time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime())
+    with open(ruta_rec, "w", encoding="utf-8") as f:
+        json.dump(rec, f, ensure_ascii=False, indent=1)
+    print("  aviso: se mantiene el dato anterior de DGT (%s)" % motivo[:140], flush=True)
+    return True
 
 
 def _num(v):
@@ -186,6 +212,8 @@ def main():
     os.makedirs(SALIDA, exist_ok=True)
 
     ruta_x = descarga()
+    if ruta_x is None:          # sin descarga pero con dato anterior: aviso y rc=0
+        return 0
     print(f"libro DGT {ANYO}: {os.path.getsize(ruta_x)/1e6:.1f} MB", flush=True)
     muni = lee(ruta_x)
     print(f"  {len(muni)} municipios con parque de vehículos", flush=True)

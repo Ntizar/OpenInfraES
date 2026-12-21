@@ -1,11 +1,12 @@
 {
  "orden_prioridad": [
+  "gtfsrt",
+  "calidad-aire-vivo",
   "madrid-semaforos",
   "navarra-eolicos",
   "puertos-zonas",
   "nitratos",
   "vertidos",
-  "calidad-aire-vivo",
   "humedales",
   "phes-inf",
   "phes-presa",
@@ -243,11 +244,9 @@
   "tejido-productivo",
   "vias-verdes",
   "vivienda-turistica",
-  "gtfsrt",
   "aemet-zonas",
   "carburantes",
   "espacios-protegidos",
-  "clima",
   "ine-ccaa",
   "ine-densidad",
   "ine-ipc",
@@ -346,6 +345,9 @@
   "sct-camaras",
   "zonas-portuarias",
   "carreteras",
+  "clima",
+  "clima-temperatura",
+  "clima-viento",
   "estaciones-gas",
   "intermodales",
   "nap-ave",
@@ -363,21 +365,19 @@
   "terminales-puerto",
   "trafico-ccaa",
   "tuneles-rce",
-  "clima-temperatura",
-  "clima-viento",
   "incendios-activos",
+  "estaciones-autobus",
+  "paradas-autobus",
   "aeropuertos",
   "agua-conducciones",
   "canales",
   "etap",
-  "trasvases",
-  "estaciones-autobus",
-  "paradas-autobus",
   "peajes",
   "peajes-cabinas",
+  "trasvases",
+  "cantabria",
   "ciclismo-madrid",
   "alertas-gdacs",
-  "cantabria",
   "contratos-registrados",
   "deuda-municipal",
   "flota-espanola",
@@ -400,12 +400,13 @@
   "vivienda-protegida"
  ],
  "con_enlace_productor": [
+  "gtfsrt",
+  "calidad-aire-vivo",
   "madrid-semaforos",
   "navarra-eolicos",
   "puertos-zonas",
   "nitratos",
   "vertidos",
-  "calidad-aire-vivo",
   "humedales",
   "phes-inf",
   "phes-presa",
@@ -643,11 +644,10 @@
   "tejido-productivo",
   "vias-verdes",
   "vivienda-turistica",
-  "gtfsrt",
   "aemet-zonas",
   "carburantes"
  ],
- "generado": "2026-12-21T04:50:28",
+ "generado": "2026-12-21T11:00:54",
  "esquema": 1,
  "nota": "Contrato machine-readable del catálogo. La licencia va en tres estados: «pendiente» NO se expone en un MCP público hasta evaluarla.",
  "total": 398,
@@ -655,7 +655,7 @@
   "licencia_si": 381,
   "licencia_pendiente": 7,
   "licencia_vetada": 10,
-  "caducados": 5,
+  "caducados": 2,
   "oficiales": 365,
   "comunitarias": 33,
   "por_jerarquia": {
@@ -663,8 +663,8 @@
    "2": 30,
    "3": 33
   },
-  "descargables_ligeros": 216,
-  "kb_total": 788556.1
+  "descargables_ligeros": 215,
+  "kb_total": 792595.9
  },
  "avisos": {
   "pendiente": [
@@ -679,10 +679,7 @@
   "sin_organismo": [],
   "caducado": [
    "aemet-zonas",
-   "carburantes",
-   "clima-temperatura",
-   "clima-viento",
-   "gtfsrt"
+   "carburantes"
   ],
   "vetada": [
    "electricidad-interconexiones",
@@ -983,7 +980,7 @@
    "kb": 0.5,
    "fecha_dato": "2026-11-17T07:43",
    "fecha_descarga": "2026-12-21",
-   "edad_dias": 33,
+   "edad_dias": 34,
    "caducado": false
   },
   "almacenamiento-petrolifero": {
@@ -1266,10 +1263,10 @@
    "ttl_declarado": true,
    "ultima_verificacion": "2026-12-21",
    "crs": "EPSG:4326",
-   "features": 521,
-   "bytes": 166902,
-   "kb": 163.0,
-   "fecha_dato": "2026-12-21T02:00:00",
+   "features": 523,
+   "bytes": 167546,
+   "kb": 163.6,
+   "fecha_dato": "2026-12-21T09:00:00",
    "fecha_descarga": "2026-12-21",
    "edad_dias": 0,
    "caducado": false
@@ -1475,8 +1472,8 @@
    "jerarquia_txt": "fuente comunitaria",
    "producto": "Límite autonómico de Cantabria · NUTS",
    "alias_de": "",
-   "origen": "sin",
-   "origen_txt": "Sin declarar",
+   "origen": "api",
+   "origen_txt": "API REST de Eurostat (GISCO)",
    "origen_detalle": "",
    "licencia": {
     "estado": "pendiente",
@@ -1493,7 +1490,7 @@
    "features": null,
    "bytes": 821,
    "kb": 0.8,
-   "fecha_dato": null,
+   "fecha_dato": "2026-12-17",
    "fecha_descarga": "2026-12-17",
    "edad_dias": 4,
    "caducado": false
@@ -1559,7 +1556,7 @@
    "kb": 4368.2,
    "fecha_dato": "02/12/2026 7:20:30",
    "fecha_descarga": "2026-12-21",
-   "edad_dias": 18,
+   "edad_dias": 19,
    "caducado": true
   },
   "carreteras": {
@@ -2229,9 +2226,9 @@
    "features": 52,
    "bytes": null,
    "kb": null,
-   "fecha_dato": "2026-12-21T04:30",
-   "fecha_descarga": "2026-12-21T03:43:13Z",
-   "edad_dias": 0,
+   "fecha_dato": "2026-12-21T11:30",
+   "fecha_descarga": "2026-12-21T10:43:12Z",
+   "edad_dias": -1,
    "caducado": false
   },
   "clima-provincias": {
@@ -2259,8 +2256,8 @@
    "ultima_verificacion": "2026-12-21",
    "crs": "EPSG:4326",
    "features": 52,
-   "bytes": 48965,
-   "kb": 47.8,
+   "bytes": 48820,
+   "kb": 47.7,
    "fecha_dato": "2026-12-16T13:30",
    "fecha_descarga": null,
    "edad_dias": 4,
@@ -2291,12 +2288,12 @@
    "ultima_verificacion": "2026-12-21",
    "crs": "EPSG:4326",
    "features": 52,
-   "bytes": 48965,
-   "kb": 47.8,
-   "fecha_dato": "2026-12-21T04:30",
-   "fecha_descarga": "2026-12-21T03:43:13Z",
-   "edad_dias": 0,
-   "caducado": true
+   "bytes": 48820,
+   "kb": 47.7,
+   "fecha_dato": "2026-12-21T11:30",
+   "fecha_descarga": "2026-12-21T10:43:12Z",
+   "edad_dias": -1,
+   "caducado": false
   },
   "clima-viento": {
    "id": "clima-viento",
@@ -2323,12 +2320,12 @@
    "ultima_verificacion": "2026-12-21",
    "crs": "EPSG:4326",
    "features": 52,
-   "bytes": 54293,
-   "kb": 53.0,
-   "fecha_dato": "2026-12-21T04:30",
-   "fecha_descarga": "2026-12-21T03:43:13Z",
-   "edad_dias": 0,
-   "caducado": true
+   "bytes": 54342,
+   "kb": 53.1,
+   "fecha_dato": "2026-12-21T11:30",
+   "fecha_descarga": "2026-12-21T10:43:12Z",
+   "edad_dias": -1,
+   "caducado": false
   },
   "cofradias-pescadores-canarias": {
    "id": "cofradias-pescadores-canarias",
@@ -2454,8 +2451,8 @@
    "bytes": 1933096,
    "kb": 1887.8,
    "fecha_dato": "2025",
-   "fecha_descarga": "2026-12-16",
-   "edad_dias": 5,
+   "fecha_descarga": "2026-12-21",
+   "edad_dias": 0,
    "caducado": false
   },
   "demanda-calef-vivienda": {
@@ -3093,9 +3090,9 @@
    "features": 213,
    "bytes": 36792,
    "kb": 35.9,
-   "fecha_dato": "2026-12-14T10:13:42Z",
+   "fecha_dato": "2026-12-21T04:51:29Z",
    "fecha_descarga": "2026-12-21",
-   "edad_dias": 6,
+   "edad_dias": 0,
    "caducado": false
   },
   "estaciones-calidad-aire": {
@@ -3319,7 +3316,7 @@
    "kb": 52.3,
    "fecha_dato": null,
    "fecha_descarga": "2026-11-25T10:06:26Z",
-   "edad_dias": 25,
+   "edad_dias": 26,
    "caducado": false
   },
   "ferris-ign": {
@@ -4018,13 +4015,13 @@
    "ttl_declarado": true,
    "ultima_verificacion": "2026-12-21",
    "crs": "EPSG:4326",
-   "features": 86,
-   "bytes": 22419,
-   "kb": 21.9,
-   "fecha_dato": "2026-12-21T03:42:59",
-   "fecha_descarga": "2026-12-21T03:43:12",
+   "features": 396,
+   "bytes": 113221,
+   "kb": 110.6,
+   "fecha_dato": "2026-12-21T10:43:03",
+   "fecha_descarga": "2026-12-21T10:43:11",
    "edad_dias": 0,
-   "caducado": true
+   "caducado": false
   },
   "guardia-civil-dependencias": {
    "id": "guardia-civil-dependencias",
@@ -4247,7 +4244,7 @@
    "kb": 5581.5,
    "fecha_dato": "2026-12-14T09:45:44Z",
    "fecha_descarga": "2026-12-21",
-   "edad_dias": 6,
+   "edad_dias": 7,
    "caducado": false
   },
   "incendios-activos": {
@@ -4274,10 +4271,10 @@
    "ttl_declarado": true,
    "ultima_verificacion": "2026-12-21",
    "crs": "EPSG:4326",
-   "features": 14,
-   "bytes": 3617,
-   "kb": 3.5,
-   "fecha_dato": "2026-12-21T03:43:11Z",
+   "features": 0,
+   "bytes": 45,
+   "kb": 0.0,
+   "fecha_dato": "2026-12-21T10:43:10Z",
    "fecha_descarga": "2026-12-21",
    "edad_dias": 0,
    "caducado": false
@@ -10615,7 +10612,7 @@
    "kb": 8729.7,
    "fecha_dato": null,
    "fecha_descarga": "2026-11-25T09:41:27Z",
-   "edad_dias": 25,
+   "edad_dias": 26,
    "caducado": false
   },
   "ocio-ign": {
@@ -10679,7 +10676,7 @@
    "kb": 14.4,
    "fecha_dato": "2026-12-15 (año 2025, último publicado)",
    "fecha_descarga": "2026-12-15T08:32:51Z",
-   "edad_dias": 5,
+   "edad_dias": 6,
    "caducado": false
   },
   "otle-puertos": {
@@ -10711,7 +10708,7 @@
    "kb": 14.1,
    "fecha_dato": "2026-12-15 (año 2025 mercancías, 2025 pasajeros)",
    "fecha_descarga": "2026-12-15T08:32:51Z",
-   "edad_dias": 5,
+   "edad_dias": 6,
    "caducado": false
   },
   "paradas-autobus": {
@@ -10739,11 +10736,11 @@
    "ultima_verificacion": "2026-12-21",
    "crs": "EPSG:4326",
    "features": 207881,
-   "bytes": 42614837,
-   "kb": 41616.1,
-   "fecha_dato": "2026-12-14T10:13:42Z",
+   "bytes": 46494666,
+   "kb": 45404.9,
+   "fecha_dato": "2026-12-21T04:51:29Z",
    "fecha_descarga": "2026-12-21",
-   "edad_dias": 6,
+   "edad_dias": 0,
    "caducado": false
   },
   "paro-registrado": {
@@ -10774,8 +10771,8 @@
    "bytes": 2073355,
    "kb": 2024.8,
    "fecha_dato": "2026-11",
-   "fecha_descarga": "2026-12-14",
-   "edad_dias": 7,
+   "fecha_descarga": "2026-12-21",
+   "edad_dias": 0,
    "caducado": false
   },
   "parque-forestal-madrid": {
@@ -10931,11 +10928,11 @@
    "ultima_verificacion": "2026-12-21",
    "crs": "EPSG:4326",
    "features": null,
-   "bytes": 1796543,
-   "kb": 1754.4,
-   "fecha_dato": "2026-12-14",
+   "bytes": 1959647,
+   "kb": 1913.7,
+   "fecha_dato": "2026-12-21",
    "fecha_descarga": "2026-12-21",
-   "edad_dias": 7,
+   "edad_dias": 0,
    "caducado": false
   },
   "peajes-cabinas": {
@@ -10963,11 +10960,11 @@
    "ultima_verificacion": "2026-12-21",
    "crs": "EPSG:4326",
    "features": 238,
-   "bytes": 43916,
-   "kb": 42.9,
-   "fecha_dato": "2026-12-14",
+   "bytes": 48440,
+   "kb": 47.3,
+   "fecha_dato": "2026-12-21",
    "fecha_descarga": "2026-12-21",
-   "edad_dias": 7,
+   "edad_dias": 0,
    "caducado": false
   },
   "perfil-afiliados-por-mil": {
@@ -12626,9 +12623,9 @@
    "ttl_declarado": true,
    "ultima_verificacion": "2026-12-21",
    "crs": "EPSG:4326",
-   "features": 55,
-   "bytes": 16892,
-   "kb": 16.5,
+   "features": 56,
+   "bytes": 18582,
+   "kb": 18.1,
    "fecha_dato": "2026-12-21",
    "fecha_descarga": "2026-12-21",
    "edad_dias": 0,

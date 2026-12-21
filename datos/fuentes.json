@@ -1158,13 +1158,13 @@
    "licencia": "abierta con atribución",
    "actualizado": "2026-12-14",
    "descargado": "2026-12-21",
-   "features": 55,
+   "features": 56,
    "url": "https://www.seismicportal.eu/fdsnws/event/1/query",
    "metodo": "FDSN query con bbox de Espana",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 16892
+   "bytes": 18582
   },
   "paradas-autobus": {
    "capa": "paradas-autobus",
@@ -1172,7 +1172,7 @@
    "fuente": "OpenStreetMap · Overpass",
    "editor": "OpenStreetMap contributors",
    "licencia": "ODbL 1.0",
-   "actualizado": "2026-12-14T10:13:42Z",
+   "actualizado": "2026-12-21T04:51:29Z",
    "descargado": "2026-12-21",
    "features": 207881,
    "url": "https://nap.transportes.gob.es/",
@@ -1181,7 +1181,7 @@
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "Fichero descargado del organismo",
-   "bytes": 42614837
+   "bytes": 46494666
   },
   "estaciones-autobus": {
    "capa": "estaciones-autobus",
@@ -1189,7 +1189,7 @@
    "fuente": "OpenStreetMap · Overpass",
    "editor": "OpenStreetMap contributors",
    "licencia": "ODbL 1.0",
-   "actualizado": "2026-12-14T10:13:42Z",
+   "actualizado": "2026-12-21T04:51:29Z",
    "descargado": "2026-12-21",
    "features": 213,
    "url": "https://nap.transportes.gob.es/",
@@ -1223,16 +1223,16 @@
    "fuente": "NASA FIRMS",
    "editor": "NASA LANCE / EOSDIS",
    "licencia": "Datos abiertos NASA (FIRMS/LANCE) · atribución «NASA FIRMS»",
-   "actualizado": "2026-12-21T03:43:11Z",
+   "actualizado": "2026-12-21T10:43:10Z",
    "descargado": "2026-12-21",
-   "features": 14,
+   "features": 0,
    "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/",
    "metodo": "CSV por región de 24 h (MODIS C6.1 y VIIRS NOAA-20), sin clave; píxeles agrupados a 3 km",
    "aviso": "Teledetección, no parte oficial: una quema agrícola o una industria también sale como píxel caliente. La caja peninsular puede incluir focos de Portugal o del sur de Francia en la raya.",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes",
-   "bytes": 3617
+   "bytes": 45
   },
   "calidad-aire-vivo": {
    "capa": "calidad-aire-vivo",
@@ -1240,16 +1240,16 @@
    "fuente": "MITECO",
    "editor": "MITECO · Índice Nacional de Calidad del Aire",
    "licencia": "Reutilización libre con atribución (© MITECO)",
-   "actualizado": "2026-12-21T02:00:00",
+   "actualizado": "2026-12-21T09:00:00",
    "descargado": "2026-12-21",
-   "features": 521,
+   "features": 523,
    "url": "https://ica.miteco.es/datos/ica-ultima-hora.csv",
    "metodo": "CSV nacional de la última hora; índice ≥10 se divide entre 10 y se marca parcial",
    "aviso": "Datos provisionales y no validados, y el índice es el peor de los contaminantes de esa estación (PM10, PM2,5, O3, NO2, SO2). Una estación «parcial» midió menos contaminantes de los que puede medir.",
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "Fichero descargado del organismo",
-   "bytes": 166902
+   "bytes": 167546
   },
   "peajes": {
    "capa": "peajes",
@@ -1257,7 +1257,7 @@
    "fuente": "OpenStreetMap (red)",
    "editor": "Colaboradores de OpenStreetMap",
    "licencia": "ODbL 1.0 · comparte igual",
-   "actualizado": "2026-12-14",
+   "actualizado": "2026-12-21",
    "descargado": "2026-12-21",
    "features": null,
    "url": "https://overpass-api.de/api/interpreter",
@@ -1266,7 +1266,7 @@
    "origen": "osm",
    "origen_txt": "OSM",
    "origen_detalle": "OpenStreetMap (Overpass API)",
-   "bytes": 1796543
+   "bytes": 1959647
   },
   "peajes-cabinas": {
    "capa": "peajes-cabinas",
@@ -1274,7 +1274,7 @@
    "fuente": "OpenStreetMap (red)",
    "editor": "Colaboradores de OpenStreetMap",
    "licencia": "ODbL 1.0 · comparte igual",
-   "actualizado": "2026-12-14",
+   "actualizado": "2026-12-21",
    "descargado": "2026-12-21",
    "features": 238,
    "url": "https://overpass-api.de/api/interpreter",
@@ -1283,7 +1283,7 @@
    "origen": "osm",
    "origen_txt": "OSM",
    "origen_detalle": "OpenStreetMap (Overpass API)",
-   "bytes": 43916
+   "bytes": 48440
   },
   "aeropuertos": {
    "capa": "aeropuertos",
@@ -1740,7 +1740,7 @@
    "editor": "SEPE · datos abiertos",
    "licencia": "Reutilización Ley 37/2007",
    "actualizado": "2025",
-   "descargado": "2026-12-16",
+   "descargado": "2026-12-21",
    "features": 8127,
    "url": "https://sede.sepe.gob.es/es/portaltrabaja/resources/sede/datos_abiertos/datos/Contratos_por_municipios_2025_csv.csv",
    "metodo": "CSV anual del SEPE «Contratos por municipios» (una fila por mes y municipio): se suma el total de los 12 meses; los valores «<5» son secreto estadístico y se dejan sin dato; contratos por 1.000 habitantes con el padrón de la capa municipal; punto en el centro del bbox municipal",
@@ -1755,15 +1755,15 @@
    "fuente": "Operadores (Renfe)",
    "editor": "GTFS-Realtime",
    "licencia": "condiciones del editor",
-   "actualizado": "2026-12-21T03:42:59",
-   "descargado": "2026-12-21T03:43:12",
-   "features": 86,
+   "actualizado": "2026-12-21T10:43:03",
+   "descargado": "2026-12-21T10:43:11",
+   "features": 396,
    "url": "https://gtfsrt.renfe.com/vehicle_positions.pb",
    "metodo": "protobuf GTFS-RT, refresco continuo",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 22419
+   "bytes": 113221
   },
   "aemet-zonas": {
    "capa": "aemet-zonas",
@@ -1803,15 +1803,15 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-21T04:30",
-   "descargado": "2026-12-21T03:43:13Z",
+   "actualizado": "2026-12-21T11:30",
+   "descargado": "2026-12-21T10:43:12Z",
    "features": 52,
    "url": "https://open-meteo.com/",
    "metodo": "modelo ICON/GFS por provincia sobre el shape de nuts3_es.geojson (consulta en el centroide, pintado en el poligono), paso 15 min",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Interpolación IDW sobre Open-Meteo",
-   "bytes": 48965
+   "bytes": 48820
   },
   "clima-viento": {
    "capa": "clima-viento",
@@ -1819,15 +1819,15 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-21T04:30",
-   "descargado": "2026-12-21T03:43:13Z",
+   "actualizado": "2026-12-21T11:30",
+   "descargado": "2026-12-21T10:43:12Z",
    "features": 52,
    "url": "https://open-meteo.com/",
    "metodo": "interpolacion IDW vectorial sobre rejilla propia, barbas de 2 vertices; rejilla aparte para Canarias",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes",
-   "bytes": 54293
+   "bytes": 54342
   },
   "aeropuertos-evaluacion": {
    "capa": "aeropuertos-evaluacion",
@@ -2354,7 +2354,7 @@
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Interpolación IDW sobre Open-Meteo",
-   "bytes": 48965
+   "bytes": 48820
   },
   "clima": {
    "capa": "clima",
@@ -2362,8 +2362,8 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-21T04:30",
-   "descargado": "2026-12-21T03:43:13Z",
+   "actualizado": "2026-12-21T11:30",
+   "descargado": "2026-12-21T10:43:12Z",
    "features": 52,
    "fecha_dato": null,
    "url": "https://open-meteo.com/",
@@ -5541,7 +5541,7 @@
    "editor": "Servicio Público de Empleo Estatal",
    "licencia": "datos abiertos SEPE · reutilización con atribución",
    "actualizado": "2026-11",
-   "descargado": "2026-12-14",
+   "descargado": "2026-12-21",
    "features": 6548,
    "fecha_dato": null,
    "url": "https://sede.sepe.gob.es/es/portaltrabaja/resources/sede/datos_abiertos/datos/Paro_por_municipios_2026_csv.csv",
@@ -6678,6 +6678,9 @@
    "url": "https://gisco-services.ec.europa.eu/distribution/v2/nuts/",
    "licencia": "Eurostat GISCO NUTS · CC BY 4.0 · https://ec.europa.eu/eurostat/understanding/europe-statistical-areas",
    "descargado": "2026-12-17",
+   "actualizado": "2026-12-17",
+   "origen": "api",
+   "origen_txt": "API REST de Eurostat (GISCO)",
    "metodo": "Límite autonómico de Cantabria · NUTS"
   }
  },

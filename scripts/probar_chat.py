@@ -62,7 +62,9 @@ CASOS = [
     ("enséñame las cámaras de la M-30", "foto", "red del Estado"),
     ("enséñame las cámaras", "capa", "Cámaras"),
     # informes
-    ("hazme un informe de Santander", "informe", "paradas de autobús"),
+    # El informe resume en tabla («606 paradas · solo autobús»): la redacción cambia con el dato,
+    # lo que no puede faltar es la palabra «paradas» y la cifra del municipio.
+    ("hazme un informe de Santander", "informe", "paradas"),
     ("informe de la A-2", "informe", "cámaras"),
     ("informe de Cantabria", "informe", "paradas"),
     # navegación y direcciones

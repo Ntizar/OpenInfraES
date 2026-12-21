@@ -1004,7 +1004,9 @@ def main():
             r = json.load(archivo)
         fuentes["cantabria"] = dict(capa="cantabria", titulo="Cantabria (CCAA)",
             fuente="Eurostat GISCO", editor="Eurostat GISCO", url=r["url"], licencia=r["licencia"],
-            descargado=r["fecha"][:10], metodo="Límite autonómico de Cantabria · NUTS")
+            descargado=r["fecha"][:10], actualizado=r["fecha"][:10], origen="api",
+            origen_txt="API REST de Eurostat (GISCO)",
+            metodo="Límite autonómico de Cantabria · NUTS")
     salida = {
         "generado": HOY,
         "nota": "Generado por scripts/fuentes_visor.py desde los recibos reales. "
@@ -1017,8 +1019,8 @@ def main():
     json.dump(salida, open(ruta, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
     for k, v in sorted(fuentes.items()):
-        print("  %-22s %-34s %s  %s" % (k, v["fuente"][:34], v["licencia"][:12],
-                                        v["actualizado"] or "—"))
+        print("  %-22s %-34s %s  %s" % (k, v.get("fuente", "—")[:34], (v.get("licencia") or "—")[:12],
+                                        v.get("actualizado") or "—"))
     print("\n%d capas -> datos/fuentes.json" % len(fuentes))
 
 
