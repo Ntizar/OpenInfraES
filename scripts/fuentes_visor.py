@@ -788,6 +788,22 @@ def main():
             "metodo": r.get("metodo") or "libro Excel de deuda viva de los ayuntamientos por código INE",
         }
 
+    # --- INE Censo 2021: equipamiento de las viviendas (refrigeración y calefacción), provincia y municipios ---
+    for capa, base, titulo in (("equipamiento-vivienda-provincia", "equipamiento_vivienda_provincia",
+                                "Equipamiento de las viviendas: refrigeración y calefacción (provincia)"),
+                               ("equipamiento-vivienda-municipios", "equipamiento_vivienda_municipios",
+                                "Equipamiento de las viviendas: refrigeración y calefacción (municipios)")):
+        r = leer(base + "_recibo.json", {})
+        if r:
+            fuentes[capa] = {
+                "capa": capa, "titulo": r.get("titulo") or titulo,
+                "fuente": "INE", "editor": r.get("editor") or "Instituto Nacional de Estadística (Censo 2021)",
+                "licencia": r.get("licencia") or "Reutilización Ley 37/2007 · INE (Censo 2021)",
+                "actualizado": r.get("actualizado") or None, "descargado": r.get("descargado") or HOY,
+                "features": r.get("features"), "url": r.get("url") or "https://www.ine.es",
+                "metodo": r.get("metodo") or "INE Censo 2021 · API JSON (tablas 56787, 56782, 56804, 56799)",
+            }
+
     # --- SEPE: contratos registrados por municipio (CSV anual) ---
     r = leer("contratos_municipal_recibo.json", {})
     if r:

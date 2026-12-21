@@ -53,6 +53,8 @@
   "denominaciones-origen",
   "depositos-ign",
   "dpmt",
+  "equipamiento-vivienda-municipios",
+  "equipamiento-vivienda-provincia",
   "faros",
   "ferris-ign",
   "gis-ccaa",
@@ -456,6 +458,8 @@
   "denominaciones-origen",
   "depositos-ign",
   "dpmt",
+  "equipamiento-vivienda-municipios",
+  "equipamiento-vivienda-provincia",
   "faros",
   "ferris-ign",
   "gis-ccaa",
@@ -650,24 +654,24 @@
   "aemet-zonas",
   "carburantes"
  ],
- "generado": "2026-12-21T16:14:40",
+ "generado": "2026-12-21T18:41:56",
  "esquema": 1,
  "nota": "Contrato machine-readable del catálogo. La licencia va en tres estados y se aplica en el MCP: «si» se sirve; «pendiente» se sirve con aviso; «no» (reutilización prohibida por el organismo) no se sirve: es.capa.* responde con error y es.capa.lista no la lista.",
- "total": 401,
+ "total": 403,
  "resumen": {
-  "licencia_si": 382,
+  "licencia_si": 384,
   "licencia_pendiente": 7,
   "licencia_vetada": 12,
   "caducados": 2,
-  "oficiales": 368,
+  "oficiales": 370,
   "comunitarias": 33,
   "por_jerarquia": {
-   "1": 338,
+   "1": 340,
    "2": 30,
    "3": 33
   },
-  "descargables_ligeros": 219,
-  "kb_total": 794717.3
+  "descargables_ligeros": 221,
+  "kb_total": 794816.9
  },
  "avisos": {
   "pendiente": [
@@ -1269,9 +1273,9 @@
    "ultima_verificacion": "2026-12-21",
    "crs": "EPSG:4326",
    "features": 531,
-   "bytes": 169096,
-   "kb": 165.1,
-   "fecha_dato": "2026-12-21T15:00:00",
+   "bytes": 169220,
+   "kb": 165.3,
+   "fecha_dato": "2026-12-21T17:00:00",
    "fecha_descarga": "2026-12-21",
    "edad_dias": 0,
    "caducado": false
@@ -2231,8 +2235,8 @@
    "features": 52,
    "bytes": null,
    "kb": null,
-   "fecha_dato": "2026-12-21T17:00",
-   "fecha_descarga": "2026-12-21T16:13:12Z",
+   "fecha_dato": "2026-12-21T19:00",
+   "fecha_descarga": "2026-12-21T18:13:20Z",
    "edad_dias": -1,
    "caducado": false
   },
@@ -2261,8 +2265,8 @@
    "ultima_verificacion": "2026-12-21",
    "crs": "EPSG:4326",
    "features": 52,
-   "bytes": 48854,
-   "kb": 47.7,
+   "bytes": 48910,
+   "kb": 47.8,
    "fecha_dato": "2026-12-16T13:30",
    "fecha_descarga": null,
    "edad_dias": 5,
@@ -2293,10 +2297,10 @@
    "ultima_verificacion": "2026-12-21",
    "crs": "EPSG:4326",
    "features": 52,
-   "bytes": 48854,
-   "kb": 47.7,
-   "fecha_dato": "2026-12-21T17:00",
-   "fecha_descarga": "2026-12-21T16:13:12Z",
+   "bytes": 48910,
+   "kb": 47.8,
+   "fecha_dato": "2026-12-21T19:00",
+   "fecha_descarga": "2026-12-21T18:13:20Z",
    "edad_dias": -1,
    "caducado": false
   },
@@ -2325,10 +2329,10 @@
    "ultima_verificacion": "2026-12-21",
    "crs": "EPSG:4326",
    "features": 52,
-   "bytes": 54535,
-   "kb": 53.3,
-   "fecha_dato": "2026-12-21T17:00",
-   "fecha_descarga": "2026-12-21T16:13:12Z",
+   "bytes": 54476,
+   "kb": 53.2,
+   "fecha_dato": "2026-12-21T19:00",
+   "fecha_descarga": "2026-12-21T18:13:20Z",
    "edad_dias": -1,
    "caducado": false
   },
@@ -3034,6 +3038,70 @@
    "fecha_dato": "2026-08-07",
    "fecha_descarga": "2026-12-21",
    "edad_dias": 136,
+   "caducado": false
+  },
+  "equipamiento-vivienda-municipios": {
+   "id": "equipamiento-vivienda-municipios",
+   "titulo": "Equipamiento de las viviendas: refrigeración y calefacción (municipios) · Censo 2021",
+   "organismo": "INE",
+   "oficial": true,
+   "jerarquia": 1,
+   "jerarquia_txt": "organismo productor",
+   "producto": "INE Censo 2021 · tablas 56804 y 56799 (API JSON) · municipios de más de 50.000 habitantes y capitales · centroide municipal",
+   "alias_de": "",
+   "origen": "sin",
+   "origen_txt": "Sin declarar",
+   "origen_detalle": "Sin declarar",
+   "licencia": {
+    "estado": "si",
+    "nombre": "Reutilización Ley 37/2007 · INE (Censo 2021)",
+    "url_terminos": "https://www.ine.es/ss/Satellite?c=Page&cid=1254735850528&p=1254735850528&pagename=ProductosYServicios%2FAYSLayout"
+   },
+   "endpoint": "https://www.ine.es/dyngs/INEbase/operacion.htm?c=Estadistica_C&cid=1254736177066&menu=resultados&idp=1254735572981",
+   "modo": "foto",
+   "frecuencia_fuente": "censo cerrado (INE, Censo 2021)",
+   "ttl_segundos": 315360000,
+   "ttl_declarado": true,
+   "ultima_verificacion": "2026-12-21",
+   "crs": "EPSG:4326",
+   "features": 151,
+   "bytes": 66138,
+   "kb": 64.6,
+   "fecha_dato": null,
+   "fecha_descarga": "2026-12-21T18:38:42Z",
+   "edad_dias": 0,
+   "caducado": false
+  },
+  "equipamiento-vivienda-provincia": {
+   "id": "equipamiento-vivienda-provincia",
+   "titulo": "Equipamiento de las viviendas: refrigeración y calefacción (provincia) · Censo 2021",
+   "organismo": "INE",
+   "oficial": true,
+   "jerarquia": 1,
+   "jerarquia_txt": "organismo productor",
+   "producto": "INE Censo 2021 · tablas 56787 y 56782 (API JSON) · tipo de edificio y año: total · centroide provincial",
+   "alias_de": "",
+   "origen": "sin",
+   "origen_txt": "Sin declarar",
+   "origen_detalle": "Sin declarar",
+   "licencia": {
+    "estado": "si",
+    "nombre": "Reutilización Ley 37/2007 · INE (Censo 2021)",
+    "url_terminos": "https://www.ine.es/ss/Satellite?c=Page&cid=1254735850528&p=1254735850528&pagename=ProductosYServicios%2FAYSLayout"
+   },
+   "endpoint": "https://www.ine.es/dyngs/INEbase/operacion.htm?c=Estadistica_C&cid=1254736177066&menu=resultados&idp=1254735572981",
+   "modo": "foto",
+   "frecuencia_fuente": "censo cerrado (INE, Censo 2021)",
+   "ttl_segundos": 315360000,
+   "ttl_declarado": true,
+   "ultima_verificacion": "2026-12-21",
+   "crs": "EPSG:4326",
+   "features": 52,
+   "bytes": 26090,
+   "kb": 25.5,
+   "fecha_dato": null,
+   "fecha_descarga": "2026-12-21T18:38:42Z",
+   "edad_dias": 0,
    "caducado": false
   },
   "espacios-protegidos": {
@@ -3961,7 +4029,7 @@
    "kb": 23.0,
    "fecha_dato": "2023",
    "fecha_descarga": "2026-11-29T18:00:39Z",
-   "edad_dias": 21,
+   "edad_dias": 22,
    "caducado": false
   },
   "gis-provincia": {
@@ -3993,7 +4061,7 @@
    "kb": 43.5,
    "fecha_dato": "2023",
    "fecha_descarga": "2026-11-29T18:00:39Z",
-   "edad_dias": 21,
+   "edad_dias": 22,
    "caducado": false
   },
   "gtfsrt": {
@@ -4020,11 +4088,11 @@
    "ttl_declarado": true,
    "ultima_verificacion": "2026-12-21",
    "crs": "EPSG:4326",
-   "features": 434,
-   "bytes": 123885,
-   "kb": 121.0,
-   "fecha_dato": "2026-12-21T16:13:07",
-   "fecha_descarga": "2026-12-21T16:13:11",
+   "features": 467,
+   "bytes": 133335,
+   "kb": 130.2,
+   "fecha_dato": "2026-12-21T18:13:03",
+   "fecha_descarga": "2026-12-21T18:13:16",
    "edad_dias": 0,
    "caducado": false
   },
@@ -4279,7 +4347,7 @@
    "features": 12,
    "bytes": 3425,
    "kb": 3.3,
-   "fecha_dato": "2026-12-21T16:13:10Z",
+   "fecha_dato": "2026-12-21T18:13:12Z",
    "fecha_descarga": "2026-12-21",
    "edad_dias": 0,
    "caducado": false
@@ -11001,7 +11069,7 @@
    "kb": 5389.6,
    "fecha_dato": "2023",
    "fecha_descarga": "2026-11-29T18:00:39Z",
-   "edad_dias": 21,
+   "edad_dias": 22,
    "caducado": false
   },
   "perfil-cobertura-100mbps": {
@@ -11033,7 +11101,7 @@
    "kb": 5389.6,
    "fecha_dato": "2023",
    "fecha_descarga": "2026-11-29T18:00:39Z",
-   "edad_dias": 21,
+   "edad_dias": 22,
    "caducado": false
   },
   "perfil-colegios-primaria": {
@@ -11065,7 +11133,7 @@
    "kb": 5389.6,
    "fecha_dato": "2023",
    "fecha_descarga": "2026-11-29T18:00:39Z",
-   "edad_dias": 21,
+   "edad_dias": 22,
    "caducado": false
   },
   "perfil-densidad-hab-km2": {
@@ -11097,7 +11165,7 @@
    "kb": 5389.6,
    "fecha_dato": "2023",
    "fecha_descarga": "2026-11-29T18:00:39Z",
-   "edad_dias": 21,
+   "edad_dias": 22,
    "caducado": false
   },
   "perfil-edad-media": {
@@ -11129,7 +11197,7 @@
    "kb": 5389.6,
    "fecha_dato": "2023",
    "fecha_descarga": "2026-11-29T18:00:39Z",
-   "edad_dias": 21,
+   "edad_dias": 22,
    "caducado": false
   },
   "perfil-explotaciones-agricolas": {
@@ -11161,7 +11229,7 @@
    "kb": 5389.6,
    "fecha_dato": "2023",
    "fecha_descarga": "2026-11-29T18:00:39Z",
-   "edad_dias": 21,
+   "edad_dias": 22,
    "caducado": false
   },
   "perfil-explotaciones-ganaderas": {
@@ -11193,7 +11261,7 @@
    "kb": 5389.6,
    "fecha_dato": "2023",
    "fecha_descarga": "2026-11-29T18:00:39Z",
-   "edad_dias": 21,
+   "edad_dias": 22,
    "caducado": false
   },
   "perfil-farmacias": {
@@ -11225,7 +11293,7 @@
    "kb": 5389.6,
    "fecha_dato": "2023",
    "fecha_descarga": "2026-11-29T18:00:39Z",
-   "edad_dias": 21,
+   "edad_dias": 22,
    "caducado": false
   },
   "perfil-km-aeropuerto": {
@@ -11257,7 +11325,7 @@
    "kb": 5389.6,
    "fecha_dato": "2023",
    "fecha_descarga": "2026-11-29T18:00:39Z",
-   "edad_dias": 21,
+   "edad_dias": 22,
    "caducado": false
   },
   "perfil-km-hospital": {
@@ -11289,7 +11357,7 @@
    "kb": 5389.6,
    "fecha_dato": "2023",
    "fecha_descarga": "2026-11-29T18:00:39Z",
-   "edad_dias": 21,
+   "edad_dias": 22,
    "caducado": false
   },
   "perfil-municipal": {
@@ -11321,7 +11389,7 @@
    "kb": 5389.6,
    "fecha_dato": "2023",
    "fecha_descarga": "2026-11-29T18:00:39Z",
-   "edad_dias": 21,
+   "edad_dias": 22,
    "caducado": false
   },
   "perfil-paro-por-mil": {
@@ -11353,7 +11421,7 @@
    "kb": 5389.6,
    "fecha_dato": "2023",
    "fecha_descarga": "2026-11-29T18:00:39Z",
-   "edad_dias": 21,
+   "edad_dias": 22,
    "caducado": false
   },
   "perfil-poblacion-2023": {
@@ -11385,7 +11453,7 @@
    "kb": 5389.6,
    "fecha_dato": "2023",
    "fecha_descarga": "2026-11-29T18:00:39Z",
-   "edad_dias": 21,
+   "edad_dias": 22,
    "caducado": false
   },
   "perfil-porc-estudios-superiores": {
@@ -11417,7 +11485,7 @@
    "kb": 5389.6,
    "fecha_dato": "2023",
    "fecha_descarga": "2026-11-29T18:00:39Z",
-   "edad_dias": 21,
+   "edad_dias": 22,
    "caducado": false
   },
   "perfil-porc-extranjeros": {
@@ -11449,7 +11517,7 @@
    "kb": 5389.6,
    "fecha_dato": "2023",
    "fecha_descarga": "2026-11-29T18:00:39Z",
-   "edad_dias": 21,
+   "edad_dias": 22,
    "caducado": false
   },
   "perfil-porc-mayores-65": {
@@ -11481,7 +11549,7 @@
    "kb": 5389.6,
    "fecha_dato": "2023",
    "fecha_descarga": "2026-11-29T18:00:39Z",
-   "edad_dias": 21,
+   "edad_dias": 22,
    "caducado": false
   },
   "perfil-renta-neta-media": {
@@ -11513,7 +11581,7 @@
    "kb": 5389.6,
    "fecha_dato": "2023",
    "fecha_descarga": "2026-11-29T18:00:39Z",
-   "edad_dias": 21,
+   "edad_dias": 22,
    "caducado": false
   },
   "perfil-variacion-pob-14-23": {
@@ -11545,7 +11613,7 @@
    "kb": 5389.6,
    "fecha_dato": "2023",
    "fecha_descarga": "2026-11-29T18:00:39Z",
-   "edad_dias": 21,
+   "edad_dias": 22,
    "caducado": false
   },
   "permeabilidad-1m": {
@@ -11989,9 +12057,9 @@
    "ultima_verificacion": "2026-12-21",
    "crs": "EPSG:4326",
    "features": 241,
-   "bytes": 163981,
+   "bytes": 163939,
    "kb": 160.1,
-   "fecha_dato": "2026-12-21T16:04:39Z",
+   "fecha_dato": "2026-12-21T18:14:56Z",
    "fecha_descarga": "2026-12-21",
    "edad_dias": 0,
    "caducado": false

@@ -1223,7 +1223,7 @@
    "fuente": "NASA FIRMS",
    "editor": "NASA LANCE / EOSDIS",
    "licencia": "Datos abiertos NASA (FIRMS/LANCE) · atribución «NASA FIRMS»",
-   "actualizado": "2026-12-21T16:13:10Z",
+   "actualizado": "2026-12-21T18:13:12Z",
    "descargado": "2026-12-21",
    "features": 12,
    "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/",
@@ -1240,7 +1240,7 @@
    "fuente": "MITECO",
    "editor": "MITECO · Índice Nacional de Calidad del Aire",
    "licencia": "Reutilización libre con atribución (© MITECO)",
-   "actualizado": "2026-12-21T15:00:00",
+   "actualizado": "2026-12-21T17:00:00",
    "descargado": "2026-12-21",
    "features": 531,
    "url": "https://ica.miteco.es/datos/ica-ultima-hora.csv",
@@ -1249,7 +1249,7 @@
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "Fichero descargado del organismo",
-   "bytes": 169096
+   "bytes": 169220
   },
   "peajes": {
    "capa": "peajes",
@@ -1291,7 +1291,7 @@
    "fuente": "Puertos del Estado",
    "editor": "Puertos del Estado · Portus (REDCOS, REDEXT, REDMAR, REMPOR, REDRAD y redes externas)",
    "licencia": "Restringida · Puertos del Estado: uso personal con atribución, sin transferencia a terceros (FAQ de Portus)",
-   "actualizado": "2026-12-21T16:04:39Z",
+   "actualizado": "2026-12-21T18:14:56Z",
    "descargado": "2026-12-21",
    "features": 241,
    "url": "https://portus.puertos.es/",
@@ -1300,7 +1300,7 @@
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "API interna del visor Portus de Puertos del Estado (estaciones/rt + lastData/station)",
-   "bytes": 163981
+   "bytes": 163939
   },
   "portus-sst": {
    "capa": "portus-sst",
@@ -1785,6 +1785,46 @@
    "origen_detalle": "Sin declarar",
    "bytes": 1793825
   },
+  "equipamiento-vivienda-provincia": {
+   "capa": "equipamiento-vivienda-provincia",
+   "titulo": "Equipamiento de las viviendas: refrigeración y calefacción (provincia) · Censo 2021",
+   "fuente": "INE",
+   "editor": "Instituto Nacional de Estadística (Censo de Población y Viviendas 2021)",
+   "licencia": [
+    "si",
+    "Reutilización Ley 37/2007 · INE (Censo 2021)",
+    "https://www.ine.es/ss/Satellite?c=Page&cid=1254735850528&p=1254735850528&pagename=ProductosYServicios%2FAYSLayout"
+   ],
+   "actualizado": null,
+   "descargado": "2026-12-21T18:38:42Z",
+   "features": 52,
+   "url": "https://www.ine.es/dyngs/INEbase/operacion.htm?c=Estadistica_C&cid=1254736177066&menu=resultados&idp=1254735572981",
+   "metodo": "INE Censo 2021 · tablas 56787 y 56782 (API JSON) · tipo de edificio y año: total · centroide provincial",
+   "origen": "sin",
+   "origen_txt": "Sin declarar",
+   "origen_detalle": "Sin declarar",
+   "bytes": 26090
+  },
+  "equipamiento-vivienda-municipios": {
+   "capa": "equipamiento-vivienda-municipios",
+   "titulo": "Equipamiento de las viviendas: refrigeración y calefacción (municipios) · Censo 2021",
+   "fuente": "INE",
+   "editor": "Instituto Nacional de Estadística (Censo de Población y Viviendas 2021)",
+   "licencia": [
+    "si",
+    "Reutilización Ley 37/2007 · INE (Censo 2021)",
+    "https://www.ine.es/ss/Satellite?c=Page&cid=1254735850528&p=1254735850528&pagename=ProductosYServicios%2FAYSLayout"
+   ],
+   "actualizado": null,
+   "descargado": "2026-12-21T18:38:42Z",
+   "features": 151,
+   "url": "https://www.ine.es/dyngs/INEbase/operacion.htm?c=Estadistica_C&cid=1254736177066&menu=resultados&idp=1254735572981",
+   "metodo": "INE Censo 2021 · tablas 56804 y 56799 (API JSON) · municipios de más de 50.000 habitantes y capitales · centroide municipal",
+   "origen": "sin",
+   "origen_txt": "Sin declarar",
+   "origen_detalle": "Sin declarar",
+   "bytes": 66138
+  },
   "contratos-registrados": {
    "capa": "contratos-registrados",
    "titulo": "Contratos registrados por municipio (2025)",
@@ -1807,15 +1847,15 @@
    "fuente": "Operadores (Renfe)",
    "editor": "GTFS-Realtime",
    "licencia": "condiciones del editor",
-   "actualizado": "2026-12-21T16:13:07",
-   "descargado": "2026-12-21T16:13:11",
-   "features": 434,
+   "actualizado": "2026-12-21T18:13:03",
+   "descargado": "2026-12-21T18:13:16",
+   "features": 467,
    "url": "https://gtfsrt.renfe.com/vehicle_positions.pb",
    "metodo": "protobuf GTFS-RT, refresco continuo",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 123885
+   "bytes": 133335
   },
   "aemet-zonas": {
    "capa": "aemet-zonas",
@@ -1855,15 +1895,15 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-21T17:00",
-   "descargado": "2026-12-21T16:13:12Z",
+   "actualizado": "2026-12-21T19:00",
+   "descargado": "2026-12-21T18:13:20Z",
    "features": 52,
    "url": "https://open-meteo.com/",
    "metodo": "modelo ICON/GFS por provincia sobre el shape de nuts3_es.geojson (consulta en el centroide, pintado en el poligono), paso 15 min",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Interpolación IDW sobre Open-Meteo",
-   "bytes": 48854
+   "bytes": 48910
   },
   "clima-viento": {
    "capa": "clima-viento",
@@ -1871,15 +1911,15 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-21T17:00",
-   "descargado": "2026-12-21T16:13:12Z",
+   "actualizado": "2026-12-21T19:00",
+   "descargado": "2026-12-21T18:13:20Z",
    "features": 52,
    "url": "https://open-meteo.com/",
    "metodo": "interpolacion IDW vectorial sobre rejilla propia, barbas de 2 vertices; rejilla aparte para Canarias",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes",
-   "bytes": 54535
+   "bytes": 54476
   },
   "aeropuertos-evaluacion": {
    "capa": "aeropuertos-evaluacion",
@@ -2406,7 +2446,7 @@
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Interpolación IDW sobre Open-Meteo",
-   "bytes": 48854
+   "bytes": 48910
   },
   "clima": {
    "capa": "clima",
@@ -2414,8 +2454,8 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-21T17:00",
-   "descargado": "2026-12-21T16:13:12Z",
+   "actualizado": "2026-12-21T19:00",
+   "descargado": "2026-12-21T18:13:20Z",
    "features": 52,
    "fecha_dato": null,
    "url": "https://open-meteo.com/",
@@ -6909,5 +6949,5 @@
    "kb": 18
   }
  },
- "total_capas": 401
+ "total_capas": 403
 }

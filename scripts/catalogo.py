@@ -284,6 +284,8 @@ TTL = {
     "demanda-calefaccion": (315360000, "estudio cerrado (ERESEE 2020, dic-2018)", "foto"),
     "demanda-calef-vivienda": (315360000, "estudio cerrado (ERESEE 2020, dic-2018)", "foto"),
     "superficie-media-vivienda": (315360000, "estudio cerrado (ERESEE 2020, dic-2018)", "foto"),
+    "equipamiento-vivienda-provincia": (315360000, "censo cerrado (INE, Censo 2021)", "foto"),
+    "equipamiento-vivienda-municipios": (315360000, "censo cerrado (INE, Censo 2021)", "foto"),
     # Oleada datos.gob.es (17-dic-2026): histórico o foto fechada.
     "fosas-guerra-civil": (315360000, "histórico (Mapa de Fosas, se actualiza con las exhumaciones)", "foto"),
     "bombardeos-euskadi": (315360000, "histórico cerrado (Guerra Civil)", "foto"),
@@ -491,6 +493,10 @@ LICENCIA_POR_CAPA = {
                             "https://www.mitma.gob.es/el-ministerio/planes-estrategicos/estrategia-a-largo-plazo-para-la-rehabilitacion-energetica-en-el-sector-de-la-edificacion-en-espana"),
     "demanda-calef-vivienda": ("si", "Reutilización Ley 37/2007 · MITMA (ERESEE 2020)",
                                "https://www.mitma.gob.es/el-ministerio/planes-estrategicos/estrategia-a-largo-plazo-para-la-rehabilitacion-energetica-en-el-sector-de-la-edificacion-en-espana"),
+    "equipamiento-vivienda-provincia": ("si", "Reutilización Ley 37/2007 · INE (Censo 2021)",
+                               "https://www.ine.es/ss/Satellite?c=Page&cid=1254735850528&p=1254735850528&pagename=ProductosYServicios%2FAYSLayout"),
+    "equipamiento-vivienda-municipios": ("si", "Reutilización Ley 37/2007 · INE (Censo 2021)",
+                               "https://www.ine.es/ss/Satellite?c=Page&cid=1254735850528&p=1254735850528&pagename=ProductosYServicios%2FAYSLayout"),
     "superficie-media-vivienda": ("si", "Reutilización Ley 37/2007 · MITMA (ERESEE 2020)",
                                   "https://www.mitma.gob.es/el-ministerio/planes-estrategicos/estrategia-a-largo-plazo-para-la-rehabilitacion-energetica-en-el-sector-de-la-edificacion-en-espana"),
     # Adif cuelga su licencia por organismo de la ficha de datos.gob.es del WFS de la red

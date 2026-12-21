@@ -1,0 +1,21 @@
+{
+ "fecha": "2026-12-21T18:38:42Z",
+ "descargado": "2026-12-21T18:38:42Z",
+ "capa": "equipamiento_vivienda_provincia",
+ "fichero": "datos/equipamiento_vivienda_provincia.geojson",
+ "titulo": "Equipamiento de las viviendas: refrigeración y calefacción (provincia) · Censo 2021",
+ "fuente": "INE · Censo 2021",
+ "editor": "Instituto Nacional de Estadística (Censo de Población y Viviendas 2021)",
+ "url": "https://www.ine.es/dyngs/INEbase/operacion.htm?c=Estadistica_C&cid=1254736177066&menu=resultados&idp=1254735572981",
+ "licencia": [
+  "si",
+  "Reutilización Ley 37/2007 · INE (Censo 2021)",
+  "https://www.ine.es/ss/Satellite?c=Page&cid=1254735850528&p=1254735850528&pagename=ProductosYServicios%2FAYSLayout"
+ ],
+ "features": 52,
+ "fecha_dato": "Censo 2021 (referencia 1 de noviembre de 2021)",
+ "metodo": "INE Censo 2021 · tablas 56787 y 56782 (API JSON) · tipo de edificio y año: total · centroide provincial",
+ "nota": "posición = centroide provincial (dibujo, no sede)",
+ "aviso": "equipamiento declarado en el Censo (la vivienda tiene el sistema), no consumo ni demanda; la demanda de calefacción está en demanda-calefaccion (ERESEE 2020)",
+ "bytes": 26090
+}

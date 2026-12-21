@@ -1,0 +1,21 @@
+{
+ "fecha": "2026-12-21T18:38:42Z",
+ "descargado": "2026-12-21T18:38:42Z",
+ "capa": "equipamiento_vivienda_municipios",
+ "fichero": "datos/equipamiento_vivienda_municipios.geojson",
+ "titulo": "Equipamiento de las viviendas: refrigeración y calefacción (municipios) · Censo 2021",
+ "fuente": "INE · Censo 2021",
+ "editor": "Instituto Nacional de Estadística (Censo de Población y Viviendas 2021)",
+ "url": "https://www.ine.es/dyngs/INEbase/operacion.htm?c=Estadistica_C&cid=1254736177066&menu=resultados&idp=1254735572981",
+ "licencia": [
+  "si",
+  "Reutilización Ley 37/2007 · INE (Censo 2021)",
+  "https://www.ine.es/ss/Satellite?c=Page&cid=1254735850528&p=1254735850528&pagename=ProductosYServicios%2FAYSLayout"
+ ],
+ "features": 151,
+ "fecha_dato": "Censo 2021 (referencia 1 de noviembre de 2021)",
+ "metodo": "INE Censo 2021 · tablas 56804 y 56799 (API JSON) · municipios de más de 50.000 habitantes y capitales · centroide municipal",
+ "nota": "el INE solo publica estos municipios: no hay dato para el resto",
+ "aviso": "equipamiento declarado en el Censo (la vivienda tiene el sistema), no consumo ni demanda; la demanda de calefacción está en demanda-calefaccion (ERESEE 2020)",
+ "bytes": 66138
+}
