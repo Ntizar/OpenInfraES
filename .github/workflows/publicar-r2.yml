@@ -28,7 +28,11 @@ jobs:
       - name: Contratos del publicador
         run: python -m unittest discover -s scripts -p 'test_publicar_r2.py' -v
       - name: Validar datos antes de preparar o publicar
-        run: python scripts/validar.py
+        run: |
+          python scripts/validar.py
+          # validar actualiza el sello temporal de este diagnóstico; no forma parte del espejo.
+          # Volver a su versión del commit permite exigir un checkout limpio al publicar.
+          git restore -- datos/vigencia.json
       - name: Preparar manifiesto reproducible
         run: python scripts/publicar_r2.py preparar --salida "$RUNNER_TEMP/r2-manifest.json"
       - name: Instalar cliente S3
