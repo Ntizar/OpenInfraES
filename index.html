@@ -938,10 +938,45 @@
   #capas .cerrado > .chip { display:none }
 </style>
 <style>
-#territorial{border-bottom:1px solid var(--borde,#64748b);padding:6px 0}
-#territorial summary{cursor:pointer;color:var(--cian);font-weight:600;padding:7px}
-#territorial .cuenta{float:right}#territorial #selector-atlas{padding:5px 8px}
-#territorial #nota-atlas{font-size:12px;line-height:1.45;padding:5px;border:none;min-height:0}
+#visor-sismos {padding:0;width:min(1400px,96vw);height:94dvh;max-height:100dvh;max-width:100vw;background:#09131e;border:1px solid var(--borde);border-radius:14px}
+#visor-sismos[open]{display:flex;flex-direction:column}
+#visor-sismos::backdrop{background:#020a14ac}
+#cerrar-sismos{align-self:flex-start;background:none;color:#61dfcd;border:none;padding:0 18px;font:600 14px system-ui;cursor:pointer;min-height:46px}
+#visor-sismos iframe{width:100%;border:0;flex:1;min-height:0}
+#hud #explorar button{padding-inline:3px;font-size:13px;white-space:nowrap}
+#territorial{overflow:auto;min-height:0;padding:4px 14px 18px;overscroll-behavior:contain}
+#territorial .fila{min-height:44px;margin-top:8px;font-size:13px}
+#territorial .fila .inf{min-width:36px;min-height:36px}
+#territorial h3{margin:6px 0 14px;font:650 16px system-ui;color:var(--tinta)}
+#territorial #selector-atlas{display:grid;grid-template-columns:1fr 1fr;gap:12px 8px;padding:0}
+#territorial #selector-atlas>*{grid-column:1/-1;background:none;border:none;padding:0;min-height:0;font:500 13px system-ui;color:var(--suave)}
+#territorial #selector-atlas .mitad{grid-column:auto}
+#territorial :is(input,select){display:block;width:100%;margin-top:5px;border:1px solid var(--borde);background:var(--panel-solido);color:var(--tinta);border-radius:7px;padding:8px;font:14px system-ui;min-height:40px;text-overflow:ellipsis}
+#territorial #selector-atlas button{border:1px solid var(--borde);border-radius:7px;min-height:42px;cursor:pointer}
+#territorial #selector-atlas #anadir-atlas{background:var(--cian);color:var(--fondo);font-weight:650}
+#territorial button:disabled{opacity:.5;cursor:default}
+#territorial #nota-atlas{overflow-wrap:anywhere;line-height:1.45}
+#territorial #n-atlas{float:right;color:var(--cian)}
+@media(max-width:820px){
+ #visor-sismos{width:100vw;height:100dvh;border:none;border-radius:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+ #hud:is(.opciones,.lugares) #territorial{display:none}
+ #hud :is(input[type=search],select),#territorial input{font-size:16px!important;min-height:44px}
+ #hud.opciones #acciones{overflow:auto;min-height:0;overscroll-behavior:contain}
+ #hud #acciones button{min-height:54px;justify-content:center;text-transform:none;letter-spacing:0}
+ #hud #volver-mapa{flex:none}
+ #hud #capas :is(.inf,.info-grupo){min-height:42px;min-width:42px}
+ #hud:has(#territorial:not([hidden])):not(.opciones,.lugares,.alto){height:min(84dvh,610px)}
+}
+@media(max-width:820px) and (max-height:500px){
+ #hud.opciones #acciones{flex:1 1 auto;grid-template-columns:repeat(4,minmax(0,1fr))}
+ #hud:not(.opciones,.lugares){height:96dvh}
+}
+#portales{padding:12px 0;color:var(--suave);font:14px system-ui}
+#portales summary{color:var(--cian);cursor:pointer;padding:9px 0}
+#portales :is(input,select){max-width:100%;margin-bottom:8px;min-height:44px;background:var(--panel-solido);color:var(--tinta);font:16px system-ui;border:1px solid var(--borde);border-radius:6px;padding:6px}
+#portales ul{padding:0;max-height:38dvh;overflow:auto;list-style:none}
+#portales li{padding:8px 0;border-top:1px solid var(--borde);overflow-wrap:anywhere}
+#portales a{display:block;color:var(--cian);padding:4px 0}
 </style></head>
 <body>
 <div id="mapa"></div>
@@ -957,6 +992,10 @@
   <button data-hoja="energia"><b>ϟ</b>Energía</button>
   <button data-hoja="opciones"><b>•••</b>Más</button>
 </nav>
+<dialog id="visor-sismos" aria-label="Sismicidad en profundidad">
+  <button id="cerrar-sismos" autofocus>← Volver al mapa</button>
+  <iframe title="Hipocentros y actividad diaria"></iframe>
+</dialog>
 <dialog id="preferencias" aria-labelledby="pref-titulo">
   <h2 id="pref-titulo">Indicadores del mapa</h2>
   <p>Elige hasta cuatro cifras para mantenerlas fijas en este navegador.</p>
@@ -979,6 +1018,7 @@
   </div>
   <div id="acciones">
     <button id="btn-estado" title="Estado del sistema eléctrico: en vivo, del día y previsión"><b>⚡</b>Energía</button>
+    <button id="btn-sismos" aria-haspopup="dialog" title="Terremotos y fallas activas por profundidad y fecha"><b>≋</b>Sismos</button>
     <button id="btn-punto" title="Consulta por punto: toca el mapa y sale qué hay alrededor" aria-pressed="false"><b>⌖</b>Punto</button>
 
     <button id="btn-volver" title="Volver a la vista anterior del mapa"><b>⟲</b>Volver</button>
@@ -992,7 +1032,7 @@
   </div>
   <div id="buscar"><input id="q" type="search" placeholder="Lugar, dirección, CP o instalación…" autocomplete="off"></div>
   <div id="resultados"></div>
-  <div id="explorar"><button id="ver-catalogo" aria-pressed="true">Explorar</button><button id="ver-activas" aria-pressed="false">Activas · 0</button></div>
+  <div id="explorar"><button id="ver-catalogo" aria-pressed="true">Explorar</button><button id="ver-territorio" aria-pressed="false">Territorio</button><button id="ver-activas" aria-pressed="false">Activas · 0</button></div>
   <div id="buscar-capa"><input id="qc" type="search" aria-label="Buscar capas" placeholder="Capa, tema u organismo…" autocomplete="off"><b id="qc-n" aria-live="polite"></b><button id="qc-amb" class="chip on" type="button">En zona</button></div>
   <div id="capas"><p id="sin-capas" hidden>Sin coincidencias. Prueba otro término o desactiva «En zona».</p></div>
   <section id="mesa" hidden>
@@ -1033,6 +1073,13 @@
 <div id="velo"><div id="fuentes">
   <button class="cerrar" id="cerrar-fuentes">×</button>
   <h2>De dónde sale cada dato</h2>
+  <details id="portales">
+    <summary>Explorar portales de datos abiertos</summary>
+    <p>Directorio de Ineco, Innovación 2027. La coincidencia de dominio no garantiza una integración ni una licencia de uso.</p>
+    <input type="search" aria-label="Buscar portales" placeholder="Organismo, tema o territorio…">
+    <select aria-label="Estado del portal"><option value="">Todos los estados</option><option>Por evaluar</option><option>Dominio en fuentes</option><option>Dominio en índice</option><option>Búsqueda municipal</option></select>
+    <div role="status"></div><ul></ul>
+  </details>
   <div class="nota" id="fuentes-nota">Cargando…</div>
   <table><thead><tr><th>Capa</th><th>Fuente</th><th>Origen del dato</th><th>Actualizado</th><th>Licencia</th><th class="c">Registros</th></tr></thead>
   <tbody id="fuentes-tabla"></tbody></table>
@@ -1124,10 +1171,11 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="cartografia.js?v=1"></script>
 <script src="seguridad.js?v=2026-11-29a"></script>
 <script src="territorio/espana.js?v=unico1"></script>
 <script src="territorio/municipios.js?v=unico1"></script>
-<script src="territorio/visor.js?v=limites2"></script>
+<script src="territorio/visor.js?v=territorio3"></script>
 <script>
 /* ---------------------------------------------------------------------------------------------
    VISOR DE OPENINFRAES · un solo fichero, sin build, sin framework.
@@ -3338,6 +3386,7 @@ const CAPAS = [
    y el presupuesto de memoria da para todo lo que se ve.
    Se puede fijar a mano con `zoomMax:` en la capa cuando la regla de seis no valga. */
 for (const c of CAPAS) {
+  cartografia.preparar(c);
   const entra = c.ocultaHasta || c.zoomMin || 5;
   if (c.tipo === "wms" && c.id.startsWith("inundacion-")) c.zoomMax = 19;
   if (!c.zoomMax) c.zoomMax = Math.min(18, entra + 6);
@@ -3378,6 +3427,24 @@ Object.entries(grupos).sort(([a],[b]) => a.localeCompare(b, "es")).forEach(([nom
     `${c.tipo === "poligono" ? "border-color:" + colorSeguro(c.color, "#94a3b8") : ""}"></span>` +
     `<span class="txt">${esc(c.label)}</span><span class="n" id="n-${esc(c.id)}"></span>` +
     `<button class="inf" data-info="${esc(c.id)}" title="Qué es esta capa" aria-label="Qué es esta capa">i</button></label>`).join("");
+  if (lista.some(c => c.id === "sismos")) {
+    const perfil = document.createElement("button");
+    perfil.className = "chip";
+    perfil.textContent = "Sismos y fallas · 3D y evolución";
+    const comparar = document.createElement("button");
+    comparar.className = "chip";
+    comparar.textContent = "Ver terremotos y fallas en el mapa";
+    comparar.onclick = () => {
+      for (const id of ["fallas-qafi","sismos"]) ponerCapa(id,true,true);
+      aplicarBandaZoom();
+      actualizarLeyenda();
+      estado();
+      if (matchMedia("(max-width:820px)").matches) plegarHud(false);
+    };
+    d.querySelector(".grupo-t").after(comparar);
+    perfil.onclick = () => document.getElementById("btn-sismos").click();
+    d.querySelector(".grupo-t").after(perfil);
+  }
   if (nombre === "Transporte") {
     const rutas = document.createElement("button");
     rutas.className = "chip";
@@ -3432,11 +3499,14 @@ grupoCantabria.remove();
 delete grupos.Cantabria;
 const seleccionadas = () => CAPAS.filter(c => controles.get(c.id)?.checked);
 let pareja = [], respaldo = null, firmaMesa = null;
-function abrirMesa(ver) {
+function abrirMesa(ver, atlas = false) {
+  const territorial = $("#territorial");
+  if (territorial) territorial.hidden = !atlas;
+  $("#ver-territorio").setAttribute("aria-pressed", String(atlas));
   mesa.hidden = !ver;
-  panel.hidden = $("#buscar-capa").hidden = ver;
+  panel.hidden = $("#buscar-capa").hidden = ver || atlas;
   $("#ver-activas").setAttribute("aria-pressed", String(ver));
-  $("#ver-catalogo").setAttribute("aria-pressed", String(!ver));
+  $("#ver-catalogo").setAttribute("aria-pressed", String(!ver && !atlas));
   if (ver) pintarMesa(seleccionadas());
 }
 function pintarMesa(lista) {
@@ -3446,6 +3516,7 @@ function pintarMesa(lista) {
   $("#ver-activas").textContent = "Activas · " + lista.length;
   for (const [nombre, grupo] of Object.entries(grupos)) {
     const n = grupo.filter(c => controles.get(c.id).checked).length;
+    if (nombre === "Territorio") continue; // Pestaña independiente, sin contador de carpeta.
     const cuenta = controles.get(grupo[0].id).closest(".grupo").querySelector(".cuenta");
     cuenta.textContent = n ? n + " / " + grupo.length : grupo.length;
     cuenta.style.color = n ? "var(--cian)" : "";
@@ -6427,7 +6498,7 @@ function objetoVector(c, grande, destino) {
             const trazoPropio = esPoli && c.borde === "propio";
             const trazo = (esPoli && !trazoPropio) ? "rgba(4,7,12,.92)" : col;
             return { color: trazo,
-                     weight: esPoli ? Math.max(1.2, pesoBase) : peso,
+                     weight: cartografia.geologia[c.id] ? .45 : esPoli ? Math.max(1.2, pesoBase) : peso,
                      opacity: trazoPropio ? .9 : (c.opacidad || .8),
                      fillColor: col, fillOpacity: esPoli ? (c.opacidad || .3) : .12 };
           },
@@ -7051,13 +7122,16 @@ function cargar(c) {
   if (rot) rot.innerHTML = '<i class="spin"></i>';
   // Se pide TEXTO y se parsea aquí: así se cobra el peso real (lo que ocupa el JSON) y no la
   // estimación de `fuentes.json`, que en polígonos se queda corta.
-  conTurno(() => c.proyectar ? leerPoligonosAtlas(c) :
+  conTurno(() => cartografia.provincias[c.id] ? cartografia.leer(c,VER_DATOS) : c.proyectar ? leerPoligonosAtlas(c) :
     fetch(c.fichero + (c.fichero.includes("?") ? "&" : "?") + "v=" + VER_DATOS)
       .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }))
     .then(texto => {
       const gj = c.proyectar ? {features:texto.features.map(c.proyectar)} : JSON.parse(texto);
       sumarReal(c, c.proyectar ? JSON.stringify(gj).length : texto.length);
       const feats = c.filtro ? gj.features.filter(c.filtro) : gj.features;
+      if (c.colorCampo === "clase_mapa") {
+        for (const f of feats) f.properties.clase_mapa=cartografia.clasificar(c,f.properties);
+      }
       conteo[c.id] = feats.length;
       const el = document.getElementById("n-" + c.id);
       if (el) el.textContent = nf(feats.length);
@@ -7498,6 +7572,32 @@ window.CATALOGO = null;
 metadatos("catalogo")
   .then(d => { window.CATALOGO = d; indexarCapas(); aplicaAmbito(); }).catch(() => {});
 
+const directorio=$("#portales");
+directorio.ontoggle=async()=>{
+  if (!directorio.open || directorio.dataset.cargado) return;
+  const estado=directorio.querySelector("select"), q=directorio.querySelector("input");
+  const lista=directorio.querySelector("ul"), info=directorio.querySelector("div");
+  info.textContent="Cargando portales…";
+  try{
+    const r=await fetch("indice/portales.json");
+    if(!r.ok)throw Error(r.status);
+    const portales=await r.json();
+    const filtrar=()=>{
+      lista.replaceChildren();
+      for(const p of portales){
+        if(estado.value && p.estado!==estado.value)continue;
+        if(!sinTildes([p.nombre,p.tema,p.url].join(" ")).includes(sinTildes(q.value.trim())))continue;
+        const li=document.createElement("li"),a=document.createElement("a");
+        a.href=urlSegura(p.url);a.target="_blank";a.rel="noopener noreferrer";
+        a.textContent=p.nombre+" · "+new URL(p.url).hostname;
+        li.append(a,p.tema+" · "+p.estado+" · pág. "+p.paginas.join(", "));
+        lista.append(li);
+      }
+      info.textContent=lista.children.length+" de "+portales.length+" referencias";
+    };
+    q.oninput=estado.onchange=filtrar;filtrar();directorio.dataset.cargado="1";
+  }catch{info.textContent="No se pudo cargar el directorio. Cierra y vuelve a abrir para reintentar."}
+};
 function pintarFuentes() {
   const tabla = $("#fuentes-tabla");
   if (!FUENTES) { $("#fuentes-nota").textContent = "No se pudo cargar datos/fuentes.json."; return; }
@@ -7865,6 +7965,19 @@ function prepararEnergia() {
     g.after(deslizador);
   });
 }
+const visorSismos = $("#visor-sismos");
+$("#btn-sismos").onclick = () => {
+  visorSismos.querySelector("iframe").src = "sismos.html?panel=1";
+  visorSismos.showModal();
+};
+$("#cerrar-sismos").onclick = () => visorSismos.close();
+visorSismos.onclose = () => {
+  visorSismos.querySelector("iframe").removeAttribute("src");
+  if (matchMedia("(max-width:820px)").matches) {
+    plegarHud(false);
+    document.querySelector('[data-hoja="opciones"]').focus();
+  }
+};
 $("#btn-estado").addEventListener("click", () => { pintarSis(); $("#velo2").classList.add("on"); });
 $("#cerrar-sis").addEventListener("click", () => $("#velo2").classList.remove("on"));
 $("#velo2").addEventListener("click", e => { if (e.target.id === "velo2") $("#velo2").classList.remove("on"); });

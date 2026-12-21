@@ -3768,6 +3768,9 @@ def t_viaje_barato(args: dict) -> dict:
     ]
     try:
         r = VB.busca(origen, destino, fecha, tope=5, coords_o=coords_o, presupuesto_s=8)
+    except TimeoutError:
+        # El proveedor agotó la espera sin devolver tarifas. Mismo contrato que una caída.
+        r = {"proveedor": True, "error": "Tiempo de espera agotado al consultar tarifas. Vuelve a intentarlo más tarde."}
     except Exception as e:  # noqa: BLE001
         return error("es.viaje.barato", "el buscador falló: %s: %s" % (type(e).__name__, e))
     if r.get("error"):

@@ -1,19 +1,19 @@
 // Adaptación del perfil municipal al registro de capas del visor principal.
 function pct(x,y){return y?100*x/y:null}
 function iniciarTerritorio(alCambiarProvincia=()=>{}){
- const box=document.createElement('details')
+ const box=document.createElement('section')
  box.id='territorial'
- box.className='grupo'
- box.innerHTML=`<summary class="carpeta">Indicadores territoriales <small class="cuenta"></small></summary>
- <section id="selector-atlas">
- <select id="prov-atlas" aria-label="Provincia"></select>
- <select id="nivel-atlas" aria-label="Ámbito"></select>
- <input id="filtro-atlas" type="search" aria-label="Filtrar indicadores" placeholder="Población, empleo, elecciones…">
- <select id="variable-atlas" aria-label="Indicador"></select>
- <button class="chip" id="anadir-atlas" disabled>Añadir al mapa</button>
- <button class="chip" id="csv-atlas" disabled>Descargar tabla CSV</button>
- <div id="nota-atlas" role="status"></div></section>`
- panel.prepend(box)
+ box.hidden=true
+ box.innerHTML=`<h3>Indicadores territoriales</h3>
+ <div id="selector-atlas">
+ <label>Provincia<select id="prov-atlas"></select></label>
+ <label>Escala<select id="nivel-atlas"></select></label>
+ <label>Buscar indicador<input id="filtro-atlas" type="search" placeholder="Población, empleo, elecciones…"></label>
+ <label>Indicador <span id="n-atlas"></span><select id="variable-atlas"></select></label>
+ <div id="nota-atlas" role="status"></div>
+ <button class="mitad" id="anadir-atlas" disabled>Añadir al mapa</button>
+ <button class="mitad" id="csv-atlas" disabled>Tabla CSV ↓</button></div>`
+ panel.before(box)
  const prov=$('#prov-atlas'),nivel=$('#nivel-atlas'),filtro=$('#filtro-atlas'),variable=$('#variable-atlas')
  const add=$('#anadir-atlas'),csv=$('#csv-atlas'),nota=$('#nota-atlas')
  let catalogo,actual,turno=0
@@ -106,11 +106,15 @@ function iniciarTerritorio(alCambiarProvincia=()=>{}){
      }
      groups.get(m.group).append(new Option(m.name+' · '+m.unit,m.name))
    }
+   $('#n-atlas').textContent=variable.options.length+' disponibles'
+   variable.disabled=!variable.options.length
    tabla()
  }
  async function cambiar(){
    const seq=++turno
    actual=null;csv.disabled=add.disabled=true;variable.replaceChildren()
+   $('#n-atlas').textContent=''
+   variable.disabled=true
    nota.textContent='Cargando indicadores…'
    try{
      const a=await obtener(prov.value,nivel.value)
@@ -166,8 +170,15 @@ function iniciarTerritorio(alCambiarProvincia=()=>{}){
  }
  prov.onchange=niveles;nivel.onchange=cambiar;variable.onchange=tabla;filtro.oninput=opciones
  add.onclick=()=>activar()
- box.ontoggle=()=>{if(box.open&&!actual&&!prov.options.length)abrir();else if(box.open&&!actual)cambiar()}
- return {madrid(){abrirMesa(false);box.open=true;filtro.value='';abrir('28');panel.scrollTop=0},
+ function mostrar(code){
+   abrirMesa(false,true)
+   if(code)filtro.value=''
+   if(code||!prov.options.length)abrir(code)
+   else if(!actual)cambiar()
+   box.scrollTop=0
+ }
+ $('#ver-territorio').onclick=()=>mostrar()
+ return {madrid(){mostrar('28')},
  async restaurar(id){
    const [,code,n]=id.split('-'),a=await obtener(code,n)
    const m=[...a.metrics.values()].find(m=>m.id===id)

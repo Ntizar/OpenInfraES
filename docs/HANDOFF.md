@@ -73,3 +73,47 @@ Actualización PR 27 · Registro en chat, WMS hasta zoom 19, umbral estático MD
 ### Cartografía · continuación del PR 27
 
 Base 6ae5b30. El comparador guarda vuelo y corte en el hash. Las capas WMS usan un panel Leaflet independiente de los filtros del fondo. scripts/mapas_espana.py resuelve nombres del visor para chat y MCP. Ejecutar python -m unittest scripts.test_mapas_espana scripts.test_inundacion scripts.test_chat_router. GetMap comprobado en muestras de Madrid y Zaragoza, SIGPAC usa /wms/ows 1.3.0. No se ha añadido Catastro INSPIRE por respuestas 503. Verificar de nuevo antes de incorporarlo. No contar campañas como cobertura nacional completa.
+
+### Sismos 3D · base 60b1e02
+Riesgo → Terremotos · 3D y evolución (sismos.html). EMSC-CSEM, bbox y condiciones de la capa sismos.
+Se recuperó la última instantánea diaria de datos/sismos.geojson en main del 29/11 al 21/12/2026
+y se aplicó scripts.sismos.archivar de antiguo a nuevo. 326 ID únicos del 22/11 al 20/12.
+datos/hipocentros.json guarda por ID [UTC, lon, lat, z km EMSC, magnitud, región, tipo].
+Publicar ese archivo junto al semanal en cada ejecución de scripts/sismos.py. No está en el
+paquete horario de canal_datos. El visor combina ambos y prioriza el semanal.
+Sin garantía de exhaustividad. No interpolar lagunas. Perfil proyectado O–E sin relieve.
+Chromium 1440 y 390, 264 en zona inicial, 51 Canarias. Pendiente CI completa y comprobar producción.
+
+Actualización PR #28 sobre 71ae73d. Sismos abre un diálogo desde acciones o Riesgo y conserva
+Leaflet. Indicadores pasa a Capas → Territorio. Chromium local con Leaflet 1.9.4, sin teselas
+externas, a 320, 390, 760 apaisado y 1366 px. Probados Madrid, Cantabria, filtro vacío,
+alta y retirada de Población 2025, apertura y cierre de Sismos. Pendiente Safari físico y CI.
+
+### Cartografía y fuentes · base f918954
+En Fuentes se consulta indice/portales.json. Inventario de Listado Portales Open Data,
+Ineco, Innovación 2027, páginas 5–33 según orden físico. 114 URL directas, con IDEAdif y
+Network Rail completadas desde sus webs oficiales, y 15 búsquedas locales. El estado compara
+host exacto sin www con datos/fuentes.json, después con indice/fuentes.json y datos/catalogo.json.
+Es una foto fija, sin comprobación general de disponibilidad, licencia o API de terceros.
+Priorizar IDEAdif, TENtec, Copernicus Land, EMODnet, OTLE y los portales autonómicos.
+
+cartografia.js adapta 8 capas provinciales a datos/gis-provincia.geojson y clasifica 4 del IGME.
+Los intervalos de color son decisiones de visualización. Para MIVAU se usan series comparables
+con fecha explícita. Regenerar con python scripts/series_provinciales.py, revisando antes las
+fechas de corte y etiquetas. Los agregados de Ceuta y Melilla no se reparten. Los cuatro totales
+de CCAA uniprovinciales sin código provincial en VDP006 se asignan por nombre y equivalencia.
+No utilizar los antiguos puntos de vivienda para comparar importes (error de decimales).
+Pendiente reconciliar GeoJSON originales, fichas externas, API y MCP con estos cortes y verificar
+unidades CNMC. En telecom solo se representa existencia de registro, no cobertura.
+Probado node scripts/test_cartografia.cjs y Chromium local con las doce capas y leyendas,
+sin teselas externas. Las pruebas del PR y publicación siguen a cargo del flujo del repositorio.
+
+### Comparación QAFI · base 443f549
+Riesgo permite activar simultáneamente sismos y fallas-qafi. En Sismos, trazas QAFI v4
+en superficie y distancia epicentral al segmento más próximo por proyección local
+equirectangular, aproximada, hasta 50 km. La comparación no implica causalidad.
+Se distingue la precisión de los trazados, sin extrapolar planos en profundidad.
+Chromium local, 201 trazas y 55 sismos semanales en mapa. En Granada y Alborán,
+22/11 a 20/12 de 2026, 57 de 111 a 10 km y 35 a 5 km. Canarias sin comparación.
+CI 50778605533 falló por TimeoutError de tarifas. Se devuelve aviso de proveedor sin
+precios con el mismo contrato que una caída. Se mantiene la validación MCP.
