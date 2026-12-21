@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-21T04:50:27Z",
+"generado": "2026-12-21T06:22:59Z",
 "regla": "nacional si >= 20 provincias o bbox > 45% de España; ccaa si una sola comunidad; provincia si una sola; el resto, parcial",
 "capas": {
 "gen-bombeo": {
@@ -7162,36 +7162,50 @@
 "etiqueta": "España",
 "motivo": "capa dinámica: su cobertura de hoy no es su ámbito",
 "provincias": [
+"01",
+"03",
 "08",
+"11",
 "12",
+"15",
+"17",
 "19",
 "20",
+"24",
 "25",
 "28",
+"29",
+"30",
 "33",
+"34",
 "39",
 "41",
 "43",
 "45",
 "46",
-"48"
+"48",
+"50"
 ],
 "ccaa": [
 "Andalucía",
+"Aragón",
 "Cantabria",
+"Castilla y León",
 "Castilla-La Mancha",
 "Cataluña",
 "Comunidad Valenciana",
 "Comunidad de Madrid",
+"Galicia",
 "País Vasco",
-"Principado de Asturias"
+"Principado de Asturias",
+"Región de Murcia"
 ],
-"features": 86,
+"features": 501,
 "bbox": [
--6.2083,
-37.3569,
-2.666,
-43.4581
+-8.231,
+36.4087,
+3.1579,
+43.661
 ]
 },
 "calidad-aire-vivo": {
@@ -7256,7 +7270,7 @@
 "Principado de Asturias",
 "Región de Murcia"
 ],
-"features": 521,
+"features": 524,
 "bbox": [
 -17.7755,
 27.7726,
@@ -7269,25 +7283,17 @@
 "etiqueta": "España",
 "motivo": "capa dinámica: su cobertura de hoy no es su ámbito",
 "provincias": [
-"07",
-"13",
-"30",
-"33",
-"37"
+"07"
 ],
 "ccaa": [
-"Castilla y León",
-"Castilla-La Mancha",
-"Illes Balears",
-"Principado de Asturias",
-"Región de Murcia"
+"Illes Balears"
 ],
-"features": 14,
+"features": 2,
 "bbox": [
--5.8314,
-35.8096,
+2.7307,
+36.521,
 3.4677,
-43.5602
+36.5679
 ]
 },
 "aemet-zonas": {
@@ -7472,6 +7478,7 @@
 "19",
 "20",
 "24",
+"25",
 "28",
 "29",
 "30",
@@ -7496,12 +7503,12 @@
 "Principado de Asturias",
 "Región de Murcia"
 ],
-"features": 5411,
+"features": 5386,
 "bbox": [
--8.8027,
-36.3752,
-2.1176,
-43.4582
+-8.8242,
+36.3758,
+2.0919,
+43.4135
 ]
 },
 "peajes-cabinas": {
@@ -10670,7 +10677,7 @@
 -18.36,
 27.29,
 3.9,
-43.73
+43.71
 ]
 },
 "miteco-aemet-estaciones-auto": {
