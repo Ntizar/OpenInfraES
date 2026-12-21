@@ -956,6 +956,11 @@
 #territorial #selector-atlas #anadir-atlas{background:var(--cian);color:var(--fondo);font-weight:650}
 #territorial button:disabled{opacity:.5;cursor:default}
 #territorial #nota-atlas{overflow-wrap:anywhere;line-height:1.45}
+#territorial .capas-locales{margin:14px 0;color:var(--tinta);border-top:1px solid var(--borde)}
+#territorial .capas-locales summary{padding:12px 0;cursor:pointer;font:600 14px system-ui}
+#territorial .capas-locales small{display:block;color:var(--suave);line-height:1.55}
+#territorial .capas-locales a{color:var(--cian)}
+#territorial .capas-locales input[type=checkbox]{width:18px;height:18px;min-height:18px!important;margin:0;flex:none}
 #territorial #n-atlas{float:right;color:var(--cian)}
 @media(max-width:820px){
  #visor-sismos{width:100vw;height:100dvh;border:none;border-radius:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
@@ -1175,6 +1180,7 @@
 <script src="seguridad.js?v=2026-11-29a"></script>
 <script src="territorio/espana.js?v=unico1"></script>
 <script src="territorio/municipios.js?v=unico1"></script>
+<script src="territorio/capas-locales.js?v=1"></script>
 <script src="territorio/visor.js?v=territorio3"></script>
 <script>
 /* ---------------------------------------------------------------------------------------------
@@ -1877,7 +1883,7 @@ function abrirInfoCapa(id) {
     INFO_DER.classList.add("on");
     return;
   }
-  const n = conteo[id] || f.features;
+  const n = c.provinciaLocal && c.carpeta ? f.features : conteo[id] || f.features;
   let h = `<h4>${esc(c.label)}</h4><div class="sub">${esc(c.grupo)}</div>`;
   h += `<span class="cifra-g">${n != null ? nf(n) : "—"}</span>`;
   h += `<div class="dato"><span>objetos</span><span>${n != null ? nf(n) : "aún sin cargar"}</span></div>`;
@@ -1887,6 +1893,7 @@ function abrirInfoCapa(id) {
   if (f.licencia) h += `<div class="dato"><span>licencia</span><span>${esc(String(f.licencia).slice(0,34))}</span></div>`;
   if (f.metodo) h += `<div class="dato"><span>cómo</span><span>${esc(String(f.metodo).slice(0,44))}</span></div>`;
   const urlFuente = urlSegura(f.url);
+  if (c.provinciaLocal && c.nota) h += `<div class="nota">${esc(c.nota)}</div>`;
   if (urlFuente) h += `<div class="nota"><a href="${urlFuente}" target="_blank" rel="noopener">fuente oficial ↗</a></div>`;
   h += bloqueResumen(id) || (c.tipo === "wms"
     ? '<div class="nota">Imagen WMS. Pulsa sobre el mapa para consultar la fuente. Sin recuento local.</div>'
@@ -3383,6 +3390,8 @@ const CAPAS = [
     nota:"Mapa de Suelos de España 1:1.000.000 (IGN, Atlas Nacional de España), clasificación Soil Taxonomy (USDA): orden, suborden y gran grupo. Escala de país: no sustituye a una calicata ni al mapa de suelos de la CCAA." }
 ];
 
+capasLocales.registrar(CAPAS);
+
 /* ---------------- banda de zoom: la regla que hace fino el visor ----------------
    Cada capa vive en una banda [entra, zoomMax]. Entra en `ocultaHasta` (detalle urbano) o en su
    `zoomMin`, y sale seis niveles más arriba: una capa nacional (zoomMin 6) deja de pintarse a
@@ -3504,6 +3513,7 @@ const grupoCantabria = limiteCantabria.closest(".grupo");
 limitesTerritoriales.append(limiteCantabria, controles.get("cantabria-municipios").closest(".fila"));
 grupoCantabria.remove();
 delete grupos.Cantabria;
+const mostrarLocales=capasLocales.organizar(panel,controles,limitesTerritoriales,abrirInfoCapa);
 const seleccionadas = () => CAPAS.filter(c => controles.get(c.id)?.checked);
 let pareja = [], respaldo = null, firmaMesa = null;
 function abrirMesa(ver, atlas = false) {
@@ -5287,6 +5297,7 @@ function abrirPanelDato(p, c, latlng) {
   // fuente oficial de la capa
   const f = c.fuenteAtlas || FUENTES?.capas?.[c.fuenteBase || c.id];
   let pie = `<a href="estado.html?capa=${encodeURIComponent(c.id)}" target="_blank" rel="noopener">Fuente y estado del dato ↗</a>`;
+  if(c.provinciaLocal && c.fuenteAtlas) pie="";
   if (f) {
     const urlF = urlSegura(f.url);
     const enlace = urlF
@@ -5338,7 +5349,7 @@ function abrirPanelDato(p, c, latlng) {
     pie += `<a href="${urlSegura(v)}" target="_blank" rel="noopener noreferrer">${esc(k)} ↗</a>`;
   if (!urlSegura(f?.url)) pie += '<span>Sin URL de fuente documentada</span>';
   const btnJson = `<a href="#" id="pd-json">Descargar este dato (JSON) ↓</a>`;
-  const btnCsv = `<a href="#" id="pd-csv">Descargar la capa (CSV) ↓</a>`;
+  const btnCsv = `<a href="#" id="pd-csv">${c.carpeta?"Descargar objetos cargados":"Descargar la capa"} (CSV) ↓</a>`;
 
   const fotoUrl = urlSegura(p.imagen);
   const foto = fotoUrl
@@ -6919,7 +6930,7 @@ function pedirParte(c, p) {
   if (c.__pedidas[p.slug]) return c.__pedidas[p.slug];
   c.__pedidas[p.slug] = conTurno(() =>
     fetch(c.carpeta + "/" + p.fichero + "?v=" + VER_DATOS)
-      .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }))
+      .then(r => { if (!r.ok) throw new Error(r.status); return p.fichero.endsWith(".gz") ? capasLocales.leerParte(r) : r.text(); }))
     .then(texto => {
       sumarReal(c, texto.length);
       const gj = JSON.parse(texto);
@@ -6935,16 +6946,18 @@ function pedirParte(c, p) {
 }
 
 async function cargarPartes(c, lista) {
+  const peticiones=c.__pedidas;
   // Redibujar cuesta: con 37.000 puntos cada repintado se nota, asi que los trozos se acumulan
   // y se pinta como mucho cada 200 ms, y siempre al final.
   let turno = null;
   const pintarPronto = () => {
     if (turno) return;
-    turno = setTimeout(() => { turno = null; dibujarPartes(c); }, 200);
+    turno = setTimeout(() => { turno = null; if(c.__pedidas===peticiones) dibujarPartes(c); }, 200);
   };
   for (let i = 0; i < lista.length; i += PARTES_A_LA_VEZ) {
     const lote = lista.slice(i, i + PARTES_A_LA_VEZ);
     const res = await Promise.all(lote.map(p => pedirParte(c, p)));
+    if(c.__pedidas!==peticiones) return;
     let nuevas = 0;
     res.forEach(fs => {
       if (!fs.length) return;
@@ -7008,7 +7021,7 @@ async function cargarPartesAlEntrar(c) {
     lista = (c.__idx.partes || []).filter(p => String(p.etiqueta) === FILTRO.valor);
   }
   if (!lista.length) lista = partesEnVista(c, mapa.getBounds().pad(0.25));
-  if (!lista.length) lista = (c.__idx.partes || []).slice(0, PARTES_A_LA_VEZ);
+  if (!lista.length && !c.provinciaLocal) lista = (c.__idx.partes || []).slice(0, PARTES_A_LA_VEZ);
   // Una capa que NO se dibuja por debajo de su zoom no se descarga: los nucleos son 8,7 MB y a
   // zoom de pais no se pintan. Ojo: eso es `ocultaHasta`, no `zoomMin` — por debajo de `zoomMin`
   // la capa se atenua pero se pinta, asi que sus datos hacen falta igual.
@@ -7188,6 +7201,11 @@ function ponerCapa(id, on, silencioso) {
     if (controles.get(otra)?.checked) ponerCapa(otra, false, silencioso);
   }
   if (chk.checked !== on) chk.checked = on;
+  if (on && !silencioso && c.id==="solar-28079-2026") {
+    const centro=mapa.getCenter();
+    const dentro=L.latLngBounds([40.31,-3.84],[40.65,-3.51]).contains(centro);
+    mapa.setView(dentro?centro:[40.46748,-3.68772],dentro?Math.max(16,mapa.getZoom()):17,{animate:false});
+  }
   /* Teselas vectoriales del NAP: las pinta transporte-mapa.js en su propio canvas. No pasan por
      `datos[]` ni por el turno de capas de puntos, así que se delega y se vuelve. */
   if (c.tipo === "tm") {
@@ -7611,8 +7629,8 @@ function pintarFuentes() {
   const orden = new Map((window.CATALOGO?.orden_prioridad || []).map((id, i) => [id, i]));
   const directas = new Set(window.CATALOGO?.con_enlace_productor || []);
   const filas = [...CAPAS].sort((a,b) => (orden.get(a.id) ?? Infinity) - (orden.get(b.id) ?? Infinity)).map(c => {
-    const f = FUENTES.capas[c.fuenteBase || c.id] || {};
-    const n = conteo[c.id] ?? f.features;
+    const f = c.fuenteAtlas || FUENTES.capas[c.fuenteBase || c.id] || {};
+    const n = c.provinciaLocal && c.carpeta ? f.features : conteo[c.id] ?? f.features;
     const act = f.fecha_dato || f.actualizado || "—";
     return `<tr class="fila-f" data-f="${esc(c.id)}"><td><b>${esc(c.label)}</b><br><span class="lic">${esc(c.grupo)}</span></td>
       <td><b>${esc(f.organismo || f.fuente || "—")}</b>${
@@ -7630,7 +7648,7 @@ function pintarFuentes() {
       const id = tr.dataset.f;
       const sig = tr.nextElementSibling;
       if (sig && sig.classList.contains("det")) { sig.remove(); return; }
-      const f = (FUENTES.capas[id] || {});
+      const f = CAPAS.find(c=>c.id===id)?.fuenteAtlas || FUENTES.capas[id] || {};
       const cd = f.cadena || {};
       const fila = document.createElement("tr");
       fila.className = "det";
@@ -8136,6 +8154,7 @@ fetch("datos/municipios_recibo.json?v=" + VER_DATOS).then(r => r.json())
   .then(d => { window.__cortes = Object.assign(window.__cortes || {}, d.cortes || {}); }).catch(() => {});
 
 const territorio=iniciarTerritorio(codigo => {
+  mostrarLocales(codigo);
   if (codigo === "39") $("#selector-atlas").after(limiteCantabria);
   else limitesTerritoriales.append(limiteCantabria);
 });
