@@ -248,7 +248,7 @@ El conjunto sin red corre en las solicitudes a `main`, antes del commit del refr
 | Entradas en el catálogo | **399** |
 | Organismos citados | **42** |
 | Capas servidas por WMS (imagen) | 36 |
-| Tamaño de `datos/` | 881 MB |
+| Tamaño de `datos/` | 882 MB |
 
 El refresco horario (GitHub Actions a los :07 UTC y la VM a los :42) intenta actualizar las series de energía, tráfico, meteorología y horarios; cada fuente tiene su frecuencia y puede fallar. Que una serie se publique cada cinco minutos no significa que la copia servida tenga cinco minutos. El MCP advierte (`meta.frescura`) cuando la edad supera el TTL de la fuente.
 
