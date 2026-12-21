@@ -13,7 +13,7 @@ Un visor de la infraestructura **energética, de transporte y de riesgo** de Esp
 normalizados, verificados y con su fuente declarada. No es una copia de OpenInfraMap ni un mapa
 decorativo: cada capa se puede rastrear hasta el organismo que publica el dato.
 
-Documentación: [`docs/PROYECTO.md`](docs/PROYECTO.md) (visión general) · [`docs/DATOS.md`](docs/DATOS.md)
+Documentación: [`docs/INDICE-DOCUMENTOS.md`](docs/INDICE-DOCUMENTOS.md) (mapa de todo lo escrito) · [`docs/PROYECTO.md`](docs/PROYECTO.md) (visión general) · [`docs/DATOS.md`](docs/DATOS.md)
 (cómo está organizado `datos/`: recibos, contratos y capas partidas) · [`docs/FUENTES.md`](docs/FUENTES.md)
 (ficha por fuente oficial) · [`docs/apis.md`](docs/apis.md) (estado técnico) · [`docs/nap.md`](docs/nap.md).
 

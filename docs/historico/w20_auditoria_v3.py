@@ -10,7 +10,7 @@ import json, re, os, sys
 from pathlib import Path
 from collections import defaultdict
 
-DOCS = Path(os.path.expanduser("~/Projects/OpenInfraES/docs"))
+DOCS = Path(__file__).resolve().parent
 CANON = DOCS / "plan-alternativo-2050/datos/cifras_canonicas.json"
 
 CORPUS = [

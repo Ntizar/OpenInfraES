@@ -2,7 +2,7 @@
 
 Generado 2026-11-19 desde el árbol de trabajo (`a998d25`). Público: dev nuevo / quien audite el repo.
 Alcance: el producto (visor) y el pipeline de datos. Fuera: el detalle de cada fuente oficial (está en
-`docs/FUENTES.md`) y el histórico de auditorías (`docs/AUDITORIA.md`).
+`docs/FUENTES.md`) y el histórico de auditorías (`docs/historico/AUDITORIA.md`).
 
 ## Resumen
 

@@ -1,4 +1,7 @@
-# Índice de fuentes
+# Índice de fuentes (catálogo CKAN y nacional)
+
+> Esto es el índice de las **fuentes** que alimentan el catálogo, no el de la documentación.
+> El mapa de lo escrito está en [`INDICE-DOCUMENTOS.md`](INDICE-DOCUMENTOS.md).
 
 En [el catálogo](../catalogo.html#fuentes), elige Fuentes externas. Busca «certificados eficiencia» y abre el desglose por municipio. Para las capas ya integradas utiliza Capas del visor o `es.datos.catalogo`.
 

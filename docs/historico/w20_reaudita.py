@@ -17,7 +17,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 SERVE = Path(os.path.expanduser("~/serve-plan2035"))
-DOCS  = Path(os.path.expanduser("~/Projects/OpenInfraES/docs"))
+DOCS  = Path(__file__).resolve().parent
 
 # 8 ficheros: 4 desktop + 4 móvil
 FILES = {

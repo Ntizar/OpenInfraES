@@ -5,4 +5,4 @@
 3. Separar subastas sin coordenadas de las capas puntuales y resolver el puerto sin geometría con la fuente. Ensayar SignA en revisión aislada. Revisar diccionario de códigos.
 4. Completar pruebas de navegación táctil, accesibilidad, enlaces, secretos, memoria, coste y rendimiento. Probar recarga y exportación con cambios de esquema.
 5. Extender ámbitos y relaciones oficiales a distritos, barrios y secciones con cobertura documentada. Validar geometrías personalizadas y cruces. Medir paridad del chat, API y MCP para todo el inventario.
-6. Revisar scripts, HTML históricos, dependencias, automatizaciones y archivos sin referencias antes de retirarlos. El inventario histórico sigue en [PENDIENTES](docs/PENDIENTES.md).
+6. Revisar scripts, HTML históricos, dependencias, automatizaciones y archivos sin referencias antes de retirarlos. El inventario histórico sigue en [PENDIENTES](docs/historico/PENDIENTES.md).
