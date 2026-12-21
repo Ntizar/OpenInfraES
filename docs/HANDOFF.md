@@ -107,3 +107,13 @@ Pendiente reconciliar GeoJSON originales, fichas externas, API y MCP con estos c
 unidades CNMC. En telecom solo se representa existencia de registro, no cobertura.
 Probado node scripts/test_cartografia.cjs y Chromium local con las doce capas y leyendas,
 sin teselas externas. Las pruebas del PR y publicación siguen a cargo del flujo del repositorio.
+
+### Comparación QAFI · base 443f549
+Riesgo permite activar simultáneamente sismos y fallas-qafi. En Sismos, trazas QAFI v4
+en superficie y distancia epicentral al segmento más próximo por proyección local
+equirectangular, aproximada, hasta 50 km. La comparación no implica causalidad.
+Se distingue la precisión de los trazados, sin extrapolar planos en profundidad.
+Chromium local, 201 trazas y 55 sismos semanales en mapa. En Granada y Alborán,
+22/11 a 20/12 de 2026, 57 de 111 a 10 km y 35 a 5 km. Canarias sin comparación.
+CI 50778605533 falló por TimeoutError de tarifas. Se devuelve aviso de proveedor sin
+precios con el mismo contrato que una caída. Se mantiene la validación MCP.

@@ -16,20 +16,33 @@ header[hidden]{display:none}
  .grid .sum{position:sticky;right:0;background:#0e1c29}
  .chart p:after{content:" Desliza la tabla para ver más días."}
 }
+.faults{padding:10px 16px;border-bottom:1px solid var(--line);font-size:13px}
+.faults label{display:flex;align-items:center;gap:6px;min-height:40px}
+.faults input{width:18px;height:18px}
+#nearCount{color:#61dfcd;font-weight:600}
+#detail{flex:1;min-width:200px;line-height:1.55}
+@media(max-width:700px){.faults{padding:6px 10px;gap:4px}.faults label{font-size:12px}.faults nav{gap:4px}.faults input{margin:0}.faults select{font-size:13px}.hud{max-width:95%}}
 </style>
 <header><b>OpenInfra<em>ES</em></b><a href="index.html#c=sismos">← Volver al visor</a></header>
 <main>
-<div class="row intro"><div><h1>Sismicidad en profundidad</h1><p id="period">Cargando catálogo…</p></div>
+<div class="row intro"><div><h1>Terremotos y fallas activas</h1><p id="period">Cargando catálogo…</p></div>
 <nav><select id="zone" aria-label="Zona"><option>Península, Baleares y entorno</option><option>Canarias</option><option>Granada y Alborán</option><option>Pirineos</option><option>Golfo de Cádiz</option><option>Todo el catálogo</option></select>
 <select id="mag" aria-label="Magnitud mínima"><option value="-99">Todas las magnitudes</option><option value="2">M ≥ 2</option><option value="3">M ≥ 3</option><option value="4">M ≥ 4</option></select></nav></div>
-<section><div class="scene"><canvas aria-label="Hipocentros. Arrastra para girar y pulsa un punto para ver su ficha."></canvas>
+<section><div class="row faults">
+<nav><label><input id="faults" type="checkbox" checked>Fallas QAFI</label>
+<label>Radio <select id="radius"><option>1</option><option>5</option><option selected>10</option><option>25</option><option>50</option></select> km</label>
+<label><input id="only" type="checkbox">Solo cercanos</label></nav>
+<span id="nearCount" role="status"></span>
+<small style="color:#61dfcd">◯ Cercano　━━ Fiable　┄┄ Aproximada　··· Especulativa</small>
+</div><div class="scene"><canvas aria-label="Hipocentros. Arrastra para girar y pulsa un punto para ver su ficha."></canvas>
 <div class="hud"><span id="when"></span><strong id="total"></strong><span id="leader"></span></div></div>
 <div class="row bar"><nav id="modes"><button>3D</button><button>Mapa</button><button>Perfil</button></nav>
-<small id="detail">Arrastra para girar · Pulsa un sismo · Tamaño según magnitud</small>
+<small id="detail">Pulsa un sismo o una falla · En 3D, arrastra para girar</small>
 <label>Escala vertical <select id="scale"><option>1</option><option>2</option><option selected>4</option><option>8</option></select> ×</label></div></section>
 <section class="chart"><div class="row"><div><h2>Actividad diaria por profundidad</h2><p>Elige una franja o un día. La última columna suma los 29 días.</p></div>
 <nav><button id="prev" aria-label="Periodo anterior">‹</button><button id="next" aria-label="Periodo siguiente">›</button><button id="play">▶ Reproducir</button><button id="reset">Ver todo</button></nav></div>
 <div class="grid" id="grid"></div></section>
+<footer><a href="https://info.igme.es/qafi/Disclaimer.aspx">IGME-CSIC · QAFI v4 · CC BY-SA 4.0 ↗</a> · Distancia horizontal aproximada entre epicentro y traza cartografiada. La proximidad no identifica la falla responsable. Trazas en el plano de referencia, sin inferir su inclinación. El perfil solo muestra sismos.</footer>
 <footer id="note"></footer><footer><a href="https://www.seismicportal.eu/">EMSC-CSEM ↗</a> · Horas UTC · Límites provinciales de OpenInfraES · Plano de referencia a 0 km. El perfil proyecta toda la zona de oeste a este. Los recuentos dependen de la cobertura del catálogo y no indican peligrosidad.</footer>
 </main>
 <script type="module">
@@ -41,14 +54,35 @@ const labels=colors.map((_,i)=>i===5?'≥300 km':edges[i]+'–'+edges[i+1]+' km'
 const boxes=[[-11,35,5,44.5],[-19.5,27,-12,30.5],[-5.7,35,-1.7,38],[-2,42,3.5,43.6],[-10,35,-5.7,37.5],[-19.5,27,5,44.5]]
 const day=86400000, iso=t=>new Date(t).toISOString().slice(0,10)
 const date=t=>new Date(t).toLocaleDateString('es-ES',{day:'numeric',month:'short',timeZone:'UTC'})
-let mode=0, angle=-.16, tilt=.70, band=-1, cursor=-1, timer, hits=[],end,latest,events,land,rows,box
+let mode=1, angle=-.16, tilt=.70, band=-1, cursor=-1, timer, hits=[],end,latest,events,land,rows,box
 async function get(path){
  const r=await fetch('datos/'+path)
  if(!r.ok)throw Error(path)
  return r.json()
 }
+let traces=[],selected=null,screenLines=[]
+const projectSegment=(x,y,a,b,sx=1,sy=1)=>{
+ const u=(b[0]-a[0])*sx,v=(b[1]-a[1])*sy
+ const t=Math.max(0,Math.min(1,((x-a[0])*sx*u+(y-a[1])*sy*v)/(u*u+v*v||1)))
+ const q=[a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])]
+ return {q,km:Math.hypot((q[0]-x)*sx,(q[1]-y)*sy)}
+}
+function nearest(r){
+ const sx=111.195*Math.cos(r.y*Math.PI/180)
+ let best={km:Infinity}
+ for(const {points,f} of traces){
+  for(let i=1;i<points.length;i++){
+   const a=points[i-1],b=points[i]
+   if(Math.min(a[0],b[0])-r.x>best.km/sx||r.x-Math.max(a[0],b[0])>best.km/sx)continue
+   const d=projectSegment(r.x,r.y,a,b,sx,111.195)
+   if(d.km<best.km)best={...d,f}
+  }
+ }
+ return best
+}
+function info(f){return [f.nombre,f.id_qafi,f.precision,f.actividad,f.tasa].filter(Boolean).join(' · ')}
 async function start(){
- const [history,live,geo]=await Promise.all([get('hipocentros.json'),get('sismos.geojson'),get('gis-provincia.geojson')])
+ const [qafi,history,live,geo]=await Promise.all([get("fallas_qafi.geojson").catch(()=>null),get('hipocentros.json'),get('sismos.geojson'),get('gis-provincia.geojson')])
  for(const f of live.features){
   const p=f.properties
   if(p.id_evento)history[p.id_evento]=[p.hora,...f.geometry.coordinates.slice(0,2),p.profundidad_km,p.magnitud,p.lugar,p.tipo_magnitud]
@@ -58,6 +92,11 @@ async function start(){
   b:Number.isFinite(z)&&z<=0?colors.findIndex((_,i)=>-z<edges[i+1]):-1
  })).filter(e=>Number.isFinite(e.t))
  if(!events.length)throw Error('catálogo vacío')
+ for(const {geometry:g,properties:f} of qafi?.features||[]){
+  for(const points of g.type==='MultiLineString'?g.coordinates:[g.coordinates]){
+   if(points.length>=2)traces.push({points,f})
+  }
+ }
  latest=end=events.reduce((a,e)=>Math.max(a,e.t),0)
  land=geo.features.flatMap(f=>f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates)
  refresh()
@@ -69,6 +108,17 @@ function refresh(){
  $('period').textContent=date(start)+' – '+date(end)+' '+iso(end).slice(0,4)+'   ·   '+$('zone').value
  $('next').disabled=end===latest
  $('prev').disabled=!events.some(r=>r.t<start)
+ selected=null
+ const supported=traces.length>0&&$('zone').selectedIndex!==1
+ $('faults').disabled=!supported
+ const compare=supported&&$('faults').checked
+ $('only').disabled=$('radius').disabled=!compare
+ const radius=+$('radius').value
+ if(compare)for(const r of rows)r.near??=nearest(r)
+ const pool=rows.filter(r=>r.b>=0&&(band<0||r.b===band)&&(cursor<0||r.t===start+cursor*day))
+ $('nearCount').textContent=!traces.length?'QAFI no disponible':!supported?'Sin cobertura QAFI en Canarias':compare?
+  pool.filter(r=>r.near.km<=radius).length+' de '+pool.length+' epicentros a ≤ '+radius+' km':'Comparación desactivada'
+ if(compare&&$('only').checked)rows=rows.filter(r=>r.near.km<=radius)
  const counts=colors.map(()=>Array(29).fill(0))
  for(const r of rows)if(r.b>=0)counts[r.b][(r.t-start)/day]++
  const grid=$('grid');grid.replaceChildren()
@@ -93,7 +143,7 @@ function refresh(){
   add('span',line.reduce((a,b)=>a+b,0)).className='sum'
  })
  $('note').textContent='Sin profundidad utilizable: '+rows.filter(r=>r.b<0).length+' (excluidos). A 0 km según la fuente: '+rows.filter(r=>r.b>=0&&r.d===0).length+'. Cada intervalo incluye su límite inferior. Una celda vacía indica ausencia de registros.'
- $('detail').textContent='Arrastra para girar · Pulsa un sismo · Tamaño según magnitud'
+ $('detail').textContent='Pulsa un sismo o una falla · En 3D, arrastra para girar'
  draw()
 }
 function draw(){
@@ -128,6 +178,8 @@ function draw(){
    ctx.fillStyle='#98b2c4';ctx.fillText(d+' km',pts[right][0]+5,pts[right][1]+4)
   }
  }
+ screenLines=[]
+ const showFaults=$('faults').checked&&!$('faults').disabled
  if(mode!==2){
   ctx.save();path(frame(0));ctx.closePath();ctx.clip()
   for(let i=1;i<10;i++){
@@ -139,9 +191,25 @@ function draw(){
    path(polygon[0].map(([x,y])=>project(x,y)));ctx.closePath()
    ctx.fillStyle='#324e60';ctx.fill();stroke('#7191a3',.75)
   }
+  if(showFaults){
+   for(const {points,f} of traces){
+    const pts=points.map(([x,y])=>project(x,y))
+    const focus=selected===f
+    path(pts)
+    ctx.setLineDash(f.precision?.includes('aproximada')?[5,4]:f.precision?.includes('especulativa')?[1,3]:[])
+    stroke(focus?'#ffffff':'#50ebd4',focus?3.5:1.55)
+    screenLines.push({pts,f})
+   }
+   ctx.setLineDash([])
+  }
   ctx.fillStyle='#d5e7ee';ctx.font='11px system-ui'
   for(const [name,x,y] of [['Madrid',-3.7,40.42],['Barcelona',2.17,41.39],['Granada',-3.6,37.18],['Bilbao',-2.94,43.26],['Tenerife',-16.55,28.3],['Mallorca',2.95,39.6],['Cádiz',-6.3,36.53]]){
    const [u,v]=project(x,y);ctx.fillText(name,u-12,v-6)
+  }
+  if(showFaults&&selected?.near&&selected.near.km<=50){
+   const q=project(...selected.near.q)
+   line(project(selected.x,selected.y),q,'white')
+   ctx.beginPath();ctx.arc(...q,3,0,Math.PI*2);stroke('#fff',2)
   }
   ctx.restore()
  }else{ctx.fillStyle='#aec6d6';ctx.fillText('Oeste',frame(0)[0][0],frame(0)[0][1]-10);ctx.fillText('Este',frame(0)[1][0]-25,frame(0)[1][1]-10)}
@@ -154,6 +222,10 @@ function draw(){
  hits=visible.map(r=>({r,p:project(r.x,r.y,r.d)})).sort((a,b)=>a.p[1]-b.p[1])
  if(mode===0)for(const {r,p} of hits)line(project(r.x,r.y),p,colors[r.b]+'47')
  for(const {r,p:[x,y]} of hits){
+  if(showFaults&&r.near.km<=+$('radius').value){
+   ctx.beginPath();ctx.arc(x,y,Math.max(3,3+(r.m??0)*1.32)*(W<650?.72:1),0,Math.PI*2);stroke('#61dfcd',1.25)
+  }
+  if(r===selected){ctx.beginPath();ctx.arc(x,y,10,0,Math.PI*2);stroke('#fff',2)}
   ctx.beginPath();ctx.arc(x,y,Math.max(2,1.3+(r.m??0)*1.32)*(W<650?.72:1),0,Math.PI*2)
   ctx.fillStyle=colors[r.b];ctx.shadowColor=colors[r.b];ctx.shadowBlur=6;ctx.fill();ctx.shadowBlur=0;stroke('#061421b0',.8)
  }
@@ -170,13 +242,27 @@ canvas.onpointercancel=()=>down=null
 canvas.onpointerup=e=>{
  const click=down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6;down=null
  if(!click)return
- let best=16
+ let best=11;selected=null
  for(const {r,p} of hits){
   const dist=Math.hypot(p[0]-e.offsetX,p[1]-e.offsetY)
   if(dist>=best)continue
-  best=dist
+  best=dist;selected=r
   $('detail').textContent=[r.name||[r.y,r.x].join(', '),r.time.slice(0,16).replace('T',' ')+' UTC','M '+(r.m??'—')+' '+(r.type||''),r.d+' km'].join(' · ')
  }
+ const compare=!$('only').disabled
+ if(compare&&selected?.near){
+  const n=selected.near
+  $('detail').textContent+=n.km>50?' · Sin traza QAFI a 50 km':' · ≈ '+n.km.toFixed(1)+' km de '+info(n.f)
+ }else if(!selected){
+  for(const {pts,f} of screenLines){
+   for(let j=1;j<pts.length;j++){
+    const d=projectSegment(e.offsetX,e.offsetY,pts[j-1],pts[j]).km
+    if(d<best){best=d;selected=f}
+   }
+  }
+  $('detail').textContent=selected?info(selected):'Pulsa un sismo o una falla'
+ }
+ draw()
 }
 Array.from($('modes').children).forEach((b,i)=>b.onclick=()=>{mode=i;draw()})
 function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ Reproducir'}
@@ -186,9 +272,9 @@ $('play').onclick=()=>{
  const advance=()=>{cursor=(cursor+1)%29;refresh();if(cursor===28)stop()}
  timer=setInterval(advance,900);advance()
 }
-$('reset').onclick=()=>{stop();cursor=band=-1;angle=-.16;tilt=.70;refresh()}
-for(const id of ['zone','mag','scale'])$(id).onchange=refresh
+$('reset').onclick=()=>{stop();cursor=band=-1;$('only').checked=false;angle=-.16;tilt=.70;refresh()}
+for(const id of ['zone','mag','scale','radius','only','faults'])$(id).onchange=refresh
 for(const id of ['prev','next'])$(id).onclick=()=>{stop();cursor=-1;end=Math.min(latest,end+(id==='prev'?-29:29)*day);refresh()}
 window.onresize=draw
-start().catch(()=>{$('period').textContent='No se pudo cargar el catálogo. Recarga la página para reintentar.'})
+start().catch(e=>{console.error(e);$('period').textContent='No se pudo cargar el catálogo. Recarga la página para reintentar.'})
 </script></html>
