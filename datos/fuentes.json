@@ -1223,7 +1223,7 @@
    "fuente": "NASA FIRMS",
    "editor": "NASA LANCE / EOSDIS",
    "licencia": "Datos abiertos NASA (FIRMS/LANCE) · atribución «NASA FIRMS»",
-   "actualizado": "2026-12-21T18:13:12Z",
+   "actualizado": "2026-12-21T20:13:10Z",
    "descargado": "2026-12-21",
    "features": 12,
    "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/",
@@ -1240,16 +1240,16 @@
    "fuente": "MITECO",
    "editor": "MITECO · Índice Nacional de Calidad del Aire",
    "licencia": "Reutilización libre con atribución (© MITECO)",
-   "actualizado": "2026-12-21T17:00:00",
+   "actualizado": "2026-12-21T19:00:00",
    "descargado": "2026-12-21",
-   "features": 531,
+   "features": 530,
    "url": "https://ica.miteco.es/datos/ica-ultima-hora.csv",
    "metodo": "CSV nacional de la última hora; índice ≥10 se divide entre 10 y se marca parcial",
    "aviso": "Datos provisionales y no validados, y el índice es el peor de los contaminantes de esa estación (PM10, PM2,5, O3, NO2, SO2). Una estación «parcial» midió menos contaminantes de los que puede medir.",
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "Fichero descargado del organismo",
-   "bytes": 169220
+   "bytes": 168985
   },
   "peajes": {
    "capa": "peajes",
@@ -1291,7 +1291,7 @@
    "fuente": "Puertos del Estado",
    "editor": "Puertos del Estado · Portus (REDCOS, REDEXT, REDMAR, REMPOR, REDRAD y redes externas)",
    "licencia": "Restringida · Puertos del Estado: uso personal con atribución, sin transferencia a terceros (FAQ de Portus)",
-   "actualizado": "2026-12-21T18:14:56Z",
+   "actualizado": "2026-12-21T20:14:49Z",
    "descargado": "2026-12-21",
    "features": 241,
    "url": "https://portus.puertos.es/",
@@ -1300,7 +1300,7 @@
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "API interna del visor Portus de Puertos del Estado (estaciones/rt + lastData/station)",
-   "bytes": 163939
+   "bytes": 163874
   },
   "portus-sst": {
    "capa": "portus-sst",
@@ -1350,6 +1350,22 @@
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
    "bytes": 536
+  },
+  "accidentes-ferroviarios": {
+   "capa": "accidentes-ferroviarios",
+   "titulo": "Accidentes e incidentes ferroviarios con informe de investigación (2006-2025)",
+   "fuente": "CIAF · ERA (era-visor)",
+   "editor": "CIAF (Ministerio de Transportes) · ERA · repositorio era-visor",
+   "licencia": "CC BY 4.0 · informes oficiales",
+   "actualizado": "2026-12-21",
+   "descargado": "2026-12-21",
+   "features": 348,
+   "url": "https://ntizar.github.io/era-visor/",
+   "metodo": "JSON plano del repositorio era-visor (data/db/index.json): un punto por informe, geolocalizado sobre la red ADIF",
+   "origen": "pdf",
+   "origen_txt": "PDF",
+   "origen_detalle": "Informes finales de investigación CIAF/ERA, estructurados y geolocalizados en el repositorio era-visor (JSON)",
+   "bytes": 346143
   },
   "aforos": {
    "capa": "aforos",
@@ -1847,15 +1863,15 @@
    "fuente": "Operadores (Renfe)",
    "editor": "GTFS-Realtime",
    "licencia": "condiciones del editor",
-   "actualizado": "2026-12-21T18:13:03",
-   "descargado": "2026-12-21T18:13:16",
-   "features": 467,
+   "actualizado": "2026-12-21T20:13:03",
+   "descargado": "2026-12-21T20:13:11",
+   "features": 412,
    "url": "https://gtfsrt.renfe.com/vehicle_positions.pb",
    "metodo": "protobuf GTFS-RT, refresco continuo",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 133335
+   "bytes": 117698
   },
   "aemet-zonas": {
    "capa": "aemet-zonas",
@@ -1895,15 +1911,15 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-21T19:00",
-   "descargado": "2026-12-21T18:13:20Z",
+   "actualizado": "2026-12-21T21:00",
+   "descargado": "2026-12-21T20:13:12Z",
    "features": 52,
    "url": "https://open-meteo.com/",
    "metodo": "modelo ICON/GFS por provincia sobre el shape de nuts3_es.geojson (consulta en el centroide, pintado en el poligono), paso 15 min",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Interpolación IDW sobre Open-Meteo",
-   "bytes": 48910
+   "bytes": 48848
   },
   "clima-viento": {
    "capa": "clima-viento",
@@ -1911,15 +1927,15 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-21T19:00",
-   "descargado": "2026-12-21T18:13:20Z",
+   "actualizado": "2026-12-21T21:00",
+   "descargado": "2026-12-21T20:13:12Z",
    "features": 52,
    "url": "https://open-meteo.com/",
    "metodo": "interpolacion IDW vectorial sobre rejilla propia, barbas de 2 vertices; rejilla aparte para Canarias",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes",
-   "bytes": 54476
+   "bytes": 54488
   },
   "aeropuertos-evaluacion": {
    "capa": "aeropuertos-evaluacion",
@@ -2446,7 +2462,7 @@
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Interpolación IDW sobre Open-Meteo",
-   "bytes": 48910
+   "bytes": 48848
   },
   "clima": {
    "capa": "clima",
@@ -2454,8 +2470,8 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-21T19:00",
-   "descargado": "2026-12-21T18:13:20Z",
+   "actualizado": "2026-12-21T21:00",
+   "descargado": "2026-12-21T20:13:12Z",
    "features": 52,
    "fecha_dato": null,
    "url": "https://open-meteo.com/",
@@ -6949,5 +6965,5 @@
    "kb": 18
   }
  },
- "total_capas": 403
+ "total_capas": 404
 }

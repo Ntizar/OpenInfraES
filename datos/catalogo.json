@@ -259,6 +259,7 @@
   "ine-pib",
   "ine-provincias",
   "piservi-instalaciones",
+  "accidentes-ferroviarios",
   "estaciones-cercanias",
   "sismos",
   "portus-sst",
@@ -654,24 +655,24 @@
   "aemet-zonas",
   "carburantes"
  ],
- "generado": "2026-12-21T18:41:56",
+ "generado": "2026-12-21T20:31:02",
  "esquema": 1,
  "nota": "Contrato machine-readable del catálogo. La licencia va en tres estados y se aplica en el MCP: «si» se sirve; «pendiente» se sirve con aviso; «no» (reutilización prohibida por el organismo) no se sirve: es.capa.* responde con error y es.capa.lista no la lista.",
- "total": 403,
+ "total": 404,
  "resumen": {
-  "licencia_si": 384,
+  "licencia_si": 385,
   "licencia_pendiente": 7,
   "licencia_vetada": 12,
   "caducados": 2,
-  "oficiales": 370,
+  "oficiales": 371,
   "comunitarias": 33,
   "por_jerarquia": {
    "1": 340,
-   "2": 30,
+   "2": 31,
    "3": 33
   },
-  "descargables_ligeros": 221,
-  "kb_total": 794816.9
+  "descargables_ligeros": 222,
+  "kb_total": 795139.0
  },
  "avisos": {
   "pendiente": [
@@ -704,6 +705,38 @@
   ]
  },
  "capas": {
+  "accidentes-ferroviarios": {
+   "id": "accidentes-ferroviarios",
+   "titulo": "Accidentes e incidentes ferroviarios con informe de investigación (2006-2025)",
+   "organismo": "MITMA",
+   "oficial": true,
+   "jerarquia": 2,
+   "jerarquia_txt": "organismo agregador",
+   "producto": "JSON plano del repositorio era-visor (data/db/index.json): un punto por informe, geolocalizado sobre la red ADIF",
+   "alias_de": "",
+   "origen": "pdf",
+   "origen_txt": "PDF",
+   "origen_detalle": "Informes finales de investigación CIAF/ERA, estructurados y geolocalizados en el repositorio era-visor (JSON)",
+   "licencia": {
+    "estado": "si",
+    "nombre": "Ley 37/2007 · NAP",
+    "url_terminos": "https://nap.transportes.gob.es"
+   },
+   "endpoint": "https://ntizar.github.io/era-visor/",
+   "modo": "foto",
+   "frecuencia_fuente": "mensual (repositorio era-visor)",
+   "ttl_segundos": 2592000,
+   "ttl_declarado": true,
+   "ultima_verificacion": "2026-12-21",
+   "crs": "EPSG:4326",
+   "features": 348,
+   "bytes": 346143,
+   "kb": 338.0,
+   "fecha_dato": "2026-12-21",
+   "fecha_descarga": "2026-12-21",
+   "edad_dias": 0,
+   "caducado": false
+  },
   "adif-tramos": {
    "id": "adif-tramos",
    "titulo": "Red ferroviaria (Adif)",
@@ -1272,10 +1305,10 @@
    "ttl_declarado": true,
    "ultima_verificacion": "2026-12-21",
    "crs": "EPSG:4326",
-   "features": 531,
-   "bytes": 169220,
-   "kb": 165.3,
-   "fecha_dato": "2026-12-21T17:00:00",
+   "features": 530,
+   "bytes": 168985,
+   "kb": 165.0,
+   "fecha_dato": "2026-12-21T19:00:00",
    "fecha_descarga": "2026-12-21",
    "edad_dias": 0,
    "caducado": false
@@ -1693,7 +1726,7 @@
    "kb": 3194.7,
    "fecha_dato": "2026-11-29T20:03:22Z",
    "fecha_descarga": "2026-11-29T20:03:22Z",
-   "edad_dias": 21,
+   "edad_dias": 22,
    "caducado": false
   },
   "cimas-ign": {
@@ -2235,8 +2268,8 @@
    "features": 52,
    "bytes": null,
    "kb": null,
-   "fecha_dato": "2026-12-21T19:00",
-   "fecha_descarga": "2026-12-21T18:13:20Z",
+   "fecha_dato": "2026-12-21T21:00",
+   "fecha_descarga": "2026-12-21T20:13:12Z",
    "edad_dias": -1,
    "caducado": false
   },
@@ -2265,8 +2298,8 @@
    "ultima_verificacion": "2026-12-21",
    "crs": "EPSG:4326",
    "features": 52,
-   "bytes": 48910,
-   "kb": 47.8,
+   "bytes": 48848,
+   "kb": 47.7,
    "fecha_dato": "2026-12-16T13:30",
    "fecha_descarga": null,
    "edad_dias": 5,
@@ -2297,10 +2330,10 @@
    "ultima_verificacion": "2026-12-21",
    "crs": "EPSG:4326",
    "features": 52,
-   "bytes": 48910,
-   "kb": 47.8,
-   "fecha_dato": "2026-12-21T19:00",
-   "fecha_descarga": "2026-12-21T18:13:20Z",
+   "bytes": 48848,
+   "kb": 47.7,
+   "fecha_dato": "2026-12-21T21:00",
+   "fecha_descarga": "2026-12-21T20:13:12Z",
    "edad_dias": -1,
    "caducado": false
   },
@@ -2329,10 +2362,10 @@
    "ultima_verificacion": "2026-12-21",
    "crs": "EPSG:4326",
    "features": 52,
-   "bytes": 54476,
+   "bytes": 54488,
    "kb": 53.2,
-   "fecha_dato": "2026-12-21T19:00",
-   "fecha_descarga": "2026-12-21T18:13:20Z",
+   "fecha_dato": "2026-12-21T21:00",
+   "fecha_descarga": "2026-12-21T20:13:12Z",
    "edad_dias": -1,
    "caducado": false
   },
@@ -4088,11 +4121,11 @@
    "ttl_declarado": true,
    "ultima_verificacion": "2026-12-21",
    "crs": "EPSG:4326",
-   "features": 467,
-   "bytes": 133335,
-   "kb": 130.2,
-   "fecha_dato": "2026-12-21T18:13:03",
-   "fecha_descarga": "2026-12-21T18:13:16",
+   "features": 412,
+   "bytes": 117698,
+   "kb": 114.9,
+   "fecha_dato": "2026-12-21T20:13:03",
+   "fecha_descarga": "2026-12-21T20:13:11",
    "edad_dias": 0,
    "caducado": false
   },
@@ -4347,7 +4380,7 @@
    "features": 12,
    "bytes": 3425,
    "kb": 3.3,
-   "fecha_dato": "2026-12-21T18:13:12Z",
+   "fecha_dato": "2026-12-21T20:13:10Z",
    "fecha_descarga": "2026-12-21",
    "edad_dias": 0,
    "caducado": false
@@ -11741,7 +11774,7 @@
    "kb": 4275.5,
    "fecha_dato": "2026-12-08T18:58:47Z",
    "fecha_descarga": "2026-12-08T18:58:47Z",
-   "edad_dias": 12,
+   "edad_dias": 13,
    "caducado": false
   },
   "phes-presa": {
@@ -11773,7 +11806,7 @@
    "kb": 2545.1,
    "fecha_dato": "2026-12-08T18:58:47Z",
    "fecha_descarga": "2026-12-08T18:58:47Z",
-   "edad_dias": 12,
+   "edad_dias": 13,
    "caducado": false
   },
   "phes-protegidos": {
@@ -11837,7 +11870,7 @@
    "kb": 3841.7,
    "fecha_dato": "2026-12-08T18:58:47Z",
    "fecha_descarga": "2026-12-08T18:58:47Z",
-   "edad_dias": 12,
+   "edad_dias": 13,
    "caducado": false
   },
   "phes-tunel": {
@@ -11869,7 +11902,7 @@
    "kb": 380.9,
    "fecha_dato": "2026-12-08T18:58:47Z",
    "fecha_descarga": "2026-12-08T18:58:47Z",
-   "edad_dias": 12,
+   "edad_dias": 13,
    "caducado": false
   },
   "piservi-instalaciones": {
@@ -12057,9 +12090,9 @@
    "ultima_verificacion": "2026-12-21",
    "crs": "EPSG:4326",
    "features": 241,
-   "bytes": 163939,
-   "kb": 160.1,
-   "fecha_dato": "2026-12-21T18:14:56Z",
+   "bytes": 163874,
+   "kb": 160.0,
+   "fecha_dato": "2026-12-21T20:14:49Z",
    "fecha_descarga": "2026-12-21",
    "edad_dias": 0,
    "caducado": false
@@ -13309,7 +13342,7 @@
    "kb": 1758.7,
    "fecha_dato": "2026-11-29T20:03:22Z",
    "fecha_descarga": "2026-11-29T20:03:22Z",
-   "edad_dias": 21,
+   "edad_dias": 22,
    "caducado": false
   },
   "trasvases": {

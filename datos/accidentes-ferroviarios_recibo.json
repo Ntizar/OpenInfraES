@@ -1,0 +1,20 @@
+{
+ "features": 348,
+ "sin_coordenadas": 3,
+ "por_clase": {
+  "Con fallecidos": 171,
+  "Sin víctimas": 144,
+  "Con heridos": 33
+ },
+ "anio_min": 2006,
+ "anio_max": 2025,
+ "ultimo_informe": "2025-05-22",
+ "fecha_dato": "2026-12-21",
+ "fuente": "CIAF · ERA (era-visor)",
+ "licencia": "CC BY 4.0 · informes oficiales CIAF / ERA; red de referencia ADIF e IGN (© IGN)",
+ "url": "https://raw.githubusercontent.com/Ntizar/era-visor/main/data/db/index.json",
+ "url_visitor": "https://ntizar.github.io/era-visor/",
+ "fichero": "accidentes-ferroviarios.geojson",
+ "metodo": "JSON plano data/db/index.json del repositorio era-visor (informes CIAF + ERA estructurados y geolocalizados sobre la red ADIF); un punto por informe",
+ "estado": "ok"
+}

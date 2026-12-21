@@ -169,6 +169,9 @@ ORIGEN_TXT = {"api": "API", "visor": "Otro mapa", "pdf": "PDF", "fichero": "Fich
 # Las que la regla no acierta, declaradas una a una. La prueba está en `cadenas.py` (de dónde
 # llega cada una) o en el recibo de la capa; no se rellena por parecido con el nombre.
 ORIGEN = {
+    # Informes de investigación ferroviarios: JSON plano generado de los PDF oficiales (CIAF/ERA)
+    "accidentes-ferroviarios": ("pdf", "Informes finales de investigación CIAF/ERA, estructurados y "
+                                           "geolocalizados en el repositorio era-visor (JSON)"),
     # Registros administrativos del organismo, descargados como catálogo/fichero
     "parques-eolicos": ("fichero", "Registro de instalaciones de producción (MITECO)"),
     "plantas-solares": ("fichero", "Registro de instalaciones de producción (MITECO)"),
@@ -599,6 +602,13 @@ def main():
          "GDACS — Comisión Europea (JRC)", "GDACS (JRC)", "abierta con atribución",
          "https://www.gdacs.org/xml/rss.xml",
          "RSS público acumulativo, bbox de España, ventana de 120 días"),
+        ("accidentes-ferroviarios", "accidentes-ferroviarios_recibo.json",
+         "Accidentes e incidentes ferroviarios con informe de investigación (2006-2025)",
+         "CIAF · ERA (era-visor)", "CIAF (Ministerio de Transportes) · ERA · repositorio era-visor",
+         "CC BY 4.0 · informes oficiales",
+         "https://ntizar.github.io/era-visor/",
+         "JSON plano del repositorio era-visor (data/db/index.json): un punto por informe, "
+         "geolocalizado sobre la red ADIF"),
     ):
         r = leer(fich, {})
         if r:

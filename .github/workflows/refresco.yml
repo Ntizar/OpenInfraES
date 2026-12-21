@@ -68,6 +68,10 @@ jobs:
         if: github.event_name == 'workflow_dispatch' || github.event.schedule == '13 4 5 * *'
         run: python scripts/miteco_ogc.py caminos-naturales caminos-naturales-poi denominaciones-origen
 
+      - name: Accidentes ferroviarios con informe (CIAF · ERA, repositorio era-visor)
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '13 4 5 * *'
+        run: python scripts/era_accidentes.py
+
       - name: Claves (.env)
         run: |
           # el .env existe siempre: los scripts que leen clave saben saltarse una linea vacia,

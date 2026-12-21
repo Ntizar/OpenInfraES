@@ -34,6 +34,7 @@ DATOS = os.path.join(RAIZ, "datos")
 ORGANISMO = {
     "MITECO": "MITECO", "IGN": "IGN", "REE": "REE", "CSN": "CSN", "ENRESA": "ENRESA",
     "CORES": "CORES", "Enagás": "Enagás", "NAP · MITMA": "MITMA", "MITMA": "MITMA",
+    "CIAF · ERA (era-visor)": "MITMA",
     "DGT": "DGT", "AEMET": "AEMET", "EMSC-CSEM": "EMSC-CSEM",
     "OpenStreetMap (red)": "OpenStreetMap", "OpenStreetMap": "OpenStreetMap",
     "I-ReWater HUB (Interreg)": "I-ReWater HUB", "I-ReWater HUB (Interreg) + INE": "I-ReWater HUB",
@@ -245,6 +246,8 @@ TTL = {
     "otle-aeropuertos": (31536000, "anual (OTLE)", "foto"),
     "otle-puertos": (31536000, "anual (OTLE)", "foto"),
     "alertas-gdacs": (10368000, "acumulativa (ventana de 120 días)", "foto"),
+    # era-visor: los informes se publican cuando la CIAF/ERA los emite; el repo se actualiza a golpe
+    "accidentes-ferroviarios": (2592000, "mensual (repositorio era-visor)", "foto"),
     # OGC API Features del MITECO: inventarios que se actualizan con cada planificación
     "aforos": (7776000, "trimestral", "foto"),
     "canales-miteco": (7776000, "trimestral", "foto"),

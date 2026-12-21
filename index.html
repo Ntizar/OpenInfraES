@@ -2688,6 +2688,16 @@ const CAPAS = [
     etiquetas:{tipo:"Tipo de instalación", familia:"Familia", usos:"Usos", titular:"Titular",
       comunidad:"Comunidad autónoma", municipio:"Municipio",
       categoria:"Categoría de la estación (1-6)", codigo:"Código de instalación"} },
+  /* Informes de investigación de accidentes e incidentes ferroviarios (CIAF + ERA), del repositorio
+     era-visor de David: un punto por informe, 2006-2025. El color es la consecuencia (fallecidos,
+     heridos, sin víctimas) porque la categoría del informe es texto libre (62 formas de decir
+     «arrollamiento»). Las causas y recomendaciones completas están en la ficha enlazada. */
+  { id:"accidentes-ferroviarios", grupo:"Transporte",subgrupo:"Transporte ferroviario", label:"Accidentes e incidentes ferroviarios · informes CIAF/ERA (2006-2025)", tipo:"punto", on:false,
+    color:"#ef4444", fichero:"datos/accidentes-ferroviarios.geojson", radio:4.5, zoomMin:5,
+    popupTitulo:"titulo_normalizado", colorCampo:"color", etiquetaCampo:"clase",
+    campos:["fecha","tipo_categoria","tipo","provincia","estacion","linea","pk","fallecidos","heridos_graves","heridos_leves","subsistema","sistema_proteccion","tipo_red","explotacion","causa_directa","metodo_geo","url_pdf"],
+    etiquetas:{fecha:"fecha",tipo_categoria:"categoría del informe",tipo:"tipo",provincia:"provincia",estacion:"estación",linea:"línea",pk:"punto kilométrico",fallecidos:"fallecidos",heridos_graves:"heridos graves",heridos_leves:"heridos leves",subsistema:"subsistema",sistema_proteccion:"sistema de protección",tipo_red:"tipo de red",explotacion:"explotación",causa_directa:"causa directa",metodo_geo:"geolocalización",url_pdf:"informe oficial (PDF)"},
+    nota:"348 informes de investigación con punto auditado sobre la red (de 351; 3 sin coordenadas). Base: repositorio era-visor, que estructura los PDF oficiales de la CIAF y de la ERA. La posición es de la vía o la estación del informe (no del punto exacto del suceso).", verificado:"2026-12-21" },
   { id:"nap-metro", grupo:"Transporte",subgrupo:"Transporte ferroviario", label:"Paradas de Metro de Madrid", tipo:"punto", on:false,
     color:"#38bdf8", fichero:"datos/nap_paradas_metro-madrid.geojson", radio:3.4,
     zoomMin:9, popupTitulo:"nombre" },
@@ -4958,6 +4968,12 @@ function nombreCampo(k, c) {
    Los de la DGT son DATEX II (norma europea); traducirlos es lo que convierte un pinchar en
    «subtipo: slipperyRoad» en «Firme deslizante». */
 const VALORES = {
+  // informes de accidentes ferroviarios (CIAF/ERA): método de geolocalización y tipo de suceso
+  via_pk: "Punto kilométrico real sobre la vía", via_pkteorico: "Punto kilométrico teórico de la línea",
+  estacion_ign: "Estación (nomenclátor del IGN)", estacion_adif: "Estación (Adif)",
+  poblacion: "Población del informe", sin_geo: "Sin coordenadas",
+  arrollamiento: "Arrollamiento", descarrilamiento: "Descarrilamiento", colision: "Colisión",
+  fallos_senal: "Fallo de señalización", paso_a_nivel: "Paso a nivel", incendio: "Incendio",
   // tipos de vía de OSM que llegan en los carriles bici
   living_street: "Calle residencial", motorway_link: "Enlace de autopista",
   trunk_link: "Enlace de autovía", primary_link: "Enlace de vía primaria",
