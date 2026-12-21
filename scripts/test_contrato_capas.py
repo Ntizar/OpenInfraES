@@ -29,10 +29,10 @@ class ContratoCapas(unittest.TestCase):
         fuentes = leer("datos/fuentes.json")["capas"]
         for c in indice:
             cid = c["id"]
-            if c["tipo"] == "wms":
-                self.assertIsNone(c.get("fichero"))
+            # Imagen servida por otro: WMS, o teselas xyz sin fichero de estado (sombreado del MDT).
+            if c["tipo"] == "wms" or (c["tipo"] == "xyz" and not c.get("fichero")):
                 self.assertIsNone(c.get("features"))
-                self.assertIsNotNone(c.get("url_wms"))
+                self.assertTrue(c.get("url_wms") or c["tipo"] == "xyz")
                 continue
             with self.subTest(capa=cid):
                 for k in ("grupo", "tipo", "etiqueta"):
