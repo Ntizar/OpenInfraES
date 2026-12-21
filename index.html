@@ -1019,6 +1019,7 @@
   <div id="acciones">
     <button id="btn-estado" title="Estado del sistema eléctrico: en vivo, del día y previsión"><b>⚡</b>Energía</button>
     <button id="btn-sismos" aria-haspopup="dialog" title="Terremotos y fallas activas por profundidad y fecha"><b>≋</b>Sismos</button>
+    <button id="btn-dgc" aria-expanded="false" title="Mapa de tráfico histórico de la DGC"><b>↝</b>Tráfico</button>
     <button id="btn-punto" title="Consulta por punto: toca el mapa y sale qué hay alrededor" aria-pressed="false"><b>⌖</b>Punto</button>
 
     <button id="btn-volver" title="Volver a la vista anterior del mapa"><b>⟲</b>Volver</button>
@@ -8441,6 +8442,7 @@ setTimeout(estado, 200);
 <script src="transporte/vendor/pmtiles.js?v=2026-11-29a"></script>
 <script src="vendor/protomaps-leaflet.js?v=2026-11-29a"></script>
 <script src="ia.js?v=2026-12-18viajes"></script>
+<script src="trafico-dgc.js"></script>
 <script src="transporte-mapa.js?v=2026-12-18viajes"></script>
 <script>
 /* Fusión: familias de capas que describen la misma entidad. Se carga aparte para no bloquear el mapa. */
