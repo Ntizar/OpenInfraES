@@ -1,3 +1,7 @@
+> **HISTÓRICO · 1-dic-2026.** La lista de «estado a 1-dic: 107 capas, 19 grupos, 139 entradas» es de
+> ese día y no del proyecto actual (375 capas, 26 grupos, 398 fichas). Lo que sigue sirviendo es la
+> lista de trabajo; los candidatos vigentes están en `docs/RENDIMIENTO-Y-DATOS.md` §«Candidatos».
+
 # Capas pendientes de meter
 
 Lista de trabajo, no de deseos. Cada fila dice **de dónde saldría el dato** y **cuánto cuesta**.

@@ -4946,6 +4946,51 @@ def t_inundacion(args):
     return responder(nombre, texto + ". " + AVISO, datos, [], t0=inicio, vivos=fuentes)
 
 
+
+# --------------------------------------------------------------------------
+# Guía para agentes: qué es esto, cómo citar y cómo incorporar un dato
+# --------------------------------------------------------------------------
+
+_GUIAS = {
+    "empezar": ("llms.txt", ["README.md"]),
+    "incorporar": ("docs/INCORPORAR-DATOS.md", ["GUIA.md"]),
+    "optimizar": ("docs/RENDIMIENTO-Y-DATOS.md", []),
+    "datos": ("docs/DATOS.md", []),
+    "citar": ("README.md", []),
+}
+
+
+def t_agente_guia(args: dict) -> dict:
+    tool = "es.agente.guia"
+    tema = args.get("tema") or "empezar"
+    if tema not in _GUIAS:
+        return error(tool, "Tema desconocido: «%s»" % tema,
+                     "Usa uno de: " + ", ".join(_GUIAS))
+    limite = args.get("limite") or 9000
+    try:
+        limite = max(500, min(int(limite), 20000))
+    except (TypeError, ValueError):
+        limite = 9000
+    doc, extras = _GUIAS[tema]
+    ruta = RAIZ / doc
+    if not ruta.exists():
+        return error(tool, "Falta %s en esta instalación" % doc,
+                     "Pide el tema «empezar» o consulta es.datos.catalogo")
+    texto = ruta.read_text(encoding="utf-8")
+    recortado = len(texto) > limite
+    cuerpo = texto[:limite] + ("\n…\n(recortado; el documento completo está en %s)" % doc if recortado else "")
+    datos = {
+        "tema": tema,
+        "documento": doc,
+        "recortado": recortado,
+        "siguientes": ["es.capa.lista", "es.capa.esquema", "es.capa.consulta",
+                       "es.capa.agregado", "es.datos.fuente", "es.datos.salud"],
+        "markdown": cuerpo,
+    }
+    resumen = "Guía de OpenInfraES (%s) · %s · %d caracteres" % (tema, doc, len(texto)) + (
+        " · recortada a %d" % limite if recortado else "")
+    return responder(tool, resumen, datos, [])
+
 HERRAMIENTAS = [
     {
         "name": "es.punto.inundacion", "fn": t_inundacion,
@@ -5751,6 +5796,17 @@ HERRAMIENTAS = [
         "ejemplo": {"herramienta": "consultar_indicador",
                     "argumentos": {"indicador": "tasa de paro", "max_puntos": 3}},
     },
+    {
+        "name": "es.agente.guia", "fn": t_agente_guia,
+        "ejemplo": {"tema": "incorporar"},
+        "description": "Guía de OpenInfraES escrita para agentes: cómo empezar, cómo citar un dato y cómo incorporar una capa nueva sin romper el visor. Devuelve el documento en markdown.",
+        "inputSchema": {"type": "object", "additionalProperties": False,
+                        "properties": {
+                            "tema": {"type": "string",
+                                     "enum": ["empezar", "incorporar", "optimizar", "datos", "citar"],
+                                     "description": "empezar (llms.txt) · incorporar (docs/INCORPORAR-DATOS.md) · optimizar (rendimiento del visor) · datos (esquema de datos/) · citar (contrato del dato en el README)"},
+                            "limite": {"type": "integer", "minimum": 500, "maximum": 20000,
+                                       "description": "Caracteres máximos a devolver (por defecto 9000)"}}}},
 ]
 
 POR_NOMBRE = {h["name"]: h for h in HERRAMIENTAS}
@@ -5785,8 +5841,17 @@ def manejar(peticion: dict) -> dict | None:
                 "protocolVersion": pedida if pedida in PROTOCOLOS else "2024-11-05",
                 "capabilities": {"tools": {"listChanged": False}},
                 "serverInfo": {"name": SERVIDOR, "version": VERSION},
-                "instructions": "Federación de datos de infraestructura de España (OpenInfraES). "
-                                "Empieza por es.datos.catalogo si no sabes qué capa responde a la pregunta.",
+                "instructions": (
+                    "OpenInfraES: agrupador de datos de España (infraestructura, territorio y economía) "
+                    "servido por MCP — 375 capas con objetos, 398 fichas de catálogo, sin clave.\n"
+                    "1) Si no sabes qué herramienta usar: es.puedo_responder con la pregunta, o "
+                    "es.capa.lista → es.capa.esquema → es.capa.consulta / es.capa.agregado / es.capa.cerca. "
+                    "Las 5 herramientas es.capa.* cubren todas las capas.\n"
+                    "2) Antes de publicar una cifra: es.datos.fuente (organismo, licencia, fecha, SHA-256) "
+                    "y es.datos.salud.\n"
+                    "3) Lee isError, structuredContent, meta.frescura, meta.aviso y «parcial»: si parcial es "
+                    "true, la cifra no es un total. Un campo vacío no es un cero: dilo. Cita con la fecha del dato.\n"
+                    "4) Guía para agentes y cómo incorporar una capa nueva: es.agente.guia (tema=empezar|incorporar)."),
             },
         }
     if metodo == "ping":

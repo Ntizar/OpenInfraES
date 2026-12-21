@@ -6,6 +6,29 @@ procedimientos**: esos viven en `ARQUITECTURA.md`, `GIS.md`, `ATLAS-MADRID.md`,
 y en las skills `openinfraes-visor`, `openinfraes-refresco` y `openinfraes-chat`.
 Aquí está el mapa de **qué** se hace, **en qué orden** y **cómo se retoma**.
 
+> **Aviso de fecha.** Este fichero es una foto del **16-dic-2026**: sus cifras (318 capas, 23 grupos,
+> 44 herramientas, 339 fichas) son las de ese día y **no** el estado de hoy. Para cifras al día:
+> `python3 scripts/cifras.py --check` (o el README, que las regenera solo). La auditoría del
+> 21-dic-2026 y el plan siguiente están en la sección «Estado al 21-dic-2026», arriba.
+
+## Estado al 21-dic-2026 (auditoría)
+
+**Medido** (`validar.py` VERDE, `mcp_openinfra.py --test` VERDE, `cifras.py --check` coherente,
+`/api/salud` ok, Actions de `main` en verde): **375 capas con objetos (+36 WMS) · 26 grupos ·
+1.049.733 objetos · 1.859 campos · 398 fichas · 42 organismos · 52 herramientas MCP**.
+
+| Hallazgo | Estado al 21-dic | Dónde se cierra |
+|---|---|---|
+| Cron semanal rojo: `fuentes_visor` (`KeyError 'actualizado'` en la ficha cantabria), `otle` y `deuda_municipal` (faltaban `requests` y `openpyxl` en el venv), `probar_chat` (comparaba una frase literal), `dgt_municipal` (DGT 503 contaba como fallo) | **HECHO** — 9d477149 | F12 |
+| README: no decía qué es el proyecto, mezclaba changelog y procedimiento, instrucción de crons falsa | **HECHO** — README reescrito «agrupador de datos de España para agentes» + `docs/VISOR-USO.md` + `docs/CAPAS-QUE-HAY.md` | F12 |
+| Agentes sin puerta de entrada: sin `llms.txt`, sin `robots.txt`, `instructions` de MCP pobre, herramientas solapadas sin canónica, sin guía de cómo incorporar datos | **HECHO** — `llms.txt`, `robots.txt`, `instructions` nuevo, herramienta `es.agente.guia`, `docs/INCORPORAR-DATOS.md`, `scripts/nueva_capa.py` | F12 |
+| `docs/AUDITORIA.md` (19-nov) y `docs/PENDIENTES.md` (1-dic) se leen como si fueran estado de hoy | ABIERTO — pasar a `docs/historico/` con aviso | F13 |
+| 16 documentos del plan energético viven dentro de `docs/` (no son de este proyecto) | ABIERTO — devolver a su repo | F13 |
+| Vocabulario: 34,6 % de valores con etiqueta; 309 campos con códigos sin traducir | ABIERTO | F14 |
+| Licencias: 7 pendientes (6 ANU/pumped hydro) y 10 capas REE con `no`; falta política para MCP público | ABIERTO | F14 |
+| `datos/` 980 MB + `.git` 496 MB; disco VM al 91 %; refresco horario commitea datos a `main` | ABIERTO — dato vivo fuera de `main` | F15 |
+| `probar_chat.py` (55 s) comparte cron semanal con la cadena de datos | ABIERTO — cron propio o solo en CI | F15 |
+
 ## Cómo retomar una sesión (continuidad)
 
 1. Leer este fichero y `git log --oneline -5` (el último commit estable, tabla
@@ -36,6 +59,10 @@ Aquí está el mapa de **qué** se hace, **en qué orden** y **cómo se retoma**
 | F9 | Expansión masiva de datos | Pendiente |
 | F10 | Inteligencia territorial | Pendiente |
 | F11 | Consolidación | Pendiente |
+| F12 | Relato y cara al agente | **HECHA 21-dic-2026** — README reescrito, `llms.txt`, `robots.txt`, `instructions` MCP, `es.agente.guia`, `docs/INCORPORAR-DATOS.md`, `scripts/nueva_capa.py`, F0 de crons en verde |
+| F13 | Una sola verdad documental | EN CURSO — ROADMAP con aviso de fecha y estado 21-dic; falta `docs/historico/` y sacar los 16 docs del plan energético |
+| F14 | Calidad y confianza del dato | Pendiente — vocabulario (≥80 %), política de licencias (pendiente/no fuera sin aviso), frescura |
+| F15 | Sostenibilidad | Pendiente — dato vivo fuera de `main`, cron del chat aparte, cuota si se publica el chat |
 
 ## F0 — lo hecho el 16-dic-2026 (evidencia)
 

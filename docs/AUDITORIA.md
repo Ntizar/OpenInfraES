@@ -1,3 +1,7 @@
+> **HISTÓRICO · 19-nov-2026.** Respuesta a la auditoría v2 de esa fecha. Sus cifras (29/48/28 capas,
+> 73 fichas) ya no son el estado del proyecto. El estado al día es `docs/ROADMAP.md` §«Estado al
+> 21-dic-2026» y `python3 scripts/cifras.py --check`.
+
 # Respuesta a la auditoría v2 (19-11-2026)
 
 La auditoría encontró seis problemas. Aquí está cada uno con lo que se ha hecho y cómo se
