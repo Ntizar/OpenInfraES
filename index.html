@@ -2630,6 +2630,13 @@ const CAPAS = [
   { id:"adif-tramos", grupo:"Transporte", label:"Red ferroviaria (Adif)", tipo:"linea", on:false,
     color:"#38bdf8", fichero:"datos/adif_tramos.geojson", peso:2.2, opacidad:.9,
     colorCampo:"color_uso", etiquetaCampo:"uso", popupTitulo:"cod_linea" },
+  { id:"piservi-instalaciones", grupo:"Transporte", label:"Instalaciones de servicio ferroviario (PISERVI, Adif)", tipo:"punto", on:false,
+    color:"#f59e0b", fichero:"datos/piservi_instalaciones.geojson", radio:4.2,
+    zoomMin:6, popupTitulo:"nombre", colorCampo:"color", etiquetaCampo:"familia",
+    campos:["tipo","usos","titular","municipio","provincia","comunidad","direccion","codigo_postal","categoria","codigo"],
+    etiquetas:{tipo:"Tipo de instalación", familia:"Familia", usos:"Usos", titular:"Titular",
+      comunidad:"Comunidad autónoma", categoria:"Categoría de la estación (1-6)",
+      codigo:"Código de instalación"} },
   { id:"nap-metro", grupo:"Transporte", label:"Paradas de Metro de Madrid", tipo:"punto", on:false,
     color:"#38bdf8", fichero:"datos/nap_paradas_metro-madrid.geojson", radio:3.4,
     zoomMin:9, popupTitulo:"nombre" },
@@ -3396,7 +3403,7 @@ for (const c of CAPAS) {
 
 // Version de los datos: se sube al regenerar los geojson. Sin ella el navegador puede seguir
 // sirviendo de cache un fichero viejo y los cambios no aparecen por mucho que recargues.
-const VER_DATOS = "2026-12-18partes1";
+const VER_DATOS = "2026-12-21piservi1";
 
 const grupos = {}, capas = {}, conteo = {}, elementos = {}, datos = {}, INDICE = [];
 let INFO_CAPA = null;   // la capa cuyo resumen está abierto en el panel derecho (no se suelta)

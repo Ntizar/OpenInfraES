@@ -201,6 +201,8 @@ ORIGEN = {
     # Portal de datos con API propia
     "irewater-edar": ("api", "I-ReWater Hub · API de datos"),
     "irewater-nuts2": ("api", "I-ReWater Hub · API de datos"),
+    "adif-tramos": ("api", "Tramificación común de Adif · FeatureServer de ArcGIS Online del mapa PISERVI"),
+    "piservi-instalaciones": ("api", "API del portal PISERVI de Adif (obtenerListaEspaciosMapa)"),
     "estaciones-cercanias": ("fichero", "GTFS-ZIP del NAP (fichero)"),
     # Agregados calculados por nosotros
     "ine-densidad": ("elaborado", "Elaborado desde tablas del INE"),
@@ -679,19 +681,33 @@ def main():
             }
 
 
-    # --- Adif: red ferroviaria fisica (no es NAP: es el gestor de infraestructura) ---
+    # --- Adif: red ferroviaria fisica y sus instalaciones de servicio (PISERVI) ---
     r = leer("adif_tramos_recibo.json", {})
     if r:
         fuentes["adif-tramos"] = {
             "capa": "adif-tramos", "titulo": "Red ferroviaria (Adif)",
-            "fuente": "Adif", "editor": "Adif · IDEADIF",
-            "licencia": "CC BY 4.0",
+            "fuente": r.get("fuente") or "Adif",
+            "editor": r.get("editor") or "Adif · Tramificación Común",
+            "licencia": r.get("licencia") or "CC BY 4.0",
             "actualizado": r.get("descargado"), "descargado": HOY,
             "features": r.get("features"),
-            "url": "https://ideadif.adif.es",
-            "metodo": ("Trazado oficial de tramos (1.178 tramos, 604.913 vertices). El WFS de "
-                       "IDEADIF responde 403 (Akamai); se parte del GeoJSON ya descargado y se "
-                       "simplifica con Douglas-Peucker a 40 m"),
+            "url": r.get("url") or "https://piservi.adif.es/piservi/map",
+            "metodo": ("Tramificación común en servicio del mapa de PISERVI: FeatureServer de "
+                       "ArcGIS Online (Tramos_en_servicio_Adif_público), %s tramos y %s vértices "
+                       "tras Douglas-Peucker a 40 m" % (r.get("features"), r.get("vertices"))),
+        }
+    r = leer("piservi_instalaciones_recibo.json", {})
+    if r:
+        fuentes["piservi-instalaciones"] = {
+            "capa": "piservi-instalaciones",
+            "titulo": "Instalaciones de servicio ferroviario (PISERVI, Adif)",
+            "fuente": r.get("fuente") or "Adif",
+            "editor": r.get("editor") or "Adif · Portal de Instalaciones de Servicio (PISERVI)",
+            "licencia": r.get("licencia"),
+            "actualizado": r.get("descargado"), "descargado": HOY,
+            "features": r.get("features"),
+            "url": r.get("url"),
+            "metodo": r.get("metodo"),
         }
 
     # --- DGT: NAP de Trafico (DATEX II) ---

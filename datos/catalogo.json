@@ -247,6 +247,7 @@
   "aemet-zonas",
   "carburantes",
   "espacios-protegidos",
+  "adif-tramos",
   "ine-ccaa",
   "ine-densidad",
   "ine-ipc",
@@ -254,6 +255,7 @@
   "ine-paro",
   "ine-pib",
   "ine-provincias",
+  "piservi-instalaciones",
   "estaciones-cercanias",
   "sismos",
   "arcillas-expansivas-1m",
@@ -279,7 +281,6 @@
   "edar",
   "agua-embalsada",
   "embalses",
-  "adif-tramos",
   "irewater-edar",
   "irewater-nuts2",
   "nap-lineas-cercanias",
@@ -647,24 +648,24 @@
   "aemet-zonas",
   "carburantes"
  ],
- "generado": "2026-12-21T11:00:54",
+ "generado": "2026-12-21T11:11:05",
  "esquema": 1,
  "nota": "Contrato machine-readable del catálogo. La licencia va en tres estados: «pendiente» NO se expone en un MCP público hasta evaluarla.",
- "total": 398,
+ "total": 399,
  "resumen": {
   "licencia_si": 381,
-  "licencia_pendiente": 7,
+  "licencia_pendiente": 8,
   "licencia_vetada": 10,
   "caducados": 2,
-  "oficiales": 365,
+  "oficiales": 366,
   "comunitarias": 33,
   "por_jerarquia": {
-   "1": 335,
+   "1": 336,
    "2": 30,
    "3": 33
   },
-  "descargables_ligeros": 215,
-  "kb_total": 792595.9
+  "descargables_ligeros": 216,
+  "kb_total": 793435.5
  },
  "avisos": {
   "pendiente": [
@@ -674,7 +675,8 @@
    "phes-presa",
    "phes-protegidos",
    "phes-sup",
-   "phes-tunel"
+   "phes-tunel",
+   "piservi-instalaciones"
   ],
   "sin_organismo": [],
   "caducado": [
@@ -702,29 +704,29 @@
    "oficial": true,
    "jerarquia": 1,
    "jerarquia_txt": "organismo productor",
-   "producto": "Trazado oficial de tramos (1.178 tramos, 604.913 vertices). El WFS de IDEADIF responde 403 (Akamai); se parte del GeoJSON ya descargado y se simplifica con Douglas-Peucker a 40 m",
+   "producto": "Tramificación común en servicio del mapa de PISERVI: FeatureServer de ArcGIS Online (Tramos_en_servicio_Adif_público), 1176 tramos y 19298 vértices tras Douglas-Peucker a 40 m",
    "alias_de": "",
    "origen": "api",
    "origen_txt": "API",
-   "origen_detalle": "Servicio web del organismo",
+   "origen_detalle": "Tramificación común de Adif · FeatureServer de ArcGIS Online del mapa PISERVI",
    "licencia": {
     "estado": "si",
     "nombre": "CC BY 4.0 según ficha de datos.gob.es",
     "url_terminos": "https://datos.gob.es/es/catalogo/e0dat0002-wfs-de-la-red-de-transporte-ferroviario-de-adif"
    },
-   "endpoint": "https://ideadif.adif.es",
+   "endpoint": "https://piservi.adif.es/piservi/map",
    "modo": "foto",
    "frecuencia_fuente": "trimestral (Adif, red y obras)",
    "ttl_segundos": 7776000,
    "ttl_declarado": true,
    "ultima_verificacion": "2026-12-21",
    "crs": "EPSG:4326",
-   "features": 1178,
-   "bytes": 829361,
-   "kb": 809.9,
-   "fecha_dato": "2026-11-19",
+   "features": 1176,
+   "bytes": 834289,
+   "kb": 814.7,
+   "fecha_dato": "2026-12-21",
    "fecha_descarga": "2026-12-21",
-   "edad_dias": 32,
+   "edad_dias": 0,
    "caducado": false
   },
   "aemet-zonas": {
@@ -2707,8 +2709,8 @@
    "bytes": 1793825,
    "kb": 1751.8,
    "fecha_dato": "2025",
-   "fecha_descarga": "2026-12-16",
-   "edad_dias": 5,
+   "fecha_descarga": "2026-12-21",
+   "edad_dias": 0,
    "caducado": false
   },
   "dgt-camaras": {
@@ -2867,8 +2869,8 @@
    "bytes": 4206874,
    "kb": 4108.3,
    "fecha_dato": "2025",
-   "fecha_descarga": "2026-12-16",
-   "edad_dias": 5,
+   "fecha_descarga": "2026-12-21",
+   "edad_dias": 0,
    "caducado": false
   },
   "dpmt": {
@@ -11797,6 +11799,38 @@
    "fecha_dato": "2026-12-08T18:58:47Z",
    "fecha_descarga": "2026-12-08T18:58:47Z",
    "edad_dias": 12,
+   "caducado": false
+  },
+  "piservi-instalaciones": {
+   "id": "piservi-instalaciones",
+   "titulo": "Instalaciones de servicio ferroviario (PISERVI, Adif)",
+   "organismo": "Adif",
+   "oficial": true,
+   "jerarquia": 1,
+   "jerarquia_txt": "organismo productor",
+   "producto": "GET obtenerListaEspaciosMapa sobre el API del portal PISERVI (Basic auth pública del frontend; Akamai exige cabeceras de navegador y corta ráfagas) · sin filtro: lo que el mapa pinta",
+   "alias_de": "",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "API del portal PISERVI de Adif (obtenerListaEspaciosMapa)",
+   "licencia": {
+    "estado": "pendiente",
+    "nombre": "Sin cláusula de reutilización publicada (aviso legal de adif.es); datos publicados por obligación de la Directiva (UE) 2012/34 y el Reglamento (UE) 2017/2177",
+    "url_terminos": "https://www.adif.es/aviso-legal"
+   },
+   "endpoint": "https://piservi.adif.es/piservi/map",
+   "modo": "foto",
+   "frecuencia_fuente": "trimestral (Adif, instalaciones de servicio)",
+   "ttl_segundos": 7776000,
+   "ttl_declarado": true,
+   "ultima_verificacion": "2026-12-21",
+   "crs": "EPSG:4326",
+   "features": 1976,
+   "bytes": 854825,
+   "kb": 834.8,
+   "fecha_dato": "2026-12-21",
+   "fecha_descarga": "2026-12-21",
+   "edad_dias": 0,
    "caducado": false
   },
   "pistas-aeropuerto": {

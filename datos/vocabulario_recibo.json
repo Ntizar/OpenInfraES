@@ -2,15 +2,15 @@
  "capa": "vocabulario",
  "titulo": "Vocabulario de códigos de las fuentes",
  "fuente": "datos/vocabulario.json (a mano) medido sobre los GeoJSON publicados",
- "generado": "2026-12-21T06:22:15Z",
+ "generado": "2026-12-21T11:00:08Z",
  "campos_declarados": 26,
  "codigos_comunes": 9,
  "sin_diccionario": 9,
  "campos_enumerados": 382,
- "campos_con_diccionario": 75,
- "campos_con_huecos": 309,
- "valores": 492919,
- "cobertura_pct": 34.62,
+ "campos_con_diccionario": 74,
+ "campos_con_huecos": 310,
+ "valores": 493248,
+ "cobertura_pct": 34.6,
  "huecos": {
   "aeropuertos-evaluacion.nationalco": {
    "A_LEBL": 1,
@@ -1592,6 +1592,11 @@
    "AA": 134,
    "AAA": 1
   },
+  "piservi_instalaciones.comunidad": {
+   "GALICIA": 177,
+   "CANTABRIA": 92,
+   "EXTREMADURA": 51
+  },
   "poem-ambito.codigo": {
    "CAN": 1,
    "SUD": 1,
@@ -1700,5 +1705,5 @@
    "SUBSUELO": 1
   }
  },
- "texto": "382 campos enumerados · 34.6% de los valores con etiqueta · 309 campos con códigos sin traducir"
+ "texto": "382 campos enumerados · 34.6% de los valores con etiqueta · 310 campos con códigos sin traducir"
 }

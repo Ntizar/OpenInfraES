@@ -1593,17 +1593,33 @@
    "capa": "adif-tramos",
    "titulo": "Red ferroviaria (Adif)",
    "fuente": "Adif",
-   "editor": "Adif · IDEADIF",
-   "licencia": "CC BY 4.0",
-   "actualizado": "2026-11-19",
+   "editor": "Adif · Tramificación Común (IDEADIF / PISERVI)",
+   "licencia": "CC BY 4.0 según ficha de datos.gob.es (WFS Red de Transporte Ferroviario de Adif)",
+   "actualizado": "2026-12-21",
    "descargado": "2026-12-21",
-   "features": 1178,
-   "url": "https://ideadif.adif.es",
-   "metodo": "Trazado oficial de tramos (1.178 tramos, 604.913 vertices). El WFS de IDEADIF responde 403 (Akamai); se parte del GeoJSON ya descargado y se simplifica con Douglas-Peucker a 40 m",
+   "features": 1176,
+   "url": "https://piservi.adif.es/piservi/map",
+   "metodo": "Tramificación común en servicio del mapa de PISERVI: FeatureServer de ArcGIS Online (Tramos_en_servicio_Adif_público), 1176 tramos y 19298 vértices tras Douglas-Peucker a 40 m",
    "origen": "api",
    "origen_txt": "API",
-   "origen_detalle": "Servicio web del organismo",
-   "bytes": 829361
+   "origen_detalle": "Tramificación común de Adif · FeatureServer de ArcGIS Online del mapa PISERVI",
+   "bytes": 834289
+  },
+  "piservi-instalaciones": {
+   "capa": "piservi-instalaciones",
+   "titulo": "Instalaciones de servicio ferroviario (PISERVI, Adif)",
+   "fuente": "Adif",
+   "editor": "Adif · Portal de Instalaciones de Servicio (PISERVI)",
+   "licencia": "Sin cláusula de reutilización publicada: el aviso legal de adif.es (§6) reserva la reproducción de sus contenidos. Los datos se publican por obligación de la Directiva (UE) 2012/34 y del Reglamento (UE) 2017/2177. Pendiente de confirmar con Adif.",
+   "actualizado": "2026-12-21",
+   "descargado": "2026-12-21",
+   "features": 1976,
+   "url": "https://piservi.adif.es/piservi/map",
+   "metodo": "GET obtenerListaEspaciosMapa sobre el API del portal PISERVI (Basic auth pública del frontend; Akamai exige cabeceras de navegador y corta ráfagas) · sin filtro: lo que el mapa pinta",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "API del portal PISERVI de Adif (obtenerListaEspaciosMapa)",
+   "bytes": 854825
   },
   "dgt-camaras": {
    "capa": "dgt-camaras",
@@ -1708,7 +1724,7 @@
    "editor": "DGT · información municipal",
    "licencia": "datos abiertos DGT · reutilización con atribución",
    "actualizado": "2025",
-   "descargado": "2026-12-16",
+   "descargado": "2026-12-21",
    "features": 8126,
    "url": "https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/dgt-en-cifras/informacion_municipal/Datos-municipales-general/DatosMunicipalesGeneral_2025.xlsx",
    "metodo": "libro Excel «Datos municipales · información general» de la DGT leído por código INE de 5 dígitos; tasas por 1.000 habitantes con el padrón de la capa municipal; punto en el centro del bbox municipal, que solo sirve para dibujar",
@@ -1724,7 +1740,7 @@
    "editor": "Ministerio de Hacienda · Secretaría General de Financiación Autonómica y Local",
    "licencia": "Reutilización Ley 37/2007",
    "actualizado": "2025",
-   "descargado": "2026-12-16",
+   "descargado": "2026-12-21",
    "features": 8128,
    "url": "https://www.hacienda.gob.es/cdi/sist%20financiacion%20y%20deuda/informacioneells/2025/deuda-viva-ayuntamientos-202512.xlsx",
    "metodo": "libro Excel «Deuda viva de los Ayuntamientos» a 31/12 (miles €); código INE de 5 dígitos (provincia 2 + municipio 3); deuda por habitante con el padrón de la capa municipal; variación % frente al ejercicio anterior; punto en el centro del bbox municipal, que solo sirve para dibujar",
@@ -6857,5 +6873,5 @@
    "kb": 18
   }
  },
- "total_capas": 398
+ "total_capas": 399
 }

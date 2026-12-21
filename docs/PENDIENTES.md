@@ -276,3 +276,15 @@ Hechos de esta lista: el 1 (relieve) y el 4 (focos activos), ver abajo por qué 
 3. Fecha del dato, fecha de descarga y **TTL** en `catalogo.py`.
 4. Cadena completa: `fuentes_visor.py` → `catalogo.py` → `cifras.py` → `snapshot.py` → `validar.py`.
 5. Nunca cargar las 101 capas a la vez para probar: por grupos, en pestaña nueva.
+
+---
+
+## PISERVI (Adif) — lo que queda abierto (21-dic-2026)
+
+- **Licencia**: el aviso legal de adif.es no concede reutilización y PISERVI no publica una propia.
+  La capa `piservi-instalaciones` queda en «pendiente» (fuera del MCP público) hasta que Adif
+  conteste. La tramificación (`adif-tramos`) sigue con CC BY 4.0 por la ficha de datos.gob.es.
+- **Fichas técnicas**: el portal tiene una ficha por instalación (vías, muelle, longitud,
+  servicios) en `obtenerFichaEspacio/{IDESPACIO}`. Son 1.976 llamadas con Akamai cortando ráfagas
+  → no se han bajado. Si se quiere, ir por tandas con pausa larga o preguntar a Adif si hay un
+  volcado.

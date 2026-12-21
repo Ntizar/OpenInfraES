@@ -1,0 +1,21 @@
+{
+ "capa": "piservi-instalaciones",
+ "titulo": "Instalaciones de servicio ferroviario (PISERVI, Adif)",
+ "fuente": "Adif",
+ "editor": "Adif · Portal de Instalaciones de Servicio (PISERVI)",
+ "producto": "Instalaciones de servicio de la RFIG (estaciones, TTM, talleres, cargaderos, puertos, cambiadores)",
+ "url": "https://piservi.adif.es/piservi/map",
+ "servicio": "https://piservi.adif.es/pse/apiRest/portalPiservi/obtenerListaEspaciosMapa",
+ "licencia": "Sin cláusula de reutilización publicada: el aviso legal de adif.es (§6) reserva la reproducción de sus contenidos. Los datos se publican por obligación de la Directiva (UE) 2012/34 y del Reglamento (UE) 2017/2177. Pendiente de confirmar con Adif.",
+ "crs": "EPSG:4326 (COORDENADA_X/Y del API, ya en lon/lat)",
+ "features": 1976,
+ "sin_coordenadas": 0,
+ "descargado": "2026-12-21",
+ "metodo": "GET obtenerListaEspaciosMapa sobre el API del portal PISERVI (Basic auth pública del frontend; Akamai exige cabeceras de navegador y corta ráfagas) · sin filtro: lo que el mapa pinta",
+ "aviso": "Es la instalación, no el servicio: el portal no dice qué trenes para. La categoría (1-6) solo viene en estaciones de viajeros. Las fichas técnicas (vías, longitud, servicios) están en el portal, no aquí: el API de ficha es una llamada por instalación.",
+ "atribucion": "© Adif · Portal de Instalaciones de Servicio (PISERVI)",
+ "sha256": "deaaf790a1f4cba125f707113ffcdc5c98547a6354fd9f66e65f845302e718a5",
+ "bytes": 854825,
+ "huella_de": "piservi_instalaciones.geojson",
+ "sellado": "2026-12-21T10:56:18"
+}

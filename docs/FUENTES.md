@@ -233,3 +233,33 @@ de OpenFreeMap.
   condicional); `oneway:bicycle` no viaja (contraflujo invisible); la geometría se recorta al borde de
   la tesela. Medido en España: **47,7 % del kilometraje sale «dudoso»** porque 980.036 km no declaran
   `surface`. Cotejo teselas↔extracto: −0,46 % (Madrid) y +1,29 % (Barcelona) en kilómetros.
+
+## 15. Adif — red ferroviaria e instalaciones de servicio (PISERVI)
+
+**Qué publica.** Adif publica en su Portal de Instalaciones de Servicio (PISERVI) dos mitades del
+mapa: la **tramificación común** de la red en servicio (qué vía existe, de quién es y para qué se
+usa) y las **instalaciones de servicio** de la RFIG (estaciones de viajeros, terminales de
+mercancías, talleres, cargaderos privados, puertos y cambiadores de ancho). Sale de la Declaración
+sobre la Red, de publicación obligatoria por la Directiva (UE) 2012/34 y el Reglamento (UE) 2017/2177.
+
+- **URL oficial**: <https://piservi.adif.es/piservi/map>
+- **Cómo se obtiene**:
+  - Tramos: FeatureServer de ArcGIS Online que pinta el propio mapa
+    (`Tramos_en_servicio_Adif_público/FeatureServer/0`, capa «Tramificación Común»), en 3857 →
+    `outSR=4326`. `scripts/adif.py` pagina con `returnIdsOnly` y lotes de 200 `objectIds`, y
+    simplifica con Douglas-Peucker a ~40 m.
+  - Instalaciones: API del portal, `GET /pse/apiRest/portalPiservi/obtenerListaEspaciosMapa` con
+    el Basic auth público que va en el bundle (`scripts/piservi.py`). Akamai contesta **403** sin
+    cabeceras de navegador (UA, Accept, Origin, Referer, `Sec-Fetch-*`) y también en ráfagas: una
+    sola llamada con reintentos espaciados.
+- **Licencia**: **pendiente de confirmar**. La tramificación se declara CC BY 4.0 en la ficha de
+  datos.gob.es del WFS de Adif; el aviso legal de adif.es no tiene cláusula de reutilización y el
+  portal PISERVI no publica la suya. La capa de instalaciones queda en «pendiente» hasta que Adif
+  responda.
+- **Frecuencia**: trimestral declarada (en realidad se renueva con la Declaración sobre la Red).
+- **Alimenta**: `adif-tramos` (1.176 tramos en servicio, 19.298 vértices tras simplificar) y
+  `piservi-instalaciones` (1.976 instalaciones en 8 familias).
+- **Limitaciones**: la tramificación es solo red en servicio (`COD_ESTADO='EX'`) y no dice tráfico
+  (eso es `nap-*`). Las instalaciones dicen dónde y de quién son, no qué trenes paran; la categoría
+  (1-6) solo viene en estaciones de viajeros; las fichas técnicas (vías, longitud, servicios) se
+  piden de una en una al portal y no se han descargado. El WFS de IDEADIF sigue dando 403.

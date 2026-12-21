@@ -16,7 +16,7 @@ Busca por palabras y formato en las fuentes de España y los catálogos de la Co
 
 **Visor:** <https://openinfraes-ntizar-ntizar.apps.nan.builders> · **Copia estática:** <https://ntizar.github.io/OpenInfraES/>
 
-**375 capas en 26 grupos temáticos** · 1.049.733 objetos · 1.859 campos distintos · 42 organismos · sin clave de API
+**376 capas en 26 grupos temáticos** · 1.051.707 objetos · 1.855 campos distintos · 42 organismos · sin clave de API
 
 OpenInfraES permite explorar infraestructuras de España, cruzar capas y consultar los datos desde un asistente. El visor muestra los objetos sobre el mapa. El servidor MCP permite contarlos, filtrarlos y recuperar su procedencia.
 
@@ -247,9 +247,9 @@ Consulta las [colecciones del MITECO y su estado de incorporación](docs/DATOS-C
 <!-- INDICE:INICIO (lo reescribe scripts/indice_datos.py) -->
 | Grupo | Capas | Objetos |
 |---|---:|---:|
-| **Agua** | 103 | 176.972 |
+| **Agua** | 103 | 193.186 |
 | **Costas** | 43 | 13.948 |
-| **Transporte** | 41 | 276.149 |
+| **Transporte** | 42 | 278.172 |
 | **Medio ambiente** | 31 | 31.124 |
 | **Demografía** | 28 | 62.489 |
 | **Generación** | 16 | 10.004 |
@@ -262,8 +262,8 @@ Consulta las [colecciones del MITECO y su estado de incorporación](docs/DATOS-C
 | **Clima** | 7 | 4.867 |
 | **Almacenamiento** | 6 | 4.721 |
 | **Geología** | 6 | 29.803 |
-| **Tiempo real** | 5 | 12.439 |
-| **Riesgo** | 5 | 10.250 |
+| **Tiempo real** | 5 | 12.790 |
+| **Riesgo** | 5 | 10.227 |
 | **Red eléctrica** | 4 | 5.593 |
 | **Sanidad** | 3 | 4.130 |
 | **Equipamientos** | 3 | 3.719 |
@@ -274,7 +274,7 @@ Consulta las [colecciones del MITECO y su estado de incorporación](docs/DATOS-C
 | **Relieve** | 2 | 19.739 |
 | **Mar** | 1 | 14.724 |
 | **Suelos** | 1 | 7.294 |
-| **Total** | **375** | **1.033.142** |
+| **Total** | **376** | **1.051.707** |
 <!-- INDICE:FIN -->
 
 Para consultar los 102 municipios de Cantabria, abre **Indicadores territoriales** y selecciona Cantabria. El límite autonómico está disponible en ese mismo selector.
@@ -445,11 +445,11 @@ El monitor está programado dos veces por hora. Una versión inesperada, una cif
 
 | | |
 |---|---|
-| Capas en el visor | **411** (375 indexadas y 36 WMS) |
+| Capas en el visor | **412** (376 indexadas y 36 WMS) |
 | Grupos temáticos | **26** |
-| Objetos | **1.049.733** |
-| Campos distintos documentados | **1.859** |
-| Entradas en el catálogo | **398** |
+| Objetos | **1.051.707** |
+| Campos distintos documentados | **1.855** |
+| Entradas en el catálogo | **399** |
 | Organismos citados | **42** |
 | Capas servidas por WMS (imagen) | 36 |
 | Tamaño de `datos/` | 881 MB |

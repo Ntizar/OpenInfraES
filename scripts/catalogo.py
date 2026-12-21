@@ -311,6 +311,7 @@ TTL_PREFIJOS = {
     "intermodales": (7776000, "trimestral (MITMA)", "foto"),
     "carreteras": (7776000, "trimestral (MITMA, red carretera)", "foto"),
     "adif-": (7776000, "trimestral (Adif, red y obras)", "foto"),
+    "piservi-": (7776000, "trimestral (Adif, instalaciones de servicio)", "foto"),
     # Perfiles municipales MITECO: corte 2023, se renuevan con el censo.
     "perfil-": (31536000, "anual (perfil municipal MITECO, corte 2023)", "foto"),
     "gis-": (31536000, "anual (MITECO, SIG por demarcación)", "foto"),
@@ -479,6 +480,14 @@ LICENCIA_POR_CAPA = {
                                "https://www.mitma.gob.es/el-ministerio/planes-estrategicos/estrategia-a-largo-plazo-para-la-rehabilitacion-energetica-en-el-sector-de-la-edificacion-en-espana"),
     "superficie-media-vivienda": ("si", "Reutilización Ley 37/2007 · MITMA (ERESEE 2020)",
                                   "https://www.mitma.gob.es/el-ministerio/planes-estrategicos/estrategia-a-largo-plazo-para-la-rehabilitacion-energetica-en-el-sector-de-la-edificacion-en-espana"),
+    # Adif cuelga su licencia por organismo de la ficha de datos.gob.es del WFS de la red
+    # (CC BY 4.0), pero el portal PISERVI tiene aviso legal propio y no declara reutilización:
+    # se deja pendiente hasta que Adif conteste, aunque el dato sea de publicación obligatoria.
+    "piservi-instalaciones": ("pendiente",
+                              "Sin cláusula de reutilización publicada (aviso legal de adif.es); "
+                              "datos publicados por obligación de la Directiva (UE) 2012/34 y "
+                              "el Reglamento (UE) 2017/2177",
+                              "https://www.adif.es/aviso-legal"),
 }
 
 
