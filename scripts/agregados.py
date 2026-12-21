@@ -12,6 +12,7 @@ capa no está, su bloque no aparece y el indicador no se pinta (no se inventa un
     python scripts/agregados.py
 """
 import datetime
+from statistics import median
 import json
 import os
 from pathlib import Path
@@ -123,13 +124,13 @@ def bloque_carburantes():
     # Las dos medias del surtidor: gasóleo A y gasolina 95, con la misma vara. Antes solo se
     # calculaba el gasóleo y el mapa nunca enseñaba gasolina.
     salida = {"gasoleo_medio": round(sum(vals) / len(vals), 3),
-              "gasoleo_mediana": round(vals[len(vals) // 2], 3),
+              "gasoleo_mediana": round(median(vals), 3),
               "gasoleo_min": round(vals[0], 3), "gasoleo_max": round(vals[-1], 3),
               "n": len(vals), "fecha": sorted(fechas)[-1] if fechas else None,
               "fuente": "MITECO · precios de carburantes"}
     if g95:
         salida.update({"gasolina_medio": round(sum(g95) / len(g95), 3),
-                       "gasolina_mediana": round(g95[len(g95) // 2], 3),
+                       "gasolina_mediana": round(median(g95), 3),
                        "gasolina_min": round(g95[0], 3), "gasolina_max": round(g95[-1], 3),
                        "n_gasolina": len(g95)})
     return salida

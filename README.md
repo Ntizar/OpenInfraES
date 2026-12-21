@@ -1,6 +1,6 @@
 # OpenInfraES — el agrupador de datos de España para agentes
 
-**376 capas en 26 grupos temáticos** · 1.100.556 objetos · 1.860 campos distintos · 42 organismos · sin clave de API
+**377 capas en 26 grupos temáticos** · 1.101.123 objetos · 1.862 campos distintos · 43 organismos · sin clave de API
 
 El agrupador de datos de infraestructura, territorio y economía de España hecho para que **cualquier agente construya proyectos con él**: un catálogo, un servidor MCP y un visor. Cada dato llega con su fuente, su fecha y su licencia; cuando no hay dato, se dice.
 
@@ -205,7 +205,7 @@ Estas no son estilo: cada una sale de un error que ya se cometió.
 - **Un cero falso es peor que un «no lo tengo».** Si el MITECO no publica un dato para un municipio, se dice; no se rellena con 0.
 - **Un municipio inventado es peor que ninguno.** El municipio se asigna por polígono del INE, nunca por proximidad.
 - **Fuente oficial y más nueva primero.** Cuando dos capas enseñan lo mismo, se queda la oficial y la otra se retira del visor.
-- **Nada repetido, todo accesible.** `scripts/duplicados.py` y `scripts/auditar_capas.py` lo comprueban: 376 capas en el visor, 0 identificadores y 0 etiquetas repetidas.
+- **Nada repetido, todo accesible.** `scripts/duplicados.py` y `scripts/auditar_capas.py` lo comprueban: 377 capas en el visor, 0 identificadores y 0 etiquetas repetidas.
 - **No se reinterpretan siglas.** Los códigos se traducen por (capa, campo): `yes` en un puente no es `yes` en una vía ciclista.
 - **El día de la semana no se supone.** El índice GTFS guarda tres perfiles (laborable, sábado, domingo); un festivo nacional usa el de domingo.
 - **Lo que se publica se verifica en lo que se sirve**, no en el repositorio: el HTML y el JavaScript pueden no coincidir.
@@ -241,14 +241,14 @@ El conjunto sin red corre en las solicitudes a `main`, antes del commit del refr
 
 | | |
 |---|---|
-| Capas en el visor | **412** (376 indexadas y 36 WMS) |
+| Capas en el visor | **413** (377 indexadas y 36 WMS) |
 | Grupos temáticos | **26** |
-| Objetos | **1.100.556** |
-| Campos distintos documentados | **1.860** |
-| Entradas en el catálogo | **399** |
-| Organismos citados | **42** |
+| Objetos | **1.101.123** |
+| Campos distintos documentados | **1.862** |
+| Entradas en el catálogo | **400** |
+| Organismos citados | **43** |
 | Capas servidas por WMS (imagen) | 36 |
-| Tamaño de `datos/` | 891 MB |
+| Tamaño de `datos/` | 909 MB |
 
 El refresco horario (GitHub Actions a los :07 UTC y la VM a los :42) intenta actualizar las series de energía, tráfico, meteorología y horarios; cada fuente tiene su frecuencia y puede fallar. Que una serie se publique cada cinco minutos no significa que la copia servida tenga cinco minutos. El MCP advierte (`meta.frescura`) cuando la edad supera el TTL de la fuente.
 

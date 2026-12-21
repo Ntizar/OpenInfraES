@@ -165,6 +165,7 @@ LICENCIA = {
 
 # --- frescura (P2): el TTL lo define la fuente, no la comodidad del servidor ---
 TTL = {
+    "corredores-bus": (31536000, "revisión anual del proyecto", "foto"),
     "puertos-zonas": (2592000, "mensual", "foto"),
     "navarra-eolicos": (604800, "semanal", "foto"),
     "madrid-semaforos": (2592000, "mensual", "foto"),
@@ -191,9 +192,7 @@ TTL = {
     # El dato es tan fresco como la última captura del cron vivo (:42 cada hora). Con TTL
     # de 2 minutos estaba caducada entre capturas, que es justo lo que quiere decir «vivo».
     "gtfsrt": (3600, "cada hora (cron vivo :42)", "vivo"),
-    # MITECO publica el precio de los carburantes una vez por semana; el cron diario baja
-    # el mismo fichero. Con TTL diario, el dato del jueves salía caducado el viernes.
-    "carburantes": (604800, "semanal (MITECO)", "foto"),
+    "carburantes": (86400, "consulta horaria (MITECO)", "foto"),
     # Estructuras de la RCE: el inventario del MITMA cambia con las obras, no cada día.
     "tuneles-rce": (2592000, "mensual", "foto"),
     "puentes-rce": (2592000, "mensual", "foto"),
@@ -369,6 +368,7 @@ VENTANA = {"sismos": 7}
 #   2  organismo oficial que AGREGA o publica el de otro (NAP, Eurostat, MITMA)
 #   3  comunitario / no oficial (OpenStreetMap). Vale, pero no manda cuando hay oficial.
 JERARQUIA = {
+    "Ministerio de Transportes y Movilidad Sostenible": 1,
     "INE": 1, "INE / Eurostat": 1, "MITECO": 1, "REE": 1, "Adif": 1, "DGT": 1,
     "AEMET": 1, "IGN": 1, "CSN": 1, "ENRESA": 1, "CORES": 1, "Enagás": 1,
     "I-ReWater HUB": 1, "OMIE": 1, "Renfe": 1, "EMSC-CSEM": 2,
