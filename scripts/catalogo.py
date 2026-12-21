@@ -98,6 +98,9 @@ LICENCIA = {
              "https://sede.sepe.gob.es/portalSede/es/datos-abiertos/aviso-legal"),
     "INE / Eurostat": ("si", "INE con cita · Eurostat CC BY 4.0",
                        "https://ec.europa.eu/eurostat/web/main/legal-notice"),
+    # Eurostat/GISCO (NUTS): reutilización con atribución (Decisión 2011/833/UE, © Unión Europea).
+    "Eurostat GISCO": ("si", "Eurostat/GISCO (© Unión Europea) — reutilización con atribución",
+                       "https://ec.europa.eu/eurostat/help/copyright"),
     # REE: el aviso legal §5 tolera publicar en web propia «con fines informativos y no
     # comerciales», pero prohíbe expresamente la reutilización. No es licencia abierta: es un
     # permiso restringido. Se declara «no» para que quede claro que no se puede reutilizar.
@@ -613,8 +616,10 @@ def main():
         "con_enlace_productor": [v["id"] for v in orden if enlace_productor(v)],
         "generado": datetime.datetime.now().isoformat(timespec="seconds"),
         "esquema": 1,
-        "nota": ("Contrato machine-readable del catálogo. La licencia va en tres estados: "
-                 "«pendiente» NO se expone en un MCP público hasta evaluarla."),
+        "nota": ("Contrato machine-readable del catálogo. La licencia va en tres estados y se "
+                 "aplica en el MCP: «si» se sirve; «pendiente» se sirve con aviso; «no» (reutilización "
+                 "prohibida por el organismo) no se sirve: es.capa.* responde con error y "
+                 "es.capa.lista no la lista."),
         "total": len(catalogo),
         "resumen": {
             "licencia_si": sum(1 for c in catalogo.values() if c["licencia"]["estado"] == "si"),

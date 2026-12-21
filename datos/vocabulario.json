@@ -15,7 +15,40 @@
   "underground": "subterráneo",
   "submarine": "submarino",
   "yes": "sí",
-  "no": "no"
+  "no": "no",
+  "euProtectedAreaCode": "Código de zona protegida UE (esquema WISE)",
+  "euSurfaceWaterBodyCode": "Código de masa de agua superficial UE (WISE)",
+  "euSubUnitCode": "Código de subunidad de demarcación UE (WISE)",
+  "waterBody": "Masa de agua",
+  "lakeWaterBody": "Masa de agua de lago",
+  "coastalWaterBody": "Masa de agua costera",
+  "transitionalWaterBody": "Masa de agua de transición",
+  "RW": "Río (masa de agua superficial, WISE)",
+  "LW": "Lago (masa de agua superficial, WISE)",
+  "CW": "Costera (masa de agua superficial, WISE)",
+  "TW": "Transición (masa de agua superficial, WISE)",
+  "ETRS89": "ETRS89 (sistema de referencia terrestre europeo 1989)",
+  "ES11": "Galicia",
+  "ES12": "Principado de Asturias",
+  "ES13": "Cantabria",
+  "ES21": "País Vasco",
+  "ES22": "Comunidad Foral de Navarra",
+  "ES23": "La Rioja",
+  "ES24": "Aragón",
+  "ES30": "Comunidad de Madrid",
+  "ES41": "Castilla y León",
+  "ES42": "Castilla-La Mancha",
+  "ES43": "Extremadura",
+  "ES51": "Cataluña",
+  "ES52": "Comunidad Valenciana",
+  "ES53": "Illes Balears",
+  "ES61": "Andalucía",
+  "ES62": "Región de Murcia",
+  "ES63": "Ciudad de Melilla",
+  "ES64": "Ciudad de Ceuta",
+  "ES70": "Canarias",
+  "groundWaterBody": "Masa de agua subterránea",
+  "euGroundWaterBodyCode": "Código de masa de agua subterránea UE (WISE)"
  },
  "campos": {
   "incendios-activos": {
@@ -249,6 +282,695 @@
    "pagina_web": {
     "_U": "sin dato"
    }
+  },
+  "recarga_vehiculos": {
+   "accesibilidad": {
+    "NODISPONIBLE": "Sin dato de accesibilidad (la fuente lo marca no disponible)"
+   },
+   "tipo_de_carga": {
+    "DC": "Corriente continua (DC)"
+   },
+   "tipo_conector": {
+    "CHADEMO": "CHAdeMO (carga rápida en continua)",
+    "DOMESTIC_F": "Enchufe doméstico tipo F (Schuko)",
+    "DOMESTIC_E": "Enchufe doméstico tipo E",
+    "DOMESTIC_A": "Enchufe doméstico tipo A",
+    "DOMESTIC_L": "Enchufe doméstico tipo L"
+   },
+   "tipos_de_servicios": {
+    "APARCAMIENTO": "Aparcamiento",
+    "SUPERMERCADO": "Supermercado",
+    "RESTAURANTE": "Restaurante",
+    "HOTEL": "Hotel",
+    "AEROPUERTO": "Aeropuerto",
+    "NATURALEZA": "Entorno natural",
+    "WIFI": "Wi-Fi",
+    "MUSEO": "Museo"
+   }
+  },
+  "censo-vertidos": {
+   "destino_vertido": {
+    "DPH": "Dominio público hidráulico",
+    "DPMT": "Dominio público marítimo-terrestre"
+   },
+   "tipo_vertido": {
+    "URBANO": "Urbano (aguas residuales urbanas)"
+   },
+   "cauce_princ": {
+    "OTRO": "Otro (sin especificar)"
+   }
+  },
+  "geologia-1m": {
+   "eon_era": {
+    "CENOZOICO": "Cenozoico",
+    "PALEOZOICO": "Paleozoico",
+    "MESOZOICO": "Mesozoico",
+    "PROTEROZOICO": "Proterozoico"
+   },
+   "sistema": {
+    "NEOGENO": "Neógeno",
+    "CRETACICO": "Cretácico",
+    "CUATERNARIO": "Cuaternario",
+    "ORDOVICICO": "Ordovícico",
+    "TRIASICO": "Triásico",
+    "JURASICO": "Jurásico",
+    "PALEOGENO": "Paleógeno",
+    "CARBONIFERO": "Carbonífero",
+    "CAMBRICO": "Cámbrico",
+    "SILURICO": "Silúrico",
+    "RIFEENSE": "Rifeense",
+    "VENDIENSE": "Vendiense",
+    "PERMICO": "Pérmico",
+    "DEVONICO": "Devónico",
+    "DESCONOCIDO": "Desconocido"
+   },
+   "serie": {
+    "MIOCENO": "Mioceno",
+    "PLEISTOCENO": "Pleistoceno",
+    "LIAS": "Lías",
+    "HOLOCENO": "Holoceno",
+    "KEUPER": "Keuper",
+    "PLIOCENO": "Plioceno",
+    "EOCENO": "Eoceno",
+    "OLIGOCENO": "Oligoceno",
+    "BATONIENSE": "Batoniense"
+   }
+  },
+  "suelos-espana": {
+   "orden_suelo": {
+    "ENTISOL": "Entisol (suelo joven, poco desarrollado)",
+    "INCEPTISOL": "Inceptisol (suelo con desarrollo incipiente)",
+    "ALFISOL": "Alfisol (suelo con acumulación de arcilla en el subsuelo)",
+    "ARIDISOL": "Aridisol (suelo de zona árida)",
+    "VERTISOL": "Vertisol (suelo arcilloso que se agrieta)",
+    "MOLLISOL": "Mollisol (suelo fértil, rico en materia orgánica)",
+    "SPODOSOL": "Spodosol (suelo ácido con horizonte podzólico)",
+    "ULTISOL": "Ultisol (suelo muy lavado y ácido)",
+    "ANDISOL": "Andisol (suelo de origen volcánico)",
+    "HISTOSOL": "Histosol (suelo orgánico, turba)"
+   }
+  },
+  "miteco-agua-zi-arpsi": {
+   "estado": {
+    "APROBADA": "Aprobada (plan de gestión revisado)"
+   }
+  },
+  "flota_espanola": {
+   "modalidad_pesca": {
+    "ARRASTRE": "Arrastre",
+    "CERCO": "Cerco",
+    "VOLANTA": "Volanta",
+    "RASCO": "Rasco"
+   }
+  },
+  "miteco-aemet-estaciones-pluv": {
+   "amt_ds_datum": {
+    "ETRS89": "ETRS89 (sistema de referencia terrestre europeo 1989)",
+    "REGCAN95": "REGCAN95 (sistema de referencia de Canarias)"
+   },
+   "amt_ds_tipo": {
+    "PLUVIOMETRICAS": "Estaciones pluviométricas"
+   }
+  },
+  "miteco-agua-aguasbanio24": {
+   "zone_type": {
+    "bathingWaters": "Aguas de baño"
+   },
+   "sp_zone_type": {
+    "coastalBathingWater": "Agua de baño costera",
+    "riverBathingWater": "Agua de baño de río",
+    "lakeBathingWater": "Agua de baño de lago",
+    "transitionalBathingWater": "Agua de baño de transición"
+   },
+   "w_evolution": {
+    "noChange": "Sin cambio de categoría",
+    "changeCode": "Cambio de categoría"
+   },
+   "thema_id_sch": {
+    "euProtectedAreaCode": "Código de zona protegida UE (esquema WISE)"
+   },
+   "esq_cod_masa": {
+    "euSurfaceWaterBodyCode": "Código de masa de agua superficial UE (WISE)"
+   },
+   "esq_cod_ddhh": {
+    "euSubUnitCode": "Código de subunidad UE (WISE)"
+   },
+   "nom_schtema": {
+    "euProtectedAreaCode": "Código de zona protegida UE (esquema WISE)"
+   },
+   "r_zone_id_sch": {
+    "euSurfaceWaterBodyCode": "Código de masa de agua superficial UE (WISE)"
+   },
+   "tipo_zona": {
+    "waterBody": "Masa de agua"
+   },
+   "tipo_zon_esp": {
+    "lakeWaterBody": "Masa de agua de lago",
+    "coastalWaterBody": "Masa de agua costera",
+    "transitionalWaterBody": "Masa de agua de transición"
+   },
+   "categoria": {
+    "RW": "Río (RW)",
+    "LW": "Lago (LW)",
+    "CW": "Costera (CW)",
+    "TW": "Transición (TW)"
+   }
+  },
+  "miteco-agua-aguasbanio25": {
+   "zone_type": {
+    "bathingWaters": "Aguas de baño"
+   },
+   "sp_zone_type": {
+    "coastalBathingWater": "Agua de baño costera",
+    "riverBathingWater": "Agua de baño de río",
+    "lakeBathingWater": "Agua de baño de lago",
+    "transitionalBathingWater": "Agua de baño de transición"
+   },
+   "w_evolution": {
+    "noChange": "Sin cambio de categoría",
+    "changeCode": "Cambio de categoría"
+   },
+   "thema_id_sch": {
+    "euProtectedAreaCode": "Código de zona protegida UE (esquema WISE)"
+   },
+   "esq_cod_masa": {
+    "euSurfaceWaterBodyCode": "Código de masa de agua superficial UE (WISE)"
+   },
+   "esq_cod_ddhh": {
+    "euSubUnitCode": "Código de subunidad UE (WISE)"
+   },
+   "nom_schtema": {
+    "euProtectedAreaCode": "Código de zona protegida UE (esquema WISE)"
+   },
+   "r_zone_id_sch": {
+    "euSurfaceWaterBodyCode": "Código de masa de agua superficial UE (WISE)"
+   },
+   "tipo_zona": {
+    "waterBody": "Masa de agua"
+   },
+   "tipo_zon_esp": {
+    "lakeWaterBody": "Masa de agua de lago",
+    "coastalWaterBody": "Masa de agua costera",
+    "transitionalWaterBody": "Masa de agua de transición"
+   },
+   "categoria": {
+    "RW": "Río (RW)",
+    "LW": "Lago (LW)",
+    "CW": "Costera (CW)",
+    "TW": "Transición (TW)"
+   }
+  },
+  "miteco-costas-estaciones-seguimiento": {
+   "dm": {
+    "LEBA": "Levante-Baleares",
+    "NOR": "Noroeste",
+    "ESAL": "Estrecho y Alborán",
+    "SUD": "Sur",
+    "CAN": "Canarias"
+   }
+  },
+  "phes_presa": {
+   "cls": {
+    "A": "Categoría A (PHES)",
+    "AA": "Categoría AA (PHES)",
+    "AAA": "Categoría AAA (PHES)"
+   }
+  },
+  "miteco-agua-estado-masas-aguaspf-2027-a-global": {
+   "niv_conf_qu": {
+    "A": "Confianza alta",
+    "B": "Confianza media",
+    "C": "Confianza baja",
+    "S": "Sin confianza asignada"
+   }
+  },
+  "miteco-agua-estado-masas-aguaspf-2027-a-qui": {
+   "niv_conf_qu": {
+    "A": "Confianza alta",
+    "B": "Confianza media",
+    "C": "Confianza baja",
+    "S": "Sin confianza asignada"
+   }
+  },
+  "miteco-ea-re-inst-gst-industrias-extr": {
+   "cod_region": {}
+  },
+  "miteco-agua-zi-laminas-q50": {
+   "hidraul": {
+    "IBER": "Iber (modelo hidráulico 2D del MITECO)",
+    "GUAD2D": "Guad2D (modelo hidráulico bidimensional)",
+    "SOBEK": "SOBEK (modelo hidráulico)",
+    "MIKE": "MIKE (modelo hidráulico)"
+   }
+  },
+  "miteco-ea-re-poblacion-aislada": {
+   "origen_alt": {
+    "MDT5": "Modelo Digital del Terreno 5 m (IGN)"
+   }
+  },
+  "miteco-ea-mer-ferrocarril-lden": {
+   "tipo_ume": {
+    "FERROCARRIL": "Ferrocarril"
+   }
+  },
+  "miteco-agua-manantiales": {
+   "datum": {
+    "ETRS89": "ETRS89",
+    "ERTS89": "ETRS89 (errata de la fuente)"
+   }
+  },
+  "miteco-agua-masas-aguaspf-2027-a": {
+   "thema_id_sch": {
+    "euProtectedAreaCode": "Código de zona protegida UE (esquema WISE)"
+   },
+   "esq_cod_masa": {
+    "euSurfaceWaterBodyCode": "Código de masa de agua superficial UE (WISE)"
+   },
+   "esq_cod_ddhh": {
+    "euSubUnitCode": "Código de subunidad UE (WISE)"
+   },
+   "nom_schtema": {
+    "euProtectedAreaCode": "Código de zona protegida UE (esquema WISE)"
+   },
+   "r_zone_id_sch": {
+    "euSurfaceWaterBodyCode": "Código de masa de agua superficial UE (WISE)"
+   },
+   "tipo_zona": {
+    "waterBody": "Masa de agua"
+   },
+   "tipo_zon_esp": {
+    "lakeWaterBody": "Masa de agua de lago",
+    "coastalWaterBody": "Masa de agua costera",
+    "transitionalWaterBody": "Masa de agua de transición"
+   },
+   "categoria": {
+    "RW": "Río (RW)",
+    "LW": "Lago (LW)",
+    "CW": "Costera (CW)",
+    "TW": "Transición (TW)"
+   }
+  },
+  "miteco-agua-masas-aguaspf-2021-a": {
+   "thema_id_sch": {
+    "euProtectedAreaCode": "Código de zona protegida UE (esquema WISE)"
+   },
+   "esq_cod_masa": {
+    "euSurfaceWaterBodyCode": "Código de masa de agua superficial UE (WISE)"
+   },
+   "esq_cod_ddhh": {
+    "euSubUnitCode": "Código de subunidad UE (WISE)"
+   },
+   "nom_schtema": {
+    "euProtectedAreaCode": "Código de zona protegida UE (esquema WISE)"
+   },
+   "r_zone_id_sch": {
+    "euSurfaceWaterBodyCode": "Código de masa de agua superficial UE (WISE)"
+   },
+   "tipo_zona": {
+    "waterBody": "Masa de agua"
+   },
+   "tipo_zon_esp": {
+    "lakeWaterBody": "Masa de agua de lago",
+    "coastalWaterBody": "Masa de agua costera",
+    "transitionalWaterBody": "Masa de agua de transición"
+   },
+   "categoria": {
+    "RW": "Río (RW)",
+    "LW": "Lago (LW)",
+    "CW": "Costera (CW)",
+    "TW": "Transición (TW)"
+   }
+  },
+  "miteco-agua-estado-eco-masas-aguaspf-2021-a": {
+   "thema_id_sch": {
+    "euProtectedAreaCode": "Código de zona protegida UE (esquema WISE)"
+   },
+   "esq_cod_masa": {
+    "euSurfaceWaterBodyCode": "Código de masa de agua superficial UE (WISE)"
+   },
+   "esq_cod_ddhh": {
+    "euSubUnitCode": "Código de subunidad UE (WISE)"
+   },
+   "nom_schtema": {
+    "euProtectedAreaCode": "Código de zona protegida UE (esquema WISE)"
+   },
+   "r_zone_id_sch": {
+    "euSurfaceWaterBodyCode": "Código de masa de agua superficial UE (WISE)"
+   },
+   "tipo_zona": {
+    "waterBody": "Masa de agua"
+   },
+   "tipo_zon_esp": {
+    "lakeWaterBody": "Masa de agua de lago",
+    "coastalWaterBody": "Masa de agua costera",
+    "transitionalWaterBody": "Masa de agua de transición"
+   },
+   "categoria": {
+    "RW": "Río (RW)",
+    "LW": "Lago (LW)",
+    "CW": "Costera (CW)",
+    "TW": "Transición (TW)"
+   }
+  },
+  "miteco-agua-estado-quim-masas-aguaspf-2021-a": {
+   "thema_id_sch": {
+    "euProtectedAreaCode": "Código de zona protegida UE (esquema WISE)"
+   },
+   "esq_cod_masa": {
+    "euSurfaceWaterBodyCode": "Código de masa de agua superficial UE (WISE)"
+   },
+   "esq_cod_ddhh": {
+    "euSubUnitCode": "Código de subunidad UE (WISE)"
+   },
+   "nom_schtema": {
+    "euProtectedAreaCode": "Código de zona protegida UE (esquema WISE)"
+   },
+   "r_zone_id_sch": {
+    "euSurfaceWaterBodyCode": "Código de masa de agua superficial UE (WISE)"
+   },
+   "tipo_zona": {
+    "waterBody": "Masa de agua"
+   },
+   "tipo_zon_esp": {
+    "lakeWaterBody": "Masa de agua de lago",
+    "coastalWaterBody": "Masa de agua costera",
+    "transitionalWaterBody": "Masa de agua de transición"
+   },
+   "categoria": {
+    "RW": "Río (RW)",
+    "LW": "Lago (LW)",
+    "CW": "Costera (CW)",
+    "TW": "Transición (TW)"
+   }
+  },
+  "miteco-agua-zonprot-potables-2015-l": {
+   "thema_id_sch": {
+    "euProtectedAreaCode": "Código de zona protegida UE (esquema WISE)"
+   },
+   "esq_cod_masa": {
+    "euSurfaceWaterBodyCode": "Código de masa de agua superficial UE (WISE)"
+   },
+   "esq_cod_ddhh": {
+    "euSubUnitCode": "Código de subunidad UE (WISE)"
+   },
+   "nom_schtema": {
+    "euProtectedAreaCode": "Código de zona protegida UE (esquema WISE)"
+   },
+   "r_zone_id_sch": {
+    "euSurfaceWaterBodyCode": "Código de masa de agua superficial UE (WISE)"
+   },
+   "tipo_zona": {
+    "waterBody": "Masa de agua"
+   },
+   "tipo_zon_esp": {
+    "lakeWaterBody": "Masa de agua de lago",
+    "coastalWaterBody": "Masa de agua costera",
+    "transitionalWaterBody": "Masa de agua de transición"
+   },
+   "categoria": {
+    "RW": "Río (RW)",
+    "LW": "Lago (LW)",
+    "CW": "Costera (CW)",
+    "TW": "Transición (TW)"
+   }
+  },
+  "miteco-agua-excepcion-masas-aguaspf-a-oma": {
+   "thema_id_sch": {
+    "euProtectedAreaCode": "Código de zona protegida UE (esquema WISE)"
+   },
+   "esq_cod_masa": {
+    "euSurfaceWaterBodyCode": "Código de masa de agua superficial UE (WISE)"
+   },
+   "esq_cod_ddhh": {
+    "euSubUnitCode": "Código de subunidad UE (WISE)"
+   },
+   "nom_schtema": {
+    "euProtectedAreaCode": "Código de zona protegida UE (esquema WISE)"
+   },
+   "r_zone_id_sch": {
+    "euSurfaceWaterBodyCode": "Código de masa de agua superficial UE (WISE)"
+   },
+   "tipo_zona": {
+    "waterBody": "Masa de agua"
+   },
+   "tipo_zon_esp": {
+    "lakeWaterBody": "Masa de agua de lago",
+    "coastalWaterBody": "Masa de agua costera",
+    "transitionalWaterBody": "Masa de agua de transición"
+   },
+   "categoria": {
+    "RW": "Río (RW)",
+    "LW": "Lago (LW)",
+    "CW": "Costera (CW)",
+    "TW": "Transición (TW)"
+   }
+  },
+  "miteco-agua-iasub-plaguicidas-2020": {
+   "cod_parame": {
+    "CL": "Cloruro (Cl)",
+    "NH4": "Amonio (NH4)",
+    "PO4": "Fosfato (PO4)",
+    "NO3": "Nitrato (NO3)",
+    "PTOTAL": "Fósforo total (P)"
+   }
+  },
+  "miteco-agua-iasup-amonio-2024": {
+   "cod_parame": {
+    "CL": "Cloruro (Cl)",
+    "NH4": "Amonio (NH4)",
+    "PO4": "Fosfato (PO4)",
+    "NO3": "Nitrato (NO3)",
+    "PTOTAL": "Fósforo total (P)"
+   }
+  },
+  "miteco-agua-iasub-intrusion-salina-2022": {
+   "cod_parame": {
+    "CL": "Cloruro (Cl)",
+    "NH4": "Amonio (NH4)",
+    "PO4": "Fosfato (PO4)",
+    "NO3": "Nitrato (NO3)",
+    "PTOTAL": "Fósforo total (P)"
+   }
+  },
+  "miteco-agua-iasub-intrusion-salina-2024": {
+   "cod_parame": {
+    "CL": "Cloruro (Cl)",
+    "NH4": "Amonio (NH4)",
+    "PO4": "Fosfato (PO4)",
+    "NO3": "Nitrato (NO3)",
+    "PTOTAL": "Fósforo total (P)"
+   }
+  },
+  "miteco-agua-iasup-fosfatos-2024": {
+   "cod_parame": {
+    "CL": "Cloruro (Cl)",
+    "NH4": "Amonio (NH4)",
+    "PO4": "Fosfato (PO4)",
+    "NO3": "Nitrato (NO3)",
+    "PTOTAL": "Fósforo total (P)"
+   }
+  },
+  "miteco-agua-iasup-grado-trofico-2022": {
+   "cod_parame": {
+    "CL": "Cloruro (Cl)",
+    "NH4": "Amonio (NH4)",
+    "PO4": "Fosfato (PO4)",
+    "NO3": "Nitrato (NO3)",
+    "PTOTAL": "Fósforo total (P)"
+   }
+  },
+  "miteco-agua-iasup-fosforo-total-2021": {
+   "cod_parame": {
+    "CL": "Cloruro (Cl)",
+    "NH4": "Amonio (NH4)",
+    "PO4": "Fosfato (PO4)",
+    "NO3": "Nitrato (NO3)",
+    "PTOTAL": "Fósforo total (P)"
+   }
+  },
+  "miteco-agua-iasup-nitratos-2024": {
+   "cod_parame": {
+    "CL": "Cloruro (Cl)",
+    "NH4": "Amonio (NH4)",
+    "PO4": "Fosfato (PO4)",
+    "NO3": "Nitrato (NO3)",
+    "PTOTAL": "Fósforo total (P)"
+   }
+  },
+  "miteco-agua-iasup-fitobentos-2024": {
+   "cod_parame": {
+    "CL": "Cloruro (Cl)",
+    "NH4": "Amonio (NH4)",
+    "PO4": "Fosfato (PO4)",
+    "NO3": "Nitrato (NO3)",
+    "PTOTAL": "Fósforo total (P)"
+   }
+  },
+  "miteco-agua-iasub-plaguicidas-2022": {
+   "cod_parame": {
+    "CL": "Cloruro (Cl)",
+    "NH4": "Amonio (NH4)",
+    "PO4": "Fosfato (PO4)",
+    "NO3": "Nitrato (NO3)",
+    "PTOTAL": "Fósforo total (P)"
+   }
+  },
+  "miteco-agua-iasup-macroinvertebrados-2023": {
+   "cod_parame": {
+    "CL": "Cloruro (Cl)",
+    "NH4": "Amonio (NH4)",
+    "PO4": "Fosfato (PO4)",
+    "NO3": "Nitrato (NO3)",
+    "PTOTAL": "Fósforo total (P)"
+   }
+  },
+  "miteco-agua-iasup-plaguicidas-2022": {
+   "cod_parame": {
+    "CL": "Cloruro (Cl)",
+    "NH4": "Amonio (NH4)",
+    "PO4": "Fosfato (PO4)",
+    "NO3": "Nitrato (NO3)",
+    "PTOTAL": "Fósforo total (P)"
+   }
+  },
+  "miteco-agua-iasup-macroinvertebrados-2022": {
+   "cod_parame": {
+    "CL": "Cloruro (Cl)",
+    "NH4": "Amonio (NH4)",
+    "PO4": "Fosfato (PO4)",
+    "NO3": "Nitrato (NO3)",
+    "PTOTAL": "Fósforo total (P)"
+   }
+  },
+  "miteco-agua-iasup-grado-trofico-2021": {
+   "cod_parame": {
+    "CL": "Cloruro (Cl)",
+    "NH4": "Amonio (NH4)",
+    "PO4": "Fosfato (PO4)",
+    "NO3": "Nitrato (NO3)",
+    "PTOTAL": "Fósforo total (P)"
+   }
+  },
+  "miteco-agua-iasub-plaguicidas-2024": {
+   "cod_parame": {
+    "CL": "Cloruro (Cl)",
+    "NH4": "Amonio (NH4)",
+    "PO4": "Fosfato (PO4)",
+    "NO3": "Nitrato (NO3)",
+    "PTOTAL": "Fósforo total (P)"
+   }
+  },
+  "miteco-agua-iasub-intrusion-salina-2020": {
+   "cod_parame": {
+    "CL": "Cloruro (Cl)",
+    "NH4": "Amonio (NH4)",
+    "PO4": "Fosfato (PO4)",
+    "NO3": "Nitrato (NO3)",
+    "PTOTAL": "Fósforo total (P)"
+   }
+  },
+  "miteco-agua-iasup-macroinvertebrados-2024": {
+   "cod_parame": {
+    "CL": "Cloruro (Cl)",
+    "NH4": "Amonio (NH4)",
+    "PO4": "Fosfato (PO4)",
+    "NO3": "Nitrato (NO3)",
+    "PTOTAL": "Fósforo total (P)"
+   }
+  },
+  "miteco-agua-iasup-fosforo-total-2024": {
+   "cod_parame": {
+    "CL": "Cloruro (Cl)",
+    "NH4": "Amonio (NH4)",
+    "PO4": "Fosfato (PO4)",
+    "NO3": "Nitrato (NO3)",
+    "PTOTAL": "Fósforo total (P)"
+   }
+  },
+  "miteco-agua-iasup-fosforo-total-2020": {
+   "cod_parame": {
+    "CL": "Cloruro (Cl)",
+    "NH4": "Amonio (NH4)",
+    "PO4": "Fosfato (PO4)",
+    "NO3": "Nitrato (NO3)",
+    "PTOTAL": "Fósforo total (P)"
+   }
+  },
+  "miteco-agua-iasub-plaguicidas-2021": {
+   "cod_parame": {
+    "CL": "Cloruro (Cl)",
+    "NH4": "Amonio (NH4)",
+    "PO4": "Fosfato (PO4)",
+    "NO3": "Nitrato (NO3)",
+    "PTOTAL": "Fósforo total (P)"
+   }
+  },
+  "miteco-agua-iasup-grado-trofico-2020": {
+   "cod_parame": {
+    "CL": "Cloruro (Cl)",
+    "NH4": "Amonio (NH4)",
+    "PO4": "Fosfato (PO4)",
+    "NO3": "Nitrato (NO3)",
+    "PTOTAL": "Fósforo total (P)"
+   }
+  },
+  "miteco-agua-iasup-plaguicidas-2024": {
+   "cod_parame": {
+    "CL": "Cloruro (Cl)",
+    "NH4": "Amonio (NH4)",
+    "PO4": "Fosfato (PO4)",
+    "NO3": "Nitrato (NO3)",
+    "PTOTAL": "Fósforo total (P)"
+   }
+  },
+  "miteco-agua-iasup-fosforo-total-2022": {
+   "cod_parame": {
+    "CL": "Cloruro (Cl)",
+    "NH4": "Amonio (NH4)",
+    "PO4": "Fosfato (PO4)",
+    "NO3": "Nitrato (NO3)",
+    "PTOTAL": "Fósforo total (P)"
+   }
+  },
+  "miteco-agua-iasup-fitobentos-2022": {
+   "cod_parame": {
+    "CL": "Cloruro (Cl)",
+    "NH4": "Amonio (NH4)",
+    "PO4": "Fosfato (PO4)",
+    "NO3": "Nitrato (NO3)",
+    "PTOTAL": "Fósforo total (P)"
+   }
+  },
+  "miteco-agua-iasub-nitratos-2024": {
+   "cod_parame": {
+    "CL": "Cloruro (Cl)",
+    "NH4": "Amonio (NH4)",
+    "PO4": "Fosfato (PO4)",
+    "NO3": "Nitrato (NO3)",
+    "PTOTAL": "Fósforo total (P)"
+   }
+  },
+  "miteco-agua-iasup-grado-trofico-2024": {
+   "cod_parame": {
+    "CL": "Cloruro (Cl)",
+    "NH4": "Amonio (NH4)",
+    "PO4": "Fosfato (PO4)",
+    "NO3": "Nitrato (NO3)",
+    "PTOTAL": "Fósforo total (P)"
+   }
+  },
+  "caminos-naturales-poi": {
+   "tipologia": {
+    "MUNICIPIO": "Municipio",
+    "CULTURA": "Patrimonio cultural",
+    "INFRAESTRUCTURA": "Infraestructura",
+    "PARADOR": "Parador de Turismo"
+   }
+  },
+  "miteco-aemet-estaciones-auto": {
+   "amt_ds_tipo": {
+    "AUTOMATICAS": "Estaciones automáticas"
+   }
   }
  },
  "sin_diccionario": {
@@ -260,7 +982,32 @@
   "adif-tramos.cod_titula": "AD, AV, OT y PA son códigos de titularidad de ADIF sin tabla publicada.",
   "humedales.tipo_codigo": "20001, 20002… son códigos del Inventario de Zonas Húmedas sin diccionario publicado.",
   "parque-forestal-madrid.cd_codigo": "PFP1–PFP4 son códigos internos de los parques forestales periurbanos; no hay tabla publicada.",
-  "comarcas-vina-tenerife.comarca_nombre": "Nombres de comarca en mayúsculas tal como los publica la fuente (topónimos, no códigos)."
+  "comarcas-vina-tenerife.comarca_nombre": "Nombres de comarca en mayúsculas tal como los publica la fuente (topónimos, no códigos).",
+  "aeropuertos-evaluacion.nationalco": "nationalco es un identificador de aeródromo de la fuente, no un código a traducir.",
+  "aeropuertos-evaluacion.codig_icao": "codig_icao es el código OACI del aeropuerto (identificador, no código de tipo).",
+  "aeropuertos-evaluacion.tipo_ume": "tipo_ume es el tipo de uso militar del aeródromo (AEROPUERTO, BASE…); se lee tal cual.",
+  "sondeos-catalogo.nom_demar": "nom_demar es el nombre de la demarcación hidrográfica, no un código.",
+  "miteco-agua-manantiales.cod_dem_id": "cod_dem_id es el código ESxxx de demarcación de la DGA; el diccionario oficial no está publicado en la fuente.",
+  "miteco-aemet-estaciones-pluv.amt_ds_var_observadas": "amt_ds_var_observadas son siglas de variables meteorológicas de AEMET sin tabla publicada en el servicio.",
+  "phes_presa.cls": "cls es la categoría de la presa en el PHES (A/AA/AAA) sin tabla publicada en la fuente.",
+  "miteco-agua-excepcion-masas-aguaspf-a-oma.est_o_pot": "est_o_pot usa P/S sin tabla publicada en el WISE.",
+  "miteco-agua-excepcion-masas-aguaspf-a-oma.excepcs": "excepcs usa S/N sin tabla publicada en el WISE.",
+  "miteco-agua-excepcion-masas-aguaspf-a-oma.presiones": "presiones usa S/N sin tabla publicada en el WISE.",
+  "miteco-agua-excepcion-masas-aguaspf-a-oma.impactos": "impactos usa S/N sin tabla publicada en el WISE.",
+  "miteco-agua-excepcion-masas-aguaspf-a-oma.zonasprot": "zonasprot usa S/N sin tabla publicada en el WISE.",
+  "miteco-agua-excepcion-masas-aguaspf-a-oma.zp_bano": "zp_bano usa S/N sin tabla publicada en el WISE.",
+  "miteco-agua-excepcion-masas-aguaspf-a-oma.zp_aves": "zp_aves usa S/N sin tabla publicada en el WISE.",
+  "miteco-agua-excepcion-masas-aguaspf-a-oma.zp_peces": "zp_peces usa S/N sin tabla publicada en el WISE.",
+  "miteco-agua-excepcion-masas-aguaspf-a-oma.zp_molusc": "zp_molusc usa S/N sin tabla publicada en el WISE.",
+  "miteco-agua-excepcion-masas-aguaspf-a-oma.zp_habitat": "zp_habitat usa S/N sin tabla publicada en el WISE.",
+  "miteco-agua-excepcion-masas-aguaspf-a-oma.zp_nitrat": "zp_nitrat usa S/N sin tabla publicada en el WISE.",
+  "miteco-agua-excepcion-masas-aguaspf-a-oma.zp_aguapot": "zp_aguapot usa S/N sin tabla publicada en el WISE.",
+  "miteco-agua-excepcion-masas-aguaspf-a-oma.zp_otraeur": "zp_otraeur usa S/N sin tabla publicada en el WISE.",
+  "miteco-agua-excepcion-masas-aguaspf-a-oma.zp_nac": "zp_nac usa S/N sin tabla publicada en el WISE.",
+  "miteco-agua-excepcion-masas-aguaspf-a-oma.zp_local": "zp_local usa S/N sin tabla publicada en el WISE.",
+  "phes_presa.estado": "estado es un código interno del PHES sin tabla publicada.",
+  "miteco-agua-estado-masas-aguaspf-2027-a-qui.nom_demarc": "nom_demarc es el nombre de la demarcación, no un código.",
+  "miteco-agua-estado-masas-aguaspf-2027-a-global.nom_demarc": "nom_demarc es el nombre de la demarcación, no un código."
  },
  "siglas": {
   "BIC": "Bien de Interés Cultural",

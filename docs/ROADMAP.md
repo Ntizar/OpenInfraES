@@ -24,8 +24,8 @@ Aquí está el mapa de **qué** se hace, **en qué orden** y **cómo se retoma**
 | Agentes sin puerta de entrada: sin `llms.txt`, sin `robots.txt`, `instructions` de MCP pobre, herramientas solapadas sin canónica, sin guía de cómo incorporar datos | **HECHO** — `llms.txt`, `robots.txt`, `instructions` nuevo, herramienta `es.agente.guia`, `docs/INCORPORAR-DATOS.md`, `scripts/nueva_capa.py` | F12 |
 | `docs/AUDITORIA.md` (19-nov) y `docs/PENDIENTES.md` (1-dic) se leen como si fueran estado de hoy | ABIERTO — pasar a `docs/historico/` con aviso | F13 |
 | 16 documentos del plan energético viven dentro de `docs/` (no son de este proyecto) | ABIERTO — devolver a su repo | F13 |
-| Vocabulario: 34,6 % de valores con etiqueta; 309 campos con códigos sin traducir | ABIERTO | F14 |
-| Licencias: 7 pendientes (6 ANU/pumped hydro) y 10 capas REE con `no`; falta política para MCP público | ABIERTO | F14 |
+| Vocabulario: 34,6 % de valores con etiqueta; 309 campos con códigos sin traducir | **HECHO 21-dic** — 91,8 % (148 campos con diccionario o declarados; quedan 222 campos de códigos sin tabla publicada). Ver `datos/vocabulario_recibo.json` | F14 |
+| Licencias: 7 pendientes (ANU y Adif) y 10 capas REE con `no`; falta política para MCP público | **HECHO 21-dic** — política aplicada en el MCP (`no` se bloquea y no se lista; `pendiente` con aviso), `docs/LICENCIAS.md`, `cantabria` pasa a `si` (Eurostat GISCO) | F14 |
 | `datos/` 980 MB + `.git` 496 MB; disco VM al 91 %; refresco horario commitea datos a `main` | ABIERTO — dato vivo fuera de `main` | F15 |
 | `probar_chat.py` (55 s) comparte cron semanal con la cadena de datos | ABIERTO — cron propio o solo en CI | F15 |
 

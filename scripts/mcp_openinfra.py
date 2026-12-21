@@ -179,6 +179,7 @@ def frescura(capa_id: str) -> dict:
         "ttl": _duracion(c.get("ttl_segundos")),
         "caducado": c.get("caducado"),
         "licencia": lic.get("nombre"),
+        "licencia_estado": lic.get("estado"),
         "licencia_url": lic.get("url_terminos"),
         "url": c.get("endpoint"),
         "enlace_productor": enlace_productor(c),
@@ -279,6 +280,10 @@ def avisos_de(capas: list[str]) -> list[str]:
         if f.get("caducado"):
             out.append(
                 f"{cid}: dato de {f.get('fecha_dato') or f.get('fecha_descarga')} ({f.get('edad_dias')} días, TTL {f.get('ttl')}) — CADUCADO"
+            )
+        if f.get("licencia_estado") == "pendiente":
+            out.append(
+                f"{cid}: licencia sin evaluar — cita la fuente y no reutilices el dato sin comprobar sus términos"
             )
     return out
 
@@ -624,17 +629,22 @@ def t_datos_salud(args: dict) -> dict:
         })
     caducadas = sorted(k for k, v in capas.items() if v.get("caducado"))
     sin_licencia = sorted(k for k, v in capas.items() if _pendiente(v))
+    vetadas = sorted(k for k, v in capas.items() if not v.get("alias_de")
+                     and (v.get("licencia") or {}).get("estado") == "no")
     datos = {
         "totalCapas": len(capas),
         "caducadas": caducadas,
         "sinLicencia": sin_licencia,
+        "licenciaVetada": vetadas,
+        "politicaLicencia": ("si → se sirve · pendiente → se sirve con aviso · no → no se sirve: "
+                             "es.capa.* responde con error y es.capa.lista no la lista"),
         "vivos": estado,
         "resumen": c.get("resumen"),
         "generado": c.get("generado"),
     }
     texto = (
         f"Salud de la federación: {len(capas)} capas, {len(caducadas)} caducadas, "
-        f"{len(sin_licencia)} sin licencia evaluada; "
+        f"{len(sin_licencia)} sin licencia evaluada, {len(vetadas)} con licencia que prohíbe la reutilización (no se sirven); "
         f"{sum(1 for e in estado if e['estado'] == 'ok')}/{len(estado)} conjuntos vivos legibles."
     )
     return responder("es.datos.salud", texto, datos, [], caducadas[:10], t0)
@@ -1841,6 +1851,10 @@ def _capas_visor() -> list[dict]:
         c["rel"] = fichero[len("datos/"):] if fichero.startswith("datos/") else None
         base = "plantas" if fichero == "datos/plantas.geojson" and "technology_normalized" in c.get("igual", {}) else cid
         meta = cat.get(base) or {}
+        lic = meta.get("licencia") or {}
+        c["licencia"] = lic.get("estado")
+        c["licencia_nombre"] = lic.get("nombre")
+        c["licencia_url"] = lic.get("url_terminos")
         for clave, campo_cat in (("objetos", "features"), ("organismo", "organismo"),
                                  ("caducado", "caducado"), ("fecha_dato", "fecha_dato"),
                                  ("titulo", "titulo")):
@@ -1880,7 +1894,22 @@ def _esquema_de(cid: str) -> dict:
     return _esquema().get(cid) or {}
 
 
+def _exigible(c: dict) -> dict:
+    """La licencia manda: con estado «no» (el organismo prohíbe la reutilización) la capa no se
+    sirve por el MCP. Se explica por qué y se remite a su ficha y a es.datos.fuente."""
+    if (c.get("licencia") or "") == "no":
+        raise FaltaFichero(
+            f"la capa «{c.get('id')}» ({(c.get('organismo') or 'organismo sin declarar')}) no se sirve "
+            f"por el MCP: su licencia no permite la reutilización — {c.get('licencia_nombre') or 'aviso legal del organismo'}"
+        )
+    return c
+
+
 def _capa_por_id(cid: str) -> dict:
+    return _exigible(_capa_por_id_cruda(cid))
+
+
+def _capa_por_id_cruda(cid: str) -> dict:
     """Busca la capa por id exacto y, si no, por id/etiqueta/título contenido."""
     capas = _capas_visor()
     cid = (cid or "").strip()
@@ -2045,7 +2074,9 @@ def t_exportar(args: dict) -> dict:
 
 def t_capa_lista(args: dict) -> dict:
     t0 = time.time()
-    capas = _capas_visor()
+    todas = _capas_visor()
+    vetadas = [c for c in todas if (c.get("licencia") or "") == "no"]
+    capas = todas if args.get("incluir_vetadas") else [c for c in todas if (c.get("licencia") or "") != "no"]
     filtro = _norm(args.get("filtro") or "")
     grupo = _norm(args.get("grupo") or "")
     candidatas = [c for c in capas if not grupo or grupo in (_norm(c.get("grupo")), _norm(c.get("subgrupo") or ""))]
@@ -2097,6 +2128,7 @@ def t_capa_lista(args: dict) -> dict:
         fila = {"id": c["id"], "grupo": c.get("grupo"), "subgrupo": c.get("subgrupo"), "etiqueta": c.get("etiqueta"),
                 "fichero": c.get("rel"), "objetos": c.get("objetos"),
                 "organismo": c.get("organismo"), "caducado": c.get("caducado"),
+                "licencia": c.get("licencia"), "licencia_nombre": c.get("licencia_nombre"),
                 "fecha_dato": c.get("fecha_dato"),
                 "descripcion": (dic.get("descripcion") or None),
                 "clave_territorial": dic.get("clave_territorial")}
@@ -2122,6 +2154,9 @@ def t_capa_lista(args: dict) -> dict:
              "offset": inicio, "siguiente": inicio+limite if inicio+limite < len(devueltas) else None,
              "devueltas": len(filas), "grupos": grupos, "capas": filas,
              "nota": "campos = los del primer objeto leído; el tipo es el del JSON, no el del dato"}
+    if vetadas and not args.get("incluir_vetadas"):
+        datos["noListadasPorLicencia"] = len(vetadas)
+        datos["noListadasPorLicencia_ids"] = [c["id"] for c in vetadas]
     if datos_sugerencia:
         datos["sugerencia"] = datos_sugerencia
     lineas = []
@@ -2138,6 +2173,9 @@ def t_capa_lista(args: dict) -> dict:
     texto = (f"{len(capas)} capas en el visor ({len(grupos)} grupos). "
              + (f"Con «{args.get('filtro')}»: {len(devueltas)}. " if args.get("filtro") else "")
              + f"Se listan {len(filas)}:\n" + "\n".join(lineas))
+    if vetadas and not args.get("incluir_vetadas"):
+        texto += ("\n" + f"{len(vetadas)} capas con licencia que prohíbe la reutilización no se listan "
+                  "ni se sirven (es.datos.salud las nombra: " + ", ".join(c["id"] for c in vetadas) + ").")
     if datos_sugerencia:
         texto += "\n" + datos_sugerencia
     fuentes = [f["id"] for f in filas[:4]]
@@ -5619,6 +5657,7 @@ HERRAMIENTAS = [
                 "offset": {"type": "integer", "minimum": 0, "description": "Desde cero. Continuar con siguiente hasta recibir null."},
                 "limit": {"type": "integer", "minimum": 1, "maximum": 1000, "description": "Cuántas capas devolver (por defecto 25)"},
                 "campos": {"type": "boolean", "description": "Incluir los campos de cada capa (por defecto sí)"},
+                "incluir_vetadas": {"type": "boolean", "description": "Listar también las capas cuya licencia prohíbe la reutilización (por defecto se omiten; con ellas solo se puede ver su ficha en es.datos.catalogo/es.datos.fuente)"},
             },
         },
         "ejemplo": {"filtro": "cementerios"},

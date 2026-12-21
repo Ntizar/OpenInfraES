@@ -1,6 +1,5 @@
 {
  "orden_prioridad": [
-  "gtfsrt",
   "calidad-aire-vivo",
   "madrid-semaforos",
   "navarra-eolicos",
@@ -244,8 +243,10 @@
   "tejido-productivo",
   "vias-verdes",
   "vivienda-turistica",
+  "gtfsrt",
   "aemet-zonas",
   "carburantes",
+  "clima",
   "espacios-protegidos",
   "adif-tramos",
   "ine-ccaa",
@@ -346,9 +347,6 @@
   "sct-camaras",
   "zonas-portuarias",
   "carreteras",
-  "clima",
-  "clima-temperatura",
-  "clima-viento",
   "estaciones-gas",
   "intermodales",
   "nap-ave",
@@ -366,6 +364,8 @@
   "terminales-puerto",
   "trafico-ccaa",
   "tuneles-rce",
+  "clima-temperatura",
+  "clima-viento",
   "incendios-activos",
   "estaciones-autobus",
   "paradas-autobus",
@@ -401,7 +401,6 @@
   "vivienda-protegida"
  ],
  "con_enlace_productor": [
-  "gtfsrt",
   "calidad-aire-vivo",
   "madrid-semaforos",
   "navarra-eolicos",
@@ -645,18 +644,19 @@
   "tejido-productivo",
   "vias-verdes",
   "vivienda-turistica",
+  "gtfsrt",
   "aemet-zonas",
   "carburantes"
  ],
- "generado": "2026-12-21T11:11:05",
+ "generado": "2026-12-21T12:22:05",
  "esquema": 1,
- "nota": "Contrato machine-readable del catálogo. La licencia va en tres estados: «pendiente» NO se expone en un MCP público hasta evaluarla.",
+ "nota": "Contrato machine-readable del catálogo. La licencia va en tres estados y se aplica en el MCP: «si» se sirve; «pendiente» se sirve con aviso; «no» (reutilización prohibida por el organismo) no se sirve: es.capa.* responde con error y es.capa.lista no la lista.",
  "total": 399,
  "resumen": {
-  "licencia_si": 381,
-  "licencia_pendiente": 8,
+  "licencia_si": 382,
+  "licencia_pendiente": 7,
   "licencia_vetada": 10,
-  "caducados": 2,
+  "caducados": 5,
   "oficiales": 366,
   "comunitarias": 33,
   "por_jerarquia": {
@@ -665,11 +665,10 @@
    "3": 33
   },
   "descargables_ligeros": 216,
-  "kb_total": 793435.5
+  "kb_total": 794548.3
  },
  "avisos": {
   "pendiente": [
-   "cantabria",
    "phes",
    "phes-inf",
    "phes-presa",
@@ -681,7 +680,10 @@
   "sin_organismo": [],
   "caducado": [
    "aemet-zonas",
-   "carburantes"
+   "carburantes",
+   "clima-temperatura",
+   "clima-viento",
+   "gtfsrt"
   ],
   "vetada": [
    "electricidad-interconexiones",
@@ -1266,8 +1268,8 @@
    "ultima_verificacion": "2026-12-21",
    "crs": "EPSG:4326",
    "features": 523,
-   "bytes": 167546,
-   "kb": 163.6,
+   "bytes": 167314,
+   "kb": 163.4,
    "fecha_dato": "2026-12-21T09:00:00",
    "fecha_descarga": "2026-12-21",
    "edad_dias": 0,
@@ -1478,9 +1480,9 @@
    "origen_txt": "API REST de Eurostat (GISCO)",
    "origen_detalle": "",
    "licencia": {
-    "estado": "pendiente",
-    "nombre": "sin evaluar",
-    "url_terminos": ""
+    "estado": "si",
+    "nombre": "Eurostat/GISCO (© Unión Europea) — reutilización con atribución",
+    "url_terminos": "https://ec.europa.eu/eurostat/help/copyright"
    },
    "endpoint": "https://gisco-services.ec.europa.eu/distribution/v2/nuts/",
    "modo": "foto",
@@ -2230,7 +2232,7 @@
    "kb": null,
    "fecha_dato": "2026-12-21T11:30",
    "fecha_descarga": "2026-12-21T10:43:12Z",
-   "edad_dias": -1,
+   "edad_dias": 0,
    "caducado": false
   },
   "clima-provincias": {
@@ -2258,7 +2260,7 @@
    "ultima_verificacion": "2026-12-21",
    "crs": "EPSG:4326",
    "features": 52,
-   "bytes": 48820,
+   "bytes": 48840,
    "kb": 47.7,
    "fecha_dato": "2026-12-16T13:30",
    "fecha_descarga": null,
@@ -2290,12 +2292,12 @@
    "ultima_verificacion": "2026-12-21",
    "crs": "EPSG:4326",
    "features": 52,
-   "bytes": 48820,
+   "bytes": 48840,
    "kb": 47.7,
    "fecha_dato": "2026-12-21T11:30",
    "fecha_descarga": "2026-12-21T10:43:12Z",
-   "edad_dias": -1,
-   "caducado": false
+   "edad_dias": 0,
+   "caducado": true
   },
   "clima-viento": {
    "id": "clima-viento",
@@ -2322,12 +2324,12 @@
    "ultima_verificacion": "2026-12-21",
    "crs": "EPSG:4326",
    "features": 52,
-   "bytes": 54342,
+   "bytes": 54413,
    "kb": 53.1,
    "fecha_dato": "2026-12-21T11:30",
    "fecha_descarga": "2026-12-21T10:43:12Z",
-   "edad_dias": -1,
-   "caducado": false
+   "edad_dias": 0,
+   "caducado": true
   },
   "cofradias-pescadores-canarias": {
    "id": "cofradias-pescadores-canarias",
@@ -4018,12 +4020,12 @@
    "ultima_verificacion": "2026-12-21",
    "crs": "EPSG:4326",
    "features": 396,
-   "bytes": 113221,
-   "kb": 110.6,
+   "bytes": 121558,
+   "kb": 118.7,
    "fecha_dato": "2026-12-21T10:43:03",
    "fecha_descarga": "2026-12-21T10:43:11",
    "edad_dias": 0,
-   "caducado": false
+   "caducado": true
   },
   "guardia-civil-dependencias": {
    "id": "guardia-civil-dependencias",
@@ -4242,8 +4244,8 @@
    "ultima_verificacion": "2026-12-21",
    "crs": "EPSG:4326",
    "features": 1211,
-   "bytes": 5715474,
-   "kb": 5581.5,
+   "bytes": 6846204,
+   "kb": 6685.7,
    "fecha_dato": "2026-12-14T09:45:44Z",
    "fecha_descarga": "2026-12-21",
    "edad_dias": 7,
@@ -12658,8 +12660,8 @@
    "ultima_verificacion": "2026-12-21",
    "crs": "EPSG:4326",
    "features": 56,
-   "bytes": 18582,
-   "kb": 18.1,
+   "bytes": 19209,
+   "kb": 18.8,
    "fecha_dato": "2026-12-21",
    "fecha_descarga": "2026-12-21",
    "edad_dias": 0,
@@ -13110,7 +13112,7 @@
    "kb": 6944.9,
    "fecha_dato": "Estatal 2021 · Aragón 2022 · Comunitat Valenciana 2025 · Navarra 2025",
    "fecha_descarga": "2026-11-25T11:44:46Z",
-   "edad_dias": 25,
+   "edad_dias": 26,
    "caducado": false
   },
   "trafico-estaciones": {
@@ -13142,7 +13144,7 @@
    "kb": 353.2,
    "fecha_dato": "Canarias 2025 · Cataluña 2022",
    "fecha_descarga": "2026-11-25T11:43:25Z",
-   "edad_dias": 25,
+   "edad_dias": 26,
    "caducado": false
   },
   "trafico-imd": {

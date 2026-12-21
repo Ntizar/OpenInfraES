@@ -19,6 +19,7 @@ import glob
 import json
 import os
 import re
+import signal
 import sys
 import time
 
@@ -89,6 +90,7 @@ def sin_diccionario(voc: dict, capa: str, campo: str) -> bool:
 
 
 def main() -> int:
+    signal.signal(signal.SIGPIPE, signal.SIG_DFL)  # `| head` no es un error
     probar = "--probar" in sys.argv
     voc = carga_vocabulario()
     print(f"vocabulario: {sum(len(c) for c in (voc.get('campos') or {}).values())} campos "
