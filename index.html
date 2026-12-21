@@ -5271,11 +5271,13 @@ function fichaAmpliadaHtml(D, f, nombre) {
         `</table></div>`;
     }
     if (s.imagen) {
+      // sin loading="lazy" a propósito: en Pages (sin proxy) el hueco se queda vacío y sin aviso;
+      // pidiéndola al abrir el desplegable, falla pronto y pintaImagenesFicha() lo explica.
       const alt = nombre ? " · " + String(nombre) : "";
       if (f.esq) bloque += `<div class="pd-sec">Esquema de vías</div>` +
-        `<img class="pd-esquema" loading="lazy" alt="Esquema de vías${esc(alt)}" src="/api/piservi/esquema/${esc(f.esq)}">`;
+        `<img class="pd-esquema" alt="Esquema de vías${esc(alt)}" src="/api/piservi/esquema/${esc(f.esq)}">`;
       if (f.foto) bloque += `<details data-ficha2><summary>Foto aérea</summary>` +
-        `<img class="pd-esquema" loading="lazy" alt="Foto aérea${esc(alt)}" src="/api/piservi/esquema/${esc(f.foto)}"></details>`;
+        `<img class="pd-esquema" alt="Foto aérea${esc(alt)}" src="/api/piservi/esquema/${esc(f.foto)}"></details>`;
     }
     if (bloque) html += `<div class="pd-sec">${esc(s.titulo)}</div>${bloque}`;
   }
