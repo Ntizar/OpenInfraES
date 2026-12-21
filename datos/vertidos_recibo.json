@@ -7,11 +7,11 @@
  "licencia": "Datos abiertos del MITECO",
  "url": "https://gis.miteco.gob.es/geoserver/agua/ows?service=WFS&request=GetFeature&typeNames=agua:puntos_vertido_q2019",
  "puntos": 2453,
- "descargado": "2026-12-14T10:08:41Z",
+ "descargado": "2026-12-21T04:43:36Z",
  "aviso": "Es el censo de 2019 (Directiva 91/271/CEE). Un vertido puede haber cesado desde entonces: la capa dice dónde se declaró, no que siga activo.",
  "ttl_horas": 8760,
  "sha256": "2bb4f9fe7a89377effe9f4b63741487e416e8d6d00ca7cb9faeb3f0219d6983a",
  "bytes": 614871,
  "huella_de": "vertidos.geojson",
- "sellado": "2026-12-14T10:16:14+00:00"
+ "sellado": "2026-12-21T04:55:00+00:00"
 }

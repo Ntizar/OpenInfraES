@@ -12,7 +12,7 @@
  "parques": 65,
  "modelos": 53,
  "potencia_total_mw": 1769.1,
- "descargado": "2026-12-14T10:10:43Z",
+ "descargado": "2026-12-21T04:47:40Z",
  "metodo": "WFS paginado con startIndex (el servicio corta en 1000 y no lo dice); coordenadas a 5 decimales",
  "ambito": "Navarra",
  "nota": "Capa regional: se dibuja a partir de zoom 9. Complementa `eolicos` (instalaciones nacionales) con la máquina: potencia unitaria, rotor, buje y alta.",
@@ -20,5 +20,5 @@
  "sha256": "576fe9a7bb1f24977afc53886bfbcf7da1bcd77ac42f298a0960bc73a08f040a",
  "bytes": 402775,
  "huella_de": "navarra_eolicos.geojson",
- "sellado": "2026-12-14T10:16:14+00:00"
+ "sellado": "2026-12-21T04:55:00+00:00"
 }

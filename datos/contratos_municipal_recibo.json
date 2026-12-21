@@ -8,10 +8,10 @@
  "origen": "fichero",
  "metodo": "CSV anual del SEPE «Contratos por municipios» (una fila por mes y municipio): se suma el total de los 12 meses; los valores «<5» son secreto estadístico y se dejan sin dato; contratos por 1.000 habitantes con el padrón de la capa municipal; punto en el centro del bbox municipal",
  "actualizado": "2025",
- "descargado": "2026-12-16",
+ "descargado": "2026-12-21",
  "features": 8127,
  "bytes": 1933096,
  "sha256": "91f31a28201ebd62badf305a8aee021b214b3904d851ac40945a898e6cfc9fff",
  "huella_de": "contratos_municipal.geojson",
- "sellado": "2026-12-16T00:59:24+00:00"
+ "sellado": "2026-12-21T04:55:00+00:00"
 }

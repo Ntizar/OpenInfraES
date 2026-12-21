@@ -97628,8 +97628,8 @@
  "huellas_bytes": 11401309,
  "sellado": "2026-12-16T00:59:24+00:00",
  "enriquecido": {
-  "por": "scripts/ine_perfil_municipal.py",
-  "fecha": "2026-12-16T12:14:39Z",
+  "por": "scripts/ine_perfil_municipal.py + scripts/sepe_paro.py + scripts/dgt_municipal.py + scripts/deuda_municipal.py + scripts/sepe_contratos.py",
+  "fecha": "2026-12-21T04:50:52Z",
   "campos": [
    "ocupados",
    "pct_agrario",
@@ -97641,12 +97641,27 @@
    "pct_viv_turisticas",
    "plazas_por_vivienda",
    "anyo_ocupacion",
-   "anyo_turismo"
+   "anyo_turismo",
+   "paro_total",
+   "paro_por_1000_hab",
+   "paro_h_joven",
+   "paro_m_joven",
+   "paro_agricultura",
+   "paro_industria",
+   "paro_construccion",
+   "paro_servicios",
+   "anyo_paro",
+   "mes_paro",
+   "contratos",
+   "contratos_meses",
+   "anyo_contratos"
   ],
   "fuentes": [
    "INE 69995 · ocupados por rama (Censo)",
-   "INE 39363/39366 · vivienda turística"
+   "INE 39363/39366 · vivienda turística",
+   "SEPE · paro registrado (11/2026)",
+   "SEPE · contratos registrados (2025)"
   ],
-  "aviso": "municipios.py regenera la capa SIN estos campos: volver a lanzar ine_perfil_municipal.py --aplicar después"
+  "aviso": "municipios.py regenera la capa SIN estos campos: volver a lanzar ine_perfil_municipal.py, sepe_paro.py, dgt_municipal.py, deuda_municipal.py y sepe_contratos.py después"
  }
 }

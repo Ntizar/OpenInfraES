@@ -1,29 +1,29 @@
 {
  "edar": {
-  "features": 3043,
-  "con_nombre": 1648,
-  "nombres": 1464,
+  "features": 3046,
+  "con_nombre": 1651,
+  "nombres": 1467,
   "titulo": "EDAR (depuradoras de aguas residuales)",
   "fichero": "edar.geojson",
-  "kb": 630,
-  "refrescado_en": "2026-12-14T10:03Z"
+  "kb": 631,
+  "refrescado_en": "2026-12-21T04:37Z"
  },
  "etap": {
-  "features": 1554,
-  "con_nombre": 994,
-  "nombres": 945,
+  "features": 1556,
+  "con_nombre": 996,
+  "nombres": 946,
   "titulo": "ETAP (plantas potabilizadoras)",
   "fichero": "etap.geojson",
   "kb": 318,
-  "refrescado_en": "2026-12-14T10:05Z"
+  "refrescado_en": "2026-12-21T04:38Z"
  },
  "agua-conducciones": {
-  "features": 2848,
-  "con_nombre": 580,
-  "nombres": 159,
+  "features": 11002,
+  "con_nombre": 11002,
+  "nombres": 1446,
   "titulo": "Conducciones y trasvases de agua",
   "fichero": "agua-conducciones.geojson",
-  "kb": 1248,
-  "refrescado_en": "2026-12-14T10:06Z"
+  "kb": 7328,
+  "refrescado_en": "2026-12-21T04:43Z"
  }
 }

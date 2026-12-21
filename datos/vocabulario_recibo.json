@@ -2,15 +2,15 @@
  "capa": "vocabulario",
  "titulo": "Vocabulario de códigos de las fuentes",
  "fuente": "datos/vocabulario.json (a mano) medido sobre los GeoJSON publicados",
- "generado": "2026-12-20T06:22:24Z",
+ "generado": "2026-12-21T04:51:23Z",
  "campos_declarados": 26,
  "codigos_comunes": 9,
  "sin_diccionario": 9,
- "campos_enumerados": 382,
+ "campos_enumerados": 384,
  "campos_con_diccionario": 75,
- "campos_con_huecos": 309,
- "valores": 488534,
- "cobertura_pct": 34.03,
+ "campos_con_huecos": 311,
+ "valores": 493085,
+ "cobertura_pct": 34.61,
  "huecos": {
   "aeropuertos-evaluacion.nationalco": {
    "A_LEBL": 1,
@@ -77,15 +77,10 @@
    "LEVT": 1
   },
   "agua-conducciones.operator": {
-   "EDAR": 11,
-   "ACUAES": 8,
-   "CYII": 1,
-   "EMASA": 1,
-   "EMACSA": 1
+   "ACUAES": 7
   },
-  "agua-conducciones.wikidata": {
-   "Q5746538": 13,
-   "Q11911907": 1
+  "agua-conducciones.start_date": {
+   "C15": 1
   },
   "aviacion_ligera_ign.iata": {
    "GIB": 1,
@@ -164,9 +159,9 @@
    "RM": 1
   },
   "edar.operator": {
+   "FACSA": 3,
    "MARE": 3,
    "EGEVASA": 3,
-   "FACSA": 2,
    "EMASESA": 2,
    "AQUAMED": 1,
    "EPSAR": 1,
@@ -248,6 +243,22 @@
   },
   "geologia-1m.piso": {
    "MESSINIENSE": 194
+  },
+  "gtfsrt_vehiculos.linea": {
+   "C2": 15,
+   "C1": 11,
+   "C3": 11,
+   "R2": 10,
+   "C5": 9,
+   "R4": 7,
+   "C6": 4,
+   "R1": 3,
+   "C4": 3,
+   "C7": 2,
+   "R15": 1,
+   "RL4": 1,
+   "C8": 1,
+   "C10": 1
   },
   "guardia_civil_dependencias.direccion": {
    "VILLARDOMPARDO": 1,
@@ -1694,6 +1705,22 @@
   "trafico_estaciones.carretera": {
    "VL": 1
   },
+  "trenes.linea": {
+   "C2": 15,
+   "C1": 11,
+   "C3": 11,
+   "R2": 10,
+   "C5": 9,
+   "R4": 7,
+   "C6": 4,
+   "R1": 3,
+   "C4": 3,
+   "C7": 2,
+   "R15": 1,
+   "RL4": 1,
+   "C8": 1,
+   "C10": 1
+  },
   "zonas-portuarias.cod_zs": {
    "ZT": 66
   },
@@ -1705,5 +1732,5 @@
    "SUBSUELO": 1
   }
  },
- "texto": "382 campos enumerados · 34.0% de los valores con etiqueta · 309 campos con códigos sin traducir"
+ "texto": "384 campos enumerados · 34.6% de los valores con etiqueta · 311 campos con códigos sin traducir"
 }

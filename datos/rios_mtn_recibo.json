@@ -5,11 +5,11 @@
  "editor": "Instituto Geográfico Nacional (SCNE)",
  "url": "https://signa.ign.es/signa/",
  "licencia": "CC BY 4.0 · © Instituto Geográfico Nacional de España",
- "descargado": "2026-12-14T09:59:22Z",
+ "descargado": "2026-12-21T04:33:22Z",
  "metodo": "query f=geojson sobre Hidrografia/3 con where=longitud_km>15",
  "longitud_km": 73683.0,
- "sha256": "79d45758aedd3d2a3258ab2689c4d49fbf367523cb1e01cacb9e5db2a37f4d19",
+ "sha256": "dfcdff55b5013d2d548c842f1326efea94ea4b046c62a2b61e302b6d7fbecf4b",
  "bytes": 1013346,
  "huella_de": "rios_mtn.geojson",
- "sellado": "2026-12-14T10:16:14+00:00"
+ "sellado": "2026-12-21T04:55:00+00:00"
 }
