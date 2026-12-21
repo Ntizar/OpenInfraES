@@ -18,14 +18,22 @@ class ContratoCapas(unittest.TestCase):
         visor = catalogo_ia._parsea_visor()
         indice = leer("datos/capas.json")["capas"]
         servidor = mcp._capas_visor()
-        ids = {k for k, v in visor.items() if v["tipo"] != "wms"}
+        ids = set(visor)
         for filas in (indice, servidor):
             self.assertEqual(len(filas), len(ids))
             self.assertEqual({c["id"] for c in filas}, ids)
+            for c in filas:
+                self.assertTrue(c.get("grupo"))
+                self.assertTrue(c.get("subgrupo"))
         catalogo = leer("datos/catalogo.json")["capas"]
         fuentes = leer("datos/fuentes.json")["capas"]
         for c in indice:
             cid = c["id"]
+            if c["tipo"] == "wms":
+                self.assertIsNone(c.get("fichero"))
+                self.assertIsNone(c.get("features"))
+                self.assertIsNotNone(c.get("url_wms"))
+                continue
             with self.subTest(capa=cid):
                 for k in ("grupo", "tipo", "etiqueta"):
                     self.assertTrue(c[k])
