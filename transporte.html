@@ -145,7 +145,16 @@ function prepararProyectos() {
   const ruta = document.getElementById("itinerario");
   const estado = document.getElementById("estado-proyectos");
   const id = "corredores-bus";
-  let datos, ficha;
+  let datos, ficha, paradas;
+  const vacio = {type:"FeatureCollection",features:[]};
+  function pintarParadas() {
+    const puntos = ruta.value && paradas ? paradas[anexo.value+"-"+ruta.value] || [] : [];
+    map.getSource("paradas-proyecto").setData({type:"FeatureCollection",features:puntos.map(p=>({
+      type:"Feature",geometry:{type:"Point",coordinates:p.coordinates},
+      properties:{nombre:p.nombre || "Parada sin nombre confirmado"}
+    }))});
+    if (puntos.length) estado.textContent = puntos.length+" paradas de proyecto · Posición aproximada según el anexo III.";
+  }
   function filtrar() {
     ficha?.remove();
     const filtros = ["all"];
@@ -161,6 +170,7 @@ function prepararProyectos() {
       for (const tramo of g.coordinates) for (const punto of tramo) limites.extend(punto);
     }
     estado.textContent = total + (total === 1 ? " ruta" : " rutas") + " · Ministerio de Transportes · Sin servicio confirmado";
+    pintarParadas();
     if (total) map.fitBounds(limites, {padding: 36, maxZoom: 13});
   }
   anexo.onchange = () => {
@@ -176,6 +186,7 @@ function prepararProyectos() {
     detalle.hidden = !activar.checked;
     ficha?.remove();
     if (map.getLayer(id)) {
+      map.setLayoutProperty("paradas-proyecto", "visibility", activar.checked ? "visible" : "none");
       map.setLayoutProperty(id, "visibility", activar.checked ? "visible" : "none");
       return;
     }
@@ -189,6 +200,13 @@ function prepararProyectos() {
       map.addSource(id, {type:"geojson", data:datos});
       map.addLayer({id, type:"line", source:id,
         paint:{"line-color":"#2dd4bf", "line-width":3, "line-opacity":0.9}}, "stops");
+      map.addSource("paradas-proyecto", {type:"geojson",data:vacio});
+      map.addLayer({id:"paradas-proyecto",type:"circle",source:"paradas-proyecto",
+        paint:{"circle-color":"#ffcb45","circle-radius":6,"circle-stroke-width":2,"circle-stroke-color":"#132d44"}});
+      fetch("datos/paradas_corredores.json").then(r=>r.json()).then(d=>{
+        paradas=d;
+        pintarParadas();
+      }).catch(()=>{estado.textContent="Paradas de proyecto no disponibles.";});
       const codigos = new Set(datos.features.map(f => f.properties.anexo));
       anexo.replaceChildren(new Option("Todos los anexos", ""));
       for (const codigo of codigos) anexo.add(new Option(codigo, codigo));
@@ -358,6 +376,14 @@ map.addLayer({ id: "aeropuertos-txt", type: "symbol", source: "aeropuertos",
   map.on("click", e => {
     if (window.__modoRuta) return; // el modo ruta usa el clic para marcar origen y destino
     const ver = id => map.getLayer(id);
+    if (ver("paradas-proyecto")) {
+      const [parada] = map.queryRenderedFeatures(e.point,{layers:["paradas-proyecto"]});
+      if (parada) {
+        new maplibregl.Popup({offset:8}).setLngLat(parada.geometry.coordinates)
+          .setText(parada.properties.nombre+" · Parada de proyecto").addTo(map);
+        return;
+      }
+    }
     const st = ver("stops") ? map.queryRenderedFeatures(e.point, { layers: ["stops"] }) : [];
     if (st.length) return popupParada({ lngLat: e.lngLat, point: e.point, features: [st[0]] });
     if (ver("corredores-bus")) {

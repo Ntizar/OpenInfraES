@@ -16,3 +16,11 @@ Los códigos de archivo no son números de contrato. Quedan por contrastar las a
 La captura horaria de carburantes intenta el JSON del MITECO y el Excel del Geoportal. Se conserva la última fotografía si faltan provincias, se pierde más del 20 % del recuento nacional de estaciones o de alguno de los dos combustibles principales, o la fecha retrocede. La fecha mostrada procede de la fuente. En la comprobación inicial el JSON devolvió HTTP 503 y el Excel solo incluía cabeceras.
 
 Desplegar el lector compatible de canal_datos antes de consumir el nuevo paquete con provincias. Verificar tras la recuperación del origen que el recibo, las fichas provinciales y el indicador muestran la misma fecha.
+
+## Paradas dentro del mapa principal
+
+En Transporte → Transporte por autobús, activar «Concesiones de autobús · rutas en proyecto». El selector permite aislar un anexo y un itinerario. Al elegir una parada se amplía la zona. La vista de Transporte utiliza el mismo fichero.
+
+Para regenerar las paradas ejecutar `python scripts/paradas_corredores.py directorio_de_anexos`. Se transforma el centro de cada símbolo azul del marco cartográfico. Las 7.155 apariciones incluyen repeticiones entre rutas. El nombre se obtiene de la rotulación en el orden de dibujo y se descarta ante discrepancias de distancia o de recuento. En 813 casos se conserva el punto sin rótulo. El orden de dibujo no acredita orden de paso. Estas posiciones son aproximadas y no corresponden necesariamente al poste físico actual.
+
+La comprobación C04, página 2, da 24 símbolos entre Madrid y Miajadas. Ningún itinerario se ajusta automáticamente a la carretera más cercana. El trazado se debe contrastar con cartografía vial de mayor detalle antes de usarlo para navegación.

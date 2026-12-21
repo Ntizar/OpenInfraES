@@ -515,6 +515,8 @@
   #panel-dato .pd-cerca a em.pd-n { font-style:normal; color:var(--suave); font-size:10px; }
 
   /* filtro de capa (comunidad, provincia...): vive en el panel, debajo de la lista */
+  #filtro-corredores {padding:8px 14px;color:var(--txt);font-size:12px}
+  #filtro-corredores select {width:100%;margin:3px 0;padding:5px;border:1px solid var(--borde);border-radius:6px;color:inherit;background:var(--panel-solido)}
   #filtro-capa { padding:9px 16px 11px; border-top:1px solid var(--borde);
     display:flex; gap:8px; align-items:center; }
   #filtro-capa[hidden] { display:none; }
@@ -1046,6 +1048,13 @@
   <div id="resultados"></div>
   <div id="explorar"><button id="ver-catalogo" aria-pressed="true">Explorar</button><button id="ver-territorio" aria-pressed="false">Territorio</button><button id="ver-activas" aria-pressed="false">Activas · 0</button></div>
   <div id="buscar-capa"><input id="qc" type="search" aria-label="Buscar capas" placeholder="Capa, tema u organismo…" autocomplete="off"><b id="qc-n" aria-live="polite"></b><button id="qc-amb" class="chip on" type="button">En zona</button></div>
+  <section id="filtro-corredores" hidden>
+    <b>Concesiones de autobús</b>
+    <select id="bus-anexo" aria-label="Anexo de concesiones"></select>
+    <select id="bus-ruta" aria-label="Ruta de proyecto"></select>
+    <select id="bus-parada" aria-label="Parada de proyecto"></select>
+    <div id="bus-aviso" role="status"></div>
+  </section>
   <div id="capas"><p id="sin-capas" hidden>Sin coincidencias. Prueba otro término o desactiva «En zona».</p></div>
   <section id="mesa" hidden>
     <div class="herramientas"><button id="comparar" class="principal">Comparar</button><button id="vaciar">Quitar todas</button></div>
@@ -6545,6 +6554,86 @@ function pintarVector(c, feats) {
    temporizador entre tandas; si llega otra pintura, la anterior se abandona (`__token`). */
 const TROZO_VECTOR = 1500;
 
+function configurarCorredores(c) {
+  const panel = $("#filtro-corredores"), anexo = $("#bus-anexo"), ruta = $("#bus-ruta");
+  const lista = $("#bus-parada"), aviso = $("#bus-aviso");
+  if (c.marcasBus) capas[c.id].removeLayer(c.marcasBus);
+  const marcas = c.marcasBus = L.layerGroup().addTo(capas[c.id]);
+  const renderer = c.rendererBus ||= L.svg({pane:"markerPane"});
+  let paradas;
+  panel.hidden = !c.__encendida;
+  anexo.replaceChildren(new Option("Todos los anexos", ""));
+  for (const id of new Set(c.__feats.map(f => f.properties.anexo))) anexo.add(new Option(id,id));
+  function mostrar(centrar) {
+    marcas.clearLayers();
+    lista.hidden = true;
+    const sub = c.__feats.filter(({properties:p}) => (!anexo.value || p.anexo === anexo.value) &&
+        (!ruta.value || p.pagina === Number(ruta.value)));
+    datos[c.id] = sub;
+    conteo[c.id] = sub.length;
+    $("#n-corredores-bus").textContent = nf(sub.length);
+    c.__claveVista = c.__pintadoEn = null;
+    dibujarVector(c,sub);
+    actualizarLeyenda();
+    estado();
+    aviso.textContent = sub.length + " rutas · Elige un itinerario para ver sus paradas.";
+    if (centrar && sub.length) {
+      const bounds = L.latLngBounds([]);
+      for (const layer of elementos[c.id]) bounds.extend(layer.getBounds());
+      mapa.fitBounds(bounds,{paddingTopLeft:[innerWidth>800?355:25,115],paddingBottomRight:[50,65],maxZoom:13});
+    }
+    if (!ruta.value) return;
+    if (!paradas) {
+      aviso.textContent = "Cargando paradas…";
+      return;
+    }
+    const puntos = paradas[anexo.value+"-"+ruta.value] || [];
+    aviso.textContent = puntos.length + " paradas de proyecto · Posición aproximada según el anexo III.";
+    lista.replaceChildren(new Option("Ver una parada…",""));
+    lista.hidden = !puntos.length;
+    const markers = puntos.map(({nombre,coordinates:[lon,lat]},i) => {
+      const texto = nombre || "Parada sin nombre confirmado";
+      lista.add(new Option(texto,i));
+      const m = L.circleMarker([lat,lon],{renderer,radius:6,weight:2,color:"#132d44",fillColor:"#ffcb45",fillOpacity:1})
+        .bindTooltip(esc(texto),{direction:"top",offset:[0,-6]})
+        .bindPopup(esc(texto)+"<br>"+esc(sub[0].properties.nombre)+"<br>Anexo "+esc(anexo.value)+" · pág. "+Number(ruta.value))
+        .addTo(marcas);
+      m.on("click",()=>{ lista.value=String(i); });
+      return m;
+    });
+    lista.onchange = () => {
+      if (!lista.value) return;
+      const m = markers[Number(lista.value)];
+      mapa.setView(m.getLatLng(),14,{animate:false});
+      m.openPopup();
+    };
+  }
+  function actualizarRutas() {
+    ruta.replaceChildren(new Option("Todas las rutas",""));
+    ruta.hidden = !anexo.value;
+    for (const {properties:p} of c.__feats) if (p.anexo === anexo.value) ruta.add(new Option(p.nombre,p.pagina));
+  }
+  anexo.onchange = () => { actualizarRutas(); mostrar(true); };
+  ruta.onchange = () => mostrar(true);
+  c.elegirProyecto = p => {
+    if (anexo.value !== p.anexo) {
+      anexo.value = p.anexo;
+      actualizarRutas();
+    }
+    ruta.value=String(p.pagina);
+    mostrar(false);
+  };
+  ruta.hidden = lista.hidden = true;
+  aviso.textContent = "Selecciona un anexo y una ruta para ver las paradas.";
+  fetch("datos/paradas_corredores.json?v="+VER_DATOS).then(r=>{
+    if(!r.ok) throw Error(r.status);
+    return r.json();
+  }).then(d=>{
+    paradas=d;
+    if (ruta.value && c.__feats) mostrar(false);
+  }).catch(()=>{aviso.textContent="No se han podido cargar las paradas.";});
+}
+
 function dibujarVector(c, feats) {
   const token = (c.__token = (c.__token || 0) + 1);
   elementos[c.id] = [];
@@ -6614,7 +6703,11 @@ function objetoVector(c, grande, destino) {
           },
           onEachFeature: (f, layer) => {
             elementos[c.id].push(layer);
-            layer.on("click", e => { abrirFicha(f.properties || {}, c, e.latlng); L.DomEvent.stopPropagation(e); });
+            layer.on("click", e => {
+              if (c.elegirProyecto && !MODO_PUNTO) c.elegirProyecto(f.properties);
+              abrirFicha(f.properties || {}, c, e.latlng);
+              L.DomEvent.stopPropagation(e);
+            });
           },
           /* Una capa de líneas puede traer puntos sueltos: la red de hidrógeno son tres
              hidroductos y cinco estaciones de compresión, y sin `pointToLayer` Leaflet pinta
@@ -6853,6 +6946,7 @@ function soltarDatos(c) {
     if (mapa._panes) delete mapa._panes["puntos-" + c.id];
   }
   c.__renderer = c.__dibujo = c.__panel = c.__marcas = c.__grupos = null;
+  if (c.marcasBus) { c.marcasBus.clearLayers(); c.elegirProyecto = null; }
   c.__feats = null; c.__idx = null; c.__pedidas = null; c.__bbox = null;
   indicesPuntos.delete(datos[c.id]);
   datos[c.id] = null; elementos[c.id] = [];
@@ -7252,6 +7346,7 @@ function cargar(c) {
       datos[c.id] = feats;      // siempre: el panel derecho analiza el GeoJSON al abrirse
       refrescarDossierPunto();  // si hay una consulta por punto abierta, que cuente esta capa
       c.__feats = feats;        // la copia completa: el filtro repinta desde aqui, sin red
+      if (c.id === "corredores-bus") configurarCorredores(c);
       c.__bbox = cajaDeFeatsDiferida(c, feats);
       if (c.colorCampo) actualizarLeyenda();
       /* La pintura va a la cola (8 ms por turno) en vez de aquí: `pintarVector` de una capa de
@@ -7290,6 +7385,7 @@ function ponerCapa(id, on, silencioso) {
     const otra = id === "tm-paradas" ? "paradas-autobus" : "tm-paradas";
     if (controles.get(otra)?.checked) ponerCapa(otra, false, silencioso);
   }
+  if (id === "corredores-bus") $("#filtro-corredores").hidden = !on || !c.__feats;
   if (chk.checked !== on) chk.checked = on;
   /* Teselas vectoriales del NAP: las pinta transporte-mapa.js en su propio canvas. No pasan por
      `datos[]` ni por el turno de capas de puntos, así que se delega y se vuelve. */
