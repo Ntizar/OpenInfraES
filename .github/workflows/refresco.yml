@@ -76,6 +76,12 @@ jobs:
         if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' && github.event.schedule == '13 4 5 * *'
         run: python scripts/hermes_visor.py
 
+      - name: Teselas de zoom bajo de Hermes (z6-z9, vista nacional instantánea)
+        if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' && github.event.schedule == '13 4 5 * *'
+        run: |
+          python scripts/hermes_teselas.py --hilos 6
+          python scripts/hermes_teselas.py --ids
+
       - name: Claves (.env)
         run: |
           # el .env existe siempre: los scripts que leen clave saben saltarse una linea vacia,

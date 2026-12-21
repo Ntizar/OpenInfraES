@@ -145,6 +145,17 @@
     font-family:var(--mono); font-size:10.5px; letter-spacing:.09em; color:var(--suave);
     text-transform:uppercase; }
   #estado b { color:var(--tinta); font-weight:500; }
+  #estado #s-zoom { font-size:13px; font-weight:700; }
+  /* Aviso breve cuando el visor acerca el mapa solo porque una capa se ve desde más zoom */
+  #zoom-aviso { position:absolute; z-index:1100; left:50%; top:16px; transform:translateX(-50%);
+    background:var(--tinta); color:var(--fondo); padding:7px 13px; border-radius:999px; font-size:12px;
+    opacity:0; transition:opacity .3s; pointer-events:none; max-width:min(90vw,520px); text-align:center; }
+  #zoom-aviso.on { opacity:1; }
+  /* Insignia de zoom mínimo en la lista de capas; resaltada cuando ahora mismo la capa no se ve */
+  .fila .zmin { font-size:10px; line-height:1; color:var(--tinta); border:1px solid var(--borde); border-radius:6px;
+    padding:2px 4px; margin-left:2px; white-space:nowrap; opacity:.75; }
+  .fila.fuera .zmin { background:#b45309; border-color:#b45309; color:#fff; opacity:1; }
+  .fila.fuera .txt { opacity:.6; }
   #estado .sep { width:1px; height:13px; background:var(--borde); }
   #estado .der { margin-left:auto; display:flex; gap:14px; align-items:center; }
 
@@ -1193,8 +1204,9 @@
   </div>
 </div></div>
 
+<div id="zoom-aviso" role="status" aria-live="polite"></div>
 <div id="estado">
-  <span>z <b id="s-zoom">6.6</b></span>
+  <span title="Zoom del mapa: a más zoom, más detalle. Las capas indican desde qué zoom se ven (z≥N).">zoom <b id="s-zoom">6</b></span>
   <span class="sep"></span>
   <span><b id="s-coord">—</b></span>
   <span class="sep"></span>
@@ -3833,6 +3845,7 @@ Object.entries(grupos).sort(([a],[b]) => a.localeCompare(b, "es")).forEach(([nom
     `<span class="muestra ${c.tipo === "poligono" ? "pol" : ""}" style="background:${colorSeguro(c.color, "#94a3b8")};` +
     `${c.tipo === "poligono" ? "border-color:" + colorSeguro(c.color, "#94a3b8") : ""}"></span>` +
     `<span class="txt">${esc(c.label)}</span><span class="n" id="n-${esc(c.id)}"></span>` +
+    `${(c.ocultaHasta || c.zoomMin) ? `<span class="zmin" title="Esta capa se dibuja a partir de zoom ${c.ocultaHasta || c.zoomMin}. Acércate para verla.">z≥${c.ocultaHasta || c.zoomMin}</span>` : ""}` +
     `<button class="inf" data-info="${esc(c.id)}" title="Qué es esta capa" aria-label="Qué es esta capa">i</button></label>`).join("");
   if (lista.some(c => c.id === "sismos")) {
     const perfil = document.createElement("button");
@@ -6351,8 +6364,15 @@ function consultaArcgis(c, ll, zoom) {
   for (const [k,v] of Object.entries(params)) u.searchParams.set(k,v);
   return u.href;
 }
+/* Capas de Hermes con teselas propias hasta z9 (scripts/hermes_teselas.py, recibo en
+   datos/teselas-hermes/_recibo.json). Se regenera con `python scripts/hermes_teselas.py --ids`. */
+const TESELAS_HERMES = new Set(["dana-ferrocarriles", "dana-redes", "hermes-accidentes-viarios", "hermes-actuaciones-cef-atlantico", "hermes-actuaciones-cef-mediterraneo", "hermes-aesp", "hermes-aforos", "hermes-autoridades-portuarias", "hermes-buques-escala", "hermes-canon-disponibilidad", "hermes-carga-eje", "hermes-carriles", "hermes-catalogo", "hermes-concesionada", "hermes-contenedores-teu", "hermes-coste-conservacion-sector", "hermes-coste-conservacion-tramo", "hermes-electrificado", "hermes-entorno", "hermes-ertms-nivel", "hermes-ertms-prevision-n1", "hermes-ertms-prevision-n2", "hermes-ertms-reglamento", "hermes-ertms-version", "hermes-estaciones-servicio", "hermes-gestion-directa", "hermes-imd-estacion-ligeros", "hermes-imd-estacion-pesados", "hermes-imd-estacion-total", "hermes-imd-tramo-asc", "hermes-imd-tramo-coches", "hermes-imd-tramo-desc", "hermes-imd-tramo-tipo", "hermes-imd-tramo-total", "hermes-inversion-cef", "hermes-inversion-concesion", "hermes-inversion-concesionario", "hermes-inversion-conservacion", "hermes-inversion-conservacion-ccaa", "hermes-inversion-conservacion-provincia", "hermes-longitud-basica", "hermes-longitud-especial", "hermes-mercancias-manipuladas", "hermes-obras-proyectos", "hermes-pct-pesados", "hermes-peaje-ligeros", "hermes-peaje-pesados", "hermes-pernoctaciones", "hermes-pernoctaciones-verano", "hermes-provincia", "hermes-restriccion-ancho", "hermes-restriccion-galibo", "hermes-restriccion-longitud", "hermes-restriccion-masa", "hermes-restriccion-otros", "hermes-superficies-aeroportuarias", "hermes-superficies-portuarias", "hermes-tipo-via", "hermes-velocidad-global", "hermes-velocidad-ligeros", "hermes-velocidad-mercancias-ff", "hermes-velocidad-pesados", "hermes-vts", "hermes-zona-aguas-i", "hermes-zona-aguas-ii"]);
 const TeselasArcgis = L.TileLayer.extend({
   getTileUrl(coords) {
+    // z ≤ 9: teselas pre-renderizadas en el repo (scripts/hermes_teselas.py), servidas por Pages con
+    // HTTP/2; a más zoom, `export` directo al MITMA (HTTP/1.1, 6 en vuelo, sin caché).
+    if (coords.z <= 9 && TESELAS_HERMES.has(this.options.id))
+      return "datos/teselas-hermes/" + this.options.id + "/" + coords.z + "/" + coords.x + "/" + coords.y + ".png";
     const z = this._getZoomForUrl(), t = this.getTileSize();
     const nw = this._crs.pointToLatLng(coords.scaleBy(t), z);
     const se = this._crs.pointToLatLng(coords.scaleBy(t).add(t), z);
@@ -7644,7 +7664,8 @@ function cargar(c) {
       pane.style.opacity = Number($("#op").value)/100;
     }
     const capa = c.servicioArcgis ? new TeselasArcgis(null, {
-      pane:"wmsPane", maxZoom:19, updateWhenZooming:false, servicio:c.servicioArcgis, arcgisCapa:c.arcgisCapa,
+      pane:"wmsPane", maxZoom:19, updateWhenZooming:false, servicio:c.servicioArcgis, arcgisCapa:c.arcgisCapa, id:c.id,
+      errorTileUrl:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==",
       opacity: c.opacidad != null ? c.opacidad : 1, attribution: c.atribucion || "",
       zIndex: c.zIndex != null ? c.zIndex : 350
     }) : L.tileLayer.wms(c.url, {
@@ -7725,6 +7746,15 @@ CAPAS.forEach(c => { if (c.on) ponerCapa(c.id, true); });
    El checkbox, las vistas tematicas, el enlace permanente y la API tienen que hacer LO MISMO.
    Antes cada uno tocaba `chk.checked` y `mapa` por su cuenta: las vistas apagaban la capa sin
    avisar a la leyenda, y el cuadro de Cercanias se quedaba abierto sobre una capa ya apagada. */
+/* Cartel breve (3,5 s) para explicaciones de una línea: por qué el mapa se ha movido, etc. */
+let AVISO_ZOOM_T = null;
+function avisoZoom(texto) {
+  const el = document.getElementById("zoom-aviso");
+  if (!el) return;
+  el.textContent = texto; el.classList.add("on");
+  clearTimeout(AVISO_ZOOM_T);
+  AVISO_ZOOM_T = setTimeout(() => el.classList.remove("on"), 3500);
+}
 function ponerCapa(id, on, silencioso) {
   const c = CAPAS.find(x => x.id === id);
   const chk = document.querySelector('[data-capa="' + id + '"]');
@@ -7761,7 +7791,10 @@ function ponerCapa(id, on, silencioso) {
     const fuera = fueraDeBanda(c, mapa.getZoom());
     if (fuera && !silencioso) {
       const z = fuera === "baja" ? (c.ocultaHasta || c.zoomMin || 0) : (c.zoomMax || 18);
-      if (Math.abs(z - mapa.getZoom()) > 0.01) mapa.setView(mapa.getCenter(), z);
+      if (Math.abs(z - mapa.getZoom()) > 0.01) {
+        mapa.setView(mapa.getCenter(), z);
+        avisoZoom(`«${c.label}» se ve desde zoom ${z}: te he acercado`);
+      }
     }
     if (c.colorCampo || c.colorPorEscala) { ULTIMA_CON_COLOR = id; window.__leyendaOff = false; }
   } else {
@@ -7930,7 +7963,15 @@ function aplicarBandaZoom() {
 
 /* ---------------- estado ---------------- */
 function estado() {
-  $("#s-zoom").textContent = mapa.getZoom().toFixed(2).replace(/\.00$/, "");
+  /* Zoom legible: entero salvo fracción de .5. Y cada capa con banda de zoom marca en la lista si
+     ahora mismo está fuera (insignia z≥N encendida), para que se sepa por qué no se dibuja. */
+  const zAhora = mapa.getZoom();
+  $("#s-zoom").textContent = String(Math.round(zAhora * 2) / 2);
+  for (const c of CAPAS) {
+    if (!(c.ocultaHasta || c.zoomMin)) continue;
+    const f = document.querySelector('.fila[data-fila="' + CSS.escape(c.id) + '"]');
+    if (f) f.classList.toggle("fuera", zAhora < (c.ocultaHasta || c.zoomMin));
+  }
   const activas = seleccionadas();
   pintarMesa(activas);
   $("#volver-mapa").textContent = activas.length ? "Ver mapa · " + activas.length + " activas" : "Ver mapa";

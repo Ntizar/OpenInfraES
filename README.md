@@ -1,6 +1,6 @@
 # OpenInfraES — el agrupador de datos de España para agentes
 
-**450 capas en 26 grupos temáticos** · 1.139.725 objetos · 2.287 campos distintos · 42 organismos · sin clave de API
+**450 capas en 26 grupos temáticos** · 1.139.494 objetos · 2.301 campos distintos · 42 organismos · sin clave de API
 
 El agrupador de datos de infraestructura, territorio y economía de España hecho para que **cualquier agente construya proyectos con él**: un catálogo, un servidor MCP y un visor. Cada dato llega con su fuente, su fecha y su licencia; cuando no hay dato, se dice.
 
@@ -243,12 +243,12 @@ El conjunto sin red corre en las solicitudes a `main`, antes del commit del refr
 |---|---|
 | Capas en el visor | **558** (450 indexadas y 108 WMS) |
 | Grupos temáticos | **26** |
-| Objetos | **1.139.725** |
-| Campos distintos documentados | **2.287** |
+| Objetos | **1.139.494** |
+| Campos distintos documentados | **2.301** |
 | Entradas en el catálogo | **472** |
 | Organismos citados | **42** |
 | Capas servidas por WMS (imagen) | 108 |
-| Tamaño de `datos/` | 916 MB |
+| Tamaño de `datos/` | 937 MB |
 
 El refresco horario (GitHub Actions a los :07 UTC y la VM a los :42) intenta actualizar las series de energía, tráfico, meteorología y horarios; cada fuente tiene su frecuencia y puede fallar. Que una serie se publique cada cinco minutos no significa que la copia servida tenga cinco minutos. El MCP advierte (`meta.frescura`) cuando la edad supera el TTL de la fuente.
 

@@ -1,5 +1,6 @@
 {
  "orden_prioridad": [
+  "gtfsrt",
   "calidad-aire-vivo",
   "humedales",
   "madrid-semaforos",
@@ -245,10 +246,8 @@
   "tejido-productivo",
   "vias-verdes",
   "vivienda-turistica",
-  "gtfsrt",
   "aemet-zonas",
   "carburantes",
-  "clima",
   "portus-estaciones",
   "espacios-protegidos",
   "adif-tramos",
@@ -352,6 +351,9 @@
   "sct-camaras",
   "zonas-portuarias",
   "carreteras",
+  "clima",
+  "clima-temperatura",
+  "clima-viento",
   "dana-diferencia",
   "dana-paradas-cercanias",
   "dana-servicios-sustitutivos",
@@ -437,8 +439,6 @@
   "terminales-puerto",
   "trafico-ccaa",
   "tuneles-rce",
-  "clima-temperatura",
-  "clima-viento",
   "incendios-activos",
   "estaciones-autobus",
   "paradas-autobus",
@@ -474,6 +474,7 @@
   "vivienda-protegida"
  ],
  "con_enlace_productor": [
+  "gtfsrt",
   "calidad-aire-vivo",
   "humedales",
   "madrid-semaforos",
@@ -719,11 +720,10 @@
   "tejido-productivo",
   "vias-verdes",
   "vivienda-turistica",
-  "gtfsrt",
   "aemet-zonas",
   "carburantes"
  ],
- "generado": "2026-12-21T21:21:07",
+ "generado": "2026-12-21T22:46:01",
  "esquema": 1,
  "nota": "Contrato machine-readable del catálogo. La licencia va en tres estados y se aplica en el MCP: «si» se sirve; «pendiente» se sirve con aviso; «no» (reutilización prohibida por el organismo) no se sirve: es.capa.* responde con error y es.capa.lista no la lista.",
  "total": 472,
@@ -731,7 +731,7 @@
   "licencia_si": 453,
   "licencia_pendiente": 7,
   "licencia_vetada": 12,
-  "caducados": 5,
+  "caducados": 2,
   "oficiales": 439,
   "comunitarias": 33,
   "por_jerarquia": {
@@ -740,7 +740,7 @@
    "3": 33
   },
   "descargables_ligeros": 286,
-  "kb_total": 819774.6
+  "kb_total": 819710.4
  },
  "avisos": {
   "pendiente": [
@@ -755,10 +755,7 @@
   "sin_organismo": [],
   "caducado": [
    "aemet-zonas",
-   "carburantes",
-   "clima-temperatura",
-   "clima-viento",
-   "gtfsrt"
+   "carburantes"
   ],
   "vetada": [
    "electricidad-interconexiones",
@@ -1376,10 +1373,10 @@
    "ttl_declarado": true,
    "ultima_verificacion": "2026-12-21",
    "crs": "EPSG:4326",
-   "features": 530,
-   "bytes": 168985,
-   "kb": 165.0,
-   "fecha_dato": "2026-12-21T19:00:00",
+   "features": 532,
+   "bytes": 169612,
+   "kb": 165.6,
+   "fecha_dato": "2026-12-21T21:00:00",
    "fecha_descarga": "2026-12-21",
    "edad_dias": 0,
    "caducado": false
@@ -2339,9 +2336,9 @@
    "features": 52,
    "bytes": null,
    "kb": null,
-   "fecha_dato": "2026-12-21T21:00",
-   "fecha_descarga": "2026-12-21T20:13:12Z",
-   "edad_dias": 0,
+   "fecha_dato": "2026-12-21T23:00",
+   "fecha_descarga": "2026-12-21T22:13:11Z",
+   "edad_dias": -1,
    "caducado": false
   },
   "clima-provincias": {
@@ -2369,7 +2366,7 @@
    "ultima_verificacion": "2026-12-21",
    "crs": "EPSG:4326",
    "features": 52,
-   "bytes": 48848,
+   "bytes": 48878,
    "kb": 47.7,
    "fecha_dato": "2026-12-16T13:30",
    "fecha_descarga": null,
@@ -2401,12 +2398,12 @@
    "ultima_verificacion": "2026-12-21",
    "crs": "EPSG:4326",
    "features": 52,
-   "bytes": 48848,
+   "bytes": 48878,
    "kb": 47.7,
-   "fecha_dato": "2026-12-21T21:00",
-   "fecha_descarga": "2026-12-21T20:13:12Z",
-   "edad_dias": 0,
-   "caducado": true
+   "fecha_dato": "2026-12-21T23:00",
+   "fecha_descarga": "2026-12-21T22:13:11Z",
+   "edad_dias": -1,
+   "caducado": false
   },
   "clima-viento": {
    "id": "clima-viento",
@@ -2433,12 +2430,12 @@
    "ultima_verificacion": "2026-12-21",
    "crs": "EPSG:4326",
    "features": 52,
-   "bytes": 54488,
+   "bytes": 54460,
    "kb": 53.2,
-   "fecha_dato": "2026-12-21T21:00",
-   "fecha_descarga": "2026-12-21T20:13:12Z",
-   "edad_dias": 0,
-   "caducado": true
+   "fecha_dato": "2026-12-21T23:00",
+   "fecha_descarga": "2026-12-21T22:13:11Z",
+   "edad_dias": -1,
+   "caducado": false
   },
   "cofradias-pescadores-canarias": {
    "id": "cofradias-pescadores-canarias",
@@ -3653,7 +3650,7 @@
    "kb": 247.5,
    "fecha_dato": "2026-11-25T21:52:28Z",
    "fecha_descarga": "2026-11-25T21:52:28Z",
-   "edad_dias": 25,
+   "edad_dias": 26,
    "caducado": false
   },
   "faros": {
@@ -4384,13 +4381,13 @@
    "ttl_declarado": true,
    "ultima_verificacion": "2026-12-21",
    "crs": "EPSG:4326",
-   "features": 412,
-   "bytes": 117698,
-   "kb": 114.9,
-   "fecha_dato": "2026-12-21T20:13:03",
-   "fecha_descarga": "2026-12-21T20:13:11",
+   "features": 179,
+   "bytes": 51181,
+   "kb": 50.0,
+   "fecha_dato": "2026-12-21T22:13:01",
+   "fecha_descarga": "2026-12-21T22:13:11",
    "edad_dias": 0,
-   "caducado": true
+   "caducado": false
   },
   "guardia-civil-dependencias": {
    "id": "guardia-civil-dependencias",
@@ -6627,7 +6624,7 @@
    "features": 12,
    "bytes": 3425,
    "kb": 3.3,
-   "fecha_dato": "2026-12-21T20:13:10Z",
+   "fecha_dato": "2026-12-21T22:13:09Z",
    "fecha_descarga": "2026-12-21",
    "edad_dias": 0,
    "caducado": false
@@ -14337,9 +14334,9 @@
    "ultima_verificacion": "2026-12-21",
    "crs": "EPSG:4326",
    "features": 241,
-   "bytes": 163874,
-   "kb": 160.0,
-   "fecha_dato": "2026-12-21T20:14:49Z",
+   "bytes": 163978,
+   "kb": 160.1,
+   "fecha_dato": "2026-12-21T22:14:50Z",
    "fecha_descarga": "2026-12-21",
    "edad_dias": 0,
    "caducado": false
