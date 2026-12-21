@@ -278,7 +278,7 @@ CATEGORIAS = (
      r"c[aó]mo va espa|ayuda|qu[eé] puedes|qu[eé] se puede|preguntar|wms|cobertura|estudio|"
      r"cruzar|solapa|puedo responder)\b",
      ("es.fuentes.buscar", "es.datos.catalogo", "es.datos.salud", "es.datos.fuente", "es.capa.lista",
-      "es.ayuda.preguntas", "es.puedo_responder", "es.espana.catalogo",
+      "es.ayuda.preguntas", "es.puedo_responder", "es.espana.catalogo", "es.agente.guia",
       "es.estudio.cobertura")),
     ("punto",
      r"(punto|ubicaci[oó]n|emplazamiento|alrededor|entorno|dossier|pol[ií]gono|parcela|finca|"
