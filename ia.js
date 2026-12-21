@@ -133,9 +133,27 @@
   #ia-pie button:hover{border-color:#f59e0b;color:#f59e0b}
   #ia-pie button.on{background:#f59e0b;color:#0b1020}
   #ia-pie button.espera{opacity:.5;cursor:progress}
+  /* Móvil: hoja inferior de verdad. Antes era una tarjeta de ~200 px con letra de 12,5 px, un ✕ de
+     22 px y botones de 38; y el botón flotante quedaba debajo de la caja. Ahora ocupa el ancho, se
+     estira con la conversación, cede espacio al teclado (dvh) y esconde la barra del visor. */
   @media(max-width:720px){
-    #ia-caja{right:8px;left:8px;width:auto;bottom:150px;max-height:62vh}
-    #ia-btn{right:12px;bottom:150px;width:48px;height:48px}
+    #ia-q{font-size:16px !important}
+    #ia-btn{right:14px;bottom:calc(90px + env(safe-area-inset-bottom,0px));width:52px;height:52px}
+    body.ia-abierto #ia-btn{display:none!important}
+    body.ia-abierto #movil-nav{display:none!important}
+    #ia-caja{right:0;left:0;bottom:0;width:auto;min-height:46vh;max-height:calc(100dvh - 52px);
+      border-radius:16px 16px 0 0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom,0px)}
+    #ia-cab{min-height:52px;padding:6px 4px 6px 14px;font-size:13.5px}
+    #ia-x{width:40px;height:40px;font-size:17px;display:inline-flex;align-items:center;justify-content:center}
+    #ia-log{padding:12px 12px 14px;gap:9px}
+    #ia-log .m{max-width:92%;font-size:14px;line-height:1.5;padding:9px 12px}
+    #ia-log .av{font-size:12px}
+    #ia-log table{display:block;max-width:100%;overflow-x:auto}
+    #ia-log .ia-op{min-height:42px;font-size:13px}
+    #ia-log .ia-enlaces a{padding:7px 10px;font-size:12.5px}
+    #ia-pie{padding:10px 10px 12px;gap:8px}
+    #ia-q{min-height:46px;padding:11px 13px}
+    #ia-pie button{width:46px;height:46px;border-radius:12px}
   }`;
 
   const $ = (s) => document.querySelector(s);
@@ -225,6 +243,8 @@
     abierto = encender === undefined ? !abierto : !!encender;
     $("#ia-caja").classList.toggle("on", abierto);
     $("#ia-btn").classList.toggle("on", abierto);
+  // En móvil la caja es una hoja a pantalla completa: el visor esconde su barra inferior (CSS en móvil).
+  document.body.classList.toggle("ia-abierto", abierto);
     if (abierto) setTimeout(() => $("#ia-q").focus(), 80);
   }
 
