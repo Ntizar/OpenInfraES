@@ -1,0 +1,54 @@
+name: Publicar espejo de datos en R2
+
+on:
+  workflow_dispatch:
+    inputs:
+      publicar:
+        description: 'Publicar y activar latest tras verificar R2 y CDN (false = preparar sin red)'
+        type: boolean
+        default: false
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publicacion-r2
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Contratos del publicador
+        run: python -m unittest discover -s scripts -p 'test_publicar_r2.py' -v
+      - name: Validar datos antes de preparar o publicar
+        run: python scripts/validar.py
+      - name: Preparar manifiesto reproducible
+        run: python scripts/publicar_r2.py preparar --salida "$RUNNER_TEMP/r2-manifest.json"
+      - name: Instalar cliente S3
+        if: inputs.publicar
+        run: python -m pip install 'boto3>=1.36,<2'
+      - name: Subir, releer, comprobar dominio público y activar
+        if: inputs.publicar
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_PUBLIC_URL: ${{ vars.R2_PUBLIC_URL }}
+        run: |
+          test "$GITHUB_REF" = refs/heads/main || { echo 'Solo main puede publicar'; exit 1; }
+          python scripts/publicar_r2.py publicar --salida "$RUNNER_TEMP/r2-manifest.json"
+      - name: Conservar manifiesto del run
+        uses: actions/upload-artifact@v4
+        with:
+          name: manifiesto-r2-${{ github.sha }}
+          path: ${{ runner.temp }}/r2-manifest.json
+          retention-days: 14
+          if-no-files-found: error
