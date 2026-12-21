@@ -285,6 +285,7 @@ Hecho con ❤️ por David Antizar · datos © los organismos citados y los cola
 - **[Índice de datos](docs/INDICE-DATOS.md)** — capa por capa, con fuente, licencia, fecha y URL.
 - **[Cómo incorporar un dato](docs/INCORPORAR-DATOS.md)** — para personas y para agentes.
 - **[Licencias](docs/LICENCIAS.md)** — qué se puede reutilizar, qué se sirve con aviso y qué está vetado.
+- **[Plano de datos en R2 + CDN](docs/DATOS-R2-CDN.md)** — por qué el dato no debe viajar en la imagen y cómo migrarlo.
 - **[Atlas de Madrid](docs/ATLAS-MADRID.md)** · **[Fuentes](docs/FUENTES.md)** · **[MCP federado](docs/MCP-FEDERADO.md)** · **[Estudios de cobertura](docs/ESTUDIOS-MCP.md)** · **[Viajes](docs/viaje-barato.md)** · **[¿Cómo va España?](docs/COMO-VA-ESPANA.md)**
 
 </details>
