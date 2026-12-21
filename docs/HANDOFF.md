@@ -88,3 +88,22 @@ Actualización PR #28 sobre 71ae73d. Sismos abre un diálogo desde acciones o Ri
 Leaflet. Indicadores pasa a Capas → Territorio. Chromium local con Leaflet 1.9.4, sin teselas
 externas, a 320, 390, 760 apaisado y 1366 px. Probados Madrid, Cantabria, filtro vacío,
 alta y retirada de Población 2025, apertura y cierre de Sismos. Pendiente Safari físico y CI.
+
+### Cartografía y fuentes · base f918954
+En Fuentes se consulta indice/portales.json. Inventario de Listado Portales Open Data,
+Ineco, Innovación 2027, páginas 5–33 según orden físico. 114 URL directas, con IDEAdif y
+Network Rail completadas desde sus webs oficiales, y 15 búsquedas locales. El estado compara
+host exacto sin www con datos/fuentes.json, después con indice/fuentes.json y datos/catalogo.json.
+Es una foto fija, sin comprobación general de disponibilidad, licencia o API de terceros.
+Priorizar IDEAdif, TENtec, Copernicus Land, EMODnet, OTLE y los portales autonómicos.
+
+cartografia.js adapta 8 capas provinciales a datos/gis-provincia.geojson y clasifica 4 del IGME.
+Los intervalos de color son decisiones de visualización. Para MIVAU se usan series comparables
+con fecha explícita. Regenerar con python scripts/series_provinciales.py, revisando antes las
+fechas de corte y etiquetas. Los agregados de Ceuta y Melilla no se reparten. Los cuatro totales
+de CCAA uniprovinciales sin código provincial en VDP006 se asignan por nombre y equivalencia.
+No utilizar los antiguos puntos de vivienda para comparar importes (error de decimales).
+Pendiente reconciliar GeoJSON originales, fichas externas, API y MCP con estos cortes y verificar
+unidades CNMC. En telecom solo se representa existencia de registro, no cobertura.
+Probado node scripts/test_cartografia.cjs y Chromium local con las doce capas y leyendas,
+sin teselas externas. Las pruebas del PR y publicación siguen a cargo del flujo del repositorio.

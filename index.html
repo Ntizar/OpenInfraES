@@ -971,6 +971,12 @@
  #hud.opciones #acciones{flex:1 1 auto;grid-template-columns:repeat(4,minmax(0,1fr))}
  #hud:not(.opciones,.lugares){height:96dvh}
 }
+#portales{padding:12px 0;color:var(--suave);font:14px system-ui}
+#portales summary{color:var(--cian);cursor:pointer;padding:9px 0}
+#portales :is(input,select){max-width:100%;margin-bottom:8px;min-height:44px;background:var(--panel-solido);color:var(--tinta);font:16px system-ui;border:1px solid var(--borde);border-radius:6px;padding:6px}
+#portales ul{padding:0;max-height:38dvh;overflow:auto;list-style:none}
+#portales li{padding:8px 0;border-top:1px solid var(--borde);overflow-wrap:anywhere}
+#portales a{display:block;color:var(--cian);padding:4px 0}
 </style></head>
 <body>
 <div id="mapa"></div>
@@ -1067,6 +1073,13 @@
 <div id="velo"><div id="fuentes">
   <button class="cerrar" id="cerrar-fuentes">×</button>
   <h2>De dónde sale cada dato</h2>
+  <details id="portales">
+    <summary>Explorar portales de datos abiertos</summary>
+    <p>Directorio de Ineco, Innovación 2027. La coincidencia de dominio no garantiza una integración ni una licencia de uso.</p>
+    <input type="search" aria-label="Buscar portales" placeholder="Organismo, tema o territorio…">
+    <select aria-label="Estado del portal"><option value="">Todos los estados</option><option>Por evaluar</option><option>Dominio en fuentes</option><option>Dominio en índice</option><option>Búsqueda municipal</option></select>
+    <div role="status"></div><ul></ul>
+  </details>
   <div class="nota" id="fuentes-nota">Cargando…</div>
   <table><thead><tr><th>Capa</th><th>Fuente</th><th>Origen del dato</th><th>Actualizado</th><th>Licencia</th><th class="c">Registros</th></tr></thead>
   <tbody id="fuentes-tabla"></tbody></table>
@@ -1158,6 +1171,7 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="cartografia.js?v=1"></script>
 <script src="seguridad.js?v=2026-11-29a"></script>
 <script src="territorio/espana.js?v=unico1"></script>
 <script src="territorio/municipios.js?v=unico1"></script>
@@ -3372,6 +3386,7 @@ const CAPAS = [
    y el presupuesto de memoria da para todo lo que se ve.
    Se puede fijar a mano con `zoomMax:` en la capa cuando la regla de seis no valga. */
 for (const c of CAPAS) {
+  cartografia.preparar(c);
   const entra = c.ocultaHasta || c.zoomMin || 5;
   if (c.tipo === "wms" && c.id.startsWith("inundacion-")) c.zoomMax = 19;
   if (!c.zoomMax) c.zoomMax = Math.min(18, entra + 6);
@@ -6472,7 +6487,7 @@ function objetoVector(c, grande, destino) {
             const trazoPropio = esPoli && c.borde === "propio";
             const trazo = (esPoli && !trazoPropio) ? "rgba(4,7,12,.92)" : col;
             return { color: trazo,
-                     weight: esPoli ? Math.max(1.2, pesoBase) : peso,
+                     weight: cartografia.geologia[c.id] ? .45 : esPoli ? Math.max(1.2, pesoBase) : peso,
                      opacity: trazoPropio ? .9 : (c.opacidad || .8),
                      fillColor: col, fillOpacity: esPoli ? (c.opacidad || .3) : .12 };
           },
@@ -7096,13 +7111,16 @@ function cargar(c) {
   if (rot) rot.innerHTML = '<i class="spin"></i>';
   // Se pide TEXTO y se parsea aquí: así se cobra el peso real (lo que ocupa el JSON) y no la
   // estimación de `fuentes.json`, que en polígonos se queda corta.
-  conTurno(() => c.proyectar ? leerPoligonosAtlas(c) :
+  conTurno(() => cartografia.provincias[c.id] ? cartografia.leer(c,VER_DATOS) : c.proyectar ? leerPoligonosAtlas(c) :
     fetch(c.fichero + (c.fichero.includes("?") ? "&" : "?") + "v=" + VER_DATOS)
       .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }))
     .then(texto => {
       const gj = c.proyectar ? {features:texto.features.map(c.proyectar)} : JSON.parse(texto);
       sumarReal(c, c.proyectar ? JSON.stringify(gj).length : texto.length);
       const feats = c.filtro ? gj.features.filter(c.filtro) : gj.features;
+      if (c.colorCampo === "clase_mapa") {
+        for (const f of feats) f.properties.clase_mapa=cartografia.clasificar(c,f.properties);
+      }
       conteo[c.id] = feats.length;
       const el = document.getElementById("n-" + c.id);
       if (el) el.textContent = nf(feats.length);
@@ -7543,6 +7561,32 @@ window.CATALOGO = null;
 metadatos("catalogo")
   .then(d => { window.CATALOGO = d; indexarCapas(); aplicaAmbito(); }).catch(() => {});
 
+const directorio=$("#portales");
+directorio.ontoggle=async()=>{
+  if (!directorio.open || directorio.dataset.cargado) return;
+  const estado=directorio.querySelector("select"), q=directorio.querySelector("input");
+  const lista=directorio.querySelector("ul"), info=directorio.querySelector("div");
+  info.textContent="Cargando portales…";
+  try{
+    const r=await fetch("indice/portales.json");
+    if(!r.ok)throw Error(r.status);
+    const portales=await r.json();
+    const filtrar=()=>{
+      lista.replaceChildren();
+      for(const p of portales){
+        if(estado.value && p.estado!==estado.value)continue;
+        if(!sinTildes([p.nombre,p.tema,p.url].join(" ")).includes(sinTildes(q.value.trim())))continue;
+        const li=document.createElement("li"),a=document.createElement("a");
+        a.href=urlSegura(p.url);a.target="_blank";a.rel="noopener noreferrer";
+        a.textContent=p.nombre+" · "+new URL(p.url).hostname;
+        li.append(a,p.tema+" · "+p.estado+" · pág. "+p.paginas.join(", "));
+        lista.append(li);
+      }
+      info.textContent=lista.children.length+" de "+portales.length+" referencias";
+    };
+    q.oninput=estado.onchange=filtrar;filtrar();directorio.dataset.cargado="1";
+  }catch{info.textContent="No se pudo cargar el directorio. Cierra y vuelve a abrir para reintentar."}
+};
 function pintarFuentes() {
   const tabla = $("#fuentes-tabla");
   if (!FUENTES) { $("#fuentes-nota").textContent = "No se pudo cargar datos/fuentes.json."; return; }
