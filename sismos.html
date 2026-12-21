@@ -4,6 +4,18 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#09131e;color:#eef6fa;font:14px system-ui;--line:#263948;--muted:#a3b8c9}main,header{max-width:1450px;margin:auto;padding:0 4%}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{height:60px;border-bottom:1px solid var(--line)}b{font-size:19px;letter-spacing:-.7px}em,a{font-style:normal;color:#61dfcd;text-decoration:none}h1{font-size:clamp(25px,3vw,39px);letter-spacing:-1.3px;margin:0}p,small,footer{color:var(--muted);margin:5px 0;font-size:13px}.intro{margin:20px 0 15px}button,select{background:#122333;color:inherit;border:1px solid #354959;border-radius:7px;padding:8px 12px;font:inherit;cursor:pointer}button:hover,button[aria-pressed=true]{color:#70edda;border-color:#51cabb;background:#123536}section{border:1px solid var(--line);border-radius:14px;background:#0e1c29;overflow:hidden}.scene{position:relative;background:radial-gradient(ellipse at 48% 47%,#193345,#0a1723 73%)}canvas{display:block;width:100%;height:clamp(390px,49vh,610px);touch-action:none;cursor:grab}.hud{position:absolute;top:17px;left:20px;pointer-events:none}.hud strong{font-size:32px;display:block}.hud span{color:#98b3c6;font-size:12px}.bar{padding:10px 16px;border-top:1px solid var(--line)}nav{gap:5px;justify-content:flex-start}.chart{margin:14px 0;padding:16px 20px}h2{font-size:17px;margin:0}.grid{display:grid;grid-template-columns:104px repeat(29,minmax(0,1fr)) 44px;gap:3px;align-items:center;margin-top:12px;font-size:12px;font-variant-numeric:tabular-nums}.grid button{min-width:0;padding:0;border:0;background:none;text-align:left;font-size:12px;height:20px}.grid .cell{border-radius:3px;text-align:center;color:#fff}.cell:hover,.cell.sel{outline:1px solid white}.sum{text-align:right;font-weight:700}.grid small{font-size:10px;white-space:nowrap}footer{margin-bottom:20px}#detail{color:#b6ccdc}input{accent-color:#58dacc;max-width:110px}
 @media(max-width:700px){header{height:48px}main{padding:0 10px}.grid{grid-template-columns:75px repeat(29,minmax(0,1fr)) 25px;gap:1px}.grid button,.grid small{font-size:10px}.cell{font-size:0!important}.chart{padding:12px 8px}button,select{font-size:12px;padding:7px}.hud{left:10px;top:8px}.hud strong{font-size:22px}canvas{height:345px}.bar{padding:9px}.intro{margin:12px 0}.grid small{font-size:9px}.grid small:nth-child(30){transform:translateX(-22px)}}
+header[hidden]{display:none}
+@media(max-width:700px){
+ nav{max-width:100%}button,select{min-height:44px;max-width:100%}
+ .intro nav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%}
+ .intro select{width:100%;font-size:14px}
+ .grid{overflow-x:auto;grid-template-columns:82px repeat(29,34px) 42px;gap:3px;scroll-padding-left:84px}
+ .grid button{font-size:12px!important;min-height:36px}
+ .grid button:not(.cell),.grid small:first-child{position:sticky;left:0;background:#0e1c29;z-index:1}
+ .grid small:nth-child(30){transform:none}
+ .grid .sum{position:sticky;right:0;background:#0e1c29}
+ .chart p:after{content:" Desliza la tabla para ver más días."}
+}
 </style>
 <header><b>OpenInfra<em>ES</em></b><a href="index.html#c=sismos">← Volver al visor</a></header>
 <main>
@@ -21,6 +33,7 @@
 <footer id="note"></footer><footer><a href="https://www.seismicportal.eu/">EMSC-CSEM ↗</a> · Horas UTC · Límites provinciales de OpenInfraES · Plano de referencia a 0 km. El perfil proyecta toda la zona de oeste a este. Los recuentos dependen de la cobertura del catálogo y no indican peligrosidad.</footer>
 </main>
 <script type="module">
+if(window.self!==window.top)document.querySelector('header').hidden=true
 const $=id=>document.getElementById(id), canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d')
 const colors=['#ffe177','#ff985e','#ff607e','#c498ff','#699fff','#63e3e1']
 const edges=[0,10,30,70,150,300,Infinity]

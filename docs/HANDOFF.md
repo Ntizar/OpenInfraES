@@ -83,3 +83,8 @@ Publicar ese archivo junto al semanal en cada ejecución de scripts/sismos.py. N
 paquete horario de canal_datos. El visor combina ambos y prioriza el semanal.
 Sin garantía de exhaustividad. No interpolar lagunas. Perfil proyectado O–E sin relieve.
 Chromium 1440 y 390, 264 en zona inicial, 51 Canarias. Pendiente CI completa y comprobar producción.
+
+Actualización PR #28 sobre 71ae73d. Sismos abre un diálogo desde acciones o Riesgo y conserva
+Leaflet. Indicadores pasa a Capas → Territorio. Chromium local con Leaflet 1.9.4, sin teselas
+externas, a 320, 390, 760 apaisado y 1366 px. Probados Madrid, Cantabria, filtro vacío,
+alta y retirada de Población 2025, apertura y cierre de Sismos. Pendiente Safari físico y CI.
