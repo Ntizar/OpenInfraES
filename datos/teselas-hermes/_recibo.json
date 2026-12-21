@@ -1,0 +1,471 @@
+{
+ "hermes-titularidad": {
+  "teselas": 0,
+  "mb_nuevas": 0.0,
+  "mb_total": 0.6,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-tubos-tuneles": {
+  "teselas": 0,
+  "mb_nuevas": 0.0,
+  "mb_total": 0.0,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-concesionada": {
+  "teselas": 69,
+  "mb_nuevas": 0.1,
+  "mb_total": 0.1,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-gestion-directa": {
+  "teselas": 9,
+  "mb_nuevas": 0.0,
+  "mb_total": 0.0,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-catalogo": {
+  "teselas": 165,
+  "mb_nuevas": 0.6,
+  "mb_total": 0.6,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-tipo-via": {
+  "teselas": 165,
+  "mb_nuevas": 0.8,
+  "mb_total": 0.8,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-carriles": {
+  "teselas": 9,
+  "mb_nuevas": 0.0,
+  "mb_total": 0.0,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-provincia": {
+  "teselas": 165,
+  "mb_nuevas": 0.6,
+  "mb_total": 0.6,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-entorno": {
+  "teselas": 165,
+  "mb_nuevas": 0.7,
+  "mb_total": 0.7,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-aforos": {
+  "teselas": 9,
+  "mb_nuevas": 0.0,
+  "mb_total": 0.0,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-imd-estacion-total": {
+  "teselas": 9,
+  "mb_nuevas": 0.0,
+  "mb_total": 0.0,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-imd-estacion-ligeros": {
+  "teselas": 9,
+  "mb_nuevas": 0.0,
+  "mb_total": 0.0,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-imd-estacion-pesados": {
+  "teselas": 9,
+  "mb_nuevas": 0.0,
+  "mb_total": 0.0,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-imd-tramo-total": {
+  "teselas": 165,
+  "mb_nuevas": 0.8,
+  "mb_total": 0.8,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-imd-tramo-asc": {
+  "teselas": 165,
+  "mb_nuevas": 0.7,
+  "mb_total": 0.7,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-imd-tramo-desc": {
+  "teselas": 165,
+  "mb_nuevas": 0.7,
+  "mb_total": 0.7,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-imd-tramo-tipo": {
+  "teselas": 165,
+  "mb_nuevas": 0.9,
+  "mb_total": 0.9,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-imd-tramo-coches": {
+  "teselas": 165,
+  "mb_nuevas": 0.7,
+  "mb_total": 0.7,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-pct-pesados": {
+  "teselas": 165,
+  "mb_nuevas": 0.8,
+  "mb_total": 0.8,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-velocidad-global": {
+  "teselas": 9,
+  "mb_nuevas": 0.0,
+  "mb_total": 0.0,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-velocidad-ligeros": {
+  "teselas": 9,
+  "mb_nuevas": 0.0,
+  "mb_total": 0.0,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-velocidad-pesados": {
+  "teselas": 9,
+  "mb_nuevas": 0.0,
+  "mb_total": 0.0,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-estaciones-servicio": {
+  "teselas": 9,
+  "mb_nuevas": 0.0,
+  "mb_total": 0.0,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-aesp": {
+  "teselas": 9,
+  "mb_nuevas": 0.0,
+  "mb_total": 0.0,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-peaje-ligeros": {
+  "teselas": 9,
+  "mb_nuevas": 0.0,
+  "mb_total": 0.0,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-peaje-pesados": {
+  "teselas": 9,
+  "mb_nuevas": 0.0,
+  "mb_total": 0.0,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-canon-disponibilidad": {
+  "teselas": 9,
+  "mb_nuevas": 0.0,
+  "mb_total": 0.0,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-restriccion-galibo": {
+  "teselas": 9,
+  "mb_nuevas": 0.0,
+  "mb_total": 0.0,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-restriccion-ancho": {
+  "teselas": 9,
+  "mb_nuevas": 0.0,
+  "mb_total": 0.0,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-restriccion-masa": {
+  "teselas": 9,
+  "mb_nuevas": 0.0,
+  "mb_total": 0.0,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-restriccion-longitud": {
+  "teselas": 9,
+  "mb_nuevas": 0.0,
+  "mb_total": 0.0,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-restriccion-otros": {
+  "teselas": 9,
+  "mb_nuevas": 0.0,
+  "mb_total": 0.0,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-accidentes-viarios": {
+  "teselas": 165,
+  "mb_nuevas": 0.8,
+  "mb_total": 0.8,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-inversion-cef": {
+  "teselas": 9,
+  "mb_nuevas": 0.0,
+  "mb_total": 0.0,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-inversion-conservacion": {
+  "teselas": 9,
+  "mb_nuevas": 0.0,
+  "mb_total": 0.0,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-inversion-conservacion-ccaa": {
+  "teselas": 9,
+  "mb_nuevas": 0.0,
+  "mb_total": 0.0,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-inversion-conservacion-provincia": {
+  "teselas": 9,
+  "mb_nuevas": 0.0,
+  "mb_total": 0.0,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-coste-conservacion-tramo": {
+  "teselas": 9,
+  "mb_nuevas": 0.0,
+  "mb_total": 0.0,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-coste-conservacion-sector": {
+  "teselas": 9,
+  "mb_nuevas": 0.0,
+  "mb_total": 0.0,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-inversion-concesionario": {
+  "teselas": 33,
+  "mb_nuevas": 0.1,
+  "mb_total": 0.1,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-inversion-concesion": {
+  "teselas": 9,
+  "mb_nuevas": 0.0,
+  "mb_total": 0.0,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-actuaciones-cef-atlantico": {
+  "teselas": 9,
+  "mb_nuevas": 0.0,
+  "mb_total": 0.0,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-actuaciones-cef-mediterraneo": {
+  "teselas": 9,
+  "mb_nuevas": 0.0,
+  "mb_total": 0.0,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-obras-proyectos": {
+  "teselas": 165,
+  "mb_nuevas": 0.7,
+  "mb_total": 0.7,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-superficies-aeroportuarias": {
+  "teselas": 9,
+  "mb_nuevas": 0.0,
+  "mb_total": 0.0,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-autoridades-portuarias": {
+  "teselas": 9,
+  "mb_nuevas": 0.0,
+  "mb_total": 0.0,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-superficies-portuarias": {
+  "teselas": 9,
+  "mb_nuevas": 0.0,
+  "mb_total": 0.0,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-zona-aguas-i": {
+  "teselas": 9,
+  "mb_nuevas": 0.0,
+  "mb_total": 0.0,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-zona-aguas-ii": {
+  "teselas": 9,
+  "mb_nuevas": 0.0,
+  "mb_total": 0.0,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-vts": {
+  "teselas": 21,
+  "mb_nuevas": 0.0,
+  "mb_total": 0.0,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-mercancias-manipuladas": {
+  "teselas": 9,
+  "mb_nuevas": 0.0,
+  "mb_total": 0.0,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-contenedores-teu": {
+  "teselas": 9,
+  "mb_nuevas": 0.0,
+  "mb_total": 0.0,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-buques-escala": {
+  "teselas": 9,
+  "mb_nuevas": 0.0,
+  "mb_total": 0.0,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-ertms-version": {
+  "teselas": 9,
+  "mb_nuevas": 0.0,
+  "mb_total": 0.0,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-ertms-nivel": {
+  "teselas": 57,
+  "mb_nuevas": 0.1,
+  "mb_total": 0.1,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-electrificado": {
+  "teselas": 153,
+  "mb_nuevas": 0.4,
+  "mb_total": 0.4,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-carga-eje": {
+  "teselas": 153,
+  "mb_nuevas": 0.4,
+  "mb_total": 0.4,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-velocidad-mercancias-ff": {
+  "teselas": 145,
+  "mb_nuevas": 0.4,
+  "mb_total": 0.4,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-longitud-basica": {
+  "teselas": 153,
+  "mb_nuevas": 0.5,
+  "mb_total": 0.5,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-longitud-especial": {
+  "teselas": 153,
+  "mb_nuevas": 0.5,
+  "mb_total": 0.5,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-ertms-reglamento": {
+  "teselas": 57,
+  "mb_nuevas": 0.1,
+  "mb_total": 0.1,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-ertms-prevision-n2": {
+  "teselas": 65,
+  "mb_nuevas": 0.1,
+  "mb_total": 0.1,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-ertms-prevision-n1": {
+  "teselas": 117,
+  "mb_nuevas": 0.2,
+  "mb_total": 0.2,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "dana-ferrocarriles": {
+  "teselas": 157,
+  "mb_nuevas": 0.5,
+  "mb_total": 0.5,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "dana-redes": {
+  "teselas": 9,
+  "mb_nuevas": 0.0,
+  "mb_total": 0.0,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-pernoctaciones": {
+  "teselas": 173,
+  "mb_nuevas": 2.5,
+  "mb_total": 2.5,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ },
+ "hermes-pernoctaciones-verano": {
+  "teselas": 185,
+  "mb_nuevas": 6.4,
+  "mb_total": 6.4,
+  "zmax": 9,
+  "fecha": "2026-12-21"
+ }
+}
