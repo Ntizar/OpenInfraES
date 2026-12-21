@@ -92,6 +92,8 @@ def _parsea_visor() -> dict[str, dict]:
             "titulo": _campo(b, "popupTitulo"),
             "color_campo": _campo(b, "colorCampo"),
             "zoom_min": _campo(b, "zoomMin"),
+            "url": _campo(b, "url"),
+            "wmsCapa": _campo(b, "wmsCapa"),
             "on": _campo(b, "on") == "true",
         }
     return out
@@ -134,7 +136,7 @@ def construir() -> dict:
     capas = []
     for cid, v in visor.items():
         if v.get("tipo") == "wms":
-            continue          # imagen servida por otro: no tiene campos ni responde a consultas
+            continue          # se añade abajo con su ficha; no tiene campos ni responde a consultas
         tec = v.get("tecnologia") if v.get("fichero") == "datos/plantas.geojson" else None
         base = cat.get("plantas" if tec else cid) or {}
         campos = _campos(v.get("fichero"))
@@ -163,6 +165,25 @@ def construir() -> dict:
             "kb": base.get("kb"),
             "caducado": base.get("caducado"),
             "en_catalogo": bool(base),
+        })
+
+    # Las WMS también son capas del catálogo y deben encontrarse por tema y lenguaje de usuario.
+    # No tienen fichero vectorial ni campos, pero su ficha permite descubrirlas y enlazar la WMS.
+    for cid, v in visor.items():
+        if v.get("tipo") != "wms":
+            continue
+        base = cat.get(cid) or {}
+        capas.append({
+            "id": cid, "etiqueta": v.get("etiqueta") or base.get("titulo") or cid,
+            "grupo": v.get("grupo") or "otros", "subgrupo": v.get("subgrupo"),
+            "busqueda": v.get("busqueda"), "tipo": "wms", "color": v.get("color"),
+            "fichero": None, "url_wms": v.get("url"), "wms_capa": v.get("wmsCapa"),
+            "campos": [], "clave_territorial": None, "verbos": [],
+            "organismo": base.get("organismo"), "oficial": base.get("oficial"),
+            "jerarquia": base.get("jerarquia"),
+            "licencia": (base.get("licencia") or {}).get("estado"),
+            "features": None, "kb": base.get("kb"), "caducado": base.get("caducado"),
+            "en_catalogo": bool(base), "es_wms": True,
         })
 
     grupos = {}

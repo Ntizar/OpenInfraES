@@ -1845,8 +1845,16 @@ def _capas_visor() -> list[dict]:
             c["igual"] = {mf.group(1): mf.group(3) if mf.group(3) is not None else json.loads(mf.group(2))}
         fichero = c.get("fichero") or ""
         if c.get("tipo") == "wms":
-            # Capa de imagen: se pinta en el visor, pero no hay objetos que consultar. Si entra
-            # aquí, el agente ofrecería «cuenta los objetos de la zona inundable» y mentiría.
+            # Imagen servida por otro: se inventaría sin ofrecer recuentos ni consultas vectoriales.
+            murl = re.search(r'url:\s*"([^"]+)"', trozo[:1200])
+            mwms = re.search(r'wmsCapa:\s*"([^"]+)"', trozo[:1200])
+            c["url_wms"] = murl.group(1) if murl else None
+            c["wms_capa"] = mwms.group(1) if mwms else None
+            c["es_wms"] = True
+            c["rel"] = None
+            c["objetos"] = None
+            c["licencia"] = None
+            capas.append(c)
             continue
         c["rel"] = fichero[len("datos/"):] if fichero.startswith("datos/") else None
         base = "plantas" if fichero == "datos/plantas.geojson" and "technology_normalized" in c.get("igual", {}) else cid
