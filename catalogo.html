@@ -72,7 +72,22 @@
   .acciones a:hover { border-color:var(--cian); background:rgba(34,211,238,.08); }
   .vacio { color:var(--tenue); padding:30px 0; text-align:center; }
   footer { max-width:1180px; margin:0 auto; padding:0 18px 40px; color:var(--tenue); font-size:12px; }
-  @media (max-width:620px) { .num { margin-left:0; } h1 { font-size:16px; } }
+  @media (max-width:620px) {
+    .num { margin-left:0; } h1 { font-size:16px; }
+    /* Móvil: la tabla de campos (Campo · Qué es · Tipo · Ejemplo) medía hasta 527 px en una caja de
+       352 y details.capa la recortaba sin remedio. Ahora la tabla se desliza ella sola. Los enlaces
+       de acción y los filtros suben a 40 px: el dedo no acierta con 32. El buscador va a 16 px
+       porque iOS hace zoom a la página al enfocar un campo con letra menor. */
+    header { padding:12px 12px 8px; } main { padding:12px 12px 50px; }
+    input[type=search] { font-size:16px; min-height:42px; }
+    details.capa > summary { min-height:44px; padding:10px 12px; }
+    .cuerpo { padding:0 12px 12px; }
+    table { display:block; max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+    th, td { white-space:nowrap; }
+    .acciones { gap:8px; }
+    .acciones a { display:inline-flex; align-items:center; min-height:40px; padding:8px 13px; font-size:13px; }
+    .chip, label.tog { min-height:36px; display:inline-flex; align-items:center; }
+  }
   #externas, #portal, #formato {display:none}
   .modo-externo #externas {display:block;overflow-wrap:anywhere}
   .modo-externo #portal,.modo-externo #formato {display:inline-block}
