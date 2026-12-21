@@ -1833,7 +1833,7 @@ def _capas_visor() -> list[dict]:
     for i, (pos, cid) in enumerate(marcas):
         trozo = bloque[pos: marcas[i + 1][0] if i + 1 < len(marcas) else len(bloque)]
         c = {"id": cid, "grupo": None, "etiqueta": None, "fichero": None, "tipo": None}
-        for campo in ("grupo", "subgrupo", "label", "fichero", "tipo"):
+        for campo in ("grupo", "subgrupo", "label", "busqueda", "fichero", "tipo"):
             m = re.search(campo + r':\s*"([^"]+)"', trozo[:900])
             if m:
                 c["etiqueta" if campo == "label" else campo] = m.group(1)
@@ -2076,7 +2076,9 @@ def t_capa_lista(args: dict) -> dict:
     t0 = time.time()
     todas = _capas_visor()
     vetadas = [c for c in todas if (c.get("licencia") or "") == "no"]
-    capas = todas if args.get("incluir_vetadas") else [c for c in todas if (c.get("licencia") or "") != "no"]
+    # Descubrir una ficha no es redistribuir sus datos: catálogo completo por defecto.
+    incluir_restringidas = args.get("incluir_vetadas") is not False
+    capas = todas if incluir_restringidas else [c for c in todas if (c.get("licencia") or "") != "no"]
     filtro = _norm(args.get("filtro") or "")
     grupo = _norm(args.get("grupo") or "")
     candidatas = [c for c in capas if not grupo or grupo in (_norm(c.get("grupo")), _norm(c.get("subgrupo") or ""))]
@@ -2092,7 +2094,8 @@ def t_capa_lista(args: dict) -> dict:
                     break
     devueltas = []
     textos = {c["id"]: _norm(" ".join(str(c.get(k) or "") for k in
-                                      ("id", "etiqueta", "titulo", "grupo", "subgrupo", "organismo")))
+                                      ("id", "etiqueta", "titulo", "grupo", "subgrupo", "busqueda", "organismo"))
+                                + " " + " ".join(_esquema_de(c["id"]).get("alias") or []))
               for c in candidatas}
     for c in candidatas:
         if filtro and filtro not in textos[c["id"]]:
@@ -2132,7 +2135,12 @@ def t_capa_lista(args: dict) -> dict:
                 "fecha_dato": c.get("fecha_dato"),
                 "descripcion": (dic.get("descripcion") or None),
                 "clave_territorial": dic.get("clave_territorial")}
-        if con_campos and c.get("rel"):
+        fila["acceso_datos"] = ("restringido" if c.get("licencia") == "no" else
+                                "con_aviso" if c.get("licencia") != "si" else "permitido")
+        fila["licencia_url"] = c.get("licencia_url")
+        if fila["acceso_datos"] == "restringido":
+            fila["aviso"] = "Ficha visible; redistribución de datos restringida. Consulta es.datos.fuente."
+        if con_campos and c.get("rel") and fila["acceso_datos"] != "restringido":
             try:
                 fila["campos"] = _campos_de(c["rel"])
             except Exception as exc:        # noqa: BLE001 — una capa rota no tumba el listado
@@ -2154,7 +2162,7 @@ def t_capa_lista(args: dict) -> dict:
              "offset": inicio, "siguiente": inicio+limite if inicio+limite < len(devueltas) else None,
              "devueltas": len(filas), "grupos": grupos, "capas": filas,
              "nota": "campos = los del primer objeto leído; el tipo es el del JSON, no el del dato"}
-    if vetadas and not args.get("incluir_vetadas"):
+    if vetadas and not incluir_restringidas:
         datos["noListadasPorLicencia"] = len(vetadas)
         datos["noListadasPorLicencia_ids"] = [c["id"] for c in vetadas]
     if datos_sugerencia:
@@ -2169,11 +2177,12 @@ def t_capa_lista(args: dict) -> dict:
             + (f" · {desc}" if desc else "") + f" · datos/{f.get('fichero')}"
             + (f" · campos: {campos}" if campos else "")
             + (" · CADUCADA" if f.get("caducado") else "")
+            + f" · acceso: {f['acceso_datos']}"
         )
     texto = (f"{len(capas)} capas en el visor ({len(grupos)} grupos). "
              + (f"Con «{args.get('filtro')}»: {len(devueltas)}. " if args.get("filtro") else "")
              + f"Se listan {len(filas)}:\n" + "\n".join(lineas))
-    if vetadas and not args.get("incluir_vetadas"):
+    if vetadas and not incluir_restringidas:
         texto += ("\n" + f"{len(vetadas)} capas con licencia que prohíbe la reutilización no se listan "
                   "ni se sirven (es.datos.salud las nombra: " + ", ".join(c["id"] for c in vetadas) + ").")
     if datos_sugerencia:
@@ -5657,7 +5666,7 @@ HERRAMIENTAS = [
                 "offset": {"type": "integer", "minimum": 0, "description": "Desde cero. Continuar con siguiente hasta recibir null."},
                 "limit": {"type": "integer", "minimum": 1, "maximum": 1000, "description": "Cuántas capas devolver (por defecto 25)"},
                 "campos": {"type": "boolean", "description": "Incluir los campos de cada capa (por defecto sí)"},
-                "incluir_vetadas": {"type": "boolean", "description": "Listar también las capas cuya licencia prohíbe la reutilización (por defecto se omiten; con ellas solo se puede ver su ficha en es.datos.catalogo/es.datos.fuente)"},
+                "incluir_vetadas": {"type": "boolean", "default": True, "description": "Catálogo completo por defecto, incluidas fichas de capas restringidas. false filtra estas fichas. Listarlas no habilita la redistribución de sus datos; consultar acceso_datos y es.datos.fuente"},
             },
         },
         "ejemplo": {"filtro": "cementerios"},

@@ -184,7 +184,7 @@ function casa(c) {
   if ($("#oficial").checked && !c.oficial) return false;
   if ($("#conDatos").checked && !c.n) return false;
   if (!texto) return true;
-  const pajar = sinTilde([c.id, c.etiqueta, c.grupo, c.organismo, c.descripcion,
+  const pajar = sinTilde([c.id, c.etiqueta, c.grupo, c.subgrupo, c.busqueda, c.organismo, c.descripcion,
     (c.campos || []).map(x => x.k + " " + x.etiqueta).join(" ")].join(" "));
   return texto.split(/\\s+/).every(t => pajar.includes(t));
 }
@@ -202,17 +202,19 @@ function pinta() {
     trozos.push(
       '<details class="capa"><summary><span class="nom">' + c.etiqueta + '</span>' +
       '<span class="grp">' + c.grupo + '</span>' +
+      (c.subgrupo ? '<span class="org">' + c.subgrupo + '</span>' : '') +
       '<span class="org ' + oficial + '">' + (c.organismo || "—") + (c.oficial ? " · oficial" : "") + "</span>" +
       '<span class="num">' + (c.wms ? "imagen WMS · no se cuenta"
         : "<b>" + nf(c.n) + "</b> obj · " + kb(c.kb) + " · " + c.campos.length + " campos") + "</span>" +
       "</summary><div class=cuerpo>" +
       (c.descripcion ? '<p class="desc">' + c.descripcion + "</p>" : "") +
+      '<p class="desc">Licencia: ' + (c.licencia === 'si' ? 'reutilización permitida con sus condiciones' : c.licencia === 'no' ? 'redistribución restringida; consulta la fuente' : 'pendiente de evaluar; consulta los términos de la fuente') + '</p>' +
       (filas ? "<table><thead><tr><th>Campo</th><th>Qué es</th><th>Tipo</th><th>Ejemplo</th></tr></thead><tbody>" +
         filas + "</tbody></table>" : "") +
       '<div class="acciones">' +
       '<a href="estado.html?capa=' + encodeURIComponent(c.id) + '">Fuente y estado del dato</a>' +
       '<a href="index.html#c=' + c.id + '">Abrir esta capa en el visor →</a>' +
-      (c.fichero ? '<a href="' + c.fichero + '" download>Descargar GeoJSON (' + kb(c.kb) + ")</a>" : "") +
+      (c.fichero && c.licencia !== 'no' ? '<a href="' + c.fichero + '" download>Descargar GeoJSON (' + kb(c.kb) + ")</a>" : "") +
       '<a href="#" class="copiar" data-id="' + c.id + '">Copiar id</a>' +
       "</div></div></details>");
   }
@@ -260,6 +262,7 @@ def main() -> int:
             })
         filas.append({
             "id": c["id"], "etiqueta": c["etiqueta"], "grupo": c["grupo"],
+            "subgrupo": c.get("subgrupo"), "busqueda": c.get("busqueda"), "licencia": c.get("licencia"),
             "organismo": c.get("organismo") or "", "oficial": bool(c.get("oficial")),
             "descripcion": (e.get("descripcion") or "")[:220],
             "n": c.get("features"), "kb": c.get("kb"), "fichero": c.get("fichero"),
@@ -275,8 +278,8 @@ def main() -> int:
     # objetos: son imagen servida por otro. Entran igual en el catálogo, marcadas, porque buscarlas
     # y no encontrarlas es peor que encontrarlas y leer que no se cuentan.
     sys.path.insert(0, os.path.join(RAIZ, "scripts"))
-    import cifras as _cifras
-    visor = _cifras.leer_array_capas(open(os.path.join(RAIZ, "index.html"), encoding="utf-8").read())
+    from catalogo_ia import _parsea_visor
+    visor = [dict(v, id=cid) for cid, v in _parsea_visor().items()]
     ya = {f["id"] for f in filas}
     for c in visor:
         if c.get("id") in ya:
@@ -284,11 +287,12 @@ def main() -> int:
         filas.append({
             "id": c["id"], "etiqueta": c.get("label") or c.get("etiqueta") or c["id"],
             "grupo": c.get("grupo") or "—", "organismo": "", "oficial": False,
+            "subgrupo": c.get("subgrupo"), "busqueda": c.get("busqueda"), "licencia": None,
             "descripcion": "Capa de imagen (WMS) servida por otro servidor: se pinta, pero no es un "
                            "conjunto de objetos y no entra en los recuentos.",
             "n": None, "kb": None, "fichero": None, "wms": True, "campos": [],
         })
-    filas.sort(key=lambda x: (x["grupo"], x["etiqueta"].lower()))
+    filas.sort(key=lambda x: (x["grupo"], x.get("subgrupo") or "", x["etiqueta"].lower()))
 
     html = (PLANTILLA.replace("__DATOS__", json.dumps(filas, ensure_ascii=False, separators=(",", ":")))
                     .replace("__TOTAL__", str(total_obj)))
