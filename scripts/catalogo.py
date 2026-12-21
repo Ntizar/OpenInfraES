@@ -302,6 +302,10 @@ TTL_DEFECTO = (2592000, "mensual o inferior", "foto")
 # puesto por grupo. Regla: el ritmo REAL del organismo, no el del cron. El defecto queda
 # solo para lo que todavía nadie ha mirado, y ttl_declarado dice cuál es cuál.
 TTL_PREFIJOS = {
+    # Visor Hermes del MITMA: vistas sobre datos propios del Ministerio; se refrescan a golpe.
+    "hermes-": (2592000, "mensual (visor Hermes MITMA)", "foto"),
+    # DANA de octubre de 2024: foto del estado de la red, no cambia.
+    "dana-": (31536000, "anual (foto DANA 2024)", "foto"),
     # ANU RE100: atlas académico de bombeo, se publica una vez.
     "phes": (31536000, "anual (atlas académico ANU RE100)", "foto"),
     # Divisiones administrativas de Madrid: los barrios no se mueven.

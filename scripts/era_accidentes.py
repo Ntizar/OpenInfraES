@@ -115,6 +115,7 @@ def main():
         por_clase[f["properties"]["clase"]] = por_clase.get(f["properties"]["clase"], 0) + 1
     recibo = {
         "features": len(feats),
+        "fecha": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "sin_coordenadas": sin_coords,
         "por_clase": por_clase,
         "anio_min": min((f["properties"]["anio"] for f in feats if f["properties"]["anio"]), default=None),

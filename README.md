@@ -1,6 +1,6 @@
 # OpenInfraES — el agrupador de datos de España para agentes
 
-**382 capas en 26 grupos temáticos** · 1.101.307 objetos · 1.909 campos distintos · 42 organismos · sin clave de API
+**450 capas en 26 grupos temáticos** · 1.139.725 objetos · 2.287 campos distintos · 42 organismos · sin clave de API
 
 El agrupador de datos de infraestructura, territorio y economía de España hecho para que **cualquier agente construya proyectos con él**: un catálogo, un servidor MCP y un visor. Cada dato llega con su fuente, su fecha y su licencia; cuando no hay dato, se dice.
 
@@ -132,7 +132,7 @@ Con GET a la misma URL se abre la guía de conexión. El servidor es **JSON-RPC 
 
 **Madrid.** El [atlas territorial de Madrid](docs/ATLAS-MADRID.md) —179 municipios, 21 distritos, 131 barrios— se consulta con `es.madrid.ficha`, `es.madrid.indicadores` y `es.madrid.comparar`, y se ve en el [comparador](https://openinfraes-ntizar-ntizar.apps.nan.builders/madrid.html). Cada indicador enlaza a su fuente y los barrios conservan los ceros iniciales del código.
 
-**Capas de imagen (WMS).** Hoy 41, como el ruido del MITECO o el relieve del IGN: se pintan pero no cuentan como capa con objetos. **Los tres estados de un dato**, que el visor distingue siempre: **medido** (hay fichero, recibo y número), **servido por otro** (WMS: imagen), **no lo tengo** (se dice; nunca se pone un cero).
+**Capas de imagen (WMS).** Hoy 108, como el ruido del MITECO o el relieve del IGN: se pintan pero no cuentan como capa con objetos. **Los tres estados de un dato**, que el visor distingue siempre: **medido** (hay fichero, recibo y número), **servido por otro** (WMS: imagen), **no lo tengo** (se dice; nunca se pone un cero).
 
 ## Cómo funciona
 
@@ -205,7 +205,7 @@ Estas no son estilo: cada una sale de un error que ya se cometió.
 - **Un cero falso es peor que un «no lo tengo».** Si el MITECO no publica un dato para un municipio, se dice; no se rellena con 0.
 - **Un municipio inventado es peor que ninguno.** El municipio se asigna por polígono del INE, nunca por proximidad.
 - **Fuente oficial y más nueva primero.** Cuando dos capas enseñan lo mismo, se queda la oficial y la otra se retira del visor.
-- **Nada repetido, todo accesible.** `scripts/duplicados.py` y `scripts/auditar_capas.py` lo comprueban: 382 capas en el visor, 0 identificadores y 0 etiquetas repetidas.
+- **Nada repetido, todo accesible.** `scripts/duplicados.py` y `scripts/auditar_capas.py` lo comprueban: 450 capas en el visor, 0 identificadores y 0 etiquetas repetidas.
 - **No se reinterpretan siglas.** Los códigos se traducen por (capa, campo): `yes` en un puente no es `yes` en una vía ciclista.
 - **El día de la semana no se supone.** El índice GTFS guarda tres perfiles (laborable, sábado, domingo); un festivo nacional usa el de domingo.
 - **Lo que se publica se verifica en lo que se sirve**, no en el repositorio: el HTML y el JavaScript pueden no coincidir.
@@ -241,14 +241,14 @@ El conjunto sin red corre en las solicitudes a `main`, antes del commit del refr
 
 | | |
 |---|---|
-| Capas en el visor | **423** (382 indexadas y 41 WMS) |
+| Capas en el visor | **558** (450 indexadas y 108 WMS) |
 | Grupos temáticos | **26** |
-| Objetos | **1.101.307** |
-| Campos distintos documentados | **1.909** |
-| Entradas en el catálogo | **404** |
+| Objetos | **1.139.725** |
+| Campos distintos documentados | **2.287** |
+| Entradas en el catálogo | **472** |
 | Organismos citados | **42** |
-| Capas servidas por WMS (imagen) | 41 |
-| Tamaño de `datos/` | 891 MB |
+| Capas servidas por WMS (imagen) | 108 |
+| Tamaño de `datos/` | 916 MB |
 
 El refresco horario (GitHub Actions a los :07 UTC y la VM a los :42) intenta actualizar las series de energía, tráfico, meteorología y horarios; cada fuente tiene su frecuencia y puede fallar. Que una serie se publique cada cinco minutos no significa que la copia servida tenga cinco minutos. El MCP advierte (`meta.frescura`) cuando la edad supera el TTL de la fuente.
 

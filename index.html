@@ -2698,6 +2698,280 @@ const CAPAS = [
     campos:["fecha","tipo_categoria","tipo","provincia","estacion","linea","pk","fallecidos","heridos_graves","heridos_leves","subsistema","sistema_proteccion","tipo_red","explotacion","causa_directa","metodo_geo","url_pdf"],
     etiquetas:{fecha:"fecha",tipo_categoria:"categoría del informe",tipo:"tipo",provincia:"provincia",estacion:"estación",linea:"línea",pk:"punto kilométrico",fallecidos:"fallecidos",heridos_graves:"heridos graves",heridos_leves:"heridos leves",subsistema:"subsistema",sistema_proteccion:"sistema de protección",tipo_red:"tipo de red",explotacion:"explotación",causa_directa:"causa directa",metodo_geo:"geolocalización",url_pdf:"informe oficial (PDF)"},
     nota:"348 informes de investigación con punto auditado sobre la red (de 351; 3 sin coordenadas). Base: repositorio era-visor, que estructura los PDF oficiales de la CIAF y de la ERA. La posición es de la vía o la estación del informe (no del punto exacto del suceso).", verificado:"2026-12-21" },
+  /* --- Visor Hermes del MITMA, entero (scripts/hermes_visor.py): las capas que faltaban. Las de líneas
+     y puntos van como GeoJSON con ficha (datos/hermes/); lo que pesa 70-90 MB como vector o no admite
+     query va como imagen por teselas `export` + `identify` (servicioArcgis). Las copias _3B/_2/arcgis3
+     de un mismo servicio no se duplican. --- */
+  { id:"hermes-titularidad", grupo:"Transporte",subgrupo:"Infraestructura viaria", label:"Titularidad de la red de carreteras del Estado", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer", arcgisCapa:90, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer/90", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (1500 objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-concesionada", grupo:"Transporte",subgrupo:"Infraestructura viaria", label:"Red concesionada o con cesión de gestión", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer", arcgisCapa:92, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer/92", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (116 objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-gestion-directa", grupo:"Transporte",subgrupo:"Infraestructura viaria", label:"Red de gestión directa y conservación contratada", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer", arcgisCapa:118, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer/118", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (sin objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-catalogo", grupo:"Transporte",subgrupo:"Infraestructura viaria", label:"Catálogo de carreteras en servicio", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer", arcgisCapa:88, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer/88", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (1500 objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-tipo-via", grupo:"Transporte",subgrupo:"Infraestructura viaria", label:"Tipo de vía", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer", arcgisCapa:94, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer/94", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (1602 objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-carriles", grupo:"Transporte",subgrupo:"Infraestructura viaria", label:"Número de carriles prevalente", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer", arcgisCapa:119, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer/119", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (sin objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-tubos-tuneles", grupo:"Transporte",subgrupo:"Infraestructura viaria", label:"Túneles: tubos", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer", arcgisCapa:96, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer/96", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (sin objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-provincia", grupo:"Transporte",subgrupo:"Infraestructura viaria", label:"Provincia", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer", arcgisCapa:91, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer/91", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (1698 objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-entorno", grupo:"Transporte",subgrupo:"Infraestructura viaria", label:"Entorno (urbano / interurbano)", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer", arcgisCapa:93, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer/93", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (1938 objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-aforos", grupo:"Transporte",subgrupo:"Tráfico y movilidad viaria", label:"Estaciones de aforo", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer", arcgisCapa:151, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer/151", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (sin objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-imd-estacion-total", grupo:"Transporte",subgrupo:"Tráfico y movilidad viaria", label:"IMD total por estación de aforo", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer", arcgisCapa:195, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer/195", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (sin objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-imd-estacion-ligeros", grupo:"Transporte",subgrupo:"Tráfico y movilidad viaria", label:"IMD ligeros por estación de aforo", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer", arcgisCapa:196, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer/196", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (sin objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-imd-estacion-pesados", grupo:"Transporte",subgrupo:"Tráfico y movilidad viaria", label:"IMD pesados por estación de aforo", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer", arcgisCapa:197, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer/197", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (sin objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-imd-tramo-total", grupo:"Transporte",subgrupo:"Tráfico y movilidad viaria", label:"IMD total por tramo (año vigente)", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer", arcgisCapa:198, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer/198", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (23113 objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-imd-tramo-asc", grupo:"Transporte",subgrupo:"Tráfico y movilidad viaria", label:"IMD ascendente por tramo (% del total)", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer", arcgisCapa:199, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer/199", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (23113 objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-imd-tramo-desc", grupo:"Transporte",subgrupo:"Tráfico y movilidad viaria", label:"IMD descendente por tramo (% del total)", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer", arcgisCapa:200, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer/200", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (23113 objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-imd-tramo-tipo", grupo:"Transporte",subgrupo:"Tráfico y movilidad viaria", label:"IMD por tipo de vehículo por tramo", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer", arcgisCapa:201, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer/201", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (23113 objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-imd-tramo-coches", grupo:"Transporte",subgrupo:"Tráfico y movilidad viaria", label:"IMD coches por tramo", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer", arcgisCapa:202, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer/202", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (23113 objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-pct-pesados", grupo:"Transporte",subgrupo:"Tráfico y movilidad viaria", label:"Porcentaje de IMD pesados por tramo", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer", arcgisCapa:203, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer/203", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (23113 objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-velocidad-global", grupo:"Transporte",subgrupo:"Tráfico y movilidad viaria", label:"Velocidad media global", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer", arcgisCapa:192, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer/192", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (sin objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-velocidad-ligeros", grupo:"Transporte",subgrupo:"Tráfico y movilidad viaria", label:"Velocidad media ligeros", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer", arcgisCapa:193, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer/193", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (sin objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-velocidad-pesados", grupo:"Transporte",subgrupo:"Tráfico y movilidad viaria", label:"Velocidad media pesados", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer", arcgisCapa:194, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer/194", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (sin objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-estaciones-servicio", grupo:"Transporte",subgrupo:"Tráfico y movilidad viaria", label:"Estaciones de servicio de la red estatal", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer", arcgisCapa:152, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer/152", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (sin objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-aesp", grupo:"Transporte",subgrupo:"Tráfico y movilidad viaria", label:"Estacionamientos seguros y protegidos (AESP) para camiones", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer", arcgisCapa:153, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer/153", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (sin objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-peaje-ligeros", grupo:"Transporte",subgrupo:"Peajes y restricciones", label:"Tarifa de peaje ligeros (pago por uso)", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer", arcgisCapa:262, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer/262", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (sin objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-peaje-pesados", grupo:"Transporte",subgrupo:"Peajes y restricciones", label:"Tarifa de peaje pesados (pago por uso)", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer", arcgisCapa:263, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer/263", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (sin objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-canon-disponibilidad", grupo:"Transporte",subgrupo:"Peajes y restricciones", label:"Canon mensual de la concesión (pago por disponibilidad)", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer", arcgisCapa:264, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer/264", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (sin objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-restriccion-galibo", grupo:"Transporte",subgrupo:"Peajes y restricciones", label:"Restricciones por gálibo", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer", arcgisCapa:216, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer/216", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (sin objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-restriccion-ancho", grupo:"Transporte",subgrupo:"Peajes y restricciones", label:"Restricciones por ancho", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer", arcgisCapa:217, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer/217", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (sin objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-restriccion-masa", grupo:"Transporte",subgrupo:"Peajes y restricciones", label:"Restricciones por masa", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer", arcgisCapa:218, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer/218", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (sin objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-restriccion-longitud", grupo:"Transporte",subgrupo:"Peajes y restricciones", label:"Restricciones por longitud", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer", arcgisCapa:219, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer/219", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (sin objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-restriccion-otros", grupo:"Transporte",subgrupo:"Peajes y restricciones", label:"Restricciones por otros motivos", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer", arcgisCapa:220, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer/220", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (sin objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-accidentes-viarios", grupo:"Transporte",subgrupo:"Seguridad vial", label:"Accidentes viarios en la red estatal (con víctimas)", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer", arcgisCapa:223, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer/223", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (20788 objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-tca", grupo:"Transporte",subgrupo:"Seguridad vial", label:"Tramos de concentración de accidentes (TCA)", tipo:"linea", on:false, color:"#dc2626", fichero:"datos/hermes/hermes-tca.geojson", radio:4.5,
+    nota:"111 objetos con ficha. Fuente: visor Hermes del MITMA (HERMES_CARRETERAS)." },
+  { id:"hermes-tapm", grupo:"Transporte",subgrupo:"Seguridad vial", label:"Tramos de alto potencial de mejora (TAPM)", tipo:"linea", on:false, color:"#dc2626", fichero:"datos/hermes/hermes-tapm.geojson", radio:4.5,
+    nota:"51 objetos con ficha. Fuente: visor Hermes del MITMA (HERMES_CARRETERAS)." },
+  { id:"hermes-actuaciones-sv", grupo:"Transporte",subgrupo:"Seguridad vial", label:"Actuaciones de mejora de la seguridad vial previstas", tipo:"punto", on:false, color:"#dc2626", fichero:"datos/hermes/hermes-actuaciones-sv.geojson", radio:4.5,
+    nota:"196 objetos con ficha. Fuente: visor Hermes del MITMA (HERMES_CARRETERAS)." },
+  { id:"hermes-inversion-cef", grupo:"Transporte",subgrupo:"Inversión y conservación viaria", label:"Inversión financiada con CEF", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer", arcgisCapa:238, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer/238", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (sin objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-inversion-mensual", grupo:"Transporte",subgrupo:"Inversión y conservación viaria", label:"Inversión mensual por modos", tipo:"punto", on:false, color:"#0d9488", fichero:"datos/hermes/hermes-inversion-mensual.geojson", radio:4.5,
+    nota:"671 objetos con ficha. Fuente: visor Hermes del MITMA (HERMES_CARRETERAS)." },
+  { id:"hermes-inversion-conservacion", grupo:"Transporte",subgrupo:"Inversión y conservación viaria", label:"Inversión en conservación estatal", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer", arcgisCapa:253, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer/253", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (sin objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-inversion-conservacion-ccaa", grupo:"Transporte",subgrupo:"Inversión y conservación viaria", label:"Inversión en conservación por comunidad", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer", arcgisCapa:254, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer/254", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (sin objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-inversion-conservacion-provincia", grupo:"Transporte",subgrupo:"Inversión y conservación viaria", label:"Inversión en conservación por provincia", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer", arcgisCapa:255, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer/255", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (sin objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-coste-conservacion-tramo", grupo:"Transporte",subgrupo:"Inversión y conservación viaria", label:"Coste anual de conservación por tramo (m€/km)", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer", arcgisCapa:257, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer/257", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (sin objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-coste-conservacion-sector", grupo:"Transporte",subgrupo:"Inversión y conservación viaria", label:"Coste anual de conservación por sector (m€/km)", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer", arcgisCapa:258, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer/258", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (sin objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-inversion-concesionario", grupo:"Transporte",subgrupo:"Inversión y conservación viaria", label:"Inversión por concesionario", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer", arcgisCapa:260, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer/260", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (211 objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-inversion-concesion", grupo:"Transporte",subgrupo:"Inversión y conservación viaria", label:"Inversión por concesión", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer", arcgisCapa:261, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer/261", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (sin objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-actuaciones-cef-atlantico", grupo:"Transporte",subgrupo:"Inversión y conservación viaria", label:"Actuaciones CEF en el corredor Atlántico", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer", arcgisCapa:282, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer/282", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (sin objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-actuaciones-cef-mediterraneo", grupo:"Transporte",subgrupo:"Inversión y conservación viaria", label:"Actuaciones CEF en el corredor Mediterráneo", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer", arcgisCapa:283, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer/283", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (sin objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-obras-curso", grupo:"Transporte",subgrupo:"Inversión y conservación viaria", label:"Obras en curso", tipo:"punto", on:false, color:"#0d9488", fichero:"datos/hermes/hermes-obras-curso.geojson", radio:4.5,
+    nota:"40 objetos con ficha. Fuente: visor Hermes del MITMA (HERMES_CARRETERAS)." },
+  { id:"hermes-obras-proyectos", grupo:"Transporte",subgrupo:"Inversión y conservación viaria", label:"Obras, proyectos y planificación", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer", arcgisCapa:305, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/MapServer/305", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (1641 objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-superficies-aeroportuarias", grupo:"Transporte",subgrupo:"Transporte aéreo", label:"Superficies aeroportuarias", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/0__AEROPUERTOS/MapServer", arcgisCapa:3, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/0__AEROPUERTOS/MapServer/3", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (sin objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-trafico-aeronaves", grupo:"Transporte",subgrupo:"Transporte aéreo", label:"Tráfico de aeronaves por aeropuerto (anual)", tipo:"punto", on:false, color:"#0284c7", fichero:"datos/hermes/hermes-trafico-aeronaves.geojson", radio:4.5,
+    nota:"192 objetos con ficha. Fuente: visor Hermes del MITMA (3__USO_DE_LA_RED)." },
+  { id:"hermes-trafico-pasajeros", grupo:"Transporte",subgrupo:"Transporte aéreo", label:"Tráfico de pasajeros por aeropuerto (anual)", tipo:"punto", on:false, color:"#0284c7", fichero:"datos/hermes/hermes-trafico-pasajeros.geojson", radio:4.5,
+    nota:"191 objetos con ficha. Fuente: visor Hermes del MITMA (3__USO_DE_LA_RED)." },
+  { id:"hermes-trafico-mercancias-aereas", grupo:"Transporte",subgrupo:"Transporte aéreo", label:"Tráfico de mercancías por aeropuerto (kg/año)", tipo:"punto", on:false, color:"#0284c7", fichero:"datos/hermes/hermes-trafico-mercancias-aereas.geojson", radio:4.5,
+    nota:"191 objetos con ficha. Fuente: visor Hermes del MITMA (3__USO_DE_LA_RED)." },
+  { id:"hermes-prevista-mercancias", grupo:"Transporte",subgrupo:"Transporte aéreo", label:"Evolución prevista del tráfico de mercancías 2022-2026 (%)", tipo:"punto", on:false, color:"#0284c7", fichero:"datos/hermes/hermes-prevista-mercancias.geojson", radio:4.5,
+    nota:"48 objetos con ficha. Fuente: visor Hermes del MITMA (3__USO_DE_LA_RED)." },
+  { id:"hermes-prevista-operaciones", grupo:"Transporte",subgrupo:"Transporte aéreo", label:"Evolución prevista de operaciones 2022-2026 (%)", tipo:"punto", on:false, color:"#0284c7", fichero:"datos/hermes/hermes-prevista-operaciones.geojson", radio:4.5,
+    nota:"48 objetos con ficha. Fuente: visor Hermes del MITMA (3__USO_DE_LA_RED)." },
+  { id:"hermes-prevista-pasajeros", grupo:"Transporte",subgrupo:"Transporte aéreo", label:"Evolución prevista del tráfico de pasajeros 2022-2026 (%)", tipo:"punto", on:false, color:"#0284c7", fichero:"datos/hermes/hermes-prevista-pasajeros.geojson", radio:4.5,
+    nota:"48 objetos con ficha. Fuente: visor Hermes del MITMA (3__USO_DE_LA_RED)." },
+  { id:"hermes-aerodromo-atc", grupo:"Transporte",subgrupo:"Transporte aéreo", label:"Aeródromos con ATC en horario", tipo:"punto", on:false, color:"#0284c7", fichero:"datos/hermes/hermes-aerodromo-atc.geojson", radio:4.5,
+    nota:"49 objetos con ficha. Fuente: visor Hermes del MITMA (2_INSTALACIONES_Y_SERVICIOS)." },
+  { id:"hermes-aerodromo-afis", grupo:"Transporte",subgrupo:"Transporte aéreo", label:"Aeródromos con servicio AFIS", tipo:"punto", on:false, color:"#0284c7", fichero:"datos/hermes/hermes-aerodromo-afis.geojson", radio:4.5,
+    nota:"49 objetos con ficha. Fuente: visor Hermes del MITMA (2_INSTALACIONES_Y_SERVICIOS)." },
+  { id:"hermes-aerodromo-twr", grupo:"Transporte",subgrupo:"Transporte aéreo", label:"Aeródromos con control de aeródromo (TWR)", tipo:"punto", on:false, color:"#0284c7", fichero:"datos/hermes/hermes-aerodromo-twr.geojson", radio:4.5,
+    nota:"49 objetos con ficha. Fuente: visor Hermes del MITMA (2_INSTALACIONES_Y_SERVICIOS)." },
+  { id:"hermes-aerodromo-app", grupo:"Transporte",subgrupo:"Transporte aéreo", label:"Aeródromos con control de aproximación (APP)", tipo:"punto", on:false, color:"#0284c7", fichero:"datos/hermes/hermes-aerodromo-app.geojson", radio:4.5,
+    nota:"49 objetos con ficha. Fuente: visor Hermes del MITMA (2_INSTALACIONES_Y_SERVICIOS)." },
+  { id:"hermes-aeropuerto-pca", grupo:"Transporte",subgrupo:"Transporte aéreo", label:"Aeropuertos con suministro de aire acondicionado (PCA)", tipo:"punto", on:false, color:"#0284c7", fichero:"datos/hermes/hermes-aeropuerto-pca.geojson", radio:4.5,
+    nota:"58 objetos con ficha. Fuente: visor Hermes del MITMA (2_INSTALACIONES_Y_SERVICIOS)." },
+  { id:"hermes-aeropuertos-saf", grupo:"Transporte",subgrupo:"Transporte aéreo", label:"Aeropuertos con combustible sostenible (SAF)", tipo:"punto", on:false, color:"#0284c7", fichero:"datos/hermes/hermes-aeropuertos-saf.geojson", radio:4.5,
+    nota:"2 objetos con ficha. Fuente: visor Hermes del MITMA (7_COMBUSTIBLES_ALTERNATIVOS)." },
+  { id:"hermes-autoridades-portuarias", grupo:"Transporte",subgrupo:"Transporte marítimo", label:"Autoridades portuarias", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/0__PUERTOS/MapServer", arcgisCapa:0, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/0__PUERTOS/MapServer/0", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (sin objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-darsenas", grupo:"Transporte",subgrupo:"Transporte marítimo", label:"Instalaciones y dársenas", tipo:"punto", on:false, color:"#1e40af", fichero:"datos/hermes/hermes-darsenas.geojson", radio:4.5,
+    nota:"57 objetos con ficha. Fuente: visor Hermes del MITMA (0__PUERTOS)." },
+  { id:"hermes-superficies-portuarias", grupo:"Transporte",subgrupo:"Transporte marítimo", label:"Superficies portuarias (zona de servicio)", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/0__PUERTOS/MapServer", arcgisCapa:4, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/0__PUERTOS/MapServer/4", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (sin objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-zona-aguas-i", grupo:"Transporte",subgrupo:"Transporte marítimo", label:"Zona de aguas I", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/0__PUERTOS/MapServer", arcgisCapa:5, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/0__PUERTOS/MapServer/5", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (sin objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-zona-aguas-ii", grupo:"Transporte",subgrupo:"Transporte marítimo", label:"Zona de aguas II", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/0__PUERTOS/MapServer", arcgisCapa:6, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/0__PUERTOS/MapServer/6", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (sin objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-vts", grupo:"Transporte",subgrupo:"Transporte marítimo", label:"Servicio de tráfico de buques (VTS)", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis3/rest/services/Hermes/2_INSTALACIONES_Y_SERVICIOS/MapServer", arcgisCapa:139, url:"https://mapas.fomento.gob.es/arcgis3/rest/services/Hermes/2_INSTALACIONES_Y_SERVICIOS/MapServer/139", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (43 objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-licencias-puertos", grupo:"Transporte",subgrupo:"Transporte marítimo", label:"Licencias abiertas al uso general en puertos", tipo:"punto", on:false, color:"#1e40af", fichero:"datos/hermes/hermes-licencias-puertos.geojson", radio:4.5,
+    nota:"44 objetos con ficha. Fuente: visor Hermes del MITMA (2_INSTALACIONES_Y_SERVICIOS)." },
+  { id:"hermes-mercancias-manipuladas", grupo:"Transporte",subgrupo:"Transporte marítimo", label:"Mercancías manipuladas por puerto de interés general (t/año)", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/3__USO_DE_LA_RED/MapServer", arcgisCapa:181, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/3__USO_DE_LA_RED/MapServer/181", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (sin objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-contenedores-teu", grupo:"Transporte",subgrupo:"Transporte marítimo", label:"Contenedores manipulados por puerto de interés general (TEU/año)", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/3__USO_DE_LA_RED/MapServer", arcgisCapa:186, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/3__USO_DE_LA_RED/MapServer/186", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (sin objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-buques-escala", grupo:"Transporte",subgrupo:"Transporte marítimo", label:"Buques que hacen escala por puerto de interés general (año)", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/3__USO_DE_LA_RED/MapServer", arcgisCapa:190, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/3__USO_DE_LA_RED/MapServer/190", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (sin objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-puertos-gnl", grupo:"Transporte",subgrupo:"Transporte marítimo", label:"Puertos con licencia de suministro de GNL", tipo:"punto", on:false, color:"#1e40af", fichero:"datos/hermes/hermes-puertos-gnl.geojson", radio:4.5,
+    nota:"10 objetos con ficha. Fuente: visor Hermes del MITMA (7_COMBUSTIBLES_ALTERNATIVOS)." },
+  { id:"hermes-vias-navegables", grupo:"Transporte",subgrupo:"Vías navegables", label:"Vías navegables interiores", tipo:"linea", on:false, color:"#0e7490", fichero:"datos/hermes/hermes-vias-navegables.geojson", radio:4.5,
+    nota:"1 objetos con ficha. Fuente: visor Hermes del MITMA (0_VÍAS_NAVEGABLES)." },
+  { id:"hermes-ris", grupo:"Transporte",subgrupo:"Vías navegables", label:"Sistema de navegación fluvial (RIS)", tipo:"linea", on:false, color:"#0e7490", fichero:"datos/hermes/hermes-ris.geojson", radio:4.5,
+    nota:"3 objetos con ficha. Fuente: visor Hermes del MITMA (3_USO_DE_LA_RED)." },
+  { id:"hermes-navegabilidad", grupo:"Transporte",subgrupo:"Vías navegables", label:"Navegabilidad (porcentaje)", tipo:"linea", on:false, color:"#0e7490", fichero:"datos/hermes/hermes-navegabilidad.geojson", radio:4.5,
+    nota:"3 objetos con ficha. Fuente: visor Hermes del MITMA (3_USO_DE_LA_RED)." },
+  { id:"hermes-calado", grupo:"Transporte",subgrupo:"Vías navegables", label:"Días bajo calado objetivo", tipo:"linea", on:false, color:"#0e7490", fichero:"datos/hermes/hermes-calado.geojson", radio:4.5,
+    nota:"3 objetos con ficha. Fuente: visor Hermes del MITMA (3_USO_DE_LA_RED)." },
+  { id:"hermes-ferrocarriles", grupo:"Transporte",subgrupo:"Transporte ferroviario", label:"Red ferroviaria (visor Hermes)", tipo:"linea", on:false, color:"#4b5563", fichero:"datos/hermes/hermes-ferrocarriles.geojson", radio:4.5,
+    nota:"1174 objetos con ficha. Fuente: visor Hermes del MITMA (0_FERROCARRILES)." },
+  { id:"hermes-ertms-version", grupo:"Transporte",subgrupo:"Transporte ferroviario", label:"ERTMS: versión base", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/F5_INTEROP_FFCC_Y_DESPLIEGUE_ERTMS/MapServer", arcgisCapa:1, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/F5_INTEROP_FFCC_Y_DESPLIEGUE_ERTMS/MapServer/1", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (sin objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-ertms-nivel", grupo:"Transporte",subgrupo:"Transporte ferroviario", label:"ERTMS: nivel", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/F5_INTEROP_FFCC_Y_DESPLIEGUE_ERTMS/MapServer", arcgisCapa:2, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/F5_INTEROP_FFCC_Y_DESPLIEGUE_ERTMS/MapServer/2", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (208 objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-electrificado", grupo:"Transporte",subgrupo:"Transporte ferroviario", label:"Ferrocarril electrificado", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/F5_INTEROP_FFCC_Y_DESPLIEGUE_ERTMS/MapServer", arcgisCapa:3, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/F5_INTEROP_FFCC_Y_DESPLIEGUE_ERTMS/MapServer/3", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (1034 objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-carga-eje", grupo:"Transporte",subgrupo:"Transporte ferroviario", label:"Carga máxima por eje y longitud", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/F5_INTEROP_FFCC_Y_DESPLIEGUE_ERTMS/MapServer", arcgisCapa:4, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/F5_INTEROP_FFCC_Y_DESPLIEGUE_ERTMS/MapServer/4", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (849 objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-velocidad-mercancias-ff", grupo:"Transporte",subgrupo:"Transporte ferroviario", label:"Velocidad máxima de mercancías", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/F5_INTEROP_FFCC_Y_DESPLIEGUE_ERTMS/MapServer", arcgisCapa:5, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/F5_INTEROP_FFCC_Y_DESPLIEGUE_ERTMS/MapServer/5", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (1113 objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-longitud-basica", grupo:"Transporte",subgrupo:"Transporte ferroviario", label:"Longitud máxima básica de mercancías", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/F5_INTEROP_FFCC_Y_DESPLIEGUE_ERTMS/MapServer", arcgisCapa:6, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/F5_INTEROP_FFCC_Y_DESPLIEGUE_ERTMS/MapServer/6", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (972 objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-longitud-especial", grupo:"Transporte",subgrupo:"Transporte ferroviario", label:"Longitud máxima especial de mercancías", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/F5_INTEROP_FFCC_Y_DESPLIEGUE_ERTMS/MapServer", arcgisCapa:7, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/F5_INTEROP_FFCC_Y_DESPLIEGUE_ERTMS/MapServer/7", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (1056 objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-ertms-reglamento", grupo:"Transporte",subgrupo:"Transporte ferroviario", label:"Despliegue del ERTMS según Reglamento 2017/6", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/F5_INTEROP_FFCC_Y_DESPLIEGUE_ERTMS/MapServer", arcgisCapa:10, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/F5_INTEROP_FFCC_Y_DESPLIEGUE_ERTMS/MapServer/10", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (141 objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-ertms-prevision-n2", grupo:"Transporte",subgrupo:"Transporte ferroviario", label:"Previsión de despliegue de ERTMS N2", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/F5_INTEROP_FFCC_Y_DESPLIEGUE_ERTMS/MapServer", arcgisCapa:11, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/F5_INTEROP_FFCC_Y_DESPLIEGUE_ERTMS/MapServer/11", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (257 objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-ertms-prevision-n1", grupo:"Transporte",subgrupo:"Transporte ferroviario", label:"Previsión de despliegue de ERTMS N1", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/F5_INTEROP_FFCC_Y_DESPLIEGUE_ERTMS/MapServer", arcgisCapa:12, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/F5_INTEROP_FFCC_Y_DESPLIEGUE_ERTMS/MapServer/12", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (390 objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-nucleos-cercanias", grupo:"Transporte",subgrupo:"Transporte ferroviario", label:"Núcleos de cercanías", tipo:"linea", on:false, color:"#4b5563", fichero:"datos/hermes/hermes-nucleos-cercanias.geojson", radio:4.5,
+    nota:"212 objetos con ficha. Fuente: visor Hermes del MITMA (2_INSTALACIONES_Y_SERVICIOS)." },
+  { id:"hermes-conexion-ffcc", grupo:"Transporte",subgrupo:"Transporte ferroviario", label:"Tipo de conexión de las terminales al ferrocarril", tipo:"punto", on:false, color:"#4b5563", fichero:"datos/hermes/hermes-conexion-ffcc.geojson", radio:4.5,
+    nota:"53 objetos con ficha. Fuente: visor Hermes del MITMA (2_INSTALACIONES_Y_SERVICIOS)." },
+  { id:"hermes-terminales-ferroviarias", grupo:"Transporte",subgrupo:"Transporte ferroviario", label:"Terminales ferroviarias de mercancías", tipo:"punto", on:false, color:"#4b5563", fichero:"datos/hermes/hermes-terminales-ferroviarias.geojson", radio:4.5,
+    nota:"19 objetos con ficha. Fuente: visor Hermes del MITMA (0__TERMINALES_INTERMODALES)." },
+  { id:"hermes-terminales-viajeros", grupo:"Transporte",subgrupo:"Intermodal", label:"Terminales intermodales de viajeros", tipo:"punto", on:false, color:"#0891b2", fichero:"datos/hermes/hermes-terminales-viajeros.geojson", radio:4.5,
+    nota:"1804 objetos con ficha. Fuente: visor Hermes del MITMA (0__TERMINALES_INTERMODALES)." },
+  { id:"hermes-ff-actuaciones", grupo:"Transporte",subgrupo:"Transporte ferroviario", label:"Ferrocarriles con actuaciones planificadas", tipo:"linea", on:false, color:"#4b5563", fichero:"datos/hermes/hermes-ff-actuaciones.geojson", radio:4.5,
+    nota:"149 objetos con ficha. Fuente: visor Hermes del MITMA (8_ACTUACIONES_PLANIFICADAS)." },
+  { id:"hermes-tent-aeropuertos", grupo:"Transporte",subgrupo:"Red TEN-T y corredores", label:"Red TEN-T 2024: aeropuertos", tipo:"punto", on:false, color:"#7c3aed", fichero:"datos/hermes/hermes-tent-aeropuertos.geojson", radio:4.5,
+    nota:"5 objetos con ficha. Fuente: visor Hermes del MITMA (NEW_RED_TRANSEUROPEA_DE_TRANSPORTE__TEN_T_2024)." },
+  { id:"hermes-tent-puertos", grupo:"Transporte",subgrupo:"Red TEN-T y corredores", label:"Red TEN-T 2024: puertos", tipo:"punto", on:false, color:"#7c3aed", fichero:"datos/hermes/hermes-tent-puertos.geojson", radio:4.5,
+    nota:"9 objetos con ficha. Fuente: visor Hermes del MITMA (NEW_RED_TRANSEUROPEA_DE_TRANSPORTE__TEN_T_2024)." },
+  { id:"hermes-tent-terminales", grupo:"Transporte",subgrupo:"Red TEN-T y corredores", label:"Red TEN-T 2024: terminales ferroviarias", tipo:"punto", on:false, color:"#7c3aed", fichero:"datos/hermes/hermes-tent-terminales.geojson", radio:4.5,
+    nota:"9 objetos con ficha. Fuente: visor Hermes del MITMA (NEW_RED_TRANSEUROPEA_DE_TRANSPORTE__TEN_T_2024)." },
+  { id:"hermes-tent-nodos", grupo:"Transporte",subgrupo:"Red TEN-T y corredores", label:"Red TEN-T 2024: nodos urbanos", tipo:"poligono", on:false, color:"#7c3aed", fichero:"datos/hermes/hermes-tent-nodos.geojson", radio:4.5,
+    nota:"26 objetos con ficha. Fuente: visor Hermes del MITMA (NEW_RED_TRANSEUROPEA_DE_TRANSPORTE__TEN_T_2024)." },
+  { id:"hermes-tent-carreteras", grupo:"Transporte",subgrupo:"Red TEN-T y corredores", label:"Red TEN-T 2024: carreteras", tipo:"linea", on:false, color:"#7c3aed", fichero:"datos/hermes/hermes-tent-carreteras.geojson", radio:4.5,
+    nota:"77 objetos con ficha. Fuente: visor Hermes del MITMA (NEW_RED_TRANSEUROPEA_DE_TRANSPORTE__TEN_T_2024)." },
+  { id:"hermes-tent-ff-pasajeros", grupo:"Transporte",subgrupo:"Red TEN-T y corredores", label:"Red TEN-T 2024: ferrocarril de pasajeros", tipo:"linea", on:false, color:"#7c3aed", fichero:"datos/hermes/hermes-tent-ff-pasajeros.geojson", radio:4.5,
+    nota:"180 objetos con ficha. Fuente: visor Hermes del MITMA (NEW_RED_TRANSEUROPEA_DE_TRANSPORTE__TEN_T_2024)." },
+  { id:"hermes-tent-ff-mercancias", grupo:"Transporte",subgrupo:"Red TEN-T y corredores", label:"Red TEN-T 2024: ferrocarril de mercancías", tipo:"linea", on:false, color:"#7c3aed", fichero:"datos/hermes/hermes-tent-ff-mercancias.geojson", radio:4.5,
+    nota:"274 objetos con ficha. Fuente: visor Hermes del MITMA (NEW_RED_TRANSEUROPEA_DE_TRANSPORTE__TEN_T_2024)." },
+  { id:"hermes-tent-navegables", grupo:"Transporte",subgrupo:"Red TEN-T y corredores", label:"Red TEN-T 2024: vías navegables", tipo:"linea", on:false, color:"#7c3aed", fichero:"datos/hermes/hermes-tent-navegables.geojson", radio:4.5,
+    nota:"2 objetos con ficha. Fuente: visor Hermes del MITMA (NEW_RED_TRANSEUROPEA_DE_TRANSPORTE__TEN_T_2024)." },
+  { id:"hermes-rnfa-viajeros-basica", grupo:"Transporte",subgrupo:"Red TEN-T y corredores", label:"RNFA (propuesta de reglamento): viajeros, red básica", tipo:"linea", on:false, color:"#7c3aed", fichero:"datos/hermes/hermes-rnfa-viajeros-basica.geojson", radio:4.5,
+    nota:"397 objetos con ficha. Fuente: visor Hermes del MITMA (PROPUESTA_NUEVO_REGLAMENTO_simb_CE)." },
+  { id:"hermes-rnfa-viajeros-ampliada", grupo:"Transporte",subgrupo:"Red TEN-T y corredores", label:"RNFA (propuesta): viajeros, red básica ampliada", tipo:"linea", on:false, color:"#7c3aed", fichero:"datos/hermes/hermes-rnfa-viajeros-ampliada.geojson", radio:4.5,
+    nota:"1 objetos con ficha. Fuente: visor Hermes del MITMA (PROPUESTA_NUEVO_REGLAMENTO_simb_CE)." },
+  { id:"hermes-rnfa-viajeros-global", grupo:"Transporte",subgrupo:"Red TEN-T y corredores", label:"RNFA (propuesta): viajeros, red global", tipo:"linea", on:false, color:"#7c3aed", fichero:"datos/hermes/hermes-rnfa-viajeros-global.geojson", radio:4.5,
+    nota:"568 objetos con ficha. Fuente: visor Hermes del MITMA (PROPUESTA_NUEVO_REGLAMENTO_simb_CE)." },
+  { id:"hermes-chinchilla-murcia", grupo:"Transporte",subgrupo:"Red TEN-T y corredores", label:"Chinchilla-Murcia", tipo:"linea", on:false, color:"#7c3aed", fichero:"datos/hermes/hermes-chinchilla-murcia.geojson", radio:4.5,
+    nota:"6 objetos con ficha. Fuente: visor Hermes del MITMA (PROPUESTA_NUEVO_REGLAMENTO_simb_CE)." },
+  { id:"hermes-rnfa-mercancias-basica", grupo:"Transporte",subgrupo:"Red TEN-T y corredores", label:"RNFA (propuesta): mercancías, red básica", tipo:"linea", on:false, color:"#7c3aed", fichero:"datos/hermes/hermes-rnfa-mercancias-basica.geojson", radio:4.5,
+    nota:"571 objetos con ficha. Fuente: visor Hermes del MITMA (PROPUESTA_NUEVO_REGLAMENTO_simb_CE)." },
+  { id:"hermes-rnfa-mercancias-ampliada", grupo:"Transporte",subgrupo:"Red TEN-T y corredores", label:"RNFA (propuesta): mercancías, red básica ampliada", tipo:"linea", on:false, color:"#7c3aed", fichero:"datos/hermes/hermes-rnfa-mercancias-ampliada.geojson", radio:4.5,
+    nota:"14 objetos con ficha. Fuente: visor Hermes del MITMA (PROPUESTA_NUEVO_REGLAMENTO_simb_CE)." },
+  { id:"hermes-rnfa-mercancias-global", grupo:"Transporte",subgrupo:"Red TEN-T y corredores", label:"RNFA (propuesta): mercancías, red global", tipo:"linea", on:false, color:"#7c3aed", fichero:"datos/hermes/hermes-rnfa-mercancias-global.geojson", radio:4.5,
+    nota:"852 objetos con ficha. Fuente: visor Hermes del MITMA (PROPUESTA_NUEVO_REGLAMENTO_simb_CE)." },
+  { id:"hermes-proyectos-cef", grupo:"Transporte",subgrupo:"Red TEN-T y corredores", label:"Proyectos cofinanciados con CEF", tipo:"punto", on:false, color:"#7c3aed", fichero:"datos/hermes/hermes-proyectos-cef.geojson", radio:4.5,
+    nota:"244 objetos con ficha. Fuente: visor Hermes del MITMA (PROYECTOS_CEF)." },
+  { id:"hermes-proyectos-cef-atlantico", grupo:"Transporte",subgrupo:"Red TEN-T y corredores", label:"Proyectos CEF en el corredor Atlántico", tipo:"punto", on:false, color:"#7c3aed", fichero:"datos/hermes/hermes-proyectos-cef-atlantico.geojson", radio:4.5,
+    nota:"78 objetos con ficha. Fuente: visor Hermes del MITMA (PROYECTOS_CEF)." },
+  { id:"hermes-proyectos-cef-mediterraneo", grupo:"Transporte",subgrupo:"Red TEN-T y corredores", label:"Proyectos CEF en el corredor Mediterráneo", tipo:"punto", on:false, color:"#7c3aed", fichero:"datos/hermes/hermes-proyectos-cef-mediterraneo.geojson", radio:4.5,
+    nota:"93 objetos con ficha. Fuente: visor Hermes del MITMA (PROYECTOS_CEF)." },
+  { id:"hermes-proyectos-cef-fuera", grupo:"Transporte",subgrupo:"Red TEN-T y corredores", label:"Proyectos CEF fuera de corredores", tipo:"punto", on:false, color:"#7c3aed", fichero:"datos/hermes/hermes-proyectos-cef-fuera.geojson", radio:4.5,
+    nota:"120 objetos con ficha. Fuente: visor Hermes del MITMA (PROYECTOS_CEF)." },
+  { id:"hermes-carreteras-actuaciones", grupo:"Transporte",subgrupo:"Red TEN-T y corredores", label:"Carreteras con actuaciones planificadas", tipo:"linea", on:false, color:"#7c3aed", fichero:"datos/hermes/hermes-carreteras-actuaciones.geojson", radio:4.5,
+    nota:"10 objetos con ficha. Fuente: visor Hermes del MITMA (8_ACTUACIONES_PLANIFICADAS)." },
+  { id:"hermes-proyectos-atlantico", grupo:"Transporte",subgrupo:"Red TEN-T y corredores", label:"Proyectos del corredor Atlántico", tipo:"punto", on:false, color:"#7c3aed", fichero:"datos/hermes/hermes-proyectos-atlantico.geojson", radio:4.5,
+    nota:"101 objetos con ficha. Fuente: visor Hermes del MITMA (8_ACTUACIONES_PLANIFICADAS)." },
+  { id:"hermes-proyectos-mediterraneo", grupo:"Transporte",subgrupo:"Red TEN-T y corredores", label:"Proyectos del corredor Mediterráneo", tipo:"punto", on:false, color:"#7c3aed", fichero:"datos/hermes/hermes-proyectos-mediterraneo.geojson", radio:4.5,
+    nota:"154 objetos con ficha. Fuente: visor Hermes del MITMA (8_ACTUACIONES_PLANIFICADAS)." },
+  { id:"hermes-estaciones-alternativos", grupo:"Transporte",subgrupo:"Energía para la movilidad", label:"Estaciones de servicio con combustibles alternativos (bioetanol, biodiésel, GNC, GLP)", tipo:"punto", on:false, color:"#16a34a", fichero:"datos/hermes/hermes-estaciones-alternativos.geojson", radio:4.5,
+    nota:"11557 objetos con ficha. Fuente: visor Hermes del MITMA (7__COMBUSTIBLES_ALTERNATIVOS)." },
+  { id:"hermes-afir-h26-tramos", grupo:"Transporte",subgrupo:"Energía para la movilidad", label:"Corredor AFIR H26: tramos de carga para ligeros", tipo:"linea", on:false, color:"#16a34a", fichero:"datos/hermes/hermes-afir-h26-tramos.geojson", radio:4.5,
+    nota:"349 objetos con ficha. Fuente: visor Hermes del MITMA (AFIR_LIGEROS)." },
+  { id:"hermes-afir-h28-basica-tramos", grupo:"Transporte",subgrupo:"Energía para la movilidad", label:"Corredor AFIR H28: tramos, red básica", tipo:"linea", on:false, color:"#16a34a", fichero:"datos/hermes/hermes-afir-h28-basica-tramos.geojson", radio:4.5,
+    nota:"316 objetos con ficha. Fuente: visor Hermes del MITMA (AFIR_LIGEROS)." },
+  { id:"hermes-afir-h28-global-tramos", grupo:"Transporte",subgrupo:"Energía para la movilidad", label:"Corredor AFIR H28: tramos, red global", tipo:"linea", on:false, color:"#16a34a", fichero:"datos/hermes/hermes-afir-h28-global-tramos.geojson", radio:4.5,
+    nota:"994 objetos con ficha. Fuente: visor Hermes del MITMA (AFIR_LIGEROS)." },
+  { id:"hermes-afir-h31-global-tramos", grupo:"Transporte",subgrupo:"Energía para la movilidad", label:"Corredor AFIR H31: tramos, red global", tipo:"linea", on:false, color:"#16a34a", fichero:"datos/hermes/hermes-afir-h31-global-tramos.geojson", radio:4.5,
+    nota:"994 objetos con ficha. Fuente: visor Hermes del MITMA (AFIR_LIGEROS)." },
+  { id:"hermes-afir-h36-global-tramos", grupo:"Transporte",subgrupo:"Energía para la movilidad", label:"Corredor AFIR H36: tramos, red global", tipo:"linea", on:false, color:"#16a34a", fichero:"datos/hermes/hermes-afir-h36-global-tramos.geojson", radio:4.5,
+    nota:"717 objetos con ficha. Fuente: visor Hermes del MITMA (AFIR_LIGEROS)." },
+  { id:"hermes-afir-puntos", grupo:"Transporte",subgrupo:"Energía para la movilidad", label:"Corredores AFIR: puntos de recarga para ligeros (H26, H28, H31, H36)", tipo:"punto", on:false, color:"#16a34a", fichero:"datos/hermes/hermes-afir-puntos.geojson", radio:4.5,
+    nota:"10753 objetos con ficha. Fuente: visor Hermes del MITMA (AFIR_LIGEROS)." },
+  { id:"hermes-gaus", grupo:"Transporte",subgrupo:"Mercancías y logística", label:"Zonificación GAUS (grandes áreas urbanas)", tipo:"poligono", on:false, color:"#a16207", fichero:"datos/hermes/hermes-gaus.geojson", radio:4.5,
+    nota:"2273 objetos con ficha. Fuente: visor Hermes del MITMA (zonificacion_gaus)." },
+  { id:"hermes-pernoctaciones", grupo:"Transporte",subgrupo:"Mercancías y logística", label:"Pernoctaciones de camiones (16 de octubre)", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/Pernocactiones_Nommon/MapServer", arcgisCapa:159, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/Pernocactiones_Nommon/MapServer/159", opacidad:.85, zoomMin:9, ocultaHasta:9,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (8220 objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-pernoctaciones-verano", grupo:"Transporte",subgrupo:"Mercancías y logística", label:"Pernoctaciones de camiones (27 de agosto)", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/Pernocactiones_Nommon/MapServer", arcgisCapa:155, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/Pernocactiones_Nommon/MapServer/155", opacidad:.85, zoomMin:9, ocultaHasta:9,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (8220 objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"hermes-pernoctaciones-nadie", grupo:"Transporte",subgrupo:"Mercancías y logística", label:"Pernoctaciones de camiones: zonas sin pernoctación (27 de agosto)", tipo:"poligono", on:false, color:"#a16207", fichero:"datos/hermes/hermes-pernoctaciones-nadie.geojson", radio:4.5,
+    nota:"88 objetos con ficha. Fuente: visor Hermes del MITMA (Pernocactiones_Nommon)." },
+  { id:"hermes-pernoctaciones-menos10", grupo:"Transporte",subgrupo:"Mercancías y logística", label:"Pernoctaciones de camiones: menos de 10 (27 de agosto)", tipo:"poligono", on:false, color:"#a16207", fichero:"datos/hermes/hermes-pernoctaciones-menos10.geojson", radio:4.5,
+    nota:"121 objetos con ficha. Fuente: visor Hermes del MITMA (Pernocactiones_Nommon)." },
+  { id:"dana-ferrocarriles", grupo:"Transporte",subgrupo:"DANA octubre 2024", label:"DANA 2024: ferrocarriles afectados", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/ESPECIAL_DANA/MapServer", arcgisCapa:3, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/ESPECIAL_DANA/MapServer/3", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (1182 objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"dana-tramos-cortados", grupo:"Transporte",subgrupo:"DANA octubre 2024", label:"DANA 2024: tramos de carretera cortados", tipo:"linea", on:false, color:"#e11d48", fichero:"datos/hermes/dana-tramos-cortados.geojson", radio:4.5,
+    nota:"45 objetos con ficha. Fuente: visor Hermes del MITMA (ESPECIAL_DANA)." },
+  { id:"dana-redes", grupo:"Transporte",subgrupo:"DANA octubre 2024", label:"DANA 2024: redes de transporte", tipo:"wms", on:false, servicioArcgis:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/ESPECIAL_DANA/MapServer", arcgisCapa:9, url:"https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/ESPECIAL_DANA/MapServer/9", opacidad:.85,
+    atribucion:"© MITMA · Visor Hermes (CC BY 4.0)", nota:"Imagen por teselas del servicio ArcGIS de Hermes (sin objetos); el clic consulta los atributos del tramo o punto. Sin ficha por objeto." },
+  { id:"dana-paradas-cercanias", grupo:"Transporte",subgrupo:"DANA octubre 2024", label:"DANA 2024: paradas de Cercanías", tipo:"punto", on:false, color:"#e11d48", fichero:"datos/hermes/dana-paradas-cercanias.geojson", radio:4.5,
+    nota:"78 objetos con ficha. Fuente: visor Hermes del MITMA (ESPECIAL_DANA)." },
+  { id:"dana-servicios-sustitutivos", grupo:"Transporte",subgrupo:"DANA octubre 2024", label:"DANA 2024: servicios sustitutivos", tipo:"linea", on:false, color:"#e11d48", fichero:"datos/hermes/dana-servicios-sustitutivos.geojson", radio:4.5,
+    nota:"5 objetos con ficha. Fuente: visor Hermes del MITMA (ESPECIAL_DANA)." },
+  { id:"dana-viajes", grupo:"Transporte",subgrupo:"DANA octubre 2024", label:"DANA 2024: viajes principales entre municipios afectados", tipo:"linea", on:false, color:"#e11d48", fichero:"datos/hermes/dana-viajes.geojson", radio:4.5,
+    nota:"190 objetos con ficha. Fuente: visor Hermes del MITMA (ESPECIAL_DANA)." },
+  { id:"dana-variacion", grupo:"Transporte",subgrupo:"DANA octubre 2024", label:"DANA 2024: variación 29-30 de octubre", tipo:"poligono", on:false, color:"#e11d48", fichero:"datos/hermes/dana-variacion.geojson", radio:4.5,
+    nota:"286 objetos con ficha. Fuente: visor Hermes del MITMA (ESPECIAL_DANA)." },
+  { id:"dana-diferencia", grupo:"Transporte",subgrupo:"DANA octubre 2024", label:"DANA 2024: diferencia 29-30 de octubre", tipo:"poligono", on:false, color:"#e11d48", fichero:"datos/hermes/dana-diferencia.geojson", radio:4.5,
+    nota:"286 objetos con ficha. Fuente: visor Hermes del MITMA (ESPECIAL_DANA)." },
   { id:"nap-metro", grupo:"Transporte",subgrupo:"Transporte ferroviario", label:"Paradas de Metro de Madrid", tipo:"punto", on:false,
     color:"#38bdf8", fichero:"datos/nap_paradas_metro-madrid.geojson", radio:3.4,
     zoomMin:9, popupTitulo:"nombre" },
@@ -4972,6 +5246,7 @@ const VALORES = {
   via_pk: "Punto kilométrico real sobre la vía", via_pkteorico: "Punto kilométrico teórico de la línea",
   estacion_ign: "Estación (nomenclátor del IGN)", estacion_adif: "Estación (Adif)",
   poblacion: "Población del informe", sin_geo: "Sin coordenadas",
+  no_aplica: "No aplica",
   arrollamiento: "Arrollamiento", descarrilamiento: "Descarrilamiento", colision: "Colisión",
   fallos_senal: "Fallo de señalización", paso_a_nivel: "Paso a nivel", incendio: "Incendio",
   // tipos de vía de OSM que llegan en los carriles bici
@@ -6060,6 +6335,32 @@ function consultaWMS(c, ll, zoom) {
   for (const [k,v] of Object.entries(params)) u.searchParams.set(k,v);
   return u.href;
 }
+/* Servicios ArcGIS de Hermes (MITMA): no tienen WMS, así que la imagen se pide a `/export` tesela a
+   tesela (misma caja que pintaría Leaflet, en 4326, y el servidor la devuelve en 3857) y el clic se
+   resuelve con `/identify`, que devuelve los atributos en JSON. Es la vía para las capas del visor
+   que pesan 70-90 MB como vector (IMD por tramo, titularidad, tipo de vía...). */
+function consultaArcgis(c, ll, zoom) {
+  const centro = mapa.project(ll, zoom);
+  const a = mapa.unproject(centro.subtract([128,128]), zoom);
+  const b = mapa.unproject(centro.add([128,128]), zoom);
+  const u = new URL(c.servicioArcgis + "/identify");
+  const params = {geometry:ll.lng.toFixed(6) + "," + ll.lat.toFixed(6), geometryType:"esriGeometryPoint", sr:4326,
+    layers:"all:" + c.arcgisCapa, tolerance:8,
+    mapExtent:[a.lng, b.lat, b.lng, a.lat].map(v => v.toFixed(6)).join(","),
+    imageDisplay:"256,256,96", returnGeometry:false, f:"json"};
+  for (const [k,v] of Object.entries(params)) u.searchParams.set(k,v);
+  return u.href;
+}
+const TeselasArcgis = L.TileLayer.extend({
+  getTileUrl(coords) {
+    const z = this._getZoomForUrl(), t = this.getTileSize();
+    const nw = this._crs.pointToLatLng(coords.scaleBy(t), z);
+    const se = this._crs.pointToLatLng(coords.scaleBy(t).add(t), z);
+    const bb = [nw.lng, se.lat, se.lng, nw.lat].map(v => v.toFixed(6)).join(",");
+    return this.options.servicio + "/export?bbox=" + bb + "&bboxSR=4326&imageSR=3857&size=256,256" +
+      "&format=png24&transparent=true&layers=show:" + this.options.arcgisCapa + "&f=image";
+  }
+});
 mapa.on("click", e => {
   if (MODO_PUNTO || e.sourceTarget !== mapa || e.originalEvent?._stopped) return;
   const activas = CAPAS.filter(c => c.tipo === "wms" && mapa.hasLayer(capas[c.id]) && capas[c.id].getLayers().length);
@@ -6070,7 +6371,7 @@ mapa.on("click", e => {
     const titulo = document.createElement("h4"), info = document.createElement("div"), link = document.createElement("a");
     titulo.textContent = c.label;
     info.textContent = "Consultando atributos…";
-    link.href = consultaWMS(c,e.latlng,mapa.getZoom());
+    link.href = c.servicioArcgis ? consultaArcgis(c,e.latlng,mapa.getZoom()) : consultaWMS(c,e.latlng,mapa.getZoom());
     link.target = "_blank"; link.rel = "noopener";
     link.textContent = "Consulta original · " + new URL(c.url).hostname;
     caja.append(titulo,info,link);
@@ -6083,6 +6384,8 @@ mapa.on("click", e => {
       if (!r.ok) throw Error();
       return (c.infoWms === "text/plain" || c.infoWms === "text/html") ? r.text() : r.json();
     }).then(d => {
+      // `/identify` de ArcGIS devuelve {results:[{attributes}]}: se convierte a la forma GeoJSON.
+      if (d && Array.isArray(d.results)) d = {features: d.results.map(r => ({properties: r.attributes}))};
       if (typeof d === "string") {
         // El Catastro solo ofrece text/html: se le quitan etiquetas y hoja de estilo.
         if (c.infoWms === "text/html") {
@@ -7340,7 +7643,11 @@ function cargar(c) {
       pane.style.pointerEvents = "none";
       pane.style.opacity = Number($("#op").value)/100;
     }
-    const capa = L.tileLayer.wms(c.url, {
+    const capa = c.servicioArcgis ? new TeselasArcgis(null, {
+      pane:"wmsPane", maxZoom:19, updateWhenZooming:false, servicio:c.servicioArcgis, arcgisCapa:c.arcgisCapa,
+      opacity: c.opacidad != null ? c.opacidad : 1, attribution: c.atribucion || "",
+      zIndex: c.zIndex != null ? c.zIndex : 350
+    }) : L.tileLayer.wms(c.url, {
       pane:"wmsPane", maxZoom:19, updateWhenZooming:false,
       layers: c.wmsCapa,
       format: c.formato || "image/png",
@@ -7359,7 +7666,7 @@ function cargar(c) {
     });
     capas[c.id].addLayer(capa);
     const el = document.getElementById("n-" + c.id);
-    if (el) el.textContent = "WMS";
+    if (el) el.textContent = c.servicioArcgis ? "teselas" : "WMS";
     conteo[c.id] = 0;
     return;
   }

@@ -172,6 +172,9 @@ ORIGEN = {
     # Informes de investigación ferroviarios: JSON plano generado de los PDF oficiales (CIAF/ERA)
     "accidentes-ferroviarios": ("pdf", "Informes finales de investigación CIAF/ERA, estructurados y "
                                            "geolocalizados en el repositorio era-visor (JSON)"),
+    # Capas del visor Hermes descargadas por scripts/hermes_visor.py: servicio web del organismo.
+    **{_c["id"]: ("api", "Servicio web ArcGIS del visor Hermes (MITMA)")
+       for _c in leer("hermes/_recibo_hermes_visor.json", {}).get("capas", [])},
     # Registros administrativos del organismo, descargados como catálogo/fichero
     "parques-eolicos": ("fichero", "Registro de instalaciones de producción (MITECO)"),
     "plantas-solares": ("fichero", "Registro de instalaciones de producción (MITECO)"),
@@ -274,6 +277,19 @@ def main():
             "features": c.get("features"),
             "url": HERMES["url"],
             "metodo": "%s/%d — %s" % (c.get("servicio"), c.get("layer", 0), HERMES["metodo"]),
+        }
+    # Las capas del visor Hermes que entraron luego (scripts/hermes_visor.py): mismo organismo y
+    # licencia; sólo las de vector llevan ficha (las de teselas son imagen sin objetos propios).
+    hv = leer("hermes/_recibo_hermes_visor.json", {})
+    for c in hv.get("capas", []):
+        fuentes[c["id"]] = {
+            "capa": c["id"], "titulo": c.get("descripcion"),
+            "fuente": HERMES["nombre"], "editor": HERMES["editor"],
+            "licencia": hv.get("licencia", HERMES["licencia"]),
+            "actualizado": None, "descargado": hv.get("descargado", HOY),
+            "features": c.get("features"),
+            "url": c.get("url", HERMES["url"]),
+            "metodo": "%s · %s" % (c.get("como", "query ArcGIS"), c.get("servicio", "")),
         }
 
     # I-ReWater: un recibo por capa descargada
