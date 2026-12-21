@@ -151,7 +151,11 @@ Reglas, sin excepciones:
     punto, trae las medidas de cada estación) o es.capa.agregado con operacion max/min y el campo.
     Para «el último dato de las estaciones» usa es.capa.consulta con filtros {"dato_reciente": true}
     y campos nombre, tipo, oleaje_hm0, oleaje_tp, oleaje_dir, temp_agua, nivel_mar, ult_fecha: sin ese
-    filtro la muestra cae en antenas de radar, que no miden. Di el valor, la unidad, la estación y la hora del dato."""
+    filtro la muestra cae en antenas de radar, que no miden. Di el valor, la unidad, la estación y la hora del dato.
+    Para una estación por nombre usa es.capa.consulta con filtros {"nombre": "Bilbao"} (coincide por
+    contener, sin tildes) o es.capa.cerca con sus coordenadas. Si una búsqueda por nombre devuelve 0,
+    NO rectifiques una cifra que ya te dio una herramienta ni digas que la estación no existe: prueba
+    con una palabra más corta del nombre o con es.capa.cerca antes de contestar."""
 
 
 # --------------------------------------------------------------------------

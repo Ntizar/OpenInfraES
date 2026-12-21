@@ -1640,6 +1640,17 @@ def _cumple(valor, cond) -> bool:
             if op == "!=":
                 return n != objetivo
             return n == objetivo
+    # Texto: igualdad exacta, y si no, «contiene» para nombres (una boya se llama «Boya Costera de
+    # Bilbao II»: filtrar por nombre="Bilbao" devolvía 0 y el chat contestaba que no existía).
+    # Con «~» se exige contener: nombre="~Bilbao". Con menos de 4 letras solo vale la igualdad.
+    if valor is not None and isinstance(valor, str):
+        a, b = _norm(valor), _norm(s)
+        if a == b:
+            return True
+        if s.startswith("~"):
+            return _norm(s[1:]) in a
+        if len(b) >= 4 and not re.search(r"\d", b):
+            return b in a
     return _norm(valor) == _norm(s)
 
 
