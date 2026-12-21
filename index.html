@@ -3378,6 +3378,13 @@ Object.entries(grupos).sort(([a],[b]) => a.localeCompare(b, "es")).forEach(([nom
     `${c.tipo === "poligono" ? "border-color:" + colorSeguro(c.color, "#94a3b8") : ""}"></span>` +
     `<span class="txt">${esc(c.label)}</span><span class="n" id="n-${esc(c.id)}"></span>` +
     `<button class="inf" data-info="${esc(c.id)}" title="Qué es esta capa" aria-label="Qué es esta capa">i</button></label>`).join("");
+  if (lista.some(c => c.id === "sismos")) {
+    const perfil = document.createElement("button");
+    perfil.className = "chip";
+    perfil.textContent = "Terremotos · 3D y evolución";
+    perfil.onclick = () => location.assign("sismos.html");
+    d.querySelector(".grupo-t").after(perfil);
+  }
   if (nombre === "Transporte") {
     const rutas = document.createElement("button");
     rutas.className = "chip";

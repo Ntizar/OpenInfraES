@@ -26,6 +26,25 @@ PARAMS = {
 }
 
 
+def archivar(eventos):
+    """Última revisión por ID. Mantiene el signo de la coordenada vertical EMSC."""
+    ruta = os.path.join(RAIZ, "datos", "hipocentros.json")
+    anteriores = {}
+    if os.path.exists(ruta):
+        with open(ruta, encoding="utf-8") as archivo:
+            anteriores = json.load(archivo)
+    for evento in eventos:
+        p = evento["properties"]
+        if p.get("id_evento") and p.get("hora"):
+            anteriores[p["id_evento"]] = [
+                p["hora"], *evento["geometry"]["coordinates"][:2],
+                p.get("profundidad_km"), p.get("magnitud"), p.get("lugar"),
+                p.get("tipo_magnitud")]
+    with open(ruta + ".tmp", "w", encoding="utf-8") as archivo:
+        json.dump(anteriores, archivo, sort_keys=True, ensure_ascii=False)
+    os.replace(ruta + ".tmp", ruta)
+
+
 def main():
     ini = (date.today() - timedelta(days=DIAS)).isoformat()
     params = dict(PARAMS, starttime=ini)
@@ -55,6 +74,9 @@ def main():
             "geometry": {"type": "Point", "coordinates": [coords[0], coords[1]]},
         })
 
+    if not feats:
+        raise ValueError("EMSC sin eventos válidos")
+    archivar(feats)
     feats.sort(key=lambda x: (x["properties"].get("hora") or ""), reverse=True)
     json.dump({"type": "FeatureCollection", "features": feats},
               open(DEST, "w", encoding="utf-8"), ensure_ascii=False)

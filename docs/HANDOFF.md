@@ -73,3 +73,13 @@ Actualización PR 27 · Registro en chat, WMS hasta zoom 19, umbral estático MD
 ### Cartografía · continuación del PR 27
 
 Base 6ae5b30. El comparador guarda vuelo y corte en el hash. Las capas WMS usan un panel Leaflet independiente de los filtros del fondo. scripts/mapas_espana.py resuelve nombres del visor para chat y MCP. Ejecutar python -m unittest scripts.test_mapas_espana scripts.test_inundacion scripts.test_chat_router. GetMap comprobado en muestras de Madrid y Zaragoza, SIGPAC usa /wms/ows 1.3.0. No se ha añadido Catastro INSPIRE por respuestas 503. Verificar de nuevo antes de incorporarlo. No contar campañas como cobertura nacional completa.
+
+### Sismos 3D · base 60b1e02
+Riesgo → Terremotos · 3D y evolución (sismos.html). EMSC-CSEM, bbox y condiciones de la capa sismos.
+Se recuperó la última instantánea diaria de datos/sismos.geojson en main del 29/11 al 21/12/2026
+y se aplicó scripts.sismos.archivar de antiguo a nuevo. 326 ID únicos del 22/11 al 20/12.
+datos/hipocentros.json guarda por ID [UTC, lon, lat, z km EMSC, magnitud, región, tipo].
+Publicar ese archivo junto al semanal en cada ejecución de scripts/sismos.py. No está en el
+paquete horario de canal_datos. El visor combina ambos y prioriza el semanal.
+Sin garantía de exhaustividad. No interpolar lagunas. Perfil proyectado O–E sin relieve.
+Chromium 1440 y 390, 264 en zona inicial, 51 Canarias. Pendiente CI completa y comprobar producción.

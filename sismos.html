@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sismicidad · OpenInfraES</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09131e;color:#eef6fa;font:14px system-ui;--line:#263948;--muted:#a3b8c9}main,header{max-width:1450px;margin:auto;padding:0 4%}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{height:60px;border-bottom:1px solid var(--line)}b{font-size:19px;letter-spacing:-.7px}em,a{font-style:normal;color:#61dfcd;text-decoration:none}h1{font-size:clamp(25px,3vw,39px);letter-spacing:-1.3px;margin:0}p,small,footer{color:var(--muted);margin:5px 0;font-size:13px}.intro{margin:20px 0 15px}button,select{background:#122333;color:inherit;border:1px solid #354959;border-radius:7px;padding:8px 12px;font:inherit;cursor:pointer}button:hover,button[aria-pressed=true]{color:#70edda;border-color:#51cabb;background:#123536}section{border:1px solid var(--line);border-radius:14px;background:#0e1c29;overflow:hidden}.scene{position:relative;background:radial-gradient(ellipse at 48% 47%,#193345,#0a1723 73%)}canvas{display:block;width:100%;height:clamp(390px,49vh,610px);touch-action:none;cursor:grab}.hud{position:absolute;top:17px;left:20px;pointer-events:none}.hud strong{font-size:32px;display:block}.hud span{color:#98b3c6;font-size:12px}.bar{padding:10px 16px;border-top:1px solid var(--line)}nav{gap:5px;justify-content:flex-start}.chart{margin:14px 0;padding:16px 20px}h2{font-size:17px;margin:0}.grid{display:grid;grid-template-columns:104px repeat(29,minmax(0,1fr)) 44px;gap:3px;align-items:center;margin-top:12px;font-size:12px;font-variant-numeric:tabular-nums}.grid button{min-width:0;padding:0;border:0;background:none;text-align:left;font-size:12px;height:20px}.grid .cell{border-radius:3px;text-align:center;color:#fff}.cell:hover,.cell.sel{outline:1px solid white}.sum{text-align:right;font-weight:700}.grid small{font-size:10px;white-space:nowrap}footer{margin-bottom:20px}#detail{color:#b6ccdc}input{accent-color:#58dacc;max-width:110px}
+@media(max-width:700px){header{height:48px}main{padding:0 10px}.grid{grid-template-columns:75px repeat(29,minmax(0,1fr)) 25px;gap:1px}.grid button,.grid small{font-size:10px}.cell{font-size:0!important}.chart{padding:12px 8px}button,select{font-size:12px;padding:7px}.hud{left:10px;top:8px}.hud strong{font-size:22px}canvas{height:345px}.bar{padding:9px}.intro{margin:12px 0}.grid small{font-size:9px}.grid small:nth-child(30){transform:translateX(-22px)}}
+</style>
+<header><b>OpenInfra<em>ES</em></b><a href="index.html#c=sismos">← Volver al visor</a></header>
+<main>
+<div class="row intro"><div><h1>Sismicidad en profundidad</h1><p id="period">Cargando catálogo…</p></div>
+<nav><select id="zone" aria-label="Zona"><option>Península, Baleares y entorno</option><option>Canarias</option><option>Granada y Alborán</option><option>Pirineos</option><option>Golfo de Cádiz</option><option>Todo el catálogo</option></select>
+<select id="mag" aria-label="Magnitud mínima"><option value="-99">Todas las magnitudes</option><option value="2">M ≥ 2</option><option value="3">M ≥ 3</option><option value="4">M ≥ 4</option></select></nav></div>
+<section><div class="scene"><canvas aria-label="Hipocentros. Arrastra para girar y pulsa un punto para ver su ficha."></canvas>
+<div class="hud"><span id="when"></span><strong id="total"></strong><span id="leader"></span></div></div>
+<div class="row bar"><nav id="modes"><button>3D</button><button>Mapa</button><button>Perfil</button></nav>
+<small id="detail">Arrastra para girar · Pulsa un sismo · Tamaño según magnitud</small>
+<label>Escala vertical <select id="scale"><option>1</option><option>2</option><option selected>4</option><option>8</option></select> ×</label></div></section>
+<section class="chart"><div class="row"><div><h2>Actividad diaria por profundidad</h2><p>Elige una franja o un día. La última columna suma los 29 días.</p></div>
+<nav><button id="prev" aria-label="Periodo anterior">‹</button><button id="next" aria-label="Periodo siguiente">›</button><button id="play">▶ Reproducir</button><button id="reset">Ver todo</button></nav></div>
+<div class="grid" id="grid"></div></section>
+<footer id="note"></footer><footer><a href="https://www.seismicportal.eu/">EMSC-CSEM ↗</a> · Horas UTC · Límites provinciales de OpenInfraES · Plano de referencia a 0 km. El perfil proyecta toda la zona de oeste a este. Los recuentos dependen de la cobertura del catálogo y no indican peligrosidad.</footer>
+</main>
+<script type="module">
+const $=id=>document.getElementById(id), canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d')
+const colors=['#ffe177','#ff985e','#ff607e','#c498ff','#699fff','#63e3e1']
+const edges=[0,10,30,70,150,300,Infinity]
+const labels=colors.map((_,i)=>i===5?'≥300 km':edges[i]+'–'+edges[i+1]+' km')
+const boxes=[[-11,35,5,44.5],[-19.5,27,-12,30.5],[-5.7,35,-1.7,38],[-2,42,3.5,43.6],[-10,35,-5.7,37.5],[-19.5,27,5,44.5]]
+const day=86400000, iso=t=>new Date(t).toISOString().slice(0,10)
+const date=t=>new Date(t).toLocaleDateString('es-ES',{day:'numeric',month:'short',timeZone:'UTC'})
+let mode=0, angle=-.16, tilt=.70, band=-1, cursor=-1, timer, hits=[],end,latest,events,land,rows,box
+async function get(path){
+ const r=await fetch('datos/'+path)
+ if(!r.ok)throw Error(path)
+ return r.json()
+}
+async function start(){
+ const [history,live,geo]=await Promise.all([get('hipocentros.json'),get('sismos.geojson'),get('gis-provincia.geojson')])
+ for(const f of live.features){
+  const p=f.properties
+  if(p.id_evento)history[p.id_evento]=[p.hora,...f.geometry.coordinates.slice(0,2),p.profundidad_km,p.magnitud,p.lugar,p.tipo_magnitud]
+ }
+ events=Object.values(history).map(([time,x,y,z,m,name,type])=>({
+  time,x,y,m,name,type,t:Date.parse(time.slice(0,10)),d:-z,
+  b:Number.isFinite(z)&&z<=0?colors.findIndex((_,i)=>-z<edges[i+1]):-1
+ })).filter(e=>Number.isFinite(e.t))
+ if(!events.length)throw Error('catálogo vacío')
+ latest=end=events.reduce((a,e)=>Math.max(a,e.t),0)
+ land=geo.features.flatMap(f=>f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates)
+ refresh()
+}
+function refresh(){
+ box=boxes[$('zone').selectedIndex]
+ const [w,s,e,n]=box, start=end-28*day, min=+$('mag').value
+ rows=events.filter(r=>r.t>=start&&r.t<=end&&r.x>=w&&r.x<=e&&r.y>=s&&r.y<=n&&(min===-99||r.m!=null&&r.m>=min))
+ $('period').textContent=date(start)+' – '+date(end)+' '+iso(end).slice(0,4)+'   ·   '+$('zone').value
+ $('next').disabled=end===latest
+ $('prev').disabled=!events.some(r=>r.t<start)
+ const counts=colors.map(()=>Array(29).fill(0))
+ for(const r of rows)if(r.b>=0)counts[r.b][(r.t-start)/day]++
+ const grid=$('grid');grid.replaceChildren()
+ const peak=Math.max(1,...counts.flat())
+ function add(tag,txt){let el=document.createElement(tag);el.textContent=txt;grid.append(el);return el}
+ add('small','Profundidad')
+ for(let j=0;j<29;j++)add('small',j%7===0?date(start+j*day):'')
+ add('small','Total').className='sum'
+ counts.forEach((line,i)=>{
+  const label=add('button','● '+labels[i]);label.style.color=colors[i]
+  label.style.opacity=band<0||band===i?1:.45
+  label.onclick=()=>{band=band===i?-1:i;refresh()}
+  line.forEach((v,j)=>{
+   const c=add('button',v||'')
+   c.className='cell'+(cursor===j?' sel':'')
+   c.style.background=v?colors[i]+Math.round(62+193*v/peak).toString(16):'#192c3b'
+   if(v>peak*.52)c.style.color='#071623'
+   c.title=date(start+j*day)+' · '+labels[i]+' · '+v+' sismos'
+   c.setAttribute('aria-label',c.title)
+   c.onclick=()=>{stop();cursor=cursor===j?-1:j;refresh()}
+  })
+  add('span',line.reduce((a,b)=>a+b,0)).className='sum'
+ })
+ $('note').textContent='Sin profundidad utilizable: '+rows.filter(r=>r.b<0).length+' (excluidos). A 0 km según la fuente: '+rows.filter(r=>r.b>=0&&r.d===0).length+'. Cada intervalo incluye su límite inferior. Una celda vacía indica ausencia de registros.'
+ $('detail').textContent='Arrastra para girar · Pulsa un sismo · Tamaño según magnitud'
+ draw()
+}
+function draw(){
+ if(!rows)return
+ const W=canvas.clientWidth,H=canvas.clientHeight, ratio=Math.min(2,devicePixelRatio)
+ canvas.width=W*ratio;canvas.height=H*ratio;ctx.scale(ratio,ratio)
+ const [west,south,east,north]=box, mx=(west+east)/2,my=(south+north)/2
+ const dx=111.2*Math.cos(my*Math.PI/180),dy=111.2
+ const a=mode?0:angle,t=mode===1?Math.PI/2:mode===2?0:tilt
+ const ca=Math.cos(a),sa=Math.sin(a),ct=Math.cos(t),st=Math.sin(t)
+ const X=(east-west)*dx,Y=(north-south)*dy,Z=+$('scale').value
+ const maxD=Math.ceil(rows.reduce((m,r)=>r.b<0?m:Math.max(m,r.d),30)/10)*10
+ const height=(Y*Math.abs(ca)+X*Math.abs(sa))*st+maxD*Z*ct
+ const k=Math.min((W-70)/(X*Math.abs(ca)+Y*Math.abs(sa)),(H-(W<650?110:52))/height)
+ function project(lon,lat,d=0){
+  const x=(lon-mx)*dx,y=(my-lat)*dy
+  return [W/2-9+k*(ca*x-sa*y),H/2+(W<650?30:0)+k*((sa*x+ca*y)*st+(d-maxD/2)*Z*ct)]
+ }
+ const corners=[[west,north],[east,north],[east,south],[west,south]]
+ function path(pts){ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y))}
+ function stroke(color,width=1){ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke()}
+ function line(p,q,color){path([p,q]);stroke(color)}
+ const frame=d=>corners.map(([x,y])=>project(x,y,d))
+ ctx.font='12px system-ui'
+ if(mode!==1){
+  frame(0).forEach((p,i)=>line(p,frame(maxD)[i],'#40596a'))
+  const right=frame(0).reduce((j,p,i,l)=>p[0]>l[j][0]?i:j,0)
+  const ticks=Math.max(1,Math.min(5,Math.floor(maxD*Z*k*ct/24)))
+  for(let i=0;i<=ticks;i++){
+   const d=Math.round(i*maxD/ticks),pts=frame(d)
+   path(pts);ctx.closePath();stroke('#334a5b')
+   ctx.fillStyle='#98b2c4';ctx.fillText(d+' km',pts[right][0]+5,pts[right][1]+4)
+  }
+ }
+ if(mode!==2){
+  ctx.save();path(frame(0));ctx.closePath();ctx.clip()
+  for(let i=1;i<10;i++){
+   const x=west+(east-west)*i/10,y=south+(north-south)*i/10
+   line(project(x,north),project(x,south),'#233b4d')
+   line(project(west,y),project(east,y),'#233b4d')
+  }
+  for(const polygon of land){
+   path(polygon[0].map(([x,y])=>project(x,y)));ctx.closePath()
+   ctx.fillStyle='#324e60';ctx.fill();stroke('#7191a3',.75)
+  }
+  ctx.fillStyle='#d5e7ee';ctx.font='11px system-ui'
+  for(const [name,x,y] of [['Madrid',-3.7,40.42],['Barcelona',2.17,41.39],['Granada',-3.6,37.18],['Bilbao',-2.94,43.26],['Tenerife',-16.55,28.3],['Mallorca',2.95,39.6],['Cádiz',-6.3,36.53]]){
+   const [u,v]=project(x,y);ctx.fillText(name,u-12,v-6)
+  }
+  ctx.restore()
+ }else{ctx.fillStyle='#aec6d6';ctx.fillText('Oeste',frame(0)[0][0],frame(0)[0][1]-10);ctx.fillText('Este',frame(0)[1][0]-25,frame(0)[1][1]-10)}
+ const active=rows.filter(r=>r.b>=0&&(cursor<0||r.t===end+(cursor-28)*day))
+ const visible=active.filter(r=>band<0||r.b===band)
+ const sums=colors.map((_,i)=>active.filter(r=>r.b===i).length),peak=Math.max(...sums)
+ $('total').textContent=visible.length+' sismos'
+ $('when').textContent=cursor<0?'29 DÍAS · UTC':date(end+(cursor-28)*day)
+ $('leader').textContent=band>=0?labels[band]:peak?'Mayor actividad · '+labels.filter((_,i)=>sums[i]===peak).join(' / ')+' ('+peak+')':'Sin registros'
+ hits=visible.map(r=>({r,p:project(r.x,r.y,r.d)})).sort((a,b)=>a.p[1]-b.p[1])
+ if(mode===0)for(const {r,p} of hits)line(project(r.x,r.y),p,colors[r.b]+'47')
+ for(const {r,p:[x,y]} of hits){
+  ctx.beginPath();ctx.arc(x,y,Math.max(2,1.3+(r.m??0)*1.32)*(W<650?.72:1),0,Math.PI*2)
+  ctx.fillStyle=colors[r.b];ctx.shadowColor=colors[r.b];ctx.shadowBlur=6;ctx.fill();ctx.shadowBlur=0;stroke('#061421b0',.8)
+ }
+ Array.from($('modes').children).forEach((b,i)=>b.setAttribute('aria-pressed',mode===i))
+}
+let down
+canvas.onpointerdown=e=>{down=[e.clientX,e.clientY,angle,tilt];canvas.setPointerCapture(e.pointerId)}
+canvas.onpointermove=e=>{
+ if(!down||mode)return
+ angle=down[2]+(e.clientX-down[0])*.006
+ tilt=Math.min(1.48,Math.max(.06,down[3]+(e.clientY-down[1])*.006));draw()
+}
+canvas.onpointercancel=()=>down=null
+canvas.onpointerup=e=>{
+ const click=down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6;down=null
+ if(!click)return
+ let best=16
+ for(const {r,p} of hits){
+  const dist=Math.hypot(p[0]-e.offsetX,p[1]-e.offsetY)
+  if(dist>=best)continue
+  best=dist
+  $('detail').textContent=[r.name||[r.y,r.x].join(', '),r.time.slice(0,16).replace('T',' ')+' UTC','M '+(r.m??'—')+' '+(r.type||''),r.d+' km'].join(' · ')
+ }
+}
+Array.from($('modes').children).forEach((b,i)=>b.onclick=()=>{mode=i;draw()})
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ Reproducir'}
+$('play').onclick=()=>{
+ if(timer)return stop()
+ $('play').textContent='Ⅱ Pausar'
+ const advance=()=>{cursor=(cursor+1)%29;refresh();if(cursor===28)stop()}
+ timer=setInterval(advance,900);advance()
+}
+$('reset').onclick=()=>{stop();cursor=band=-1;angle=-.16;tilt=.70;refresh()}
+for(const id of ['zone','mag','scale'])$(id).onchange=refresh
+for(const id of ['prev','next'])$(id).onclick=()=>{stop();cursor=-1;end=Math.min(latest,end+(id==='prev'?-29:29)*day);refresh()}
+window.onresize=draw
+start().catch(()=>{$('period').textContent='No se pudo cargar el catálogo. Recarga la página para reintentar.'})
+</script></html>
