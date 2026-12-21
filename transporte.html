@@ -61,8 +61,15 @@
   <div id="res"></div>
   <h2>Modo de transporte</h2>
   <div id="modos"></div>
-  <h2>Empresa</h2>
+  <h2>Empresa de la red GTFS</h2>
   <select id="op"><option value="">Todas</option></select>
+  <h2>Concesiones de autobús</h2>
+  <label class="row"><input type="checkbox" id="proyectos" disabled> Mostrar rutas en proyecto</label>
+  <div id="detalle-proyectos" hidden>
+    <select id="anexo" aria-label="Anexo de concesiones"></select>
+    <select id="itinerario" aria-label="Itinerario del anexo"></select>
+    <div class="sub" id="estado-proyectos" role="status"></div>
+  </div>
 </div>
 <button id="home">España</button>
 <button id="plegar" aria-label="Panel">☰</button>
@@ -129,6 +136,80 @@ function aplicar() {
   });
   map.setFilter("stops", opSel ? ["==", ["get", "op"], opSel] : null);
   actualizarHud();
+}
+
+function prepararProyectos() {
+  const activar = document.getElementById("proyectos");
+  const detalle = document.getElementById("detalle-proyectos");
+  const anexo = document.getElementById("anexo");
+  const ruta = document.getElementById("itinerario");
+  const estado = document.getElementById("estado-proyectos");
+  const id = "corredores-bus";
+  let datos, ficha;
+  function filtrar() {
+    ficha?.remove();
+    const filtros = ["all"];
+    const limites = new maplibregl.LngLatBounds();
+    if (anexo.value) filtros.push(["==", ["get", "anexo"], anexo.value]);
+    if (ruta.value) filtros.push(["==", ["get", "pagina"], Number(ruta.value)]);
+    map.setFilter(id, filtros.length > 1 ? filtros : null);
+    let total = 0;
+    for (const {properties:p, geometry:g} of datos.features) {
+      if (anexo.value && p.anexo !== anexo.value) continue;
+      if (ruta.value && p.pagina !== Number(ruta.value)) continue;
+      total++;
+      for (const tramo of g.coordinates) for (const punto of tramo) limites.extend(punto);
+    }
+    estado.textContent = total + (total === 1 ? " ruta" : " rutas") + " · Ministerio de Transportes · Sin servicio confirmado";
+    if (total) map.fitBounds(limites, {padding: 36, maxZoom: 13});
+  }
+  anexo.onchange = () => {
+    ruta.replaceChildren(new Option("Todas las rutas", ""));
+    ruta.hidden = !anexo.value;
+    for (const {properties:p} of datos.features) {
+      if (p.anexo === anexo.value) ruta.add(new Option(p.nombre, p.pagina));
+    }
+    filtrar();
+  };
+  ruta.onchange = filtrar;
+  activar.onchange = async () => {
+    detalle.hidden = !activar.checked;
+    ficha?.remove();
+    if (map.getLayer(id)) {
+      map.setLayoutProperty(id, "visibility", activar.checked ? "visible" : "none");
+      return;
+    }
+    activar.disabled = true;
+    anexo.hidden = ruta.hidden = true;
+    estado.textContent = "Cargando itinerarios…";
+    try {
+      const res = await fetch("datos/corredores_bus.geojson");
+      if (!res.ok) throw new Error(res.status);
+      datos = await res.json();
+      map.addSource(id, {type:"geojson", data:datos});
+      map.addLayer({id, type:"line", source:id,
+        paint:{"line-color":"#2dd4bf", "line-width":3, "line-opacity":0.9}}, "stops");
+      const codigos = new Set(datos.features.map(f => f.properties.anexo));
+      anexo.replaceChildren(new Option("Todos los anexos", ""));
+      for (const codigo of codigos) anexo.add(new Option(codigo, codigo));
+      anexo.hidden = false;
+      anexo.onchange();
+    } catch (error) {
+      activar.checked = false;
+      estado.textContent = "No se pudieron cargar las rutas. Vuelve a activar la capa.";
+      console.error(error);
+    } finally { activar.disabled = false; }
+  };
+  activar.disabled = false;
+  if (location.hash === "#corredores-bus") {
+    activar.checked = true;
+    activar.onchange();
+  }
+  return (e, p) => {
+    ficha?.remove();
+    ficha = new maplibregl.Popup({offset: 6}).setLngLat(e.lngLat)
+      .setText(p.nombre + " · " + p.fase + " · " + p.anexo + " · pág. " + p.pagina).addTo(map);
+  };
 }
 
 function dibujar() {
@@ -272,12 +353,17 @@ map.addLayer({ id: "aeropuertos-txt", type: "symbol", source: "aeropuertos",
   map.on("mouseenter", "stops", () => map.getCanvas().style.cursor = "pointer");
   map.on("mouseleave", "stops", () => map.getCanvas().style.cursor = "");
 
+  const mostrarProyecto = prepararProyectos();
   // un solo click: la parada gana a la linea que pasa por debajo
   map.on("click", e => {
     if (window.__modoRuta) return; // el modo ruta usa el clic para marcar origen y destino
     const ver = id => map.getLayer(id);
     const st = ver("stops") ? map.queryRenderedFeatures(e.point, { layers: ["stops"] }) : [];
     if (st.length) return popupParada({ lngLat: e.lngLat, point: e.point, features: [st[0]] });
+    if (ver("corredores-bus")) {
+      const [proyecto] = map.queryRenderedFeatures(e.point, {layers:["corredores-bus"]});
+      if (proyecto) return mostrarProyecto(e, proyecto.properties);
+    }
     const capas = ["lines-rail", "lines-ferry", "lines-bus"].filter(ver);
     const ln = capas.length ? map.queryRenderedFeatures(e.point, { layers: capas }) : [];
     if (ln.length) popupLinea({ lngLat: e.lngLat, point: e.point, features: [ln[0]] });
