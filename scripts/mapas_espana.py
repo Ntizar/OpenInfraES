@@ -13,8 +13,12 @@ def normalizar(s):
 @lru_cache(maxsize=1)
 def mapas():
     html = (Path(__file__).resolve().parents[1] / "index.html").read_text(encoding="utf-8")
-    patron = r'\{ id:"([^"]+)", grupo:"[^"]+", label:"([^"]+)", tipo:"wms", on:false,\s+url:"(https://[^"]+)", wmsCapa:"([^"]+)"'
-    return {cid: (titulo, url, capa) for cid, titulo, url, capa in re.findall(patron, html)}
+    try:
+        from catalogo_ia import _bloque_capas, _campo
+    except ImportError:
+        from scripts.catalogo_ia import _bloque_capas, _campo
+    return {_campo(b, "id"): (_campo(b, "label"), _campo(b, "url"), _campo(b, "wmsCapa"))
+            for b in _bloque_capas(html) if _campo(b, "tipo") == "wms"}
 
 
 def buscar(texto):

@@ -10,6 +10,34 @@ el de duplicar una capa o hacerla pesada, una semana.
 
 ---
 
+## Clasificación temática y descubrimiento (contrato vigente)
+
+La jerarquía de navegación es **tema → subtema → capa**. Su fuente editable son `grupo` y
+`subgrupo` de `CAPAS` en `index.html`; `scripts/catalogo_ia.py` genera `datos/capas.json` y
+el MCP lee la misma definición. No mantener otra tabla paralela de categorías. Toda capa,
+incluidas las WMS, debe tener ambos niveles. `scripts/test_capas_visibles.py` verifica el contrato.
+
+- El tema describe el fenómeno o infraestructura, no el territorio, productor o frecuencia.
+  Cantabria y los distritos van en Territorio; cámaras DGT en Transporte; calidad del aire
+  en Medio ambiente aunque se actualice en vivo. Un indicador económico municipal va en
+  Economía, no en Demografía por compartir geometría municipal.
+- Edafología (tipos de suelo), litología, hidrogeología, karst y expansividad son conceptos
+  diferentes. Arcillas expansivas va en Geología → Geotecnia · Expansividad; tipos de suelo
+  va en Suelos → Edafología. Su escala regional no acredita capacidad portante de una parcela.
+- `busqueda` añade lenguaje de usuario a una capa sin cambiar su significado. «Suelos
+  arcillosos» encuentra el mapa de expansividad, pero no afirma que todo suelo arcilloso sea
+  expansivo. Se indexa en visor, catálogo de agentes y MCP.
+- Territorio, fuente, fecha, geometría, formato, escala y licencia son atributos independientes.
+  **Una licencia pendiente o restringida no borra la ficha.** `es.capa.lista` descubre todas;
+  `acceso_datos` diferencia permitido, con aviso y restringido. Las descargas, el MCP de datos
+  y la copia pública R2 aplican sus permisos por separado.
+- Una reordenación conserva ids, archivos, enlaces, escala y estilo. Regenerar catálogo y
+  esquema, comprobar igualdad de ids antes/después, y probar búsqueda real en el navegador.
+
+Esta es la taxonomía operativa del proyecto, **no una certificación de conformidad INSPIRE ni
+una ontología formal OWL/DCAT**. No atribuir esa conformidad sin un mapeo y validación específicos.
+La organización completa no demuestra por sí sola que todos los registros estén depurados.
+
 ## 0. Antes de nada: ¿esto ya existe?
 
 Tres preguntas, 2 minutos: **duplicar es la deuda más caras del visor**.

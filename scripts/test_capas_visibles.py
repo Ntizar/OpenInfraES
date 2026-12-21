@@ -8,6 +8,52 @@ from scripts import mcp_openinfra as m
 ROOT = Path(__file__).resolve().parents[1]
 
 class Visibilidad(unittest.TestCase):
+    def test_todas_las_capas_tienen_tema_y_subtema(self):
+        from scripts.catalogo_ia import _parsea_visor
+        for cid, c in _parsea_visor().items():
+            with self.subTest(capa=cid):
+                self.assertTrue(c.get("grupo"))
+                self.assertTrue(c.get("subgrupo"))
+                self.assertNotIn(c["grupo"], {"Cantabria", "Madrid", "DGT · Tráfico", "Tiempo real"})
+
+    def test_catalogo_html_conserva_todas_las_fichas_y_subtemas(self):
+        from scripts.catalogo_ia import _parsea_visor
+        html = (ROOT / "catalogo.html").read_text()
+        filas = json.loads(html.split("const CAPAS = ", 1)[1].split(";\nconst TOTAL_OBJ", 1)[0])
+        visor = _parsea_visor()
+        self.assertEqual({c["id"] for c in filas}, set(visor))
+        for c in filas:
+            self.assertEqual(c.get("subgrupo"), visor[c["id"]]["subgrupo"])
+
+    def test_catalogo_completo_no_depende_de_licencia(self):
+        resultado = m.t_capa_lista({"limit": 1000, "campos": False})
+        self.assertFalse(resultado.get("isError"))
+        filas = resultado["structuredData"]["capas"]
+        self.assertEqual({c["id"] for c in filas}, {c["id"] for c in m._capas_visor()})
+        restringidas = [c for c in filas if c["licencia"] == "no"]
+        self.assertTrue(restringidas)
+        self.assertTrue(all(c["acceso_datos"] == "restringido" and c["aviso"] for c in restringidas))
+        filtrado = m.t_capa_lista({"limit": 1000, "campos": False, "incluir_vetadas": False})["structuredData"]
+        self.assertFalse(any(c["licencia"] == "no" for c in filtrado["capas"]))
+        self.assertEqual(filtrado["noListadasPorLicencia"], len(restringidas))
+
+    def test_arcillas_por_lenguaje_del_usuario(self):
+        for consulta in ("suelos arcillosos", "suelo arcilloso", "terreno arcilloso", "arcillas", "expansividad"):
+            with self.subTest(consulta=consulta):
+                filas = m.t_capa_lista({"filtro": consulta, "limit": 1000, "campos": False})["structuredData"]["capas"]
+                self.assertIn("arcillas-expansivas-1m", {c["id"] for c in filas})
+
+    def test_terreno_no_confunde_suelo_roca_y_riesgo(self):
+        capas = {c["id"]: c for c in m._capas_visor()}
+        esperadas = {"suelos-espana": "Edafología · Tipos de suelo", "geologia-1m": "Litología",
+                     "permeabilidad-1m": "Hidrogeología", "karst-1m": "Geomorfología kárstica",
+                     "arcillas-expansivas-1m": "Geotecnia · Expansividad",
+                     "movimientos-terreno": "Movimientos del terreno",
+                     "lugares-interes-geologico": "Patrimonio geológico"}
+        for cid, subgrupo in esperadas.items():
+            self.assertEqual(capas[cid]["subgrupo"], subgrupo)
+            self.assertTrue((ROOT / "datos" / capas[cid]["rel"]).is_file())
+
     def test_red_electrica_toda_escala(self):
         html = (ROOT / "index.html").read_text()
         for cid in ("l400", "l220"):

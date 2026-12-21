@@ -1,13 +1,15 @@
 # Licencias: qué se puede reutilizar y qué no
 
 Cada capa tiene **una licencia con tres estados** en `datos/catalogo.json`
-(`licencia.estado`), y el MCP la aplica:
+(`licencia.estado`), y el MCP la aplica. **La licencia no decide si una capa existe en el
+catálogo ni su clasificación temática.** El descubrimiento incluye todas las fichas;
+el acceso a los datos y la redistribución son operaciones distintas:
 
 | Estado | Significado | Qué hace el MCP |
 |---|---|---|
 | `si` | Reutilización permitida con atribución (Ley 37/2007, CC BY, ODbL, dominio público…) | Se sirve sin aviso. Cita la fuente y la licencia con `es.datos.fuente` |
 | `pendiente` | Condiciones sin evaluar: el organismo no publica términos claros | Se sirve **con aviso** (`meta.aviso`, y «AVISO:» al principio de la respuesta): *«licencia sin evaluar — cita la fuente y no reutilices el dato sin comprobar sus términos»* |
-| `no` | El aviso legal del organismo **prohíbe la reutilización** (hoy, solo REE §5) | **No se sirve por el MCP.** `es.capa.*` responde con error explicando la licencia; `es.capa.lista` no la lista (da su nombre en `noListadasPorLicencia`) y `es.datos.salud` la nombra en `licenciaVetada` |
+| `no` | El aviso legal del organismo **prohíbe la reutilización** (hoy, solo REE §5) | **La ficha sí aparece por defecto en `es.capa.lista`**, con `acceso_datos: restringido` y enlace a términos. Las operaciones de datos mantienen la restricción. Solo se oculta si el cliente pide `incluir_vetadas: false`; `es.datos.salud` la identifica en `licenciaVetada` |
 
 ## Capas con licencia `no` (10)
 

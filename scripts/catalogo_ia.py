@@ -7,7 +7,7 @@ etiqueta, geometría, campos de la primera feature y **clave territorial** (el c
 que se puede cruzar con otra capa).
 
 Se parte de `datos/catalogo.json` —no de index.html— para no duplicar la política de
-licencias: si una capa está vetada, el asistente lo sabe y no la ofrece.
+licencias: todas las fichas son descubribles; el permiso de servir datos es independiente.
 
     python3 scripts/catalogo_ia.py            # escribe datos/capas.json
     python3 scripts/catalogo_ia.py --probar   # solo cuenta y avisa de lo que falta
@@ -83,6 +83,7 @@ def _parsea_visor() -> dict[str, dict]:
             "grupo": _campo(b, "grupo"),
             "tecnologia": _campo(b, "tecnologia"),
             "subgrupo": _campo(b, "subgrupo"),
+            "busqueda": _campo(b, "busqueda"),
             "etiqueta": _campo(b, "label"),
             "tipo": _campo(b, "tipo"),
             "fichero": _campo(b, "fichero"),
@@ -143,6 +144,7 @@ def construir() -> dict:
             "etiqueta": v.get("etiqueta") or base.get("titulo") or cid,
             "grupo": v.get("grupo") or "otros",
             "subgrupo": v.get("subgrupo"),
+            "busqueda": v.get("busqueda"),
             "tipo": v.get("tipo") or "punto",
             "color": v.get("color"),
             "fichero": v.get("fichero"),
