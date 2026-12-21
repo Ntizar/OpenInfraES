@@ -1831,7 +1831,12 @@ def _capas_visor() -> list[dict]:
     fichero; el catálogo pone el recuento de objetos y la procedencia. Se cruzan
     por id y así no hay dos listas que se puedan desincronizar.
     """
-    clave_visor = ("__capas__", canal_datos.revision())
+    # Fuera de una petición de datos (el chat, que vive en el proceso del servidor durante días)
+    # `revision()` vale siempre «imagen»: la lista se cacheaba para siempre y una capa nueva
+    # tardaba en llegar hasta que se reiniciase el servidor. La clave lleva también la fecha de
+    # modificación del visor y del catálogo: dos os.stat por consulta, nada.
+    clave_visor = ("__capas__", canal_datos.revision(),
+                   os.path.getmtime(RAIZ / "index.html"), os.path.getmtime(RAIZ / "datos" / "catalogo.json"))
     guardado = _cache.get(clave_visor)
     if guardado is not None:
         return guardado
