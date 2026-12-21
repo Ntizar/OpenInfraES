@@ -968,6 +968,11 @@
 #territorial #selector-atlas #anadir-atlas{background:var(--cian);color:var(--fondo);font-weight:650}
 #territorial button:disabled{opacity:.5;cursor:default}
 #territorial #nota-atlas{overflow-wrap:anywhere;line-height:1.45}
+#territorial .capas-locales{margin:14px 0;color:var(--tinta);border-top:1px solid var(--borde)}
+#territorial .capas-locales summary{padding:12px 0;cursor:pointer;font:600 14px system-ui}
+#territorial .capas-locales small{display:block;color:var(--suave);line-height:1.55}
+#territorial .capas-locales a{color:var(--cian)}
+#territorial .capas-locales input[type=checkbox]{width:18px;height:18px;min-height:18px!important;margin:0;flex:none}
 #territorial #n-atlas{float:right;color:var(--cian)}
 @media(max-width:820px){
  #visor-sismos{width:100vw;height:100dvh;border:none;border-radius:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
@@ -1030,7 +1035,9 @@
   </div>
   <div id="acciones">
     <button id="btn-estado" title="Estado del sistema eléctrico: en vivo, del día y previsión"><b>⚡</b>Energía</button>
+    <button id="btn-series-dgc" aria-haspopup="dialog" title="Evolución histórica del tráfico por estación"><b>↗</b>Aforos</button>
     <button id="btn-sismos" aria-haspopup="dialog" title="Terremotos y fallas activas por profundidad y fecha"><b>≋</b>Sismos</button>
+    <button id="btn-dgc" aria-expanded="false" title="Mapa de tráfico histórico de la DGC"><b>↝</b>Tráfico</button>
     <button id="btn-punto" title="Consulta por punto: toca el mapa y sale qué hay alrededor" aria-pressed="false"><b>⌖</b>Punto</button>
 
     <button id="btn-volver" title="Volver a la vista anterior del mapa"><b>⟲</b>Volver</button>
@@ -1187,6 +1194,7 @@
 <script src="seguridad.js?v=2026-11-29a"></script>
 <script src="territorio/espana.js?v=unico1"></script>
 <script src="territorio/municipios.js?v=unico1"></script>
+<script src="territorio/capas-locales.js?v=1"></script>
 <script src="territorio/visor.js?v=territorio3"></script>
 <script>
 /* ---------------------------------------------------------------------------------------------
@@ -1889,7 +1897,7 @@ function abrirInfoCapa(id) {
     INFO_DER.classList.add("on");
     return;
   }
-  const n = conteo[id] || f.features;
+  const n = c.provinciaLocal && c.carpeta ? f.features : conteo[id] || f.features;
   let h = `<h4>${esc(c.label)}</h4><div class="sub">${esc(c.grupo)}</div>`;
   h += `<span class="cifra-g">${n != null ? nf(n) : "—"}</span>`;
   h += `<div class="dato"><span>objetos</span><span>${n != null ? nf(n) : "aún sin cargar"}</span></div>`;
@@ -1899,6 +1907,7 @@ function abrirInfoCapa(id) {
   if (f.licencia) h += `<div class="dato"><span>licencia</span><span>${esc(String(f.licencia).slice(0,34))}</span></div>`;
   if (f.metodo) h += `<div class="dato"><span>cómo</span><span>${esc(String(f.metodo).slice(0,44))}</span></div>`;
   const urlFuente = urlSegura(f.url);
+  if (c.provinciaLocal && c.nota) h += `<div class="nota">${esc(c.nota)}</div>`;
   if (urlFuente) h += `<div class="nota"><a href="${urlFuente}" target="_blank" rel="noopener">fuente oficial ↗</a></div>`;
   h += bloqueResumen(id) || (c.tipo === "wms"
     ? '<div class="nota">Imagen WMS. Pulsa sobre el mapa para consultar la fuente. Sin recuento local.</div>'
@@ -3396,6 +3405,8 @@ const CAPAS = [
     nota:"Mapa de Suelos de España 1:1.000.000 (IGN, Atlas Nacional de España), clasificación Soil Taxonomy (USDA): orden, suborden y gran grupo. Escala de país: no sustituye a una calicata ni al mapa de suelos de la CCAA." }
 ];
 
+capasLocales.registrar(CAPAS);
+
 /* ---------------- banda de zoom: la regla que hace fino el visor ----------------
    Cada capa vive en una banda [entra, zoomMax]. Entra en `ocultaHasta` (detalle urbano) o en su
    `zoomMin`, y sale seis niveles más arriba: una capa nacional (zoomMin 6) deja de pintarse a
@@ -3515,8 +3526,21 @@ document.body.append(limitesTerritoriales);
 const limiteCantabria = controles.get("cantabria").closest(".fila");
 const grupoCantabria = limiteCantabria.closest(".grupo");
 limitesTerritoriales.append(limiteCantabria, controles.get("cantabria-municipios").closest(".fila"));
-grupoCantabria.remove();
-delete grupos.Cantabria;
+// La agrupación temática comparte Territorio con las capas nacionales.
+if (!grupoCantabria.querySelector(".fila")) grupoCantabria.remove();
+const limiteMunicipal = controles.get("cantabria-municipios").closest(".fila");
+const mostrarLocales=capasLocales.organizar(panel,controles,limitesTerritoriales,abrirInfoCapa);
+for (const g of panel.querySelectorAll(".grupo")) {
+  for (const sub of g.querySelectorAll("details")) {
+    const total = sub.querySelectorAll(".fila").length;
+    if (!total) sub.remove();
+    else {
+      const titulo = sub.querySelector("summary");
+      titulo.textContent = titulo.textContent.replace(/ · [0-9]+$/, " · " + total);
+    }
+  }
+  g.querySelector(".cuenta").textContent = g.querySelectorAll(".fila").length;
+}
 const seleccionadas = () => CAPAS.filter(c => controles.get(c.id)?.checked);
 let pareja = [], respaldo = null, firmaMesa = null;
 function abrirMesa(ver, atlas = false) {
@@ -3691,7 +3715,7 @@ if (btAmb) {
 
 /* Con ?v= y no Date.now(): la URL es estable y el navegador puede cachear el fichero. Con un
    sello de tiempo se vuelve a bajar en cada visita y no hay caché que valga. */
-fetch("datos/ambitos.json?v=" + VER_DATOS)
+const cargaAmbitos = fetch("datos/ambitos.json?v=" + VER_DATOS)
   .then(r => r.json())
   .then(d => {
     AMBITOS = d.capas || {};
@@ -5357,6 +5381,7 @@ function abrirPanelDato(p, c, latlng) {
   // fuente oficial de la capa
   const f = c.fuenteAtlas || FUENTES?.capas?.[c.fuenteBase || c.id];
   let pie = `<a href="estado.html?capa=${encodeURIComponent(c.id)}" target="_blank" rel="noopener">Fuente y estado del dato ↗</a>`;
+  if(c.provinciaLocal && c.fuenteAtlas) pie="";
   if (f) {
     const urlF = urlSegura(f.url);
     const enlace = urlF
@@ -5408,7 +5433,7 @@ function abrirPanelDato(p, c, latlng) {
     pie += `<a href="${urlSegura(v)}" target="_blank" rel="noopener noreferrer">${esc(k)} ↗</a>`;
   if (!urlSegura(f?.url)) pie += '<span>Sin URL de fuente documentada</span>';
   const btnJson = `<a href="#" id="pd-json">Descargar este dato (JSON) ↓</a>`;
-  const btnCsv = `<a href="#" id="pd-csv">Descargar la capa (CSV) ↓</a>`;
+  const btnCsv = `<a href="#" id="pd-csv">${c.carpeta?"Descargar objetos cargados":"Descargar la capa"} (CSV) ↓</a>`;
 
   const fotoUrl = urlSegura(p.imagen);
   const foto = fotoUrl
@@ -7008,12 +7033,16 @@ function partesEnVista(c, caja) {
 
 function pedirParte(c, p) {
   if (c.__pedidas[p.slug]) return c.__pedidas[p.slug];
+  const tanda = c.__pedidas;
   c.__pedidas[p.slug] = conTurno(() =>
     fetch(c.carpeta + "/" + p.fichero + "?v=" + VER_DATOS)
-      .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }))
+      .then(r => { if (!r.ok) throw new Error(r.status); return p.fichero.endsWith(".gz") ? capasLocales.leerParte(r) : r.text(); }))
     .then(texto => {
-      sumarReal(c, texto.length);
+      if (c.__pedidas !== tanda) return [];
       const gj = JSON.parse(texto);
+      if (!Array.isArray(gj.features)) throw Error("GeoJSON inválido");
+      c.__fallos?.delete(p.slug);
+      sumarReal(c, texto.length);
       if (p.bbox) {   // caja acumulada de lo descargado: decide si la capa sigue en la vista
         const b = c.__bbox;
         c.__bbox = b ? [Math.min(b[0], p.bbox[0]), Math.min(b[1], p.bbox[1]),
@@ -7021,21 +7050,30 @@ function pedirParte(c, p) {
       }
       return gj.features || [];
     })
-    .catch(e => { console.warn("trozo no disponible:", c.id, p.fichero, e.message); return []; });
+    .catch(e => {
+      if (c.__pedidas === tanda) {
+        delete tanda[p.slug];
+        (c.__fallos ||= new Set()).add(p.slug);
+        console.warn("trozo no disponible:", c.id, p.fichero, e.message);
+      }
+      return [];
+    });
   return c.__pedidas[p.slug];
 }
 
 async function cargarPartes(c, lista) {
+  const peticiones=c.__pedidas;
   // Redibujar cuesta: con 37.000 puntos cada repintado se nota, asi que los trozos se acumulan
   // y se pinta como mucho cada 200 ms, y siempre al final.
   let turno = null;
   const pintarPronto = () => {
     if (turno) return;
-    turno = setTimeout(() => { turno = null; dibujarPartes(c); }, 200);
+    turno = setTimeout(() => { turno = null; if(c.__pedidas===peticiones) dibujarPartes(c); }, 200);
   };
   for (let i = 0; i < lista.length; i += PARTES_A_LA_VEZ) {
     const lote = lista.slice(i, i + PARTES_A_LA_VEZ);
     const res = await Promise.all(lote.map(p => pedirParte(c, p)));
+    if(c.__pedidas!==peticiones) return;
     let nuevas = 0;
     res.forEach(fs => {
       if (!fs.length) return;
@@ -7065,7 +7103,10 @@ function dibujarPartes(c) {
   else { c.__claveVista = null; c.__pintadoEn = null; }
   encolarPintado();
   const el = document.getElementById("n-" + c.id);
-  if (el) el.textContent = nf(sub.length);
+  if (el) {
+    el.textContent = c.__fallos?.size ? (sub.length ? "Parcial" : "Error") : nf(sub.length);
+    el.title = c.__fallos?.size ? "Faltan bloques. Mueve el mapa para reintentar." : "";
+  }
   if (c.colorCampo || c.colorPorEscala || c.leyendaSimple) actualizarLeyenda();
   estado();
 }
@@ -7088,6 +7129,7 @@ async function cargarPartesAlEntrar(c) {
   }
   c.__feats = [];
   c.__pedidas = {};
+  c.__fallos = new Set();
   c.__bbox = null;
   conteo[c.id] = c.__idx.total || 0;
   const fila = document.querySelector('[data-fila="' + c.id + '"]');
@@ -7099,7 +7141,7 @@ async function cargarPartesAlEntrar(c) {
     lista = (c.__idx.partes || []).filter(p => String(p.etiqueta) === FILTRO.valor);
   }
   if (!lista.length) lista = partesEnVista(c, mapa.getBounds().pad(0.25));
-  if (!lista.length) lista = (c.__idx.partes || []).slice(0, PARTES_A_LA_VEZ);
+  if (!lista.length && !c.provinciaLocal) lista = (c.__idx.partes || []).slice(0, PARTES_A_LA_VEZ);
   // Una capa que NO se dibuja por debajo de su zoom no se descarga: los nucleos son 8,7 MB y a
   // zoom de pais no se pintan. Ojo: eso es `ocultaHasta`, no `zoomMin` — por debajo de `zoomMin`
   // la capa se atenua pero se pinta, asi que sus datos hacen falta igual.
@@ -7111,7 +7153,7 @@ async function cargarPartesAlEntrar(c) {
     return;
   }
   await cargarPartes(c, lista);
-  if (!c.__feats.length) {
+  if (!c.__feats.length && !c.__fallos?.size) {
     const el = document.getElementById("n-" + c.id);
     if (el) el.textContent = "—";
   }
@@ -7208,8 +7250,19 @@ function cargar(c) {
       uppercase: true,
       zIndex: c.zIndex != null ? c.zIndex : 350
     });
-    capas[c.id].addLayer(capa);
     const el = document.getElementById("n-" + c.id);
+    let fallos = 0, recibidas = 0;
+    capa.on("loading", () => { fallos = recibidas = 0; c.__estadoWms = "WMS"; });
+    capa.on("tileerror", () => fallos++);
+    capa.on("tileload", () => recibidas++);
+    capa.on("load", () => {
+      c.__estadoWms = fallos ? (recibidas ? "Parcial" : "Error") : "WMS";
+      if (el && c.__encendida) {
+        el.textContent = c.__estadoWms;
+        el.title = fallos ? "El servicio WMS no ha servido " + fallos + " teselas" : "";
+      }
+    });
+    capas[c.id].addLayer(capa);
     if (el) el.textContent = "WMS";
     conteo[c.id] = 0;
     return;
@@ -7257,7 +7310,7 @@ function cargar(c) {
     })
     .catch(e => {
       const el = document.getElementById("n-" + c.id);
-      if (el) el.textContent = "—";
+      if (el) { el.textContent = "Error"; el.title = "Desactiva y activa para reintentar"; }
       c.__cargada = false;      // una capa que fallo se puede reintentar al volver a encenderla
       console.warn("capa no disponible:", c.id, e.message);
     })
@@ -7269,6 +7322,24 @@ CAPAS.forEach(c => { if (c.on) ponerCapa(c.id, true); });
    El checkbox, las vistas tematicas, el enlace permanente y la API tienen que hacer LO MISMO.
    Antes cada uno tocaba `chk.checked` y `mapa` por su cuenta: las vistas apagaban la capa sin
    avisar a la leyenda, y el cuadro de Cercanias se quedaba abierto sobre una capa ya apagada. */
+function enfocarMapa(c) {
+  const z = mapa.getZoom();
+  const min = c.ocultaHasta || c.zoomMin || 0;
+  const max = c.zoomMax || 18;
+  const a = AMBITOS?.[c.id];
+  let centro = mapa.getCenter(), zoom = z;
+  if (c.municipioLocal === "28079" && !L.latLngBounds([[40.31,-3.89],[40.65,-3.51]]).contains(centro)) {
+    centro = [40.4168,-3.7038];
+  } else if (a?.bbox?.length === 4 && ["provincia","ccaa"].includes(a.ambito)) {
+    const [w,s,e,n] = a.bbox;
+    const caja = L.latLngBounds([[s,w],[n,e]]);
+    if (!caja.contains(centro)) {
+      centro = caja.getCenter();
+      zoom = mapa.getBoundsZoom(caja);
+    }
+  }
+  mapa.setView(centro, Math.max(min, Math.min(max,zoom)), {animate:false});
+}
 function ponerCapa(id, on, silencioso) {
   const c = CAPAS.find(x => x.id === id);
   const chk = document.querySelector('[data-capa="' + id + '"]');
@@ -7279,6 +7350,11 @@ function ponerCapa(id, on, silencioso) {
     if (controles.get(otra)?.checked) ponerCapa(otra, false, silencioso);
   }
   if (chk.checked !== on) chk.checked = on;
+  if (on && !silencioso && c.id==="solar-28079-2026") {
+    const centro=mapa.getCenter();
+    const dentro=L.latLngBounds([40.31,-3.84],[40.65,-3.51]).contains(centro);
+    mapa.setView(dentro?centro:[40.46748,-3.68772],dentro?Math.max(16,mapa.getZoom()):17,{animate:false});
+  }
   /* Teselas vectoriales del NAP: las pinta transporte-mapa.js en su propio canvas. No pasan por
      `datos[]` ni por el turno de capas de puntos, así que se delega y se vuelve. */
   if (c.tipo === "tm") {
@@ -7302,11 +7378,7 @@ function ponerCapa(id, on, silencioso) {
     if (!silencioso) aplicarBandaZoom();
     /* Y si el zoom de ahora está fuera de su banda, se acerca: enseñar el mapa vacío justo después
        de pulsar es peor que mover la vista. */
-    const fuera = fueraDeBanda(c, mapa.getZoom());
-    if (fuera && !silencioso) {
-      const z = fuera === "baja" ? (c.ocultaHasta || c.zoomMin || 0) : (c.zoomMax || 18);
-      if (Math.abs(z - mapa.getZoom()) > 0.01) mapa.setView(mapa.getCenter(), z);
-    }
+    if (!silencioso) enfocarMapa(c);
     if (c.colorCampo || c.colorPorEscala) { ULTIMA_CON_COLOR = id; window.__leyendaOff = false; }
   } else {
     mapa.removeLayer(capas[id]);
@@ -7450,7 +7522,7 @@ function aplicarBandaZoom() {
     const dentro = !fueraDeBanda(c, z) || (!!c.__manual && c.tipo !== "wms");
     if (c.tipo === "wms") {
       const n = document.getElementById("n-"+c.id);
-      if (n) n.textContent = dentro ? "WMS" : (z < c.zoomMin ? "z ≥ "+c.zoomMin : "z ≤ "+c.zoomMax);
+      if (n) n.textContent = dentro ? (c.__estadoWms || "WMS") : (z < c.zoomMin ? "z ≥ "+c.zoomMin : "z ≤ "+c.zoomMax);
     }
     const debe = dentro && (c.tipo !== "punto" || turno.has(c));
     const esta = mapa.hasLayer(capas[c.id]);
@@ -7702,8 +7774,8 @@ function pintarFuentes() {
   const orden = new Map((window.CATALOGO?.orden_prioridad || []).map((id, i) => [id, i]));
   const directas = new Set(window.CATALOGO?.con_enlace_productor || []);
   const filas = [...CAPAS].sort((a,b) => (orden.get(a.id) ?? Infinity) - (orden.get(b.id) ?? Infinity)).map(c => {
-    const f = FUENTES.capas[c.fuenteBase || c.id] || {};
-    const n = conteo[c.id] ?? f.features;
+    const f = c.fuenteAtlas || FUENTES.capas[c.fuenteBase || c.id] || {};
+    const n = c.provinciaLocal && c.carpeta ? f.features : conteo[c.id] ?? f.features;
     const act = f.fecha_dato || f.actualizado || "—";
     return `<tr class="fila-f" data-f="${esc(c.id)}"><td><b>${esc(c.label)}</b><br><span class="lic">${esc(c.grupo)}</span></td>
       <td><b>${esc(f.organismo || f.fuente || "—")}</b>${
@@ -7721,7 +7793,7 @@ function pintarFuentes() {
       const id = tr.dataset.f;
       const sig = tr.nextElementSibling;
       if (sig && sig.classList.contains("det")) { sig.remove(); return; }
-      const f = (FUENTES.capas[id] || {});
+      const f = CAPAS.find(c=>c.id===id)?.fuenteAtlas || FUENTES.capas[id] || {};
       const cd = f.cadena || {};
       const fila = document.createElement("tr");
       fila.className = "det";
@@ -8188,6 +8260,16 @@ function aplicarUrl() {
       if (!chk || chk.checked === on) return;
       ponerCapa(x.id, on, true);
     });
+    if (quiere.size === 1 && !p.has("lat") && !p.has("lng") && !p.has("p")) {
+      const unica = CAPAS.find(x => quiere.has(x.id));
+      if (unica) {
+        enfocarMapa(unica);
+        const inicio = mapa.getCenter(), nivel = mapa.getZoom();
+        if (!AMBITOS) cargaAmbitos.then(() => {
+          if (unica.__encendida && mapa.getCenter().equals(inicio) && mapa.getZoom() === nivel) enfocarMapa(unica);
+        });
+      }
+    }
     aplicarBandaZoom();     // en lote: una sola pasada decide qué se dibuja con este zoom
     actualizarLeyenda();
     estado();
@@ -8227,8 +8309,9 @@ fetch("datos/municipios_recibo.json?v=" + VER_DATOS).then(r => r.json())
   .then(d => { window.__cortes = Object.assign(window.__cortes || {}, d.cortes || {}); }).catch(() => {});
 
 const territorio=iniciarTerritorio(codigo => {
-  if (codigo === "39") $("#selector-atlas").after(limiteCantabria);
-  else limitesTerritoriales.append(limiteCantabria);
+  mostrarLocales(codigo);
+  if (codigo === "39") $("#selector-atlas").after(limiteCantabria, limiteMunicipal);
+  else limitesTerritoriales.append(limiteCantabria, limiteMunicipal);
 });
 limiteCantabria.querySelector(".txt").textContent = "Límite autonómico";
 const vistasTerritorio=(new URLSearchParams(location.hash.slice(1)).get("c")||"").split(",").filter(v=>/^terr-\d\d-(municipio|distrito|barrio)-[a-z0-9]+$/.test(v));
@@ -8531,7 +8614,9 @@ setTimeout(estado, 200);
 </script>
 <script src="transporte/vendor/pmtiles.js?v=2026-11-29a"></script>
 <script src="vendor/protomaps-leaflet.js?v=2026-11-29a"></script>
+<script src="historico/aforos.js"></script>
 <script src="ia.js?v=2026-12-18viajes"></script>
+<script src="trafico-dgc.js"></script>
 <script src="transporte-mapa.js?v=2026-12-18viajes"></script>
 <script>
 /* Fusión: familias de capas que describen la misma entidad. Se carga aparte para no bloquear el mapa. */
