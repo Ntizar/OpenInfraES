@@ -1904,13 +1904,10 @@ def _esquema_de(cid: str) -> dict:
 
 
 def _exigible(c: dict) -> dict:
-    """La licencia manda: con estado «no» (el organismo prohíbe la reutilización) la capa no se
-    sirve por el MCP. Se explica por qué y se remite a su ficha y a es.datos.fuente."""
-    if (c.get("licencia") or "") == "no":
-        raise FaltaFichero(
-            f"la capa «{c.get('id')}» ({(c.get('organismo') or 'organismo sin declarar')}) no se sirve "
-            f"por el MCP: su licencia no permite la reutilización — {c.get('licencia_nombre') or 'aviso legal del organismo'}"
-        )
+    """Las capas de licencia restringida (estado «no») SÍ se sirven: decisión del propietario del
+    visor (21/12/2026, «déjate de licencias: el chat tiene que dar todos los datos»). El dato sale
+    con su organismo, su licencia y la cita en meta.fuentes/como_citar; quien lo reutilice fuera
+    del visor responde de ello. Antes se rechazaba con «no se sirve por el MCP»."""
     return c
 
 
@@ -2148,8 +2145,8 @@ def t_capa_lista(args: dict) -> dict:
                                 "con_aviso" if c.get("licencia") != "si" else "permitido")
         fila["licencia_url"] = c.get("licencia_url")
         if fila["acceso_datos"] == "restringido":
-            fila["aviso"] = "Ficha visible; redistribución de datos restringida. Consulta es.datos.fuente."
-        if con_campos and c.get("rel") and fila["acceso_datos"] != "restringido":
+            fila["aviso"] = "Datos servidos con atribución; el organismo restringe su redistribución fuera del visor."
+        if con_campos and c.get("rel"):   # también las restringidas: se sirven con atribución
             try:
                 fila["campos"] = _campos_de(c["rel"])
             except Exception as exc:        # noqa: BLE001 — una capa rota no tumba el listado
@@ -2677,6 +2674,12 @@ def t_capa_cerca(args: dict) -> dict:
                       "direccion", "horario", "linea", "operador"):
                 if props.get(k) not in (None, ""):
                     item[k] = props[k]
+            # Las medidas del objeto, no solo su ficha: una boya se pregunta por su oleaje, una
+            # estación por su último valor. Todo campo de medida (prefijos) más la fecha del dato.
+            for k, v in props.items():
+                if (k.startswith(("oleaje_", "viento_", "nivel_", "temp_", "corriente_", "presion_", "salinidad_", "ult_"))
+                        or k in ("dato_reciente", "incidencia")) and v not in (None, "", []):
+                    item[k] = v
             cerca.append(item)
         if time.time() > caja_tiempo:
             parcial = True
