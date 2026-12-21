@@ -23,7 +23,11 @@ with sync_playwright() as pw:
           const check=(ok,id)=>{ if(!ok) throw Error('Contrato de capa: '+id) };
           check(new Set(CAPAS.map(c=>c.id)).size===CAPAS.length,'duplicados');
           for(const c of CAPAS){
-            if(c.tipo==='wms'){
+            if(c.tipo==='wms' && c.servicioArcgis){
+              const u=new URL(consultaArcgis(c,mapa.getCenter(),8));
+              check(c.url && Number.isInteger(c.arcgisCapa) && u.pathname.endsWith('/identify') &&
+                    u.searchParams.get('layers')==='all:'+c.arcgisCapa,c.id);
+            } else if(c.tipo==='wms'){
               check(c.url && c.wmsCapa && consultaWMS(c,mapa.getCenter(),8).includes('GetFeatureInfo'),c.id);
             } else if(c.tipo!=='tm' && c.tipo!=='xyz'){   // tm y xyz son imágenes: sin color propio
               check(c.colorPorEscala || c.colorCampo || (c.color && c.leyendaSimple),c.id);
