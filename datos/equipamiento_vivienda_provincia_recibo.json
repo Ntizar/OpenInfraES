@@ -17,5 +17,8 @@
  "metodo": "INE Censo 2021 · tablas 56787 y 56782 (API JSON) · tipo de edificio y año: total · centroide provincial",
  "nota": "posición = centroide provincial (dibujo, no sede)",
  "aviso": "equipamiento declarado en el Censo (la vivienda tiene el sistema), no consumo ni demanda; la demanda de calefacción está en demanda-calefaccion (ERESEE 2020)",
- "bytes": 26090
+ "bytes": 26090,
+ "sha256": "c563a5934fcfc42b787c0b13b4bfb25da11f4c1eb7e4b0e5ba2b576840aa4880",
+ "huella_de": "equipamiento_vivienda_provincia.geojson",
+ "sellado": "2026-12-21T18:48:05+00:00"
 }
