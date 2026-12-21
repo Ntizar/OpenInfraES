@@ -1,26 +1,21 @@
 {
  "paso": 0.05,
- "generado": "2026-12-21T15:13:12Z",
+ "generado": "2026-12-21T16:13:12Z",
  "capas": {
   "gtfsrt": {
-   "total": 449,
-   "celdas": 215,
-   "bytes": 3230
+   "total": 434,
+   "celdas": 209,
+   "bytes": 3146
   },
   "calidad-aire-vivo": {
-   "total": 485,
-   "celdas": 383,
-   "bytes": 5742
+   "total": 531,
+   "celdas": 413,
+   "bytes": 6221
   },
   "incendios-activos": {
    "total": 12,
    "celdas": 12,
    "bytes": 237
-  },
-  "sismos": {
-   "total": 61,
-   "celdas": 55,
-   "bytes": 883
   }
  }
 }
