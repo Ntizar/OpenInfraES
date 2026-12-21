@@ -1,5 +1,27 @@
 # Cambios
 
+## 21 de diciembre de 2026 · OpenInfraES se presenta como agrupador de datos para agentes
+
+- **README**: reescrito con el título que explica lo que es —«OpenInfraES — el agrupador de datos de
+  España para agentes»— y un orden que empieza por qué es, cómo se conecta un agente en 30 segundos,
+  tabla «quiero… → herramienta», qué se puede construir, qué hay dentro, el contrato del dato y
+  cómo se incorpora una capa. El detalle de uso, el changelog y el procedimiento salen a
+  `docs/VISOR-USO.md` y `docs/CAPAS-QUE-HAY.md` (conservado, no borrado). La instrucción falsa de
+  crons (`scripts/refresco_con_bloqueo.sh`) queda corregida.
+- **Cara al agente**: `llms.txt` y `robots.txt` en la raíz (servidos por producción); el
+  `instructions` de `initialize` del MCP explica el arranque (es.puedo_responder; las 5 es.capa.*;
+  leer `isError`, `parcial`, `meta.frescura`; citar con fecha); herramienta nueva
+  **`es.agente.guia`** (temas `empezar`, `incorporar`, `optimizar`, `datos`, `citar`) → 52 herramientas.
+- **Cómo incorporar datos**: `docs/INCORPORAR-DATOS.md` (procedimiento único, personas y agentes, con
+  checklist y tabla de errores ya pagados); `scripts/nueva_capa.py` mide un GeoJSON, detecta
+  duplicados (id, fichero, ≥75 % de campos) y propone el encaje (trocear, simplificar, zoomMin,
+  radio, popupTitulo) con `--fragmento` para `CAPAS` y `--json` para agentes.
+- **Una sola verdad**: `docs/ROADMAP.md` con aviso de fecha y estado al 21-dic; `AUDITORIA.md` y
+  `PENDIENTES.md` marcados como históricos; `GUIA.md` (13 capas troceadas, no 7).
+- **Crons**: semanal en verde — ficha `cantabria` con `actualizado` y `.get()` en la impresión,
+  `requests` y `openpyxl` en `~/.openinfraes-venv`, informe de Santander aceptado por «paradas»,
+  DGT 503 pasada a `heredado` (rc=0).
+
 ## 19 de diciembre de 2026 · consulta por punto: un clic y qué hay alrededor
 
 - **Visor (`index.html`)**: botón nuevo **⌖ Punto** en la barra de acciones (en móvil, dentro de
