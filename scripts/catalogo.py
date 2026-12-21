@@ -186,6 +186,8 @@ TTL = {
     # Con 30 minutos salía «caducada» todos los días por llevar un sismo de anteayer, que es
     # justo lo que la capa quiere enseñar.
     "sismos": (604800, "acumulativa (ventana de 7 días)", "vivo"),
+    "portus-estaciones": (10800, "cada hora · último valor medido", "vivo"),
+    "portus-sst": (172800, "diaria (imagen satelital con 1 día de retardo)", "vivo"),
     "dgt-camaras": (600, "10 minutos", "foto"),
     "dgt-incidencias": (300, "5 minutos", "vivo"),
     # El dato es tan fresco como la última captura del cron vivo (:42 cada hora). Con TTL
@@ -470,6 +472,14 @@ def normaliza_organismo(bruto):
 
 
 LICENCIA_POR_CAPA = {
+    # Portus (FAQ e informes INT_1..3 del Banco de Datos): «solo autoriza el uso de los datos para
+    # el propósito específico de la descarga y, en ningún caso, se permite la transferencia de los
+    # datos a terceros». Se publica con marca de restringida por decisión de David (21-12-2026),
+    # igual que REE. La SST es imagen que sirve Portus: no se copia, pero es el mismo dato.
+    "portus-estaciones": ("no", "Restringida · Puertos del Estado (uso personal, sin transferencia a terceros)",
+                          "https://www.puertos.es/servicios/oceanografia/faqs"),
+    "portus-sst": ("no", "Restringida · Puertos del Estado / INTA · STERNA (imagen servida por Portus)",
+                   "https://www.puertos.es/servicios/oceanografia/faqs"),
     # La fuente es un compuesto de dos administraciones con licencias propias; resolverlo por
     # organismo no sirve porque el string cambia cada año (lleva el año del dato dentro).
     "trafico-estaciones": ("si", "Cabildo de Tenerife CC0/CC-BY · Generalitat de Catalunya "

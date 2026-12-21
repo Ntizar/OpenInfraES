@@ -1158,13 +1158,13 @@
    "licencia": "abierta con atribución",
    "actualizado": "2026-12-14",
    "descargado": "2026-12-21",
-   "features": 59,
+   "features": 61,
    "url": "https://www.seismicportal.eu/fdsnws/event/1/query",
    "metodo": "FDSN query con bbox de Espana",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 19528
+   "bytes": 20154
   },
   "paradas-autobus": {
    "capa": "paradas-autobus",
@@ -1223,16 +1223,16 @@
    "fuente": "NASA FIRMS",
    "editor": "NASA LANCE / EOSDIS",
    "licencia": "Datos abiertos NASA (FIRMS/LANCE) · atribución «NASA FIRMS»",
-   "actualizado": "2026-12-21T12:43:11Z",
+   "actualizado": "2026-12-21T16:13:10Z",
    "descargado": "2026-12-21",
-   "features": 5,
+   "features": 12,
    "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/",
    "metodo": "CSV por región de 24 h (MODIS C6.1 y VIIRS NOAA-20), sin clave; píxeles agrupados a 3 km",
    "aviso": "Teledetección, no parte oficial: una quema agrícola o una industria también sale como píxel caliente. La caja peninsular puede incluir focos de Portugal o del sur de Francia en la raya.",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes",
-   "bytes": 1452
+   "bytes": 3425
   },
   "calidad-aire-vivo": {
    "capa": "calidad-aire-vivo",
@@ -1240,16 +1240,16 @@
    "fuente": "MITECO",
    "editor": "MITECO · Índice Nacional de Calidad del Aire",
    "licencia": "Reutilización libre con atribución (© MITECO)",
-   "actualizado": "2026-12-21T11:00:00",
+   "actualizado": "2026-12-21T15:00:00",
    "descargado": "2026-12-21",
-   "features": 524,
+   "features": 531,
    "url": "https://ica.miteco.es/datos/ica-ultima-hora.csv",
    "metodo": "CSV nacional de la última hora; índice ≥10 se divide entre 10 y se marca parcial",
    "aviso": "Datos provisionales y no validados, y el índice es el peor de los contaminantes de esa estación (PM10, PM2,5, O3, NO2, SO2). Una estación «parcial» midió menos contaminantes de los que puede medir.",
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "Fichero descargado del organismo",
-   "bytes": 167379
+   "bytes": 169096
   },
   "peajes": {
    "capa": "peajes",
@@ -1284,6 +1284,40 @@
    "origen_txt": "OSM",
    "origen_detalle": "OpenStreetMap (Overpass API)",
    "bytes": 48440
+  },
+  "portus-estaciones": {
+   "capa": "portus-estaciones",
+   "titulo": "Estaciones oceanográficas en tiempo real (Portus)",
+   "fuente": "Puertos del Estado",
+   "editor": "Puertos del Estado · Portus (REDCOS, REDEXT, REDMAR, REMPOR, REDRAD y redes externas)",
+   "licencia": "Restringida · Puertos del Estado: uso personal con atribución, sin transferencia a terceros (FAQ de Portus)",
+   "actualizado": "2026-12-21T16:04:39Z",
+   "descargado": "2026-12-21",
+   "features": 241,
+   "url": "https://portus.puertos.es/",
+   "metodo": "Catálogo de estaciones por variable + último valor medido por estación (API de Portus, sin clave)",
+   "aviso": null,
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "API interna del visor Portus de Puertos del Estado (estaciones/rt + lastData/station)",
+   "bytes": 163981
+  },
+  "portus-sst": {
+   "capa": "portus-sst",
+   "titulo": "Temperatura superficial del mar · satélite (STERNA)",
+   "fuente": "Puertos del Estado",
+   "editor": "Puertos del Estado · INTA (producto STERNA de SST satelital)",
+   "licencia": "Restringida · Puertos del Estado / INTA: uso personal con atribución, sin transferencia a terceros (FAQ de Portus)",
+   "actualizado": "2026-12-20T00:00:00Z",
+   "descargado": "2026-12-21",
+   "features": 0,
+   "url": "https://portus.puertos.es/",
+   "metodo": "Imagen por teselas TMS que sirve Portus al encender la capa; el repo solo guarda la fecha vigente",
+   "aviso": null,
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Imagen por teselas del visor Portus de Puertos del Estado (mapTileResources satellite/SST)",
+   "bytes": 504
   },
   "aeropuertos": {
    "capa": "aeropuertos",
@@ -1773,15 +1807,15 @@
    "fuente": "Operadores (Renfe)",
    "editor": "GTFS-Realtime",
    "licencia": "condiciones del editor",
-   "actualizado": "2026-12-21T12:43:04",
-   "descargado": "2026-12-21T12:43:13",
-   "features": 468,
+   "actualizado": "2026-12-21T16:13:07",
+   "descargado": "2026-12-21T16:13:11",
+   "features": 434,
    "url": "https://gtfsrt.renfe.com/vehicle_positions.pb",
    "metodo": "protobuf GTFS-RT, refresco continuo",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 133778
+   "bytes": 123885
   },
   "aemet-zonas": {
    "capa": "aemet-zonas",
@@ -1821,15 +1855,15 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-21T13:30",
-   "descargado": "2026-12-21T12:43:13Z",
+   "actualizado": "2026-12-21T17:00",
+   "descargado": "2026-12-21T16:13:12Z",
    "features": 52,
    "url": "https://open-meteo.com/",
    "metodo": "modelo ICON/GFS por provincia sobre el shape de nuts3_es.geojson (consulta en el centroide, pintado en el poligono), paso 15 min",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Interpolación IDW sobre Open-Meteo",
-   "bytes": 48869
+   "bytes": 48854
   },
   "clima-viento": {
    "capa": "clima-viento",
@@ -1837,15 +1871,15 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-21T13:30",
-   "descargado": "2026-12-21T12:43:13Z",
+   "actualizado": "2026-12-21T17:00",
+   "descargado": "2026-12-21T16:13:12Z",
    "features": 52,
    "url": "https://open-meteo.com/",
    "metodo": "interpolacion IDW vectorial sobre rejilla propia, barbas de 2 vertices; rejilla aparte para Canarias",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes",
-   "bytes": 54504
+   "bytes": 54535
   },
   "aeropuertos-evaluacion": {
    "capa": "aeropuertos-evaluacion",
@@ -2372,7 +2406,7 @@
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Interpolación IDW sobre Open-Meteo",
-   "bytes": 48869
+   "bytes": 48854
   },
   "clima": {
    "capa": "clima",
@@ -2380,8 +2414,8 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-21T13:30",
-   "descargado": "2026-12-21T12:43:13Z",
+   "actualizado": "2026-12-21T17:00",
+   "descargado": "2026-12-21T16:13:12Z",
    "features": 52,
    "fecha_dato": null,
    "url": "https://open-meteo.com/",
@@ -6875,5 +6909,5 @@
    "kb": 18
   }
  },
- "total_capas": 399
+ "total_capas": 401
 }

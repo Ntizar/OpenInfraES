@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-21T11:08:23Z",
+"generado": "2026-12-21T16:06:13Z",
 "regla": "nacional si >= 20 provincias o bbox > 45% de España; ccaa si una sola comunidad; provincia si una sola; el resto, parcial",
 "capas": {
 "gen-bombeo": {
@@ -7250,12 +7250,9 @@
 "29",
 "30",
 "33",
-"34",
 "39",
-"40",
 "41",
 "43",
-"45",
 "46",
 "48",
 "50"
@@ -7274,12 +7271,12 @@
 "Principado de Asturias",
 "Región de Murcia"
 ],
-"features": 396,
+"features": 449,
 "bbox": [
 -8.231,
 36.4087,
 3.1579,
-43.5873
+43.5887
 ]
 },
 "calidad-aire-vivo": {
@@ -7320,17 +7317,19 @@
 "32",
 "33",
 "34",
-"35",
 "36",
 "37",
-"38",
+"39",
 "40",
+"41",
+"42",
+"43",
 "45"
 ],
 "ccaa": [
 "Andalucía",
 "Aragón",
-"Canarias",
+"Cantabria",
 "Castilla y León",
 "Castilla-La Mancha",
 "Cataluña",
@@ -7344,12 +7343,45 @@
 "Principado de Asturias",
 "Región de Murcia"
 ],
-"features": 523,
+"features": 485,
 "bbox": [
--17.7755,
-27.7726,
+-9.1861,
+36.1362,
 4.3239,
 43.5705
+]
+},
+"incendios-activos": {
+"ambito": "nacional",
+"etiqueta": "España",
+"motivo": "capa dinámica: su cobertura de hoy no es su ámbito",
+"provincias": [
+"04",
+"06",
+"07",
+"08",
+"11",
+"13",
+"21",
+"24",
+"36",
+"43"
+],
+"ccaa": [
+"Andalucía",
+"Castilla y León",
+"Castilla-La Mancha",
+"Cataluña",
+"Extremadura",
+"Galicia",
+"Illes Balears"
+],
+"features": 12,
+"bbox": [
+-9.0796,
+36.1849,
+3.1237,
+42.4576
 ]
 },
 "aemet-zonas": {
@@ -7431,12 +7463,12 @@
 "Principado de Asturias",
 "Región de Murcia"
 ],
-"features": 56,
+"features": 61,
 "bbox": [
 -18.1,
 27.9184,
 3.9874,
-43.8337
+44.2024
 ]
 },
 "estaciones-gas": {
@@ -10730,10 +10762,10 @@
 ],
 "features": 242,
 "bbox": [
--18.33,
-27.27,
-3.91,
-43.72
+-18.34,
+27.28,
+3.93,
+43.74
 ]
 },
 "miteco-aemet-estaciones-auto": {
@@ -18862,6 +18894,61 @@
 43.3464
 ]
 },
+"portus-estaciones": {
+"ambito": "nacional",
+"etiqueta": "España",
+"motivo": "capa dinámica: su cobertura de hoy no es su ámbito",
+"provincias": [
+"03",
+"04",
+"07",
+"08",
+"10",
+"11",
+"12",
+"15",
+"17",
+"18",
+"20",
+"21",
+"27",
+"29",
+"30",
+"33",
+"35",
+"36",
+"38",
+"39",
+"41",
+"43",
+"46",
+"48",
+"51",
+"52"
+],
+"ccaa": [
+"Andalucía",
+"Canarias",
+"Cantabria",
+"Cataluña",
+"Ceuta",
+"Comunidad Valenciana",
+"Extremadura",
+"Galicia",
+"Illes Balears",
+"Melilla",
+"País Vasco",
+"Principado de Asturias",
+"Región de Murcia"
+],
+"features": 241,
+"bbox": [
+-17.9016,
+27.7806,
+4.42,
+44.12
+]
+},
 "flota-espanola": {
 "ambito": "nacional",
 "etiqueta": "España",
@@ -21178,24 +21265,6 @@
 27.739,
 4.3088,
 43.7741
-]
-},
-"incendios-activos": {
-"ambito": "nacional",
-"etiqueta": "España",
-"motivo": "capa dinámica: su cobertura de hoy no es su ámbito",
-"provincias": [
-"07"
-],
-"ccaa": [
-"Illes Balears"
-],
-"features": 2,
-"bbox": [
-2.7307,
-36.521,
-3.4677,
-36.5679
 ]
 }
 }

@@ -205,6 +205,7 @@ URLS_VIVAS = {
     "REE · ESIOS": "https://www.esios.ree.es/es/analisis/2037",
     "ENTSO-E Transparency · A75": "https://transparency.entsoe.eu/",
     "OMIE": "https://www.omie.es/es/market-results/daily/daily-market",
+    "Puertos del Estado": "https://portus.puertos.es/",
 }
 
 

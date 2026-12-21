@@ -1,0 +1,19 @@
+{
+ "capa": "portus-sst",
+ "titulo": "Temperatura superficial del mar · satélite (STERNA · Puertos del Estado)",
+ "fuente": "Puertos del Estado",
+ "editor": "Puertos del Estado · INTA (producto STERNA de SST satelital)",
+ "producto": "Imagen SST del dominio IBI servida por teselas TMS (zoom 3-9)",
+ "url": "https://portus.puertos.es/portussvr/api/mapTileResources/portus?idOperativa=satellite&idVariable=SST",
+ "url_portal": "https://portus.puertos.es/",
+ "url_leyenda": "https://portus.puertos.es/Portus/pathtiles/satellite/IBI/SST/legend.png",
+ "licencia": "Restringida · Puertos del Estado: uso para el propósito de la descarga, sin transferencia a terceros (FAQ de Portus)",
+ "url_terminos": "https://www.puertos.es/servicios/oceanografia/faqs",
+ "features": 0,
+ "fecha_dato": "2026-12-20T00:00:00Z",
+ "descargado": "2026-12-21T16:04:39Z",
+ "metodo": "Las teselas NO se copian al repo: el visor las pide a portus.puertos.es al encender la capa",
+ "nota": "Imagen con retardo de 1 día (serie diaria). Sin ficha por punto: la serie SST por estación del Banco de Datos se pide por formulario.",
+ "fichero": "portus_sst.json",
+ "es_imagen": true
+}

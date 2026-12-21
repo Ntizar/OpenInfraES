@@ -304,7 +304,7 @@ def main():
     vacias, declaradas = [], []
     for c in capas:
         f = c.get("fichero")
-        if not f:
+        if not f or c.get("tipo") in ("wms", "xyz", "tm"):
             continue                      # xyz/wms: no hay features que contar
         ruta = os.path.join(RAIZ, f.replace("/", os.sep))
         if not os.path.exists(ruta):
@@ -463,7 +463,7 @@ def main():
     fuentes = json.load(open(os.path.join(DATOS, "fuentes.json"), encoding="utf-8")).get("capas", {})
     ids = [c["id"] for c in capas]
     # Las `wms` no traen objetos: su contrato es la URL del servicio, no un GeoJSON.
-    imagen = {c["id"] for c in capas if c.get("tipo") == "wms"}
+    imagen = {c["id"] for c in capas if c.get("tipo") in ("wms", "xyz")}   # imagen servida por otro
     # Teselas vectoriales (NAP): el dato no es un .geojson del repo, es un PMTiles remoto, así que
     # no tiene fichero, ni ámbito medido por ambitos.py, ni diccionario de campos por fichero. Se
     # exime igual que las capas de imagen; el contrato que sí aplica (ficha, fuente) se cumple.

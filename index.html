@@ -1889,6 +1889,23 @@ function abrirInfoCapa(id) {
     INFO_DER.classList.add("on");
     return;
   }
+  if (c.tipo === "xyz") {
+    // Imagen por teselas de un servicio ajeno (Portus): se pide al encender, no se copia al repo.
+    const pintarFichaImagen = j => {
+    const el = document.getElementById("info-der-cuerpo");
+    el.innerHTML = `<h4>${esc(c.label)}</h4><div class="sub">${esc(c.grupo)} · imagen satelital</div>` +
+      `<p>${esc(c.atribucion || "")}</p>` +
+      (j.fecha ? `<div class="dato"><span>imagen del</span><span>${esc(String(j.fecha).slice(0,10))}</span></div>` : "") +
+      (j.zoom_min != null ? `<div class="dato"><span>zoom</span><span>${j.zoom_min}–${j.zoom_max}</span></div>` : "") +
+      (f.licencia ? `<div class="dato"><span>licencia</span><span>${esc(String(f.licencia).slice(0,60))}</span></div>` : "") +
+      `<p>${esc(c.nota || "")}</p>` +
+      (j.leyenda ? `<img src="${esc(j.leyenda)}" alt="Escala de colores" style="max-width:100%;border-radius:6px" onerror="this.remove()">` : "") +
+      (f.url ? `<div class="nota"><a href="${esc(f.url)}" target="_blank" rel="noopener">servicio oficial ↗</a></div>` : "");
+    INFO_DER.classList.add("on");
+    };
+    fetch(c.fichero).then(r => r.json()).catch(() => ({})).then(pintarFichaImagen);
+    return;
+  }
   const n = conteo[id] || f.features;
   let h = `<h4>${esc(c.label)}</h4><div class="sub">${esc(c.grupo)}</div>`;
   h += `<span class="cifra-g">${n != null ? nf(n) : "—"}</span>`;
@@ -3267,6 +3284,35 @@ const CAPAS = [
   { id:"superficie-media-vivienda", grupo:"Vivienda",subgrupo:"Parque y usos residenciales", label:"Superficie media de la vivienda (m²)", tipo:"punto", on:false, color:"#0ea5e9", fichero:"datos/superficie_media_vivienda.geojson", radio:8, popupTitulo:"provincia", zoomMin:5, escala:{campo:"sup_media_m2", min:70, max:120, unidad:"m²/vivienda"}, colorPorEscala:true, campos:{provincia:"provincia",sup_media_m2:"sup_media_m2",viviendas:"viviendas",ccaa:"ccaa"}, etiquetas:{provincia:"Provincia",cprov:"Código INE provincia",sup_media_m2:"Superficie media (m²/vivienda)",viviendas:"Viviendas (Censo 2011)",ccaa:"CCAA"}, nota:"Superficie media por vivienda del parque (ERESEE 2020, estudio 02; ponderada por viviendas). Gris: sin dato (Ceuta y Melilla)." },
   { id:"subastas-judiciales", grupo:"Servicios",subgrupo:"Subastas judiciales", label:"Subastas judiciales", tipo:"punto", on:false, color:"#64748b", fichero:"datos/subastas_judiciales.geojson", radio:4, popupTitulo:"Procedimiento", zoomMin:6, campos:{TipoSubasta:"TipoSubasta",Procedimiento:"Procedimiento",importeSubasta:"importeSubasta",Estado:"Estado",Fecha_Publicada:"Fecha_Publicada"}, etiquetas:{TipoSubasta:"Tipo",Procedimiento:"Procedimiento",importeSubasta:"Importe subasta (€)",Estado:"Estado",Fecha_Publicada:"Fecha"} },
   { id:"telecom-geografico", grupo:"Servicios",subgrupo:"Telecomunicaciones", label:"Telecomunicaciones (provincia)", tipo:"punto", on:false, color:"#0ea5e9", fichero:"datos/telecom_geografico.geojson", radio:9, popupTitulo:"provincia", zoomMin:5, campos:{provincia:"provincia",anio:"anio",ccaa:"ccaa"}, etiquetas:{provincia:"Provincia",anio:"Año",ccaa:"CCAA"} },
+  /* --- Portus (Puertos del Estado): la red de medida del medio marino. Una chincheta por sitio
+     físico (boyas REDCOS/REDEXT, mareógrafos REDMAR, estaciones meteorológicas, ADCP, radares HF y
+     sus antenas) con la ÚLTIMA observación como atributo; no es una serie. Los chips de la leyenda
+     cambian la magnitud coloreada. Licencia restringida por la fuente (FAQ de Portus): la ficha y el
+     panel Fuentes lo dicen. La SST satelital (STERNA) es imagen por teselas que sirve Portus: no se
+     copia al repo, y `datos/portus_sst.json` solo trae la fecha vigente de la imagen. --- */
+  { id:"portus-estaciones", grupo:"Mar",subgrupo:"Observación oceanográfica en tiempo real",
+    label:"Estaciones oceanográficas en tiempo real (Portus)", tipo:"punto", on:false,
+    fichero:"datos/portus_estaciones.geojson", popupTitulo:"nombre", radio:5,
+    colorPorEscala:true, radioPorMagnitud:true, radioMin:4, radioMax:11, opacidad:.9,
+    escala:{ campo:"oleaje_hm0", min:0, max:6, unidad:"m" },
+    alterna:[{ campo:"oleaje_hm0", etiqueta:"Oleaje Hm0 (m)", min:0, max:6, unidad:"m" },
+             { campo:"viento_vel", etiqueta:"Viento (m/s)", min:0, max:25, unidad:"m/s" },
+             { campo:"temp_agua", etiqueta:"Temp. agua (°C)", min:10, max:30, unidad:"°C" },
+             { campo:"nivel_mar", etiqueta:"Nivel del mar (m)", min:-0.5, max:0.5, unidad:"m" }],
+    campos:["tipo","red","sensor","propietario","ult_fecha","oleaje_hm0","oleaje_tp","oleaje_dir","viento_vel","viento_dir",
+            "temp_agua","temp_aire","presion","nivel_mar","corriente_vel","salinidad","dato_reciente","incidencia","variables"],
+    etiquetas:{tipo:"Tipo de estación", red:"Red", sensor:"Sensor", propietario:"Titular", ult_fecha:"Último dato (UTC)",
+               oleaje_hm0:"Altura significativa del oleaje (m)", oleaje_tp:"Periodo de pico (s)", oleaje_dir:"Dirección del oleaje (º)",
+               viento_vel:"Viento (m/s)", viento_dir:"Dirección del viento (º)", temp_agua:"Temperatura del agua (ºC)",
+               temp_aire:"Temperatura del aire (ºC)", presion:"Presión atmosférica (mb)", nivel_mar:"Nivel del mar (m)",
+               corriente_vel:"Corriente (cm/s)", salinidad:"Salinidad (psu)", dato_reciente:"Dato de menos de 24 h",
+               incidencia:"Incidencia", variables:"Variables medidas"} },
+  { id:"portus-sst", grupo:"Mar",subgrupo:"Observación oceanográfica en tiempo real",
+    label:"Temperatura superficial del mar · satélite (STERNA)", tipo:"xyz", on:false,
+    fichero:"datos/portus_sst.json", zoomMin:3,
+    plantilla:"https://portus.puertos.es/Portus//pathtiles/satellite/IBI/SST/{fecha}/map//{z}/{x}/{y}.png",
+    opacidad:.8, atribucion:"© Puertos del Estado · Portus · producto SST STERNA (INTA)",
+    nota:"Imagen satelital de temperatura superficial del mar (dominio ibérico-balear), un día de retardo. Las teselas las sirve Portus al encender la capa." },
   { id:"flota-espanola", grupo:"Mar",subgrupo:"Actividad pesquera", label:"Flota pesquera española", tipo:"punto", on:false, color:"#0891b2", fichero:"datos/flota_espanola.geojson", radio:5, popupTitulo:"nombre_buque", zoomMin:5, campos:{nombre_buque:"nombre_buque",puerto_base:"puerto_base",provincia:"provincia",modalidad_pesca:"modalidad_pesca",eslora_total:"eslora_total",arqueo_gt:"arqueo_gt"}, etiquetas:{nombre_buque:"Buque",puerto_base:"Puerto",provincia:"Provincia",modalidad_pesca:"Modalidad",eslora_total:"Eslora (m)",arqueo_gt:"Arqueo (GT)"} },
   { id:"recarga-vehiculos", grupo:"Transporte",subgrupo:"Energía para la movilidad", label:"Puntos de recarga de vehículos eléctricos", tipo:"punto", on:false, color:"#22c55e", fichero:"datos/recarga_vehiculos.geojson", radio:5, popupTitulo:"nombre_instalacion", zoomMin:6, campos:{nombre_instalacion:"nombre_instalacion",nombre_operador:"nombre_operador",municipio:"municipio",potencia_maxima:"potencia_maxima",tipo_conector:"tipo_conector"}, etiquetas:{nombre_instalacion:"Instalación",nombre_operador:"Operador",municipio:"Municipio",potencia_maxima:"Potencia (kW)",tipo_conector:"Conector"} },
   { id:"guardia-civil-dependencias", grupo:"Servicios",subgrupo:"Seguridad pública", label:"Dependencias · Guardia Civil", tipo:"punto", on:false, color:"#16a34a", fichero:"datos/guardia_civil_dependencias.geojson", radio:6, popupTitulo:"unidad", zoomMin:6, campos:{unidad:"unidad",municipio:"municipio",provincia:"provincia",telefono:"telefono"}, etiquetas:{unidad:"Unidad",municipio:"Municipio",provincia:"Provincia",telefono:"Teléfono"} },
@@ -4672,7 +4718,7 @@ function cambiarCombustible(id, campo) {
   if (!c || !c.alterna) return;
   const op = c.alterna.find(o => o.campo === campo);
   if (!op) return;
-  c.escala = { campo: op.campo, min: op.min, max: op.max, unidad: "€/l" };
+  c.escala = { campo: op.campo, min: op.min, max: op.max, unidad: op.unidad || "€/l" };
   c.combustible = campo;
   try { if (capas && capas[id]) capas[id].clearLayers(); } catch (e) {}
   c.__cargada = false;
@@ -7173,15 +7219,33 @@ function cargar(c) {
       pn.style.zIndex = 250;          // encima del mapa base, debajo de los datos vectoriales
       pn.style.pointerEvents = "none";
     }
-    const capa = L.tileLayer(c.plantilla, {
-      pane: "rasterPane",             // fuera del tile-pane: no hereda el filtro del tema
-      maxZoom: 19, opacity: c.opacidad != null ? c.opacidad : 1,
-      attribution: c.atribucion || "", zIndex: c.zIndex != null ? c.zIndex : 350
-    });
-    capas[c.id].addLayer(capa);
-    const el = document.getElementById("n-" + c.id);
-    if (el) el.textContent = "teselas";
-    conteo[c.id] = 0;
+    const montar = (plantilla, extra) => {
+      const capa = L.tileLayer(plantilla, Object.assign({
+        pane: "rasterPane",           // fuera del tile-pane: no hereda el filtro del tema
+        maxZoom: 19, opacity: c.opacidad != null ? c.opacidad : 1,
+        attribution: c.atribucion || "", zIndex: c.zIndex != null ? c.zIndex : 350
+      }, extra || {}));
+      capas[c.id].addLayer(capa);
+      const el = document.getElementById("n-" + c.id);
+      if (el) el.textContent = c.fechaDato ? "imagen " + c.fechaDato : "teselas";
+      conteo[c.id] = 0;
+    };
+    // Capa con `fichero` de estado (datos/<x>.json): el refresco escribió ahí la fecha vigente de la
+    // imagen, el eje TMS y los límites. Sin estado se pinta la plantilla tal cual.
+    if (c.fichero) {
+      fetch(c.fichero).then(r => r.json()).then(j => {
+        c.fechaDato = (j.fecha || "").slice(0, 10);
+        montar(c.plantilla.replace("{fecha}", j.fecha_api), {
+          tms: !!j.tms, minZoom: j.zoom_min, maxZoom: j.zoom_max,
+          bounds: Array.isArray(j.limites)
+            ? L.latLngBounds([j.limites[2], j.limites[1]], [j.limites[0], j.limites[3]]) : null
+        });
+        const el = document.getElementById("n-" + c.id);
+        if (el) el.textContent = "imagen " + c.fechaDato;
+      }).catch(() => montar(c.plantilla, null));
+      return;
+    }
+    montar(c.plantilla, null);
     return;
   }
   if (c.tipo === "wms") {

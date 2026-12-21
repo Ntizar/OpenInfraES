@@ -280,3 +280,15 @@ sobre la Red, de publicación obligatoria por la Directiva (UE) 2012/34 y el Reg
   (incluida la estadística horaria que se descarta por pesada), no lo que publica cada operador;
   la categoría (1-6) solo viene en estaciones de viajeros. El WFS de IDEADIF sigue dando 403. Las
   imágenes (esquema de vías, foto aérea) no están en el repo: solo se ven en la app de NaN.
+
+## 16. Puertos del Estado — Portus (oceanografía en tiempo real)
+
+Detalle en [`portus.md`](portus.md). La red de medida del medio marino: 221 estaciones (boyas REDCOS y
+REDEXT, mareógrafos REDMAR y del IGN, estaciones meteorológicas REMPOR, ADCP, SOCIB y redes externas)
+y 20 antenas de radar HF, con la **última observación** como atributo (`portus-estaciones`, refresco
+horario) y la imagen satelital SST STERNA por teselas (`portus-sst`). API interna sin clave; se excluyen
+los 916 puntos de predicción Nivmar y los 58 nudos de propagación porque no son sensores.
+- **Licencia**: **restringida**. La FAQ de Portus prohíbe la transferencia de los datos a terceros;
+  se publica con marca de restringida por decisión de David (21-12-2026), como REE.
+- **Limitaciones**: es el último valor, no una serie (las series van por formulario en el Banco de
+  Datos). La imagen SST tiene un día de retardo y se sirve desde Portus.

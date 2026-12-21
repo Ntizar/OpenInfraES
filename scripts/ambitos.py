@@ -177,7 +177,7 @@ def main():
                                "motivo": "capa troceada por provincia: cubre el país",
                                "provincias": [], "ccaa": [], "features": None, "bbox": None}
             continue
-        if c.get("tipo") == "wms":
+        if c.get("tipo") in ("wms", "xyz"):
             continue                      # imagen servida por otro: no hay vértices que medir
         if not c["fichero"]:
             sin_fichero.append(c["id"])

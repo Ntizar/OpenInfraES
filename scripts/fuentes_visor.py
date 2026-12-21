@@ -203,6 +203,8 @@ ORIGEN = {
     "irewater-nuts2": ("api", "I-ReWater Hub · API de datos"),
     "adif-tramos": ("api", "Tramificación común de Adif · FeatureServer de ArcGIS Online del mapa PISERVI"),
     "piservi-instalaciones": ("api", "API del portal PISERVI de Adif (obtenerListaEspaciosMapa)"),
+    "portus-estaciones": ("api", "API interna del visor Portus de Puertos del Estado (estaciones/rt + lastData/station)"),
+    "portus-sst": ("api", "Imagen por teselas del visor Portus de Puertos del Estado (mapTileResources satellite/SST)"),
     "estaciones-cercanias": ("fichero", "GTFS-ZIP del NAP (fichero)"),
     # Agregados calculados por nosotros
     "ine-densidad": ("elaborado", "Elaborado desde tablas del INE"),
@@ -569,6 +571,16 @@ def main():
          "OpenStreetMap (red)", "Colaboradores de OpenStreetMap", "ODbL 1.0 · comparte igual",
          "https://overpass-api.de/api/interpreter",
          "Overpass barrier=toll_booth; a menos de 150 m se considera la misma cabina"),
+        ("portus-estaciones", "portus_estaciones_recibo.json", "Estaciones oceanográficas en tiempo real (Portus)",
+         "Puertos del Estado", "Puertos del Estado · Portus (REDCOS, REDEXT, REDMAR, REMPOR, REDRAD y redes externas)",
+         "Restringida · Puertos del Estado: uso personal con atribución, sin transferencia a terceros (FAQ de Portus)",
+         "https://portus.puertos.es/",
+         "Catálogo de estaciones por variable + último valor medido por estación (API de Portus, sin clave)"),
+        ("portus-sst", "portus_sst_recibo.json", "Temperatura superficial del mar · satélite (STERNA)",
+         "Puertos del Estado", "Puertos del Estado · INTA (producto STERNA de SST satelital)",
+         "Restringida · Puertos del Estado / INTA: uso personal con atribución, sin transferencia a terceros (FAQ de Portus)",
+         "https://portus.puertos.es/",
+         "Imagen por teselas TMS que sirve Portus al encender la capa; el repo solo guarda la fecha vigente"),
     ):
         r = leer(fich, {})
         if r:

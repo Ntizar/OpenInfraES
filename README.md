@@ -1,6 +1,6 @@
 # OpenInfraES — el agrupador de datos de España para agentes
 
-**376 capas en 26 grupos temáticos** · 1.100.556 objetos · 1.860 campos distintos · 42 organismos · sin clave de API
+**378 capas en 26 grupos temáticos** · 1.100.779 objetos · 1.885 campos distintos · 42 organismos · sin clave de API
 
 El agrupador de datos de infraestructura, territorio y economía de España hecho para que **cualquier agente construya proyectos con él**: un catálogo, un servidor MCP y un visor. Cada dato llega con su fuente, su fecha y su licencia; cuando no hay dato, se dice.
 
@@ -205,7 +205,7 @@ Estas no son estilo: cada una sale de un error que ya se cometió.
 - **Un cero falso es peor que un «no lo tengo».** Si el MITECO no publica un dato para un municipio, se dice; no se rellena con 0.
 - **Un municipio inventado es peor que ninguno.** El municipio se asigna por polígono del INE, nunca por proximidad.
 - **Fuente oficial y más nueva primero.** Cuando dos capas enseñan lo mismo, se queda la oficial y la otra se retira del visor.
-- **Nada repetido, todo accesible.** `scripts/duplicados.py` y `scripts/auditar_capas.py` lo comprueban: 376 capas en el visor, 0 identificadores y 0 etiquetas repetidas.
+- **Nada repetido, todo accesible.** `scripts/duplicados.py` y `scripts/auditar_capas.py` lo comprueban: 378 capas en el visor, 0 identificadores y 0 etiquetas repetidas.
 - **No se reinterpretan siglas.** Los códigos se traducen por (capa, campo): `yes` en un puente no es `yes` en una vía ciclista.
 - **El día de la semana no se supone.** El índice GTFS guarda tres perfiles (laborable, sábado, domingo); un festivo nacional usa el de domingo.
 - **Lo que se publica se verifica en lo que se sirve**, no en el repositorio: el HTML y el JavaScript pueden no coincidir.
@@ -241,11 +241,11 @@ El conjunto sin red corre en las solicitudes a `main`, antes del commit del refr
 
 | | |
 |---|---|
-| Capas en el visor | **412** (376 indexadas y 36 WMS) |
+| Capas en el visor | **414** (378 indexadas y 36 WMS) |
 | Grupos temáticos | **26** |
-| Objetos | **1.100.556** |
-| Campos distintos documentados | **1.860** |
-| Entradas en el catálogo | **399** |
+| Objetos | **1.100.779** |
+| Campos distintos documentados | **1.885** |
+| Entradas en el catálogo | **401** |
 | Organismos citados | **42** |
 | Capas servidas por WMS (imagen) | 36 |
 | Tamaño de `datos/` | 891 MB |
