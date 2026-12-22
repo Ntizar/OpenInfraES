@@ -77,7 +77,7 @@
         dataLayer: "stops",
         minzoom: 9,
         symbolizer: new protomapsL.CircleSymbolizer({
-          radius: 2.4, fill: colorDe, opacity: 0.95, strokeWidth: 0,
+          radius: 3.8, fill: colorDe, opacity: 1, stroke: '#081321', strokeWidth: 1.25,
         }),
       }],
     });
@@ -147,10 +147,10 @@
     if (crudas.aereo) return crudas.aereo;
     crudas.aereo = L.geoJSON(null, {
       pane: pane(mapa()),
-      style: { color: "#ec4899", weight: 1.3, opacity: 0.62, fill: false },
+      style: { color: "#ec4899", weight: 1.8, opacity: 0.94, fill: false },
       pointToLayer: (f, latlng) => L.circleMarker(latlng, {
-        pane: pane(mapa()), radius: 3.4, color: "#ec4899", weight: 1,
-        fillColor: "#ec4899", fillOpacity: 0.9,
+        pane: pane(mapa()), radius: 4.5, color: "#081321", weight: 1.5,
+        fillColor: "#ec4899", fillOpacity: 1,
       }),
       onEachFeature: (f, l) => {
         // L.geoJSON no siempre hereda `pane`: se fija capa a capa antes de entrar al mapa.
