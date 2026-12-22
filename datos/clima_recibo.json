@@ -3,19 +3,19 @@
  "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
  "url": "https://open-meteo.com/",
  "licencia": "CC BY 4.0",
- "descargado": "2026-12-22T09:13:11Z",
- "actualizado": "2026-12-22T10:00",
+ "descargado": "2026-12-22T09:48:40Z",
+ "actualizado": "2026-12-22T10:45",
  "features": 52,
  "barbas": 242,
  "provincias": 52,
- "temperatura_media": 8.2,
+ "temperatura_media": 8.6,
  "mas_caliente": {
-  "provincia": "Melilla",
-  "temperatura": 16.3
+  "provincia": "Las Palmas",
+  "temperatura": 16.7
  },
  "mas_frio": {
   "provincia": "La Rioja",
-  "temperatura": 0.1
+  "temperatura": 0.2
  },
  "nota": "Modelo interpolado, no estación oficial. Los avisos oficiales son la capa aemet-zonas.",
  "metodo": "una llamada por lotes a /v1/forecast (current) y rejilla IDW vectorial propia"
