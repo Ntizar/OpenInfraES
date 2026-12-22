@@ -2,16 +2,31 @@
  "capa": "vocabulario",
  "titulo": "Vocabulario de códigos de las fuentes",
  "fuente": "datos/vocabulario.json (a mano) medido sobre los GeoJSON publicados",
- "generado": "2026-12-21T12:25:33Z",
+ "generado": "2026-12-22T00:19:06Z",
  "campos_declarados": 148,
  "codigos_comunes": 42,
  "sin_diccionario": 34,
- "campos_enumerados": 381,
- "campos_con_diccionario": 143,
- "campos_con_huecos": 222,
- "valores": 492479,
- "cobertura_pct": 91.77,
+ "campos_enumerados": 393,
+ "campos_con_diccionario": 146,
+ "campos_con_huecos": 233,
+ "valores": 493497,
+ "cobertura_pct": 91.66,
  "huecos": {
+  "accidentes-ferroviarios.metodo_geo": {
+   "via_pk": 209,
+   "via_pkteorico": 82,
+   "estacion_ign": 39,
+   "estacion_adif": 1
+  },
+  "accidentes-ferroviarios.sistema_proteccion": {
+   "ASFA": 120,
+   "LZB": 5,
+   "ERTMS": 3
+  },
+  "accidentes-ferroviarios.tipo": {
+   "fallos_senal": 23,
+   "paso_a_nivel": 12
+  },
   "aeropuertos-evaluacion.institucio": {
    "AENA": 13
   },
@@ -196,6 +211,18 @@
    "CALIZAS": 10,
    "PIZARRAS": 1,
    "CUATERNARIO": 1
+  },
+  "mineria-crm.clase_tamano": {
+   "C": 14,
+   "B": 11,
+   "A": 6
+  },
+  "mineria-crm.metodo_recurso": {
+   "JORC": 5,
+   "CIM": 3
+  },
+  "mineria-crm.forma": {
+   "WO3": 7
   },
   "miteco-aemet-estaciones-auto.amt_ds_datum": {
    "REGCAN95": 95
@@ -1198,6 +1225,24 @@
    "NOR": 1,
    "ESAL": 1
   },
+  "portus_estaciones.dominio": {
+   "GALICIA": 5,
+   "ESTRECHO": 4,
+   "HUELVA": 4,
+   "EBRO": 3,
+   "VIGO": 2,
+   "PLOCAN": 2
+  },
+  "portus_estaciones.propietario": {
+   "SOCIB": 18
+  },
+  "portus_estaciones.red_nombre": {
+   "EXTERNOS": 37,
+   "SOCIB": 6
+  },
+  "portus_estaciones.modelo": {
+   "VEGAPULS62": 11
+  },
   "precio_suelo.nivel": {
    "PROVINCIA": 50,
    "CCAA": 4
@@ -1223,6 +1268,9 @@
    "A_LEZL": 5,
    "A_LEBB": 5
   },
+  "sismos.region": {
+   "FRANCE": 1
+  },
   "subastas_judiciales.procedimiento": {
    "ORGA": 536
   },
@@ -1243,5 +1291,5 @@
    "SUBSUELO": 1
   }
  },
- "texto": "381 campos enumerados · 91.8% de los valores con etiqueta · 222 campos con códigos sin traducir"
+ "texto": "393 campos enumerados · 91.7% de los valores con etiqueta · 233 campos con códigos sin traducir"
 }

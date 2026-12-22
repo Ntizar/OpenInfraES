@@ -3792,7 +3792,16 @@ const CAPAS = [
     colorCampo:"orden_suelo", colores:{ENTISOL:"#e9ba62",INCEPTISOL:"#b65c38",ALFISOL:"#537f43",ARIDISOL:"#ed8745",VERTISOL:"#7560a3",MOLLISOL:"#42302a",SPODOSOL:"#4576b5",ULTISOL:"#be417c",ANDISOL:"#218c87",HISTOSOL:"#8b9632"}, color:"#854d0e", fichero:"datos/suelos-espana.geojson", opacidad:0.35, peso:1, zoomMin:7, popupTitulo:"orden_suelo",
     campos:{orden_suelo:"orden_suelo",suborden_suelo:"suborden_suelo",grupo_suelo:"grupo_suelo"},
     etiquetas:{orden_suelo:"Orden de suelo (Soil Taxonomy)",suborden_suelo:"Suborden",grupo_suelo:"Gran grupo"},
-    nota:"Mapa de Suelos de España 1:1.000.000 (IGN, Atlas Nacional de España), clasificación Soil Taxonomy (USDA): orden, suborden y gran grupo. Escala de país: no sustituye a una calicata ni al mapa de suelos de la CCAA." }
+    nota:"Mapa de Suelos de España 1:1.000.000 (IGN, Atlas Nacional de España), clasificación Soil Taxonomy (USDA): orden, suborden y gran grupo. Escala de país: no sustituye a una calicata ni al mapa de suelos de la CCAA." },
+  // === Materias primas críticas: yacimientos con tonelaje del GSEU 2024 (IGME-CSIC aportó España; 22-dic-2026) ===
+  { id:"mineria-crm", grupo:"Geología", subgrupo:"Recursos minerales", label:"Yacimientos de materias primas críticas · tonelaje (GSEU 2024)", tipo:"punto", on:false,
+    fichero:"datos/mineria-crm.geojson", busqueda:"mina minas mineria yacimiento yacimientos materias primas criticas litio wolframio cobre fluorita estroncio barita bismuto cobalto niquel antimonio tantalo reservas recursos toneladas subsuelo",
+    color:"#0ea5e9", colorCampo:"sustancia", etiquetaCampo:"sustancia",
+    colores:{Cobre:"#c2410c", Wolframio:"#7c3aed", Litio:"#0284c7", Fluorita:"#0d9488", Estroncio:"#dc2626", Barita:"#ca8a04", Bismuto:"#db2777", Cobalto:"#4f46e5", "Níquel":"#65a30d", Antimonio:"#475569", "Tántalo":"#92400e"},
+    radio:3.6, zoomMin:8, zoomDetalle:10, popupTitulo:"nombre",
+    campos:{nombre:"nombre",sustancia:"sustancia",forma:"forma",tamano:"tamano",situacion:"situacion",dotacion_t:"dotacion_t",recurso_t:"recurso_t",reserva_t:"reserva_t",produccion_t:"produccion_t",categoria_recurso:"categoria_recurso",metodo_recurso:"metodo_recurso",categoria_reserva:"categoria_reserva",reserva_en_recurso:"reserva_en_recurso",revisar:"revisar"},
+    etiquetas:{nombre:"Yacimiento",sustancia:"Sustancia",forma:"Forma reportada",tamano:"Tamaño",situacion:"Situación",dotacion_t:"Dotación total (t)",recurso_t:"Recursos (t)",reserva_t:"Reservas (t)",produccion_t:"Producción acumulada (t)",categoria_recurso:"Categoría del recurso",metodo_recurso:"Método de estimación",categoria_reserva:"Categoría de reserva",reserva_en_recurso:"¿Reservas dentro de recursos?",revisar:"Aviso de revisión"},
+    nota:"Yacimientos españoles de materias primas críticas con tonelaje (GSEU 2024, datos aportados por el IGME-CSIC): dotación total (producción acumulada + recursos), recursos, reservas, producción acumulada y situación. Solo medianos, grandes y supergrandes de 11 materias primas. Es una evaluación geológica, no una reserva probada ni garantía de extracción; el tonelaje es de la sustancia de «forma» (WO3, Cu metal, Li2O…), no de mineral bruto." }
 ];
 
 // Respetar límites explícitos. El detalle disponible no caduca al acercarse.

@@ -1,0 +1,22 @@
+{
+ "capa": "mineria-crm",
+ "titulo": "Yacimientos de materias primas críticas · tonelaje (GSEU 2024)",
+ "fuente": "GSEU · Geological Service for Europe",
+ "editor": "GSEU (Geological Service for Europe) · C. Albert y G. Bertrand (BRGM) · datos de España: IGME-CSIC",
+ "producto": "XLSX de Zenodo (Data_CRM_deposits_ABC_2024.xlsx) -> filtro país=España -> GeoJSON de puntos",
+ "url": "https://doi.org/10.5281/zenodo.15234833",
+ "licencia": "CC BY 4.0 · © GSEU (Geological Service for Europe); datos de España aportados por IGME-CSIC",
+ "crs": "EPSG:4326",
+ "features": 31,
+ "descargado": "2026-12-22",
+ "actualizado": "2025-04-17",
+ "fecha_dato": "2025-04-17",
+ "metodo": "XLSX de Zenodo (842 yacimientos en 30 países) -> filtro país=España (31) -> puntos; dotación y recursos en toneladas de la sustancia indicada en «forma»",
+ "nota": "Yacimientos españoles de materias primas críticas (cobre, wolframio, litio, fluorita, estroncio, barita, bismuto, cobalto, níquel, antimonio y tántalo) con dotación total, recursos, reservas, producción acumulada y estado. Los datos de España los aportó el IGME-CSIC (abr-oct 2024); el mapa europeo se publicó el 17-abr-2025.",
+ "aviso": "Evaluación geológica, no reserva probada ni garantía de extracción: no considera infraestructura, condiciones socioeconómicas ni ambientales. Solo yacimientos medianos, grandes y supergrandes (umbral de tamaño ProMine), no todos los indicios. El tonelaje es de la sustancia de «forma» (WO3, Cu metal, Li2O…), no de mineral bruto. 31 de los 842 yacimientos del conjunto europeo.",
+ "atribucion": "© GSEU · Geological Service for Europe (CC BY 4.0) · Albert y Bertrand (BRGM) · IGME-CSIC",
+ "sha256": "0b22045f73a89e0dc7d8bf6f819cb511a1a4753e8c7b612fe024a9ad06ec55b2",
+ "bytes": 12375,
+ "huella_de": "mineria-crm.geojson",
+ "sellado": "2026-12-22T00:17:57"
+}

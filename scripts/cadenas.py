@@ -132,6 +132,11 @@ CADENAS = {
     "suelos-espana": ("IGN — Atlas Nacional de España (Mapa de Suelos de España 1:1.000.000)",
                       "Feature Service público en ArcGIS Online (copia del ANE)",
                       "La descarga oficial en shapefile está en el Centro de Descargas del CNIG."),
+    # --- materias primas críticas (GSEU 2024, dic-2026)
+    "mineria-crm": ("GSEU (Geological Service for Europe) — Map of Critical Raw Materials hard rock deposits 2024",
+                    "XLSX de Zenodo (DOI 10.5281/zenodo.15234833)",
+                    "Los datos de España los aportó el IGME-CSIC (abr-oct 2024); el mapa europeo se "
+                    "publicó el 17-abr-2025. Es evaluación geológica, no reserva probada."),
 }
 
 

@@ -44,6 +44,9 @@ ORGANISMO = {
     "Copernicus EMS · EFFIS": "Copernicus EMS", "Copernicus EMS": "Copernicus EMS",
     "Puertos del Estado": "Puertos del Estado",
     "Gobierno de Navarra · IDENA": "IDENA",
+    # GSEU: proyecto europeo (EuroGeoSurveys) que compila datos de los servicios geológicos
+    # nacionales; en España el IGME-CSIC. Agregador, no organismo productor del dato español.
+    "GSEU · Geological Service for Europe": "GSEU",
     "Comunidad de Madrid": "Comunidad de Madrid",
     "Ayuntamiento de Madrid · sigma.madrid.es": "Ayuntamiento de Madrid",
     "EFFIS · Copernicus Emergency Management Service": "Copernicus EMS",
@@ -162,6 +165,10 @@ LICENCIA = {
     # Términos de uso de datos.tenerife.es: reutilización en CC0.
     "Cabildo de Tenerife": ("si", "CC0 1.0 · datos.tenerife.es",
                             "https://datos.tenerife.es/es/terminos-de-uso"),
+    # GSEU: dataset de Zenodo con licencia CC BY 4.0 declarada en el propio registro
+    # (https://zenodo.org/records/15234833); los datos de España son del IGME-CSIC.
+    "GSEU": ("si", "CC BY 4.0 · GSEU (Geological Service for Europe); datos de España: IGME-CSIC",
+             "https://creativecommons.org/licenses/by/4.0/"),
 }
 
 # --- frescura (P2): el TTL lo define la fuente, no la comodidad del servidor ---
@@ -368,6 +375,9 @@ TTL_PREFIJOS = {
     "lugares-interes-": (31536000, "anual (IGME, IELIG)", "foto"),
     "movimientos-terreno": (31536000, "anual (IGME, BDMOVES)", "foto"),
     "suelos-": (31536000, "anual (IGN, mapa de suelos 1:1.000.000)", "foto"),
+    # GSEU 2024: publicación cerrada (v1 de 17-abr-2025); no hay tanda anual. TTL de 10 años
+    # para que no salga caducada: si algún día publican un v2, lo cazará la revisión.
+    "mineria-crm": (315360000, "estudio cerrado (GSEU 2024, publicado 17-abr-2025)", "foto"),
 }
 
 # Capas que publican una VENTANA de los N últimos días, no una foto: la «fecha del dato» de esos
@@ -388,6 +398,7 @@ JERARQUIA = {
     "Puertos del Estado": 1,
     "Comunidad de Madrid": 1, "IDENA": 1, "Ayuntamiento de Madrid": 1, "ANU RE100": 1,
     "MPTMD": 1, "Gobierno Vasco": 1, "Gobierno de Canarias": 1, "Cabildo de Tenerife": 1,
+    "GSEU": 2,
 }
 ETIQUETA_JERARQUIA = {1: "organismo productor", 2: "organismo agregador", 3: "fuente comunitaria"}
 

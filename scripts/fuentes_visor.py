@@ -224,6 +224,8 @@ ORIGEN = {
     "aeropuertos": ("comunidad", "OurAirports · base comunitaria, no oficial"),
     "trasvases": ("osm", "Trazado propio sobre OpenStreetMap"),
     "fallas-qafi": ("api", "QAFI v4 · servicio REST del IGME"),
+    # GSEU: el XLSX viaja como fichero del dataset de Zenodo (no hay API de consulta)
+    "mineria-crm": ("fichero", "Dataset de Zenodo de GSEU (XLSX), DOI 10.5281/zenodo.15234833"),
     # OTLE: no hay API; el dato se saca del visor BDOTLE (ReportViewer) por su URL de export
     "otle-aeropuertos": ("visor", "Visor BDOTLE del OTLE (MITMA), informe 329"),
     "otle-puertos": ("visor", "Visor BDOTLE del OTLE (MITMA), informes 333 y 330"),

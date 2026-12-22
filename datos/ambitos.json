@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-21T22:45:27Z",
+"generado": "2026-12-22T00:18:30Z",
 "regla": "nacional si >= 20 provincias o bbox > 45% de España; ccaa si una sola comunidad; provincia si una sola; el resto, parcial",
 "capas": {
 "gen-bombeo": {
@@ -6570,6 +6570,7 @@
 "dgt-incidencias": {
 "ambito": "nacional",
 "etiqueta": "España",
+"motivo": "capa dinámica: su cobertura de hoy no es su ámbito",
 "provincias": [
 "02",
 "03",
@@ -10718,6 +10719,7 @@
 "gtfsrt": {
 "ambito": "nacional",
 "etiqueta": "España",
+"motivo": "capa dinámica: su cobertura de hoy no es su ámbito",
 "provincias": [
 "01",
 "03",
@@ -10761,6 +10763,7 @@
 "calidad-aire-vivo": {
 "ambito": "nacional",
 "etiqueta": "España",
+"motivo": "capa dinámica: su cobertura de hoy no es su ámbito",
 "provincias": [
 "01",
 "02",
@@ -10830,6 +10833,7 @@
 "incendios-activos": {
 "ambito": "nacional",
 "etiqueta": "España",
+"motivo": "capa dinámica: su cobertura de hoy no es su ámbito",
 "provincias": [
 "04",
 "06",
@@ -10897,6 +10901,7 @@
 "sismos": {
 "ambito": "nacional",
 "etiqueta": "España",
+"motivo": "capa dinámica: su cobertura de hoy no es su ámbito",
 "provincias": [
 "03",
 "04",
@@ -14071,6 +14076,7 @@
 "clima-temperatura": {
 "ambito": "nacional",
 "etiqueta": "España",
+"motivo": "capa dinámica: su cobertura de hoy no es su ámbito",
 "provincias": [
 "01",
 "02",
@@ -14157,6 +14163,7 @@
 "clima-viento": {
 "ambito": "nacional",
 "etiqueta": "España",
+"motivo": "capa dinámica: su cobertura de hoy no es su ámbito",
 "provincias": [
 "01",
 "02",
@@ -22540,6 +22547,7 @@
 "portus-estaciones": {
 "ambito": "nacional",
 "etiqueta": "España",
+"motivo": "capa dinámica: su cobertura de hoy no es su ámbito",
 "provincias": [
 "03",
 "04",
@@ -24907,6 +24915,41 @@
 27.739,
 4.3088,
 43.7741
+]
+},
+"mineria-crm": {
+"ambito": "nacional",
+"etiqueta": "España",
+"provincias": [
+"04",
+"06",
+"10",
+"13",
+"14",
+"15",
+"18",
+"21",
+"24",
+"32",
+"33",
+"37",
+"41",
+"49"
+],
+"ccaa": [
+"Andalucía",
+"Castilla y León",
+"Castilla-La Mancha",
+"Extremadura",
+"Galicia",
+"Principado de Asturias"
+],
+"features": 31,
+"bbox": [
+-8.828,
+36.8558,
+-2.8839,
+43.4409
 ]
 }
 }

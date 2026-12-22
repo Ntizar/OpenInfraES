@@ -351,6 +351,11 @@ ALIAS_CAPA: dict[str, list[str]] = {
                             "avalancha", "desprendimiento"],
     "suelos-espana": ["suelo", "suelos", "tipo de suelo", "tipos de suelo", "edafologia",
                       "soil taxonomy", "alfisol", "calcisol", "inceptisol"],
+    # --- materias primas críticas con tonelaje (GSEU 2024, dic-2026)
+    "mineria-crm": ["materias primas criticas", "materia prima critica", "yacimiento", "yacimientos",
+                    "mina", "minas", "litio", "wolframio", "cobre", "fluorita", "estroncio",
+                    "barita", "bismuto", "cobalto", "niquel", "antimonio", "tantalo",
+                    "reservas", "recursos minerales", "tonelaje", "subsuelo"],
 }
 
 
@@ -422,6 +427,21 @@ SEMANTICA: dict[str, tuple] = {
     "contratos_1000_hab": ("Contratos por 1.000 habitantes", "‰",
                            "sobre población del padrón; se dispara en municipios pequeños con empresa sede"),
     "anyo_contratos": ("Año de los contratos", "año", None),
+    # --- materias primas críticas con tonelaje (GSEU 2024, dic-2026)
+    "sustancia": ("Sustancia", None, "materia prima crítica del yacimiento; un yacimiento con dos materias puede salir en dos puntos"),
+    "forma": ("Forma de la sustancia", None, "forma química en la que se reporta el tonelaje: WO3, Cu metal, CaF2, Li2O, SrSO4…"),
+    "tamano": ("Clase de tamaño", None, "A supergrande, B grande, C mediano (umbrales de tamaño del proyecto ProMine)"),
+    "clase_tamano": ("Código de clase de tamaño", None, "A, B o C"),
+    "situacion": ("Situación de la explotación", None, "en explotación, en desarrollo, parada, cerrada, estudio de viabilidad o abandonada"),
+    "dotacion_t": ("Dotación total", "t", "producción acumulada + recursos (reservas dentro de los recursos cuando la fuente lo declara); toneladas de la sustancia de «forma», no de mineral bruto"),
+    "recurso_t": ("Recursos", "t", "toneladas de la sustancia de «forma» según la estimación de la fuente"),
+    "reserva_t": ("Reservas", "t", "toneladas de la sustancia de «forma» declaradas como reservas de mineral"),
+    "produccion_t": ("Producción acumulada", "t", "toneladas de la sustancia de «forma» ya extraídas"),
+    "categoria_recurso": ("Categoría del recurso", None, "medidos, indicados, inferidos, estimación histórica…"),
+    "metodo_recurso": ("Método de estimación del recurso", None, "código de reporte (JORC, NI 43-101, CIM) o estimación histórica"),
+    "categoria_reserva": ("Categoría de la reserva", None, "probadas y probables"),
+    "reserva_en_recurso": ("¿Reservas incluidas en los recursos?", None, "Sí o No, tal como lo declara la fuente"),
+    "revisar": ("Aviso de revisión", None, "nota de OpenInfraES cuando la coordenada de la fuente no cuadra con el yacimiento"),
     # --- identificadores y marcas internas (no se ofrecen a un agente como dato) ---
     "id": ("Identificador interno", None, "interno"),
     "slug": ("Identificador de URL", None, "interno"),
