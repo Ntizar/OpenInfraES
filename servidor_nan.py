@@ -683,7 +683,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Accept-Ranges", "bytes")
         self.send_header("X-OpenInfraES-Datos", canal_datos.revision())
         self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("Cache-Control", "no-cache" if self.path.startswith("/datos/") else "public, max-age=300")
+        self.send_header("Cache-Control", "no-cache" if ext == ".html" or self.path.startswith("/datos/") else "public, max-age=300")
         if parcial:
             self.send_header("Content-Range", f"bytes {inicio}-{fin}/{tam}")
         self.end_headers()
