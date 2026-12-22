@@ -3114,12 +3114,18 @@ def t_puedo_responder(args: dict) -> dict:
     hallazgo = buscar(pregunta)
     if hallazgo:
         cid, titulo, url, capa = hallazgo
-        servicio = url + "?SERVICE=WMS&REQUEST=GetCapabilities"
+        from scripts.geo_federada import catalogo as servicios
+        remoto = servicios().get(cid)
+        servicio = url + "?SERVICE=WMS&REQUEST=GetCapabilities" if capa else url
         texto = (f"{titulo} está disponible como mapa WMS en {enlace_de(cid)}. "
                  "La cobertura depende de la escala y del lugar. Sin recuento vectorial local.")
+        herramientas = ["visor · capas WMS"]
+        if remoto:
+            herramientas.append("es.geo.federada")
+            texto += f" Consulta bajo demanda por coordenadas con es.geo.federada ({remoto[2]})."
         return responder("es.puedo_responder", texto,
-                         {"answerable": True, "solo_mapa": True, "pregunta": pregunta,
-                          "capas": [cid], "herramientas": ["visor · capas WMS"],
+                         {"answerable": True, "solo_mapa": not remoto, "pregunta": pregunta,
+                          "capas": [cid], "herramientas": herramientas,
                           "visor": enlace_de(cid), "capa_wms": capa}, [], t0=t0,
                          vivos=[dict(flujo=cid, producto=titulo, url=servicio)])
     capas = _capas_que_encajan(pregunta)
@@ -5089,7 +5095,61 @@ def t_agente_guia(args: dict) -> dict:
         " · recortada a %d" % limite if recortado else "")
     return responder(tool, resumen, datos, [])
 
+def t_geo_federada(args):
+    from scripts.geo_federada import consultar
+    nombre = "es.geo.federada"
+    inicio = time.time()
+    try:
+        datos = consultar(args)
+    except ValueError as exc:
+        return error(nombre, str(exc))
+    fuentes = []
+    if "catalogo" in datos:
+        texto = f"{datos['total']} capas remotas configuradas. " + ", ".join(
+            c["id"] for c in datos["catalogo"])
+    else:
+        resumen = []
+        for f in datos["fuentes"]:
+            fuentes.append(dict(flujo=f["id"], organismo=urllib.parse.urlsplit(f["fuente"]).hostname,
+                                producto=f["titulo"], url=f["fuente"], fecha_dato=f.get("fecha_dato")))
+            if "error" in f:
+                dato = f["error"]
+            elif "perfil_distancia_cota_m" in f:
+                puntos = f["perfil_distancia_cota_m"]
+                dato = f"Perfil en línea recta de {puntos[-1][0]} m, de {puntos[0][1]} a {puntos[-1][1]} m de cota"
+            elif "elevacion_m" in f:
+                dato = f"{f['elevacion_m']} m, pendiente local estimada {f['pendiente_local_estimada_pct']} %"
+            elif "capas" in f:
+                dato = f"{f['coincidencias']} capas anunciadas por el servicio"
+            else:
+                n = len(f["resultados"])
+                dato = "1 registro en esta página" if n == 1 else f"{n} registros en esta página"
+            resumen.append(f["id"] + " · " + dato)
+        texto = ". ".join(resumen)
+        datos["aviso"] = ("Consulta en UTC, no fecha del dato. Cada caja incluye elementos próximos, "
+                          "solo contiene_punto=true confirma inclusión geométrica. WMS identifica un píxel. "
+                          "Una página vacía no excluye riesgos. Respeta las licencias de cada proveedor.")
+    return responder(nombre, texto, datos, [], t0=inicio, vivos=fuentes)
+
+
 HERRAMIENTAS = [
+    {
+        "name": "es.geo.federada", "fn": t_geo_federada, "ejemplo": {"buscar": "SIGPAC"},
+        "description": "Descubre y consulta datos oficiales por zona. Sin capas, busca IDs locales. "
+                       "Con capas y descubrir=true lee colecciones o GetCapabilities. Con capas y lat/lon "
+                       "consulta WMS y MDT en el punto o vectores en un recuadro. Permite dibujar capas del visor.",
+        "inputSchema": {"type": "object", "additionalProperties": False, "properties": {
+            "buscar": {"type": "string", "maxLength": 120},
+            "capas": {"type": "array", "items": {"type": "string"}, "maxItems": 4},
+            "lat": {"type": "number"}, "lon": {"type": "number"},
+            "fin": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2,
+                    "description": "Con mdt, perfil en línea recta hasta [latitud, longitud] a 10–1500 m"},
+            "radio_m": {"type": "number", "minimum": 5, "maximum": 500, "description": "Semilado del recuadro en metros"},
+            "limite": {"type": "integer", "minimum": 1, "maximum": 20},
+            "offset": {"type": "integer", "minimum": 0, "maximum": 10000},
+            "descubrir": {"type": "boolean"}, "dibujar": {"type": "boolean"},
+        }},
+    },
     {
         "name": "es.punto.inundacion", "fn": t_inundacion,
         "description": "Consulta SNCZI fluvial y marino por lat/lon o punto de referencia de un CP español. Sin coincidencia no excluye peligro.",

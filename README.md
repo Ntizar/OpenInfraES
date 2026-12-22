@@ -14,7 +14,7 @@ El agrupador de datos de infraestructura, territorio y economía de España hech
 
 OpenInfraES reúne en un solo lugar la infraestructura de España que publican más de 40 organismos —IGN, MITECO, MITMA/NAP, INE, DGT, REE, AEMET, Adif, Renfe, Catastro, Eurostat…— y la sirve de dos maneras sobre los mismos datos:
 
-- **Un servidor MCP** en `https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp`: 52 herramientas sobre las mismas capas, más INE, energía en vivo, transporte público, viajes e inundaciones. Cinco herramientas genéricas (`es.capa.lista`, `es.capa.esquema`, `es.capa.consulta`, `es.capa.agregado`, `es.capa.cerca`) cubren **todas** las capas; las temáticas solo ahorran una llamada.
+- **Un servidor MCP** en `https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp`: 53 herramientas sobre las mismas capas, más INE, energía en vivo, transporte público, viajes e inundaciones. Cinco herramientas genéricas (`es.capa.lista`, `es.capa.esquema`, `es.capa.consulta`, `es.capa.agregado`, `es.capa.cerca`) consultan el catálogo y los datos locales. [Consulta geográfica bajo demanda](docs/CONSULTA-GEOGRAFICA.md) explica cómo combinar hasta cuatro capas con `es.geo.federada`.
 - **Un visor** con las mismas capas sobre el mapa: ficha por objeto, agregados, comparador, buscador y chat en castellano.
 
 No es un mapa bonito ni un chatbot: es la capa de datos que un agente necesita para no montar cuarenta conectores otra vez ni rellenar con ceros lo que no existe.
