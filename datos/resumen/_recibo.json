@@ -1,191 +1,21 @@
 {
  "paso": 0.05,
- "generado": "2026-12-22T00:22:05Z",
+ "generado": "2026-12-22T01:13:12Z",
  "capas": {
-  "accidentes-ferroviarios": {
-   "total": 348,
-   "celdas": 267,
-   "bytes": 4020
-  },
-  "hermes-actuaciones-sv": {
-   "total": 196,
-   "celdas": 133,
-   "bytes": 2059
-  },
-  "hermes-inversion-mensual": {
-   "total": 671,
-   "celdas": 60,
-   "bytes": 1028
-  },
-  "hermes-obras-curso": {
-   "total": 40,
-   "celdas": 40,
-   "bytes": 661
-  },
-  "hermes-trafico-aeronaves": {
-   "total": 192,
-   "celdas": 48,
-   "bytes": 792
-  },
-  "hermes-trafico-pasajeros": {
-   "total": 191,
-   "celdas": 48,
-   "bytes": 792
-  },
-  "hermes-trafico-mercancias-aereas": {
-   "total": 191,
-   "celdas": 48,
-   "bytes": 800
-  },
-  "hermes-prevista-mercancias": {
-   "total": 48,
-   "celdas": 48,
-   "bytes": 793
-  },
-  "hermes-prevista-operaciones": {
-   "total": 48,
-   "celdas": 48,
-   "bytes": 794
-  },
-  "hermes-prevista-pasajeros": {
-   "total": 48,
-   "celdas": 48,
-   "bytes": 792
-  },
-  "hermes-aerodromo-atc": {
-   "total": 49,
-   "celdas": 49,
-   "bytes": 801
-  },
-  "hermes-aerodromo-afis": {
-   "total": 49,
-   "celdas": 49,
-   "bytes": 802
-  },
-  "hermes-aerodromo-twr": {
-   "total": 49,
-   "celdas": 49,
-   "bytes": 801
-  },
-  "hermes-aerodromo-app": {
-   "total": 49,
-   "celdas": 49,
-   "bytes": 801
-  },
-  "hermes-aeropuerto-pca": {
-   "total": 58,
-   "celdas": 49,
-   "bytes": 802
-  },
-  "hermes-aeropuertos-saf": {
-   "total": 2,
-   "celdas": 2,
-   "bytes": 95
-  },
-  "hermes-darsenas": {
-   "total": 57,
-   "celdas": 55,
-   "bytes": 888
-  },
-  "hermes-licencias-puertos": {
-   "total": 44,
-   "celdas": 44,
-   "bytes": 728
-  },
-  "hermes-puertos-gnl": {
-   "total": 10,
-   "celdas": 10,
-   "bytes": 215
-  },
-  "hermes-conexion-ffcc": {
-   "total": 53,
-   "celdas": 48,
-   "bytes": 787
-  },
-  "hermes-terminales-ferroviarias": {
-   "total": 19,
-   "celdas": 19,
-   "bytes": 362
-  },
-  "hermes-terminales-viajeros": {
-   "total": 1804,
-   "celdas": 1142,
-   "bytes": 17022
-  },
-  "hermes-tent-aeropuertos": {
-   "total": 5,
-   "celdas": 5,
-   "bytes": 144
-  },
-  "hermes-tent-puertos": {
-   "total": 9,
-   "celdas": 9,
-   "bytes": 202
-  },
-  "hermes-tent-terminales": {
-   "total": 9,
-   "celdas": 9,
-   "bytes": 202
-  },
-  "hermes-proyectos-cef": {
-   "total": 244,
-   "celdas": 101,
-   "bytes": 1572
-  },
-  "hermes-proyectos-cef-atlantico": {
-   "total": 78,
-   "celdas": 43,
-   "bytes": 722
-  },
-  "hermes-proyectos-cef-mediterraneo": {
-   "total": 93,
-   "celdas": 45,
-   "bytes": 735
-  },
-  "hermes-proyectos-cef-fuera": {
-   "total": 120,
-   "celdas": 54,
-   "bytes": 886
-  },
-  "hermes-proyectos-atlantico": {
-   "total": 101,
-   "celdas": 51,
-   "bytes": 837
-  },
-  "hermes-proyectos-mediterraneo": {
-   "total": 154,
-   "celdas": 64,
-   "bytes": 1018
-  },
-  "hermes-estaciones-alternativos": {
-   "total": 11557,
-   "celdas": 4355,
-   "bytes": 65111
-  },
-  "hermes-afir-puntos": {
-   "total": 10753,
-   "celdas": 2627,
-   "bytes": 39053
-  },
-  "dana-paradas-cercanias": {
-   "total": 78,
-   "celdas": 49,
-   "bytes": 799
-  },
   "calidad-aire-vivo": {
-   "total": 532,
-   "celdas": 414,
-   "bytes": 6235
+   "total": 486,
+   "celdas": 384,
+   "bytes": 5756
   },
-  "portus-estaciones": {
-   "total": 241,
-   "celdas": 164,
-   "bytes": 2492
+  "incendios-activos": {
+   "total": 12,
+   "celdas": 12,
+   "bytes": 237
   },
-  "mineria-crm": {
-   "total": 31,
-   "celdas": 30,
-   "bytes": 500
+  "sismos": {
+   "total": 59,
+   "celdas": 53,
+   "bytes": 854
   }
  }
 }
