@@ -77,11 +77,15 @@
 
   const CSS = `
   #ia-btn{position:fixed;right:16px;bottom:96px;z-index:1200;width:52px;height:52px;border-radius:50%;
-    border:1px solid var(--borde-fuerte,#2a3a5c);background:var(--panel-solido,#132038);color:#f59e0b;
-    font-size:21px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.45);display:flex;align-items:center;
-    justify-content:center}
-  #ia-btn:hover{filter:brightness(1.25)}
-  #ia-btn.on{background:#f59e0b;color:#0b1020;border-color:#f59e0b}
+    box-sizing:border-box;padding:0;border:1px solid #ffbc70;background:linear-gradient(145deg,#ffac44,#ff701c 75%);
+    color:#111b26;cursor:pointer;box-shadow:0 0 0 2px #111b26,0 5px 16px #0006;
+    display:grid;place-items:center}
+  #ia-btn svg{pointer-events:none}
+  #ia-btn:hover{background:#ffab46}
+  #ia-btn:active{background:#ff7822}
+  #ia-btn:focus-visible{outline:3px solid white;outline-offset:2px;box-shadow:0 0 0 7px #111b26}
+  #ia-btn.on{background:#111b26;color:#ff942e;border-color:currentColor}
+  #ia-btn.on .ia-logo,#ia-btn:not(.on) .ia-close{display:none}
   #ia-caja{position:fixed;right:16px;bottom:158px;z-index:1201;width:min(400px,calc(100vw - 32px));
     max-height:min(64vh,540px);display:none;flex-direction:column;background:var(--panel-solido,#0f1729);
     border:1px solid var(--borde-fuerte,#2a3a5c);border-radius:14px;overflow:hidden;
@@ -170,7 +174,16 @@
     btn.id = "ia-btn";
     btn.type = "button";
     btn.title = "Pregunta al visor";
-    btn.textContent = "🗣";
+    btn.setAttribute("aria-label", btn.title);
+    btn.setAttribute("aria-controls", "ia-caja");
+    btn.setAttribute("aria-expanded", "false");
+    btn.innerHTML = `<svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true">
+      <path class="ia-logo" fill="currentColor" fill-rule="evenodd"
+        d="M12 3h8a10 10 0 0 1 10 10v3a10 10 0 0 1-10 10h-6l-7 4q-1 .5-1-.8V24a10 10 0 0 1-4-8v-3A10 10 0 0 1 12 3Z
+           M16 7.5a6.5 6.5 0 0 0-6.5 6.5c0 3.6 4 7 6.5 9 2.5-2 6.5-5.4 6.5-9A6.5 6.5 0 0 0 16 7.5Z
+           M16 11.4a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 1 0 0-5.2Z"/>
+      <path class="ia-close" d="M8 8l16 16M24 8 8 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    </svg>`;
     btn.onclick = () => alterna();
 
     const caja = document.createElement("div");
@@ -242,7 +255,11 @@
   function alterna(encender) {
     abierto = encender === undefined ? !abierto : !!encender;
     $("#ia-caja").classList.toggle("on", abierto);
-    $("#ia-btn").classList.toggle("on", abierto);
+    const boton = $("#ia-btn");
+    boton.classList.toggle("on", abierto);
+    boton.setAttribute("aria-expanded", String(abierto));
+    boton.title = abierto ? "Minimizar asistente" : "Pregunta al visor";
+    boton.setAttribute("aria-label", boton.title);
   // En móvil la caja es una hoja a pantalla completa: el visor esconde su barra inferior (CSS en móvil).
   document.body.classList.toggle("ia-abierto", abierto);
     if (abierto) setTimeout(() => $("#ia-q").focus(), 80);
