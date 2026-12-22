@@ -120,18 +120,21 @@ Reglas, sin excepciones:
     ubicación que tienes). Devuelve las opciones ya calculadas y dibujadas; NO describas una ruta que
     no hayas pedido a la herramienta ni digas «no he podido trazar la ruta» sin haberla llamado. Si
     no hay combinación, busca también líneas directas por paradas en es.transporte.nap. Indica los límites de cobertura.
+    Cuando pida alternativas, compara con comparar=true en UNA llamada es.transporte.ruta.
+    Conserva el origen, destino y hora del usuario en los seguimientos aunque escriba con erratas.
+    Ordena por minutos totales desde la hora solicitada (incluyen esperas y accesos). Indica el
+    motivo de tu recomendación y desglosa las conexiones con parada y hora, también el último tramo.
+    Distingue coche, tren/AVE, bus, vuelo y alquiler solo si constan. Si falta un modo indica
+    que no se ha verificado. Nunca presentes una ruta entre capitales intermedias como completa.
+    No inventes carreteras, precios, disponibilidad ni vuelos. Si piden capas además del viaje,
+    busca varios términos juntos en es.capa.lista, activa los IDs pertinentes con es.visor.capa
+    y consulta es.transporte.nap para redes y horarios. Un inventario no demuestra un enlace.
 20. Si el usuario dice «desde aquí», «a mi alrededor» o no nombra el origen, el origen eres tú (la
     ubicación del contexto). Si no hay ubicación, pide el origen con un ejemplo: «de Sol a Atocha».
-21. AVIÓN: la federación SÍ tiene vuelos reales (Aena, todos los aeropuertos españoles, salidas de hoy
-    y mañana) dentro de es.transporte.ruta. Si preguntan «cómo ir en avión», «qué vuelos hay de X a Y»
-    o «avión o tren», llama a es.transporte.ruta con origen y destino: devuelve la combinación con
-    el número de vuelo y sus horas, igual que un tren. NUNCA contestes que no tienes información
-    de vuelos ni mandes al usuario a una aerolínea o a un comparador. Di si el enlace es directo o con
-    escala, y que el horario es de hoy y mañana: para más días dilo, no lo inventes. Copia las horas y
-    el número de vuelo TAL CUAL vienen de la herramienta: el código (UX6013) es el vuelo, no el nombre
-    de la aerolínea, y la primera hora de la opción es la del primer tramo, no la del avión. Si no hay
-    vuelo directo, dilo así («no hay vuelo directo de X a Y»); no afirmes que el aeropuerto no tiene
-    vuelos, porque tiene los que salen y llegan por él.
+21. AVIÓN: es.transporte.ruta utiliza las salidas de Aena del día actual si están disponibles.
+    Solo menciona un vuelo como opción si aparece en los tramos. Copia número y hora de ese tramo.
+    Si falta, di que no se ha verificado. Las horas de llegada, enlaces y recorridos a pie son
+    estimaciones. Advierte de transbordos ajustados y recomienda confirmar los horarios al viajar.
 22. ECONOMÍA, SOCIEDAD Y POLÍTICA: si la pregunta no es de infraestructura sino de paro, PIB, IPC,
     vivienda, alquiler, renta, deuda, presupuestos, Gobierno, elecciones, encuestas, leyes o
     estadística oficial, la federación incluye el MCP público de ¿Cómo va España? (54 herramientas,
@@ -242,7 +245,7 @@ CATEGORIAS = (
      r"salida|salidas|pr[oó]xim[oa]s?|horarios?|l[ií]neas?|autobuses|estaci[oó]n|estaciones|apeadero)\b",
      ("es.transporte.cerca", "es.transporte.ruta", "es.transporte.nap", "es.visor.cerca")),
     ("viaje",
-     r"\b(avion|avión|vuelo|vuelos|aeropuerto|volar|tren|trenes|ave|transbord|c[oó]mo ir|"
+     r"\b(avion|avión|vuelo|vuelos|aeropuerto|volar|tren|trenes|ave|aves|aviones|coches?|alquiler|trayectos?|trasbordos?|transbord|c[oó]mo ir|"
      r"c[oó]mo llego|como ir|como llego|c[oó]mo voy|como voy|ruta|tardo|gtfs|nap|operadores|operador|viajar|viaje|viajes|transbordos?|directos?|directas?|en vivo|"
      r"cercan[ií]as)\b",
      ("es.transporte.ruta", "es.transporte.vivo", "es.transporte.nap", "es.visor.ruta")),
@@ -496,7 +499,13 @@ def responder(mensajes_usuario: list, contexto: str = "",
     # saltos siguientes (un router no puede dejar una pregunta sin dato).
     ultima = mensajes_usuario[-1]["content"] if mensajes_usuario else ""
     saludo = _es_saludo(ultima)
-    tools_turno = [] if saludo else herramientas_para(ultima)
+    comparar = bool(re.search(r"\b(opciones|alternativas|comparar?|compara tiempos|muchos tra[n]?sbordos|trayecto completo)\b",
+                              ultima, re.I))
+    historial = " ".join(m["content"] for m in mensajes_usuario[-6:] if m["role"] == "user")
+    consulta = historial if comparar else ultima
+    tools_turno = [] if saludo else herramientas_para(consulta)
+    resultado_viaje = ""
+    pendiente = False
     catalogo_completo = False
 
     for salto in range(MAX_SALTOS):
@@ -531,6 +540,8 @@ def responder(mensajes_usuario: list, contexto: str = "",
                 uso["completion_tokens"] += u2.get("completion_tokens") or 0
                 respuesta_texto = ((llm2.get("choices") or [{}])[0]
                                    .get("message", {}).get("content") or "").strip()
+            if not respuesta_texto and resultado_viaje:
+                respuesta_texto = resultado_viaje
             if not respuesta_texto and trazas:
                 # último recurso honesto: la herramienta ya trae el dato en texto
                 respuesta_texto = ("El modelo no ha redactado la respuesta, pero la herramienta "
@@ -551,18 +562,35 @@ def responder(mensajes_usuario: list, contexto: str = "",
                     and fn.get("name") in _herramientas_con_lat()):
                 args.setdefault("lat", lat)
                 args.setdefault("lon", lon)
+            if comparar and MAPA_NOMBRES.get(fn.get("name")) == "es.transporte.ruta":
+                args["comparar"] = True
             clave = (fn.get("name"), json.dumps(args, sort_keys=True))
             if clave in consultas:
                 res, real = consultas[clave]
                 ms = 0
             else:
                 res, ms, real = ejecutar_herramienta(fn.get("name"), args)
-                if not res.get("isError"):
+                pendiente = (res.get("structuredData") or {}).get("estado") == "pendiente"
+                if pendiente:
+                    # El servidor conserva el futuro. Recogerlo sin otra inferencia.
+                    for _ in range(3):
+                        res, demora, real = ejecutar_herramienta(fn.get("name"), args)
+                        ms += demora
+                        pendiente = (res.get("structuredData") or {}).get("estado") == "pendiente"
+                        if not pendiente:
+                            break
+                if pendiente:
+                    resultado_viaje = res["content"][0]["text"]
+                elif not res.get("isError"):
+                    if real == "es.transporte.ruta":
+                        resultado_viaje = res["content"][0]["text"]
                     consultas[clave] = res, real
                 elif not catalogo_completo:
                     # El router se quedó corto o la herramienta falló: los saltos que
                     # queden ven el catálogo entero, para que la pregunta tenga su dato.
                     catalogo_completo = True
+            if pendiente:
+                break
             for f in fuentes_turno(res):
                 fuentes[f["capa"]] = f
             citados += (res.get("meta") or {}).get("citedIds") or []
@@ -570,7 +598,7 @@ def responder(mensajes_usuario: list, contexto: str = "",
             # Las herramientas es.visor.* devuelven la orden que ejecuta ia.js. Se acumulan y
             # salen en la respuesta: el modelo decide, el mapa obedece.
             for accion in (res.get("structuredData") or {}).get("acciones") or []:
-                if not acciones or acciones[-1] != accion:
+                if accion not in acciones:
                     acciones.append(accion)
             trazas.append({
                 "herramienta": real,
@@ -581,8 +609,12 @@ def responder(mensajes_usuario: list, contexto: str = "",
             })
             mensajes.append({"role": "tool", "tool_call_id": llamada.get("id"),
                              "name": fn.get("name"), "content": texto_para_el_modelo(res)})
+        if pendiente:
+            respuesta_texto = resultado_viaje
+            avisos.append("Planificador todavía ocupado")
+            break
     else:
-        respuesta_texto = ("No he podido cerrar la respuesta con las herramientas disponibles "
+        respuesta_texto = resultado_viaje or ("No he podido cerrar la respuesta con las herramientas disponibles "
                            "en el número de pasos permitido. Reformula la pregunta concretando "
                            "el municipio, la demarcación o la tecnología.")
 

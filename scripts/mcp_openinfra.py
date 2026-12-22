@@ -1984,6 +1984,12 @@ _GRUPOS_SINONIMOS = {
 }
 
 _SINONIMOS = {
+    "nap": ("gtfs", "transporte publico"), "gtfs": ("nap", "transporte publico"),
+    "ave": ("ferrocarril", "alta velocidad", "ferroviari"),
+    "trenes": ("ferrocarril", "ferroviari"), "tren": ("ferrocarril", "ferroviari"),
+    "vuelos": ("aeropuerto", "aereo"), "avion": ("aeropuerto", "aereo"),
+    "bus": ("autobus", "gtfs"), "autobuses": ("autobus", "gtfs"),
+    "autovias": ("carretera", "autovia"), "carreteras": ("carretera",),
     "gasolinera": ("carburante", "surtidor"), "gasolineras": ("carburante", "surtidor"),
     "gasolina": ("carburante",), "diesel": ("carburante", "gasoleo"),
     "recarga": ("electrolinera", "recarga"), "cargador": ("recarga", "electrolinera"),
@@ -2119,29 +2125,22 @@ def t_capa_lista(args: dict) -> dict:
                                       ("id", "etiqueta", "titulo", "grupo", "subgrupo", "busqueda", "organismo"))
                                 + " " + " ".join(_esquema_de(c["id"]).get("alias") or []))
               for c in candidatas}
+    # Puntuar todos los términos para que una coincidencia no oculte otros modos.
+    palabras = {p for p in filtro.split() if len(p) >= 3 and p not in
+                {"las", "los", "del", "con", "para", "capa", "capas", "por"}}
+    puntos = {}
     for c in candidatas:
-        if filtro and filtro not in textos[c["id"]]:
-            continue
-        devueltas.append(c)
-    if not devueltas and filtro:
-        # «carga vehiculos electricos» no aparece literal en ningún nombre, pero «carga» sí.
-        # Antes de decir que la capa no existe se prueba palabra a palabra: el modelo pedía
-        # «recarga de coche» y concluía que no había capa, habiendo 12.144 electrolineras.
-        for palabra in sorted({p for p in filtro.split() if len(p) >= 4}, key=lambda p: (-len(p), p)):
-            devueltas = [c for c in candidatas if palabra in textos[c["id"]]]
-            if devueltas:
-                break
-    if not devueltas and filtro:
-        # Y si la palabra de la calle no es la del catálogo («gasolinera» → «carburantes»).
-        for palabra in filtro.split():
-            for sino in _SINONIMOS.get(palabra, ()):
-                devueltas = [c for c in candidatas if sino in textos[c["id"]]]
-                if devueltas:
-                    break
-            if devueltas:
-                break
+        texto = textos[c["id"]]
+        puntos[c["id"]] = sum(2 if re.search(r"\b" + p + r"\b", texto) else
+                              int(any(s in texto for s in _SINONIMOS.get(p, ())) or
+                                  (len(p) >= 4 and p in texto)) for p in palabras)
+        if not filtro or filtro in texto or puntos[c["id"]]:
+            devueltas.append(c)
     cat = catalogo()["capas"]
-    devueltas.sort(key=lambda c: prioridad(cat.get(c["id"], c)))
+    devueltas.sort(key=lambda c: (filtro != _norm(c["id"]) if filtro else False,
+                                  _norm(c["id"]) not in palabras,
+                                  filtro not in textos[c["id"]], -puntos[c["id"]],
+                                  prioridad(cat.get(c["id"], c))))
     inicio, limite = args.get("offset", 0), args.get("limit", 25)
     if type(inicio) != int or inicio < 0 or type(limite) != int or not 1 <= limite <= 1000:
         return error("es.capa.lista", "offset debe ser entero no negativo y limit entero de 1 a 1000")
@@ -3066,7 +3065,7 @@ INTENCIONES = [
     (("vuelo", "vuelos", "avión", "avion", "aeropuerto", "volar", "vuela", "billete de avión",
       "como ir", "cómo ir", "como llego", "cómo llego", "mejor forma de ir"),
      "es.transporte.ruta", "plan de viaje con horarios reales: tren, bus, metro, cercanías y AVIÓN "
-                           "(vuelos reales de Aena, salidas de hoy y mañana)"),
+                           "(vuelos reales de Aena, salidas de hoy si hay datos)"),
     (("tren", "renfe", "cercanias", "cercanías", "gtfs", "autobus"),
      "es.transporte.vivo", "vehículos de transporte público en vivo"),
     (("trafico", "tráfico", "dgt", "carretera", "incidencia", "corte"),
@@ -3741,7 +3740,10 @@ def t_transporte_ruta(args: dict) -> dict:
     directas, nota_nap = resumen_directas(args)
     o, d = _anclar_paradas(ci, o, d, origen_txt, destino_txt, directas)
     try:
-        opciones = ci.rutas_tp(o, d, hora=hora, tope=3)
+        comparar = args.get("comparar") is True
+        opciones = (ci.rutas_tp(o, d, hora=hora, tope=5, comparar=True) if comparar
+                    else ci.rutas_tp(o, d, hora=hora, tope=3))
+        coche = ci._pide_ruta("coche", o, d, timeout=5) if comparar else None
     except Exception as e:  # noqa: BLE001
         return error("es.transporte.ruta", f"el planificador falló: {type(e).__name__}: {e}")
 
@@ -3751,7 +3753,7 @@ def t_transporte_ruta(args: dict) -> dict:
     andando = round(km / 4.5 * 60)
     bici = round(km / 15 * 60)
 
-    if not opciones:
+    if not opciones and not coche:
         return responder("es.transporte.ruta",
                          f"No he podido calcular una combinación de {o['nombre']} a {d['nombre']} con los horarios disponibles." + nota_nap,
                          {"verbo": "ruta", "origen": o["nombre"], "destino": d["nombre"],
@@ -3761,8 +3763,9 @@ def t_transporte_ruta(args: dict) -> dict:
     partes = []
     for i, x in enumerate(opciones):
         transbordos = max(0, len(x["tramos"]) - 1)
-        cam = x.get("caminata") or 0
-        paseo = f", {cam:.0f} m andando hasta la parada" if cam and cam > 60 else ""
+        paseo = (f", acceso a pie {x.get('acceso', 0)} min y caminata final "
+                 f"{x.get('caminata', 0)} min")
+        dia = f" (+{x['dia_llegada']} día)" if x.get("dia_llegada") else ""
         # Los tramos de vuelo se dicen como lo que son: si el plan lleva avión, el texto no puede
         # dejarlo en «con IB SDRMAD», que el modelo leía luego como un autobús y contestaba «no hay
         # vuelos». Y el margen de facturación ya va descontado en la espera.
@@ -3772,13 +3775,13 @@ def t_transporte_ruta(args: dict) -> dict:
             vuelo_txt = (" (en avión: " + ", ".join(t["linea"] for t in aviones)
                          + f"; hay que estar en la terminal {_antes_vuelo()} min antes de la salida)")
         partes.append(
-            f"{'Mejor opción' if i == 0 else 'Otra'}: sale {x['salida']}{paseo} con "
-            f"{' + '.join(x['lineas'])} y llega {x['llega']} ({x['min']} min"
+            f"Opción {i+1}: inicio {x.get('inicio', x['salida'])}{paseo}, primer servicio {x['salida']} con "
+            f"{' + '.join(x['lineas']) or 'a pie'} y llega {x['llega']}{dia} ({x['min']} min"
             f"{', sin transbordos' if transbordos == 0 else f', {transbordos} transbordo(s)'})"
             f"{vuelo_txt}")
         # El detalle tramo a tramo evita el error más caro: el modelo leía «sale 08:25» (el bus)
         # y lo contaba como la hora del vuelo. Con las horas de cada tramo delante, las copia.
-        if i == 0:
+        if x["tramos"]:
             partes.append("Detalle: " + "; ".join(
                 f"{t['linea']} {t['de'].split('(')[0].strip()} → {t['a'].split('(')[0].strip()}"
                 f" {t['salida']}-{t['llega']}" for t in x["tramos"]))
@@ -3788,11 +3791,31 @@ def t_transporte_ruta(args: dict) -> dict:
             "lineas": x["lineas"], "tramos": x["tramos"], "geom": x["geom"],
             "color": ci.COLOR_LINEA[i % len(ci.COLOR_LINEA)],
             "origen": {**o, "letra": "A"}, "destino": {**d, "letra": "B"},
-            "salida": x["salida"], "llega": x["llega"], "min": x["min"], "km": round(km, 1),
+            "salida": x.get("inicio", x["salida"]), "llega": x["llega"] + dia, "min": x["min"], "km": round(km, 1),
             "principal": i == 0,
         })
+    if comparar:
+        if coche:
+            acciones.append(dict(coche, tipo="ruta", color="#3b82f6", origen=dict(o, letra="A"),
+                                 destino=dict(d, letra="B"), titulo=f"{o['nombre']} → {d['nombre']} en coche"))
+            partes.append(f"Coche: {coche['km']} km, {coche['min']} min (OSRM sin tráfico ni paradas)")
+        else:
+            partes.append("Sin cálculo de carretera disponible")
+        if not opciones:
+            partes.append("Sin combinación completa confirmada en transporte público")
+        acciones.sort(key=lambda a: a["min"])
+        for i, accion in enumerate(acciones):
+            accion["principal"] = i == 0
+        if len(acciones) > 1:
+            mejor = acciones[0]
+            modo = " + ".join(mejor.get("lineas", ["coche"])) or "a pie"
+            partes.insert(0, f"Menor tiempo estimado: {modo}, {mejor['min']} min desde el inicio solicitado")
+        if any(t.get("avion") for x in opciones for t in x["tramos"]):
+            partes.append("Alquiler sujeto a disponibilidad, sin reserva ni precio verificados")
+        else:
+            partes.append("Sin combinación aérea verificada para hoy")
     texto = (f"{o['nombre']} → {d['nombre']}. " + ". ".join(partes)
-             + ". Horas del planificador GTFS, estimadas en los tramos por frecuencia." + nota_nap)
+             + ". GTFS por perfil de día. Llegadas, enlaces y caminatas estimados, sin validar recorridos peatonales ni disponibilidad." + nota_nap)
     return responder("es.transporte.ruta", texto,
                      {"verbo": "ruta", "acciones": acciones, "directas_nap": directas,
                       "origen": o["nombre"], "destino": d["nombre"],
@@ -5252,16 +5275,17 @@ HERRAMIENTAS = [
                        "salida, llegada, transbordos y caminata de cada extremo, con alternativas y "
                        "comparación andando y en bici. Es la herramienta de «cómo llego a X», «qué me "
                        "conviene», «tengo que transbordar». VUELA: el planificador mete los VUELOS "
-                       "REALES de Aena (todos los aeropuertos españoles, salidas de hoy y mañana) "
+                       "REALES de Aena (todos los aeropuertos españoles, salidas de hoy si hay datos) "
                        "como una línea más, con la hora de facturación incluida, así que «cómo ir en "
                        "avión de A a B» y «avión o tren» se contestan con esta herramienta y con "
                        "ninguna otra. Devuelve la combinación con el número de vuelo y las horas; "
-                       "di si hay escala o es directo, y que el horario es de hoy y mañana. "
+                       "di si hay escala o es directo, con las limitaciones de las estimaciones. "
                        "Manda al visor las opciones para pintarlas: "
                        "no describas la ruta, usa esta herramienta y deja que se dibuje.",
         "inputSchema": {
             "type": "object",
             "properties": {
+                "comparar": {"type": "boolean", "description": "Varias opciones: más transbordos, vuelo con alquiler y coche OSRM"},
                 "destino": {"type": "string", "description": "Parada, estación o municipio de destino"},
                 "origen": {"type": "string", "description": "Opcional; si falta, se usa tu ubicación"},
                 "hora": {"type": "string", "description": "Hora de salida HH:MM (opcional, por defecto ahora)"},
