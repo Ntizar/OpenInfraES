@@ -1028,17 +1028,18 @@ body :is(#leyenda-x,#panel-dato-x,#salud-x,#preguntas-x,#ia-x,#tp-x,#btn-hud.abi
   box-sizing:border-box!important; width:var(--lado-cierre)!important; height:var(--lado-cierre)!important;
   min-width:var(--lado-cierre)!important; min-height:var(--lado-cierre)!important; flex:none!important;
   padding:0!important; border:1px solid #607188!important; border-radius:50%!important;
-  background:#132034!important; color:#fff!important; font-size:0!important; line-height:0!important; cursor:pointer;
-  display:inline-grid!important; place-items:center; touch-action:manipulation; z-index:2;
-}
-body :is(#leyenda-x,#panel-dato-x,#salud-x,#preguntas-x,#ia-x,#tp-x,#btn-hud.abierto,#comparar-vuelo button,.cerrar,a.leaflet-popup-close-button)::before {
-  content:""; width:22px; height:22px; pointer-events:none; transform:rotate(45deg);
-  background:linear-gradient(currentColor,currentColor) center/100% 2.4px no-repeat,
-             linear-gradient(currentColor,currentColor) center/2.4px 100% no-repeat;
+  /* El glifo no participa en el flujo: el texto accesible no crea una segunda fila. */
+  color:var(--cian,#22d3ee)!important; border-color:currentColor!important;
+  background:
+    linear-gradient(45deg, transparent calc(50% - 1.6px),currentColor calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1.6px)) center/17px 17px no-repeat,
+    linear-gradient(-45deg, transparent calc(50% - 1.6px),currentColor calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1.6px)) center/17px 17px no-repeat,
+    #132034!important;
+  font-size:0!important; line-height:0!important; cursor:pointer;
+  display:inline-grid!important; touch-action:manipulation; z-index:2;
 }
 body #btn-hud.abierto::after,body a.leaflet-popup-close-button span {display:none}
 body :is(#leyenda-x,#panel-dato-x,#salud-x,#preguntas-x,#ia-x,#tp-x,#btn-hud.abierto,#comparar-vuelo button,.cerrar,a.leaflet-popup-close-button):is(:hover,:active,:focus-visible) {
-  background:#ff8a29!important; color:#101928!important; border-color:#101928!important;
+  background-color:#073753!important; color:#80eaff!important; border-color:currentColor!important;
 }
 body :is(#leyenda-x,#panel-dato-x,#salud-x,#preguntas-x,#ia-x,#tp-x,#btn-hud.abierto,#comparar-vuelo button,.cerrar,a.leaflet-popup-close-button):focus-visible { outline:3px solid #ff9a42; outline-offset:2px }
 body :is(#leyenda-x,#panel-dato-x,#salud-x,#preguntas-x,#cerrar-info-der,a.leaflet-popup-close-button) {top:4px;right:4px}
