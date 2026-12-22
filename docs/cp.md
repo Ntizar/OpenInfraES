@@ -25,11 +25,12 @@ el `28760` (Tres Cantos) salía como Madrid.
 API pública en el visor:
 
 ```js
-OpenInfraES.cp("28914")
-// [ { cod_ine:"28065", municipio:"Getafe",   ..., direcciones:812, principal:true  },
-//   { cod_ine:"28074", municipio:"Leganés",  ..., direcciones:  3, principal:false } ]
-OpenInfraES.irA("28065")     // lleva el mapa al municipio y abre su ficha
+const filas = await OpenInfraES.cpAsync("03300") // carga la tabla si hace falta
+// El principal es Orihuela (03099). Puede haber más municipios por código postal.
+if (filas?.length) OpenInfraES.irA(filas[0].cod_ine)
 ```
+
+La llamada síncrona anterior, `OpenInfraES.cp(codigo)`, devuelve `null` mientras se carga la tabla o si falta el código. Para distinguir una descarga fallida usa `cpAsync` y captura el error.
 
 En el buscador, un CP de 5 cifras resuelve a su municipio principal y lista los demás.
 

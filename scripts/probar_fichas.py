@@ -19,6 +19,50 @@ with sync_playwright() as pw:
                 headers={"access-control-allow-origin": "*"}))
         pagina.goto(base, wait_until="domcontentloaded")
         pagina.wait_for_function("window.CATALOGO && typeof FUENTES !== 'undefined' && FUENTES")
+        # Una apertura limpia solo pide indicadores sin geometría. Forzar una red lenta
+        # permite observar progreso real y apagar la capa antes de que termine el JSON.
+        pagina.wait_for_function("window.__KPI && window.__cortes")
+        assert not any(any(nombre in u for nombre in (
+            "/datos/municipios_recibo.json", "/datos/cp_municipios.json", "/datos/fusion.json",
+            "/datos/aemet_zonas.geojson", "/datos/clima_provincias.geojson")) for u in peticiones)
+        pagina.evaluate("""async () => {
+          const check = (v, msg) => {if (!v) throw Error(msg)};
+          const indicador = document.getElementById("carga-visor");
+          const pausa = () => new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(ok)));
+          const original = window.fetch;
+          let enviar, intentos = 0;
+          window.fetch = async (url, opts) => {
+            if (!String(url).includes("aemet_zonas.geojson")) return original(url, opts);
+            intentos++;
+            if (intentos === 2) return new Response("", {status:503});
+            if (intentos > 2) return original(url, opts);
+            const cuerpo = new ReadableStream({start(control) {
+              enviar = control;
+              opts.signal.addEventListener("abort", () => control.error(opts.signal.reason));
+            }});
+            return new Response(cuerpo,{headers:{"Content-Length":"100"}});
+          };
+          try {
+            ponerCapa("aemet-zonas", true);
+            await pausa();
+            enviar.enqueue(new Uint8Array(50));
+            await pausa();
+            check(!indicador.hidden && indicador.querySelector("progress").value === .5, "Progreso");
+            check(indicador.getBoundingClientRect().right <= innerWidth, "Indicador fuera de pantalla");
+            ponerCapa("aemet-zonas", false);
+            await pausa();
+            check(!datos["aemet-zonas"] && indicador.hidden, "Cancelar descarga");
+            ponerCapa("aemet-zonas", true);
+            await pausa();
+            check(indicador.dataset.estado === "error", "Mostrar error");
+            ponerCapa("aemet-zonas", false);
+            ponerCapa("aemet-zonas", true);
+          } finally { window.fetch = original; }
+        }""")
+        pagina.wait_for_function("Array.isArray(datos['aemet-zonas']) && document.getElementById('carga-visor').dataset.estado==='listo'")
+        pagina.evaluate("ponerCapa('aemet-zonas',false)")
+        assert pagina.evaluate("async () => (await OpenInfraES.cpAsync('03300'))[0].municipio") == "Orihuela"
+        assert sum('/datos/cp_municipios.json' in u for u in peticiones) == 1
         pagina.evaluate("""async () => {
           const check=(ok,id)=>{ if(!ok) throw Error('Contrato de capa: '+id) };
           check(new Set(CAPAS.map(c=>c.id)).size===CAPAS.length,'duplicados');

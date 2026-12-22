@@ -35,6 +35,19 @@ class Consolidacion(unittest.TestCase):
             with urlopen(Request(base+ruta, data, {"Content-Type":"application/json"}), timeout=15) as r:
                 return json.load(r)
 
+        from urllib.error import HTTPError
+        url = base + "datos/agregados.json?v=1"
+        with urlopen(url) as r:
+            etag = r.headers["ETag"]
+            self.assertTrue(etag)
+            datos = r.read()
+        with self.assertRaises(HTTPError) as sin_cambios:
+            urlopen(Request(url, headers={"If-None-Match": etag}))
+        self.assertEqual(sin_cambios.exception.code, 304)
+        sin_cambios.exception.close()
+        with urlopen(Request(url, headers={"Range": "bytes=0-9"})) as r:
+            self.assertEqual(r.status, 206)
+            self.assertEqual(r.read(), datos[:10])
         cat = get("datos/catalogo.json")["capas"]
         api = get("api/mcp")
         fuentes = get("api/fuentes")["capas"]

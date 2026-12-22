@@ -160,8 +160,8 @@
         else if (p.iata || p.codigo) l.bindTooltip(esc(String(p.nombre || p.iata || p.codigo)), { direction: "top" });
       },
     });
-    fetch(BASE + "aereo.geojson")
-      .then((r) => r.json())
+    window.cargaVisor.seguir("Rutas aéreas", async t =>
+      JSON.parse(await window.cargaVisor.texto(BASE + "aereo.geojson", t)))
       .then((d) => {
         crudas.aereo.addData(d);
         window.__aereoN = (d.features || []).length;
@@ -186,9 +186,14 @@
     const m = mapa();
     if (!m || !hayMotor()) return false;
     const clave = estado[que] === undefined ? "paradas" : que;
+    if (!on && !capas[clave]) return true;
     let grupo;
     try {
       grupo = capasDe(clave);
+      if (on && clave !== "aereo") {
+        const nombre = GRUPOS.find(g => g.id === clave)?.nombre || clave;
+        grupo.forEach(c => window.cargaVisor.teselas(c, nombre));
+      }
     } catch (e) {
       document.documentElement.dataset.tmerror = "crear: " + e.message;
       return false;

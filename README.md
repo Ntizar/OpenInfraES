@@ -14,7 +14,7 @@ El agrupador de datos de infraestructura, territorio y economía de España hech
 
 OpenInfraES reúne en un solo lugar la infraestructura de España que publican más de 40 organismos —IGN, MITECO, MITMA/NAP, INE, DGT, REE, AEMET, Adif, Renfe, Catastro, Eurostat…— y la sirve de dos maneras sobre los mismos datos:
 
-- **Un servidor MCP** en `https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp`: 52 herramientas sobre las mismas capas, más INE, energía en vivo, transporte público, viajes e inundaciones. Cinco herramientas genéricas (`es.capa.lista`, `es.capa.esquema`, `es.capa.consulta`, `es.capa.agregado`, `es.capa.cerca`) cubren **todas** las capas; las temáticas solo ahorran una llamada.
+- **Un servidor MCP** en `https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp`: 53 herramientas sobre las mismas capas, más INE, energía en vivo, transporte público, viajes e inundaciones. Cinco herramientas genéricas (`es.capa.lista`, `es.capa.esquema`, `es.capa.consulta`, `es.capa.agregado`, `es.capa.cerca`) consultan el catálogo y los datos locales. [Consulta geográfica bajo demanda](docs/CONSULTA-GEOGRAFICA.md) explica cómo combinar hasta cuatro capas con `es.geo.federada`.
 - **Un visor** con las mismas capas sobre el mapa: ficha por objeto, agregados, comparador, buscador y chat en castellano.
 
 No es un mapa bonito ni un chatbot: es la capa de datos que un agente necesita para no montar cuarenta conectores otra vez ni rellenar con ceros lo que no existe.
@@ -33,6 +33,48 @@ Con GET a la misma URL se abre la guía de conexión. El servidor es **JSON-RPC 
 {"mcpServers": {"openinfraes": {"url": "https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp"}}}
 ```
 
+## Carga bajo demanda
+
+Al abrir el [visor](https://openinfraes-ntizar-ntizar.apps.nan.builders/) sin capas seleccionadas se consultan el catálogo, las fuentes, los ámbitos, los indicadores y la salud del servicio. El fondo del mapa y sus librerías se cargan por separado. Un enlace con capas activas recupera también esa selección.
+
+| Acción | Datos que se piden |
+|---|---|
+| Activar una capa | GeoJSON o teselas según el tipo, la escala y el turno de dibujo. Al apagarla se cancela la descarga vectorial y se liberan los datos salvo que sigan en uso en una ficha o comparación. |
+| Mover el mapa | Para una capa partida, el índice da las cajas de cada territorio. Solo se piden las partes que intersectan la vista con un margen del 25 %, o la selección territorial explícita. |
+| Buscar un código postal | La tabla postal se carga al introducir cinco cifras, abrir una ficha que la necesita o llamar a [`cpAsync`](docs/cp.md). |
+| Abrir una ficha | Se buscan las relaciones entre capas. Las series y los detalles territoriales se consultan al desplegar sus secciones. |
+| Consultar el terreno | El servidor pide una pequeña malla de elevación al IGN. Para un perfil recto de 10 a 1.500 m, añade `fin: [latitud, longitud]`. |
+| Volver a consultar un archivo | El servidor Python admite revalidación HTTP con ETag. Si el navegador conserva la respuesta y el archivo sigue igual, el servidor puede responder 304 sin volver a enviar el cuerpo. |
+
+El indicador inferior muestra la capa, los bytes leídos o el avance por teselas. El porcentaje solo aparece cuando se conoce el tamaño del flujo. Una barra sin porcentaje indica una descarga cuyo tamaño final se desconoce. **Carga incompleta** indica que falló al menos una solicitud. Para reintentar, desactiva y activa la capa.
+
+En Chromium local, el arranque sin capas pasó de 22 a 8 solicitudes `fetch` y de 4,92 a 1,21 MB de cuerpos decodificados (≈75 % menos). Medición en los primeros 3,5 s tras abrir la página, con caché fría y sin servicios externos. Excluye HTML, scripts, estilos, imágenes y teselas de fondo. El tamaño de `datos/` en disco se mide por separado en [Estado](#estado).
+
+El presupuesto inicial del visor es de 40 MiB en pantallas pequeñas o equipos de poca memoria y 160 MiB en los demás. Estima el tamaño de las capas a partir de sus archivos. La memoria real del navegador también incluye los objetos dibujados. El servidor mantiene las respuestas geográficas en memoria hasta 15 minutos, con topes de 64 entradas, 3 MB por respuesta y 16 MB en conjunto. Las consultas remotas transmiten la ubicación o el recuadro al proveedor.
+
+## Consultas geográficas por zona
+
+En el chat prueba «En 38.08, -0.96 consulta los recintos SIGPAC, la pendiente del terreno y la geología. Dibuja las capas disponibles». La misma operación está disponible por MCP.
+
+```bash
+curl -sS https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp \
+  -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"es.geo.federada","arguments":{"capas":["sigpac-recintos","mdt","geode-50"],"lat":38.08,"lon":-0.96,"radio_m":75,"limite":5,"dibujar":true}}}'
+```
+
+| Fuente | Consulta disponible y alcance |
+|---|---|
+| IGN, CNIG e IDEE | Fondos PNOA y MTN, relieve, LiDAR de imagen, SIOSE, CORINE, núcleos, topónimos y MDT. El descubrimiento se limita a servicios configurados. |
+| Catastro | Parcelas WFS en territorio de régimen común y mapas INSPIRE. El proveedor limitó la prueba externa del WFS. |
+| SIGPAC | Recintos, cultivos declarados y elementos del paisaje por OGC API Features. Comprueba la campaña en origen. |
+| MITECO | Agua, inundabilidad, vegetación y medio ambiente. Para periodos de retorno usa también `es.punto.inundacion`. |
+| HERMES | Datos de transporte indexados e identificación de elementos por ArcGIS según escala y tolerancia. |
+| IGME | MAGNA y GEODE a escala 1:50.000 por WMS, además de las capas geológicas del catálogo. |
+| AEMET | Avisos activos en el punto con zonas de Meteoalerta. Una descarga de más de una hora se marca desactualizada. |
+| Instituto Hidrográfico de la Marina | MBAR pendiente de acceso y revisión de las condiciones de reutilización. |
+
+Usa `{"buscar":"SIGPAC"}` para localizar identificadores y `{"capas":["sigpac-recintos"],"descubrir":true}` para leer el catálogo del proveedor. Cada consulta admite cuatro capas y hasta 20 filas por página y fuente. Para continuar, pasa `siguiente` como `offset` de la capa correspondiente. Una coincidencia en el recuadro puede estar fuera del punto. Revisa `contiene_punto`, `parcial`, la fecha y el error de cada fuente antes de interpretar el resultado. [Ejemplos y límites](docs/CONSULTA-GEOGRAFICA.md).
+
 ## Cómo lo usa un agente
 
 1. **No adivinar la herramienta.** Si la pregunta no encaja en ninguna de la tabla, primero `es.puedo_responder`; dice si hay dato y con qué herramienta.
@@ -44,6 +86,7 @@ Con GET a la misma URL se abre la guía de conexión. El servidor es **JSON-RPC 
 | Quiero… | Herramienta |
 |---|---|
 | ver qué hay | `es.capa.lista`, `es.datos.catalogo`, `es.fuentes.buscar` |
+| cruzar información en un punto o consultar un catálogo remoto | `es.geo.federada` |
 | saber qué significa un campo | `es.capa.esquema` |
 | contar, filtrar o listar objetos | `es.capa.consulta`, `es.capa.agregado` (con `zona` = provincia o comunidad) |
 | saber qué hay a X km de un punto | `es.capa.cerca`, `es.visor.cerca`, `es.transporte.cerca` |
@@ -58,7 +101,7 @@ Con GET a la misma URL se abre la guía de conexión. El servidor es **JSON-RPC 
 | exportar a CSV, GeoJSON o enlace | `es.exportar` |
 | leer la guía, cómo citar o cómo incorporar un dato | `es.agente.guia` (temas: `empezar`, `incorporar`, `optimizar`, `datos`, `citar`) |
 
-**Viajes.** En HTTP, si una ruta o búsqueda de precios tarda más de ocho segundos, el servidor devuelve `estado: pendiente`: se repite la misma consulta pasados cinco segundos. Los precios de Renfe y Ryanair dependen de su disponibilidad y pueden salir de una caché de hasta seis horas; Vueling no está integrada.
+**Viajes.** Con `comparar: true`, `es.transporte.ruta` combina alternativas de transporte público, coche y, cuando hay datos del día y enlace por carretera, avión con alquiler estimado. Los tiempos incluyen las esperas desde el inicio solicitado. El chat intenta recuperar un cálculo pendiente hasta tres veces. En HTTP, si una ruta o búsqueda de precios tarda más de ocho segundos, el servidor devuelve `estado: pendiente`: se repite la misma consulta pasados cinco segundos. Los precios de Renfe y Ryanair dependen de su disponibilidad y pueden salir de una caché de hasta seis horas; Vueling no está integrada.
 
 [Estudios de cobertura](docs/ESTUDIOS-MCP.md) · [Viajes y límites](docs/viaje-barato.md) · [Arquitectura MCP](docs/MCP-FEDERADO.md) · [¿Cómo va España?, federado](docs/COMO-VA-ESPANA.md)
 
@@ -136,7 +179,7 @@ Con GET a la misma URL se abre la guía de conexión. El servidor es **JSON-RPC 
 
 ## Cómo funciona
 
-Cuatro etapas, y una regla que las cruza todas: **lo que no se puede volver a medir, no se sirve**.
+Los conectores preparan los datos de uso frecuente. El visor y el chat piden al proveedor el detalle geográfico que requiere cada consulta.
 
 ```mermaid
 flowchart LR
@@ -163,6 +206,11 @@ flowchart LR
         P3["servidor_nan.py<br/>/api/chat · /api/parada"]
         P4["MCP<br/>las capas como herramientas"]
     end
+    F1 --> G["scripts/geo_federada.py<br/>punto, recuadro o perfil"]
+    G --> P4
+    F1 -->|teselas visibles| P1
+    P4 --> P3
+    P3 --> P1
     F1 --> C1
     F2 --> C1
     F3 --> C1
@@ -180,14 +228,20 @@ flowchart LR
     D5 --> P1
     P2 --> P3
     D1 --> P4
-    P1 --> Q["GitHub Pages + CI<br/>si validar.py no sale verde, no se publica"]
+    D5 --> Q["GitHub Actions · validación y publicación"]
 ```
 
-**Lo que se entiende al mirarlo:** ninguna fuente llega al visor directamente. Todas pasan por un script que descarga, normaliza y **mide**; el resultado es un GeoJSON con un recibo al lado. El esquema y el vocabulario convierten ese GeoJSON en algo legible y contestable. El producto (visor, chat, API, MCP) no inventa nada: lee esos ficheros.
+### Estructura del repositorio
 
-| Ruta | Qué es |
+| Ruta | Función |
 |---|---|
-| `index.html` | El visor entero: un solo fichero con Leaflet, el array `CAPAS` y los paneles. Sin build ni bundler. |
+| `index.html`, `cartografia.js`, `seguridad.js` | Visor Leaflet, catálogo de capas, paneles, proyecciones y protección de enlaces. |
+| `carga-visor.js`, `transporte-mapa.js` | Progreso de descargas, teselas y transporte del NAP. |
+| `territorio/`, `indice/`, `indicadores/` | Fichas por ámbito, índices auxiliares y series que se abren bajo demanda. |
+| `scripts/geo_federada.py` | Descubrimiento y consultas OGC, ArcGIS y Meteoalerta. |
+| `scripts/agregados.py` | Genera indicadores, cortes de leyenda y datos meteorológicos sin geometrías para la portada. |
+| `canal_datos.py` | Valida y activa el paquete de datos vivos conservando la última revisión aceptada. |
+| `scripts/chat_web.py` | Selecciona las herramientas del modelo y recoge fuentes y acciones para el mapa. |
 | `catalogo.html` | El catálogo navegable: las capas, el significado de cada campo, organismo y licencia, con buscador. Generado por `scripts/catalogo_html.py`. |
 | `scripts/mcp_openinfra.py` | El servidor MCP en stdlib: `--http 8077`, `--test`, `--list-tools`; el mismo que se sirve en producción. |
 | `scripts/` | Un conector por fuente, con `--probar` (cuenta sin escribir) y `--tope N`. |
@@ -242,6 +296,7 @@ El conjunto sin red corre en las solicitudes a `main`, antes del commit del refr
 | | |
 |---|---|
 | Capas en el visor | **559** (451 indexadas y 108 WMS) |
+| Consultas geográficas configuradas | 115 |
 | Grupos temáticos | **26** |
 | Objetos | **1.139.771** |
 | Campos distintos documentados | **2.313** |
@@ -249,6 +304,8 @@ El conjunto sin red corre en las solicitudes a `main`, antes del commit del refr
 | Organismos citados | **43** |
 | Capas servidas por WMS (imagen) | 108 |
 | Tamaño de `datos/` | 937 MB |
+
+Las consultas configuradas incluyen capas ya presentes en el visor. Se cuentan por identificador y pueden depender de la disponibilidad del proveedor.
 
 El refresco horario (GitHub Actions a los :07 UTC y la VM a los :42) intenta actualizar las series de energía, tráfico, meteorología y horarios; cada fuente tiene su frecuencia y puede fallar. Que una serie se publique cada cinco minutos no significa que la copia servida tenga cinco minutos. El MCP advierte (`meta.frescura`) cuando la edad supera el TTL de la fuente.
 

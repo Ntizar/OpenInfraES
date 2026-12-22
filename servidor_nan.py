@@ -651,10 +651,23 @@ class Handler(BaseHTTPRequestHandler):
 
     # --- estáticos con soporte de Range ---
     def sirve_fichero(self, destino):
-        tam = os.path.getsize(destino)
+        stat = os.stat(destino)
+        tam = stat.st_size
         ext = os.path.splitext(destino)[1].lower()
         ctype = MIME.get(ext, "application/octet-stream")
         rango = self.headers.get("Range")
+        # Revalidar sin almacenar copias adicionales ni releer varios MB en cada petición.
+        etiqueta = f'W/"{stat.st_mtime_ns:x}-{stat.st_ctime_ns:x}-{tam:x}"'
+        cache = "no-cache" if ext == ".html" or self.path.startswith("/datos/") else "public, max-age=300"
+        previas = {v.strip().removeprefix("W/") for v in self.headers.get("If-None-Match", "").split(",")}
+        if not rango and ("*" in previas or etiqueta[2:] in previas):
+            self.send_response(304)
+            self.send_header("ETag", etiqueta)
+            self.send_header("Cache-Control", cache)
+            self.send_header("Access-Control-Allow-Origin", "*")
+            self.send_header("X-OpenInfraES-Datos", canal_datos.revision())
+            self.end_headers()
+            return
 
         inicio, fin = 0, tam - 1
         parcial = False
@@ -683,7 +696,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Accept-Ranges", "bytes")
         self.send_header("X-OpenInfraES-Datos", canal_datos.revision())
         self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("Cache-Control", "no-cache" if ext == ".html" or self.path.startswith("/datos/") else "public, max-age=300")
+        self.send_header("Cache-Control", cache)
+        self.send_header("ETag", etiqueta)
         if parcial:
             self.send_header("Content-Range", f"bytes {inicio}-{fin}/{tam}")
         self.end_headers()
