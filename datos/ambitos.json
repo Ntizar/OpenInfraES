@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-22T00:18:30Z",
+"generado": "2026-12-22T06:53:05Z",
 "regla": "nacional si >= 20 provincias o bbox > 45% de España; ccaa si una sola comunidad; provincia si una sola; el resto, parcial",
 "capas": {
 "gen-bombeo": {
@@ -10726,12 +10726,17 @@
 "08",
 "11",
 "12",
+"15",
 "17",
+"19",
 "20",
+"24",
+"25",
 "28",
 "29",
 "30",
 "33",
+"34",
 "39",
 "41",
 "43",
@@ -10744,19 +10749,21 @@
 "Andalucía",
 "Aragón",
 "Cantabria",
+"Castilla y León",
 "Castilla-La Mancha",
 "Cataluña",
 "Comunidad Valenciana",
 "Comunidad de Madrid",
+"Galicia",
 "País Vasco",
 "Principado de Asturias",
 "Región de Murcia"
 ],
-"features": 179,
+"features": 515,
 "bbox": [
--6.2237,
-36.4573,
-3.0633,
+-8.231,
+36.4087,
+3.1579,
 43.5887
 ]
 },
@@ -10822,7 +10829,7 @@
 "Principado de Asturias",
 "Región de Murcia"
 ],
-"features": 532,
+"features": 531,
 "bbox": [
 -17.7755,
 27.7726,
@@ -10841,26 +10848,21 @@
 "08",
 "11",
 "13",
-"21",
-"24",
-"36",
-"43"
+"21"
 ],
 "ccaa": [
 "Andalucía",
-"Castilla y León",
 "Castilla-La Mancha",
 "Cataluña",
 "Extremadura",
-"Galicia",
 "Illes Balears"
 ],
-"features": 12,
+"features": 7,
 "bbox": [
--9.0796,
+-8.8015,
 36.1849,
 3.1237,
-42.4576
+41.4543
 ]
 },
 "aemet-zonas": {
@@ -10913,12 +10915,10 @@
 "21",
 "23",
 "24",
-"25",
 "27",
 "29",
 "30",
 "31",
-"32",
 "33",
 "35",
 "38",
@@ -10942,10 +10942,10 @@
 "Principado de Asturias",
 "Región de Murcia"
 ],
-"features": 61,
+"features": 62,
 "bbox": [
 -18.1,
-27.9184,
+27.6922,
 3.9874,
 44.2024
 ]
@@ -14241,10 +14241,10 @@
 ],
 "features": 242,
 "bbox": [
--18.35,
-27.28,
-3.91,
-43.74
+-18.36,
+27.3,
+3.93,
+43.67
 ]
 },
 "miteco-aemet-estaciones-auto": {
