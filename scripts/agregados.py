@@ -4,7 +4,7 @@
 **Por qué existe.** La barra de arriba enseña cuatro cifras que cambian cada pocos segundos.
 Para pintar «embalses al 55 %» no se puede bajar `agua-embalsada.geojson` (1,1 MB) ni
 `carburantes.geojson` (4,7 MB) en cada carga: el visitante paga 6 MB para leer un porcentaje.
-Este script hace la suma una vez y publica un fichero de ~2 KB.
+Este script hace la suma una vez y publica un fichero compacto sin geometrías.
 
 Las cifras NO se escriben a mano: se cuentan de los GeoJSON que ya están en `datos/`. Si una
 capa no está, su bloque no aparece y el indicador no se pinta (no se inventa un cero).
@@ -150,10 +150,27 @@ def guardar(ruta, salida):
                                  separators=(",", ":")).encode())
 
 
+def resumen_visor():
+    """Datos necesarios para los indicadores y leyendas antes de pedir una capa."""
+    cortes = {}
+    for nombre in ("ine", "municipios"):
+        cortes.update((lee(nombre + "_recibo.json") or {}).get("cortes") or {})
+    resumen = {"cortes": cortes}
+    for clave, fichero, campos in (
+        ("tiempo_provincias", "clima_provincias.geojson", ("nombre", "lluvia_mm", "viento_kmh")),
+        ("avisos_zonas", "aemet_zonas.geojson", ("zona", "provincia", "codigo", "avisos")),
+    ):
+        capa = lee(fichero)
+        if capa and "features" in capa:
+            resumen[clave] = [{k: f["properties"].get(k) for k in campos} for f in capa["features"]]
+    return resumen
+
+
 def main():
     salida = {
         "generado": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "nota": "Agregados calculados de los GeoJSON de datos/. No se edita a mano.",
+        **resumen_visor(),
         "agua": bloque_agua(),
         "sismos": bloque_sismos(),
         "trafico": bloque_trafico(),

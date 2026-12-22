@@ -26,6 +26,8 @@ import subprocess
 import sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if RAIZ not in sys.path:
+    sys.path.insert(0, RAIZ)
 DATOS = os.path.join(RAIZ, "datos")
 
 INICIO_TABLA = "<!-- CIFRAS-GRUPOS:INICIO (lo reescribe scripts/cifras.py) -->"
@@ -190,6 +192,7 @@ def medidas():
                "buscables": r.get("buscables") or len(d.get("series") or []),
                "operaciones": d.get("operaciones") or 0}
 
+    from scripts.geo_federada import catalogo as catalogo_geo
     detalle = objetos_por_grupo(capas, cat)
     return {
         "capas": len(capas),
@@ -202,6 +205,7 @@ def medidas():
         "campos": campos,
         "tamano_mb": int(round(tamano / (1024 * 1024))),
         "herramientas": herramientas,
+        "consultas_geo": len(catalogo_geo()),
         "ine": ine,
         "detalle": detalle,
     }
@@ -231,6 +235,8 @@ PATRONES = [
     (r"(\*\*)(\d+)( capas en \d+ grupos temáticos\*\*)",
      lambda m, v: f"{m.group(1)}{v['capas']} capas en {v['grupos']} grupos temáticos**"),
     (r"(Con )(\d+)( capas en \d+\n)", lambda m, v: f"{m.group(1)}{v['capas']} capas en {v['grupos']}\n"),
+    (r"\| Consultas geográficas configuradas \| \d+ \|",
+     lambda m, v: f"| Consultas geográficas configuradas | {v['consultas_geo']} |"),
     # tablas de estado
     (r"\| Capas en el visor \| \*\*\d+\*\* \(\d+ indexadas y \d+ WMS\) \|",
      lambda m, v: f"| Capas en el visor | **{v['capas']+v['wms']}** ({v['capas']} indexadas y {v['wms']} WMS) |"),

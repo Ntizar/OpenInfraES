@@ -1237,6 +1237,24 @@ body :is(#leyenda-x,#panel-dato-x,#salud-x,#preguntas-x,#cerrar-info-der,a.leafl
   </div>
 </div></div>
 
+<style>
+#carga-visor{position:fixed;z-index:2000;left:50%;transform:translateX(-50%);bottom:calc(44px + env(safe-area-inset-bottom));width:min(285px,calc(100vw - 42px));box-sizing:border-box;padding:11px 15px;border-radius:13px;border:1px solid #ffffff30;color:#f8fafc;background:#102234f5;box-shadow:0 6px 24px #02061742;pointer-events:none;--acento:#5de1ee;text-align:left}
+#carga-visor strong,#carga-visor small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:600 13px/1.5 system-ui}
+#carga-visor small{font-weight:400;font-size:12px;color:#c4d5e8}
+#carga-visor progress{display:block;appearance:none;width:100%;height:4px;margin-top:8px;overflow:hidden;border:0;border-radius:3px;background:#385167;accent-color:var(--acento)}
+#carga-visor progress::-webkit-progress-bar{background:transparent}
+#carga-visor progress::-webkit-progress-value{background:var(--acento)}
+#carga-visor progress::-moz-progress-bar{background:var(--acento)}
+#carga-visor[data-estado=error]{--acento:#ffb071}
+#carga-visor[data-estado=listo]{--acento:#5ee8a6}
+#carga-visor progress:indeterminate{background:linear-gradient(90deg,#385167,var(--acento),#385167) 0 0/200% 100%}
+@media(prefers-reduced-motion:no-preference){#carga-visor progress:indeterminate{animation:avance-carga 1.4s linear infinite}}
+@keyframes avance-carga{to{background-position:200% 0}}
+</style>
+<div id="carga-visor" role="status" aria-live="polite" hidden>
+  <strong></strong><small aria-live="off"></small><progress max="1" aria-label="Carga de capas"></progress>
+</div>
+<script src="carga-visor.js?v=1"></script>
 <div id="zoom-aviso" role="status" aria-live="polite"></div>
 <div id="estado">
   <span title="Zoom del mapa: a más zoom, más detalle. Las capas indican desde qué zoom se ven (z≥N).">zoom <b id="s-zoom">6</b></span>
@@ -4422,9 +4440,9 @@ function indicadores(D) {
       fuente: "Open-Meteo · ICON/GFS (CC BY 4.0)" });
   }
   const feats = prov.features || [];
-  if (feats.length) {
-    const conLluvia = feats.filter(f => Number((f.properties || {}).lluvia_mm) > 0).length;
-    const vientos = feats.map(f => Number((f.properties || {}).viento_kmh)).filter(isFinite);
+  if (feats.length && feats.every(f => f.properties?.lluvia_mm != null)) {
+    const conLluvia = feats.filter(f => Number(f.properties?.lluvia_mm) > 0).length;
+    const vientos = feats.map(f => f.properties?.viento_kmh).filter(v => v != null && isFinite(v)).map(Number);
     const vmax = vientos.length ? Math.max.apply(null, vientos) : null;
     const racha = vmax == null ? null : feats.find(f => Number((f.properties || {}).viento_kmh) === vmax);
     anade({ id: "lluvia", dominio: "clima", icono: "☔",
@@ -4605,10 +4623,13 @@ function pintarKPIs() {
   const v = VER_DATOS;
   const pide = f => fetch("datos/" + f + "?v=" + v).then(r => r.json()).catch(() => null);
   Promise.all([pide("entsoe_mix.json"), pide("omie_precio.json"), pide("ree_vivo.json"),
-               pide("aemet_zonas.geojson"), metadatos("catalogo").catch(() => null), pide("agregados.json"),
-               pide("clima_recibo.json"), pide("clima_provincias.geojson")])
-    .then(([mix, omie, vivo, aemet, cat, agr, clima, prov]) => {
-      window.__KPI = { mix, omie, vivo, aemet, cat, agr, clima, prov };
+               metadatos("catalogo").catch(() => null), pide("agregados.json")])
+    .then(([mix, omie, vivo, cat, agr]) => {
+      const aemet = {features: (agr?.avisos_zonas || []).map(properties => ({properties}))};
+      const prov = {features: (agr?.tiempo_provincias || []).map(properties => ({properties}))};
+      window.__cortes = agr?.cortes || {};
+      if (ULTIMA_CON_COLOR) actualizarLeyenda();
+      window.__KPI = { mix, omie, vivo, aemet, cat, agr, prov };
       const pool = indicadores(window.__KPI);
       if (!pool.length) return;
       KPI_POOL = pool;
@@ -5867,25 +5888,8 @@ function abrirPanelDato(p, c, latlng) {
     : "";
 
   // si el dato trae CP y no municipio, se resuelve con la tabla local (y se dice)
-  let cpDe = null;
-  const cpVal = String(p.codigo_postal || "").padStart(5, "0");
-  if (/^[0-5][0-9]{4}$/.test(cpVal) && CP_TABLA && CP_TABLA[cpVal] && !p.cod_ine_municipio) {
-    const filas = CP_TABLA[cpVal];
-    const x = filas[0];
-    cpDe = { cod: x[0], nombre: x[1], provincia: x[2], poblacion: x[3], anio: x[4],
-             otros: filas.slice(1, 4).map(f => f[1]) };
-  }
+  const cpVal = p.codigo_postal ? String(p.codigo_postal).padStart(5, "0") : "";
   const resumen = resumenDe(p, c);
-  let fusionHtml = "";
-  if (window.FUSION && window.FUSION.familias) {
-    const fam = window.FUSION.familias.find(f => f.capas.some(x => x.id === c.id));
-    if (fam) {
-      const otras = fam.capas.filter(x => x.id !== c.id).slice(0, 5);
-      fusionHtml = `<div class="pd-sec">Misma entidad en otras capas · ${fam.capas.length}</div>` +
-        otras.map(x => `<div class="pd-k"><span>${esc(x.label)}</span><span>${esc(x.fuente)} · ${esc(x.fecha || "—")}</span></div>`).join("") +
-        `<div class="pd-nota">Cada valor conserva su fuente y su fecha; no se funden en un dato único.</div>`;
-    }
-  }
   const escalaLocal = c.id==="madrid-barrios" || c.id.startsWith("atlas-barrio-") ? "barrio"
     : c.id==="madrid-distritos" || c.id.startsWith("atlas-distrito-") ? "distrito" : "municipio";
   const codMun = codMunicipio(p) || (c.id.startsWith("madrid-") && /^28[0-9]{3}$/.test(p.codigo) ? String(p.codigo) : null);
@@ -5919,12 +5923,32 @@ function abrirPanelDato(p, c, latlng) {
           `<b>${x.d < 1 ? Math.round(x.d * 1000) + " m" : x.d.toFixed(1) + " km"}</b></a>`).join("") +
         `</div>`
       : "") +
-    (cpDe ? `<div class="pd-nota">CP ${esc(cpVal)} · ${esc(cpDe.nombre)}${cpDe.provincia ? " (" + esc(cpDe.provincia) + ")" : ""}` +
-            (cpDe.poblacion ? ` · ${nf(cpDe.poblacion)} hab (padrón ${esc(cpDe.anio || "—")})` : "") +
-            (cpDe.otros && cpDe.otros.length ? ` · el CP también toca ${esc(cpDe.otros.join(", "))}` : "") + `</div>` : "") +
+    `<div data-cp-nota></div>` +
     (precision ? `<div class="pd-nota">${precision}</div>` : "") +
-    (fusionHtml || "") +
+    `<div data-fusion></div>` +
     `<div class="pd-pie">${btnJson}${btnCsv}${pie}</div>`;
+
+  const notaCP = cuerpo.querySelector("[data-cp-nota]");
+  if (/^[0-5][0-9]{4}$/.test(cpVal) && !p.cod_ine_municipio) {
+    tablaCP().then(tabla => {
+      const filas = tabla[cpVal], x = filas?.[0];
+      if (!x || !notaCP.isConnected) return;
+      notaCP.className = "pd-nota";
+      notaCP.textContent = "CP " + cpVal + " · " + x[1] + (x[2] ? " (" + x[2] + ")" : "") +
+        (x[3] != null ? " · " + nf(x[3]) + " hab (padrón " + (x[4] || "—") + ")" : "") +
+        (filas.length > 1 ? " · el CP también toca " + filas.slice(1,4).map(f => f[1]).join(", ") : "");
+    }).catch(() => {});
+  }
+  const fusion = cuerpo.querySelector("[data-fusion]");
+  metadatos("fusion").then(d => {
+    if (!fusion.isConnected) return;
+    const fam = d.familias?.find(f => f.capas.some(x => x.id === c.id));
+    if (!fam) return;
+    fusion.innerHTML = `<div class="pd-sec">Misma entidad en otras capas · ${fam.capas.length}</div>` +
+      fam.capas.filter(x => x.id !== c.id).slice(0,5).map(x =>
+        `<div class="pd-k"><span>${esc(x.label)}</span><span>${esc(x.fuente)} · ${esc(x.fecha || "—")}</span></div>`).join("") +
+      '<div class="pd-nota">Cada valor conserva su fuente y su fecha.</div>';
+  }).catch(() => {});
 
   // los enlaces de "cerca" abren ESA capa y su ficha: el dato lleva a otro dato
   cuerpo.querySelectorAll("[data-ir]").forEach(a => {
@@ -6770,9 +6794,9 @@ function puntoDe(g) {
    repinta con los puntos de verdad. */
 const RESUMEN = {};                    // id -> {total, feats} ya convertido a features
 function pedirResumen(c) {
-  if (c.__resumenPedido) return;
+  if (c.__resumenPedido || !c.__encendida) return;
   c.__resumenPedido = true;
-  fetch(`datos/resumen/${c.id}.json?v=${VER_DATOS}`)
+  fetch(`datos/resumen/${c.id}.json?v=${VER_DATOS}`, {signal:c.__peticion.signal})
     .then(r => r.ok ? r.json() : null)
     .then(d => {
       if (!d || !d.celdas || !d.celdas.length) return;
@@ -7275,7 +7299,7 @@ function cerrarCarga(c) {
 function sumarReal(c, bytes) {
   c.__real = (c.__real || 0) + bytes;
   // Trozos que llegan con la capa ya cargada: se cobran al momento.
-  if (!c.__reserva) { PESO += bytes; PESO_CAPA[c.id] = (PESO_CAPA[c.id] || 0) + bytes; }
+  if (!c.__reserva) { c.__real = 0; PESO += bytes; PESO_CAPA[c.id] = (PESO_CAPA[c.id] || 0) + bytes; }
 }
 
 /* Caja de la capa, por tandas. Antes se recorría el fichero entero de golpe para sacar el
@@ -7354,6 +7378,8 @@ function enBanda(c, z) { return desfase(c, z) <= 3; }
 function soltarDatos(c) {
   if (c.__cargando) return false;
   if (INFO_CAPA === c.id) return false;          // la ficha del panel derecho está en esta capa
+  c.__peticion?.abort();
+  delete RESUMEN[c.id]; c.__resumenPedido = false;
   capas[c.id].clearLayers();
   if (c.__dibujo) { try { capas[c.id].removeLayer(c.__dibujo); } catch (e) {} }
   if (c.__renderer) { try { mapa.removeLayer(c.__renderer); } catch (e) {} }
@@ -7529,14 +7555,24 @@ function partesEnVista(c, caja) {
   }).sort((a, b) => b.n - a.n);
 }
 
+// Un trabajo en cola puede quedar obsoleto antes de conseguir su turno.
+function descargarCapaEnTurno(c, nombre, fn) {
+  const signal = c.__peticion.signal;
+  return cargaVisor.seguir(nombre, t => conTurno(async () => {
+    signal.throwIfAborted();
+    const resultado = await fn(t, signal);
+    signal.throwIfAborted();
+    return resultado;
+  }));
+}
+
 function pedirParte(c, p) {
   if (c.__pedidas[p.slug]) return c.__pedidas[p.slug];
-  c.__pedidas[p.slug] = conTurno(() =>
-    fetch(c.carpeta + "/" + p.fichero + "?v=" + VER_DATOS)
-      .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }))
-    .then(texto => {
-      sumarReal(c, texto.length);
+  const pedidas = c.__pedidas;
+  pedidas[p.slug] = descargarCapaEnTurno(c, c.label + " · " + (p.etiqueta || p.slug), async (t, signal) => {
+      const texto = await cargaVisor.texto(c.carpeta + "/" + p.fichero + "?v=" + VER_DATOS, t, signal);
       const gj = JSON.parse(texto);
+      sumarReal(c, texto.length);
       if (p.bbox) {   // caja acumulada de lo descargado: decide si la capa sigue en la vista
         const b = c.__bbox;
         c.__bbox = b ? [Math.min(b[0], p.bbox[0]), Math.min(b[1], p.bbox[1]),
@@ -7544,21 +7580,28 @@ function pedirParte(c, p) {
       }
       return gj.features || [];
     })
-    .catch(e => { console.warn("trozo no disponible:", c.id, p.fichero, e.message); return []; });
+    .catch(e => {
+      delete pedidas[p.slug];
+      if (e.name !== "AbortError") console.warn("trozo no disponible:", c.id, p.fichero, e.message);
+      return [];
+    });
   return c.__pedidas[p.slug];
 }
 
 async function cargarPartes(c, lista) {
+  const signal = c.__peticion.signal;
   // Redibujar cuesta: con 37.000 puntos cada repintado se nota, asi que los trozos se acumulan
   // y se pinta como mucho cada 200 ms, y siempre al final.
   let turno = null;
   const pintarPronto = () => {
     if (turno) return;
-    turno = setTimeout(() => { turno = null; dibujarPartes(c); }, 200);
+    turno = setTimeout(() => { turno = null; if (!signal.aborted) dibujarPartes(c); }, 200);
   };
   for (let i = 0; i < lista.length; i += PARTES_A_LA_VEZ) {
-    const lote = lista.slice(i, i + PARTES_A_LA_VEZ);
+    if (signal.aborted) return;
+    const lote = lista.slice(i, i + PARTES_A_LA_VEZ).filter(p => !c.__pedidas[p.slug]);
     const res = await Promise.all(lote.map(p => pedirParte(c, p)));
+    if (signal.aborted) return;
     let nuevas = 0;
     res.forEach(fs => {
       if (!fs.length) return;
@@ -7597,12 +7640,10 @@ async function cargarPartesAlEntrar(c) {
   const rot = document.getElementById("n-" + c.id);
   if (rot) rot.innerHTML = '<i class="spin"></i>';
   try {
-    c.__idx = await conTurno(async () => {
-      const r = await fetch(c.carpeta + "/index.json?v=" + VER_DATOS);
-      if (!r.ok) throw new Error(r.status);
-      return r.json();
-    });
+    c.__idx = await descargarCapaEnTurno(c, c.label + " · índice", async (t, signal) =>
+      JSON.parse(await cargaVisor.texto(c.carpeta + "/index.json?v=" + VER_DATOS, t, signal)));
   } catch (e) {
+    if (e.name === "AbortError") return;
     console.warn("capa partida sin indice:", c.id, e.message);
     if (rot) rot.textContent = "—";
     c.__cargada = false;
@@ -7622,7 +7663,7 @@ async function cargarPartesAlEntrar(c) {
     lista = (c.__idx.partes || []).filter(p => String(p.etiqueta) === FILTRO.valor);
   }
   if (!lista.length) lista = partesEnVista(c, mapa.getBounds().pad(0.25));
-  if (!lista.length) lista = (c.__idx.partes || []).slice(0, PARTES_A_LA_VEZ);
+  // Sin intersección se espera al próximo movimiento del mapa.
   // Una capa que NO se dibuja por debajo de su zoom no se descarga: los nucleos son 8,7 MB y a
   // zoom de pais no se pintan. Ojo: eso es `ocultaHasta`, no `zoomMin` — por debajo de `zoomMin`
   // la capa se atenua pero se pinta, asi que sus datos hacen falta igual.
@@ -7633,7 +7674,9 @@ async function cargarPartesAlEntrar(c) {
     cerrarCarga(c);
     return;
   }
+  const signal = c.__peticion.signal;
   await cargarPartes(c, lista);
+  if (signal.aborted) return;
   if (!c.__feats.length) {
     const el = document.getElementById("n-" + c.id);
     if (el) el.textContent = "—";
@@ -7682,12 +7725,13 @@ function cargar(c) {
   }
   c.__cargada = true;
   c.__cargando = true;
+  c.__peticion = new AbortController();
   c.__dormida = false; c.__aparcada = false;
   reservar(c);
   /* El resumen (50-100 KB, precalculado por `scripts/resumen_puntos.py`) se pide a la vez que el
      fichero completo: mientras el GeoJSON viaja y se parsea, el mapa ya enseña las burbujas
      nacionales con las cifras reales. */
-  if (c.tipo === "punto") pedirResumen(c);
+  if (c.tipo === "punto" && coste(c) > 1024 * 1024) pedirResumen(c);
   // Capas ráster (teselas ya dibujadas): no hay GeoJSON que descargar.
   if (c.tipo === "xyz") {
     cerrarCarga(c);
@@ -7702,6 +7746,7 @@ function cargar(c) {
         maxZoom: 19, opacity: c.opacidad != null ? c.opacidad : 1,
         attribution: c.atribucion || "", zIndex: c.zIndex != null ? c.zIndex : 350
       }, extra || {}));
+      cargaVisor.teselas(capa, c.label);
       capas[c.id].addLayer(capa);
       const el = document.getElementById("n-" + c.id);
       if (el) el.textContent = c.fechaDato ? "imagen " + c.fechaDato : "teselas";
@@ -7710,7 +7755,9 @@ function cargar(c) {
     // Capa con `fichero` de estado (datos/<x>.json): el refresco escribió ahí la fecha vigente de la
     // imagen, el eje TMS y los límites. Sin estado se pinta la plantilla tal cual.
     if (c.fichero) {
-      fetch(c.fichero).then(r => r.json()).then(j => {
+      cargaVisor.seguir(c.label, async t => JSON.parse(await cargaVisor.texto(c.fichero, t)))
+      .then(j => {
+        if (!c.__encendida) return;
         c.fechaDato = (j.fecha || "").slice(0, 10);
         montar(c.plantilla.replace("{fecha}", j.fecha_api), {
           tms: !!j.tms, minZoom: j.zoom_min, maxNativeZoom: j.zoom_max ?? 18,
@@ -7719,7 +7766,7 @@ function cargar(c) {
         });
         const el = document.getElementById("n-" + c.id);
         if (el) el.textContent = "imagen " + c.fechaDato;
-      }).catch(() => montar(c.plantilla, null));
+      }).catch(() => { if (c.__encendida) montar(c.plantilla, null); });
       return;
     }
     montar(c.plantilla, null);
@@ -7757,6 +7804,7 @@ function cargar(c) {
       uppercase: true,
       zIndex: c.zIndex != null ? c.zIndex : 350
     });
+    cargaVisor.teselas(capa, c.label);
     capas[c.id].addLayer(capa);
     const el = document.getElementById("n-" + c.id);
     if (el) el.textContent = c.servicioArcgis ? "teselas" : "WMS";
@@ -7769,12 +7817,18 @@ function cargar(c) {
   if (rot) rot.innerHTML = '<i class="spin"></i>';
   // Se pide TEXTO y se parsea aquí: así se cobra el peso real (lo que ocupa el JSON) y no la
   // estimación de `fuentes.json`, que en polígonos se queda corta.
-  conTurno(() => cartografia.provincias[c.id] ? cartografia.leer(c,VER_DATOS) : c.proyectar ? leerPoligonosAtlas(c) :
-    fetch(c.fichero + (c.fichero.includes("?") ? "&" : "?") + "v=" + VER_DATOS)
-      .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }))
-    .then(texto => {
+  const signal = c.__peticion.signal;
+  descargarCapaEnTurno(c, c.label, async (t, signal) => {
+      const texto = cartografia.provincias[c.id] ? await cartografia.leer(c, VER_DATOS)
+        : c.proyectar ? await leerPoligonosAtlas(c)
+        : await cargaVisor.texto(c.fichero + (c.fichero.includes("?") ? "&" : "?") + "v=" + VER_DATOS, t, signal);
       const gj = c.proyectar ? {features:texto.features.map(c.proyectar)} : JSON.parse(texto);
-      sumarReal(c, c.proyectar ? JSON.stringify(gj).length : texto.length);
+      if (!Array.isArray(gj.features)) throw Error("GeoJSON inválido");
+      return {gj, bytes: c.proyectar ? JSON.stringify(gj).length : texto.length};
+    })
+    .then(({gj, bytes}) => {
+      if (signal.aborted) return;
+      sumarReal(c, bytes);
       const feats = c.filtro ? gj.features.filter(c.filtro) : gj.features;
       if (c.colorCampo === "clase_mapa") {
         for (const f of feats) f.properties.clase_mapa=cartografia.clasificar(c,f.properties);
@@ -7805,12 +7859,13 @@ function cargar(c) {
       pintarFiltro();
     })
     .catch(e => {
+      if (signal.aborted) return;
       const el = document.getElementById("n-" + c.id);
       if (el) el.textContent = "—";
       c.__cargada = false;      // una capa que fallo se puede reintentar al volver a encenderla
       console.warn("capa no disponible:", c.id, e.message);
     })
-    .finally(() => cerrarCarga(c));
+    .finally(() => { if (!signal.aborted) cerrarCarga(c); });
 }
 CAPAS.forEach(c => { if (c.on) ponerCapa(c.id, true); });
 
@@ -7875,7 +7930,13 @@ function ponerCapa(id, on, silencioso) {
     if (c.__renderer) { try { mapa.removeLayer(c.__renderer); } catch (e) {} }
     // Apagar una capa es la forma más barata de liberar: se sueltan sus objetos y sus nodos.
     // Al alternar A/B conservar el lote ya descargado, sujeto al presupuesto de memoria.
-    if (!respaldo?.par.includes(id)) soltarDatos(c);
+    if (!respaldo?.par.includes(id)) {
+      if (c.__cargando && INFO_CAPA !== id) {
+        c.__peticion.abort();
+        cerrarCarga(c);
+      }
+      soltarDatos(c);
+    }
     if (!silencioso) aplicarBandaZoom();   // su turno de dibujo pasa a otra capa de puntos
   }
   pintarFiltro();   // la caja solo aparece si hay una capa filtrable encendida
@@ -8074,8 +8135,10 @@ $("#btn-tema").addEventListener("click", () => {
    Tabla local (datos/cp_municipios.json): CP → [cod_ine, municipio, provincia, población, año].
    Cobertura parcial y declarada en su recibo; el visor no la da por completa. */
 let CP_TABLA = null;
-fetch("datos/cp_municipios.json?v=" + VER_DATOS).then(r => r.json())
-  .then(d => { CP_TABLA = d.cps || {}; }).catch(() => { CP_TABLA = {}; });
+async function tablaCP() {
+  if (!CP_TABLA) CP_TABLA = (await metadatos("cp_municipios")).cps || {};
+  return CP_TABLA;
+}
 
 /* ---------------- buscador ---------------- */
 const cajaQ = $("#q"), cajaR = $("#resultados");
@@ -8151,7 +8214,16 @@ cajaQ.addEventListener("input", () => {
     if (t.length < 2) { cajaR.classList.remove("on"); cajaR.innerHTML = ""; return; }
     // un CP de 5 cifras no se busca por texto: se resuelve a su municipio
     if (/^[0-5][0-9]{4}$/.test(t) ) {
-      const m = CP_TABLA?.[t] || [];
+      try { await tablaCP(); }
+      catch {
+        if (cajaQ.value.trim() === t) {
+          cajaR.textContent = "No se pudo cargar la tabla postal. Vuelve a intentarlo.";
+          cajaR.classList.add("on");
+        }
+        return;
+      }
+      if (cajaQ.value.trim() !== t) return;
+      const m = CP_TABLA[t] || [];
       cajaR.innerHTML = m.length
         ? m.map((x, i) => `<div data-cp="${i}">${esc(x[1])}${i === 0 ? "" : " <em>(también)</em>"}` +
             `<span>CP ${esc(t)} · ${esc(x[2] || "")}${x[5] ? " · " + nf(x[5]) + " direcciones" : ""}</span></div>`).join("")
@@ -8785,17 +8857,11 @@ function aplicarUrl() {
 }
 
 pintarKPIs();
-setTimeout(pintarKPIs, 2500);   // segundo pase, ya con el catalogo
+
 setInterval(() => {
   pendientesMetadatos.delete("catalogo");
   pintarKPIs();
 }, 5 * 60 * 1000);
-fetch("datos/ine_recibo.json?v=" + VER_DATOS).then(r => r.json())
-  .then(d => { window.__cortes = d.cortes || {}; }).catch(() => {});
-// cada capa con cuartiles guarda los suyos en SU recibo; la leyenda los lee de aquí
-fetch("datos/municipios_recibo.json?v=" + VER_DATOS).then(r => r.json())
-  .then(d => { window.__cortes = Object.assign(window.__cortes || {}, d.cortes || {}); }).catch(() => {});
-
 const territorio=iniciarTerritorio(codigo => {
   if (codigo === "39") $("#selector-atlas").after(limiteCantabria);
   else limitesTerritoriales.append(limiteCantabria);
@@ -8883,7 +8949,9 @@ window.OpenInfraES = {
     return intentar(20);
   },
   capas: () => ({ ...conteo }),
+  cpAsync: async codigo => { await tablaCP(); return window.OpenInfraES.cp(codigo); },
   cp: (codigo) => {
+    if (!CP_TABLA) { tablaCP().catch(() => {}); return null; }
     const k = String(codigo).padStart(5, "0");
     const m = (CP_TABLA || {})[k];
     // un CP puede bañar varios términos: el primero es el principal (más direcciones)
@@ -9102,11 +9170,6 @@ setTimeout(estado, 200);
 <script src="transporte/vendor/pmtiles.js?v=2026-11-29a"></script>
 <script src="vendor/protomaps-leaflet.js?v=2026-11-29a"></script>
 <script src="ia.js?v=20261222"></script>
-<script src="transporte-mapa.js?v=20261222"></script>
-<script>
-/* Fusión: familias de capas que describen la misma entidad. Se carga aparte para no bloquear el mapa. */
-window.FUSION = null;
-fetch("datos/fusion.json").then(r => r.ok ? r.json() : null).then(d => { window.FUSION = d; }).catch(() => {});
-</script>
+<script src="transporte-mapa.js?v=20261222b"></script>
 </body>
 </html>
