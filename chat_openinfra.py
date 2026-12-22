@@ -907,7 +907,7 @@ def _hora_ahora():
     return ahora.strftime("%H:%M"), ahora.weekday()
 
 
-def rutas_tp(o, d, hora=None, dia=None, tope=3):
+def rutas_tp(o, d, hora=None, dia=None, tope=3, comparar=False):
     """Opciones de transporte público entre dos sitios, con horarios del GTFS.
 
     Devuelve [] si el motor no está o no hay combinación. Nunca inventa: si no hay,
@@ -920,7 +920,7 @@ def rutas_tp(o, d, hora=None, dia=None, tope=3):
     _h, _ = _hora_ahora()
     _slot = _hhmm_min(str(_h)) or 0
     clave_p = (round(o["lat"], 4), round(o["lon"], 4), round(d["lat"], 4), round(d["lon"], 4),
-               hora or (_slot // 5 * 5), dia)
+               hora or (_slot // 5 * 5), dia, tope, comparar)
     guardado = _PLANES.get(clave_p)
     if guardado and time.time() - guardado[0] < 300:
         return [dict(x) for x in guardado[1]]
@@ -933,14 +933,37 @@ def rutas_tp(o, d, hora=None, dia=None, tope=3):
     # pasaba siempre 0, así que sábados y domingos se servían con horario de laborable
     hora, dia = hora or h, (dd if dia is None else dia)
     try:
-        res = p.plan((o["lat"], o["lon"]), (d["lat"], d["lon"]), hora, dia)
+        res = p.plan((o["lat"], o["lon"]), (d["lat"], d["lon"]), hora, dia, **({"ampliar": True} if comparar else {}))
     except Exception as e:
         _TP["error"] = f"plan: {type(e).__name__}: {e}"
         _TP["ts"] = __import__("time").time()
         return []
     # Menos transbordos manda: una opción con 4 líneas y 10 minutos menos no es mejor para
     # nadie. Se queda con las que estén dentro del 25 % del mejor tiempo.
-    if res:
+    if comparar:
+        completas = []
+        for r in res:
+            # No recomendar como enlace un paseo largo medido en línea recta.
+            if r["caminata"] > 20 or r.get("acceso", 0) > 20:
+                continue
+            if r.get("aeropuerto"):
+                lat, lon = r["aeropuerto"]
+                coche = _pide_ruta("coche", {"lat": lat, "lon": lon}, d, timeout=5)
+                if not coche:
+                    continue
+                extra = 45 + coche["min"]
+                r = dict(r, alquiler=coche, total=r["total"] + extra, llega=r["llega"] + extra)
+            completas.append(r)
+        # Reservar sitio a combinaciones distintas antes de repetir variantes.
+        primeras, resto = {}, []
+        for r in sorted(completas, key=lambda x: x["total"]):
+            firma = (bool(r.get("alquiler")), tuple(sorted({t[5] for t in r["cadena"]})))
+            if firma in primeras:
+                resto.append(r)
+            else:
+                primeras[firma] = r
+        res = sorted((list(primeras.values()) + resto)[:tope], key=lambda x: x["total"])
+    elif res:
         tope_min = res[0]["total"] * 1.25
         res = sorted([r for r in res if r["total"] <= tope_min],
                      key=lambda r: (len(r["cadena"]), r["total"]))[:max(tope, 3)]
@@ -965,6 +988,12 @@ def rutas_tp(o, d, hora=None, dia=None, tope=3):
                 "color": COLOR_LINEA[k % len(COLOR_LINEA)], "geom": geom or [],
                 "avion": modo == -1,
             })
+        if r.get("alquiler"):
+            coche = r["alquiler"]
+            tramos.append(dict(linea="Coche de alquiler (estimación, 45 min de recogida)",
+                               de=r["destino"], a=d["nombre"], espera=45, avion=False,
+                               salida=_hhmm(r["llega"] - coche["min"]), llega=_hhmm(r["llega"]),
+                               color="#3b82f6", geom=coche["geom"]))
         linea_completa = []
         for t in tramos:
             for c in t["geom"]:
@@ -975,7 +1004,8 @@ def rutas_tp(o, d, hora=None, dia=None, tope=3):
             "tramos": tramos, "geom": linea_completa,
             "salida": tramos[0]["salida"] if tramos else _hhmm(r["llega"] - r["total"]),
             "llega": _hhmm(r["llega"]), "min": round(r["total"]),
-            "caminata": round(r["caminata"]),
+            "caminata": round(r["caminata"]), "acceso": round(r.get("acceso", 0)),
+            "inicio": hora, "dia_llegada": int(r["llega"] // 1440),
         })
     _TP["t_plan"] = round(time.time() - _t_plan0, 2)
     _PLANES[clave_p] = (time.time(), [dict(x) for x in out])
@@ -1617,6 +1647,22 @@ def lugar_tp(texto, lat=None, lon=None):
 _VACIAS = {"de", "del", "la", "el", "los", "las", "en", "al", "a", "y", "con", "por", "para"}
 
 
+def _nucleo_viaje(m):
+    """El centroide del término puede quedar fuera de la red de transporte."""
+    clave = (m["cod_ine"], m["norm"])
+    if "nucleos_viaje" not in _CACHE:
+        indice = {}
+        for f in (_carga("nucleos.geojson") or {}).get("features", []):
+            props = f["properties"]
+            g = f.get("geometry") or {}
+            coords = g.get("coordinates")
+            if g.get("type") == "MultiPoint" and coords:
+                k = (str(props.get("codine") or "")[:5], _norm(props.get("nombre")))
+                indice.setdefault(k, coords[0])
+        _CACHE["nucleos_viaje"] = indice
+    return _CACHE["nucleos_viaje"].get(clave, (m["lon"], m["lat"]))
+
+
 def _sitio_lejano(t):
     """Municipio o aeropuerto que se llama así, aunque esté lejos.
 
@@ -1634,7 +1680,8 @@ def _sitio_lejano(t):
 
     for m in buscar_municipio(t, 3):
         if pega(m["norm"]):
-            return {"nombre": m["nombre"], "lat": m["lat"], "lon": m["lon"], "tipo": "municipio",
+            lon, lat = _nucleo_viaje(m)
+            return {"nombre": m["nombre"], "lat": lat, "lon": lon, "tipo": "municipio",
                     "cod_ine": m["cod_ine"]}
     for n, nodo, nom, la, lo in _nombres_tp():
         if nodo[0] == "AENA" and pega(n):
@@ -1678,7 +1725,7 @@ def _dur(minutos):
     return f"{int(round(minutos))} min"
 
 
-def _pide_ruta(modo, o, d):
+def _pide_ruta(modo, o, d, timeout=22):
     """La ruta MÁS RÁPIDA de OSRM con la geometría completa. None si no hay o falla.
 
     Se piden alternativas y se ordena por duración: el usuario quiere la más rápida, no la
@@ -1690,7 +1737,7 @@ def _pide_ruta(modo, o, d):
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0",
                                                    "Referer": "https://openinfraes-ntizar-ntizar.apps.nan.builders/"})
-        with urllib.request.urlopen(req, timeout=22) as r:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
             j = json.load(r)
         rutas = [r for r in (j.get("routes") or []) if r.get("geometry")]
     except Exception:

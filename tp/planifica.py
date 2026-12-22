@@ -385,6 +385,8 @@ class RedVuelos:
     cid = "AENA"
 
     def __init__(self, datos):
+        from zoneinfo import ZoneInfo
+        self.fecha = dt.datetime.now(ZoneInfo("Europe/Madrid")).date()
         self.pm, self.lin, self.hor = {}, {}, {}
         self.por_sh, self.pos, self._dur, self._largo = {}, {}, {}, {}
         self.nums = collections.defaultdict(dict)   # clave -> {minuto de salida: nº de vuelo}
@@ -404,11 +406,9 @@ class RedVuelos:
             vuelos.append((t0, t1, v))
         for t0, t1, v in vuelos:
             clave = (v.get("aerolinea") or v["vuelo"][:2]) + "/" + v["de"] + v["a"]
-            # MINUTOS = HORA DEL DÍA, no desde la fecha del snapshot. El snapshot trae hoy y
-            # mañana (y al generarse de noche se queda con vuelos de ayer): restando la fecha
-            # mínima, los vuelos de hoy caían +1.440 min y el plan los leía como «mañana», así
-            # que nunca ganaban a un tren y el avión era invisible (Madrid-Palma: 840 min en
-            # vez de 322). El horario de un corredor se repite a diario: se usa la hora.
+            # El índice de vuelos mezcla varios días. No repetirlos a diario.
+            if t0.date() != self.fecha:
+                continue
             minutos = t0.hour * 60 + t0.minute
             salidas[(v["de"], clave)].append(minutos)
             self.nums[clave][minutos] = v["vuelo"]
@@ -482,7 +482,7 @@ class Planificador:
                 self.celda[(int(lat / 0.003), int(lon / 0.003))].append((nodo, nom, lat, lon))
         self.aeropuertos = [(la, lo) for nodo, _, la, lo in self.idx if nodo[0] == AEREO]
         self.vuelos = self._carga_vuelos()
-        self.cache = {}
+        self.cache = {AEREO: None}
         if self.vuelos is not None:
             self._añade_vuelos()
         self._vec = {}          # nodo -> [(m, vecino, nombre)] de transbordo andando
@@ -608,8 +608,13 @@ class Planificador:
                 out.append([info[2], info[1]])
         return out
 
-    def plan(self, origen, destino, hora, dia=None):
+    def plan(self, origen, destino, hora, dia=None, ampliar=False):
         t0 = hmm(hora)
+        if self.vuelos is not None:
+            from zoneinfo import ZoneInfo
+            hoy = dt.datetime.now(ZoneInfo("Europe/Madrid")).date()
+            if self.cache["AENA"].fecha != hoy:
+                self.cache["AENA"] = RedVuelos(self._carga_vuelos() or {})
         # El radio se abre por pasos: en ciudad basta 1,2 km / 3 km, pero si el destino es el
         # centroide de un municipio (o una pedanía), la estación puede estar a 5 km del punto y
         # el plan devolvía «no hay combinación» para Madrid-Alicante teniendo el AVE en el índice.
@@ -636,7 +641,7 @@ class Planificador:
                 padre[nodo] = ("origen", nom, None, d / CAMINA / 60, d)
 
         frontera = dict(mejor)
-        for ronda in range(MAX_RONDAS):
+        for ronda in range(8 if ampliar else MAX_RONDAS):
             # una linea se procesa UNA vez por ronda, desde su parada mas temprana
             porlinea = collections.defaultdict(list)
             for nodo, t in frontera.items():
@@ -709,11 +714,25 @@ class Planificador:
         self.mejor = mejor
         # reconstruir las mejores llegadas al destino
         res = []
+        # Conservar también un aeropuerto alcanzado para calcular el último tramo
+        # por carretera fuera de RAPTOR. No equivale a una llegada al destino.
+        enlace = None
+        if ampliar:
+            candidatos = []
+            for nodo, paso in padre.items():
+                if paso[0] == "linea" and paso[2][2] == -1 and nodo not in D:
+                    info = self.red(nodo[0]).pm[nodo[1]]
+                    distancia = hav(info[1], info[2], *destino)
+                    if distancia <= 120000:
+                        candidatos.append((distancia, nodo, info[:3]))
+            if candidatos:
+                _, enlace, info = min(candidatos, key=lambda x: x[0])
+                D[enlace] = info
         for nodo, (nom_d, la, lo) in D.items():
             if nodo not in mejor:
                 continue
             llegada = mejor[nodo]
-            d_fin = hav(la, lo, destino[0], destino[1])
+            d_fin = 0 if nodo == enlace else hav(la, lo, destino[0], destino[1])
             llegada += d_fin / CAMINA / 60
             if llegada <= t0:
                 continue
@@ -721,7 +740,7 @@ class Planificador:
             cadena = []
             cur = nodo
             guarda = 0
-            while cur is not None and guarda < 12:
+            while cur is not None and guarda < 20:
                 guarda += 1
                 p = padre.get(cur)
                 if not p:
@@ -735,17 +754,20 @@ class Planificador:
                     cur = p[2][0]
                 else:
                     break
+            if not p or p[0] != "origen":
+                continue
             cadena.reverse()
             res.append(dict(total=llegada - t0, llega=llegada, destino=nom_d, cadena=cadena,
-                            caminata=d_fin / CAMINA / 60))
+                            caminata=d_fin / CAMINA / 60, acceso=p[3],
+                            aeropuerto=(la, lo) if nodo == enlace else None))
         # deduplicar por combinacion de lineas: quedarse con la llegada mas temprana
         vistos = {}
         for r in res:
-            firma = ">".join(c[0] for c in r["cadena"]) or "pie"
+            firma = tuple((c[1][0], c[0]) for c in r["cadena"])
             if firma not in vistos or r["total"] < vistos[firma]["total"]:
                 vistos[firma] = r
         out = sorted(vistos.values(), key=lambda r: r["total"])
-        return out[:4]
+        return out if ampliar else out[:4]
 
 
 def resumen(p, r):
