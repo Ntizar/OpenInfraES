@@ -1,6 +1,6 @@
 # OpenInfraES — el agrupador de datos de España para agentes
 
-**451 capas en 26 grupos temáticos** · 1.139.525 objetos · 2.313 campos distintos · 43 organismos · sin clave de API
+**451 capas en 26 grupos temáticos** · 1.139.771 objetos · 2.313 campos distintos · 43 organismos · sin clave de API
 
 El agrupador de datos de infraestructura, territorio y economía de España hecho para que **cualquier agente construya proyectos con él**: un catálogo, un servidor MCP y un visor. Cada dato llega con su fuente, su fecha y su licencia; cuando no hay dato, se dice.
 
@@ -243,7 +243,7 @@ El conjunto sin red corre en las solicitudes a `main`, antes del commit del refr
 |---|---|
 | Capas en el visor | **559** (451 indexadas y 108 WMS) |
 | Grupos temáticos | **26** |
-| Objetos | **1.139.525** |
+| Objetos | **1.139.771** |
 | Campos distintos documentados | **2.313** |
 | Entradas en el catálogo | **473** |
 | Organismos citados | **43** |

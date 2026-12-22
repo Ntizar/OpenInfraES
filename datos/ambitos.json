@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-22T06:53:05Z",
+"generado": "2026-12-22T09:56:44Z",
 "regla": "nacional si >= 20 provincias o bbox > 45% de España; ccaa si una sola comunidad; provincia si una sola; el resto, parcial",
 "capas": {
 "gen-bombeo": {
@@ -10736,8 +10736,8 @@
 "29",
 "30",
 "33",
-"34",
 "39",
+"40",
 "41",
 "43",
 "45",
@@ -10759,12 +10759,12 @@
 "Principado de Asturias",
 "Región de Murcia"
 ],
-"features": 515,
+"features": 419,
 "bbox": [
 -8.231,
 36.4087,
 3.1579,
-43.5887
+43.6863
 ]
 },
 "calidad-aire-vivo": {
@@ -10802,6 +10802,7 @@
 "28",
 "29",
 "30",
+"31",
 "32",
 "33",
 "34",
@@ -10825,11 +10826,12 @@
 "Galicia",
 "Illes Balears",
 "La Rioja",
+"Navarra",
 "País Vasco",
 "Principado de Asturias",
 "Región de Murcia"
 ],
-"features": 531,
+"features": 542,
 "bbox": [
 -17.7755,
 27.7726,
@@ -14242,9 +14244,9 @@
 "features": 242,
 "bbox": [
 -18.36,
-27.3,
+27.29,
 3.93,
-43.67
+43.68
 ]
 },
 "miteco-aemet-estaciones-auto": {
