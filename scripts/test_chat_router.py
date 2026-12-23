@@ -64,6 +64,8 @@ class TestPreguntas(unittest.TestCase):
         ("¿cuándo se actualizó la red eléctrica?", "es.datos.fuente"),
         ("¿cuándo se actualizó la red eléctrica?", "es.energia.estado_ahora"),
         ("estaciones de cercanías de Alcalá de Henares", "es.transporte.ruta"),
+        ("aforos de la A-7 en El Ejido", "es.aforos.serie"),
+        ("cobertura de aforos por año y provincia", "es.aforos.cobertura"),
     ]
 
     def test_las_herramientas_que_toca(self):
