@@ -116,12 +116,14 @@
       '#visor-aforos td:first-child,#visor-aforos th:first-child{text-align:left}',
       '#visor-aforos a{color:#38bdf8}',
       '#visor-aforos .af-tabla{max-height:38vh;overflow:auto;margin-top:8px}',
+      '#visor-aforos .af-pista{display:none;font:11px system-ui;color:#9fb3c8;margin:4px 0 0}',
       '#visor-aforos .af-leyenda{display:flex;flex-wrap:wrap;gap:10px;font:12px system-ui;color:#9fb3c8;margin-top:6px}',
       '#visor-aforos .af-leyenda i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}',
       '@media(max-width:820px){#visor-aforos{width:100vw;height:100dvh;border:none;border-radius:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}',
-      ' #visor-aforos .af-fila{gap:6px} #visor-aforos .af-fila label{flex:1 1 calc(50% - 6px)}',
-      ' #visor-aforos .af-fila label:nth-of-type(1){flex:1 1 100%}',
+      ' #visor-aforos .af-fila{gap:6px} #visor-aforos .af-fila label{flex:1 1 100%}',
+      ' #visor-aforos .af-fila label select{flex:1 1 auto}',
       ' #visor-aforos .af-fila button{flex:1 1 calc(50% - 6px)}',
+      ' #visor-aforos .af-pista{display:block}',
       ' #visor-aforos .af-cuerpo{padding:10px 12px 24px} ',
       ' #visor-aforos .af-tabla{max-height:34vh;overflow:auto;-webkit-overflow-scrolling:touch}}'
     ].join('\n');
@@ -161,6 +163,7 @@
       '<div id="af-graf"></div>',
       '<div class="af-leyenda" id="af-leyenda"></div>',
       '<div class="af-tabla" id="af-tabla"></div>',
+      '<p class="af-pista">↔ Desliza la tabla para ver todas las columnas</p>',
       '<p class="af-aviso" id="af-nota"></p>',
       '</div>'
     ].join('');
