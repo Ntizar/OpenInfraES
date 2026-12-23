@@ -3852,7 +3852,100 @@ const CAPAS = [
     radio:3.6, zoomMin:8, zoomDetalle:10, popupTitulo:"nombre",
     campos:{nombre:"nombre",sustancia:"sustancia",forma:"forma",tamano:"tamano",situacion:"situacion",dotacion_t:"dotacion_t",recurso_t:"recurso_t",reserva_t:"reserva_t",produccion_t:"produccion_t",categoria_recurso:"categoria_recurso",metodo_recurso:"metodo_recurso",categoria_reserva:"categoria_reserva",reserva_en_recurso:"reserva_en_recurso",revisar:"revisar"},
     etiquetas:{nombre:"Yacimiento",sustancia:"Sustancia",forma:"Forma reportada",tamano:"Tamaño",situacion:"Situación",dotacion_t:"Dotación total (t)",recurso_t:"Recursos (t)",reserva_t:"Reservas (t)",produccion_t:"Producción acumulada (t)",categoria_recurso:"Categoría del recurso",metodo_recurso:"Método de estimación",categoria_reserva:"Categoría de reserva",reserva_en_recurso:"¿Reservas dentro de recursos?",revisar:"Aviso de revisión"},
-    nota:"Yacimientos españoles de materias primas críticas con tonelaje (GSEU 2024, datos aportados por el IGME-CSIC): dotación total (producción acumulada + recursos), recursos, reservas, producción acumulada y situación. Solo medianos, grandes y supergrandes de 11 materias primas. Es una evaluación geológica, no una reserva probada ni garantía de extracción; el tonelaje es de la sustancia de «forma» (WO3, Cu metal, Li2O…), no de mineral bruto." }
+    nota:"Yacimientos españoles de materias primas críticas con tonelaje (GSEU 2024, datos aportados por el IGME-CSIC): dotación total (producción acumulada + recursos), recursos, reservas, producción acumulada y situación. Solo medianos, grandes y supergrandes de 11 materias primas. Es una evaluación geológica, no una reserva probada ni garantía de extracción; el tonelaje es de la sustancia de «forma» (WO3, Cu metal, Li2O…), no de mineral bruto." },
+
+  /* --- Oleada 23-dic-2026: las 10 capas de fuentes originales (CNMC, NAP DGT, PRTR, AEMET,
+     OpenSky). Cada una con su fichero, su grupo y su subgrupo, y con los campos que de verdad
+     trae el geojson: el popup no puede enseñar lo que el fichero no declara. --- */
+
+  /* CNMC: capacidad y demanda en la red de distribución. El visor tenía 657 subestaciones de
+     220/400 kV (la BTN); estas 12.452 son la red de distribución 10-132 kV, que no estaba. */
+  { id:"cnmc-capacidad-distribucion", grupo:"Red eléctrica",subgrupo:"Red de distribución", label:"Capacidad de acceso a la distribución (CNMC)", tipo:"punto", on:false,
+    color:"#14e0c8", fichero:"datos/cnmc-capacidad-distribucion.geojson", radio:3.5, zoomMin:7,
+    colorCampo:"tension_kv",
+    colores:{"10":"#22c55e","15":"#84cc16","25":"#eab308","45":"#f97316","66":"#ef4444","110":"#a855f7","132":"#6366f1"},
+    popupTitulo:"subestacion",
+    campos:["gestor","subestacion","provincia","municipio","tension_kv","cap_disponible_mw","cap_ocupada_mw","cap_comprometida_mw","cap_admitida_no_resuelta_mw","nudo_limitado_scc"],
+    etiquetas:{gestor:"Gestor de la red",subestacion:"Subestación",provincia:"Provincia",municipio:"Municipio",tension_kv:"Tensión (kV)",cap_disponible_mw:"Capacidad disponible (MW)",cap_ocupada_mw:"Capacidad ocupada (MW)",cap_comprometida_mw:"Capacidad comprometida (MW)",cap_admitida_no_resuelta_mw:"Admitida y no resuelta (MW)",nudo_limitado_scc:"Limitado por cortocircuito"},
+    nota:"Nudo de la red de distribución con la capacidad de generación a la que da acceso, según la CNMC: disponible, ocupada, comprometida y admitida-no-resuelta. Es el dato que la CNMC publica desde el 1-dic-2025, nudo y nivel de tensión por nudo. La capacidad disponible es la que queda EN ESE NUDO en el momento de la publicación: la ocupa quien conecta primero." },
+  { id:"cnmc-demanda-distribucion", grupo:"Red eléctrica",subgrupo:"Red de distribución", label:"Demanda en la red de distribución (CNMC)", tipo:"punto", on:false,
+    color:"#e879f9", fichero:"datos/cnmc-demanda-distribucion.geojson", radio:3.5, zoomMin:7,
+    colorCampo:"tension_kv",
+    colores:{"10":"#22c55e","15":"#84cc16","25":"#eab308","45":"#f97316","66":"#ef4444","110":"#a855f7","132":"#6366f1"},
+    popupTitulo:"subestacion",
+    campos:["gestor","subestacion","provincia","municipio","tension_kv","cap_disponible_mw","cap_ocupada_mw","cap_comprometida_mw","cap_admitida_no_evaluada_mw"],
+    etiquetas:{gestor:"Gestor de la red",subestacion:"Subestación",provincia:"Provincia",municipio:"Municipio",tension_kv:"Tensión (kV)",cap_disponible_mw:"Capacidad disponible (MW)",cap_ocupada_mw:"Capacidad ocupada (MW)",cap_comprometida_mw:"Capacidad comprometida (MW)",cap_admitida_no_evaluada_mw:"Admitida y no evaluada (MW)"},
+    nota:"Nudo de distribución con su demanda registrada y la capacidad admitida y no evaluada: el otro lado del mismo mercado. Sirve para ver dónde la red está saturada de consumo antes de prometer un nudo. `Admitida y no evaluada` no es capacidad libre: es capacidad sin clasificar todavía." },
+
+  /* DGT · NAP de Tráfico: ZBE, radares y tramos con riesgo. El NAP no publica la capa V-16
+     (aforo); esa la trae Trafico.live, que es un intermediario con clave. */
+  { id:"dgt-zbe", grupo:"Transporte",subgrupo:"Tráfico y movilidad viaria", label:"Zonas de bajas emisiones (DGT)", tipo:"poligono", on:false,
+    color:"#22c55e", fichero:"datos/dgt-zbe.geojson", peso:1.4, zoomMin:6,
+    popupTitulo:"nombre",
+    campos:["nombre","provincia","estado","restriccion","descripcion","vertices"],
+    etiquetas:{nombre:"Zona de bajas emisiones",provincia:"Provincia",estado:"Estado",restriccion:"Tipo de restricción",descripcion:"Descripción",vertices:"Vértices"},
+    nota:"Zonas de bajas emisiones con su polígono OpenLR, estado, tipo de regulación y la descripción del ayuntamiento. La DGT las publica por provincia en DATEX 1.0; el de A Coruña da 404 y se baja con el nombre crudo. La geometría es la que declara cada ayuntamiento, no un deslinde oficial." },
+  { id:"dgt-radares", grupo:"Transporte",subgrupo:"Seguridad vial", label:"Radares y tramos de velocidad media (DGT)", tipo:"punto", on:false,
+    color:"#fb7185", fichero:"datos/dgt-radares.geojson", radio:4, zoomMin:6,
+    popupTitulo:"nombre",
+    campos:["nombre","via","provincia","municipio","sentido","km","tipo"],
+    etiquetas:{nombre:"Radar",via:"Carretera",provincia:"Provincia",municipio:"Municipio",sentido:"Sentido",km:"Punto kilométrico",tipo:"Tipo"},
+    nota:"Cabinas fijas de velocidad y tramos de velocidad media del NAP de Tráfico. Son los inventarios publicados, no las cámaras: la DGT no publica cuál está dando parte en cada momento." },
+  { id:"dgt-tramos-invive", grupo:"Transporte",subgrupo:"Tráfico y movilidad viaria", label:"Tramos INVIVE con riesgo (DGT)", tipo:"linea", on:false,
+    color:"#f59e0b", fichero:"datos/dgt-tramos-invive.geojson", peso:1.6, zoomMin:6,
+    popupTitulo:"via",
+    campos:["via","provincia","sentido","km"],
+    etiquetas:{via:"Carretera",provincia:"Provincia",sentido:"Sentido",km:"Punto kilométrico"},
+    nota:"Tramos de la red con riesgo de atasco identificados por el sistema INVIVE de la DGT: vía, sentido, provincia y los dos extremos. El tramo es la recta entre los dos extremos, no la calzada real." },
+  { id:"dgt-tramos-tefiva", grupo:"Transporte",subgrupo:"Tráfico y movilidad viaria", label:"Tramos TEFIVA con riesgo de atasco (DGT)", tipo:"linea", on:false,
+    color:"#f97316", fichero:"datos/dgt-tramos-tefiva.geojson", peso:1.6, zoomMin:6,
+    campos:["via","provincia","longitud_km","sentido"],
+    etiquetas:{via:"Carretera",provincia:"Provincia",longitud_km:"Longitud afectada (km)",sentido:"Sentido"},
+    nota:"Tramos con riesgo de atasco del sistema TEFIVA (Tráfico y Fluidificación de la Red Viaria). TEFIVA e INVIVE se solapan: no son dos redes, son dos sistemas de aviso sobre la misma red." },
+  { id:"dgt-tramos-riesgo-motos", grupo:"Transporte",subgrupo:"Seguridad vial", label:"Tramos con riesgo de moto (DGT)", tipo:"linea", on:false,
+    color:"#eab308", fichero:"datos/dgt-tramos-riesgo-motos.geojson", peso:1.6, zoomMin:6,
+    campos:["via","provincia","sentido","km"],
+    etiquetas:{via:"Carretera",provincia:"Provincia",sentido:"Sentido",km:"Punto kilométrico"},
+    nota:"Tramos con riesgo específico de motocicleta (curva, adherencia, pendiente), publicados por la DGT con su vía, provincia y kilómetro." },
+
+  /* PRTR: emisiones declaradas. El XML del PRTR no trae coordenadas: las 83 que hay vienen
+     de la geocodificación en OSM (ClaraRed); 13 más están en el recibo, con nombre y código. */
+  { id:"prtr-emisiones-electricas", grupo:"Generación",subgrupo:"Inventario multitecnología", label:"Emisiones declaradas por centrales (PRTR 2024)", tipo:"punto", on:false,
+    color:"#ef4444", fichero:"datos/prtr-emisiones-electricas.geojson", radio:5, zoomMin:6,
+    colorCampo:"co2_ton",
+    popupTitulo:"nombre",
+    campos:["nombre","actividad","cnae","municipio","provincia","co2_ton","nox_ton","so2_ton","pm10_ton","anio"],
+    etiquetas:{nombre:"Complejo",actividad:"Actividad",cnae:"CNAE",municipio:"Municipio",provincia:"Provincia",co2_ton:"CO₂ (t/año)",nox_ton:"NOx (t/año)",so2_ton:"SO₂ (t/año)",pm10_ton:"PM10 (t/año)",anio:"Campaña"},
+    nota:"Complejos con actividad eléctrica (CNAE 35.1-35.24) que declararon emisión al aire en 2024, con la cantidad declarada de CO₂, NOx, SO₂, PM10 y Hg. No es una medición: es lo que el operador declara en su memoria. Una central con CO₂ a cero puede ser una de reserva o de arranque." },
+
+  /* AEMET: observación, playas y predicción municipal. */
+  { id:"aemet-estaciones", grupo:"Clima",subgrupo:"Redes meteorológicas", label:"Estaciones de observación (AEMET)", tipo:"punto", on:false,
+    color:"#38bdf8", fichero:"datos/aemet-estaciones.geojson", radio:4, zoomMin:6,
+    colorCampo:"temperatura_c",
+    popupTitulo:"id_estacion",
+    campos:["id_estacion","temperatura_c","precipitacion_mm","presion_hpa","humedad_pct","viento_kmh","racha_max_kmh","tendencia","temperatura_max_c","temperatura_min_c"],
+    etiquetas:{id_estacion:"Estación (IDEMA)",temperatura_c:"Temperatura (°C)",precipitacion_mm:"Precipitación (mm)",presion_hpa:"Presión (hPa)",humedad_pct:"Humedad (%)",viento_kmh:"Viento (km/h)",racha_max_kmh:"Racha máx (km/h)",tendencia:"Tendencia (hPa/3h)",temperatura_max_c:"Máxima (°C)",temperatura_min_c:"Mínima (°C)"},
+    nota:"848 estaciones con la última hora observada: temperatura, precipitación, presión, humedad, viento, racha y tendencia, más la máxima, la mínima y la precipitación de las últimas 6 h. Es la última hora publicada, no una media: un 0 puede ser 0 mm o falta de dato." },
+  { id:"aemet-playas", grupo:"Costas",subgrupo:"Observación y seguimiento litoral", label:"Playas con su estado del mar (AEMET)", tipo:"punto", on:false,
+    color:"#0ea5e9", fichero:"datos/aemet-playas.geojson", radio:4, zoomMin:6,
+    popupTitulo:"nombre",
+    campos:["id","nombre","oleaje_m","temperatura_agua_c","viento_kmh","estado_cielo","temperatura_max_c","uv_max","sensacion_termica_c"],
+    etiquetas:{id:"Código",nombre:"Playa",oleaje_m:"Oleaje (m)",temperatura_agua_c:"Temperatura del agua (°C)",viento_kmh:"Viento (km/h)",estado_cielo:"Estado del cielo",temperatura_max_c:"Máxima (°C)",uv_max:"UV máx",sensacion_termica_c:"Sensación térmica (°C)"},
+    nota:"591 playas (80 canarias, 511 peninsulares) con oleaje, altura de bajamar y pleamar, temperatura del agua, viento, estado del cielo, máxima, UV e índice térmico. Es la situación del momento, no una serie." },
+  { id:"aemet-municipios", grupo:"Clima",subgrupo:"Variables e indicadores climáticos", label:"Municipios con predicción horaria (AEMET)", tipo:"punto", on:false,
+    color:"#818cf8", fichero:"datos/aemet-municipios.geojson", radio:2.6, zoomMin:6,
+    popupTitulo:"municipio",
+    campos:["ID","municipio"],
+    etiquetas:{ID:"Código INE",municipio:"Municipio"},
+    nota:"1.746 municipios (52 provincias) con la predicción por hora de temperatura, precipitación, nieve, viento, nubosidad, humedad y probabilidades. El identificador es el código INE; cada municipio pertenece a una sola zona de predicción de AEMET, no a las 19 a la vez." },
+
+  /* OpenSky: vuelos en el aire. CC BY-NC-SA 4.0, la única capa no comercial del visor. */
+  { id:"opensky-vuelos", grupo:"Transporte",subgrupo:"Transporte aéreo", label:"Vuelos en el aire sobre España (OpenSky)", tipo:"punto", on:false,
+    color:"#a78bfa", fichero:"datos/opensky-vuelos.geojson", radio:3, zoomMin:5,
+    popupTitulo:"llamada",
+    campos:["icao24","llamada","pais","baro_altitud_m","velocidad_ms","rumbo","vertical_ms","en_el_aire"],
+    etiquetas:{icao24:"ICAO24",llamada:"Vuelo",pais:"País",baro_altitud_m:"Altitud (m)",velocidad_ms:"Velocidad (m/s)",rumbo:"Rumbo (°)",vertical_ms:"Vertical (m/s)",en_el_aire:"¿En el aire?"},
+    nota:"Estado ADS-B de los vuelos que los receptores de OpenSky oyeron sobre la península y Baleares en el instante de la toma. Es una fotografía, no un seguimiento: un avión puede estar en el aire y no aparecer si ningún receptor lo oye en ese instante." }
 ];
 
 // Respetar límites explícitos. El detalle disponible no caduca al acercarse.
@@ -5318,6 +5411,18 @@ function nombreCampo(k, c) {
    Los de la DGT son DATEX II (norma europea); traducirlos es lo que convierte un pinchar en
    «subtipo: slipperyRoad» en «Firme deslizante». */
 const VALORES = {
+  // Zonas de bajas emisiones (NAP de Tráfico, DATEX 1.0): el tipo de acceso que declara la
+  // zona, y los valores crudos de `noEntry` que aparecen en 59 de las 59 zonas.
+  noEntry: "entrada prohibida", noEntryExceptAccess: "entrada prohibida salvo acceso",
+  accessRestricted: "acceso restringido", noEntryCertainVehicles: "entrada prohibida a ciertos vehículos",
+  noEntryAllVehicles: "entrada prohibida a todos", noEntryCertainVehiclesCertainTime: "entrada prohibida a ciertos vehículos en CertainTime",
+  noEntryAllVehiclesCertainTime: "entrada prohibida a todos en CertainTime",
+  noEntryCertainVehiclesCertainTimeCertainType: "entrada prohibida a ciertos vehículos en CertainTimeCertainType",
+  noEntryAllVehiclesCertainTimeCertainType: "entrada prohibida a todos en CertainTimeCertainType",
+  noEntryExceptBuses: "entrada prohibida salvo autobuses", noEntryExceptResidents: "entrada prohibida salvo residentes",
+  accessRestrictionType: "restricción de acceso",
+  inOperation: "en funcionamiento", notInOperation: "no en funcionamiento",
+  planned: "prevista", underStudy: "en estudio", approved: "aprobada", published: "publicada",
   // informes de accidentes ferroviarios (CIAF/ERA): método de geolocalización y tipo de suceso
   via_pk: "Punto kilométrico real sobre la vía", via_pkteorico: "Punto kilométrico teórico de la línea",
   estacion_ign: "Estación (nomenclátor del IGN)", estacion_adif: "Estación (Adif)",

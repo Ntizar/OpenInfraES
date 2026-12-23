@@ -229,6 +229,21 @@ ORIGEN = {
     # OTLE: no hay API; el dato se saca del visor BDOTLE (ReportViewer) por su URL de export
     "otle-aeropuertos": ("visor", "Visor BDOTLE del OTLE (MITMA), informe 329"),
     "otle-puertos": ("visor", "Visor BDOTLE del OTLE (MITMA), informes 333 y 330"),
+    # --- Oleada 23-dic-2026: las 10 capas de fuentes originales. Ninguna es un intermediario:
+    # todas se leen del FeatureService, del NAP en DATEX 1.0, de los ZIP del PRTR, de los
+    # conjuntos geojson de AEMET y de la API de OpenSky.
+    "cnmc-capacidad-distribucion": ("api", "FeatureServer de capacidad de acceso a la red de distribución (CNMC)"),
+    "cnmc-demanda-distribucion": ("api", "FeatureServer de demanda en la red de distribución (CNMC)"),
+    "dgt-zbe": ("fichero", "NAP de Tráfico · DATEX 1.0, ControledZonePublication (46 XML provinciales)"),
+    "dgt-radares": ("fichero", "NAP de Tráfico · DATEX 1.0, PredefinedLocationsPublication/radares"),
+    "dgt-tramos-invive": ("fichero", "NAP de Tráfico · DATEX 1.0, PredefinedLocationsPublication/tramos_invive"),
+    "dgt-tramos-tefiva": ("fichero", "NAP de Tráfico · DATEX 1.0, PredefinedLocationsPublication/tefiva"),
+    "dgt-tramos-riesgo-motos": ("fichero", "NAP de Tráfico · DATEX 1.0, PredefinedLocationsPublication/tramosriesgomotos"),
+    "prtr-emisiones-electricas": ("fichero", "PRTR de MITECO (ZIP oficial de emisiones y complejos 2024)"),
+    "aemet-estaciones": ("fichero", "Conjunto udat de AEMET (tar.gz de observación horaria y diaria)"),
+    "aemet-playas": ("fichero", "Descarga de playas de AEMET (tar.gz, 9 variables)"),
+    "aemet-municipios": ("fichero", "Descarga de predicción municipal de AEMET (12 tar.gz anidados)"),
+    "opensky-vuelos": ("api", "API states/all de OpenSky Network (bbox España)"),
 }
 
 
@@ -1056,6 +1071,38 @@ def main():
             ruta_fich = os.path.join(RAIZ, c.get("fichero") or "")
             if os.path.exists(ruta_fich):
                 v["bytes"] = os.path.getsize(ruta_fich)
+
+    # --- Oleada 23-dic-2026: las 10 capas de fuentes originales. Se leen de su recibo, que
+    # es el que declara fuente, licencia, url y metodo. Si el recibo no está (capa no
+    # regenerada todavía), no se inventa nada y la capa simplemente no entra.
+    for capa, fich, titulo in (
+        ("cnmc-capacidad-distribucion", "cnmc-capacidad-distribucion_recibo.json",
+         "Capacidad de acceso a la red de distribución (CNMC)"),
+        ("cnmc-demanda-distribucion", "cnmc-demanda-distribucion_recibo.json",
+         "Demanda en la red de distribución (CNMC)"),
+        ("dgt-zbe", "dgt-zbe_recibo.json", "Zonas de bajas emisiones (DGT)"),
+        ("dgt-radares", "dgt-radares_recibo.json", "Radares y tramos de velocidad media (DGT)"),
+        ("dgt-tramos-invive", "dgt-tramos-invive_recibo.json", "Tramos INVIVE con riesgo (DGT)"),
+        ("dgt-tramos-tefiva", "dgt-tramos-tefiva_recibo.json", "Tramos TEFIVA con riesgo de atasco (DGT)"),
+        ("dgt-tramos-riesgo-motos", "dgt-tramos-riesgo-motos_recibo.json", "Tramos con riesgo de moto (DGT)"),
+        ("prtr-emisiones-electricas", "prtr-emisiones-electricas_recibo.json",
+         "Emisiones declaradas por centrales eléctricas (PRTR 2024)"),
+        ("aemet-estaciones", "aemet-estaciones_recibo.json", "Estaciones de observación (AEMET)"),
+        ("aemet-playas", "aemet-playas_recibo.json", "Playas con su estado del mar (AEMET)"),
+        ("aemet-municipios", "aemet-municipios_recibo.json", "Municipios con predicción horaria (AEMET)"),
+        ("opensky-vuelos", "opensky-vuelos_recibo.json", "Vuelos en el aire sobre España (OpenSky)"),
+    ):
+        r = leer(fich, {})
+        if r:
+            fuentes[capa] = {
+                "capa": capa, "titulo": titulo,
+                "fuente": r.get("fuente"), "editor": r.get("editor") or r.get("fuente"),
+                "licencia": r.get("licencia"),
+                "actualizado": (r.get("descargado") or "")[:10] or None,
+                "descargado": (r.get("descargado") or "")[:10] or None,
+                "features": r.get("features"),
+                "url": r.get("url"), "metodo": r.get("metodo") or r.get("producto"),
+            }
 
     fuentes.update(leer("inundacion_wms.json", {}))
     ruta_auto = os.path.join(DATOS, "fichas_auto.json")

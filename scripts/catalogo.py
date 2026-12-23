@@ -66,6 +66,12 @@ ORGANISMO = {
     "Gobierno Vasco · Open Data Euskadi": "Gobierno Vasco",
     "Gobierno de Canarias · Datos Abiertos": "Gobierno de Canarias",
     "Cabildo de Tenerife · datos.tenerife.es": "Cabildo de Tenerife",
+    # Oleada 23-dic-2026: OpenSky (vuelos, CC BY-NC-SA) y las capas del NAP de Tráfico.
+    "OpenSky Network": "OpenSky Network",
+    "OpenSky Network · University of Padua": "OpenSky Network",
+    "DGT · NAP de Tráfico": "DGT",
+    "MITECO · PRTR": "MITECO",
+    "CNMC · capacidad de acceso a la red de distribución": "CNMC",
 }
 
 # --- licencia en tres estados (P3) ---
@@ -91,6 +97,10 @@ LICENCIA = {
                    "https://www.earthdata.nasa.gov/about/esdis/eosdis/data-information-policy"),
     "OpenStreetMap": ("si", "ODbL 1.0 · comparte igual en bases derivadas",
                       "https://opendatacommons.org/licenses/odbl/1-0/"),
+    # OpenSky publica los estados bajo CC BY-NC-SA 4.0: no comercial. Es la única capa del
+    # visor que no es Ley 37/2007, y así se dice en LICENCIA_POR_CAPA.
+    "OpenSky Network": ("si", "CC BY-NC-SA 4.0 · OpenSky Network (no comercial)",
+                        "https://opensky-network.org/about/terms-of-service"),
     "I-ReWater HUB": ("si", "CC BY 4.0", "https://i-rewater-hub.com"),
     "OurAirports": ("si", "Dominio público", "https://ourairports.com/faq/"),
     "GDACS — Comisión Europea (JRC)": ("si", "Servicio público de la Comisión Europea · atribución",
@@ -301,6 +311,26 @@ TTL = {
     "bombardeos-euskadi": (315360000, "histórico cerrado (Guerra Civil)", "foto"),
     "cofradias-pescadores-canarias": (315360000, "edición de septiembre de 2022", "foto"),
     "comarcas-vina-tenerife": (315360000, "anual (zonas de cultivo del Cabildo)", "foto"),
+    # --- Oleada 23-dic-2026: las 10 capas de fuentes originales (CNMC, NAP DGT, PRTR, AEMET,
+    # OpenSky). Cada una con el ritmo REAL del organismo, no el del cron: la CNMC publica
+    # capacidad al cierre de cada periodo; el NAP DGT lo repasa cuando cambia el inventario;
+    # AEMET reescribe sus conjuntos varias veces al día; OpenSky es una fotografía cada 5 min.
+    # Van aquí y no a TTL_PREFIJOS porque `dgt-` ya existe y pondría «trimestral (DGT,
+    # electrolineras)» a las cinco capas del NAP, que no son eso.
+    "cnmc-capacidad-distribucion": (15552000, "semestral (la CNMC publica capacidad por periodo)", "foto"),
+    "cnmc-demanda-distribucion": (15552000, "semestral (la CNMC publica demanda por periodo)", "foto"),
+    "dgt-zbe": (2592000, "mensual (la DGT repasa las zonas publicadas)", "foto"),
+    "dgt-radares": (7776000, "trimestral (inventario del NAP de Tráfico)", "foto"),
+    "dgt-tramos-invive": (7776000, "trimestral (inventario del NAP de Tráfico)", "foto"),
+    "dgt-tramos-tefiva": (7776000, "trimestral (inventario del NAP de Tráfico)", "foto"),
+    "dgt-tramos-riesgo-motos": (7776000, "trimestral (inventario del NAP de Tráfico)", "foto"),
+    "prtr-emisiones-electricas": (31536000, "anual (el PRTR cierra cada campaña de emisión)", "foto"),
+    # AEMET: las tres son el último estado de un conjunto que se reescribe a lo largo del día.
+    "aemet-estaciones": (86400, "diaria (AEMET reescribe udat varias veces al día)", "vivo"),
+    "aemet-playas": (86400, "diaria (AEMET reescribe las playas cada día)", "vivo"),
+    "aemet-municipios": (86400, "diaria (AEMET reescribe la predicción cada día)", "vivo"),
+    # OpenSky es la capa más viva del visor: una fotografía de los vuelos de ese instante.
+    "opensky-vuelos": (3600, "cada hora (cron vivo :42)", "vivo"),
 }
 
 TTL_DEFECTO = (2592000, "mensual o inferior", "foto")
@@ -525,6 +555,13 @@ LICENCIA_POR_CAPA = {
                               "datos publicados por obligación de la Directiva (UE) 2012/34 y "
                               "el Reglamento (UE) 2017/2177",
                               "https://www.adif.es/aviso-legal"),
+    # --- Oleada 23-dic-2026: las 10 capas de fuentes originales.
+    # Nueve de ellas caen en la licencia de su organismo (CNMC, DGT, MITECO, AEMET) y no
+    # hace falta repetirlas. La excepción es OpenSky, que publica bajo CC BY-NC-SA 4.0 y es
+    # la única capa del visor que no es Ley 37/2007: se declara aquí para que no se lea
+    # «reutilización» donde dice «no comercial».
+    "opensky-vuelos": ("si", "CC BY-NC-SA 4.0 · OpenSky Network (no comercial)",
+                       "https://opensky-network.org/about/terms-of-service"),
 }
 
 
