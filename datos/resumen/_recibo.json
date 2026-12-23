@@ -1,16 +1,16 @@
 {
  "paso": 0.05,
- "generado": "2026-12-23T13:43:13Z",
+ "generado": "2026-12-23T14:43:13Z",
  "capas": {
   "gtfsrt": {
-   "total": 459,
-   "celdas": 212,
-   "bytes": 3191
+   "total": 443,
+   "celdas": 222,
+   "bytes": 3333
   },
   "calidad-aire-vivo": {
-   "total": 545,
-   "celdas": 422,
-   "bytes": 6354
+   "total": 535,
+   "celdas": 414,
+   "bytes": 6236
   },
   "incendios-activos": {
    "total": 13,
@@ -18,49 +18,24 @@
    "bytes": 255
   },
   "sismos": {
-   "total": 74,
-   "celdas": 59,
-   "bytes": 945
+   "total": 76,
+   "celdas": 61,
+   "bytes": 974
   },
   "portus-estaciones": {
    "total": 241,
    "celdas": 164,
    "bytes": 2492
   },
-  "cnmc-capacidad-distribucion": {
-   "total": 6215,
-   "celdas": 2176,
-   "bytes": 32546
-  },
   "cnmc-demanda-distribucion": {
    "total": 6237,
    "celdas": 2170,
    "bytes": 32455
   },
-  "dgt-radares": {
-   "total": 737,
-   "celdas": 593,
-   "bytes": 8941
-  },
-  "prtr-emisiones-electricas": {
-   "total": 83,
-   "celdas": 68,
-   "bytes": 1080
-  },
-  "aemet-estaciones": {
-   "total": 848,
-   "celdas": 836,
-   "bytes": 12485
-  },
-  "aemet-playas": {
-   "total": 591,
-   "celdas": 483,
-   "bytes": 7233
-  },
   "opensky-vuelos": {
-   "total": 426,
-   "celdas": 389,
-   "bytes": 5805
+   "total": 387,
+   "celdas": 360,
+   "bytes": 5381
   }
  }
 }
