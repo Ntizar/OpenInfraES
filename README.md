@@ -1,6 +1,6 @@
 # OpenInfraES — el agrupador de datos de España para agentes
 
-**463 capas en 26 grupos temáticos** · 1.158.276 objetos · 2.363 campos distintos · 43 organismos · sin clave de API
+**463 capas en 26 grupos temáticos** · 1.158.271 objetos · 2.363 campos distintos · 43 organismos · sin clave de API
 
 El agrupador de datos de infraestructura, territorio y economía de España hecho para que **cualquier agente construya proyectos con él**: un catálogo, un servidor MCP y un visor. Cada dato llega con su fuente, su fecha y su licencia; cuando no hay dato, se dice.
 
@@ -14,7 +14,7 @@ El agrupador de datos de infraestructura, territorio y economía de España hech
 
 OpenInfraES reúne en un solo lugar la infraestructura de España que publican más de 40 organismos —IGN, MITECO, MITMA/NAP, INE, DGT, REE, AEMET, Adif, Renfe, Catastro, Eurostat…— y la sirve de dos maneras sobre los mismos datos:
 
-- **Un servidor MCP** en `https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp`: 57 herramientas sobre las mismas capas, más INE, energía en vivo, transporte público, viajes e inundaciones. Cinco herramientas genéricas (`es.capa.lista`, `es.capa.esquema`, `es.capa.consulta`, `es.capa.agregado`, `es.capa.cerca`) consultan el catálogo y los datos locales. [Consulta geográfica bajo demanda](docs/CONSULTA-GEOGRAFICA.md) explica cómo combinar hasta cuatro capas con `es.geo.federada`.
+- **Un servidor MCP** en `https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp`: 58 herramientas sobre las mismas capas, más INE, energía en vivo, transporte público, viajes e inundaciones. Cinco herramientas genéricas (`es.capa.lista`, `es.capa.esquema`, `es.capa.consulta`, `es.capa.agregado`, `es.capa.cerca`) consultan el catálogo y los datos locales. [Consulta geográfica bajo demanda](docs/CONSULTA-GEOGRAFICA.md) explica cómo combinar hasta cuatro capas con `es.geo.federada`.
 - **Un visor** con las mismas capas sobre el mapa: ficha por objeto, agregados, comparador, buscador y chat en castellano.
 
 No es un mapa bonito ni un chatbot: es la capa de datos que un agente necesita para no montar cuarenta conectores otra vez ni rellenar con ceros lo que no existe.
@@ -309,9 +309,9 @@ El conjunto sin red corre en las solicitudes a `main`, antes del commit del refr
 | Capas en el visor | **571** (463 indexadas y 108 WMS) |
 | Consultas geográficas configuradas | 115 |
 | Grupos temáticos | **26** |
-| Objetos | **1.158.276** |
+| Objetos | **1.158.271** |
 | Campos distintos documentados | **2.363** |
-| Entradas en el catálogo | **473** |
+| Entradas en el catálogo | **485** |
 | Organismos citados | **43** |
 | Capas servidas por WMS (imagen) | 108 |
 | Tamaño de `datos/` | 945 MB |
