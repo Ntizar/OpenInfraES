@@ -1,10 +1,10 @@
 {
  "capa": "esquema",
  "generado_por": "scripts/esquema_campos.py",
- "fecha": "2026-12-23T06:22:48Z",
+ "fecha": "2026-12-23T13:58:55Z",
  "metodo": "muestreo de los GeoJSON del visor (streaming, sin cargar el fichero entero)",
- "objetos": 451,
- "campos": 6658,
+ "objetos": 463,
+ "campos": 6775,
  "estado": "ok",
  "nota": "La cobertura y los valores salen de una muestra declarada en `muestra`, no de la capa entera: sirven para decidir si un filtro es viable, no como cifra publicable. La cifra se pide a es.capa.agregado."
 }
