@@ -82,3 +82,6 @@ datos/gtfs/.listo
 
 # Cachés de descarga (scripts/piservi_fichas.py)
 .cache/
+
+# Caché de extracción de aforos (se regenera con historico/extraer.py)
+historico/crudo/

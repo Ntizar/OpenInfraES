@@ -258,6 +258,12 @@ CATEGORIAS = (
      r"\b(cerca|parada|paradas|metro|bus|buses|cercan[ií]as|autob[uú]s|linea de|lineas de|"
      r"salida|salidas|pr[oó]xim[oa]s?|horarios?|l[ií]neas?|autobuses|estaci[oó]n|estaciones|apeadero)\b",
      ("es.transporte.cerca", "es.transporte.ruta", "es.transporte.nap", "es.visor.cerca")),
+    ("aforos",
+     r"\b(aforos?|aforad[oa]s?|aforo|imd|intensidad media diaria|veh[ií]culos?(/| por )d[ií]a|"
+     r"tr[aá]fico (pesado|de carretera|por carretera|hist[oó]rico|medio)|"
+     r"carreteras? con m[aá]s tr[aá]fico)\b",
+     ("es.aforos.buscar", "es.aforos.serie", "es.aforos.comparar", "es.aforos.cobertura",
+      "es.aforos.informe")),
     ("viaje",
      r"\b(avion|avión|vuelo|vuelos|aeropuerto|volar|tren|trenes|ave|aves|aviones|coches?|alquiler|trayectos?|trasbordos?|transbord|c[oó]mo ir|"
      r"c[oó]mo llego|como ir|como llego|c[oó]mo voy|como voy|ruta|tardo|gtfs|nap|operadores|operador|viajar|viaje|viajes|transbordos?|directos?|directas?|en vivo|"

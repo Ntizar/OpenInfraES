@@ -14,7 +14,7 @@ El agrupador de datos de infraestructura, territorio y economía de España hech
 
 OpenInfraES reúne en un solo lugar la infraestructura de España que publican más de 40 organismos —IGN, MITECO, MITMA/NAP, INE, DGT, REE, AEMET, Adif, Renfe, Catastro, Eurostat…— y la sirve de dos maneras sobre los mismos datos:
 
-- **Un servidor MCP** en `https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp`: 53 herramientas sobre las mismas capas, más INE, energía en vivo, transporte público, viajes e inundaciones. Cinco herramientas genéricas (`es.capa.lista`, `es.capa.esquema`, `es.capa.consulta`, `es.capa.agregado`, `es.capa.cerca`) consultan el catálogo y los datos locales. [Consulta geográfica bajo demanda](docs/CONSULTA-GEOGRAFICA.md) explica cómo combinar hasta cuatro capas con `es.geo.federada`.
+- **Un servidor MCP** en `https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp`: 57 herramientas sobre las mismas capas, más INE, energía en vivo, transporte público, viajes e inundaciones. Cinco herramientas genéricas (`es.capa.lista`, `es.capa.esquema`, `es.capa.consulta`, `es.capa.agregado`, `es.capa.cerca`) consultan el catálogo y los datos locales. [Consulta geográfica bajo demanda](docs/CONSULTA-GEOGRAFICA.md) explica cómo combinar hasta cuatro capas con `es.geo.federada`.
 - **Un visor** con las mismas capas sobre el mapa: ficha por objeto, agregados, comparador, buscador y chat en castellano.
 
 No es un mapa bonito ni un chatbot: es la capa de datos que un agente necesita para no montar cuarenta conectores otra vez ni rellenar con ceros lo que no existe.
@@ -75,6 +75,15 @@ curl -sS https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp \
 
 Usa `{"buscar":"SIGPAC"}` para localizar identificadores y `{"capas":["sigpac-recintos"],"descubrir":true}` para leer el catálogo del proveedor. Cada consulta admite cuatro capas y hasta 20 filas por página y fuente. Para continuar, pasa `siguiente` como `offset` de la capa correspondiente. Una coincidencia en el recuadro puede estar fuera del punto. Revisa `contiene_punto`, `parcial`, la fecha y el error de cada fuente antes de interpretar el resultado. [Ejemplos y límites](docs/CONSULTA-GEOGRAFICA.md).
 
+### Aforos históricos de la DGC
+
+La serie de intensidad media diaria por estación (1973–2024) vive en `historico/`: 89.252 filas de
+3.539 estaciones con la edición que publica cada año, la página del PDF oficial y su URL. En el
+visor, botón **Aforos** o grupo **Transporte**: selector de año, comparador de estaciones y periodo,
+gráfico, mapa del año, exportación CSV/GeoJSON y enlace a la fuente. La cobertura es desigual y se
+declara año a año —1973 tiene 1 estación, 2018 tiene 3.369—; una muestra parcial nunca se presenta
+como red nacional. [Cómo se construye, fuentes y reglas](historico/README.md).
+
 ## Cómo lo usa un agente
 
 1. **No adivinar la herramienta.** Si la pregunta no encaja en ninguna de la tabla, primero `es.puedo_responder`; dice si hay dato y con qué herramienta.
@@ -95,6 +104,8 @@ Usa `{"buscar":"SIGPAC"}` para localizar identificadores y `{"capas":["sigpac-re
 | energía ahora (mix, precio, generación) | `es.energia.estado_ahora`, `es.energia.mix_tecnologia`, `es.energia.precio_cuarto_hora` |
 | embalses y agua | `es.agua.embalses`, `es.agua.lagos`, `es.punto.inundacion` |
 | transporte público, ruta o viaje | `es.transporte.ruta`, `es.transporte.nap`, `es.transporte.vivo`, `es.viaje.barato` |
+| aforos históricos: IMD por estación, 1973–2024 | `es.aforos.buscar`, `es.aforos.serie`, `es.aforos.comparar`, `es.aforos.cobertura` |
+| informe nacional de aforos: panel fijo, provincias, carreteras, pesados, cobertura y calidad | `es.aforos.informe` |
 | indicadores del INE | `es.ine.resumen`, `es.ine.buscar`, `es.ine.serie`, `es.ine.territorio` |
 | economía y política federadas | `es.espana.catalogo`, `es.espana.consultar` |
 | mover el mapa, encender una capa o abrir una cámara | `es.visor.volar`, `es.visor.capa`, `es.visor.camara`, `es.visor.ruta` |

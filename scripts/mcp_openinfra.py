@@ -157,6 +157,24 @@ _FUENTES_SUELTAS = {
                         "https://servicios.ine.es/wstempus/js/ES/"),
 }
 
+# Aforos históricos de la DGC: una entrada por documento fuente (boletín, anejo, estudio)
+# leída del propio manifiesto del histórico. Si falta el directorio, no pasa nada: el
+# MCP tiene que seguir en pie sin el histórico.
+try:
+    _af = json.loads((RAIZ / "historico" / "datos" / "fuentes.json").read_text(encoding="utf-8"))
+    for _fid, _info in (_af.get("fuentes") or {}).items():
+        _FUENTES_SUELTAS["aforos/" + _fid] = (
+            ((_info.get("organismo") or "Ministerio de Transportes") + " · "
+             + (_info.get("titulo") or _fid)), _info.get("url"))
+    _FUENTES_SUELTAS["aforos/catalogo"] = (
+        "Ministerio de Transportes · DGC (visor de aforos, estaciones)",
+        "https://mapatrafico.mitma.es/2022/Visor/datos/GIS/estaciones.js")
+    _FUENTES_SUELTAS["aforos/cartoteca-ign"] = (
+        "IGN · Cartoteca (mapas nacionales de tráfico 1960, 1969, 1975, 1976)",
+        "https://www.ign.es/web/catalogo-cartoteca/resources/html/003766.html")
+except Exception:  # noqa: BLE001 — el MCP federado no depende del histórico
+    pass
+
 
 def frescura(capa_id: str) -> dict:
     """Procedencia + edad de una capa, lista para pegar en la respuesta."""
@@ -5008,6 +5026,243 @@ def t_espana_consultar(args: dict) -> dict:
 
 
 _ESCALA_MADRID = {"type": "string", "enum": ["municipio", "distrito", "barrio"]}
+# --- Aforos históricos de la DGC (1973-2024) ---------------------------------------------
+# La serie vive en historico/datos (la generan historico/extraer.py + normalizar.py) y la
+# consulta historico/consultas.py, que es la misma que usa el visor y el servidor del
+# histórico. Aquí solo se envuelve: texto, dato y fuentes.
+
+def _aforos():
+    from historico import consultas as af
+    return af
+
+
+def _af_fuentes(filas, extra=()):
+    """Ids de fuente (aforos/<documento>) citados por las filas de una serie."""
+    af = _aforos()
+    f = af.fuentes()
+    ids = set(extra)
+    for fila in filas:
+        fid = f["leyenda"].get(str(fila[11]))
+        if fid:
+            ids.add("aforos/" + fid)
+    return sorted(ids) or ["aforos/catalogo"]
+
+
+def t_aforos_buscar(args: dict) -> dict:
+    tool = "es.aforos.buscar"
+    t0 = time.time()
+    af = _aforos()
+    texto = args.get("texto") or args.get("buscar") or ""
+    if not isinstance(texto, str) or len(texto) > 80:
+        return error(tool, "Texto de búsqueda inválido", "De 0 a 80 caracteres")
+    pagina = args.get("pagina", 1)
+    if type(pagina) is not int or pagina < 1:
+        return error(tool, "Página inválida", "Un entero desde 1")
+    try:
+        r = af.buscar(texto, provincia=args.get("provincia"), clase=args.get("clase"),
+                      solo_con_serie=bool(args.get("solo_con_serie", True)), pagina=pagina,
+                      por_pagina=args.get("por_pagina", 25))
+    except ValueError as exc:
+        return error(tool, str(exc))
+    if not r["total"]:
+        return error(tool, f"Ninguna estación de aforo casa con «{texto}»",
+                     "Prueba por código (AL-100-0), provincia (Almería) o carretera (A-7)")
+    base = "https://mapatrafico.mitma.es/2022/informes/estaciones/Hist%C3%B3ricos/"
+    r["visor"] = base + "{codigo}_Total.pdf"
+    r["nota"] = ("La serie histórica empieza en 1978 en los boletines de la DGC; 1973-1977 solo "
+                 "existe en anejos de estudios concretos. Consulta es.aforos.serie para una estación.")
+    texto_ = (f"{r['total']} estaciones de aforo · página {r['pagina']}/{r['paginas']} · "
+              + " · ".join(f"{x['codigo']} ({x['localidad']}, {x['provincia']}, {x['carretera']} PK {x['pk']}, "
+                          f"{x['anios'][0]}-{x['anios'][1]})" for x in r["resultados"][:6]))
+    return responder(tool, texto_, r, ["aforos/catalogo"], t0=t0)
+
+
+def t_aforos_serie(args: dict) -> dict:
+    tool = "es.aforos.serie"
+    t0 = time.time()
+    af = _aforos()
+    codigo = str(args.get("codigo") or "").strip().upper()
+    if not codigo:
+        return error(tool, "Falta el código de estación", "Un código de la DGC, p. ej. AL-100-0 o A-15-1")
+    desde, hasta = args.get("desde", 1960), args.get("hasta", 2100)
+    if type(desde) is not int or type(hasta) is not int or not 1960 <= desde <= hasta <= 2100:
+        return error(tool, "Intervalo inválido", "Años entre 1960 y 2100, desde <= hasta")
+    try:
+        r = af.serie_estacion(codigo, desde, hasta)
+    except ValueError as exc:
+        return error(tool, str(exc), "Busca el código con es.aforos.buscar")
+    if not r["n"]:
+        return error(tool, f"{codigo} no tiene serie entre {desde} y {hasta}",
+                     f"Su serie es {r['avisos'] or 'inexistente'} · busca otra estación con es.aforos.buscar")
+    filas = [f for f in r["serie"]]
+    primero, ultimo = filas[0], filas[-1]
+    texto_ = (f"{r['codigo']} · {r['localidad']} · {r['carretera']} PK {r['pk']} · {r['provincia']} · "
+              f"{r['n']} años ({primero['anio']}-{ultimo['anio']}). "
+              f"{primero['anio']}: IMD {primero['imd']} ({primero['ligeros']}+{primero['pesados']}, "
+              f"{primero['pct_pesados']}% pesados, {primero['dias']} días). "
+              f"{ultimo['anio']}: IMD {ultimo['imd']} ({ultimo['dias']} días, {ultimo['medicion']}, "
+              f"edición {ultimo['edicion']}). Los valores y los porcentajes son los publicados, "
+              f"no recalculados; 0 días de aforo = estimación.")
+    if r.get("conflictos"):
+        texto_ += f" ⚠ {len(r['conflictos'])} año(s) con versiones distintas entre ediciones."
+    return responder(tool, texto_, r, _af_fuentes(filas_raw_codigo(af, codigo, desde, hasta),
+                                                   extra=["aforos/catalogo"]), t0=t0)
+
+
+def filas_raw_codigo(af, codigo, desde, hasta):
+    _est, filas = af.serie(codigo, desde, hasta)
+    return filas
+
+
+def t_aforos_comparar(args: dict) -> dict:
+    tool = "es.aforos.comparar"
+    t0 = time.time()
+    af = _aforos()
+    codigos = args.get("codigos")
+    if isinstance(codigos, str):
+        codigos = [c.strip() for c in codigos.split(",") if c.strip()]
+    if not isinstance(codigos, list) or not 1 <= len(codigos) <= 6:
+        return error(tool, "Pasa de 1 a 6 códigos", "Por ejemplo [\"AL-100-0\", \"A-15-1\"]")
+    desde = args.get("desde", 1960)
+    hasta = args.get("hasta", 2100)
+    indicador = args.get("indicador", "imd")
+    if type(desde) is not int or type(hasta) is not int or from_despues(desde, hasta):
+        return error(tool, "Intervalo inválido", "Años enteros con desde <= hasta")
+    try:
+        r = af.comparar(codigos, desde, hasta, indicador)
+    except ValueError as exc:
+        return error(tool, str(exc), "Consulta es.aforos.buscar")
+    if not any(x["primero"] for x in r["estaciones"]):
+        return error(tool, f"Ninguna de las estaciones tiene {indicador} entre {desde} y {hasta}")
+    partes = []
+    for x in r["estaciones"]:
+        if not x["primero"]:
+            partes.append(f"{x['codigo']}: sin datos")
+            continue
+        var = f"{x['variacion']:+d}" if isinstance(x["variacion"], int) else f"{x['variacion']:+g}"
+        partes.append(f"{x['codigo']} {x['primero']['anio']}→{x['ultimo']['anio']}: "
+                      f"{x['primero'][indicador]}→{x['ultimo'][indicador]} ({var}, {x['variacion_pct']}%)")
+    texto_ = (f"{indicador} · {desde}-{hasta} · " + "; ".join(partes)
+              + ". La variación usa el primer y el último año con valor válido y excluye ceros anómalos; "
+                "no se recalculan totales.")
+    filas = []
+    for x in r["estaciones"]:
+        _est, f = af.serie(x["codigo"], desde, hasta)
+        filas.extend(f)
+    return responder(tool, texto_, r, _af_fuentes(filas, extra=["aforos/catalogo"]), t0=t0)
+
+
+def from_despues(desde, hasta):
+    return desde > hasta
+
+
+def t_aforos_cobertura(args: dict) -> dict:
+    tool = "es.aforos.cobertura"
+    t0 = time.time()
+    af = _aforos()
+    anio = args.get("anio")
+    if anio is not None and (type(anio) is not int or not 1960 <= anio <= 2100):
+        return error(tool, "Año inválido", "Un entero entre 1960 y 2100, o nada para todos")
+    if anio is None:
+        r = af.cobertura_anual()
+        anios = r["anios"]
+        texto_ = (f"Aforos históricos DGC · {r['estaciones_serie']} estaciones con serie · cobertura máxima "
+                  f"{r['max_estaciones_anio']} estaciones en un año · {anios[min(anios)]['estaciones']} estaciones en "
+                  f"{min(anios)} y {anios[max(anios)]['estaciones']} en {max(anios)}. {r['regla_parcial']}.")
+        fuentes = ["aforos/catalogo"]
+    else:
+        r = af.cobertura_anual(anio)
+        fuentes = _af_fuentes([], extra=["aforos/catalogo"] + ["aforos/" + f for f in r.get("fuentes", [])])
+        texto_ = (f"Año {anio}: {r['estaciones']} estaciones en {r['provincias']} provincias · "
+                  f"{r['porcentaje_del_maximo']}% de la cobertura máxima ({af.cobertura()['max_estaciones_anio']} estaciones). "
+                  + ("MUESTRA PARCIAL: no es la cobertura nacional de ese año. " if r["muestra_parcial"] else "")
+                  + "Por provincia: " + ", ".join(f"{k} {v}" for k, v in list(r["por_provincia"].items())[:8]) + "…")
+    return responder(tool, texto_, r, fuentes, t0=t0)
+
+def t_aforos_informe(args: dict) -> dict:
+    """Informe nacional de aforos: agregados reproducibles sobre la serie histórica."""
+    tool = "es.aforos.informe"
+    t0 = time.time()
+    af = _aforos()
+    try:
+        from historico import informe as inf
+    except Exception as exc:  # noqa: BLE001
+        return error(tool, f"El informe de aforos no está disponible: {exc}",
+                     "Genera los datos con historico/generar.py")
+    tema = args.get("tema") or "resumen"
+    temas = ("resumen", "panel", "provincias", "carreteras", "pesados", "cobertura", "calidad")
+    if tema not in temas:
+        return error(tool, f"Tema desconocido: {tema}", "Usa uno de: " + ", ".join(temas))
+    desde, hasta = args.get("desde"), args.get("hasta")
+    for v in (desde, hasta):
+        if v is not None and (type(v) is not int or not 1960 <= v <= 2100):
+            return error(tool, "Año inválido", "Un entero entre 1960 y 2100")
+    if desde is not None and hasta is not None and desde > hasta:
+        return error(tool, "Intervalo inválido", "desde no puede ser mayor que hasta")
+    minimo = args.get("minimo", 3)
+    limite = args.get("limite", 20)
+    if type(minimo) is not int or not 1 <= minimo <= 50:
+        return error(tool, "minimo inválido", "Un entero de 1 a 50")
+    if type(limite) is not int or not 1 <= limite <= 100:
+        return error(tool, "limite inválido", "Un entero de 1 a 100")
+    d = inf.Datos()
+    if not d.filas:
+        return error(tool, "No hay serie de aforos generada", "Ejecuta historico/generar.py")
+    ultimo = max(d.anios())
+    hasta = hasta or ultimo
+    base = desde or (d.anio_umbral(500) or hasta)
+    if tema == "resumen":
+        r = inf.resumen(d, desde, hasta)
+        anios = r["anios"]
+        if anios:
+            a0, a1 = anios[0], anios[-1]
+            texto_ = (f"Aforos DGC {a0['anio']}–{a1['anio']}: mediana de IMD (estaciones con dato) "
+                      f"{a0['mediana_imd']} → {a1['mediana_imd']} veh/día; "
+                      f"% de pesados {a0['mediana_pct_pesados']} → {a1['mediana_pct_pesados']}. "
+                      + r["definicion"])
+        else:
+            texto_ = "Sin filas en el intervalo pedido."
+    elif tema == "panel":
+        r = inf.panel(d, desde, hasta)
+        if not r or not r["anios"]:
+            return error(tool, "No hay panel fijo en ese intervalo", "Prueba un intervalo más ancho")
+        a0, a1 = r["anios"][0], r["anios"][-1]
+        pct = round(100.0 * (a1["mediana_imd"] - a0["mediana_imd"]) / a0["mediana_imd"], 1) if a0["mediana_imd"] else None
+        texto_ = (f"Panel fijo de {r['estaciones']} estaciones ({r['base']}–{r['hasta']}): mediana de IMD "
+                  f"{a0['mediana_imd']} ({a0['anio']}) → {a1['mediana_imd']} ({a1['anio']})"
+                  + (f" ({pct:+.1f}%)" if pct is not None else "") + f". {r['definicion']}")
+    elif tema == "provincias":
+        r = inf.provincias(d, base, hasta, minimo, limite)
+        top = r["grupos"][:5]
+        texto_ = (f"Variación de la IMD por provincia {r['desde']}→{r['hasta']} (mediana de la variación de "
+                  f"cada estación, mínimo {minimo} estaciones; {r['n_grupos']} provincias): "
+                  + " · ".join(f"{g['provincia']} {g['mediana_variacion_pct']:+.1f}%" for g in top))
+    elif tema == "carreteras":
+        r = inf.carreteras(d, base, hasta, minimo, limite)
+        top = r["grupos"][:5]
+        texto_ = (f"Variación de la IMD por carretera {r['desde']}→{r['hasta']} (mediana de la variación de "
+                  f"cada estación, mínimo {minimo} estaciones; {r['n_grupos']} carreteras): "
+                  + " · ".join(f"{g['carretera']} {g['mediana_variacion_pct']:+.1f}%" for g in top))
+    elif tema == "pesados":
+        r = inf.pesados(d, hasta, limite)
+        top = r["provincias"][:5]
+        texto_ = (f"% de pesados por provincia en {r['anio']} (mediana por provincia, mínimo 3 estaciones): "
+                  + " · ".join(f"{g['provincia']} {g['mediana_pct_pesados']}%" for g in top))
+    elif tema == "cobertura":
+        r = inf.cobertura(d)
+        texto_ = (f"Cobertura de la serie: máximo {r['max_estaciones_anio']} estaciones en un año; "
+                  f"{len(r['anios_parciales'])} años son muestra parcial "
+                  f"({r['anios_parciales'][0]}–{r['anios_parciales'][-1]}). {r['definicion']}")
+    else:
+        r = inf.calidad(d)
+        q = r["resumen"]
+        av = q.get("avisos") or {}
+        texto_ = (f"Calidad de la serie: {q.get('filas_canonicas')} filas, {q.get('conflictos')} años con dos "
+                  f"ediciones distintas, {q.get('equivalencias')} equivalencias. Avisos: "
+                  + ", ".join(f"{k} {v}" for k, v in av.items()) + ".")
+    return responder(tool, texto_, r, ["aforos/catalogo"], t0=t0)
+
+
 def t_lagos(args):
     tool = "es.agua.lagos"
     familia = args.get("familia")
@@ -5403,6 +5658,104 @@ HERRAMIENTAS = [
             },
             "required": [],
         },
+    },
+    {
+        "name": "es.aforos.buscar",
+        "ejemplo": {"texto": "El Ejido"},
+        "fn": t_aforos_buscar,
+        "description": "Busca estaciones de aforo de la DGC (Ministerio de Transportes) por código, "
+                       "carretera, localidad o provincia. Devuelve qué estaciones tienen serie histórica "
+                       "de IMD (intensidad media diaria) y de qué años. Para el dato de una estación, "
+                       "es.aforos.serie.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "texto": {"type": "string", "description": "Código, carretera, localidad o provincia"},
+                "provincia": {"type": "string", "description": "Filtra por provincia (opcional)"},
+                "clase": {"type": "string", "description": "primarias, permanentes, secundarias o coberturas"},
+                "pagina": {"type": "integer", "description": "Página (25 resultados por página)"},
+                "por_pagina": {"type": "integer", "description": "Resultados por página (1 a 100)"},
+                "solo_con_serie": {"type": "boolean", "description": "Solo estaciones con algún año (por defecto sí)"},
+            },
+            "required": [],
+        },
+    },
+    {
+        "name": "es.aforos.serie",
+        "ejemplo": {"codigo": "AL-100-0", "desde": 1978, "hasta": 2024},
+        "fn": t_aforos_serie,
+        "description": "Serie histórica de aforos (IMD en vehículos/día, ligeros, pesados, % de pesados, "
+                       "días de aforo y % de funcionamiento) de UNA estación de la DGC entre dos años. "
+                       "Cada año lleva la edición que lo publica y la página del PDF. Un año con 0 días "
+                       "de aforo es estimación, no medición directa. Si hay versiones distintas entre "
+                       "ediciones se devuelven todas en `conflictos`. No recalcules totales: los valores "
+                       "y porcentajes son los publicados.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "codigo": {"type": "string", "description": "Código de la estación, p. ej. AL-100-0, A-15-1, C-52-3"},
+                "desde": {"type": "integer", "description": "Año inicial (1960 por defecto)"},
+                "hasta": {"type": "integer", "description": "Año final (2024 por defecto)"},
+            },
+            "required": ["codigo"],
+        },
+    },
+    {
+        "name": "es.aforos.comparar",
+        "ejemplo": {"codigos": ["AL-100-0", "A-15-1"], "desde": 2000, "hasta": 2022, "indicador": "imd"},
+        "fn": t_aforos_comparar,
+        "description": "Compara de 1 a 6 estaciones de aforo en un periodo y devuelve la variación entre "
+                       "el primer y el último año con valor válido (excluyendo ceros anómalos), sin "
+                       "recalcular totales. Indicadores: imd, ligeros, pesados, pct_pesados, dias, "
+                       "funcionamiento.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "codigos": {"type": "array", "items": {"type": "string"},
+                            "description": "Códigos de estación (1 a 6)"},
+                "desde": {"type": "integer", "description": "Año inicial"},
+                "hasta": {"type": "integer", "description": "Año final"},
+                "indicador": {"type": "string", "description": "imd, ligeros, pesados, pct_pesados, dias o funcionamiento"},
+            },
+            "required": ["codigos"],
+        },
+    },
+    {
+        "name": "es.aforos.cobertura",
+        "ejemplo": {"anio": 2022},
+        "fn": t_aforos_cobertura,
+        "description": "Cobertura REAL del histórico de aforos de la DGC: cuántas estaciones y provincias "
+                       "hay en cada año y qué porcentaje representa frente a la cobertura máxima anual. "
+                       "Sin año devuelve la tabla completa; con año, el detalle y el reparto por "
+                       "provincia. Marca «muestra parcial» cuando un año reúne menos de la mitad del "
+                       "máximo: una muestra no es la red nacional.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "anio": {"type": "integer", "description": "Año concreto (opcional)"},
+            },
+            "required": [],
+        },
+    },
+    {
+        "name": "es.aforos.informe",
+        "fn": t_aforos_informe,
+        "description": "Informe nacional de los aforos de la DGC (serie 1973-2024): agregados reproducibles "
+                       "por año (mediana de IMD, cuartiles, % de pesados), panel fijo de estaciones para "
+                       "leer la tendencia, variación por provincia y por carretera entre dos años, reparto "
+                       "provincial del % de pesados, cobertura y avisos de calidad.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "tema": {"type": "string", "enum": ["resumen", "panel", "provincias", "carreteras",
+                                                     "pesados", "cobertura", "calidad"],
+                         "description": "Qué agregado se pide; por defecto resumen"},
+                "desde": {"type": "integer", "description": "Año inicial (1960-2100)"},
+                "hasta": {"type": "integer", "description": "Año final; por defecto el último con datos"},
+                "minimo": {"type": "integer", "description": "Estaciones mínimas por grupo (1-50); por defecto 3"},
+                "limite": {"type": "integer", "description": "Número máximo de grupos (1-100); por defecto 20"}
+            }
+        }
     },
     {
         "name": "es.visor.cerca",
