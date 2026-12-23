@@ -1,0 +1,38 @@
+{
+  "nota": "Equivalencias verificadas a mano. Cada una lleva la evidencia que la sostiene. Las que salen de las notas de los boletines se generan solas en normalizar.py con verificado=false.",
+  "equivalencias": [
+    {
+      "de": "E-100-0",
+      "a": "AL-100-0",
+      "tipo": "relevo_de_codigo",
+      "origen": "manual",
+      "verificado": true,
+      "anio_primero_a": 1978,
+      "anio_ultimo_de": 1998,
+      "evidencia": [
+        "Estudio informativo 15-AL-3700, anejo 06 (p. 44): la ficha de E-100-0 trae serie 1973-2017 en El Ejido (Almería), A-7S, PK 404,63.",
+        "Boletín de estaciones permanentes 2024 (p. 92): la ficha de AL-100-0 cita el código E-100-0 en la columna de referencias de los años 1988 a 1998.",
+        "Solape 1978-1981: IMD, ligeros y pesados coinciden en las cuatro anualidades entre las dos fuentes (8443/6944/1305, 10178/8477/1478, 10603/8791/1569, 10107/8268/1617).",
+        "Continuidad geográfica: misma población (El Ejido) y misma autovía; el cambio de código coincide con el de carretera publicada (A-7S → A-7) y de PK (404,63 → 824,37)."
+      ],
+      "advertencia": "El registro SOLO une las series cuando el año no está cubierto por la otra. Los años de solape se conservan tal cual los publica cada boletín y se comprueba que coinciden.",
+      "hereda": {
+        "nombre": "EL EJIDO",
+        "provincia": "ALMERÍA",
+        "provincia_codigo": "E"
+      }
+    }
+  ],
+  "cambios_trazado": [
+    {
+      "estacion": "AL-100-0",
+      "descripcion": "La ficha antigua (E-100-0) sitúa la estación en la carretera A-7S, PK 404,63; el boletín vigente la sitúa en la A-7, PK 824,37. Misma población (El Ejido) y mismo corredor.",
+      "anio": 1998,
+      "fuente": [
+        "anejo-15-al-3700",
+        "boletin-permanentes-2024"
+      ],
+      "verificado": true
+    }
+  ]
+}
