@@ -1,6 +1,6 @@
 # OpenInfraES — el agrupador de datos de España para agentes
 
-**451 capas en 26 grupos temáticos** · 1.139.771 objetos · 2.313 campos distintos · 43 organismos · sin clave de API
+**463 capas en 26 grupos temáticos** · 1.158.291 objetos · 2.313 campos distintos · 43 organismos · sin clave de API
 
 El agrupador de datos de infraestructura, territorio y economía de España hecho para que **cualquier agente construya proyectos con él**: un catálogo, un servidor MCP y un visor. Cada dato llega con su fuente, su fecha y su licencia; cuando no hay dato, se dice.
 
@@ -259,7 +259,7 @@ Estas no son estilo: cada una sale de un error que ya se cometió.
 - **Un cero falso es peor que un «no lo tengo».** Si el MITECO no publica un dato para un municipio, se dice; no se rellena con 0.
 - **Un municipio inventado es peor que ninguno.** El municipio se asigna por polígono del INE, nunca por proximidad.
 - **Fuente oficial y más nueva primero.** Cuando dos capas enseñan lo mismo, se queda la oficial y la otra se retira del visor.
-- **Nada repetido, todo accesible.** `scripts/duplicados.py` y `scripts/auditar_capas.py` lo comprueban: 451 capas en el visor, 0 identificadores y 0 etiquetas repetidas.
+- **Nada repetido, todo accesible.** `scripts/duplicados.py` y `scripts/auditar_capas.py` lo comprueban: 463 capas en el visor, 0 identificadores y 0 etiquetas repetidas.
 - **No se reinterpretan siglas.** Los códigos se traducen por (capa, campo): `yes` en un puente no es `yes` en una vía ciclista.
 - **El día de la semana no se supone.** El índice GTFS guarda tres perfiles (laborable, sábado, domingo); un festivo nacional usa el de domingo.
 - **Lo que se publica se verifica en lo que se sirve**, no en el repositorio: el HTML y el JavaScript pueden no coincidir.
@@ -295,15 +295,15 @@ El conjunto sin red corre en las solicitudes a `main`, antes del commit del refr
 
 | | |
 |---|---|
-| Capas en el visor | **559** (451 indexadas y 108 WMS) |
+| Capas en el visor | **571** (463 indexadas y 108 WMS) |
 | Consultas geográficas configuradas | 115 |
 | Grupos temáticos | **26** |
-| Objetos | **1.139.771** |
+| Objetos | **1.158.291** |
 | Campos distintos documentados | **2.313** |
 | Entradas en el catálogo | **473** |
 | Organismos citados | **43** |
 | Capas servidas por WMS (imagen) | 108 |
-| Tamaño de `datos/` | 944 MB |
+| Tamaño de `datos/` | 945 MB |
 
 Las consultas configuradas incluyen capas ya presentes en el visor. Se cuentan por identificador y pueden depender de la disponibilidad del proveedor.
 

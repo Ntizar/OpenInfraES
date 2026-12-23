@@ -1,0 +1,33 @@
+{
+ "capa": "aemet-estaciones",
+ "titulo": "Estaciones de observación (AEMET)",
+ "fuente": "AEMET",
+ "editor": "AEMET",
+ "producto": "Conjunto udat (tar.gz) → horarios/ y diarios/",
+ "url": "https://www.aemet.es/es/geojson/download/udat/udat_descarga_1798029257.tar.gz",
+ "licencia": "© AEMET · reutilización con atribución",
+ "url_terminos": "https://www.aemet.es/es/aviso-legal",
+ "crs": "EPSG:4326",
+ "features": 848,
+ "descargado": "2026-12-23",
+ "nota": "848 estaciones con la última hora observada: temperatura, precipitación, presión, humedad, viento (velocidad y dirección), racha y tendencia, más la máxima, la mínima y la precipitación de las últimas 6 h.",
+ "aviso": "Es la última hora publicada por el conjunto udat, no una media: un valor a 0 puede ser 0 mm o falta de dato. El `IDEMA` es el código AEMET de la estación.",
+ "atribucion": "© AEMET · Agencia Estatal de Meteorología (reutilización con atribución)",
+ "sha256": "a89fa9f06328f96cc2514ccc1e89786a566aaae7c0b8287fce7362cee39f3408",
+ "bytes": 279564,
+ "huella_de": "aemet-estaciones.geojson",
+ "sellado": "2026-12-23T12:58:49",
+ "ultima_observacion": "2026-12-23T11:00:00",
+ "variables": [
+  "temperatura_c",
+  "precipitacion_mm",
+  "presion_hpa",
+  "humedad_pct",
+  "racha_max_kmh",
+  "viento_kmh",
+  "tendencia",
+  "temperatura_max_c",
+  "temperatura_min_c",
+  "precipitacion_6h_mm"
+ ]
+}
