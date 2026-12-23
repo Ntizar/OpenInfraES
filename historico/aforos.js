@@ -7,6 +7,8 @@
  *   series/<prov>.json  filas por estación: año, IMD, ligeros, pesados, % pesados,
  *                       días de aforo, % de funcionamiento, crecimientos, edición, fuente
  *   anual/<año>.json  estaciones de un año (mapa y selector de año)
+ *   informe.json     agregados del informe nacional (panel fijo, provincias, carreteras,
+ *                    pesados, cobertura, calidad); lo genera normalizar.py con informe.py
  *
  * Reglas que respeta el visor (las mismas que el normalizador):
  *  - No se recalcula ningún total oficial: se pinta lo publicado.
@@ -117,6 +119,7 @@
       '#visor-aforos a{color:#38bdf8}',
       '#visor-aforos .af-tabla{max-height:38vh;overflow:auto;margin-top:8px}',
       '#visor-aforos .af-pista{display:none;font:11px system-ui;color:#9fb3c8;margin:4px 0 0}',
+      '#visor-aforos .af-h3{font:650 14px system-ui;margin:16px 0 6px}',
       '#visor-aforos .af-leyenda{display:flex;flex-wrap:wrap;gap:10px;font:12px system-ui;color:#9fb3c8;margin-top:6px}',
       '#visor-aforos .af-leyenda i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}',
       '@media(max-width:820px){#visor-aforos{width:100vw;height:100dvh;border:none;border-radius:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}',
@@ -126,7 +129,7 @@
       ' #visor-aforos .af-pista{display:block}',
       ' #visor-aforos .af-cuerpo{padding:10px 12px 24px} ',
       ' #visor-aforos .af-tabla{max-height:34vh;overflow:auto;-webkit-overflow-scrolling:touch}}'
-    ].join('\n');
+    ].join('\n').replace(/#visor-aforos/g, 'dialog.af-dlg');
     document.head.appendChild(s);
   }
 
@@ -134,9 +137,10 @@
     estilo();
     var d = $('#visor-aforos');
     if (d) return d;
-    d = el('dialog', { id: 'visor-aforos', 'aria-label': 'Aforos históricos de la DGC' });
+    d = el('dialog', { id: 'visor-aforos', class: 'af-dlg', 'aria-label': 'Aforos históricos de la DGC' });
     d.innerHTML = [
       '<header><h2>Aforos históricos · DGC (1973–2024)</h2>',
+      '<button id="af-informe-btn" title="Informe nacional">Informe</button>',
       '<button id="af-cerrar" title="Cerrar">✕</button></header>',
       '<div class="af-cuerpo">',
       '<div class="af-fila">',
@@ -169,6 +173,7 @@
     ].join('');
     document.body.appendChild(d);
     $('#af-cerrar', d).onclick = function () { d.close(); };
+    $('#af-informe-btn', d).onclick = function () { d.close(); abrirInforme(); };
     d.addEventListener('close', function () { estado.mapaAnio = null; });
     $('#af-buscar', d).addEventListener('input', function () { pintarEstaciones(); });
     $('#af-anio', d).onchange = function () { estado.anio = +this.value; pintarAnio(); if (estado.mapaAnio) pintarMapa(); };
@@ -560,8 +565,197 @@
     });
   }
 
+
+  // --- informe nacional (historico/datos/informe.json; lo genera normalizar.py) ---------
+  // Las capas de aforos del visor (DGC / Hermes): al activar una se abre el informe.
+  var CAPAS_AFORO = ['hermes-aforos', 'hermes-imd-estacion-total', 'hermes-imd-estacion-ligeros',
+    'hermes-imd-estacion-pesados', 'hermes-imd-tramo-total', 'hermes-imd-tramo-coches',
+    'hermes-imd-tramo-asc', 'hermes-imd-tramo-desc', 'hermes-pct-pesados'];
+  var inf = { datos: null, tramo: 0, que: 'provincias' };
+
+  function crearDialogoInforme() {
+    estilo();
+    var d = $('#visor-aforos-informe');
+    if (d) return d;
+    d = el('dialog', { id: 'visor-aforos-informe', class: 'af-dlg', 'aria-label': 'Informe nacional de aforos' });
+    d.innerHTML = [
+      '<header><h2>Informe · aforos de España (DGC 1973–2024)</h2>',
+      '<button id="afi-consulta" title="Consulta por estación">Consulta por estación</button>',
+      '<button id="afi-cerrar" title="Cerrar">✕</button></header>',
+      '<div class="af-cuerpo">',
+      '<div class="af-kpi" id="afi-kpi"></div>',
+      '<div id="afi-graf"></div>',
+      '<p class="af-cob" id="afi-nota"></p>',
+      '<h3 class="af-h3">Cuánto ha crecido, por provincia y por carretera</h3>',
+      '<div class="af-fila">',
+      '  <label>Tramo <select id="afi-tramo"></select></label>',
+      '  <label>Agrupar por <select id="afi-que"><option value="provincias">Provincia</option><option value="carreteras">Carretera</option></select></label>',
+      '  <button id="afi-csv">Exportar CSV</button>',
+      '</div>',
+      '<div class="af-tabla" id="afi-tabla"></div>',
+      '<p class="af-pista">↔ Desliza la tabla para ver todas las columnas</p>',
+      '<h3 class="af-h3">Pesados por provincia (último año)</h3>',
+      '<div class="af-tabla" id="afi-pesados"></div>',
+      '<h3 class="af-h3">Calidad de la serie</h3>',
+      '<p class="af-cob" id="afi-calidad"></p>',
+      '</div>'
+    ].join('');
+    document.body.appendChild(d);
+    $('#afi-cerrar', d).onclick = function () { d.close(); };
+    $('#afi-consulta', d).onclick = function () { d.close(); abrir(); };
+    $('#afi-tramo', d).onchange = function () { inf.tramo = +this.value; pintarTablaInforme(); };
+    $('#afi-que', d).onchange = function () { inf.que = this.value; pintarTablaInforme(); };
+    $('#afi-csv', d).onclick = exportarInformeCsv;
+    return d;
+  }
+
+  function abrirInforme() {
+    var d = crearDialogoInforme();
+    if (!d.open) d.showModal();
+    if (inf.datos) { pintarInforme(); return; }
+    carga('informe.json').then(function (x) { inf.datos = x; pintarInforme(); })
+      .catch(function (e) { $('#afi-kpi').textContent = 'No se ha podido cargar el informe: ' + e.message; });
+  }
+
+  function pintarInforme() {
+    var d = inf.datos;
+    if (!d) return;
+    var p = d.panel, r = (d.resumen || {}).anios || [];
+    var k = [];
+    if (p && p.anios && p.anios.length) {
+      var pri = p.anios[0], ult = p.anios[p.anios.length - 1];
+      var vp = pri.mediana_imd ? Math.round(1000 * (ult.mediana_imd - pri.mediana_imd) / pri.mediana_imd) / 10 : null;
+      var mn = p.anios.reduce(function (a, b) { return b.mediana_imd < a.mediana_imd ? b : a; });
+      var mx = p.anios.reduce(function (a, b) { return b.mediana_imd > a.mediana_imd ? b : a; });
+      k.push('Panel fijo de ' + num(p.estaciones) + ' estaciones (' + p.base + '–' + p.hasta +
+        '): mediana de IMD ' + num(pri.mediana_imd) + ' en ' + pri.anio + ' → ' + num(ult.mediana_imd) +
+        ' en ' + ult.anio + ' (' + (vp > 0 ? '+' : '') + conUno(vp) + '%)');
+      k.push('<small>Mínimo ' + num(mn.mediana_imd) + ' en ' + mn.anio + ' · máximo ' + num(mx.mediana_imd) +
+        ' en ' + mx.anio + ' · % de pesados en el panel: ' + conUno(pri.mediana_pct_pesados) + '% (' + pri.anio +
+        ') → ' + conUno(ult.mediana_pct_pesados) + '% (' + ult.anio + ')</small>');
+    }
+    if (r.length) {
+      var u = r[r.length - 1];
+      k.push('<small>Último año (' + u.anio + '): ' + num(u.cobertura_estaciones) + ' estaciones en ' +
+        u.provincias + ' provincias' + (u.muestra_parcial ? ' · ⚠ muestra parcial: no es la red nacional completa' : '') + '</small>');
+    }
+    var q = (d.calidad || {}).resumen || {};
+    k.push('<small>Serie: ' + num(q.filas_canonicas) + ' filas de ' + num(q.estaciones) + ' estaciones, ' +
+      d.primer_anio + '–' + d.ultimo_anio + '</small>');
+    $('#afi-kpi').innerHTML = k.join('<br>');
+    dibujarPanel(p);
+    $('#afi-nota').textContent = (d.aviso || '') + ' ' + (p && p.definicion ? p.definicion : '');
+    var s = $('#afi-tramo');
+    s.innerHTML = '';
+    (d.tramos || []).forEach(function (t, i) {
+      s.appendChild(el('option', { value: String(i) }, t.desde + ' → ' + t.hasta));
+    });
+    if (inf.tramo >= (d.tramos || []).length) inf.tramo = 0;
+    s.value = String(inf.tramo);
+    pintarTablaInforme();
+    pintarPesados(d);
+    var av = q.avisos || {};
+    var nombres = { estimacion: 'estimaciones (0 días de aforo)', cero_anomalo: 'ceros anómalos (fuera de variaciones)',
+      total_no_suma: 'filas cuya IMD no suma ligeros + pesados (más del 5 %)', dias_mayor_que_366: 'filas con más de 366 días',
+      sin_dias: 'filas sin días de aforo' };
+    var extra = [];
+    for (var x in av) if (nombres[x]) extra.push(num(av[x]) + ' ' + nombres[x]);
+    $('#afi-calidad').textContent = num(q.conflictos) + ' años con dos ediciones distintas · ' +
+      num(q.equivalencias) + ' equivalencias de estación verificadas' + (extra.length ? ' · ' + extra.join(' · ') : '');
+  }
+
+  function dibujarPanel(p) {
+    var caja = $('#afi-graf');
+    if (!p || !p.anios || !p.anios.length) { caja.innerHTML = ''; return; }
+    var f = p.anios.filter(function (x) { return x.cubre_panel && x.mediana_imd != null; });
+    if (!f.length) { caja.innerHTML = ''; return; }
+    var W = 640, H = 200, m = { l: 56, r: 10, t: 12, b: 24 };
+    var x0 = f[0].anio, x1 = f[f.length - 1].anio;
+    var vals = f.map(function (x) { return x.mediana_imd; });
+    var vmin = Math.min.apply(null, vals), vmax = Math.max.apply(null, vals);
+    if (vmin === vmax) { vmin = vmin * 0.9; vmax = (vmax || 1) * 1.1; }
+    var X = function (a) { return m.l + (x1 === x0 ? 0.5 : (a - x0) / (x1 - x0)) * (W - m.l - m.r); };
+    var Y = function (v) { return m.t + (1 - (v - vmin) / (vmax - vmin)) * (H - m.t - m.b); };
+    var g = ['<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Mediana de IMD del panel fijo">'];
+    for (var k = 0; k <= 4; k++) {
+      var v = vmin + (vmax - vmin) * k / 4, y = Y(v);
+      g.push('<line x1="' + m.l + '" y1="' + y + '" x2="' + (W - m.r) + '" y2="' + y + '" stroke="#1d3345"/>');
+      g.push('<text x="' + (m.l - 6) + '" y="' + (y + 4) + '" fill="#9fb3c8" font-size="10" text-anchor="end">' +
+        esc(compacto(v)) + '</text>');
+    }
+    g.push('<text x="' + m.l + '" y="' + (H - 8) + '" fill="#9fb3c8" font-size="10">' + x0 + '</text>');
+    g.push('<text x="' + (W - m.r) + '" y="' + (H - 8) + '" fill="#9fb3c8" font-size="10" text-anchor="end">' + x1 + '</text>');
+    g.push('<path d="' + f.map(function (x, i) {
+      return (i ? 'L' : 'M') + X(x.anio).toFixed(1) + ' ' + Y(x.mediana_imd).toFixed(1);
+    }).join(' ') + '" fill="none" stroke="#38bdf8" stroke-width="2"/>');
+    f.forEach(function (x) {
+      g.push('<circle cx="' + X(x.anio).toFixed(1) + '" cy="' + Y(x.mediana_imd).toFixed(1) +
+        '" r="2.6" fill="#38bdf8"><title>' + esc(x.anio + ' · ' + num(x.mediana_imd) + ' veh/día · ' +
+        num(x.estaciones) + ' estaciones') + '</title></circle>');
+    });
+    g.push('</svg>');
+    caja.innerHTML = g.join('');
+  }
+
+  function bloqueInforme() {
+    var d = inf.datos;
+    var t = ((d && d.tramos) || [])[inf.tramo];
+    if (!t) return null;
+    var b = t[inf.que];
+    return { t: t, b: b, grupos: (b && b.grupos) || [], clave: inf.que === 'provincias' ? 'provincia' : 'carretera' };
+  }
+
+  function pintarTablaInforme() {
+    var bi = bloqueInforme();
+    if (!bi) return;
+    var h = ['<table><thead><tr><th>' + (inf.que === 'provincias' ? 'Provincia' : 'Carretera') +
+      '</th><th>Estaciones</th><th>IMD ' + bi.t.desde + '</th><th>IMD ' + bi.t.hasta +
+      '</th><th>Variación</th><th>p25</th><th>p75</th></tr></thead><tbody>'];
+    bi.grupos.forEach(function (g) {
+      h.push('<tr><td>' + esc(g[bi.clave]) + '</td><td>' + num(g.estaciones) + '</td><td>' +
+        num(g.mediana_imd_desde) + '</td><td>' + num(g.mediana_imd_hasta) + '</td><td>' +
+        (g.mediana_variacion_pct > 0 ? '+' : '') + conUno(g.mediana_variacion_pct) + '%</td><td>' +
+        conUno(g.p25_variacion_pct) + '%</td><td>' + conUno(g.p75_variacion_pct) + '%</td></tr>');
+    });
+    h.push('</tbody></table>');
+    $('#afi-tabla').innerHTML = h.join('') + '<p class="af-cob">' + esc(bi.b.definicion || '') + ' ' +
+      esc('Se muestran ' + bi.grupos.length + ' de ' + bi.b.n_grupos + ' grupos con datos en los dos años.') + '</p>';
+  }
+
+  function pintarPesados(d) {
+    var pz = d.pesados;
+    if (!pz) return;
+    var h = ['<table><thead><tr><th>Provincia</th><th>Estaciones</th><th>Mediana % pesados</th><th>p25</th><th>p75</th></tr></thead><tbody>'];
+    (pz.provincias || []).forEach(function (x) {
+      h.push('<tr><td>' + esc(x.provincia) + '</td><td>' + num(x.estaciones) + '</td><td>' +
+        conUno(x.mediana_pct_pesados) + '%</td><td>' + conUno(x.p25_pct_pesados) + '%</td><td>' +
+        conUno(x.p75_pct_pesados) + '%</td></tr>');
+    });
+    h.push('</tbody></table>');
+    $('#afi-pesados').innerHTML = h.join('') + '<p class="af-cob">' + esc(pz.definicion || '') + '</p>';
+  }
+
+  function exportarInformeCsv() {
+    var bi = bloqueInforme();
+    if (!bi) return;
+    var cols = [bi.clave, 'estaciones', 'mediana_imd_desde', 'mediana_imd_hasta', 'mediana_variacion_pct',
+      'p25_variacion_pct', 'p75_variacion_pct'];
+    var lin = [cols.join(',')];
+    bi.grupos.forEach(function (g) {
+      lin.push(cols.map(function (c) {
+        var v = g[c];
+        if (v == null) return '';
+        v = String(v).replace(/"/g, '""');
+        return /[",\n]/.test(v) ? '"' + v + '"' : v;
+      }).join(','));
+    });
+    descargar('informe_aforos_' + inf.que + '_' + bi.t.desde + '-' + bi.t.hasta + '.csv',
+      'text/csv;charset=utf-8', lin.join('\n') + '\n');
+  }
+
   if (typeof window !== 'undefined') {
-    window.Aforos = { abrir: abrir, estado: estado, compararFilas: compararFilas, csvDe: csvDe };
+    window.Aforos = { abrir: abrir, abrirInforme: abrirInforme, estado: estado,
+      compararFilas: compararFilas, csvDe: csvDe };
   }
   if (typeof document !== 'undefined') {
     document.addEventListener('click', function (ev) {
@@ -575,8 +769,16 @@
         return;
       }
       var b = ev.target.closest ? ev.target.closest('[data-abrir-aforos]') : null;
-      if (b) { ev.preventDefault(); abrir(); }
+      if (b) { ev.preventDefault(); abrir(); return; }
+      var bi = ev.target.closest ? ev.target.closest('[data-abrir-informe]') : null;
+      if (bi) { ev.preventDefault(); abrirInforme(); }
     });
+    document.addEventListener('change', function (ev) {
+      var t = ev.target;
+      if (!t || !t.dataset || !t.dataset.capa || !t.checked) return;
+      if (CAPAS_AFORO.indexOf(t.dataset.capa) < 0) return;
+      abrirInforme();
+    }, true);
     document.addEventListener('DOMContentLoaded', function () {
       var btn = document.getElementById('btn-series-dgc');
       if (btn) btn.addEventListener('click', abrir);

@@ -359,6 +359,14 @@ def main():
                                            'funcionamiento', 'edicion', 'fuente'],
                   'filas': filas})
 
+    avisos_contados = defaultdict(int)
+    for s in series.values():
+        for fila in s['filas']:
+            for av in (fila[13] or '').split(';'):
+                if av:
+                    avisos_contados[av] += 1
+    avisos_contados = dict(sorted(avisos_contados.items(), key=lambda kv: -kv[1]))
+
     resumen = {
         'ok': True,
         'anios': [min(cobertura_anual), max(cobertura_anual)] if cobertura_anual else None,
@@ -369,7 +377,15 @@ def main():
         'filas_canonicas': sum(len(s['filas']) for s in series.values()),
         'conflictos': sum(len(s['conflictos']) for s in series.values()),
         'equivalencias': len(equivalencias),
+        'avisos': avisos_contados,
     }
+    escribir(os.path.join(destino, 'resumen.json'), resumen)
+    # informe nacional (agregados) para el visor y el informe MCP
+    try:
+        import informe as _informe
+        escribir(os.path.join(destino, 'informe.json'), _informe.completo(destino))
+    except Exception as e:  # noqa: BLE001 - el informe no debe tumbar la normalización
+        resumen['aviso_informe'] = '%s: %s' % (type(e).__name__, e)
     print(json.dumps(resumen, ensure_ascii=False, indent=1))
     return 0
 

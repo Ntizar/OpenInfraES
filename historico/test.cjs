@@ -128,4 +128,44 @@ prueba('invariantes: leyenda de fuentes y cartoteca', () => {
   assert.ok(fu.cartoteca.every((m) => m.ficha.startsWith('https://')));
 });
 
+prueba('informe: panel fijo, tramos y calidad coherentes', () => {
+  const inf = leer('informe.json');
+  assert.ok(inf.aviso.includes('no son totales nacionales'));
+  assert.strictEqual(inf.ultimo_anio, 2024);
+  assert.strictEqual(inf.primer_anio, 1973);
+  assert.ok(inf.panel.estaciones > 300, 'panel pequeño');
+  const anios = inf.panel.anios.map((x) => x.anio);
+  assert.deepStrictEqual(anios, anios.slice().sort((a, b) => a - b));
+  assert.strictEqual(inf.panel.anios[0].estaciones, inf.panel.estaciones);
+  for (const x of inf.panel.anios) {
+    assert.ok(x.fraccion_panel > 0 && x.fraccion_panel <= 1);
+    assert.ok(x.mediana_imd > 0);
+  }
+  assert.ok(inf.panel.anios[0].mediana_imd < inf.panel.anios[inf.panel.anios.length - 1].mediana_imd);
+  assert.ok(inf.tramos.length >= 2);
+  for (const t of inf.tramos) {
+    for (const que of ['provincias', 'carreteras']) {
+      const b = t[que];
+      assert.strictEqual(b.desde, t.desde);
+      assert.strictEqual(b.hasta, t.hasta);
+      const v = b.grupos.map((g) => g.mediana_variacion_pct);
+      assert.deepStrictEqual(v, v.slice().sort((a, c) => c - a), 'orden ' + que + ' ' + t.desde);
+      assert.ok(b.grupos.length <= 25);
+      for (const g of b.grupos) assert.ok(g.estaciones >= b.minimo);
+    }
+  }
+  // cobertura coherente con cobertura.json y con el resumen por año
+  const ult = inf.resumen.anios[inf.resumen.anios.length - 1];
+  assert.strictEqual(ult.anio, 2024);
+  assert.strictEqual(ult.cobertura_estaciones, cob.anios['2024'].estaciones);
+  assert.strictEqual(ult.muestra_parcial, cob.anios['2024'].muestra_parcial);
+  // un año parcial tiene que estar marcado en el informe
+  const parciales = inf.cobertura.anios_parciales;
+  assert.ok(parciales.includes(1973) && parciales.includes(2024));
+  assert.strictEqual(inf.calidad.resumen.filas_canonicas, 89252);
+  const pz = inf.pesados.provincias.map((x) => x.mediana_pct_pesados);
+  assert.deepStrictEqual(pz, pz.slice().sort((a, c) => c - a));
+  assert.strictEqual(inf.pesados.anio, 2024);
+});
+
 console.log('\n' + ok + ' pruebas del visor OK');

@@ -219,5 +219,94 @@ class CatalogoYFuentes(unittest.TestCase):
             af.comparar(['AL-100-0'], desde=2020, hasta=2000)
 
 
+class InformeNacional(unittest.TestCase):
+    """El informe (datos/informe.json) y los agregados que lo generan."""
+
+    @classmethod
+    def setUpClass(cls):
+        from historico import informe as inf_mod
+        cls.inf = inf_mod
+        cls.d = inf_mod.Datos()
+        ruta = os.path.join(RAIZ, 'historico', 'datos', 'informe.json')
+        with open(ruta, encoding='utf-8') as f:
+            cls.j = json.load(f)
+
+    def test_fichero_completo_y_sin_totales_inventados(self):
+        claves = {'resumen', 'panel', 'pesados', 'cobertura', 'tramos', 'calidad',
+                  'primer_anio', 'ultimo_anio', 'aviso', 'fuente'}
+        self.assertTrue(claves <= set(self.j), sorted(claves - set(self.j)))
+        self.assertIn('no son totales nacionales', self.j['aviso'])
+
+    def test_panel_fijo_coherente(self):
+        p = self.j['panel']
+        self.assertGreater(p['estaciones'], 300)
+        anios = [x['anio'] for x in p['anios']]
+        self.assertEqual(anios, sorted(anios))
+        for x in p['anios']:
+            self.assertGreater(x['fraccion_panel'], 0)
+            self.assertLessEqual(x['fraccion_panel'], 1)
+            self.assertGreater(x['mediana_imd'], 0)
+        # el panel es el mismo conjunto de estaciones: la fracción no puede pasar de 1
+        self.assertEqual(p['anios'][0]['estaciones'], p['estaciones'])
+        # 1988→2024 crece (1988: 5.791 · 2024: 7.570 en el panel)
+        self.assertLess(p['anios'][0]['mediana_imd'], p['anios'][-1]['mediana_imd'])
+
+    def test_informe_json_al_dia(self):
+        """Lo que hay en informe.json es lo que calcula hoy el módulo (no está rancio)."""
+        recalculado = self.inf.completo()
+        self.assertEqual(recalculado['panel']['estaciones'], self.j['panel']['estaciones'])
+        self.assertEqual(recalculado['panel']['anios'], self.j['panel']['anios'])
+        self.assertEqual(recalculado['tramos'][0]['provincias']['grupos'],
+                         self.j['tramos'][0]['provincias']['grupos'])
+        self.assertEqual(recalculado['calidad']['resumen'], self.j['calidad']['resumen'])
+
+    def test_tramos_ordenados_por_variacion(self):
+        for t in self.j['tramos']:
+            for que in ('provincias', 'carreteras'):
+                b = t[que]
+                self.assertEqual(b['desde'], t['desde'])
+                self.assertEqual(b['hasta'], t['hasta'])
+                v = [g['mediana_variacion_pct'] for g in b['grupos']]
+                self.assertEqual(v, sorted(v, reverse=True), (t['desde'], que))
+                for g in b['grupos']:
+                    self.assertGreaterEqual(g['estaciones'], b['minimo'])
+                    self.assertGreater(g['mediana_imd_desde'], 0)
+                    self.assertGreater(g['mediana_imd_hasta'], 0)
+
+    def test_provincias_con_minimo_excluye_las_flojas(self):
+        r = self.inf.provincias(self.d, 1988, 2024, minimo=10)
+        for g in r['grupos']:
+            self.assertGreaterEqual(g['estaciones'], 10)
+        r3 = self.inf.provincias(self.d, 1988, 2024, minimo=3)
+        self.assertGreaterEqual(r3['n_grupos'], r['n_grupos'])
+
+    def test_pesados_por_provincia(self):
+        pz = self.j['pesados']
+        self.assertEqual(pz['anio'], self.j['ultimo_anio'])
+        vals = [x['mediana_pct_pesados'] for x in pz['provincias']]
+        self.assertEqual(vals, sorted(vals, reverse=True))
+        for x in pz['provincias']:
+            self.assertGreaterEqual(x['estaciones'], 3)
+            self.assertGreaterEqual(x['mediana_pct_pesados'], 0)
+            self.assertLessEqual(x['mediana_pct_pesados'], 100)
+
+    def test_cero_anomalo_fuera_de_los_agregados(self):
+        """El 0 de E-100-0 en 1982 no entra en las medianas del año."""
+        r = self.inf.resumen(self.d, 1982, 1982)
+        anio = r['anios'][0]
+        self.assertNotIn(0, [x for x in [anio['p25_imd'], anio['mediana_imd']] if x == 0])
+        self.assertGreater(anio['mediana_imd'], 0)
+
+    def test_calidad_cuenta_los_avisos(self):
+        q = self.j['calidad']['resumen']
+        self.assertEqual(q['filas_canonicas'], 89252)
+        self.assertEqual(q['conflictos'], 1228)
+        self.assertEqual(q['equivalencias'], 31)
+        av = q['avisos']
+        self.assertEqual(av['cero_anomalo'], 408)
+        self.assertEqual(av['estimacion'], 19901)
+        self.assertEqual(av['conflicto_entre_ediciones'], q['conflictos'])
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

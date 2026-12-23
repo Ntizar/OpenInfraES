@@ -2034,7 +2034,8 @@ function abrirInfoGrupo(nombre, lista) {
     h += `<div class="dato" style="margin-top:12px"><span>Aforos históricos de la DGC</span><span>1973–2024</span></div>` +
          `<p class="sub" style="line-height:1.5">Serie por estación con el año del dato, la edición que lo publica y su página: ` +
          `selector de año, comparador de estaciones y periodos, gráfico, mapa y exportación CSV/GeoJSON.</p>` +
-         `<button type="button" data-abrir-aforos style="margin:6px 0 2px">Abrir aforos históricos</button>`;
+         `<button type="button" data-abrir-aforos style="margin:6px 0 2px">Abrir aforos históricos</button> ` +
+         `<button type="button" data-abrir-informe style="margin:6px 0 2px">Ver informe nacional</button>`;
   }
   document.getElementById("info-der-cuerpo").innerHTML = h;
   INFO_DER.classList.add("on");

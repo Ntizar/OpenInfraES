@@ -105,6 +105,7 @@ como red nacional. [Cómo se construye, fuentes y reglas](historico/README.md).
 | embalses y agua | `es.agua.embalses`, `es.agua.lagos`, `es.punto.inundacion` |
 | transporte público, ruta o viaje | `es.transporte.ruta`, `es.transporte.nap`, `es.transporte.vivo`, `es.viaje.barato` |
 | aforos históricos: IMD por estación, 1973–2024 | `es.aforos.buscar`, `es.aforos.serie`, `es.aforos.comparar`, `es.aforos.cobertura` |
+| informe nacional de aforos: panel fijo, provincias, carreteras, pesados, cobertura y calidad | `es.aforos.informe` |
 | indicadores del INE | `es.ine.resumen`, `es.ine.buscar`, `es.ine.serie`, `es.ine.territorio` |
 | economía y política federadas | `es.espana.catalogo`, `es.espana.consultar` |
 | mover el mapa, encender una capa o abrir una cámara | `es.visor.volar`, `es.visor.capa`, `es.visor.camara`, `es.visor.ruta` |

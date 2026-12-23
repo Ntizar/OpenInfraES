@@ -17,6 +17,8 @@ historico/
   normalizar.py             convierte historico/crudo/ en historico/datos/ (visor y MCP)
   generar.py                extraer + normalizar, en un comando
   consultas.py              API de consulta (la usan servidor.py, el MCP y los tests)
+  informe.py                agregados del informe nacional (panel fijo, provincias, carreteras,
+                            pesados, cobertura, calidad) -> datos/informe.json
   servidor.py               servidor MCP propio (opcional; el federado ya trae es.aforos.*)
   aforos.js                 módulo del visor: selector de año, comparador, gráfico, mapa, export
   test.cjs                  pruebas del módulo del visor con los datos reales
@@ -202,6 +204,34 @@ python3 historico/generar.py                      # las dos cosas seguidas
   (anejos agregados), `glifos.py` reconstruye el texto por la huella de los contornos de las
   fuentes embebidas; si no puede, la fila se descarta y se cuenta, no se adivina.
 * **Sin tokens**: ni el parseo ni la normalización llaman a un modelo.
+
+## Informe nacional (y `es.aforos.informe`)
+
+El visor abre el **informe** al activar cualquiera de las capas de aforos (`hermes-aforos`,
+`hermes-imd-*`, `hermes-pct-pesados`), desde el botón «Informe» del diálogo de aforos o desde
+«Ver informe nacional» en la ficha del grupo Transporte. Sale de `datos/informe.json` (56 KB),
+que escribe `normalizar.py` con `historico/informe.py`:
+
+| bloque | qué dice |
+|---|---|
+| `panel` | **panel fijo**: estaciones con dato válido en 1988 y en 2024 (431) — mediana de su IMD y de su % de pesados en cada año; un año se lee si ≥ 80 % del panel tiene dato. Es la única lectura temporal honesta: la red de estaciones cambia cada año. 1988: 5.791 → 2007: 9.398 (máximo) → 2020: 5.787 (mínimo, COVID) → 2024: 7.570 veh/día. |
+| `resumen` | por año, mediana de IMD (con p25/p75) y mediana del % pesados de **la muestra de ese año** — con la advertencia de que la muestra cambia (2024 tiene 1.252 estaciones: ⚠ parcial). |
+| `tramos` | variación entre dos años por **provincia** y por **carretera** (1988→2024, 2000→2024, 2010→2024): mediana de la variación de cada estación presente en los dos años, con p25/p75 y nº de estaciones; solo grupos con ≥ 3 estaciones. |
+| `pesados` | mediana del % de pesados por provincia en el último año (Soria 29,7 % · Burgos 23,9 % · Ciudad Real 23,0 % en 2024). |
+| `cobertura` | estaciones y provincias por año; años marcados muestra parcial. |
+| `calidad` | conflictos entre ediciones (1.228), equivalencias (31) y avisos: estimaciones (19.901), `total_no_suma` (1.012), ceros anómalos (408), > 366 días (288), sin días (70). |
+
+Reglas: las medianas se calculan **sin los ceros anómalos y sin IMD = 0**; no se recalcula ningún
+total publicado; el fichero dice que **no son totales nacionales** (la muestra no es la red).
+
+Igual por MCP: `es.aforos.informe` con `tema` = `resumen | panel | provincias | carreteras |
+pesados | cobertura | calidad`, `desde`, `hasta`, `minimo`, `limite`. Calcula en el momento con
+`historico/informe.py` (no lee el fichero precalculado), así que acepta cualquier intervalo.
+
+```bash
+python3 historico/informe.py --tema panel --json           # el mismo cálculo, en línea de comandos
+python3 historico/informe.py --tema provincias --desde 1990 --hasta 2024 --limite 10 --json
+```
 
 ## Pruebas
 

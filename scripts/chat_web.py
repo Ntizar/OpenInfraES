@@ -260,8 +260,10 @@ CATEGORIAS = (
      ("es.transporte.cerca", "es.transporte.ruta", "es.transporte.nap", "es.visor.cerca")),
     ("aforos",
      r"\b(aforos?|aforad[oa]s?|aforo|imd|intensidad media diaria|veh[ií]culos?(/| por )d[ií]a|"
-     r"tr[aá]fico pesado|tr[aá]fico de carretera|carreteras? con m[aá]s tr[aá]fico)\b",
-     ("es.aforos.buscar", "es.aforos.serie", "es.aforos.comparar", "es.aforos.cobertura")),
+     r"tr[aá]fico (pesado|de carretera|por carretera|hist[oó]rico|medio)|"
+     r"carreteras? con m[aá]s tr[aá]fico)\b",
+     ("es.aforos.buscar", "es.aforos.serie", "es.aforos.comparar", "es.aforos.cobertura",
+      "es.aforos.informe")),
     ("viaje",
      r"\b(avion|avión|vuelo|vuelos|aeropuerto|volar|tren|trenes|ave|aves|aviones|coches?|alquiler|trayectos?|trasbordos?|transbord|c[oó]mo ir|"
      r"c[oó]mo llego|como ir|como llego|c[oó]mo voy|como voy|ruta|tardo|gtfs|nap|operadores|operador|viajar|viaje|viajes|transbordos?|directos?|directas?|en vivo|"

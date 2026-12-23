@@ -5179,6 +5179,90 @@ def t_aforos_cobertura(args: dict) -> dict:
                   + "Por provincia: " + ", ".join(f"{k} {v}" for k, v in list(r["por_provincia"].items())[:8]) + "…")
     return responder(tool, texto_, r, fuentes, t0=t0)
 
+def t_aforos_informe(args: dict) -> dict:
+    """Informe nacional de aforos: agregados reproducibles sobre la serie histórica."""
+    tool = "es.aforos.informe"
+    t0 = time.time()
+    af = _aforos()
+    try:
+        from historico import informe as inf
+    except Exception as exc:  # noqa: BLE001
+        return error(tool, f"El informe de aforos no está disponible: {exc}",
+                     "Genera los datos con historico/generar.py")
+    tema = args.get("tema") or "resumen"
+    temas = ("resumen", "panel", "provincias", "carreteras", "pesados", "cobertura", "calidad")
+    if tema not in temas:
+        return error(tool, f"Tema desconocido: {tema}", "Usa uno de: " + ", ".join(temas))
+    desde, hasta = args.get("desde"), args.get("hasta")
+    for v in (desde, hasta):
+        if v is not None and (type(v) is not int or not 1960 <= v <= 2100):
+            return error(tool, "Año inválido", "Un entero entre 1960 y 2100")
+    if desde is not None and hasta is not None and desde > hasta:
+        return error(tool, "Intervalo inválido", "desde no puede ser mayor que hasta")
+    minimo = args.get("minimo", 3)
+    limite = args.get("limite", 20)
+    if type(minimo) is not int or not 1 <= minimo <= 50:
+        return error(tool, "minimo inválido", "Un entero de 1 a 50")
+    if type(limite) is not int or not 1 <= limite <= 100:
+        return error(tool, "limite inválido", "Un entero de 1 a 100")
+    d = inf.Datos()
+    if not d.filas:
+        return error(tool, "No hay serie de aforos generada", "Ejecuta historico/generar.py")
+    ultimo = max(d.anios())
+    hasta = hasta or ultimo
+    base = desde or (d.anio_umbral(500) or hasta)
+    if tema == "resumen":
+        r = inf.resumen(d, desde, hasta)
+        anios = r["anios"]
+        if anios:
+            a0, a1 = anios[0], anios[-1]
+            texto_ = (f"Aforos DGC {a0['anio']}–{a1['anio']}: mediana de IMD (estaciones con dato) "
+                      f"{a0['mediana_imd']} → {a1['mediana_imd']} veh/día; "
+                      f"% de pesados {a0['mediana_pct_pesados']} → {a1['mediana_pct_pesados']}. "
+                      + r["definicion"])
+        else:
+            texto_ = "Sin filas en el intervalo pedido."
+    elif tema == "panel":
+        r = inf.panel(d, desde, hasta)
+        if not r or not r["anios"]:
+            return error(tool, "No hay panel fijo en ese intervalo", "Prueba un intervalo más ancho")
+        a0, a1 = r["anios"][0], r["anios"][-1]
+        pct = round(100.0 * (a1["mediana_imd"] - a0["mediana_imd"]) / a0["mediana_imd"], 1) if a0["mediana_imd"] else None
+        texto_ = (f"Panel fijo de {r['estaciones']} estaciones ({r['base']}–{r['hasta']}): mediana de IMD "
+                  f"{a0['mediana_imd']} ({a0['anio']}) → {a1['mediana_imd']} ({a1['anio']})"
+                  + (f" ({pct:+.1f}%)" if pct is not None else "") + f". {r['definicion']}")
+    elif tema == "provincias":
+        r = inf.provincias(d, base, hasta, minimo, limite)
+        top = r["grupos"][:5]
+        texto_ = (f"Variación de la IMD por provincia {r['desde']}→{r['hasta']} (mediana de la variación de "
+                  f"cada estación, mínimo {minimo} estaciones; {r['n_grupos']} provincias): "
+                  + " · ".join(f"{g['provincia']} {g['mediana_variacion_pct']:+.1f}%" for g in top))
+    elif tema == "carreteras":
+        r = inf.carreteras(d, base, hasta, minimo, limite)
+        top = r["grupos"][:5]
+        texto_ = (f"Variación de la IMD por carretera {r['desde']}→{r['hasta']} (mediana de la variación de "
+                  f"cada estación, mínimo {minimo} estaciones; {r['n_grupos']} carreteras): "
+                  + " · ".join(f"{g['carretera']} {g['mediana_variacion_pct']:+.1f}%" for g in top))
+    elif tema == "pesados":
+        r = inf.pesados(d, hasta, limite)
+        top = r["provincias"][:5]
+        texto_ = (f"% de pesados por provincia en {r['anio']} (mediana por provincia, mínimo 3 estaciones): "
+                  + " · ".join(f"{g['provincia']} {g['mediana_pct_pesados']}%" for g in top))
+    elif tema == "cobertura":
+        r = inf.cobertura(d)
+        texto_ = (f"Cobertura de la serie: máximo {r['max_estaciones_anio']} estaciones en un año; "
+                  f"{len(r['anios_parciales'])} años son muestra parcial "
+                  f"({r['anios_parciales'][0]}–{r['anios_parciales'][-1]}). {r['definicion']}")
+    else:
+        r = inf.calidad(d)
+        q = r["resumen"]
+        av = q.get("avisos") or {}
+        texto_ = (f"Calidad de la serie: {q.get('filas_canonicas')} filas, {q.get('conflictos')} años con dos "
+                  f"ediciones distintas, {q.get('equivalencias')} equivalencias. Avisos: "
+                  + ", ".join(f"{k} {v}" for k, v in av.items()) + ".")
+    return responder(tool, texto_, r, ["aforos/catalogo"], t0=t0)
+
+
 def t_lagos(args):
     tool = "es.agua.lagos"
     familia = args.get("familia")
@@ -5652,6 +5736,26 @@ HERRAMIENTAS = [
             },
             "required": [],
         },
+    },
+    {
+        "name": "es.aforos.informe",
+        "fn": t_aforos_informe,
+        "description": "Informe nacional de los aforos de la DGC (serie 1973-2024): agregados reproducibles "
+                       "por año (mediana de IMD, cuartiles, % de pesados), panel fijo de estaciones para "
+                       "leer la tendencia, variación por provincia y por carretera entre dos años, reparto "
+                       "provincial del % de pesados, cobertura y avisos de calidad.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "tema": {"type": "string", "enum": ["resumen", "panel", "provincias", "carreteras",
+                                                     "pesados", "cobertura", "calidad"],
+                         "description": "Qué agregado se pide; por defecto resumen"},
+                "desde": {"type": "integer", "description": "Año inicial (1960-2100)"},
+                "hasta": {"type": "integer", "description": "Año final; por defecto el último con datos"},
+                "minimo": {"type": "integer", "description": "Estaciones mínimas por grupo (1-50); por defecto 3"},
+                "limite": {"type": "integer", "description": "Número máximo de grupos (1-100); por defecto 20"}
+            }
+        }
     },
     {
         "name": "es.visor.cerca",
