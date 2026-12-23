@@ -2,8 +2,10 @@
 """Mirar una cámara de tráfico y contar qué se ve. Sin clave nueva: la misma API del sistema.
 
 El endpoint de chat no acepta imágenes (`/v1/chat/completions` con `image_url` devuelve vacío), pero
-la **Responses API** sí: `POST /v1/responses` con `input_image` y `mimo-v2.6-flash` contesta en 3-8 s.
+la **Responses API** sí: `POST /v1/responses` con `input_image` y `deepseek-v4-flash` contesta en 8-10 s.
 Eso es lo que usa Hermes para `vision_analyze`, así que es el camino que funciona de verdad.
+(Medido 23-dic-2026 con una cámara DGT real: `qwen4-35b-a3b` por chat/completions también ve, 3,3 s y
+0 créditos, pero aquí se mantiene la Responses para no cambiar de vía a la vez que de modelo.)
 
     from vision_camaras import mirar
     print(mirar("https://.../sc29.gif"))
@@ -21,7 +23,7 @@ import time
 import urllib.request
 
 API = "https://api.nan.builders/v1/responses"
-MODELO = "mimo-v2.6-flash"
+MODELO = "deepseek-v4-flash"
 UA = "OpenInfraES/1.0 (+https://openinfraes-ntizar-ntizar.apps.nan.builders)"
 TIMEOUT = 25
 _TTL = 120
@@ -119,7 +121,9 @@ def mirar(url, pregunta=None, timeout=TIMEOUT):
         if not img:
             return None
         b = base64.b64encode(img).decode()
-        cuerpo = {"model": MODELO, "max_output_tokens": 1200, "input": [{"role": "user", "content": [
+        # 4000 y no 1200: deepseek-v4-flash razona antes de contestar y con 1200 devolvía
+        # `status: incomplete` y texto vacío (medido 23-dic-2026; con 4000 contesta).
+        cuerpo = {"model": MODELO, "max_output_tokens": 4000, "input": [{"role": "user", "content": [
             {"type": "input_text", "text": pregunta},
             {"type": "input_image", "image_url": "data:image/jpeg;base64," + b}]}]}
         req = urllib.request.Request(
