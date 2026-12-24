@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-24T11:45:15Z",
+"generado": "2026-12-24T11:58:35Z",
 "regla": "nacional si >= 20 provincias o bbox > 45% de España; ccaa si una sola comunidad; provincia si una sola; el resto, parcial",
 "capas": {
 "gen-bombeo": {
@@ -5810,10 +5810,8 @@
 "45",
 "46",
 "47",
-"48",
 "49",
-"50",
-"51"
+"50"
 ],
 "ccaa": [
 "Andalucía",
@@ -5822,23 +5820,21 @@
 "Castilla y León",
 "Castilla-La Mancha",
 "Cataluña",
-"Ceuta",
 "Comunidad Valenciana",
 "Comunidad de Madrid",
 "Extremadura",
 "Galicia",
 "La Rioja",
 "Navarra",
-"País Vasco",
 "Principado de Asturias",
 "Región de Murcia"
 ],
-"features": 4921,
+"features": 10376,
 "bbox": [
--8.6916,
-35.8777,
-2.9611,
-43.5539
+-8.7028,
+36.0791,
+2.9771,
+43.6731
 ]
 },
 "ciclismo-madrid": {

@@ -219,7 +219,8 @@ ORIGEN = {
     "ine-ipc": ("elaborado", "IPC del INE (índice → tasa anual) cruzado con NUTS de Eurostat"),
     "clima-temperatura": ("elaborado", "Interpolación IDW sobre Open-Meteo"),
     "clima-provincias": ("elaborado", "Interpolación IDW sobre Open-Meteo"),
-    "trafico-estaciones": ("fichero", "CSV del Cabildo de Tenerife, cruzado por PK"),
+    "trafico-estaciones": ("fichero", "Puntos de aforo: Cabildo de Tenerife (2025), SCT de "
+                                     "Cataluña (2022) y GeoServer IDEM de la DGC en Madrid (2024)"),
     # No lo publica un organismo: es una base mantenida por una comunidad
     "aeropuertos": ("comunidad", "OurAirports · base comunitaria, no oficial"),
     "trasvases": ("osm", "Trazado propio sobre OpenStreetMap"),

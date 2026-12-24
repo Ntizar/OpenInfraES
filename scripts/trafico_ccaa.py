@@ -8,8 +8,9 @@ la Comunidad de Madrid por el WFS del GeoServer IDEM de la DGC. Este script los 
 sola capa con dos campos que mandan: `ccaa` (para filtrar en el visor) y `anio` (para no
 disfrazar la fecha).
 
-La DGT no publica intensidades y la IMD nacional del MITMA se quedó en 2021: lo fresco está en
-las comunidades.
+La base estatal es la IMD por tramo de HERMES (`trafico_imd.py`, año 2024 en el servicio desde
+abril de 2026); las comunidades que publican por su cuenta van por delante o por detrás (Aragón
+2022, Bizkaia 2025) y cada tramo lleva su `anio`.
 """
 import datetime
 import json
@@ -98,11 +99,14 @@ PROVINCIA_A_CCAA = {
     "Barcelona": "Cataluña", "Girona": "Cataluña", "Lleida": "Cataluña", "Tarragona": "Cataluña",
     "Alicante/Alacant": "Comunitat Valenciana", "Castellón/Castelló": "Comunitat Valenciana",
     "Valencia/València": "Comunitat Valenciana",
+    "Alicante": "Comunitat Valenciana", "Castellón": "Comunitat Valenciana",
+    "Valencia": "Comunitat Valenciana",  # HERMES nombra la provincia sin la forma cooficial
     "Badajoz": "Extremadura", "Cáceres": "Extremadura",
     "A Coruña": "Galicia", "Lugo": "Galicia", "Ourense": "Galicia", "Pontevedra": "Galicia",
     "La Rioja": "La Rioja", "Madrid": "Comunidad de Madrid", "Murcia": "Región de Murcia",
     "Navarra": "Navarra",
     "Araba/Álava": "País Vasco", "Gipuzkoa": "País Vasco", "Bizkaia": "País Vasco",
+    "Álava": "País Vasco",
     "Ceuta": "Ceuta", "Melilla": "Melilla",
 }
 
@@ -117,6 +121,7 @@ def ccaa_de(provincia):
 # selector del visor la pueda filtrar. Es lo que da cobertura en las 17 comunidades y las dos
 # ciudades autonomas; en Pais Vasco, Navarra, Baleares y Canarias apenas hay red del Estado.
 def nacional():
+    """Tramos de la RCE: trafico_imd.geojson (HERMES, 2024) con la provincia -> comunidad."""
     with open(os.path.join(DEST, "trafico_imd.geojson"), encoding="utf-8") as fh:
         gj = json.load(fh)
     salida = []
@@ -127,7 +132,7 @@ def nacional():
         imd = entero(a.get("imd"))
         pesado = entero(a.get("imd_pesado"))
         salida.append({"type": "Feature", "geometry": g, "properties": {
-            "ccaa": ccaa_de(a.get("provincia")), "anio": a.get("anio") or 2021,
+            "ccaa": ccaa_de(a.get("provincia")), "anio": a.get("anio") or 2024,
             "red": "Estatal", "fuente": "MITMA",
             "carretera": a.get("carretera"), "tipo": a.get("tipo"),
             "titular": a.get("titular") or "Estatal",
@@ -439,10 +444,12 @@ def main():
     if len(features) < 800:
         raise SystemExit("solo %d tramos: no se publica" % len(features))
     ahora = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    estatal = max((f["properties"].get("anio") or 0) for f in features
+                  if f["properties"].get("red") == "Estatal")
     with open(os.path.join(DEST, "trafico_ccaa.geojson"), "w", encoding="utf-8") as fh:
         json.dump({"type": "FeatureCollection", "generado": ahora,
-                   "fuente": "Red del Estado (MITMA 2021) y redes autonómicas (GVA 2025, DGA 2022, "
-                             "Comunidad de Madrid 2024)",
+                   "fuente": "Red del Estado (MITMA · HERMES %d) y redes autonómicas (GVA 2025, "
+                             "DGA 2022, Comunidad de Madrid 2024)" % estatal,
                    "features": features}, fh, ensure_ascii=False, separators=(",", ":"))
     por_ccaa = {}
     for f in features:
@@ -462,13 +469,13 @@ def main():
                      if v["redes"] & {"Autonómica", "Foral", "Insular"})
     con_dato = {c: v for c, v in por_ccaa.items() if v["features"]}
     rec = {"fichero": "datos/trafico_ccaa.geojson", "features": len(features),
-           "fuente": "Red del Estado (MITMA, 2021) + redes autonómicas de Comunitat Valenciana "
+           "fuente": "Red del Estado (MITMA · HERMES, 2024) + redes autonómicas de Comunitat Valenciana "
                      "(GVA · ICV, 2025), Aragón (DGA, 2022), Navarra (2025), Bizkaia (2025) y "
                      "Comunidad de Madrid (DGC · IDEM, 2024)",
            "editor": "MITMA · DGC / GVA · Institut Cartogràfic Valencià / Gobierno de Aragón / "
                      "Gobierno de Navarra / Diputación Foral de Bizkaia / Comunidad de Madrid · DGC",
-           "url": "https://services1.arcgis.com/nCKYwcSONQTkPA4K/arcgis/rest/services/"
-                  "Mapa_de_tráfico_de_la_DGC_2021/FeatureServer/0 · "
+           "url": "https://mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS/"
+                  "MapServer/198 · "
                   "https://terramapas.icv.gva.es/0902_Aforos · "
                   "https://idearagon.aragon.es/servicios/rest/services/CARRETERAS/"
                   "AFOROS_ARAGON_GENERICO/MapServer · "
@@ -478,16 +485,17 @@ def main():
            "licencia": "Reutilización con atribución (Ley 37/2007) · MITMA, GVA, DGA, Navarra, "
                        "Bizkaia y Comunidad de Madrid",
            "descargado": ahora,
-           # La ficha del catalogo no debe vender frescura que no hay: la base estatal es de
-           # 2021 y solo unas pocas comunidades van por delante. El año de cada tramo va en el
-           # popup.
+           # La ficha del catalogo no debe vender frescura que no hay: manda el año más viejo
+           # de la capa (Aragón 2022) aunque la base estatal esté a 2024. El año de cada tramo
+           # va en el popup.
            "actualizado": "%d-12-31" % min(anios),
-           "fecha_dato": "Estatal 2021 · %s" % " · ".join(
-               "%s %d" % (c, max(por_ccaa[c]["anios"])) for c in propias),
+           "fecha_dato": "Estatal %d · %s" % (
+               estatal, " · ".join("%s %d" % (c, max(por_ccaa[c]["anios"])) for c in propias)),
            "cobertura": "%d comunidades y ciudades autónomas con dato; red propia (no estatal) en %s"
                         % (len(con_dato), ", ".join(propias)),
-           "metodo": "Estatal: trafico_imd.geojson (MITMA 2021, simplificado) con la provincia "
-                     "traducida a comunidad. CV: WFS 2.0 ms:Aforos2025 en GML (posList lat/lon). "
+           "metodo": "Estatal: trafico_imd.geojson (MITMA · HERMES IMD por tramo %d, "
+                     "simplificado) con la provincia traducida a comunidad. CV:" % estatal +
+                     " WFS 2.0 ms:Aforos2025 en GML (posList lat/lon). "
                      "AR: query f=json sobre AFOROS_ARAGON_GENERICO/1 (DGA 2022). NA: WFS IDENA "
                      "INFRAE_Lin_AforoTrafico_DT en GeoJSON. PV: ArcGIS GHCN/127 de la DFB. "
                      "MD: WFS 1.1.0 del GeoServer IDEM de la DGC, IDEM_V_DGC_TRAMOS_24 en "
@@ -496,10 +504,11 @@ def main():
            "detalle": {c: {"features": v["features"], "anios": sorted(v["anios"]),
                            "km": round(v["km"], 1), "redes": sorted(x for x in v["redes"] if x)}
                        for c, v in sorted(por_ccaa.items())},
-           "nota": "El año va por tramo porque no hay un dato nacional posterior a 2021: cada "
-                   "comunidad se queda con el suyo y el popup lo dice. País Vasco, Navarra, "
-                   "Baleares y Canarias apenas tienen red del Estado (está transferida), así que "
-                   "ahí solo aparecen los pocos tramos estatales que quedan."}
+           "nota": "El año va por tramo: la red del Estado es la IMD de HERMES de %d (publicada "
+                   "en abril de 2026) y cada comunidad que publica por su cuenta se queda con "
+                   "su año (el popup lo dice). País Vasco, Navarra, Baleares y Canarias apenas "
+                   "tienen red del Estado (está transferida), así que ahí solo aparecen los "
+                   "pocos tramos estatales que quedan." % estatal}
     with open(os.path.join(DEST, "trafico_ccaa_recibo.json"), "w", encoding="utf-8") as fh:
         json.dump(rec, fh, ensure_ascii=False, indent=1)
     print("trafico_ccaa: %d tramos · %s" % (len(features), rec["fecha_dato"]))

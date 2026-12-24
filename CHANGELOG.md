@@ -1,5 +1,24 @@
 # Cambios
 
+## 24 de diciembre de 2026 · La IMD de la red del Estado pasa de 2021 a 2024 (HERMES)
+
+- **`trafico-imd`**: de **4.921 a 10.376 tramos** (24.855 km) con la IMD de **2024**, la última
+  que publica Transportes. Fuente: HERMES, capa 198 «IMD total (por tramo)»
+  (`mapas.fomento.gob.es/arcgis/rest/services/Hermes/HERMES_CARRETERAS`, `Dato_desde`
+  2024-01-01, `Dato_hasta` 2024-12-31, alta en el servicio el 2026-04-06). El FeatureServer del
+  «Mapa de tráfico de la DGC» (`Mapa_de_tráfico_de_la_DGC_2021`) se quedó en 2021 y es de donde
+  salían los 4.921 tramos anteriores.
+- **Cifras**: IMD mediana 7.555 veh/día, p90 40.893, máxima 185.343 (M-40, pk 22,24-22,74). Tipo
+  de vía (capa 94) y provincia (capa 91) se cruzan por carretera + PK medio: 51 tramos sin tipo y
+  38 sin provincia (34 con `Titular` nulo). Se descartan 8 filas idénticas de la AC-11.
+  `imd_pesado` = IMD × `Pesados`/100 (porcentaje publicado) e `imd_ligero` el resto.
+- **`trafico-ccaa`**: de **7.869 a 13.324 tramos**; la base estatal va a 2024 y Madrid queda en
+  877 tramos (406 estatales + 471 autonómicos, 3.193 km). `PROVINCIA_A_CCAA` entiende ya las
+  formas de HERMES (Alicante, Castellón, Valencia, Álava) además de las cooficiales.
+- **Hueco conocido**: la capa 198 de HERMES no trae Ceuta ni Melilla (0 filas con `ML-%` ni con
+  `N-352/354/362`), y Baleares y Canarias no tienen red del Estado (transferida): al filtrar esas
+  comunidades solo queda la red autonómica que publique cada una.
+
 ## 24 de diciembre de 2026 · Aforos por estación (puntos) y serie 2018-2024 de Madrid
 
 - **Estaciones como punto (`trafico-estaciones`)**: la capa pasa de 1.074 a **1.547 estaciones**.
