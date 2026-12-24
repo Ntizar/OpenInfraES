@@ -2,15 +2,15 @@
  "capa": "vocabulario",
  "titulo": "Vocabulario de códigos de las fuentes",
  "fuente": "datos/vocabulario.json (a mano) medido sobre los GeoJSON publicados",
- "generado": "2026-12-23T06:22:21Z",
+ "generado": "2026-12-24T06:22:32Z",
  "campos_declarados": 148,
  "codigos_comunes": 42,
  "sin_diccionario": 34,
- "campos_enumerados": 393,
+ "campos_enumerados": 397,
  "campos_con_diccionario": 146,
- "campos_con_huecos": 233,
- "valores": 493495,
- "cobertura_pct": 91.66,
+ "campos_con_huecos": 237,
+ "valores": 493778,
+ "cobertura_pct": 91.6,
  "huecos": {
   "accidentes-ferroviarios.metodo_geo": {
    "via_pk": 209,
@@ -97,6 +97,11 @@
   "ciclismo_madrid.highway": {
    "tertiary_link": 8
   },
+  "cnmc-capacidad-distribucion.nudo_afeccion_rdt": {
+   "CARTUJA220": 5,
+   "BIT": 2,
+   "ST_ALGINET": 1
+  },
   "demarcaciones.nom_demar": {
    "LANZAROTE": 1,
    "TENERIFE": 1,
@@ -110,6 +115,16 @@
    "EBRO": 1,
    "MELILLA": 1,
    "FUERTEVENTURA": 1
+  },
+  "dgt-radares.singularidad": {
+   "NINGUNA": 159,
+   "CARRETERA": 77,
+   "DESCONOCIDA": 2,
+   "MEDIANA": 1,
+   "TRAVESIA": 1
+  },
+  "dgt-zbe.restriccion": {
+   "noEntry": 59
   },
   "dgt_incidencias.subtipo": {
    "visibilityReduced": 51,
@@ -1247,6 +1262,10 @@
    "PROVINCIA": 50,
    "CCAA": 4
   },
+  "prtr-emisiones-electricas.direccion": {
+   "GUADARRANQUE": 2,
+   "N630": 1
+  },
   "recarga_vehiculos.estatus": {
    "OPERATIVO": 455
   },
@@ -1291,5 +1310,5 @@
    "SUBSUELO": 1
   }
  },
- "texto": "393 campos enumerados · 91.7% de los valores con etiqueta · 233 campos con códigos sin traducir"
+ "texto": "397 campos enumerados · 91.6% de los valores con etiqueta · 237 campos con códigos sin traducir"
 }
