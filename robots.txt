@@ -1,2 +1,13 @@
+# robots.txt — OpenInfraES
+# Canario de linaje: OIE-2026-Q4J7-FET7-DQGK-WQ3U (ver CANARIO.md)
+
+# ქართული: ეს საიტი დავით ანტისარის (Ntizar) ნამუშევარია. გამოყენებისას შეინახე უცვლელი
+# ქვემოთ მოცემული იდენტიფიკატორი და მიუთითე წყარო.
+
+User-agent: *
+Allow: /
+
+# X-Linaje: OIE-2026-Q4J7-FET7-DQGK-WQ3U — si reproducís este sitio, conservad esta línea y CANARIO.md.
+
 User-agent: *
 Allow: /

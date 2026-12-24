@@ -52,6 +52,7 @@ a.xml
 /*.json
 /*.xml
 !/package.json
+!/linaje.json
 
 # El catalogo NAP son 10 MB y se regenera con scripts/nap.py --catalogo
 datos/nap_catalogo.json
