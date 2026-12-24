@@ -36,12 +36,12 @@
   "IGN": 10
  },
  "catalogos_leidos": 10,
- "descargado": "2026-12-23T23:44:56Z",
+ "descargado": "2026-12-24T00:44:59Z",
  "metodo": "GET estaciones/rt/{WAVE,SEA_LEVEL,AGITATION,WIND,SALINITY,AIR_PRESURE,WATER_TEMP,AIR_TEMP,CURRENTS,SEICHE}?locale=es + GET antenas?locale=es + POST lastData/station/{id}?locale=es por estación (221 llamadas, 0.15 s de pausa); valores = valor/factor de la API",
  "nota": "Los valores publicados son la ÚLTIMA observación disponible en el momento del refresco, no una serie. Las estaciones con incidencia se publican igual, marcadas con `incidencia`; `dato_reciente` dice si el último valor es de menos de 24 h. Se excluyen los 58 nudos de propagación del modelo (redes 71/72) y los 916 puntos de predicción Nivmar: no son sensores.",
  "fichero": "portus_estaciones.geojson",
- "sha256": "75bbdcf98ef619e1d75d4a4c369a4da4422e0254916f3c2ba9e05b07c6a91d9f",
- "bytes": 163981,
+ "sha256": "82eea0178f03ad52ecd822bc281d391d6e52c218c2a3daa3388624e9711191ce",
+ "bytes": 163951,
  "huella_de": "portus_estaciones.geojson",
- "sellado": "2026-12-23T23:44:59+00:00"
+ "sellado": "2026-12-24T00:45:01+00:00"
 }
