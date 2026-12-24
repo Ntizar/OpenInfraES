@@ -1,6 +1,6 @@
 {
  "paso": 0.05,
- "generado": "2026-12-24T10:43:17Z",
+ "generado": "2026-12-24T11:43:36Z",
  "capas": {
   "nucleos": {
    "total": 37469,
@@ -11,6 +11,11 @@
    "total": 1074,
    "celdas": 538,
    "bytes": 7772
+  },
+  "trafico-madrid-estaciones-anual": {
+   "total": 3187,
+   "celdas": 236,
+   "bytes": 3741
   },
   "dgt-electrolineras": {
    "total": 12144,
@@ -28,9 +33,9 @@
    "bytes": 64656
   },
   "gtfsrt": {
-   "total": 395,
-   "celdas": 198,
-   "bytes": 2978
+   "total": 415,
+   "celdas": 205,
+   "bytes": 3081
   },
   "calidad-aire-vivo": {
    "total": 546,
@@ -73,9 +78,9 @@
    "bytes": 2492
   },
   "opensky-vuelos": {
-   "total": 407,
-   "celdas": 368,
-   "bytes": 5480
+   "total": 449,
+   "celdas": 401,
+   "bytes": 5997
   }
  }
 }

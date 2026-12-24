@@ -1,0 +1,59 @@
+{
+ "fuente": "Comunidad de Madrid · Dirección General de Carreteras (IDEM), serie anual del estudio IMD",
+ "editor": "Comunidad de Madrid · DGC",
+ "url": "https://idem.comunidad.madrid/geoserver3/wfs (IDEM_V_DGC_TRAMOS_18 … _24 e IDEM_V_DGC_ESTACIONES_18 … _24)",
+ "licencia": "Reutilización con atribución (Ley 37/2007) · Comunidad de Madrid",
+ "descargado": "2026-12-24T11:32:06Z",
+ "actualizado": "2024-12-31",
+ "fecha_dato": "2018-2024 (una capa por año)",
+ "cobertura": "red autonómica de la Comunidad de Madrid · 7 años",
+ "metodo": "WFS 1.1.0 del GeoServer IDEM de la DGC, una capa por año en GeoJSON EPSG:4326 (…_18 = 2018 … …_24 = 2024). Tramos: se quitan las filas repetidas y los tramos sin geometría, redondeo a 4 decimales y un vértice cada ~50 m. Estaciones: un Point por estación y año (se quitan las filas idénticas repetidas: todas en 2021, dos en 2024); el código de estación se guarda como texto porque la fuente lo da entero hasta 2023.",
+ "fichero": "datos/trafico_madrid_anual.geojson",
+ "features": 3166,
+ "campos": "ccaa, provincia, anio, red, fuente, carretera, tipo, titular, pk_inicio, pk_fin, km, imd, pesados_pct",
+ "detalle": {
+  "2018": {
+   "features": 427,
+   "km": 2504.9,
+   "imd_media_km": 8587,
+   "sin_imd": 0
+  },
+  "2019": {
+   "features": 445,
+   "km": 2556.7,
+   "imd_media_km": 8818,
+   "sin_imd": 0
+  },
+  "2020": {
+   "features": 455,
+   "km": 2556.7,
+   "imd_media_km": 6997,
+   "sin_imd": 0
+  },
+  "2021": {
+   "features": 455,
+   "km": 2556.7,
+   "imd_media_km": 8353,
+   "sin_imd": 0
+  },
+  "2022": {
+   "features": 455,
+   "km": 2556.7,
+   "imd_media_km": 8455,
+   "sin_imd": 0
+  },
+  "2023": {
+   "features": 458,
+   "km": 2483.9,
+   "imd_media_km": 8519,
+   "sin_imd": 0
+  },
+  "2024": {
+   "features": 471,
+   "km": 2484.0,
+   "imd_media_km": 8956,
+   "sin_imd": 6
+  }
+ },
+ "nota": "Serie anual de la red autonómica: cada año es la capa del año, con su geometría y su IMD. El código de estación (ID_ESTACION) es el mismo entre años (434 de 473 estaciones aparecen los 7 años), así que la serie de un punto se lee cambiando de año en el visor o cruzando los GeoJSON por `estacion`. No hay serie anterior a 2018 en el GeoServer: la DGC publica una capa por año y empieza en …_18."
+}
