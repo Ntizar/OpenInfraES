@@ -2,9 +2,11 @@
 # -*- coding: utf-8 -*-
 """IMD de tráfico de las redes autonómicas -> datos/trafico_ccaa.geojson.
 
-Cada comunidad publica a su manera: la Comunitat Valenciana por WFS (GML, 2009-2025) y Aragón
-por ArcGIS REST (DGA 2022 y MITMA 2021). Este script los funde en una sola capa con dos campos
-que mandan: `ccaa` (para filtrar en el visor) y `anio` (para no disfrazar la fecha).
+Cada comunidad publica a su manera: la Comunitat Valenciana por WFS (GML, 2009-2025), Aragón
+por ArcGIS REST (DGA 2022 y MITMA 2021), Navarra por WFS IDENA, Bizkaia por ArcGIS de la DFB y
+la Comunidad de Madrid por el WFS del GeoServer IDEM de la DGC. Este script los funde en una
+sola capa con dos campos que mandan: `ccaa` (para filtrar en el visor) y `anio` (para no
+disfrazar la fecha).
 
 La DGT no publica intensidades y la IMD nacional del MITMA se quedó en 2021: lo fresco está en
 las comunidades.
@@ -371,14 +373,74 @@ def bizkaia():
     return salida
 
 
+# ------------------------------------------- Comunidad de Madrid (GeoServer IDEM · DGC)
+# El portal de datos abiertos (datos.comunidad.madrid, conjunto 1906160) solo da la media de la
+# red y los vehículos-km por año: no hay aforo por estación en CSV ni en JSON. El estudio anual
+# «Tráfico-IMD» sale en PDF sin capa de texto (es imagen) y el ZIP por carretera pesa 1,4 GB de
+# perfiles horarios. El dato por tramo con coordenadas está en el GeoServer del visor de
+# carreteras de la DGC (IDEM), que es de donde bebe ese PDF: WFS, GeoJSON, año en el nombre de
+# la capa (…_24 = 2024). Comprobado contra el estudio: la IMD media ponderada por km sale 8.952
+# y la de pesados 738, y el estudio publica 8.956 y 739.
+IDEM_WFS = ("https://idem.comunidad.madrid/geoserver3/wfs?service=WFS&version=1.1.0"
+            "&request=GetFeature&typeName=%s&outputFormat=application/json&srsName=EPSG:4326")
+MADRID_ANIO = 2024
+
+
+def madrid():
+    """WFS del GeoServer IDEM (DGC): ya trae GeoJSON en 4326 y la longitud del tramo.
+
+    `_tramos` parte los MultiLineString en un objeto por trozo; aquí se pide un tramo = un
+    objeto (si no, un tramo partido en dos sale dos veces y suma dos veces sus km).
+    """
+    capa = "IDEM_V_DGC_TRAMOS_%02d" % (MADRID_ANIO % 100)
+    d = json.loads(pide(IDEM_WFS % capa))
+    salida, vistos = [], set()
+    for f in d.get("features") or []:
+        a, g = f.get("properties") or {}, f.get("geometry") or {}
+        if not g.get("coordinates"):
+            continue
+        coords = g["coordinates"] if g.get("type", "").startswith("Multi") else [g["coordinates"]]
+        partes = [x for x in (limpia(p) for p in coords if len(p) >= 2) if len(x) >= 2]
+        if not partes:
+            continue
+        # La capa repite una fila (M-862: dos CDID distintos, misma estación y mismo PK).
+        clave = (a.get("ID_CTRA"), a.get("PK_INICIO"), a.get("PK_FIN"), a.get("ID_ESTACION"))
+        if clave in vistos:
+            continue
+        vistos.add(clave)
+        imd, pesado = entero(a.get("IMDXX")), entero(a.get("IMDPESXX"))
+        km = a.get("LONG_TRAMO")
+        salida.append({"type": "Feature",
+                       "geometry": ({"type": "LineString", "coordinates": partes[0]}
+                                    if len(partes) == 1 else
+                                    {"type": "MultiLineString", "coordinates": partes}),
+                       "properties": {
+                           "ccaa": "Comunidad de Madrid", "provincia": "Madrid",
+                           "anio": MADRID_ANIO, "red": "Autonómica",
+                           "fuente": "Comunidad de Madrid · DGC",
+                           "carretera": (a.get("ID_CTRA") or "").strip().replace("\n", "") or None,
+                           "tipo": a.get("CLASE"), "titular": "Comunidad de Madrid",
+                           "estacion": (str(a.get("ID_ESTACION"))
+                                        if a.get("ID_ESTACION") is not None else None),
+                           "pk_inicio": a.get("PK_INICIO"), "pk_fin": a.get("PK_FIN"),
+                           "km": round(km, 3) if km else largo_km(coords),
+                           "imd": imd,
+                           "pesados_pct": (round(100.0 * pesado / imd)
+                                           if (pesado is not None and imd) else None),
+                           "color": color(imd)}})
+    print("  Madrid %d: %d tramos" % (MADRID_ANIO, len(salida)))
+    return salida
+
+
 def main():
-    features = nacional() + valencia() + aragon() + navarra() + bizkaia()
+    features = nacional() + valencia() + aragon() + navarra() + bizkaia() + madrid()
     if len(features) < 800:
         raise SystemExit("solo %d tramos: no se publica" % len(features))
     ahora = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     with open(os.path.join(DEST, "trafico_ccaa.geojson"), "w", encoding="utf-8") as fh:
         json.dump({"type": "FeatureCollection", "generado": ahora,
-                   "fuente": "Red del Estado (MITMA 2021) y redes autonómicas (GVA 2025, DGA 2022)",
+                   "fuente": "Red del Estado (MITMA 2021) y redes autonómicas (GVA 2025, DGA 2022, "
+                             "Comunidad de Madrid 2024)",
                    "features": features}, fh, ensure_ascii=False, separators=(",", ":"))
     por_ccaa = {}
     for f in features:
@@ -399,17 +461,24 @@ def main():
     con_dato = {c: v for c, v in por_ccaa.items() if v["features"]}
     rec = {"fichero": "datos/trafico_ccaa.geojson", "features": len(features),
            "fuente": "Red del Estado (MITMA, 2021) + redes autonómicas de Comunitat Valenciana "
-                     "(GVA · ICV, 2025) y Aragón (DGA, 2022)",
-           "editor": "MITMA · DGC / GVA · Institut Cartogràfic Valencià / Gobierno de Aragón",
+                     "(GVA · ICV, 2025), Aragón (DGA, 2022), Navarra (2025), Bizkaia (2025) y "
+                     "Comunidad de Madrid (DGC · IDEM, 2024)",
+           "editor": "MITMA · DGC / GVA · Institut Cartogràfic Valencià / Gobierno de Aragón / "
+                     "Gobierno de Navarra / Diputación Foral de Bizkaia / Comunidad de Madrid · DGC",
            "url": "https://services1.arcgis.com/nCKYwcSONQTkPA4K/arcgis/rest/services/"
                   "Mapa_de_tráfico_de_la_DGC_2021/FeatureServer/0 · "
                   "https://terramapas.icv.gva.es/0902_Aforos · "
                   "https://idearagon.aragon.es/servicios/rest/services/CARRETERAS/"
-                  "AFOROS_ARAGON_GENERICO/MapServer",
-           "licencia": "Reutilización con atribución (Ley 37/2007) · MITMA, GVA y DGA",
+                  "AFOROS_ARAGON_GENERICO/MapServer · "
+                  "https://idena.navarra.es/ogc/wfs · "
+                  "https://geo.bizkaia.eus/arcgisserver/rest/services/Garraioa_Transporte/GHCN/"
+                  "MapServer · https://idem.comunidad.madrid/geoserver3/wfs",
+           "licencia": "Reutilización con atribución (Ley 37/2007) · MITMA, GVA, DGA, Navarra, "
+                       "Bizkaia y Comunidad de Madrid",
            "descargado": ahora,
            # La ficha del catalogo no debe vender frescura que no hay: la base estatal es de
-           # 2021 y solo dos comunidades van por delante. El año de cada tramo va en el popup.
+           # 2021 y solo unas pocas comunidades van por delante. El año de cada tramo va en el
+           # popup.
            "actualizado": "%d-12-31" % min(anios),
            "fecha_dato": "Estatal 2021 · %s" % " · ".join(
                "%s %d" % (c, max(por_ccaa[c]["anios"])) for c in propias),
@@ -417,8 +486,11 @@ def main():
                         % (len(con_dato), ", ".join(propias)),
            "metodo": "Estatal: trafico_imd.geojson (MITMA 2021, simplificado) con la provincia "
                      "traducida a comunidad. CV: WFS 2.0 ms:Aforos2025 en GML (posList lat/lon). "
-                     "AR: query f=json sobre AFOROS_ARAGON_GENERICO/1 (DGA 2022). Redondeo a 4 "
-                     "decimales y un vértice cada ~50 m.",
+                     "AR: query f=json sobre AFOROS_ARAGON_GENERICO/1 (DGA 2022). NA: WFS IDENA "
+                     "INFRAE_Lin_AforoTrafico_DT en GeoJSON. PV: ArcGIS GHCN/127 de la DFB. "
+                     "MD: WFS 1.1.0 del GeoServer IDEM de la DGC, IDEM_V_DGC_TRAMOS_24 en "
+                     "GeoJSON (2024; se quita una fila repetida y 4 tramos vienen sin "
+                     "geometría). Redondeo a 4 decimales y un vértice cada ~50 m.",
            "detalle": {c: {"features": v["features"], "anios": sorted(v["anios"]),
                            "km": round(v["km"], 1), "redes": sorted(x for x in v["redes"] if x)}
                        for c, v in sorted(por_ccaa.items())},
