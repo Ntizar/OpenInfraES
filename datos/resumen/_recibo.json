@@ -1,6 +1,6 @@
 {
  "paso": 0.05,
- "generado": "2026-12-24T11:43:36Z",
+ "generado": "2026-12-24T12:43:14Z",
  "capas": {
   "nucleos": {
    "total": 37469,
@@ -8,9 +8,9 @@
    "bytes": 182563
   },
   "trafico-estaciones": {
-   "total": 1074,
-   "celdas": 538,
-   "bytes": 7772
+   "total": 1547,
+   "celdas": 770,
+   "bytes": 11249
   },
   "trafico-madrid-estaciones-anual": {
    "total": 3187,
@@ -33,9 +33,9 @@
    "bytes": 64656
   },
   "gtfsrt": {
-   "total": 415,
-   "celdas": 205,
-   "bytes": 3081
+   "total": 437,
+   "celdas": 206,
+   "bytes": 3098
   },
   "calidad-aire-vivo": {
    "total": 546,
@@ -48,9 +48,9 @@
    "bytes": 448
   },
   "sismos": {
-   "total": 73,
-   "celdas": 59,
-   "bytes": 940
+   "total": 74,
+   "celdas": 60,
+   "bytes": 955
   },
   "patrimonio-ign": {
    "total": 20116,
@@ -78,9 +78,9 @@
    "bytes": 2492
   },
   "opensky-vuelos": {
-   "total": 449,
-   "celdas": 401,
-   "bytes": 5997
+   "total": 456,
+   "celdas": 416,
+   "bytes": 6220
   }
  }
 }
