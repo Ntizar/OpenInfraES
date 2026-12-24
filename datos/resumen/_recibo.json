@@ -1,36 +1,11 @@
 {
  "paso": 0.05,
- "generado": "2026-12-24T06:43:12Z",
+ "generado": "2026-12-24T07:43:12Z",
  "capas": {
-  "nucleos": {
-   "total": 37469,
-   "celdas": 12203,
-   "bytes": 182563
-  },
-  "trafico-estaciones": {
-   "total": 1074,
-   "celdas": 538,
-   "bytes": 7772
-  },
-  "dgt-electrolineras": {
-   "total": 12144,
-   "celdas": 2793,
-   "bytes": 41705
-  },
-  "paradas-autobus": {
-   "total": 207881,
-   "celdas": 8934,
-   "bytes": 134875
-  },
-  "carburantes": {
-   "total": 11466,
-   "celdas": 4328,
-   "bytes": 64656
-  },
   "gtfsrt": {
-   "total": 478,
-   "celdas": 225,
-   "bytes": 3380
+   "total": 462,
+   "celdas": 224,
+   "bytes": 3355
   },
   "calidad-aire-vivo": {
    "total": 535,
@@ -43,29 +18,9 @@
    "bytes": 448
   },
   "sismos": {
-   "total": 71,
-   "celdas": 57,
-   "bytes": 910
-  },
-  "patrimonio-ign": {
-   "total": 20116,
-   "celdas": 8157,
-   "bytes": 121286
-  },
-  "ciudad-cementerios": {
-   "total": 19242,
-   "celdas": 10468,
-   "bytes": 155952
-  },
-  "ciudad-docencia": {
-   "total": 33232,
-   "celdas": 5452,
-   "bytes": 81906
-  },
-  "cimas-ign": {
-   "total": 14793,
-   "celdas": 6370,
-   "bytes": 94694
+   "total": 72,
+   "celdas": 58,
+   "bytes": 923
   },
   "portus-estaciones": {
    "total": 241,
@@ -73,9 +28,9 @@
    "bytes": 2492
   },
   "opensky-vuelos": {
-   "total": 296,
-   "celdas": 268,
-   "bytes": 3991
+   "total": 354,
+   "celdas": 330,
+   "bytes": 4935
   }
  }
 }
