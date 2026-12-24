@@ -1,5 +1,20 @@
 # Cambios
 
+## 24 de diciembre de 2026 · IMD de la red autonómica de Madrid (DGC 2024)
+
+- **Tráfico (`trafico-ccaa`)**: la Comunidad de Madrid entra con **471 tramos** de su red propia
+  (2.484 km, 197 carreteras, año 2024) y se suma a los 208 estatales de 2021 que ya había; la capa
+  pasa de 7.398 a **7.869 tramos**. Fuente: WFS del GeoServer público del visor de carreteras de la
+  DGC (`idem.comunidad.madrid/geoserver3`, capa `IDEM_V_DGC_TRAMOS_24`, GeoJSON, sin clave), que es
+  de donde bebe el estudio «Tráfico-IMD». Contrastado con el estudio: la IMD media ponderada por km
+  da 8.952 y los pesados 738 (el estudio publica 8.956 y 739); M-45 125.759 en el pk 8,3-9,05 y
+  M-607 100.804 en el 13,66-17.
+- **Por qué no el portal ni el PDF**: el conjunto 1906160 de `datos.comunidad.madrid` solo trae la
+  media de la red y los vehículos-km por año (no hay aforo por estación, aunque el CSV y el JSON
+  existan); el PDF anual (26 MB) es imagen sin capa de texto y el ZIP por carretera pesa 1,4 GB de
+  perfiles horarios. Se cae 1 fila repetida (M-862) y 4 tramos sin geometría; 6 tramos con IMD
+  nulo se quedan con `imd: null`, no a cero.
+
 ## 21 de diciembre de 2026 · OpenInfraES se presenta como agrupador de datos para agentes
 
 - **README**: reescrito con el título que explica lo que es —«OpenInfraES — el agrupador de datos de
