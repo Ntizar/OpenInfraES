@@ -1,8 +1,8 @@
 # Cobertura de OpenInfraES
 
-_Generado el 24-12-2026 10:16 UTC por `scripts/coverage.py` desde `datos/catalogo.json`. El estado vivo está en `/api/salud`; esto es la matriz estática._
+_Generado el 24-12-2026 11:34 UTC por `scripts/coverage.py` desde `datos/catalogo.json`. El estado vivo está en `/api/salud`; esto es la matriz estática._
 
-**485 entradas de catálogo** · 1,247,855 objetos · 27 grupos · 44 organismos · **11 caducadas** · 33 sin TTL declarado
+**487 entradas de catálogo** · 1,254,707 objetos · 27 grupos · 43 organismos · **11 caducadas** · 33 sin TTL declarado
 
 ## Caducadas
 
@@ -24,7 +24,7 @@ _Generado el 24-12-2026 10:16 UTC por `scripts/coverage.py` desde `datos/catalog
 
 | grupo | capas | caducadas |
 |---|---|---|
-| Transporte | 127 | 1 |
+| Transporte | 129 | 1 |
 | Agua | 103 | 2 |
 | Costas | 45 | 1 |
 | Medio ambiente | 32 | 0 |
@@ -60,8 +60,8 @@ _Generado el 24-12-2026 10:16 UTC por `scripts/coverage.py` desde `datos/catalog
 | MITMA | 94 |
 | IGN | 38 |
 | OpenStreetMap | 17 |
+| Comunidad de Madrid | 14 |
 | DGT | 13 |
-| Comunidad de Madrid | 11 |
 | REE | 10 |
 | INE / Eurostat | 8 |
 | IGME | 6 |
@@ -99,13 +99,12 @@ _Generado el 24-12-2026 10:16 UTC por `scripts/coverage.py` desde `datos/catalog
 | OpenSky Network | 1 |
 | EMSC-CSEM | 1 |
 | Justicia | 1 |
-| Cabildo de Tenerife · Servicio Técnico de Carreteras y Movilidad (2025) y Generalitat de Catalunya · Servei Català de Trànsit (2022) | 1 |
 
 ## Por TTL declarado
 
 | TTL | capas |
 |---|---|
-| anual | 249 |
+| anual | 251 |
 | mensual | 126 |
 | trimestral | 54 |
 | semestral | 38 |
@@ -120,7 +119,7 @@ _Generado el 24-12-2026 10:16 UTC por `scripts/coverage.py` desde `datos/catalog
 |---|---|---|---|---|---|---|---|
 | `agua-embalsada` | None | MITECO | semestral | 2026-11-23 | 31 | 402 | ok |
 | `almacenamiento-petrolifero` | None | CORES | semestral | 2026-09-22 | 93 | 133 | ok |
-| `clima` | None | Open-Meteo | anual | 2026-12-24T10:30 | -1 | 52 | ok |
+| `clima` | None | Open-Meteo | anual | 2026-12-24T11:30 | 0 | 52 | ok |
 | `electricidad-interconexiones` | None | REE | semestral | 2026-08-06 | 140 | 5 | ok |
 | `gas-almacenamiento` | None | Enagás | semestral | 2026-08-09 | 137 | 5 | ok |
 | `gas-regasificacion` | None | Enagás | semestral | 2026-09-22 | 93 | 7 | ok |
@@ -264,8 +263,8 @@ _Generado el 24-12-2026 10:16 UTC por `scripts/coverage.py` desde `datos/catalog
 | `aemet-estaciones` | Clima | AEMET | diario | 2026-12-23 | 1 | 848 | CADUCADA |
 | `aemet-municipios` | Clima | AEMET | diario | 2026-12-23 | 1 | 1746 | CADUCADA |
 | `clima-provincias` | Clima | Open-Meteo | anual | 2026-12-16T13:30 | 7 | 52 | ok |
-| `clima-temperatura` | Clima | Open-Meteo | vivo | 2026-12-24T10:30 | -1 | 52 | ok |
-| `clima-viento` | Clima | Open-Meteo | vivo | 2026-12-24T10:30 | -1 | 52 | ok |
+| `clima-temperatura` | Clima | Open-Meteo | vivo | 2026-12-24T11:30 | 0 | 52 | ok |
+| `clima-viento` | Clima | Open-Meteo | vivo | 2026-12-24T11:30 | 0 | 52 | ok |
 | `miteco-aemet-estaciones-auto` | Clima | MITECO | anual | None | None | 852 | ok |
 | `miteco-aemet-estaciones-comp` | Clima | MITECO | anual | None | None | 111 | ok |
 | `miteco-aemet-estaciones-pluv` | Clima | MITECO | anual | None | None | 2362 | ok |
@@ -379,12 +378,12 @@ _Generado el 24-12-2026 10:16 UTC por `scripts/coverage.py` desde `datos/catalog
 | `movimientos-terreno` | Geología | IGME | anual | 2026-12-19 | 5 | 4533 | ok |
 | `permeabilidad-1m` | Geología | IGME | anual | 2026-12-19 | 5 | 2310 | ok |
 | `flota-espanola` | Mar | MAPA | mensual | None | None | 14724 | sin TTL |
-| `portus-estaciones` | Mar | Puertos del Estado | horario | 2026-12-24T09:44:59Z | 0 | 241 | ok |
+| `portus-estaciones` | Mar | Puertos del Estado | horario | 2026-12-24T10:44:58Z | 0 | 241 | ok |
 | `portus-sst` | Mar | Puertos del Estado | diario | 2026-12-22T00:00:00Z | 2 | 0 | CADUCADA |
 | `aeropuertos-evaluacion` | Medio ambiente | MITECO | mensual | None | None | 13 | sin TTL |
 | `aglomeraciones-ruido` | Medio ambiente | MITECO | mensual | None | None | 25 | sin TTL |
 | `calidad-aire-estaciones` | Medio ambiente | MITECO | trimestral | None | 31 | 783 | ok |
-| `calidad-aire-vivo` | Medio ambiente | MITECO | horario | 2026-12-24T08:00:00 | 0 | 535 | ok |
+| `calidad-aire-vivo` | Medio ambiente | MITECO | horario | 2026-12-24T09:00:00 | 0 | 546 | ok |
 | `calidad-paisaje-madrid` | Medio ambiente | Comunidad de Madrid | mensual | 2026-12-17 | 7 | 237 | sin TTL |
 | `espacios-protegidos` | Medio ambiente | IGN | trimestral | 2026-12-21T04:33:04Z | 3 | 873 | ok |
 | `estaciones-calidad-aire` | Medio ambiente | MITECO | trimestral | None | None | 775 | ok |
@@ -427,7 +426,7 @@ _Generado el 24-12-2026 10:16 UTC por `scripts/coverage.py` desde `datos/catalog
 | `aemet-zonas` | Riesgo | AEMET | semanal | 20261213 | 11 | 17 | CADUCADA |
 | `alertas-gdacs` | Riesgo | GDACS — Comisión Europea (JRC) | trimestral | 2026-11-17T07:43 | 37 | 1 | ok |
 | `fallas-qafi` | Riesgo | IGME · QAFI | anual | 2026-11-25T21:52:28Z | 28 | 201 | ok |
-| `incendios-activos` | Riesgo | NASA FIRMS | horario | 2026-12-24T09:43:17Z | 0 | 26 | ok |
+| `incendios-activos` | Riesgo | NASA FIRMS | horario | 2026-12-24T10:43:14Z | 0 | 26 | ok |
 | `incendios-effis` | Riesgo | Copernicus EMS | trimestral | 2026-11-25T21:08:59Z | 28 | 9952 | ok |
 | `sismos` | Riesgo | EMSC-CSEM | semanal | 2026-12-24 | 0 | 73 | ok |
 | `inundacion-costera` | Riesgo de inundación | MITECO | anual | None | None | None | ok |
@@ -497,7 +496,7 @@ _Generado el 24-12-2026 10:16 UTC por `scripts/coverage.py` desde `datos/catalog
 | `euskadi-camaras` | Transporte | DGT | trimestral | None | 0 | 131 | ok |
 | `faros` | Transporte | IGN | trimestral | None | 29 | 278 | ok |
 | `ferris-ign` | Transporte | IGN | anual | None | 30 | 58 | ok |
-| `gtfsrt` | Transporte | Renfe | horario | 2026-12-24T09:43:03 | 0 | 408 | ok |
+| `gtfsrt` | Transporte | Renfe | horario | 2026-12-24T10:43:03 | 0 | 395 | ok |
 | `hermes-actuaciones-sv` | Transporte | MITMA | mensual | None | 3 | 196 | ok |
 | `hermes-aerodromo-afis` | Transporte | MITMA | mensual | None | 3 | 49 | ok |
 | `hermes-aerodromo-app` | Transporte | MITMA | mensual | None | 3 | 49 | ok |
@@ -568,7 +567,7 @@ _Generado el 24-12-2026 10:16 UTC por `scripts/coverage.py` desde `datos/catalog
 | `nap-lineas-cercanias` | Transporte | MITMA | trimestral | 2026-11-18T22:54:50 | 35 | 135 | ok |
 | `nap-lineas-metro` | Transporte | MITMA | trimestral | 2026-11-18T22:54:27 | 35 | 30 | ok |
 | `nap-metro` | Transporte | MITMA | trimestral | None | 0 | 1050 | ok |
-| `opensky-vuelos` | Transporte | OpenSky Network | horario | 2026-12-24 | None | 379 | ok |
+| `opensky-vuelos` | Transporte | OpenSky Network | horario | 2026-12-24 | None | 407 | ok |
 | `otle-aeropuertos` | Transporte | MITMA | anual | 2026-12-15 (año 2025, último publicado) | 9 | 44 | ok |
 | `otle-puertos` | Transporte | MITMA | anual | 2026-12-15 (año 2025 mercancías, 2025 pasajeros) | 9 | 28 | ok |
 | `paradas-autobus` | Transporte | OpenStreetMap | trimestral | 2026-12-21T11:40:06Z | 2 | 207881 | ok |
@@ -585,8 +584,10 @@ _Generado el 24-12-2026 10:16 UTC por `scripts/coverage.py` desde `datos/catalog
 | `terminales-aero` | Transporte | MITMA | trimestral | None | 0 | 102 | ok |
 | `terminales-puerto` | Transporte | MITMA | trimestral | None | 0 | 440 | ok |
 | `trafico-ccaa` | Transporte | MITMA | anual | Estatal 2021 · Aragón 2022 · Comunidad de Madrid 2024 · Comunitat Valenciana 2025 · Navarra 2025 · País Vasco 2025 | 0 | 7869 | ok |
-| `trafico-estaciones` | Transporte | Cabildo de Tenerife · Servicio Técnico de Carreteras y Movilidad (2025) y Generalitat de Catalunya · Servei Català de Trànsit (2022) | anual | Canarias 2025 · Cataluña 2022 | 28 | 1074 | ok |
+| `trafico-estaciones` | Transporte | Comunidad de Madrid | anual | Canarias 2025 · Cataluña 2022 · Comunidad de Madrid 2024 | 0 | 1547 | ok |
 | `trafico-imd` | Transporte | MITMA | anual | 2026-11-29T20:03:22Z | 24 | 4921 | ok |
+| `trafico-madrid-anual` | Transporte | Comunidad de Madrid | anual | 2018-2024 (una capa por año) | 0 | 3166 | ok |
+| `trafico-madrid-estaciones-anual` | Transporte | Comunidad de Madrid | anual | 2018-2024 (una capa por año) | 0 | 3187 | ok |
 | `tuneles-rce` | Transporte | MITMA | mensual | None | None | 366 | ok |
 | `vias-verdes` | Transporte | IGN | anual | None | 30 | 142 | ok |
 | `zonas-portuarias` | Transporte | Puertos del Estado | mensual | None | None | 66 | sin TTL |

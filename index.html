@@ -2582,16 +2582,45 @@ const CAPAS = [
                tipo:"Tipo de vía", titular:"Titular",
                pk_inicio:"PK inicio", pk_fin:"PK fin", km:"Longitud (km)", imd:"IMD (veh/día)",
                pesados_pct:"Pesados (%)"} },
-  { id:"trafico-estaciones", grupo:"Transporte",subgrupo:"Tráfico y movilidad viaria", label:"Aforos por estación · Tenerife 2025 · Cataluña 2022", tipo:"punto", on:false,
+  { id:"trafico-estaciones", grupo:"Transporte",subgrupo:"Tráfico y movilidad viaria", label:"Aforos por estación · Tenerife 2025 · Cataluña 2022 · Madrid 2024", tipo:"punto", on:false,
     color:"#ef4444", fichero:"datos/trafico_estaciones.geojson", carpeta:"datos/trafico-estaciones", radio:3, zoomMin:7, ocultaHasta:7,
     popupTitulo:"carretera", colorCampo:"color", filtroCampo:{campo:"ccaa", etiqueta:"Comunidad"},
     nota:"IMD en vehículos/día, por estación de aforo",
     rampa:[{color:"#22c55e",etiqueta:"menos de 2.000"},{color:"#84cc16",etiqueta:"2.000 – 5.000"},
            {color:"#eab308",etiqueta:"5.000 – 10.000"},{color:"#f97316",etiqueta:"10.000 – 25.000"},
            {color:"#ef4444",etiqueta:"25.000 – 50.000"},{color:"#7f1d1d",etiqueta:"50.000 o más"}],
-    campos:["ccaa","provincia","anio","red","fuente","estacion","tipo","imd","pesados_pct"],
+    campos:["ccaa","provincia","anio","red","fuente","estacion","tipo","tipo_estacion","km","imd","pesados_pct"],
     etiquetas:{ccaa:"Comunidad", provincia:"Isla o provincia", anio:"Año del aforo", red:"Red",
                fuente:"Fuente del dato", estacion:"Estación", tipo:"Tramo",
+               tipo_estacion:"Tipo de estación", km:"Punto kilométrico",
+               imd:"IMD · veh/día", pesados_pct:"% de pesados"} },
+  /* Serie anual de la red autonómica de Madrid (2018–2024): una capa por año en el GeoServer de
+     la DGC. El filtro es el AÑO, no la comunidad, y arranca en el más reciente (`defecto`): la
+     capa está partida por año, así que encenderla baja y pinta solo ese año. Las dos capas son
+     la misma fuente que `trafico-ccaa` / `trafico-estaciones` para Madrid, pero con el histórico. */
+  { id:"trafico-madrid-anual", grupo:"Transporte",subgrupo:"Tráfico y movilidad viaria", label:"IMD de Madrid por año · red autonómica (2018–2024)", tipo:"linea", on:false,
+    color:"#f97316", fichero:"datos/trafico_madrid_anual.geojson", carpeta:"datos/trafico-madrid-anual", peso:2.6, opacidad:.9, zoomMin:9,
+    popupTitulo:"carretera", colorCampo:"color",
+    filtroCampo:{campo:"anio", etiqueta:"Año del aforo", defecto:"2024", todas:"Todos los años"},
+    nota:"Un tramo y un año por objeto · el selector de arriba cambia el año (2018 a 2024)",
+    rampa:[{color:"#22c55e",etiqueta:"menos de 2.000"},{color:"#84cc16",etiqueta:"2.000 – 5.000"},
+           {color:"#eab308",etiqueta:"5.000 – 10.000"},{color:"#f97316",etiqueta:"10.000 – 25.000"},
+           {color:"#ef4444",etiqueta:"25.000 – 50.000"},{color:"#7f1d1d",etiqueta:"50.000 o más"}],
+    campos:["anio","red","fuente","carretera","tipo","titular","pk_inicio","pk_fin","km","imd","pesados_pct"],
+    etiquetas:{anio:"Año del aforo", red:"Red", fuente:"Fuente del dato", tipo:"Tipo de vía",
+               titular:"Titular", pk_inicio:"PK inicio", pk_fin:"PK fin", km:"Longitud (km)",
+               imd:"IMD (veh/día)", pesados_pct:"Pesados (%)"} },
+  { id:"trafico-madrid-estaciones-anual", grupo:"Transporte",subgrupo:"Tráfico y movilidad viaria", label:"Estaciones de aforo de Madrid por año (2018–2024)", tipo:"punto", on:false,
+    color:"#ef4444", fichero:"datos/trafico_madrid_estaciones_anual.geojson", carpeta:"datos/trafico-madrid-estaciones-anual", radio:3, zoomMin:7, ocultaHasta:7,
+    popupTitulo:"carretera", colorCampo:"color",
+    filtroCampo:{campo:"anio", etiqueta:"Año del aforo", defecto:"2024", todas:"Todos los años"},
+    nota:"Una estación y un año por punto · el selector de arriba cambia el año (2018 a 2024)",
+    rampa:[{color:"#22c55e",etiqueta:"menos de 2.000"},{color:"#84cc16",etiqueta:"2.000 – 5.000"},
+           {color:"#eab308",etiqueta:"5.000 – 10.000"},{color:"#f97316",etiqueta:"10.000 – 25.000"},
+           {color:"#ef4444",etiqueta:"25.000 – 50.000"},{color:"#7f1d1d",etiqueta:"50.000 o más"}],
+    campos:["anio","red","fuente","estacion","tipo","tipo_estacion","km","imd","pesados_pct"],
+    etiquetas:{anio:"Año del aforo", red:"Red", fuente:"Fuente del dato", estacion:"Estación",
+               tipo:"Tramo", tipo_estacion:"Tipo de estación", km:"Punto kilométrico",
                imd:"IMD · veh/día", pesados_pct:"% de pesados"} },
   /* Transporte del NAP en teselas vectoriales (207.943 paradas, 31.970 rutas). Vivían en un panel
      aparte que se abría con el botón 🚌 —un segundo visor dentro del visor—; ahora son capas del
@@ -7280,15 +7309,21 @@ function objetoVector(c, grande, destino) {
    La capa lo declara: `filtroCampo:{campo:"ccaa", etiqueta:"Comunidad"}`. El selector se llena
    con los valores que trae el dato y repinta solo lo elegido; «Todas» devuelve la capa entera.
    No se descarga nada de nuevo: se filtra en memoria sobre `c.__feats`. */
-const FILTRO = { valor: "*" };
+const FILTRO = { valor: "*", capa: null, seq: 0 };
 
 function capaFiltrable() {
+  // Si hay mas de una capa filtrable encendida manda la ultima que se encendio: su selector es
+  // el que se ve. Antes mandaba el orden de CAPAS y, con la serie anual de Madrid y la de
+  // comunidades a la vez, elegir «Comunidad de Madrid» le mandaba ese texto a una capa cuyo
+  // campo de filtro es el año.
+  let mejor = null;
   for (const c of CAPAS) {
     if (!c.filtroCampo || !capas[c.id] || !mapa.hasLayer(capas[c.id])) continue;
     // Con la capa partida basta el indice: las comunidades se listan sin esperar a los datos.
-    if ((c.__feats && c.__feats.length) || c.__idx) return c;
+    if (!((c.__feats && c.__feats.length) || c.__idx)) continue;
+    if (!mejor || (c.__filtroOrden || 0) > (mejor.__filtroOrden || 0)) mejor = c;
   }
-  return null;
+  return mejor;
 }
 
 function pintarFiltro() {
@@ -7297,6 +7332,12 @@ function pintarFiltro() {
   const c = capaFiltrable();
   if (!c) { caja.hidden = true; return; }
   const campo = c.filtroCampo.campo;
+  // Cada capa filtrable arranca con SU valor (`defecto`, p. ej. el ano mas reciente de la serie
+  // anual): el valor de la capa anterior no se le pega.
+  if (FILTRO.capa !== c.id) {
+    FILTRO.capa = c.id;
+    FILTRO.valor = c.filtroCampo.defecto || "*";
+  }
   // Con la capa partida las opciones salen del indice: se listan las 17 comunidades sin haber
   // descargado ni un trozo, y «Todas» enseña el total real, no lo que va llegando.
   const vals = c.__idx
@@ -7307,7 +7348,7 @@ function pintarFiltro() {
         .sort((a, b) => String(a).localeCompare(String(b), "es"));
   const total = c.__idx ? c.__idx.total : (c.__feats || []).length;
   caja.innerHTML = `<label for="filtro-sel">${esc(c.filtroCampo.etiqueta || nombreCampo(campo))}</label>` +
-    `<select id="filtro-sel"><option value="*">Todas (${nf(total)})</option>` +
+    `<select id="filtro-sel"><option value="*">${esc(c.filtroCampo.todas || "Todas")} (${nf(total)})</option>` +
     vals.map(v => `<option value="${esc(v)}"` +
       `${String(v) === FILTRO.valor ? " selected" : ""}>${esc(v)}</option>`).join("") + "</select>";
   caja.hidden = false;
@@ -8022,6 +8063,9 @@ function ponerCapa(id, on, silencioso) {
      España encendía el check y no aparecía nada, y el usuario concluía que la capa está vacía. */
   c.__manual = !!on;
   if (on) {
+    // Marca de orden para `capaFiltrable`: entre varias capas filtrables encendidas manda la
+    // ultima que se encendio (su filtro es el que se ve en la caja).
+    if (c.filtroCampo) c.__filtroOrden = ++FILTRO.seq;
     /* Ni se dibuja ni se descarga aquí: lo decide `aplicarBandaZoom` con la banda de zoom y el
        turno de capas de puntos. Encender veinte capas de golpe ya no baja veinte ficheros ni
        monta veinte capas de burbujas. */

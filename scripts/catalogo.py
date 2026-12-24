@@ -562,6 +562,12 @@ LICENCIA_POR_CAPA = {
     # «reutilización» donde dice «no comercial».
     "opensky-vuelos": ("si", "CC BY-NC-SA 4.0 · OpenSky Network (no comercial)",
                        "https://opensky-network.org/about/terms-of-service"),
+    # Serie anual de la red autonómica de Madrid (GeoServer IDEM de la DGC, 2018-2024): el dato
+    # se reutiliza con atribución (Ley 37/2007) y el estudio IMD es la referencia que da la DGC.
+    "trafico-madrid-anual": ("si", "Reutilización con atribución (Ley 37/2007) · Comunidad de Madrid",
+                             "https://www.comunidad.madrid/transporte/estudio-intensidad-media-diaria-vehiculos-imd"),
+    "trafico-madrid-estaciones-anual": ("si", "Reutilización con atribución (Ley 37/2007) · Comunidad de Madrid",
+                                        "https://www.comunidad.madrid/transporte/estudio-intensidad-media-diaria-vehiculos-imd"),
 }
 
 

@@ -386,13 +386,15 @@ IDEM_WFS = ("https://idem.comunidad.madrid/geoserver3/wfs?service=WFS&version=1.
 MADRID_ANIO = 2024
 
 
-def madrid():
+def madrid(anio=MADRID_ANIO):
     """WFS del GeoServer IDEM (DGC): ya trae GeoJSON en 4326 y la longitud del tramo.
 
     `_tramos` parte los MultiLineString en un objeto por trozo; aquí se pide un tramo = un
     objeto (si no, un tramo partido en dos sale dos veces y suma dos veces sus km).
+    La capa lleva el año en el nombre (…_24 = 2024) y hay una por año desde 2018: la serie
+    anual entera se arma llamando a esta función año a año (ver `trafico_madrid_anual.py`).
     """
-    capa = "IDEM_V_DGC_TRAMOS_%02d" % (MADRID_ANIO % 100)
+    capa = "IDEM_V_DGC_TRAMOS_%02d" % (anio % 100)
     d = json.loads(pide(IDEM_WFS % capa))
     salida, vistos = [], set()
     for f in d.get("features") or []:
@@ -416,7 +418,7 @@ def madrid():
                                     {"type": "MultiLineString", "coordinates": partes}),
                        "properties": {
                            "ccaa": "Comunidad de Madrid", "provincia": "Madrid",
-                           "anio": MADRID_ANIO, "red": "Autonómica",
+                           "anio": anio, "red": "Autonómica",
                            "fuente": "Comunidad de Madrid · DGC",
                            "carretera": (a.get("ID_CTRA") or "").strip().replace("\n", "") or None,
                            "tipo": a.get("CLASE"), "titular": "Comunidad de Madrid",
@@ -428,7 +430,7 @@ def madrid():
                            "pesados_pct": (round(100.0 * pesado / imd)
                                            if (pesado is not None and imd) else None),
                            "color": color(imd)}})
-    print("  Madrid %d: %d tramos" % (MADRID_ANIO, len(salida)))
+    print("  Madrid %d: %d tramos" % (anio, len(salida)))
     return salida
 
 

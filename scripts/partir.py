@@ -21,6 +21,9 @@ DEST = os.path.join(RAIZ, "datos")
 PARTIR = [
     ("trafico-ccaa", "trafico_ccaa.geojson", "ccaa", "ccaa"),
     ("trafico-estaciones", "trafico_estaciones.geojson", "ccaa", "ccaa"),
+    # Serie anual de Madrid: se parte por año, no por comunidad (2018 … 2024).
+    ("trafico-madrid-anual", "trafico_madrid_anual.geojson", "anio", "anio"),
+    ("trafico-madrid-estaciones-anual", "trafico_madrid_estaciones_anual.geojson", "anio", "anio"),
     ("municipios", "municipios.geojson", "provincia", "provincia_nombre"),
     ("nucleos", "nucleos.geojson", "provincia", "provincia"),
     ("ciudad-docencia", "ciudad_docencia.geojson", "provincia", "provincia"),

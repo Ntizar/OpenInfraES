@@ -48,5 +48,17 @@
    "sin_imd": 7
   }
  },
- "nota": "Los puntos de aforo de la DGC, uno por estación y año. `ID_ESTACION` es el código de la DGC; el punto es el mismo entre años, así que la serie de un punto se lee cambiando de año. Serie anual de la red autonómica: cada año es la capa del año, con su geometría y su IMD. El código de estación (ID_ESTACION) es el mismo entre años (434 de 473 estaciones aparecen los 7 años), así que la serie de un punto se lee cambiando de año en el visor o cruzando los GeoJSON por `estacion`. No hay serie anterior a 2018 en el GeoServer: la DGC publica una capa por año y empieza en …_18."
+ "nota": "Los puntos de aforo de la DGC, uno por estación y año. `ID_ESTACION` es el código de la DGC; el punto es el mismo entre años, así que la serie de un punto se lee cambiando de año. Serie anual de la red autonómica: cada año es la capa del año, con su geometría y su IMD. El código de estación (ID_ESTACION) es el mismo entre años (434 de 473 estaciones aparecen los 7 años), así que la serie de un punto se lee cambiando de año en el visor o cruzando los GeoJSON por `estacion`. No hay serie anterior a 2018 en el GeoServer: la DGC publica una capa por año y empieza en …_18.",
+ "huellas": {
+  "2018.geojson": "8e250de70fa79590645d0eebf34811462aa6fb33ae5d5d6518c99b7032718a2a",
+  "2019.geojson": "a735390b8ec987f5ed45887a20ce3076365c66a79dc4c609816a485a6139dab9",
+  "2020.geojson": "eb35b4b8355cb9818b3d726878ea6f248e6afc9692376d464e71a0fe1e032b9a",
+  "2021.geojson": "dc54091a96fea89e9b0d6bb03f7589ed09435cb2c6931e145cc7f0ab1f18702a",
+  "2022.geojson": "a1d1988976844c025733672625d0bb568647517f5c0dcff39be102e22c82d9ff",
+  "2023.geojson": "808adc10476c486785602fc220c281cc49e1f2fceb0b26f1ca75e7e5d0be6302",
+  "2024.geojson": "be0595b5d31d39b8d823cbdfdbb608b8ec4071dfefa3bc642a9a5b84d96bed4a",
+  "trafico_madrid_estaciones_anual.geojson": "ef41652c276f3e08f42b148336d9da9507e79a683d5abf90dd4cb12dc50330c5"
+ },
+ "huellas_bytes": 2517629,
+ "sellado": "2026-12-24T11:47:56+00:00"
 }

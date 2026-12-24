@@ -2311,7 +2311,7 @@
    "fuente": "NASA FIRMS",
    "editor": "NASA LANCE / EOSDIS",
    "licencia": "Datos abiertos NASA (FIRMS/LANCE) · atribución «NASA FIRMS»",
-   "actualizado": "2026-12-24T09:43:17Z",
+   "actualizado": "2026-12-24T11:43:31Z",
    "descargado": "2026-12-24",
    "features": 26,
    "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/",
@@ -2328,16 +2328,16 @@
    "fuente": "MITECO",
    "editor": "MITECO · Índice Nacional de Calidad del Aire",
    "licencia": "Reutilización libre con atribución (© MITECO)",
-   "actualizado": "2026-12-24T08:00:00",
+   "actualizado": "2026-12-24T10:00:00",
    "descargado": "2026-12-24",
-   "features": 535,
+   "features": 546,
    "url": "https://ica.miteco.es/datos/ica-ultima-hora.csv",
    "metodo": "CSV nacional de la última hora; índice ≥10 se divide entre 10 y se marca parcial",
    "aviso": "Datos provisionales y no validados, y el índice es el peor de los contaminantes de esa estación (PM10, PM2,5, O3, NO2, SO2). Una estación «parcial» midió menos contaminantes de los que puede medir.",
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "Fichero descargado del organismo",
-   "bytes": 169612
+   "bytes": 172542
   },
   "peajes": {
    "capa": "peajes",
@@ -2379,7 +2379,7 @@
    "fuente": "Puertos del Estado",
    "editor": "Puertos del Estado · Portus (REDCOS, REDEXT, REDMAR, REMPOR, REDRAD y redes externas)",
    "licencia": "Restringida · Puertos del Estado: uso personal con atribución, sin transferencia a terceros (FAQ de Portus)",
-   "actualizado": "2026-12-24T09:44:59Z",
+   "actualizado": "2026-12-24T11:45:25Z",
    "descargado": "2026-12-24",
    "features": 241,
    "url": "https://portus.puertos.es/",
@@ -2388,7 +2388,7 @@
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "API interna del visor Portus de Puertos del Estado (estaciones/rt + lastData/station)",
-   "bytes": 163967
+   "bytes": 163985
   },
   "portus-sst": {
    "capa": "portus-sst",
@@ -2396,7 +2396,7 @@
    "fuente": "Puertos del Estado",
    "editor": "Puertos del Estado · INTA (producto STERNA de SST satelital)",
    "licencia": "Restringida · Puertos del Estado / INTA: uso personal con atribución, sin transferencia a terceros (FAQ de Portus)",
-   "actualizado": "2026-12-22T00:00:00Z",
+   "actualizado": "2026-12-23T00:00:00Z",
    "descargado": "2026-12-24",
    "features": 0,
    "url": "https://portus.puertos.es/",
@@ -2951,15 +2951,15 @@
    "fuente": "Operadores (Renfe)",
    "editor": "GTFS-Realtime",
    "licencia": "condiciones del editor",
-   "actualizado": "2026-12-24T09:43:03",
-   "descargado": "2026-12-24T09:43:18",
-   "features": 408,
+   "actualizado": "2026-12-24T11:43:23",
+   "descargado": "2026-12-24T11:43:33",
+   "features": 415,
    "url": "https://gtfsrt.renfe.com/vehicle_positions.pb",
    "metodo": "protobuf GTFS-RT, refresco continuo",
    "origen": "api",
    "origen_txt": "API",
    "origen_detalle": "Servicio web del organismo",
-   "bytes": 116610
+   "bytes": 118625
   },
   "aemet-zonas": {
    "capa": "aemet-zonas",
@@ -2999,15 +2999,15 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-24T10:30",
-   "descargado": "2026-12-24T09:43:19Z",
+   "actualizado": "2026-12-24T12:30",
+   "descargado": "2026-12-24T11:43:35Z",
    "features": 52,
    "url": "https://open-meteo.com/",
    "metodo": "modelo ICON/GFS por provincia sobre el shape de nuts3_es.geojson (consulta en el centroide, pintado en el poligono), paso 15 min",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Interpolación IDW sobre Open-Meteo",
-   "bytes": 48809
+   "bytes": 48878
   },
   "clima-viento": {
    "capa": "clima-viento",
@@ -3015,15 +3015,15 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-24T10:30",
-   "descargado": "2026-12-24T09:43:19Z",
+   "actualizado": "2026-12-24T12:30",
+   "descargado": "2026-12-24T11:43:35Z",
    "features": 52,
    "url": "https://open-meteo.com/",
    "metodo": "interpolacion IDW vectorial sobre rejilla propia, barbas de 2 vertices; rejilla aparte para Canarias",
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Elaborado en OpenInfraES cruzando fuentes",
-   "bytes": 54165
+   "bytes": 54309
   },
   "aemet-estaciones": {
    "capa": "aemet-estaciones",
@@ -3586,7 +3586,7 @@
    "origen": "elaborado",
    "origen_txt": "Elaborado",
    "origen_detalle": "Interpolación IDW sobre Open-Meteo",
-   "bytes": 48809
+   "bytes": 48878
   },
   "clima": {
    "capa": "clima",
@@ -3594,8 +3594,8 @@
    "fuente": "Open-Meteo",
    "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
    "licencia": "CC BY 4.0",
-   "actualizado": "2026-12-24T10:30",
-   "descargado": "2026-12-24T09:43:19Z",
+   "actualizado": "2026-12-24T12:30",
+   "descargado": "2026-12-24T11:43:35Z",
    "features": 52,
    "fecha_dato": null,
    "url": "https://open-meteo.com/",
@@ -6841,7 +6841,7 @@
    "licencia": "CC BY-NC-SA 4.0 · OpenSky Network",
    "actualizado": "2026-12-24",
    "descargado": "2026-12-24",
-   "features": 379,
+   "features": 449,
    "url": "https://opensky-network.org/api/states/all?lamin=35&lomin=-10&lamax=44&lomax=3",
    "metodo": "API REST states/all, bbox España península y Baleares (una toma)"
   },
@@ -7351,20 +7351,20 @@
   },
   "trafico-estaciones": {
    "capa": "trafico-estaciones",
-   "titulo": "Aforos por estación · Tenerife 2025 · Cataluña 2022",
-   "fuente": "Cabildo de Tenerife · Servicio Técnico de Carreteras y Movilidad (2025) y Generalitat de Catalunya · Servei Català de Trànsit (2022)",
-   "editor": "Cabildo de Tenerife · Servicio Técnico de Carreteras y Movilidad (2025) y Generalitat de Catalunya · Servei Català de Trànsit (2022)",
-   "licencia": "CC BY 4.0 (Tenerife) · Reutilización con atribución (Cataluña)",
+   "titulo": "Aforos por estación · Tenerife 2025 · Cataluña 2022 · Madrid 2024",
+   "fuente": "Cabildo de Tenerife · Servicio Técnico de Carreteras y Movilidad (2025), Generalitat de Catalunya · Servei Català de Trànsit (2022) y Comunidad de Madrid · Dirección General de Carreteras (IDEM, 2024)",
+   "editor": "Cabildo de Tenerife · Servicio Técnico de Carreteras y Movilidad (2025), Generalitat de Catalunya · Servei Català de Trànsit (2022) y Comunidad de Madrid · Dirección General de Carreteras (IDEM, 2024)",
+   "licencia": "CC BY 4.0 (Tenerife) · Reutilización con atribución (Cataluña) · Reutilización con atribución (Ley 37/2007) · Comunidad de Madrid",
    "actualizado": "2022-12-31",
-   "descargado": "2026-11-25T11:43:25Z",
-   "features": 1074,
-   "fecha_dato": "Canarias 2025 · Cataluña 2022",
-   "url": "https://datos.tenerife.es/ckan/dataset/1717bda1-6b7b-43e0-be4e-e3ed060b8b97/resource/c3fe76ac-d91c-46cf-a765-46c3a741c6a9/download/intensidad-media-diaria-de-trafico-2025.csv · https://analisi.transparenciacatalunya.cat/resource/xsvx-ym46.geojson",
-   "metodo": "Tenerife: CSV de IMD 2025 cruzado por estacion_id con el GeoJSON de estaciones del mismo portal. Cataluña: Socrata xsvx-ym46 filtrado a 2022, punto desde latitud/longitud.",
+   "descargado": "2026-12-24T11:48:50Z",
+   "features": 1547,
+   "fecha_dato": "Canarias 2025 · Cataluña 2022 · Comunidad de Madrid 2024",
+   "url": "https://datos.tenerife.es/ckan/dataset/1717bda1-6b7b-43e0-be4e-e3ed060b8b97/resource/c3fe76ac-d91c-46cf-a765-46c3a741c6a9/download/intensidad-media-diaria-de-trafico-2025.csv · https://analisi.transparenciacatalunya.cat/resource/xsvx-ym46.geojson · https://idem.comunidad.madrid/geoserver3/wfs (IDEM_V_DGC_ESTACIONES_24)",
+   "metodo": "Tenerife: CSV de IMD 2025 cruzado por estacion_id con el GeoJSON de estaciones del mismo portal. Cataluña: Socrata xsvx-ym46 filtrado a 2022, punto desde latitud/longitud. Comunidad de Madrid: WFS del GeoServer IDEM de la DGC, capa IDEM_V_DGC_ESTACIONES_24 (Point en EPSG:4326); se quitan las filas repetidas (dos en 2024) y una estación = un punto.",
    "origen": "fichero",
    "origen_txt": "Fichero",
    "origen_detalle": "CSV del Cabildo de Tenerife, cruzado por PK",
-   "bytes": 361632
+   "bytes": 553464
   },
   "trafico-imd": {
    "capa": "trafico-imd",
@@ -7382,6 +7382,40 @@
    "origen_txt": "Sin declarar",
    "origen_detalle": "Sin declarar",
    "bytes": 1800948
+  },
+  "trafico-madrid-anual": {
+   "capa": "trafico-madrid-anual",
+   "titulo": "IMD de Madrid por año · red autonómica (2018–2024)",
+   "fuente": "Comunidad de Madrid · Dirección General de Carreteras (IDEM), serie anual del estudio IMD",
+   "editor": "Comunidad de Madrid · DGC",
+   "licencia": "Reutilización con atribución (Ley 37/2007) · Comunidad de Madrid",
+   "actualizado": "2024-12-31",
+   "descargado": "2026-12-24T11:32:06Z",
+   "features": 3166,
+   "fecha_dato": "2018-2024 (una capa por año)",
+   "url": "https://idem.comunidad.madrid/geoserver3/wfs (IDEM_V_DGC_TRAMOS_18 … _24 e IDEM_V_DGC_ESTACIONES_18 … _24)",
+   "metodo": "WFS 1.1.0 del GeoServer IDEM de la DGC, una capa por año en GeoJSON EPSG:4326 (…_18 = 2018 … …_24 = 2024). Tramos: se quitan las filas repetidas y los tramos sin geometría, redondeo a 4 decimales y un vértice cada ~50 m. Estaciones: un Point por estación y año (se quitan las filas idénticas repetidas: todas en 2021, dos en 2024); el código de estación se guarda como texto porque la fuente lo da entero hasta 2023.",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 5415308
+  },
+  "trafico-madrid-estaciones-anual": {
+   "capa": "trafico-madrid-estaciones-anual",
+   "titulo": "Estaciones de aforo de Madrid por año (2018–2024)",
+   "fuente": "Comunidad de Madrid · Dirección General de Carreteras (IDEM), serie anual del estudio IMD",
+   "editor": "Comunidad de Madrid · DGC",
+   "licencia": "Reutilización con atribución (Ley 37/2007) · Comunidad de Madrid",
+   "actualizado": "2024-12-31",
+   "descargado": "2026-12-24T11:32:06Z",
+   "features": 3187,
+   "fecha_dato": "2018-2024 (una capa por año)",
+   "url": "https://idem.comunidad.madrid/geoserver3/wfs (IDEM_V_DGC_TRAMOS_18 … _24 e IDEM_V_DGC_ESTACIONES_18 … _24)",
+   "metodo": "WFS 1.1.0 del GeoServer IDEM de la DGC, una capa por año en GeoJSON EPSG:4326 (…_18 = 2018 … …_24 = 2024). Tramos: se quitan las filas repetidas y los tramos sin geometría, redondeo a 4 decimales y un vértice cada ~50 m. Estaciones: un Point por estación y año (se quitan las filas idénticas repetidas: todas en 2021, dos en 2024); el código de estación se guarda como texto porque la fuente lo da entero hasta 2023.",
+   "origen": "api",
+   "origen_txt": "API",
+   "origen_detalle": "Servicio web del organismo",
+   "bytes": 1258760
   },
   "tuneles-rce": {
    "capa": "tuneles-rce",
@@ -8214,5 +8248,5 @@
    "kb": 18
   }
  },
- "total_capas": 485
+ "total_capas": 487
 }

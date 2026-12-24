@@ -6,6 +6,7 @@ Las comunidades que publican IMD como estaciones y no como tramos no caben en la
 líneas. Aquí van aparte, con su fuente y su año en cada punto:
   - Tenerife 2025: CSV de IMD unido al GeoJSON de estaciones por `estacion_id` (mismo Cabildo).
   - Cataluña 2022: Socrata del Departament de Territori, con latitud/longitud en el propio dato.
+  - Comunidad de Madrid 2024: WFS del GeoServer IDEM (DGC), capa `IDEM_V_DGC_ESTACIONES_24`.
 
 Sin clave. Nada de inventar: si una isla o una comunidad no publica, no aparece.
 """
@@ -29,6 +30,9 @@ TENERIFE_GEO = ("https://datos.tenerife.es/ckan/dataset/a114f82b-bb62-47e0-94bb-
                 "estaciones-de-control-de-aforo.geojson")
 CATALUNA = ("https://analisi.transparenciacatalunya.cat/resource/xsvx-ym46.geojson"
             "?$where=any='2022'&$limit=50000")
+IDEM_WFS = ("https://idem.comunidad.madrid/geoserver3/wfs?service=WFS&version=1.1.0"
+            "&request=GetFeature&typeName=%s&outputFormat=application/json&srsName=EPSG:4326")
+MADRID_ANIO = 2024
 
 
 def pide(url, intentos=3):
@@ -129,14 +133,56 @@ def cataluna():
     return salida
 
 
+def madrid(anio=MADRID_ANIO):
+    """WFS del GeoServer IDEM (DGC): la estación ya es un Point en 4326, con su IMD y pesados.
+
+    `ID_ESTACION` es el código de la estación de la DGC y se repite entre años, pero llega como
+    entero hasta 2023 y como texto en 2024: se normaliza a texto para que la serie sea la misma
+    estación. La capa repite filas idénticas (2021 todas, 2024 dos): una por estación.
+    """
+    capa = "IDEM_V_DGC_ESTACIONES_%02d" % (anio % 100)
+    d = json.loads(pide(IDEM_WFS % capa))
+    salida, vistos = [], set()
+    for f in d.get("features") or []:
+        a, g = f.get("properties") or {}, f.get("geometry") or {}
+        if g.get("type") != "Point" or not g.get("coordinates"):
+            continue
+        eid = str(a.get("ID_ESTACION") or "").strip()
+        if not eid or eid in vistos:
+            continue
+        vistos.add(eid)
+        imd, pesado = entero(a.get("IMDXX")), entero(a.get("IMDPESXX"))
+        pk = a.get("PK")
+        try:
+            pk = round(float(str(pk).replace(",", ".")), 3)
+        except Exception:
+            pk = None
+        salida.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": g["coordinates"]},
+                       "properties": {
+                           "ccaa": "Comunidad de Madrid", "provincia": "Madrid",
+                           "anio": anio, "red": "Autonómica",
+                           "fuente": "Comunidad de Madrid · DGC",
+                           "carretera": (a.get("ID_CTRA") or "").strip() or None,
+                           "tipo": (a.get("DESCRIPCION") or "").strip() or None,
+                           "estacion": eid,
+                           "tipo_estacion": (a.get("TIPO_ESTACION") or "").strip() or None,
+                           "km": pk, "imd": imd,
+                           "pesados_pct": (round(100.0 * pesado / imd)
+                                           if (pesado is not None and imd) else None),
+                           "color": color(imd)}})
+    print("  Madrid %d: %d estaciones" % (anio, len(salida)))
+    return salida
+
+
 def main():
-    features = tenerife() + cataluna()
+    features = tenerife() + cataluna() + madrid()
     if len(features) < 500:
         raise SystemExit("solo %d estaciones: no se publica" % len(features))
     ahora = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     with open(os.path.join(DEST, "trafico_estaciones.geojson"), "w", encoding="utf-8") as fh:
         json.dump({"type": "FeatureCollection", "generado": ahora,
-                   "fuente": "Cabildo de Tenerife (2025) y Generalitat de Catalunya · SCT (2022)",
+                   "fuente": "Cabildo de Tenerife (2025), Generalitat de Catalunya · SCT (2022) y "
+                             "Comunidad de Madrid · DGC (2024)",
                    "features": features}, fh, ensure_ascii=False, separators=(",", ":"))
     por_ccaa = {}
     for f in features:
@@ -147,25 +193,32 @@ def main():
         e["fuentes"].add(x["fuente"])
     anios = {a for v in por_ccaa.values() for a in v["anios"] if a}
     rec = {"fichero": "datos/trafico_estaciones.geojson", "features": len(features),
-           "fuente": "Cabildo de Tenerife · Servicio Técnico de Carreteras y Movilidad (2025) y "
-                     "Generalitat de Catalunya · Servei Català de Trànsit (2022)",
-           "url": TENERIFE_CSV + " · " + CATALUNA.split("?")[0],
-           "licencia": "CC BY 4.0 (Tenerife) · Reutilización con atribución (Cataluña)",
+           "fuente": "Cabildo de Tenerife · Servicio Técnico de Carreteras y Movilidad (2025), "
+                     "Generalitat de Catalunya · Servei Català de Trànsit (2022) y Comunidad de "
+                     "Madrid · Dirección General de Carreteras (IDEM, 2024)",
+           "url": TENERIFE_CSV + " · " + CATALUNA.split("?")[0] +
+                  " · https://idem.comunidad.madrid/geoserver3/wfs (IDEM_V_DGC_ESTACIONES_24)",
+           "licencia": "CC BY 4.0 (Tenerife) · Reutilización con atribución (Cataluña) · "
+                       "Reutilización con atribución (Ley 37/2007) · Comunidad de Madrid",
            "descargado": ahora,
            "actualizado": "%d-12-31" % min(anios),
            "fecha_dato": " · ".join("%s %d" % (c, max(v["anios"]))
                                     for c, v in sorted(por_ccaa.items()) if v["anios"]),
            "metodo": "Tenerife: CSV de IMD 2025 cruzado por estacion_id con el GeoJSON de "
                      "estaciones del mismo portal. Cataluña: Socrata xsvx-ym46 filtrado a 2022, "
-                     "punto desde latitud/longitud.",
-           "campos": "ccaa, provincia, anio, red, fuente, carretera, tipo, estacion, imd, pesados_pct",
+                     "punto desde latitud/longitud. Comunidad de Madrid: WFS del GeoServer IDEM "
+                     "de la DGC, capa IDEM_V_DGC_ESTACIONES_24 (Point en EPSG:4326); se quitan "
+                     "las filas repetidas (dos en 2024) y una estación = un punto.",
+           "campos": "ccaa, provincia, anio, red, fuente, carretera, tipo, estacion, tipo_estacion, "
+                     "km, imd, pesados_pct",
            "detalle": {c: {"features": v["features"], "anios": sorted(v["anios"]),
                            "fuentes": sorted(v["fuentes"])}
                        for c, v in sorted(por_ccaa.items())},
            "nota": "Canarias solo tiene Tenerife: Gran Canaria y el Gobierno de Canarias no "
                    "publican aforos vectoriales. Baleares no publica nada vectorial (solo un PDF "
                    "con el mapa de Mallorca). En Cataluña el dato es de 2022 y por estación: la "
-                   "Generalitat no da IMD por tramo en abierto."}
+                   "Generalitat no da IMD por tramo en abierto. Madrid es la última foto (2024) "
+                   "de la red autonómica: la serie 2018-2024 va en trafico-madrid-estaciones-anual."}
     with open(os.path.join(DEST, "trafico_estaciones_recibo.json"), "w", encoding="utf-8") as fh:
         json.dump(rec, fh, ensure_ascii=False, indent=1)
     print("trafico_estaciones: %d estaciones · %s" % (len(features), rec["fecha_dato"]))

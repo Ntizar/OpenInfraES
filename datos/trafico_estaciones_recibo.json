@@ -1,14 +1,14 @@
 {
  "fichero": "datos/trafico_estaciones.geojson",
- "features": 1074,
- "fuente": "Cabildo de Tenerife · Servicio Técnico de Carreteras y Movilidad (2025) y Generalitat de Catalunya · Servei Català de Trànsit (2022)",
- "url": "https://datos.tenerife.es/ckan/dataset/1717bda1-6b7b-43e0-be4e-e3ed060b8b97/resource/c3fe76ac-d91c-46cf-a765-46c3a741c6a9/download/intensidad-media-diaria-de-trafico-2025.csv · https://analisi.transparenciacatalunya.cat/resource/xsvx-ym46.geojson",
- "licencia": "CC BY 4.0 (Tenerife) · Reutilización con atribución (Cataluña)",
- "descargado": "2026-11-25T11:43:25Z",
+ "features": 1547,
+ "fuente": "Cabildo de Tenerife · Servicio Técnico de Carreteras y Movilidad (2025), Generalitat de Catalunya · Servei Català de Trànsit (2022) y Comunidad de Madrid · Dirección General de Carreteras (IDEM, 2024)",
+ "url": "https://datos.tenerife.es/ckan/dataset/1717bda1-6b7b-43e0-be4e-e3ed060b8b97/resource/c3fe76ac-d91c-46cf-a765-46c3a741c6a9/download/intensidad-media-diaria-de-trafico-2025.csv · https://analisi.transparenciacatalunya.cat/resource/xsvx-ym46.geojson · https://idem.comunidad.madrid/geoserver3/wfs (IDEM_V_DGC_ESTACIONES_24)",
+ "licencia": "CC BY 4.0 (Tenerife) · Reutilización con atribución (Cataluña) · Reutilización con atribución (Ley 37/2007) · Comunidad de Madrid",
+ "descargado": "2026-12-24T11:48:50Z",
  "actualizado": "2022-12-31",
- "fecha_dato": "Canarias 2025 · Cataluña 2022",
- "metodo": "Tenerife: CSV de IMD 2025 cruzado por estacion_id con el GeoJSON de estaciones del mismo portal. Cataluña: Socrata xsvx-ym46 filtrado a 2022, punto desde latitud/longitud.",
- "campos": "ccaa, provincia, anio, red, fuente, carretera, tipo, estacion, imd, pesados_pct",
+ "fecha_dato": "Canarias 2025 · Cataluña 2022 · Comunidad de Madrid 2024",
+ "metodo": "Tenerife: CSV de IMD 2025 cruzado por estacion_id con el GeoJSON de estaciones del mismo portal. Cataluña: Socrata xsvx-ym46 filtrado a 2022, punto desde latitud/longitud. Comunidad de Madrid: WFS del GeoServer IDEM de la DGC, capa IDEM_V_DGC_ESTACIONES_24 (Point en EPSG:4326); se quitan las filas repetidas (dos en 2024) y una estación = un punto.",
+ "campos": "ccaa, provincia, anio, red, fuente, carretera, tipo, estacion, tipo_estacion, km, imd, pesados_pct",
  "detalle": {
   "Canarias": {
    "features": 330,
@@ -27,14 +27,24 @@
    "fuentes": [
     "Generalitat · SCT"
    ]
+  },
+  "Comunidad de Madrid": {
+   "features": 473,
+   "anios": [
+    2024
+   ],
+   "fuentes": [
+    "Comunidad de Madrid · DGC"
+   ]
   }
  },
- "nota": "Canarias solo tiene Tenerife: Gran Canaria y el Gobierno de Canarias no publican aforos vectoriales. Baleares no publica nada vectorial (solo un PDF con el mapa de Mallorca). En Cataluña el dato es de 2022 y por estación: la Generalitat no da IMD por tramo en abierto.",
+ "nota": "Canarias solo tiene Tenerife: Gran Canaria y el Gobierno de Canarias no publican aforos vectoriales. Baleares no publica nada vectorial (solo un PDF con el mapa de Mallorca). En Cataluña el dato es de 2022 y por estación: la Generalitat no da IMD por tramo en abierto. Madrid es la última foto (2024) de la red autonómica: la serie 2018-2024 va en trafico-madrid-estaciones-anual.",
  "huellas": {
-  "canarias.geojson": "63fec6acaaa4d7c2206b01d4d9ba75eb4b16c6e0699ed2d91bf57bdad8b035b5",
-  "cataluna.geojson": "2c0df6ceaec328825a036f4952520e914284ec840e79ff1daf525810ed0da078",
-  "trafico_estaciones.geojson": "76f0608e64a6d54769a5a468eb5d6b533b9cf5f6cdbb54c39977e694c6b49e6e"
+  "canarias.geojson": "8304011012fa47e57a1e0a0927146b27e00de1012353949fe006e7d63098fd64",
+  "cataluna.geojson": "ae8c6ef0c23cac778821ab364775685ec69d01d18f604cf362b9cc473f3f8d6f",
+  "comunidad-de-madrid.geojson": "be0595b5d31d39b8d823cbdfdbb608b8ec4071dfefa3bc642a9a5b84d96bed4a",
+  "trafico_estaciones.geojson": "9d020aecc3fd6234e1d6538f24356c9224f5db5ee905a021c5321e1e1258808c"
  },
- "huellas_bytes": 723192,
- "sellado": "2026-11-29T23:27:33+00:00"
+ "huellas_bytes": 1106862,
+ "sellado": "2026-12-24T11:50:12+00:00"
 }

@@ -1,5 +1,23 @@
 # Cambios
 
+## 24 de diciembre de 2026 · Aforos por estación (puntos) y serie 2018-2024 de Madrid
+
+- **Estaciones como punto (`trafico-estaciones`)**: la capa pasa de 1.074 a **1.547 estaciones**.
+  Madrid aporta **473 puntos** de 2024 desde `IDEM_V_DGC_ESTACIONES_24` del GeoServer IDEM de la
+  DGC (mismo WFS que los tramos), con `tipo_estacion` y `km` (punto kilométrico) nuevos. Se
+  normaliza `ID_ESTACION` a texto (entero en 2018-2023, texto en 2024) y se quitan dos filas
+  idénticas. La partición gana `comunidad-de-madrid.geojson`.
+- **Serie anual de Madrid (`trafico-madrid-anual` y `trafico-madrid-estaciones-anual`)**: todo el
+  histórico público del visor, **2018-2024**, partido **por año** (no por CCAA). Tramos: 3.166
+  objetos (427 en 2018 → 471 en 2024, 2.484 km, 6 con `imd: null` en 2024). Estaciones: 3.187
+  objetos (436 → 473). La IMD media por estación cuenta la recuperación: 11.989 (2018), 9.728 el
+  año de la pandemia, 12.810 en 2024.
+- **Visor**: cuando hay dos capas filtrables encendidas manda la **última** que se enciende
+  (`FILTRO.seq`), y cada capa arranca en su valor por defecto, para que el selector de `ccaa` no
+  pise el de `anio`. Las dos capas anuales traen filtro por año con el año más reciente puesto.
+- **Nota de fuente**: el WFS entrega 475 estaciones en 2024; quedan 473 tras quitar las dos
+  filas repetidas y se conservan las 7 sin IMD como `null`.
+
 ## 24 de diciembre de 2026 · IMD de la red autonómica de Madrid (DGC 2024)
 
 - **Tráfico (`trafico-ccaa`)**: la Comunidad de Madrid entra con **471 tramos** de su red propia
