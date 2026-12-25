@@ -1,14 +1,14 @@
 {
  "fichero": "datos/clima_provincias.geojson",
  "features": 52,
- "descargado": "2026-12-25T00:42:51Z",
- "actualizado": "2026-12-25T01:30",
+ "descargado": "2026-12-25T01:42:47Z",
+ "actualizado": "2026-12-25T02:30",
  "fuente": "Open-Meteo",
  "url": "https://open-meteo.com/",
  "licencia": "CC BY 4.0",
  "metodo": "modelo ICON/GFS por provincia sobre el shape de nuts3_es.geojson (consulta en el centroide, pintado en el polígono), paso 15 min",
- "sha256": "246a72494d44351e68f29c7d32ae9533e09453177a4cec970f056d9c633f4fd1",
- "bytes": 48743,
+ "sha256": "d1c91a17f9854f6ad864433c781c271b366e9f0b362bc88ca27c089622036ac6",
+ "bytes": 48764,
  "huella_de": "clima_provincias.geojson",
- "sellado": "2026-12-25T00:44:40+00:00"
+ "sellado": "2026-12-25T01:44:35+00:00"
 }
