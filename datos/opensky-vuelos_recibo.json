@@ -8,10 +8,10 @@
  "licencia": "CC BY-NC-SA 4.0 · OpenSky Network",
  "url_terminos": "https://opensky-network.org/about/terms-of-service",
  "crs": "EPSG:4326",
- "features": 217,
+ "features": 163,
  "descargado": "2026-12-25",
- "hora_observacion": "2026-12-25T19:42:46Z",
- "en_el_aire": 33,
+ "hora_observacion": "2026-12-25T20:42:48Z",
+ "en_el_aire": 14,
  "bbox": {
   "lamin": 35,
   "lomin": -10,
@@ -19,20 +19,20 @@
   "lomax": 3
  },
  "paises": {
-  "Spain": 91,
-  "Malta": 18,
-  "France": 15,
-  "Morocco": 14,
-  "Portugal": 11,
-  "Hungary": 10,
-  "Switzerland": 10,
-  "Kingdom of the Netherlands": 9
+  "Spain": 80,
+  "Portugal": 16,
+  "United Kingdom": 12,
+  "Austria": 9,
+  "Malta": 9,
+  "Morocco": 8,
+  "Kingdom of the Netherlands": 7,
+  "Hungary": 5
  },
  "nota": "Estado ADS-B de los vuelos que los receptores de OpenSky oyeron sobre la península y Baleares en el instante de la toma: posición, altitud, velocidad, rumbo y si están en el aire o en tierra.",
  "aviso": "Es una **fotografía**, no un seguimiento: el visor la pinta tal cual en el minuto en que se bajó. Un avión puede estar en el aire y no aparecer si ningún receptor lo oye en ese instante. La capa no es comercial (CC BY-NC-SA): no se usa para nada de pago.",
  "atribucion": "© OpenSky Network (CC BY-NC-SA 4.0) · datos ADS-B",
- "sha256": "d5b112613297930db4ce5a477a572fc95251235dfa6ff023b3f5f33679b91884",
- "bytes": 96735,
+ "sha256": "75a7c0a423ae95a54bdac6722001b75a7aacfa683dd676485213c70df76b270e",
+ "bytes": 72875,
  "huella_de": "opensky-vuelos.geojson",
- "sellado": "2026-12-25T19:42:43"
+ "sellado": "2026-12-25T20:42:48"
 }
