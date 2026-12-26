@@ -10,9 +10,9 @@
  "url_terminos": "https://www.puertos.es/servicios/oceanografia/faqs",
  "crs": "EPSG:4326 (WGS84 en origen)",
  "features": 241,
- "con_ultimo_dato": 175,
- "sin_ultimo_dato": 46,
- "con_dato_de_hoy": 173,
+ "con_ultimo_dato": 176,
+ "sin_ultimo_dato": 45,
+ "con_dato_de_hoy": 174,
  "por_tipo": {
   "Antena de radar HF": 20,
   "Boya de oleaje": 17,
@@ -36,12 +36,12 @@
   "IGN": 10
  },
  "catalogos_leidos": 10,
- "descargado": "2026-12-26T05:44:26Z",
+ "descargado": "2026-12-26T06:44:28Z",
  "metodo": "GET estaciones/rt/{WAVE,SEA_LEVEL,AGITATION,WIND,SALINITY,AIR_PRESURE,WATER_TEMP,AIR_TEMP,CURRENTS,SEICHE}?locale=es + GET antenas?locale=es + POST lastData/station/{id}?locale=es por estación (221 llamadas, 0.15 s de pausa); valores = valor/factor de la API",
  "nota": "Los valores publicados son la ÚLTIMA observación disponible en el momento del refresco, no una serie. Las estaciones con incidencia se publican igual, marcadas con `incidencia`; `dato_reciente` dice si el último valor es de menos de 24 h. Se excluyen los 58 nudos de propagación del modelo (redes 71/72) y los 916 puntos de predicción Nivmar: no son sensores.",
  "fichero": "portus_estaciones.geojson",
- "sha256": "a384c29a4958dcac8dd60549063dea0f394b752930b7440b7d0080d1154e4ea3",
- "bytes": 163675,
+ "sha256": "5099ea711958cd8bc128b1b3b6370da6f1be54bc26ccc94ec5b5cd62f508dcc6",
+ "bytes": 163862,
  "huella_de": "portus_estaciones.geojson",
- "sellado": "2026-12-26T05:44:28+00:00"
+ "sellado": "2026-12-26T06:44:30+00:00"
 }
