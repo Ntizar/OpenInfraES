@@ -307,7 +307,7 @@ El conjunto sin red corre en las solicitudes a `main`, antes del commit del refr
 | | |
 |---|---|
 | Capas en el visor | **573** (465 indexadas y 108 WMS) |
-| Consultas geográficas configuradas | 139 |
+| Consultas geográficas configuradas | 146 |
 | Grupos temáticos | **26** |
 | Objetos | **1.176.551** |
 | Campos distintos documentados | **2.364** |
