@@ -186,7 +186,7 @@ como red nacional. [Cómo se construye, fuentes y reglas](historico/README.md).
 
 **Madrid.** El [atlas territorial de Madrid](docs/ATLAS-MADRID.md) —179 municipios, 21 distritos, 131 barrios— se consulta con `es.madrid.ficha`, `es.madrid.indicadores` y `es.madrid.comparar`, y se ve en el [comparador](https://openinfraes-ntizar-ntizar.apps.nan.builders/madrid.html). Cada indicador enlaza a su fuente y los barrios conservan los ceros iniciales del código.
 
-**Capas de imagen (WMS).** Hoy 108, como el ruido del MITECO o el relieve del IGN: se pintan pero no cuentan como capa con objetos. **Los tres estados de un dato**, que el visor distingue siempre: **medido** (hay fichero, recibo y número), **servido por otro** (WMS: imagen), **no lo tengo** (se dice; nunca se pone un cero).
+**Capas de imagen (WMS).** Hoy 163, como el ruido del MITECO o el relieve del IGN: se pintan pero no cuentan como capa con objetos. **Los tres estados de un dato**, que el visor distingue siempre: **medido** (hay fichero, recibo y número), **servido por otro** (WMS: imagen), **no lo tengo** (se dice; nunca se pone un cero).
 
 ## Cómo funciona
 
@@ -306,14 +306,14 @@ El conjunto sin red corre en las solicitudes a `main`, antes del commit del refr
 
 | | |
 |---|---|
-| Capas en el visor | **573** (465 indexadas y 108 WMS) |
-| Consultas geográficas configuradas | 150 |
+| Capas en el visor | **628** (465 indexadas y 163 WMS) |
+| Consultas geográficas configuradas | 205 |
 | Grupos temáticos | **26** |
 | Objetos | **1.176.551** |
 | Campos distintos documentados | **2.364** |
 | Entradas en el catálogo | **487** |
 | Organismos citados | **43** |
-| Capas servidas por WMS (imagen) | 108 |
+| Capas servidas por WMS (imagen) | 163 |
 | Tamaño de `datos/` | 965 MB |
 
 Las consultas configuradas incluyen capas ya presentes en el visor. Se cuentan por identificador y pueden depender de la disponibilidad del proveedor.
