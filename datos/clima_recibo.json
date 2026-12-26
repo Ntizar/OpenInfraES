@@ -3,19 +3,19 @@
  "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
  "url": "https://open-meteo.com/",
  "licencia": "CC BY 4.0",
- "descargado": "2026-12-26T08:42:45Z",
- "actualizado": "2026-12-26T09:30",
+ "descargado": "2026-12-26T09:42:43Z",
+ "actualizado": "2026-12-26T10:30",
  "features": 52,
  "barbas": 242,
  "provincias": 52,
- "temperatura_media": 5.9,
+ "temperatura_media": 7.8,
  "mas_caliente": {
-  "provincia": "Alicante",
-  "temperatura": 16.3
+  "provincia": "Almería",
+  "temperatura": 18.5
  },
  "mas_frio": {
   "provincia": "Salamanca",
-  "temperatura": -3.6
+  "temperatura": -2.9
  },
  "nota": "Modelo interpolado, no estación oficial. Los avisos oficiales son la capa aemet-zonas.",
  "metodo": "una llamada por lotes a /v1/forecast (current) y rejilla IDW vectorial propia"
