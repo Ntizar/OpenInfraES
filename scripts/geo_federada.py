@@ -61,8 +61,12 @@ def vectores_idee():
     html = (Path(__file__).resolve().parents[1] / "index.html").read_text(encoding="utf-8")
     bloque = html.partition("const IDEE_VECTORES = ")[2]
     filas = json.JSONDecoder().raw_decode(bloque)[0] if bloque else []
-    return {"idee-" + cid: (titulo, "https://api-features.idee.es", "OGC API Features", cid)
-            for _, _, cid, titulo, _ in filas}
+    salida = {}
+    for _, _, cid, titulo, _, *extra in filas:
+        origen = extra[0] if extra else "idee"
+        base = {"ign": IGN, "idee": "https://api-features.idee.es"}[origen]
+        salida[origen + "-" + cid] = (titulo, base, "OGC API Features", cid)
+    return salida
 
 
 def catalogo():

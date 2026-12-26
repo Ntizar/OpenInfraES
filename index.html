@@ -4013,6 +4013,13 @@ const grupos = {}, capas = {}, conteo = {}, elementos = {}, datos = {}, INDICE =
 let INFO_CAPA = null;   // la capa cuyo resumen está abierto en el panel derecho (no se suelta)
 // IDEE: catálogo común con scripts/geo_federada.py. Sólo se consulta la ventana visible.
 const IDEE_VECTORES = [
+  ["Relieve","Geodesia","red_ergnss","Estaciones de referencia GNSS · ERGNSS",7,"ign"],
+  ["Relieve","Geodesia","red_nap","Nivelación de alta precisión · REDNAP",11,"ign"],
+  ["Relieve","Geodesia","red_regente","Vértices geodésicos · REGENTE",9,"ign"],
+  ["Relieve","Geodesia","red_roi","Vértices geodésicos · Red de Orden Inferior",10,"ign"],
+  ["Costas","Nivel del mar","red_mareografos","Red de mareógrafos del IGN",6,"ign"],
+  ["Demografía","Población y estructura demográfica","opob","Otras poblaciones del IGN",13,"ign"],
+  ["Demografía","Nomenclátor","sin_toponimo","Lugares sin topónimo conocido",15,"ign"],
   ["Transporte","Infraestructura viaria","markerpost","Hitos kilométricos de transporte","13"],
   ["Transporte","Infraestructura viaria","roadservicearea","Áreas de servicio viarias","11"],
   ["Transporte","Infraestructura viaria","roadnode","Nodos viarios","15"],
@@ -4038,11 +4045,11 @@ const IDEE_VECTORES = [
   ["Ocupación del suelo","Cobertura y uso del suelo","existinglanduseobject","SIOSE AR 2017 · usos vectoriales","16"],
   ["Ocupación del suelo","Cobertura y uso del suelo","landcoverunit","SIOSE AR 2017 · coberturas vectoriales","16"]
 ];
-for (const [grupo,subgrupo,coleccion,label,z] of IDEE_VECTORES) {
+for (const [grupo,subgrupo,coleccion,label,z,origen="idee"] of IDEE_VECTORES) {
   const color = ({"Agua":"#007dc3","Costas":"#00786b","Ocupación del suelo":"#7c3aed"})[grupo] || "#ce4b02";
-  CAPAS.push({id:"idee-"+coleccion, grupo, subgrupo, label, tipo:"ogc", color, on:false,
+  CAPAS.push({id:origen+"-"+coleccion, grupo, subgrupo, label, tipo:"ogc", color, on:false,
     ocultaHasta:Number(z), zoomMin:Number(z), zoomMax:21, coleccion,
-    url:"https://api-features.idee.es/collections/"+coleccion});
+    url:"https://api-features."+origen+".es/collections/"+coleccion});
 }
 
 function limpiarIDEE(c) {
@@ -4096,7 +4103,7 @@ function pintarIDEE(c, visible) {
       if (control !== c.peticionIDEE) return;
       c.vistaIDEE = null;
       indicar("Error");
-      avisoZoom(c.label+" · IDEE no responde. Mueve el mapa para reintentar.");
+      avisoZoom(c.label+" · El servicio no responde. Mueve el mapa para reintentar.");
     } finally { clearTimeout(fin); }
   }),250);
 }

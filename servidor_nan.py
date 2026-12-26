@@ -12,6 +12,7 @@ Claves:
 - Puerto 3000, que es el que espera NaN CLOUD.
 """
 import base64
+import hmac
 import json
 import canal_datos
 import contextvars
@@ -413,8 +414,15 @@ _lock = threading.Lock()
 def ruta_segura(ruta):
     """Normaliza y evita salir de RAIZ con ../"""
     ruta = os.path.normpath("/" + ruta).lstrip("/")
+    # La raíz de despliegue contiene también el backend y herramientas internas.
+    partes = ruta.lower().split("/")
+    if any(p.startswith(".") or p in {"scripts", "tests", "__pycache__", "node_modules"} for p in partes):
+        return None
+    if partes[-1] in {"dockerfile", "makefile", "procfile"} or partes[-1].endswith(
+            (".py", ".pyc", ".sh", ".pem", ".key", ".sqlite", ".sqlite3", ".db", ".bak", ".log")):
+        return None
     destino = os.path.join(RAIZ, ruta)
-    if not os.path.abspath(destino).startswith(RAIZ):
+    if os.path.realpath(destino) != os.path.join(os.path.realpath(RAIZ), ruta):
         return None
     return destino
 
@@ -491,6 +499,34 @@ def carga_json(relativo):
 
 
 class Handler(BaseHTTPRequestHandler):
+    # La pasarela autentica usuarios y sustituye la cabecera entrante.
+    # Nunca enviar la clave al navegador. Si falta la clave, cerrar el acceso.
+    def parse_request(self):
+        if not super().parse_request():
+            return False
+        self.privado = os.environ.get("OPENINFRA_PRIVADO", "0") != "0"
+        if not self.privado:
+            return True
+        clave = os.environ.get("OPENINFRA_CLAVE_PROXY", "").strip()
+        valores = self.headers.get_all("X-OpenInfra-Proxy", [])
+        if len(clave) >= 32 and len(valores) == 1 and hmac.compare_digest(
+                valores[0].encode(), clave.encode()):
+            return True
+        self.close_connection = True
+        self.send_error(403)
+        return False
+
+    def send_header(self, keyword, value):
+        if getattr(self, "privado", False) and keyword.lower() in (
+                "cache-control", "access-control-allow-origin"):
+            return
+        super().send_header(keyword, value)
+
+    def end_headers(self):
+        if getattr(self, "privado", False):
+            super().send_header("Cache-Control", "private, no-store")
+        super().end_headers()
+
     def handle_one_request(self):
         token = canal_datos.fijar()
         try:
