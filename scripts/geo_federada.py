@@ -12,6 +12,8 @@ from urllib.parse import urlencode, urlsplit
 from urllib.request import build_opener, HTTPRedirectHandler, Request
 from xml.etree import ElementTree as ET
 
+from pathlib import Path
+from functools import lru_cache
 from scripts.mapas_espana import mapas, normalizar
 
 SIGPAC = "https://sigpac-hubcloud.es/ogcapi"
@@ -54,6 +56,15 @@ def leer(url):
     return raw, fecha
 
 
+@lru_cache(maxsize=1)
+def vectores_idee():
+    html = (Path(__file__).resolve().parents[1] / "index.html").read_text(encoding="utf-8")
+    bloque = html.partition("const IDEE_VECTORES = ")[2]
+    filas = json.JSONDecoder().raw_decode(bloque)[0] if bloque else []
+    return {"idee-" + cid: (titulo, "https://api-features.idee.es", "OGC API Features", cid)
+            for _, _, cid, titulo, _ in filas}
+
+
 def catalogo():
     """El mismo ID del visor identifica la capa al dibujarla."""
     d = {}
@@ -67,6 +78,7 @@ def catalogo():
     for cid, (url, capa) in COLECCIONES.items():
         titulo = d[cid][0] if cid in d else cid.replace("-", " ")
         d[cid] = (titulo, url, "OGC API Features", capa)
+    d.update(vectores_idee())
     d["aemet-zonas"] = ("Avisos activos en el punto", "https://www.aemet.es/es/eltiempo/prediccion/avisos", "Meteoalerta", None)
     d["mdt"] = ("Elevación y pendiente local IGN", MDT, "WCS", "Elevacion4258_5")
     d["catastro-parcelas"] = ("Parcelas catastrales", CATASTRO, "WFS", "cp:CadastralParcel")

@@ -1514,7 +1514,7 @@ function encolarPintado() {
     .map(x => x.toFixed(3)).join(",");
   for (const c of CAPAS) {
     if (!capas[c.id] || !mapa.hasLayer(capas[c.id])) continue;
-    if (c.tipo === "wms" || c.tipo === "xyz") continue;
+    if (c.coleccion || c.tipo === "wms" || c.tipo === "xyz") continue;
     // Sólo se encola lo que de verdad cambia: si el zoom y la vista no movieron el paso, la capa
     // se queda como está y la cola no se llena de trabajo inútil (99 capas → 3 o 4 reales).
     if (c.tipo === "punto") {
@@ -1963,6 +1963,14 @@ function abrirInfoCapa(id) {
   const c = CAPAS.find(x => x.id === id);
   if (!c) return;
   const f = c.fuenteAtlas || (FUENTES && FUENTES.capas && FUENTES.capas[c.fuenteBase || id]) || {};
+  if (c.coleccion) {
+    document.getElementById("info-der-cuerpo").innerHTML =
+      "<h4>"+esc(c.label)+"</h4><p>IGN · IDEE · OGC API Features · zoom ≥ "+c.zoomMin+
+      "</p><p>Hasta 200 objetos por vista. El signo + indica resultados parciales. Pulsa un objeto para consultar sus atributos.</p>"+
+      "<a href='"+c.url+"' target='_blank' rel='noopener'>Fuente y licencia ↗</a>";
+    INFO_DER.classList.add("on");
+    return;
+  }
   if (c.tipo === "wms") {
     const url = new URL(c.url);
     url.searchParams.set("SERVICE","WMS");
@@ -4003,6 +4011,96 @@ const VER_DATOS = "2026-12-21taxonomia1";
 
 const grupos = {}, capas = {}, conteo = {}, elementos = {}, datos = {}, INDICE = [];
 let INFO_CAPA = null;   // la capa cuyo resumen está abierto en el panel derecho (no se suelta)
+// IDEE: catálogo común con scripts/geo_federada.py. Sólo se consulta la ventana visible.
+const IDEE_VECTORES = [
+  ["Transporte","Infraestructura viaria","markerpost","Hitos kilométricos de transporte","13"],
+  ["Transporte","Infraestructura viaria","roadservicearea","Áreas de servicio viarias","11"],
+  ["Transporte","Infraestructura viaria","roadnode","Nodos viarios","15"],
+  ["Transporte","Infraestructura viaria","roadlink","Tramos viarios de todas las redes","15"],
+  ["Transporte","Transporte ferroviario","railwaynode","Nodos ferroviarios","13"],
+  ["Transporte","Transporte ferroviario","railwaystationarea","Recintos de estaciones ferroviarias","12"],
+  ["Transporte","Transporte ferroviario","railwaylink","Tramos ferroviarios INSPIRE","13"],
+  ["Transporte","Transporte aéreo","apronarea","Plataformas de aeronaves","11"],
+  ["Transporte","Transporte aéreo","taxiwayarea","Calles de rodaje","11"],
+  ["Transporte","Transporte aéreo","aerodromearea","Recintos de aeródromos","10"],
+  ["Transporte","Transporte marítimo","portnode","Nodos portuarios","10"],
+  ["Transporte","Transporte marítimo","waterwaylink","Tramos de vías navegables","11"],
+  ["Transporte","Transporte marítimo","waterwaynode","Nodos de vías navegables","11"],
+  ["Agua","Red y masas de agua superficiales","crossing","Cruces hidráulicos","13"],
+  ["Agua","Red y masas de agua superficiales","ford","Vados","11"],
+  ["Agua","Red y masas de agua superficiales","lock","Esclusas","10"],
+  ["Agua","Red y masas de agua superficiales","damorweir","Presas y azudes INSPIRE","12"],
+  ["Agua","Red y masas de agua superficiales","hydronode","Nodos hidrográficos","14"],
+  ["Agua","Red y masas de agua superficiales","watercourselink","Tramos de cauce consultables","14"],
+  ["Agua","Red y masas de agua superficiales","falls","Saltos de agua","11"],
+  ["Agua","Cuencas y demarcaciones","drainagebasin","Cuencas de drenaje","13"],
+  ["Costas","Infraestructura costera","shorelineconstruction","Construcciones costeras","12"],
+  ["Ocupación del suelo","Cobertura y uso del suelo","existinglanduseobject","SIOSE AR 2017 · usos vectoriales","16"],
+  ["Ocupación del suelo","Cobertura y uso del suelo","landcoverunit","SIOSE AR 2017 · coberturas vectoriales","16"]
+];
+for (const [grupo,subgrupo,coleccion,label,z] of IDEE_VECTORES) {
+  const color = ({"Agua":"#007dc3","Costas":"#00786b","Ocupación del suelo":"#7c3aed"})[grupo] || "#ce4b02";
+  CAPAS.push({id:"idee-"+coleccion, grupo, subgrupo, label, tipo:"ogc", color, on:false,
+    ocultaHasta:Number(z), zoomMin:Number(z), zoomMax:21, coleccion,
+    url:"https://api-features.idee.es/collections/"+coleccion});
+}
+
+function limpiarIDEE(c) {
+  clearTimeout(c.demora);
+  c.peticionIDEE?.abort();
+  c.peticionIDEE = null;
+  c.vistaIDEE = null;
+  capas[c.id].clearLayers();
+  conteo[c.id] = 0;
+}
+function pintarIDEE(c, visible) {
+  const n = document.getElementById("n-"+c.id);
+  const indicar = t => { if (n) n.textContent = t; };
+  const caja = mapa.getBounds().toBBoxString();
+  if (visible && caja === c.vistaIDEE) return;
+  limpiarIDEE(c);
+  if (!visible) { indicar("z ≥ "+c.zoomMin); return; }
+  c.vistaIDEE = caja;
+  const control = c.peticionIDEE = new AbortController();
+  const {signal} = control;
+  indicar("…");
+  c.demora = setTimeout(() => conTurno(async () => {
+    if (signal.aborted) return;
+    const fin = setTimeout(() => control.abort(), 30000);
+    try {
+      const params = new URLSearchParams({f:"json",bbox:caja,limit:200});
+      const res = await fetch(c.url+"/items?"+params,{signal});
+      if (!res.ok) throw Error(res.status);
+      const fc = await res.json();
+      if (signal.aborted) return;
+      if (!Array.isArray(fc.features)) throw Error("GeoJSON");
+      const estilo = {color:c.color, weight:3, fillOpacity:.27};
+      L.geoJSON(fc,{
+        style:()=>estilo,
+        pointToLayer:(_,p)=>L.circleMarker(p,{radius:6,color:"#fff",weight:2,fillColor:c.color,fillOpacity:1}),
+        onEachFeature:(f,l)=>l.on('click', e=>{
+          const filas = Object.entries(f.properties || {}).filter(([,v])=>v != null && v !== "")
+            .map(([k,v])=>"<tr><th>"+esc(k)+"</th><td>"+esc(String(v))+"</td></tr>").join("");
+          const html = "<strong>"+esc(c.label)+"</strong><table style='overflow-wrap:anywhere'>"+filas+
+            "</table><a target='_blank' rel='noopener' href='"+c.url+"'>IGN · IDEE ↗</a>";
+          c.popupIDEE = L.popup({maxHeight:280,maxWidth:Math.min(290,mapa.getSize().x-65)})
+            .setLatLng(e.latlng).setContent(html).openOn(mapa);
+        })
+      }).addTo(capas[c.id]);
+      const total = conteo[c.id] = fc.features.length;
+      const parcial = Number(fc.numberMatched)>total || fc.links?.some(l=>l.rel==="next");
+      indicar(total+(parcial?"+":""));
+      if (parcial) avisoZoom(c.label+" · se muestran "+total+" objetos. Acerca el mapa para ver más.");
+      estado();
+    } catch (e) {
+      if (control !== c.peticionIDEE) return;
+      c.vistaIDEE = null;
+      indicar("Error");
+      avisoZoom(c.label+" · IDEE no responde. Mueve el mapa para reintentar.");
+    } finally { clearTimeout(fin); }
+  }),250);
+}
+
 CAPAS.forEach(c => {
   if (c.color && !c.colorCampo && !c.colorPorEscala && c.tipo !== "tm" && c.tipo !== "wms") c.leyendaSimple ??= true;
   (grupos[c.grupo] = grupos[c.grupo] || []).push(c);
@@ -7620,6 +7718,7 @@ function refrescarCarga() {
   const pendientes = [];
   let aparcadas = 0;
   for (const c of CAPAS) {
+    if (c.coleccion) continue;
     if (!c.__encendida || c.__cargada || c.__cargando) continue;
     if (c.__fondo) continue;                 // encendida pero sin turno de dibujo: no se pide nada
     const fuera = fueraDeBanda(c, z);
@@ -7860,6 +7959,7 @@ function indexar(c, feats) {
 }
 
 function cargar(c) {
+  if (c.coleccion) return;
   if (c.__cargada || c.__cargando) return;
   /* Fuera de su banda de zoom no se descarga NADA: el detalle urbano no se baja a zoom de país y
      una capa nacional no se baja por encima de su techo (a zoom de calle sólo se vería un trozo
@@ -8085,6 +8185,7 @@ function ponerCapa(id, on, silencioso) {
     if (c.colorCampo || c.colorPorEscala) { ULTIMA_CON_COLOR = id; window.__leyendaOff = false; }
   } else {
     mapa.removeLayer(capas[id]);
+    if (c.coleccion) { limpiarIDEE(c); c.popupIDEE?.remove(); }
     c.__panel?.classList.remove("cambiando");
     if (c.__renderer) { try { mapa.removeLayer(c.__renderer); } catch (e) {} }
     // Apagar una capa es la forma más barata de liberar: se sueltan sus objetos y sus nodos.
@@ -8244,6 +8345,7 @@ function aplicarBandaZoom() {
     } else if (!debe && esta) {
       mapa.removeLayer(capas[c.id]);
     }
+    if (c.coleccion) { pintarIDEE(c, debe); continue; }
     if (debe && !c.__cargada && !c.__cargando) cargar(c);
     const fondo = dentro && !debe;
     if (fondo !== !!c.__fondo) { c.__fondo = fondo; marcarFila(c); }
