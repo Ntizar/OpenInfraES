@@ -1100,6 +1100,29 @@ body :is(#leyenda-x,#panel-dato-x,#salud-x,#preguntas-x,#cerrar-info-der,a.leafl
     bottom:calc(94px + env(safe-area-inset-bottom,0px) + var(--alto-ficha,30vh))!important;
   }
 }
+/* Desplegables de la ficha. summary conserva la interacción nativa por teclado. */
+#panel-dato details > summary {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  min-height:44px; padding:8px 0; list-style:none; cursor:pointer;
+  font:600 13px/1.35 system-ui; color:var(--tinta); overflow-wrap:anywhere;
+  border-top:1px solid var(--borde); touch-action:manipulation;
+}
+#panel-dato details > summary::-webkit-details-marker {display:none}
+#panel-dato details > summary::marker {content:""}
+#panel-dato details > summary::after {
+  content:""; flex:0 0 24px; height:24px; border-radius:7px;
+  color:var(--cian); border:1px solid var(--borde);
+  background:linear-gradient(currentColor,currentColor) center/12px 2px no-repeat,
+             linear-gradient(currentColor,currentColor) center/2px 12px no-repeat,rgba(56,189,248,.09);
+}
+#panel-dato details[open] > summary::after {
+  background-size:12px 2px,0 0; background-color:rgba(56,189,248,.18); border-color:currentColor;
+}
+#panel-dato details > summary:focus-visible {outline:2px solid var(--ambar);outline-offset:-2px;border-radius:6px}
+#panel-dato details > summary:hover::after {border-color:currentColor}
+#panel-dato details[data-territorio] > summary {border-top:none}
+#panel-dato details[open] > div {padding-bottom:10px}
+html[data-tema="claro"] #panel-dato details > summary::after {color:#0369a1}
 </style><meta name="oiesource" content="OIE-2026-Q4J7-FET7-DQGK-WQ3U">
 <link rel="author" href="CANARIO.md">
 </head>
@@ -6055,7 +6078,8 @@ function pedirIneMunicipio(alLlegar) {
 }
 function codMunicipio(p) {
   const cod = String((p && (p.cod_ine_municipio || p.cod_ine)) || "").replace(/\D/g, "").padStart(5, "0");
-  return cod.length === 5 && cod !== "00000" ? cod : null;
+  // Un código de provincia como 07 no identifica al municipio 00007.
+  return /^(0[1-9]|[1-4]\d|5[0-2])(?!000)\d{3}$/.test(cod) ? cod : null;
 }
 /* Bloque para la ficha. Vale para cualquier capa que traiga `cod_ine_municipio`: la ficha de una
    planta dice también cómo es el municipio donde está. */
