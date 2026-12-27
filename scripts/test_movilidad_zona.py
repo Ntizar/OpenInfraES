@@ -26,7 +26,7 @@ def test_movilidad_zona():
         if zona == "7906":
             assert d["padron"]["2026"] == 167776 and d["modos"]["Metro"] == 84956
             assert datos["escenario"]["tp_dia"] == 2885
-            assert not datos["imd_via_codigo_pk_serie"]
+            assert "imd_via_codigo_pk_serie" not in datos
     for args in [dict(zona="0"),dict(zona="7906",viviendas=1),
                  dict(zona="7906",viviendas=-1,ocupacion=2,tasa=3)]:
         assert t_movilidad_zona(args)["isError"]

@@ -8,7 +8,7 @@ import pathlib
 import urllib.request
 
 from openpyxl import load_workbook
-from shapely.geometry import shape, Point
+from shapely.geometry import shape
 
 BASE = pathlib.Path('historico/movilidad-madrid.json')
 URLS = {
@@ -37,7 +37,7 @@ def generar(raw):
         assert k and g.intersection(geo[k]).area >= .95 * g.area
         ids[f['properties']['ZT1259']] = k
     assert len(ids) == 1259 and len(geo) == 84 and set(ids.values()) == set(geo)
-    data = {k:dict(n=0, viajes=0, tp=0, internos=0, destinos={}, estaciones=[]) for k in geo}
+    data = {k:dict(n=0, viajes=0, tp=0, internos=0, destinos={}) for k in geo}
     modos = collections.defaultdict(collections.Counter)
     casos = collections.Counter()
     coche = collections.defaultdict(collections.Counter)
@@ -125,24 +125,8 @@ def generar(raw):
         d['hogares2025'] = dict(total=total_h, media=round(r[2]/r[3], 2),
                                 por_tamano=sizes + [total_h-sum(sizes)])
     assert sum(d.get('hogares2025',{}).get('total',0) for d in data.values()) == round(filas[7][3])
-    years = list(range(2018,2025))
-    series = collections.defaultdict(dict)
-    for y in years:
-        for f in features(f'datos/trafico-madrid-estaciones-anual/{y}.geojson'):
-            p = f['properties']
-            ident = (p['carretera'],p['estacion'],p['km'])
-            assert y not in series[ident]
-            series[ident][y] = (p['imd'],Point(f['geometry']['coordinates']))
-    for ident, values in sorted(series.items()):
-        if not all(y in values and values[y][0] and values[y][0]>0 for y in years):
-            continue
-        pts = [values[y][1] for y in years]
-        k = zona(pts[-1])
-        if k and all(geo[k].contains(p) and p.distance(pts[-1])<.001 for p in pts):
-            data[k]['estaciones'].append([*ident,[values[y][0] for y in years]])
-    assert sum(len(d['estaciones']) for d in data.values())>300
     out = dict(fuentes=URLS, sha256={k:hashlib.sha256(v).hexdigest() for k,v in raw.items()},
-               anios=years, zonas=data)
+               zonas=data)
     tmp = BASE.with_suffix('.tmp')
     tmp.write_text(json.dumps(out,ensure_ascii=False,separators=(',',':')),encoding='utf8')
     tmp.replace(BASE)
