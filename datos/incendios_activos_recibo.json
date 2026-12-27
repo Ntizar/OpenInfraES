@@ -8,7 +8,7 @@
  "licencia": "Datos abiertos NASA (FIRMS/LANCE), reutilización libre con atribución «NASA FIRMS»",
  "crs": "EPSG:4326",
  "features": 31,
- "pixeles": 51,
+ "pixeles": 52,
  "descartados": {
   "fuera_de_la_caja": 228,
   "confianza_baja": 0,
@@ -49,15 +49,15 @@
    ]
   }
  ],
- "frp_total_mw": 142.9,
+ "frp_total_mw": 161.0,
  "sondas_fallidas": [],
- "descargado": "2026-12-27T16:42:38Z",
+ "descargado": "2026-12-27T17:42:39Z",
  "ttl_horas": 3,
  "metodo": "CSV público por región (sin clave) → recorte por caja → filtro de confianza → agrupación greedy a 3 km → punto por foco con FRP máximo y total",
  "aviso": "Teledetección, no parte oficial: una quema agrícola o una industria también sale como píxel caliente. La caja peninsular puede incluir focos de Portugal o del sur de Francia en la raya.",
  "fichero": "incendios_activos.geojson",
- "sha256": "9404ea16f2b49a4c7acfa2e4914ae9b18198944661696e2da56b29819580d997",
- "bytes": 8796,
+ "sha256": "8abab94c0e62f76e25f0f2770545fa633eb5bf95f5e3dc633a60d3a8d7f78136",
+ "bytes": 8820,
  "huella_de": "incendios_activos.geojson",
- "sellado": "2026-12-27T16:44:29+00:00"
+ "sellado": "2026-12-27T17:44:30+00:00"
 }
