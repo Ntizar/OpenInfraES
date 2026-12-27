@@ -255,9 +255,9 @@ CATEGORIAS = (
      r"wms|wfs|wcs|ogc|idee|cnig|ortofotos?|geogr[aá]fic\w*|capas? remotas?)\b",
      ("es.geo.federada", "es.punto.resumen", "es.punto.inundacion")),
     ("transporte_cerca",
-     r"\b(cerca|parada|paradas|metro|bus|buses|cercan[ií]as|autob[uú]s|linea de|lineas de|"
+     r"\b(movilidad|viviendas|zt84|cerca|parada|paradas|metro|bus|buses|cercan[ií]as|autob[uú]s|linea de|lineas de|"
      r"salida|salidas|pr[oó]xim[oa]s?|horarios?|l[ií]neas?|autobuses|estaci[oó]n|estaciones|apeadero)\b",
-     ("es.transporte.cerca", "es.transporte.ruta", "es.transporte.nap", "es.visor.cerca")),
+     ("es.movilidad.zona", "es.transporte.cerca", "es.transporte.ruta", "es.transporte.nap", "es.visor.cerca")),
     ("aforos",
      r"\b(aforos?|aforad[oa]s?|aforo|imd|intensidad media diaria|veh[ií]culos?(/| por )d[ií]a|"
      r"tr[aá]fico (pesado|de carretera|por carretera|hist[oó]rico|medio)|"
