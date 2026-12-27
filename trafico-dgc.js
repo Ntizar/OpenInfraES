@@ -124,7 +124,7 @@
   metric.onchange=()=>{if(data) paint()};
   button.onclick=close.onclick=()=>{
     box.hidden=!box.hidden;
-    if(!box.hidden && matchMedia("(max-width:820px)").matches)plegarHud(false);
+    if(!box.hidden && matchMedia("(max-width:820px), (max-width:1024px) and (max-height:500px)").matches)plegarHud(false);
     button.setAttribute('aria-expanded',String(!box.hidden));
     mapa[box.hidden?'off':'on']('moveend',refresh);
     refresh();
