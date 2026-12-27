@@ -1,0 +1,22 @@
+{
+ "capa": "crtm-esm24",
+ "titulo": "Movilidad en Madrid · ESM 2024",
+ "fuente": "CRTM",
+ "editor": "CRTM",
+ "producto": "Encuesta Sintética de Movilidad 2024 · ZT84",
+ "url": "https://crtm.es/media/b3djxhie/memoria-de-los-resultados-esm24.pdf",
+ "trabajo_campo": "https://crtm.es/media/3ezcs5gw/memoria-del-trabajo-de-campo-esm24.pdf",
+ "limites": "https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/ZonificacionZT84/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&geometryPrecision=5&maxAllowableOffset=0.00015&f=geojson",
+ "licencia": "LDA CRTM para ZT84 · atribución. Estadísticas publicadas ESM24 · revisar condiciones de reutilización.",
+ "url_terminos": "https://www.crtm.es/licencia-de-uso/",
+ "atribucion": "Powered by CRTM · datos explotados",
+ "crs": "EPSG:4326",
+ "features": 84,
+ "fecha_dato": "2024",
+ "descargado": "2026-12-27",
+ "metodo": "Tabla 5 de campo y tablas 3 y 29 de resultados. Unión por CD_ZT84. Saldo = atraídos − generados.",
+ "ambito": "Comunidad de Madrid",
+ "sha256": "d7d6923c001de1477f9e7993caac934b0fff1bd194996c48a0f91c5b627a9a9b",
+ "bytes": 335927,
+ "huella_de": "crtm-esm24.geojson"
+}

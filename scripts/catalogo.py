@@ -327,6 +327,7 @@ TTL = {
     "prtr-emisiones-electricas": (31536000, "anual (el PRTR cierra cada campaña de emisión)", "foto"),
     # AEMET: las tres son el último estado de un conjunto que se reescribe a lo largo del día.
     "aemet-estaciones": (86400, "diaria (AEMET reescribe udat varias veces al día)", "vivo"),
+    "crtm-esm24": (31536000, "edición 2024 · encuesta", "foto"),
     "aemet-playas": (86400, "diaria (AEMET reescribe las playas cada día)", "vivo"),
     "aemet-municipios": (86400, "diaria (AEMET reescribe la predicción cada día)", "vivo"),
     # OpenSky es la capa más viva del visor: una fotografía de los vuelos de ese instante.
@@ -420,6 +421,7 @@ VENTANA = {"sismos": 7}
 #   2  organismo oficial que AGREGA o publica el de otro (NAP, Eurostat, MITMA)
 #   3  comunitario / no oficial (OpenStreetMap). Vale, pero no manda cuando hay oficial.
 JERARQUIA = {
+    "CRTM": 1,
     "INE": 1, "INE / Eurostat": 1, "MITECO": 1, "REE": 1, "Adif": 1, "DGT": 1,
     "AEMET": 1, "IGN": 1, "CSN": 1, "ENRESA": 1, "CORES": 1, "Enagás": 1,
     "I-ReWater HUB": 1, "OMIE": 1, "Renfe": 1, "EMSC-CSEM": 2,
@@ -522,6 +524,8 @@ def normaliza_organismo(bruto):
 
 
 LICENCIA_POR_CAPA = {
+    "crtm-esm24": ("pendiente", "LDA CRTM para ZT84 · comprobar reutilización de las tablas ESM24",
+                   "https://www.crtm.es/licencia-de-uso/"),
     # Portus (FAQ e informes INT_1..3 del Banco de Datos): «solo autoriza el uso de los datos para
     # el propósito específico de la descarga y, en ningún caso, se permite la transferencia de los
     # datos a terceros». Se publica con marca de restringida por decisión de David (21-12-2026),

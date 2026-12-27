@@ -198,6 +198,15 @@ def main():
         feats = d.get("features") or []
         if not feats:
             continue
+        if c["id"] == "crtm-esm24":
+            # El perímetro de la ZT84 es el límite autonómico. El centroide más próximo
+            # al borde puede estar al otro lado de la frontera provincial.
+            puntos = [xy for f in feats for xy in muestras(f["geometry"], 100000)]
+            xs, ys = zip(*puntos)
+            salida[c["id"]] = dict(ambito="ccaa", etiqueta="Comunidad de Madrid",
+                                  provincias=["28"], ccaa=["Comunidad de Madrid"], features=len(feats),
+                                  bbox=[min(xs), min(ys), max(xs), max(ys)])
+            continue
         # muestreo repartido: paso fijo sobre el total
         paso = max(1, len(feats) // MUESTRAS)
         elegidos = feats[::paso][:MUESTRAS]

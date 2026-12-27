@@ -1,28 +1,50 @@
 ---
 titulo: OpenInfraES — qué es y qué contiene
-fecha: 2026-11-16
+fecha: 2026-12-27
 ambito: espana
 estado: publicado
 ---
 
-# OpenInfraES — infraestructura de España, en un visor
+# OpenInfraES · Infraestructuras y territorio de España
 
-Un mapa de la infraestructura energética y de transporte de España que se puede **usar**, no solo
-mirar: cada capa declara su fuente, su licencia y la fecha del dato, y cada elemento abre una ficha
-con todos sus atributos.
+Explora un municipio, compara redes de transporte y energía o consulta los datos desde un agente. El visor, el catálogo y el servidor MCP comparten identificadores para que puedas reproducir una consulta y comprobar su fuente.
 
-**Documentación**: [`BIBLIOTECA.md`](BIBLIOTECA.md) — para qué existe el proyecto · este documento (visión general) · [`FUENTES.md`](FUENTES.md) — ficha por fuente
-oficial con licencia, frecuencia y limitaciones · [`apis.md`](apis.md) — estado técnico de cada API ·
-[`nap.md`](nap.md) — el NAP de transporte · [`../GUIA.md`](../GUIA.md) — reglas de trabajo.
+[**Abrir el visor**](https://openinfraes-ntizar-ntizar.apps.nan.builders/) · [Movilidad de Madrid](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=9&lat=40.49&lng=-3.68&c=crtm-esm24) · [Catálogo](https://openinfraes-ntizar-ntizar.apps.nan.builders/catalogo.html) · [Estado](https://openinfraes-ntizar-ntizar.apps.nan.builders/estado.html) · [Presentación](PROYECTO.md) · [MCP](https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp)
 
-Está publicado en **GitHub Pages** (`push` a `main` = live) y corre en local con `python -m http.server`.
-El despliegue no depende de nada más: son ficheros estáticos y los datos van al lado del visor.
+## ¿Qué zonas de Madrid atraen más viajes de los que generan?
+
+[![Saldo diario de viajes en las 84 zonas de transporte de Madrid según la ESM 2024 del CRTM](img/madrid-esm24.png)](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=9&lat=40.49&lng=-3.68&c=crtm-esm24)
+
+En **Transporte → Encuestas de movilidad**, el azul indica que llegan más viajes de los que se generan, el naranja indica lo contrario y el amarillo agrupa los saldos cercanos a cero. Selecciona una zona para consultar los valores. Por ejemplo, **Tetuán** genera 339.493 viajes diarios y atrae 461.765. Su saldo es de **+122.272 viajes al día**.
+
+La ESM 2024 del CRTM reúne 7.143 encuestas válidas. Puedes alternar entre viajes generados, atraídos, saldo, cociente G/A, entrevistas válidas, error muestral y realización del trabajo de campo. Son estimaciones para todos los modos. Para estimar la demanda de una línea hacen falta también los flujos entre orígenes y destinos.
+
+[Powered by CRTM](https://www.crtm.es/) · [Resultados, tabla 29](https://crtm.es/media/b3djxhie/memoria-de-los-resultados-esm24.pdf#page=51) · [Datos y procedencia](../datos/crtm-esm24_recibo.json) · [GeoJSON](../datos/crtm-esm24.geojson)
+
+## Cómo leer el inventario
+
+**466 capas en 26 grupos temáticos** · 1.176.635 objetos · 2.393 campos distintos · 44 organismos · sin clave de API
+
+La cifra anterior cuenta las capas del inventario que genera la tabla por temas. La [auditoría del 27 de diciembre de 2026](AUDITORIA-VISOR.md) cuenta además las vistas disponibles en la interfaz. Encontró **664 entradas** entre 629 definiciones del visor y 35 colecciones OGC.
+
+| Entradas | Qué puedes consultar |
+|---:|---|
+| 407 | Colores según el valor o la categoría del registro. La ficha muestra el atributo individual. |
+| 51 | Longitud, superficie o número de registros por celda calculados a partir de la geometría. |
+| 205 | Servicios cartográficos, imágenes y redes de transporte. La consulta depende del proveedor. |
+| 1 | Tabla paginada de subastas sin coordenadas. |
+
+[Inventario por capa](auditoria-visor.csv) · [Guía del visor](VISOR-USO.md) · [Copia estática](https://ntizar.github.io/OpenInfraES/)
+
+Consulta la fecha y la licencia de cada fuente antes de reutilizarla. La revisión detectó 137 registros sin geometría, un grupo vacío de redes DANA y cuatro capas del Catastro sin respuesta durante la prueba. Sigue pendiente confirmar las condiciones de uso comercial de las tablas de la ESM.
+
+El servidor MCP ofrece 58 herramientas para consultar capas, filtrar objetos, agregar valores por territorio y comprobar la procedencia de los datos.
 
 ## Qué contiene
 
-**465 capas en 26 grupos.** El visor abre **vacío**: no descarga nada hasta que enciendes una capa.
-La tabla completa, generada desde el propio array `CAPAS`, está en el
-[README](../README.md#capas-del-visor).
+El visor carga los metadatos al inicio y descarga las geometrías al activar cada capa. El [README](../README.md) incluye el inventario por grupos. La web de NaN sirve también la API y el MCP. La copia de GitHub Pages ofrece la interfaz estática.
+
+### Ejemplos por ámbito
 
 ### Red eléctrica
 | Capa | Registros | Fuente | Licencia |

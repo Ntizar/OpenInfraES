@@ -10,11 +10,11 @@
  "crs": "EPSG:4326",
  "features": 1746,
  "descargado": "2026-12-23",
- "nota": "1.746 municipios (52 provincias) con la predicción por hora de temperatura, precipitación, nieve, viento, nubosidad, humedad y probabilidades.",
+ "nota": "Disponibilidad de variables por municipio. No contiene valores de pronóstico.",
  "aviso": "El identificador `ID` es el código INE del municipio. Cada municipio pertenece a una sola zona de predicción de AEMET (las 19 zonas 61-79), no a las 19 a la vez: no hay duplicados.",
  "atribucion": "© AEMET · Agencia Estatal de Meteorología (reutilización con atribución)",
- "sha256": "1b25520764be7f0d9778f1c5d3b4cc3a761d809d2cfbc58a77e9871d01acdeb5",
- "bytes": 465253,
+ "sha256": "10b8fab7e7f3e40a60385ebc2aaf58457cf48c9dddb7eed3372d71c7b2140ee9",
+ "bytes": 735371,
  "huella_de": "aemet-municipios.geojson",
  "sellado": "2026-12-23T12:58:52",
  "variables": [
@@ -31,5 +31,7 @@
   "rMaxim",
   "senTem"
  ],
- "provincias": 52
+ "provincias": 52,
+ "transformacion": "Normalización GeoJSON 2026-12-27, misma descarga de origen",
+ "geometria": "Punto de referencia de perfil_municipal.geojson (MITECO), por código INE"
 }

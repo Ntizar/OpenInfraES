@@ -1,23 +1,37 @@
-# OpenInfraES — el agrupador de datos de España para agentes
+# OpenInfraES · Infraestructuras y territorio de España
 
-**465 capas en 26 grupos temáticos** · 1.176.551 objetos · 2.364 campos distintos · 43 organismos · sin clave de API
+Explora un municipio, compara redes de transporte y energía o consulta los datos desde un agente. El visor, el catálogo y el servidor MCP comparten identificadores para que puedas reproducir una consulta y comprobar su fuente.
 
-El agrupador de datos de infraestructura, territorio y economía de España hecho para que **cualquier agente construya proyectos con él**: un catálogo, un servidor MCP y un visor. Cada dato llega con su fuente, su fecha y su licencia; cuando no hay dato, se dice.
+[**Abrir el visor**](https://openinfraes-ntizar-ntizar.apps.nan.builders/) · [Movilidad de Madrid](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=9&lat=40.49&lng=-3.68&c=crtm-esm24) · [Catálogo](https://openinfraes-ntizar-ntizar.apps.nan.builders/catalogo.html) · [Estado](https://openinfraes-ntizar-ntizar.apps.nan.builders/estado.html) · [Presentación](docs/PROYECTO.md) · [MCP](https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp)
 
-[Visor](https://openinfraes-ntizar-ntizar.apps.nan.builders/) · [Servidor MCP](https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp) · [Catálogo navegable](https://openinfraes-ntizar-ntizar.apps.nan.builders/catalogo.html) · [Estado](estado.html) · [Índice de datos](docs/INDICE-DATOS.md) · [Cómo incorporar un dato](docs/INCORPORAR-DATOS.md) · [Recorrido para agentes](llms.txt)
+## ¿Qué zonas de Madrid atraen más viajes de los que generan?
 
-![OpenInfraES — el visor con embalses y depuradoras sobre el centro de España](docs/img/visor.png)
+[![Saldo diario de viajes en las 84 zonas de transporte de Madrid según la ESM 2024 del CRTM](docs/img/madrid-esm24.png)](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=9&lat=40.49&lng=-3.68&c=crtm-esm24)
 
-**Visor:** <https://openinfraes-ntizar-ntizar.apps.nan.builders> · **Copia estática:** <https://ntizar.github.io/OpenInfraES/>
+En **Transporte → Encuestas de movilidad**, el azul indica que llegan más viajes de los que se generan, el naranja indica lo contrario y el amarillo agrupa los saldos cercanos a cero. Selecciona una zona para consultar los valores. Por ejemplo, **Tetuán** genera 339.493 viajes diarios y atrae 461.765. Su saldo es de **+122.272 viajes al día**.
 
-## Qué es
+La ESM 2024 del CRTM reúne 7.143 encuestas válidas. Puedes alternar entre viajes generados, atraídos, saldo, cociente G/A, entrevistas válidas, error muestral y realización del trabajo de campo. Son estimaciones para todos los modos. Para estimar la demanda de una línea hacen falta también los flujos entre orígenes y destinos.
 
-OpenInfraES reúne en un solo lugar la infraestructura de España que publican más de 40 organismos —IGN, MITECO, MITMA/NAP, INE, DGT, REE, AEMET, Adif, Renfe, Catastro, Eurostat…— y la sirve de dos maneras sobre los mismos datos:
+[Powered by CRTM](https://www.crtm.es/) · [Resultados, tabla 29](https://crtm.es/media/b3djxhie/memoria-de-los-resultados-esm24.pdf#page=51) · [Datos y procedencia](datos/crtm-esm24_recibo.json) · [GeoJSON](datos/crtm-esm24.geojson)
 
-- **Un servidor MCP** en `https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp`: 58 herramientas sobre las mismas capas, más INE, energía en vivo, transporte público, viajes e inundaciones. Cinco herramientas genéricas (`es.capa.lista`, `es.capa.esquema`, `es.capa.consulta`, `es.capa.agregado`, `es.capa.cerca`) consultan el catálogo y los datos locales. [Consulta geográfica bajo demanda](docs/CONSULTA-GEOGRAFICA.md) explica cómo combinar hasta cuatro capas con `es.geo.federada`.
-- **Un visor** con las mismas capas sobre el mapa: ficha por objeto, agregados, comparador, buscador y chat en castellano.
+## Cómo leer el inventario
 
-No es un mapa bonito ni un chatbot: es la capa de datos que un agente necesita para no montar cuarenta conectores otra vez ni rellenar con ceros lo que no existe.
+**466 capas en 26 grupos temáticos** · 1.176.635 objetos · 2.393 campos distintos · 44 organismos · sin clave de API
+
+La cifra anterior cuenta las capas del inventario que genera la tabla por temas. La [auditoría del 27 de diciembre de 2026](docs/AUDITORIA-VISOR.md) cuenta además las vistas disponibles en la interfaz. Encontró **664 entradas** entre 629 definiciones del visor y 35 colecciones OGC.
+
+| Entradas | Qué puedes consultar |
+|---:|---|
+| 407 | Colores según el valor o la categoría del registro. La ficha muestra el atributo individual. |
+| 51 | Longitud, superficie o número de registros por celda calculados a partir de la geometría. |
+| 205 | Servicios cartográficos, imágenes y redes de transporte. La consulta depende del proveedor. |
+| 1 | Tabla paginada de subastas sin coordenadas. |
+
+[Inventario por capa](docs/auditoria-visor.csv) · [Guía del visor](docs/VISOR-USO.md) · [Copia estática](https://ntizar.github.io/OpenInfraES/)
+
+Consulta la fecha y la licencia de cada fuente antes de reutilizarla. La revisión detectó 137 registros sin geometría, un grupo vacío de redes DANA y cuatro capas del Catastro sin respuesta durante la prueba. Sigue pendiente confirmar las condiciones de uso comercial de las tablas de la ESM.
+
+El servidor MCP ofrece 58 herramientas para consultar capas, filtrar objetos, agregar valores por territorio y comprobar la procedencia de los datos.
 
 ## Empieza en 30 segundos
 
@@ -270,7 +284,7 @@ Estas no son estilo: cada una sale de un error que ya se cometió.
 - **Un cero falso es peor que un «no lo tengo».** Si el MITECO no publica un dato para un municipio, se dice; no se rellena con 0.
 - **Un municipio inventado es peor que ninguno.** El municipio se asigna por polígono del INE, nunca por proximidad.
 - **Fuente oficial y más nueva primero.** Cuando dos capas enseñan lo mismo, se queda la oficial y la otra se retira del visor.
-- **Nada repetido, todo accesible.** `scripts/duplicados.py` y `scripts/auditar_capas.py` lo comprueban: 465 capas en el visor, 0 identificadores y 0 etiquetas repetidas.
+- **Nada repetido, todo accesible.** `scripts/duplicados.py` y `scripts/auditar_capas.py` lo comprueban: 466 capas en el visor, 0 identificadores y 0 etiquetas repetidas.
 - **No se reinterpretan siglas.** Los códigos se traducen por (capa, campo): `yes` en un puente no es `yes` en una vía ciclista.
 - **El día de la semana no se supone.** El índice GTFS guarda tres perfiles (laborable, sábado, domingo); un festivo nacional usa el de domingo.
 - **Lo que se publica se verifica en lo que se sirve**, no en el repositorio: el HTML y el JavaScript pueden no coincidir.
@@ -306,15 +320,15 @@ El conjunto sin red corre en las solicitudes a `main`, antes del commit del refr
 
 | | |
 |---|---|
-| Capas en el visor | **628** (465 indexadas y 163 WMS) |
+| Capas en el visor | **629** (466 indexadas y 163 WMS) |
 | Consultas geográficas configuradas | 205 |
 | Grupos temáticos | **26** |
-| Objetos | **1.176.551** |
-| Campos distintos documentados | **2.364** |
-| Entradas en el catálogo | **487** |
-| Organismos citados | **43** |
+| Objetos | **1.176.635** |
+| Campos distintos documentados | **2.393** |
+| Entradas en el catálogo | **488** |
+| Organismos citados | **44** |
 | Capas servidas por WMS (imagen) | 163 |
-| Tamaño de `datos/` | 965 MB |
+| Tamaño de `datos/` | 966 MB |
 
 Las consultas configuradas incluyen capas ya presentes en el visor. Se cuentan por identificador y pueden depender de la disponibilidad del proveedor.
 
