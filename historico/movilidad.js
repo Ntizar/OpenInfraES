@@ -41,7 +41,13 @@
 <label>Indicador del mapa<select id="mov-metric">
 <option>Transporte público · 2018 (%)</option><option>Viajes internos · 2018 (%)</option>
 <option>Saldo de viajes · 2024</option><option>Cambio de población · 2018–24 (%)</option>
-<option value="vias">Tráfico por vía · IMD y aforos</option></select></label>
+<option value="sureste">Sureste · capacidad y evolución</option><option value="vias">Tráfico por vía · IMD y aforos</option></select></label>
+<div id="mov-se" hidden>
+<label>Periodo o escenario<select id="mov-stage"><option value="0">IMD 2018</option><option value="1">IMD 2019</option><option value="2">IMD 2020</option><option value="3">IMD 2021</option><option value="4">IMD 2022</option><option value="5">IMD 2023</option><option value="6">IMD 2024</option><option value="7">Ocupación del saldo · 0 %</option><option value="8">Ocupación del saldo · 25 %</option><option value="9">Ocupación del saldo · 50 %</option><option value="10">Ocupación del saldo · 75 %</option><option value="11">Ocupación del saldo · 100 %</option></select></label>
+<label>Sección<select id="mov-segment"></select></label>
+<label><input type="checkbox" id="mov-paths"> Muestra de rutas simuladas</label><br>
+<small id="mov-scale"></small><br><small>© OpenStreetMap · ODbL</small>
+</div>
 <div id="mov-roadControls" hidden>
 <label>Red<select id="mov-network"><option value="estatal">Estatal · estaciones</option><option value="tramos">Madrid · tramos autonómicos</option><option value="puntos">Madrid · estaciones autonómicas</option><option value="urbana">Madrid capital · calles por sentido</option></select></label>
 <label>Año<select id="mov-year"></select></label>
@@ -54,7 +60,7 @@
 <footer><button id="mov-open">Ver zona en el visor</button><button id="mov-reset">Restablecer vista</button></footer>
 </section>
 <section>
-<div id="mov-zones"><label>Zona de estudio<select id="mov-zone"></select></label>
+<div id="mov-report" hidden><button id="mov-seCSV">Exportar escenarios</button><div id="mov-findings"></div></div><div id="mov-zones"><label>Zona de estudio<select id="mov-zone"></select></label>
 <div id="mov-data" aria-live="polite"></div>
 <footer><button id="mov-csv">Descargar CSV de la zona</button></footer>
 <details><summary>Fuentes y método</summary>
@@ -128,20 +134,103 @@
       }
       return rows;
   }
+  let study;
+  async function southeast(token){
+    const target=el("findings");
+    el("area").textContent="Madrid sureste · evaluación preliminar";
+    target.textContent="Cargando series y escenarios…";
+    try{
+      study=study||await get("historico/sureste.json");
+      if(epoch!==token)return;
+      const s=study;
+      target.replaceChildren();
+      const stage=el("stage"),pick=el("segment");
+      pick.replaceChildren(...s.secciones.map((r,i)=>new Option(r.via+" · PK "+r.pk,i)));
+      pick.value="1";
+      const size=(n)=>n.toLocaleString("es-ES",{maximumFractionDigits:2});
+      const line=(parent,a,b)=>{
+        const row=add(parent,"div","");row.className="pair";add(row,"span",a);add(row,"strong",b);
+      };
+      function render(){
+        if(roadsLayer)map.removeLayer(roadsLayer);
+        roadsLayer=L.featureGroup().addTo(map);
+        const j=+stage.value,sim=j>=7,phase=j-7;
+        target.replaceChildren();
+        const r=s.secciones[+pick.value];
+        if(el("paths").checked)for(const path of s.rutas){
+          L.polyline(path.xy.map(([x,y])=>[y,x]),{color:"#186497",weight:2,opacity:.45,interactive:false}).addTo(roadsLayer);
+        }
+        s.secciones.forEach((v,i)=>{
+          const val=sim?v.indices[phase]:v.imd[j];
+          const rank=sim?val:val/150000;
+          const color=rank>=1?"#ba263c":rank>=.85?"#e27414":"#006f78";
+          const dot=L.circleMarker([v.y,v.x],{radius:i===+pick.value?11:8,weight:3,fillColor:color,color:i===+pick.value?"#14263e":"white",fillOpacity:1}).addTo(roadsLayer);
+          dot.bindTooltip(v.via+" · "+v.pk+" · "+size(val)+(sim?" demanda/capacidad":" veh/día"));
+          dot.on("click",()=>{pick.value=i;render();});
+        });
+        el("scale").textContent=sim?"Demanda/capacidad estimada · Verde <0,85 · Naranja 0,85–1 · Rojo ≥1":"IMD observada · Verde <127.500 · Naranja hasta 149.999 · Rojo ≥150.000 veh/día";
+        add(target,"h3",r.via+" · PK "+r.pk+" · "+r.id);
+        line(target,sim?"Demanda / capacidad estimada":"IMD "+(2018+j),sim?size(r.indices[phase]):fmt(r.imd[j])+" veh/día");
+        line(target,"Carriles OSM por sentido",r.osm.join(" + "));
+        if(r.lanes&&r.lanes!==r.osm.join("+"))add(target,"p","Verificar sección. El catálogo estatal indica "+r.lanes+" carriles.");
+        line(target,"Aumento a plena ocupación",fmt(r.extra)+" veh/h");
+        line(target,"Rango del índice al 100 %",r.rango.map(size).join(" – "));
+        add(target,"small",s.aviso);
+        const hist=add(target,"details","");add(hist,"summary","Evolución y aportación por ámbito");
+        r.imd.forEach((n,i)=>line(hist,"IMD "+(2018+i),fmt(n)));
+        s.ambitos.forEach((a,i)=>line(hist,a.nombre,fmt(r.porZona[i])+" veh/h"));
+        const od=add(target,"details","");add(od,"summary","Telefonía · destinos de 08 a 09 h");
+        add(od,"small","MITMA · datos explotados. Media 18–20 marzo 2025, todos los modos. Destinos externos al distrito.");
+        for(const [k,d] of Object.entries(s.od)){
+          add(od,"h3",k.endsWith("18")?"Villa de Vallecas":"Vicálvaro");
+          line(od,"Viajes externos",fmt(d.horas[8]));
+          d.destinos.slice(0,8).forEach(([code,name,n])=>line(od,zones[code.startsWith("28079")?code.slice(3):code]?.p.nombre||name,fmt(n)));
+        }
+        const tp=add(target,"details","");add(tp,"summary","EMT, Cercanías y Metro");
+        add(tp,"small","EMT · viajeros enero–septiembre de 2025 y 2026. Totales de línea, sin información de plazas libres.");
+        for(const [name,m] of Object.entries(s.emt)){
+          const totals=[2025,2026].map(y=>Object.entries(m).filter(([k])=>k.startsWith(y+"-")&&+k.slice(-2)<=9).reduce((a,[,n])=>a+n,0));
+          line(tp,name,totals.map(fmt).join(" → "));
+        }
+        add(tp,"h3","Renfe 2018 · suben / bajan");
+        for(const [name,data] of Object.entries(s.renfe))line(tp,name,[0,1].map(i=>fmt(Object.values(data).reduce((a,v)=>a+v[i],0))).join(" / "));
+        add(tp,"h3","Metro · total de red provisional");
+        for(const day of ["2025-03-18","2025-03-19","2025-03-20"])line(tp,day,fmt(s.metro[day]));
+        const turns=add(target,"details","");add(turns,"summary","Salidas de autovía simuladas");
+        add(turns,"small","Plena ocupación, veh/h por salida. Sin aforos de giro.");
+        for(const [via,[x,y],v] of s.salidas.slice(0,8))line(turns,via+" · "+y.toFixed(4)+", "+x.toFixed(4),fmt(v));
+        const sources=add(target,"details","");add(sources,"summary","Fuentes y método");
+        for(const [name,url] of Object.entries(s.fuentes)){
+          const link=add(sources,"a",name);link.href=url;link.target="_blank";link.rel="noopener";add(sources,"br","");
+        }
+        add(sources,"p","Tres accesos por ámbito y rutas de tiempo mínimo sobre OSM. La muestra dibujada incluye destinos con más del 3,5 % del flujo externo desde el primer acceso. Sin reasignación por colas.");
+      }
+      stage.onchange=pick.onchange=el("paths").onchange=render;
+      el("seCSV").onclick=()=>{
+        const rows=[["via","pk","id","lat","lon",...Array.from({length:7},(_,i)=>2018+i),"extra_veh_h","DC0","DC25","DC50","DC75","DC100","favorable","adverso"],...s.secciones.map(r=>[r.via,r.pk,r.id,r.y,r.x,...r.imd,r.extra,...r.indices,...r.rango])];
+        descargar("sureste.csv","\ufeff"+rows.map(r=>r.join(";")).join("\r\n"),"text/csv");
+      };
+      render();resetSE();
+    }catch(e){if(epoch===token)target.textContent="Error al cargar el estudio. Vuelve a seleccionar el indicador.";console.error(e);}
+  }
+  function resetSE(){map.fitBounds([[40.325,-3.652],[40.436,-3.508]],{padding:[5,5]});}
   async function roads(){
     const token=++epoch;
+    const se=metric.value==="sureste";
+    el("se").hidden=el("report").hidden=!se;
     const on=inRoads();
     el("area").textContent=on?"Aforos por vía y sección":madrid.nombre+" · Powered by CRTM";
     if(roadsLayer)map.removeLayer(roadsLayer);
     el("roadControls").hidden=el("roadInfo").hidden=!on;
-    for(const id of ["zones","key","open"])el(id).hidden=on;
-    if(!on){
+    for(const id of ["zones","key","open"])el(id).hidden=on||se;
+    if(!on&&!se){
       if(tiles)map.removeLayer(tiles);
       group.addTo(map);paint();fit();return;
     }
     map.removeLayer(group);
     if(!tiles)tiles=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19});
     tiles.addTo(map);
+    if(se)return southeast(token);
     const net=network.value;
     const prev=road.value;
     const previous=current[+point.value];
@@ -348,7 +437,7 @@
   function fit(){map.fitBounds(group.getBounds(),{padding:[5,5],animate:false});}
   zone.onchange=()=>{show(zone.value);map.fitBounds(zones[selected].layer.getBounds(),{maxZoom:12});};
   metric.onchange=roads;
-  el("reset").onclick=()=>inRoads()?drawRoadIfReady():fit();
+  el("reset").onclick=()=>metric.value==="sureste"?resetSE():inRoads()?drawRoadIfReady():fit();
   function drawRoadIfReady(){if(features.length)drawRoad();}
 
   el("close").onclick=()=>dialog.close();
@@ -411,7 +500,8 @@
     }
     if(map && dialog.open){map.invalidateSize();
       if(new URLSearchParams(location.search).get("modo")==="vias")metric.value="vias";
-      if(inRoads())await roads();else fit();}
+      if(new URLSearchParams(location.search).get("modo")==="sureste"){metric.value="sureste";el("stage").value=11;}
+      if(inRoads()||metric.value==="sureste")await roads();else fit();}
   };
   if(new URLSearchParams(location.search).get("estudio")==="movilidad")
     document.getElementById("btn-movilidad").click();

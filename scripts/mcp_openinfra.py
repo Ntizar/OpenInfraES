@@ -147,6 +147,7 @@ def capa(capa_id: str) -> dict:
 # Flujos que no son una capa del catálogo pero también se citan: sin url, la respuesta sale sin
 # enlace y el autochequeo la marca como fallo (y con razón: un dato sin fuente no es verificable).
 _FUENTES_SUELTAS = {
+    "sureste-madrid": ("OpenInfraES · fuentes y método", "https://github.com/Ntizar/OpenInfraES/tree/main/scripts/sureste"),
     "aforos-urbanos": ("Ayuntamiento de Madrid · CC BY 4.0", "https://datos.madrid.es/dataset/300233-0-aforo-trafico-permanentes"),
     "movilidad-hogares": ("Ayuntamiento de Madrid · CC BY 4.0", "https://datos.madrid.es/dataset/300438-0-hogares-tamano"),
     "movilidad-edm18": ("CRTM · EDM 2018", "https://www.arcgis.com/sharing/rest/content/items/6afd4db8175d4902ada0803f08ccf50e/data"),
@@ -5226,6 +5227,44 @@ def from_despues(desde, hasta):
     return desde > hasta
 
 
+def t_movilidad_sureste(args: dict) -> dict:
+    tool="es.movilidad.sureste"
+    t0=time.time()
+    s=json.loads((RAIZ/"historico/sureste.json").read_bytes())
+    tema=args.get("tema","capacidad")
+    if tema not in ("capacidad","telefonia","emt","renfe","metro","giros"):
+        return error(tool,"Tema no disponible")
+    r=dict(aviso=s["aviso"],fuentes=s["fuentes"],visor=VISOR+"?estudio=movilidad&modo=sureste")
+    if tema=="capacidad":
+        r.update(secciones=s["secciones"],ambitos=[a["nombre"] for a in s["ambitos"]],anios=list(range(2018,2025)))
+        txt="IMD anual y presión simulada en diez secciones. El orden de porZona corresponde a ambitos."
+    elif tema=="telefonia":
+        r["od"]={k:dict(**{**d,"destinos":d["destinos"][:15]}) for k,d in s["od"].items()}
+        txt="MITMA explotado, media 18–20 marzo 2025, todos los modos. 2807918 Villa de Vallecas y 2807919 Vicálvaro. Salidas externas por hora y 15 destinos principales a las 08 h."
+    elif tema=="giros":
+        r["salidas"]=s["salidas"]
+        txt="Salidas de autovía simuladas al 100 %, vía, longitud/latitud y vehículos/h. No son giros medidos."
+    elif tema=="emt":
+        line=args.get("linea","159")
+        if not isinstance(line,str) or line not in s["emt"]:
+            return error(tool,"Elige línea EMT: "+", ".join(s["emt"]))
+        r.update(linea=line,mes=s["emt"][line],hora08=s["emtH08"][line])
+        txt="EMT Madrid · viajeros de línea por mes y subtotal H08. Sin indicador de ocupación."
+    elif tema=="renfe":
+        name=args.get("estacion","VICALVARO")
+        if not isinstance(name,str) or name not in s["renfe"]:
+            return error(tool,"Elige estación: "+", ".join(s["renfe"]))
+        r.update(estacion=name,franjas=s["renfe"][name])
+        txt="Renfe Cercanías 2018, subidos y bajados por franja. Referencia histórica."
+    else:
+        mes=args.get("mes","2025-03")
+        if not isinstance(mes,str) or len(mes)!=7 or not any(k.startswith(mes) for k in s["metro"]):
+            return error(tool,"Mes sin datos, usa AAAA-MM")
+        r["red"]={k:v for k,v in s["metro"].items() if k.startswith(mes)}
+        txt="CRTM · demanda provisional de toda la red de Metro por día, sin desglose por estación."
+    return responder(tool,txt+" "+s["aviso"],r,["sureste-madrid"],t0=t0)
+
+
 def t_movilidad_zona(args: dict) -> dict:
     tool = "es.movilidad.zona"
     t0 = time.time()
@@ -5838,6 +5877,13 @@ HERRAMIENTAS = [
             },
             "required": ["codigos"],
         },
+    },
+    {
+        "name": "es.movilidad.sureste",
+        "ejemplo": {"tema":"capacidad"},
+        "fn": t_movilidad_sureste,
+        "description":"Sureste de Madrid. Escenarios A-3, M-40, M-45, M-23, giros simulados, telefonía MITMA, EMT por linea, Renfe por estacion y Metro red por mes.",
+        "inputSchema":{"type":"object","properties":{"tema":{"type":"string","enum":["capacidad","giros","telefonia","emt","renfe","metro"]},"linea":{"type":"string"},"estacion":{"type":"string"},"mes":{"type":"string"}},"additionalProperties":False},
     },
     {
         "name": "es.movilidad.zona",
