@@ -4,6 +4,16 @@ Explora un municipio, compara redes de transporte y energía o consulta los dato
 
 [**Abrir el visor**](https://openinfraes-ntizar-ntizar.apps.nan.builders/) · [Movilidad de Madrid](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=9&lat=40.49&lng=-3.68&c=crtm-esm24) · [Catálogo](https://openinfraes-ntizar-ntizar.apps.nan.builders/catalogo.html) · [Estado](https://openinfraes-ntizar-ntizar.apps.nan.builders/estado.html) · [Presentación](docs/PROYECTO.md) · [MCP](https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp)
 
+## Estudios de movilidad
+
+[Estudiar una zona de Madrid](https://openinfraes-ntizar-ntizar.apps.nan.builders/?estudio=movilidad) · En móvil abre **Más → Movilidad**. Selecciona una de las 84 zonas y cambia de indicador. El CSV incluye los destinos publicados, población cuando hay correspondencia municipal y aforos comparables.
+
+- **EDM 2018**. De 222.744 registros de viaje, 221.653 tienen origen en la zonificación regional. Se aplica el factor de expansión por viaje. Se incluyen 1.843 relaciones entre zonas distintas con al menos diez registros por par. Los destinos fuera de la región quedan fuera del listado.
+- **ESM 2024**. El saldo es la diferencia entre viajes atraídos y generados. La generación por domicilio y el origen físico de la EDM son conceptos distintos. No calculamos una variación entre ellos.
+- **Contexto 2018–2024**. Población del INE en 50 zonas municipales y 331 estaciones de la red autonómica en 59 zonas. La media de IMD compara las mismas estaciones. La ausencia de una serie se muestra como tal.
+
+Las fuentes y sus huellas están en [el agregado](historico/movilidad-madrid.json). Powered by CRTM · datos explotados. Para regenerarlo desde la raíz, ejecuta `python scripts/estudios_movilidad.py` con `openpyxl` y `shapely`. Cada una de las 1.259 zonas de origen debe quedar cubierta al menos al 95 % por la zona asignada. Para ampliar a otro territorio se necesita su geometría, una correspondencia comprobada y series con unidades y períodos documentados.
+
 ## ¿Qué zonas de Madrid atraen más viajes de los que generan?
 
 [![Saldo diario de viajes en las 84 zonas de transporte de Madrid según la ESM 2024 del CRTM](docs/img/madrid-esm24.png)](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=9&lat=40.49&lng=-3.68&c=crtm-esm24)
