@@ -12,6 +12,7 @@ from shapely.geometry import shape, Point
 
 BASE = pathlib.Path('historico/movilidad-madrid.json')
 URLS = {
+    'hogares2025': 'https://datos.madrid.es/dataset/300438-0-hogares-tamano/resource/300438-2-hogares-tamano-xlsx/download/300438-2-hogares-tamano-xlsx',
     'distritos': 'https://datos.madrid.es/dataset/300557-0-poblacion-distrito-barrio/resource/300557-0-poblacion-distrito-barrio-csv/download/300557-0-poblacion-distrito-barrio-csv.csv',
     'viajes': 'https://www.arcgis.com/sharing/rest/content/items/6afd4db8175d4902ada0803f08ccf50e/data',
     'zonas': 'https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/ZonificacionZT1259/FeatureServer/0/query?where=1%3D1&outFields=ZT1259&outSR=4326&geometryPrecision=5&f=geojson',
@@ -39,6 +40,7 @@ def generar(raw):
     data = {k:dict(n=0, viajes=0, tp=0, internos=0, destinos={}, estaciones=[]) for k in geo}
     modos = collections.defaultdict(collections.Counter)
     casos = collections.Counter()
+    coche = collections.defaultdict(collections.Counter)
     od = collections.defaultdict(collections.Counter)
     muestra = collections.Counter()
     total = 0
@@ -55,6 +57,16 @@ def generar(raw):
         d = data[a]
         d['n'] += 1
         d['viajes'] += peso
+        if modo in (11,12,13,14,15,16):
+            keys = ['personas']
+            if modo in (11,12,13):
+                keys.append('conductores')
+                if b and a != b:
+                    keys.append('externos')
+                    keys.append(b)
+            for key in keys:
+                coche[a][key] += peso
+                casos[a,key] += 1
         if modo in (1,2,3,4,5,6):
             d['tp'] += peso
             etiqueta = ['Cercanías','Bus interurbano','Bus urbano no EMT','Metro','Metro ligero/tranvía','EMT'][int(modo)-1]
@@ -67,6 +79,7 @@ def generar(raw):
             muestra[a,b] += 1
     assert 15_840_000 < total < 15_850_000
     for k,d in data.items():
+        d['coche'] = {m:round(v) for m,v in coche[k].items() if casos[k,m]>=10}
         d['modos'] = {m:round(v) for m,v in modos[k].items() if casos[k,m]>=10}
         d['destinos'] = {b:round(n) for b,n in od[k].most_common() if muestra[k,b]>=10}
         for key in ('viajes','tp','internos'):
@@ -87,6 +100,10 @@ def generar(raw):
         n = int(r['num_personas'].replace('.',''))
         assert n>0 and k in data
         barrios[y][b] = k
+        barrio = data[k].setdefault('barrios', {}).setdefault(b, {'nombre':r['barrio'].strip(),'serie':{}})
+        barrio['serie'][str(y)] = n
+        if y == 2026:
+            barrio['nombre'] = r['barrio'].strip()
         serie = data[k].setdefault('padron', {})
         serie[str(y)] = serie.get(str(y),0) + n
     for y in range(2018,2027):
@@ -94,6 +111,20 @@ def generar(raw):
     for k in set(barrios[2026].values()):
         for y in ('2018','2024'):
             data[k]['p'+y] = data[k]['padron'][y]
+    libro = load_workbook(io.BytesIO(raw['hogares2025']), read_only=True, data_only=True)
+    filas = list(libro['Tamaño del hogar'].values)
+    assert '1 de enero de 2025' in filas[1][0] and filas[4][3]=='Total Hogares'
+    for r in filas:
+        if not str(r[0])[:2].isdigit():
+            continue
+        d = data[str(7900 + int(r[0][:2]))]
+        assert round(r[2]) == d['padron']['2025'] and 'hogares2025' not in d
+        sizes = [round(v) for v in r[5:9]]
+        total_h = round(r[3])
+        assert total_h == sum(round(v or 0) for v in r[5:20])
+        d['hogares2025'] = dict(total=total_h, media=round(r[2]/r[3], 2),
+                                por_tamano=sizes + [total_h-sum(sizes)])
+    assert sum(d.get('hogares2025',{}).get('total',0) for d in data.values()) == round(filas[7][3])
     years = list(range(2018,2025))
     series = collections.defaultdict(dict)
     for y in years:

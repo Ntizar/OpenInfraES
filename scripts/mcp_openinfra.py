@@ -147,6 +147,7 @@ def capa(capa_id: str) -> dict:
 # Flujos que no son una capa del catálogo pero también se citan: sin url, la respuesta sale sin
 # enlace y el autochequeo la marca como fallo (y con razón: un dato sin fuente no es verificable).
 _FUENTES_SUELTAS = {
+    "movilidad-hogares": ("Ayuntamiento de Madrid · CC BY 4.0", "https://datos.madrid.es/dataset/300438-0-hogares-tamano"),
     "movilidad-edm18": ("CRTM · EDM 2018", "https://www.arcgis.com/sharing/rest/content/items/6afd4db8175d4902ada0803f08ccf50e/data"),
     "movilidad-padron": ("Ayuntamiento de Madrid · CC BY 4.0", "https://datos.madrid.es/dataset/300557-0-poblacion-distrito-barrio"),
     "gtfs": ("NAP · MITMA (GTFS)", "https://nap.transportes.gob.es/"),
@@ -5166,7 +5167,12 @@ def t_movilidad_zona(args: dict) -> dict:
     if not isinstance(zona, str) or zona not in pack["zonas"]:
         return error(tool, "Zona desconocida", "Código ZT84 de Madrid, por ejemplo 7906")
     d = pack["zonas"][zona]
-    r = dict(zona=zona, padron_distrito=d.get("padron"), ine_municipal=None if "padron" in d else
+    c = d.get("coche", {})
+    r = dict(zona=zona, barrios=d.get("barrios"), hogares_2025=d.get("hogares2025"),
+             tamanos_hogares=["1","2","3","4","5+"],
+             coche_2018={k:c.get(k) for k in ("personas","conductores","externos")},
+             destinos_conductor_2018={k:v for k,v in c.items() if k in pack["zonas"]},
+             padron_distrito=d.get("padron"), ine_municipal=None if "padron" in d else
              {y:d.get("p"+y) for y in ("2018","2024")}, viajes_2018=d["viajes"],
              transporte_publico_2018=d["tp"], modos_2018=d["modos"], destinos_2018=d["destinos"],
              imd_anios=pack["anios"], imd_via_codigo_pk_serie=d["estaciones"], fuentes=pack["fuentes"])
@@ -5175,6 +5181,11 @@ def t_movilidad_zona(args: dict) -> dict:
              'no validaciones. IMD autonómica en vehículos/día. Ausencia de serie no equivale a cero.')
     if "padron" in d:
         texto += f' Padrón municipal a 1 de enero de 2026: {d["padron"]["2026"]} habitantes.'
+    if "hogares2025" in d:
+        texto += (f' En 2025, {d["hogares2025"]["total"]} hogares y una media distrital de '
+                  f'{d["hogares2025"]["media"]:.2f} personas por hogar. Barrios en datos estructurados.')
+    if "externos" in c:
+        texto += f' EDM 2018: {c["externos"]} viajes como conductor hacia otra zona regional identificada. No es IMD.'
     if any(k in args for k in ("viviendas","ocupacion","tasa","porcentaje_tp")):
         h, o, t = (args.get(k) for k in ("viviendas","ocupacion","tasa"))
         q = args.get("porcentaje_tp", int(1000*d["tp"]/d["viajes"]+.5)/10)
@@ -5188,7 +5199,7 @@ def t_movilidad_zona(args: dict) -> dict:
             modos_dia={m:int(tp*n/d["tp"]+.5) for m,n in d["modos"].items() if d["tp"]})
         texto += (f' Hipótesis residencial: {int(h*o*t+.5)} viajes/día, {int(tp+.5)} en transporte público. '
                   'Distribución interna según EDM 2018, sin asignar a vías ni estaciones.')
-    return responder(tool, texto, r, ["movilidad-edm18","movilidad-padron"], t0=t0)
+    return responder(tool, texto, r, ["movilidad-edm18","movilidad-padron"] + (["movilidad-hogares"] if "hogares2025" in d else []), t0=t0)
 
 def t_aforos_cobertura(args: dict) -> dict:
     tool = "es.aforos.cobertura"
@@ -5758,7 +5769,7 @@ HERRAMIENTAS = [
         "name": "es.movilidad.zona",
         "ejemplo": {"zona":"7906","viviendas":1000,"ocupacion":2.6,"tasa":2.7},
         "fn": t_movilidad_zona,
-        "description": "Madrid ZT84: padrón distrital, IMD autonómica, viajes por modo y destino EDM 2018. Escenario opcional con viviendas ocupadas, ocupacion (personas/hogar), tasa (viajes/persona/día) y porcentaje_tp opcional.",
+        "description": "Madrid ZT84: padrón por distrito y barrio 2018-2026, hogares por tamaño (1,2,3,4,5+) y media distrital 2025, destinos como conductor, IMD autonómica, viajes por modo y destino EDM 2018. Escenario opcional con viviendas ocupadas, ocupacion (personas/hogar), tasa (viajes/persona/día) y porcentaje_tp opcional.",
         "inputSchema": {"type":"object","properties":{
             "zona":{"type":"string"}, "viviendas":{"type":"integer","minimum":0,"maximum":1000000},
             "ocupacion":{"type":"number","minimum":0.1,"maximum":20},
