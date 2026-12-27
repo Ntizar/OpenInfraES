@@ -1,12 +1,12 @@
 # Lectura de las capas del visor · 27 de diciembre de 2026
 
-[Inventario de las 664 entradas comprobadas](auditoria-visor.csv) · [Guía del visor](VISOR-USO.md)
+[Inventario de las 666 entradas comprobadas](auditoria-visor.csv) · [Guía del visor](VISOR-USO.md)
 
-En el arranque hay 629 definiciones del catálogo y 35 colecciones OGC del IGN e IDEE. Los indicadores que el usuario genera después en Territorio se crean bajo demanda y quedan fuera de este recuento.
+En el arranque hay 630 definiciones del catálogo, una capa municipal de cubiertas solares y 35 colecciones OGC del IGN e IDEE. Los indicadores que el usuario genera después en Territorio se crean bajo demanda y quedan fuera de este recuento.
 
 | Representación | Entradas | Qué expresa el color |
 |---|---:|---|
-| Atributo o clase temática | 407 | Valor, intervalo o categoría de la fuente, o diferencia explícita entre fechas |
+| Atributo o clase temática | 409 | Valor, intervalo o categoría de la fuente, o diferencia explícita entre fechas |
 | Medida calculada sobre la geometría | 51 | 30 recuentos en celdas de 0,1°, 12 superficies y 9 longitudes aproximadas |
 | Servicios y vistas especializadas | 205 | 163 WMS o ArcGIS, 35 colecciones OGC por ventana, 5 redes NAP y 2 vistas de imagen |
 | Tabla | 1 | Las 82.207 subastas judiciales carecen de geometría |
@@ -36,7 +36,7 @@ Las filas de la tabla 29 suman 14.462.928 generados y 14.459.786 atraídos dentr
 
 ## Verificación y límites
 
-El barrido en Chromium comprobó los controles, el texto explicativo, la generación de la leyenda y, en las 458 capas vectoriales locales, los colores de los registros y la apertura de una ficha de muestra por capa. Lee todos los ficheros de los índices por partes. Es una prueba de datos y código de presentación. No prueba visualmente cada objeto a cada zoom ni asegura la disponibilidad de los servicios remotos.
+El barrido en Chromium comprobó los controles, el texto explicativo, la generación de la leyenda y, en las 460 capas vectoriales locales, los colores de los registros y la apertura de una ficha de muestra por capa. Lee todos los ficheros de los índices por partes. Es una prueba de datos y código de presentación. No prueba visualmente cada objeto a cada zoom ni asegura la disponibilidad de los servicios remotos.
 
 La comprobación externa identificó las 35 colecciones en los catálogos de IGN e IDEE, 92 nombres en los servicios WMS y 67 identificadores ArcGIS. HERMES ofrece 66 leyendas que se cargan bajo demanda. Su grupo 9 de redes DANA está vacío y el visor lo indica. Las cuatro capas del Catastro comparten un servicio que no respondió a la consulta externa. Se probó localmente que la solicitud WMS 1.3.0 usa metros EPSG:3857 y las claves CRS, I y J. Los símbolos, escalas y atributos de los servicios de imágenes dependen del servidor. Las vistas NAP y XYZ conservan su propio motor. Las teselas y consultas en producción quedan sin verificar.
 

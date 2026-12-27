@@ -26,7 +26,7 @@ PRUEBA = """async id => {
   if(c.carpeta){
     const idx=await leer(c.carpeta+"/index.json");
     for(const parte of idx.partes){
-      const lote=await leer(c.carpeta+"/"+parte.fichero);
+      const url=c.carpeta+"/"+parte.fichero; const lote=parte.fichero.endsWith(".gz")?JSON.parse(await capasLocales.leerParte(await fetch(url))):await leer(url);
       if(lote.features.length!==parte.n)throw Error(parte.fichero);
       fs=fs.concat(lote.features);
     }

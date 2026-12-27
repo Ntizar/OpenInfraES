@@ -1,0 +1,667 @@
+id,grupo,capa,tipo,control,modo,campo,registros evaluados,colores observados,sin geometría,sin atributos en mapa,observaciones
+crtm-esm24,Transporte,Madrid · Movilidad y viajes · ESM 2024,poligono,sí,valor,saldo,84,5,0,0,Ficha de muestra verificada
+l400,Red eléctrica,Líneas 400 kV,linea,sí,valor,circuits,1752,5,0,0,Ficha de muestra verificada
+l220,Red eléctrica,Líneas 220 kV,linea,sí,valor,circuits,3176,6,0,0,Ficha de muestra verificada
+subestaciones,Red eléctrica,Subestaciones,poligono,sí,valor,tension_kv,657,2,0,0,Ficha de muestra verificada
+interelec,Red eléctrica,Interconexiones,punto,sí,valor,pais_vecino,5,4,0,0,Ficha de muestra verificada
+phes-inf,Almacenamiento,PHES · embalse inferior,poligono,sí,valor,energy_gwh,804,4,0,0,Ficha de muestra verificada
+phes-sup,Almacenamiento,PHES · embalse superior,poligono,sí,valor,energy_gwh,884,4,0,0,Ficha de muestra verificada
+phes-presa,Almacenamiento,PHES · presas,poligono,sí,valor,energy_gwh,1248,4,0,0,Ficha de muestra verificada
+phes-tunel,Almacenamiento,PHES · conducción,linea,sí,valor,energy_gwh,884,4,0,0,Ficha de muestra verificada
+phes,Almacenamiento,PHES · sitios viables,punto,sí,valor,atlas,711,4,0,0,Ficha de muestra verificada
+phes-protegidos,Almacenamiento,PHES · excluidos por protección,punto,sí,valor,atlas,190,5,0,0,Ficha de muestra verificada
+plantas,Generación,Todas las plantas (con potencia),punto,sí,valor,technology_normalized,5797,11,0,0,Ficha de muestra verificada
+gen-bombeo,Generación,Bombeo hidráulico · potencia instalada,punto,sí,valor,installed_capacity_mw,9,8,0,0,Ficha de muestra verificada
+gen-termosolar,Generación,Solar termoeléctrica · potencia instalada,punto,sí,valor,installed_capacity_mw,51,7,0,0,Ficha de muestra verificada
+gen-cogeneracion,Generación,Cogeneración · potencia instalada,punto,sí,valor,installed_capacity_mw,859,239,0,0,Ficha de muestra verificada
+gen-ciclos,Generación,Ciclos combinados · potencia instalada,punto,sí,valor,installed_capacity_mw,29,20,0,0,Ficha de muestra verificada
+gen-fv,Generación,Fotovoltaica · potencia instalada,punto,sí,valor,installed_capacity_mw,2292,308,0,0,Ficha de muestra verificada
+gen-eolica,Generación,Eólica · potencia instalada,punto,sí,valor,installed_capacity_mw,1144,177,0,0,Ficha de muestra verificada
+hidro,Generación,Hidráulicas,punto,sí,valor,installed_capacity_mw,1387,5,0,0,Ficha de muestra verificada
+eolicos,Generación,Parques eólicos,poligono,sí,derivado,area_mapa,1382,4,0,0,Ficha de muestra verificada
+solares,Generación,Plantas solares,poligono,sí,valor,potencia_mw,1330,6,0,0,Ficha de muestra verificada
+residuos,Generación,Residuos radiactivos,punto,sí,valor,categoria,14,4,0,0,Ficha de muestra verificada
+nuclear,Generación,Nucleares,punto,sí,valor,potencia_mw,7,7,0,0,Ficha de muestra verificada
+gasgen,Generación,Ciclos combinados,punto,sí,valor,installed_capacity_mw,49,5,0,0,Ficha de muestra verificada
+resto,Generación,Resto del parque,punto,sí,valor,installed_capacity_mw,4361,5,0,0,Ficha de muestra verificada
+gasoductos,Gas,Gasoductos,linea,sí,valor,operador,678,14,0,0,Ficha de muestra verificada
+petrolifero,Gas,Almacenamiento petrolífero,punto,sí,valor,capacidad_km3,133,6,0,0,Ficha de muestra verificada
+h2red,Gas,Red de hidrógeno,linea,sí,valor,estado_pci,10,2,0,0,Ficha de muestra verificada
+regas,Gas,Regasificadoras,punto,sí,valor,importacion_mes_gwh,7,5,0,0,Ficha de muestra verificada
+gasalm,Gas,Almacenamiento,punto,sí,valor,titular,5,3,0,0,Ficha de muestra verificada
+refinerias,Gas,Refinerías,punto,sí,valor,capacidad_crudo_kt,10,5,0,0,Ficha de muestra verificada
+embalses,Agua,Embalses,punto,sí,valor,capacidad_hm3,402,144,0,0,Ficha de muestra verificada
+demarcaciones,Agua,Demarcaciones hidrográficas,poligono,sí,valor,nom_demar,25,13,0,0,Ficha de muestra verificada
+desaladoras,Agua,Desaladoras,punto,sí,valor,capacidad_hm3_anio,28,8,0,0,Ficha de muestra verificada
+municipios,Territorio,Municipios (polígono y población),poligono,sí,valor,color,8128,4,0,0,Ficha de muestra verificada
+cantabria,Territorio,Cantabria (CCAA),poligono,sí,derivado,area_mapa,1,1,0,0,Ficha de muestra verificada · Un solo color en este lote
+cantabria-municipios,Territorio,Municipios de Cantabria (INE 2025),poligono,sí,valor,color,102,4,0,0,Ficha de muestra verificada
+agua-conducciones,Agua,Conducciones de agua (OSM),linea,sí,valor,usage,11002,13,0,0,Ficha de muestra verificada
+canales,Agua,Canales (MITECO),linea,sí,valor,demarcacion,792,4,0,0,Ficha de muestra verificada
+masas-agua-sub,Agua,Estado masas de agua subterránea (2027),poligono,sí,valor,est_global,804,2,0,0,Ficha de muestra verificada
+irewater-nuts2,Agua,Cuencas I-ReWater (NUTS2),poligono,sí,valor,grado_cobertura_str_pct,16,5,0,0,Ficha de muestra verificada
+pistas-aeropuerto,Transporte,Pistas de aeropuerto (MITMA),poligono,sí,valor,Distancia_max,56,5,0,0,Ficha de muestra verificada
+clima-provincias,Clima,Clima por provincia,poligono,sí,valor,temperatura,52,5,0,0,Ficha de muestra verificada
+generacion-electrica-provincia,Generación,Generación por provincia,poligono,sí,valor,total_gwh,52,5,0,0,Ficha de muestra verificada
+gas-interconexiones,Gas,Interconexiones de gas (Enagás),punto,sí,valor,pais_vecino,6,4,0,0,Ficha de muestra verificada
+conducciones-combustible,Gas,Conducciones de combustible,linea,sí,valor,longitud_medida_km,2,2,0,0,Ficha de muestra verificada
+nucleos,Demografía,Núcleos de población (IGN),punto,sí,valor,poblacion,37469,5,0,0,Ficha de muestra verificada
+ine-ccaa,Demografía,Población por comunidad (INE),poligono,sí,valor,color,19,4,0,0,Ficha de muestra verificada
+ine-densidad,Demografía,Densidad de población,poligono,sí,valor,color_densidad,52,4,0,0,Ficha de muestra verificada
+ine-paro,Economía,Tasa de paro (EPA),poligono,sí,valor,color_paro,19,4,0,0,Ficha de muestra verificada
+ine-pib,Economía,PIB per cápita,poligono,sí,valor,color_pib_pc,19,4,0,0,Ficha de muestra verificada
+ine-ipc,Economía,IPC general (var. anual),poligono,sí,valor,color_ipc_var,19,4,0,0,Ficha de muestra verificada
+madrid-tasacion,Vivienda,Tasación libre · municipios de Madrid · 2T 2026 (€/m²),poligono,sí,valor,tramo,179,4,0,0,Ficha de muestra verificada
+gis-provincia,Territorio,Farmacias por 10.000 hab. y colegios · provincia · 2023,poligono,sí,valor,tramo,52,4,0,0,Ficha de muestra verificada
+gis-ccaa,Territorio,Farmacias por 10.000 hab. y colegios · comunidad autónoma · 2023,poligono,sí,valor,tramo,19,4,0,0,Ficha de muestra verificada
+ine-ipv,Vivienda,Índice de precios de vivienda · CCAA (var. anual %),poligono,sí,valor,color_ipv_var,19,4,0,0,Ficha de muestra verificada
+ine-provincias,Demografía,Población por provincia (INE),poligono,sí,valor,color,52,4,0,0,Ficha de muestra verificada
+edar,Agua,EDAR · depuradoras (IGN + I-ReWater + OSM),punto,sí,valor,capacidad,4784,6,0,0,Ficha de muestra verificada
+etap,Agua,ETAP (potabilizadoras),punto,sí,derivado,recuento_celda,1556,4,0,0,Ficha de muestra verificada
+trasvases,Agua,Trasvases,linea,sí,valor,longitud_km,8,5,0,0,Ficha de muestra verificada
+rios,Agua,Ríos · caudal modelado (GloFAS),linea,sí,valor,longitud_km,260,5,0,0,Ficha de muestra verificada
+perfil-municipal,Demografía,Perfil socioeconómico municipal (MITECO 2023),punto,sí,valor,farmacias,8128,77,0,0,Ficha de muestra verificada
+perfil-poblacion-2023,Demografía,Población municipal (MITECO 2023),punto,sí,valor,poblacion_2023,8128,308,0,0,Ficha de muestra verificada
+perfil-variacion-pob-14-23,Demografía,Variación de población 2014–2023 (MITECO 2023),punto,sí,valor,variacion_pob_14_23,8128,514,0,0,Ficha de muestra verificada
+perfil-densidad-hab-km2,Demografía,Densidad municipal de población (MITECO 2023),punto,sí,valor,densidad_hab_km2,8128,414,0,0,Ficha de muestra verificada
+perfil-edad-media,Demografía,Edad media (MITECO 2023),punto,sí,valor,edad_media,8128,398,0,0,Ficha de muestra verificada
+perfil-porc-mayores-65,Demografía,Mayores de 65 años (MITECO 2023),punto,sí,valor,porc_mayores_65,8128,417,0,0,Ficha de muestra verificada
+perfil-porc-extranjeros,Demografía,Población extranjera (MITECO 2023),punto,sí,valor,porc_extranjeros,8128,470,0,0,Ficha de muestra verificada
+perfil-porc-estudios-superiores,Educación,Población con estudios superiores (MITECO 2023),punto,sí,valor,porc_estudios_superiores,8128,426,0,0,Ficha de muestra verificada
+perfil-colegios-primaria,Educación,Colegios de primaria (MITECO 2023),punto,sí,valor,colegios_primaria,8128,47,0,0,Ficha de muestra verificada
+perfil-renta-neta-media,Economía,Renta neta media (MITECO 2023),punto,sí,valor,renta_neta_media,8128,323,0,0,Ficha de muestra verificada
+perfil-afiliados-por-mil,Economía,Afiliados por mil habitantes (MITECO 2023),punto,sí,valor,afiliados_por_mil,8128,462,0,0,Ficha de muestra verificada
+perfil-paro-por-mil,Economía,Paro por mil habitantes (MITECO 2023),punto,sí,valor,paro_por_mil,8128,493,0,0,Ficha de muestra verificada
+perfil-explotaciones-agricolas,Agricultura,Explotaciones agrícolas (MITECO 2023),punto,sí,valor,explotaciones_agricolas,8128,379,0,0,Ficha de muestra verificada
+perfil-explotaciones-ganaderas,Agricultura,Explotaciones ganaderas (MITECO 2023),punto,sí,valor,explotaciones_ganaderas,8128,238,0,0,Ficha de muestra verificada
+deuda-municipal,Economía,Deuda viva municipal (Hacienda 2025),punto,sí,valor,deuda_hab,8128,416,0,0,Ficha de muestra verificada
+perfil-cobertura-100mbps,Servicios,Cobertura de banda ancha 100 Mbps (MITECO 2023),punto,sí,valor,cobertura_100mbps,8128,405,0,0,Ficha de muestra verificada
+perfil-farmacias,Sanidad,Farmacias por municipio (MITECO 2023),punto,sí,valor,farmacias,8128,47,0,0,Ficha de muestra verificada
+perfil-km-hospital,Sanidad,Distancia al hospital más cercano (MITECO 2023),punto,sí,valor,km_hospital,8128,464,0,0,Ficha de muestra verificada
+perfil-km-aeropuerto,Transporte,Distancia de referencia viaria (MITECO 2023),punto,sí,valor,km_aeropuerto,8128,360,0,0,Ficha de muestra verificada
+vivienda-turistica,Vivienda,Viviendas turísticas por municipio (INE),punto,sí,valor,pct_viv_turisticas,8111,269,0,0,Ficha de muestra verificada
+tejido-productivo,Economía,Ocupados por rama de actividad (Censo 2024),punto,sí,valor,pct_industria,4143,331,0,0,Ficha de muestra verificada
+denominaciones-origen,Economía,Denominaciones de origen e IGP (MITECO),poligono,sí,valor,tipo,301,7,0,0,Ficha de muestra verificada
+paro-registrado,Economía,Paro registrado por municipio (SEPE),punto,sí,valor,paro_por_1000_hab,6548,399,0,0,Ficha de muestra verificada
+contratos-registrados,Economía,Contratos registrados por municipio (SEPE 2025),punto,sí,valor,contratos_1000_hab,8127,429,0,0,Ficha de muestra verificada
+nitratos,Agua,Nitratos en aguas subterráneas (MITECO),punto,sí,valor,nitratos_mg_l,5005,494,0,0,Ficha de muestra verificada
+vertidos,Agua,Puntos de vertido (MITECO 2019),punto,sí,valor,masa,2453,5,0,0,Ficha de muestra verificada
+h2,Agua,Producción de H₂,punto,sí,valor,potencia_mw,7,6,0,0,Ficha de muestra verificada
+carreteras,Transporte,Carreteras del Estado,linea,sí,valor,Tipo_de_via,1602,5,0,0,Ficha de muestra verificada
+trafico-imd,Transporte,"Intensidad media diaria de tráfico (IMD, red del Estado 2024)",linea,sí,valor,imd,10376,392,0,0,Ficha de muestra verificada
+ciclismo-madrid,Transporte,Carriles bici de Madrid,linea,sí,valor,clase_etiqueta,9333,10,0,0,Ficha de muestra verificada
+trafico-ccaa,Transporte,IMD de tráfico por comunidades · red estatal y autonómica,linea,sí,valor,color,13324,6,0,0,Ficha de muestra verificada
+trafico-estaciones,Transporte,Aforos por estación · Tenerife 2025 · Cataluña 2022 · Madrid 2024,punto,sí,valor,color,1547,7,0,0,Ficha de muestra verificada
+trafico-madrid-anual,Transporte,IMD de Madrid por año · red autonómica (2018–2024),linea,sí,valor,color,3166,6,0,0,Ficha de muestra verificada
+trafico-madrid-estaciones-anual,Transporte,Estaciones de aforo de Madrid por año (2018–2024),punto,sí,valor,color,3187,7,0,0,Ficha de muestra verificada
+tm-paradas,Transporte,Paradas · todos los modos (NAP),tm,sí,servicio,,,,,,Red NAP · visor específico
+corredores-bus,Transporte,Concesiones de autobús · rutas en proyecto,linea,sí,valor,fase,542,2,0,0,Ficha de muestra verificada
+tm-bus,Transporte,Líneas de autobús · NAP,tm,sí,servicio,,,,,,Red NAP · visor específico
+tm-rail,Transporte,"Tren, metro y tranvía · NAP",tm,sí,servicio,,,,,,Red NAP · visor específico
+tm-ferry,Transporte,Ferris · NAP,tm,sí,servicio,,,,,,Red NAP · visor específico
+tm-aereo,Transporte,Vuelos · arcos AECFA,tm,sí,servicio,,,,,,Red NAP · visor específico
+puertos,Transporte,Puertos interés general,punto,sí,valor,Actividad_portuaria,44,3,1,0,Ficha de muestra verificada · Se omiten registros sin geometría
+puertos-zonas,Transporte,Zonas de servicio portuarias (PdE),poligono,sí,valor,tipo,148,3,0,0,Ficha de muestra verificada
+navarra-eolicos,Generación,Aerogeneradores de Navarra (IDENA),punto,sí,valor,potencia_mw,1422,34,0,0,Ficha de muestra verificada
+madrid-dgt,Transporte,Madrid · Siniestros con víctimas · municipios 2024,poligono,sí,valor,tramo,179,6,0,0,Ficha de muestra verificada
+madrid-distritos,Territorio,Madrid · Siniestros por distrito · 2025,poligono,sí,valor,tramo,21,4,0,0,Ficha de muestra verificada
+madrid-barrios,Territorio,Madrid · Siniestros por barrio · 2025,poligono,sí,valor,tramo,131,5,0,0,Ficha de muestra verificada
+madrid-cuadricula,Territorio,Madrid · Siniestros en celdas de 250 m · 2025,punto,sí,valor,tramo,3255,5,0,0,Ficha de muestra verificada
+madrid-vivienda,Vivienda,Madrid · Compraventas de vivienda · 2025,poligono,sí,valor,tramo,179,5,0,0,Ficha de muestra verificada
+madrid-afiliacion,Economía,Madrid · Afiliación a la Seguridad Social · dic 2025,poligono,sí,valor,tramo,179,5,0,0,Ficha de muestra verificada
+madrid-dea,Sanidad,Madrid · Desfibriladores externos por municipio,poligono,sí,valor,tramo,179,5,0,0,Ficha de muestra verificada
+madrid-educacion,Educación,Madrid · Centros educativos por municipio,poligono,sí,valor,tramo,179,5,0,0,Ficha de muestra verificada
+madrid-semaforos,Transporte,Semáforos de Madrid,punto,sí,valor,tipo,2301,4,0,0,Ficha de muestra verificada
+faros,Transporte,Faros y señales marítimas (IGN),punto,sí,derivado,recuento_celda,278,3,0,0,Ficha de muestra verificada
+terminales-puerto,Transporte,Terminales portuarias,poligono,sí,valor,Tipo_terminal,312,11,128,0,Ficha de muestra verificada · Se omiten registros sin geometría
+terminales-aero,Transporte,Terminales aeropuerto,poligono,sí,valor,Cap_total,102,6,0,0,Ficha de muestra verificada
+intermodales,Transporte,Terminales mercancías,punto,sí,valor,Clase_terminal_fp,383,5,0,0,Ficha de muestra verificada
+dgt-camaras,Transporte,Cámaras de tráfico (DGT),punto,sí,derivado,recuento_celda,1977,4,0,0,Ficha de muestra verificada
+sct-camaras,Transporte,Cámaras de tráfico (Cataluña · SCT),punto,sí,valor,operador,38,3,0,0,Ficha de muestra verificada
+euskadi-camaras,Transporte,Cámaras de tráfico (País Vasco),punto,sí,valor,carretera,131,13,0,0,Ficha de muestra verificada
+dgt-paneles,Transporte,Paneles de mensaje variable,punto,sí,derivado,recuento_celda,727,4,0,0,Ficha de muestra verificada
+dgt-incidencias,Transporte,Incidencias en tiempo real,punto,sí,valor,tipo,668,10,0,0,Ficha de muestra verificada
+dgt-electrolineras,Transporte,Puntos de recarga eléctrica,punto,sí,valor,potencia_max_kw,12144,84,0,0,Ficha de muestra verificada
+dgt-parque-vehicular,Transporte,Parque de vehículos por municipio (DGT 2025),punto,sí,valor,turismos_1000_hab,8126,513,0,0,Ficha de muestra verificada
+paradas-autobus,Transporte,Paradas · solo autobús (NAP),punto,sí,derivado,recuento_celda,207881,5,0,0,Ficha de muestra verificada
+estaciones-autobus,Transporte,Estaciones de autobús (NAP),punto,sí,valor,operador,213,14,0,0,Ficha de muestra verificada
+carburantes,Transporte,Carburantes · precio por surtidor,punto,sí,valor,gasoleo_a,11466,289,0,0,Ficha de muestra verificada
+nap-lineas-metro,Transporte,Líneas de Metro de Madrid,linea,sí,valor,linea,30,12,0,0,Ficha de muestra verificada
+nap-lineas-cercanias,Transporte,Líneas de Cercanías Renfe,linea,sí,valor,linea,135,13,0,0,Ficha de muestra verificada
+adif-tramos,Transporte,Red ferroviaria (Adif),linea,sí,valor,uso,1176,7,0,0,Ficha de muestra verificada
+piservi-instalaciones,Transporte,"Instalaciones de servicio ferroviario (PISERVI, Adif)",punto,sí,valor,familia,1976,8,0,0,Ficha de muestra verificada
+accidentes-ferroviarios,Transporte,Accidentes e incidentes ferroviarios · informes CIAF/ERA (2006-2025),punto,sí,valor,clase,348,3,0,0,Ficha de muestra verificada
+hermes-titularidad,Transporte,Titularidad de la red de carreteras del Estado,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-concesionada,Transporte,Red concesionada o con cesión de gestión,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-gestion-directa,Transporte,Red de gestión directa y conservación contratada,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-catalogo,Transporte,Catálogo de carreteras en servicio,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-tipo-via,Transporte,Tipo de vía,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-carriles,Transporte,Número de carriles prevalente,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-tubos-tuneles,Transporte,Túneles: tubos,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-provincia,Transporte,Provincia,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-entorno,Transporte,Entorno (urbano / interurbano),wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-aforos,Transporte,Estaciones de aforo,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-imd-estacion-total,Transporte,IMD total por estación de aforo,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-imd-estacion-ligeros,Transporte,IMD ligeros por estación de aforo,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-imd-estacion-pesados,Transporte,IMD pesados por estación de aforo,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-imd-tramo-total,Transporte,IMD total por tramo (año vigente),wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-imd-tramo-asc,Transporte,IMD ascendente por tramo (% del total),wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-imd-tramo-desc,Transporte,IMD descendente por tramo (% del total),wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-imd-tramo-tipo,Transporte,IMD por tipo de vehículo por tramo,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-imd-tramo-coches,Transporte,IMD coches por tramo,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-pct-pesados,Transporte,Porcentaje de IMD pesados por tramo,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-velocidad-global,Transporte,Velocidad media global,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-velocidad-ligeros,Transporte,Velocidad media ligeros,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-velocidad-pesados,Transporte,Velocidad media pesados,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-estaciones-servicio,Transporte,Estaciones de servicio de la red estatal,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-aesp,Transporte,Estacionamientos seguros y protegidos (AESP) para camiones,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-peaje-ligeros,Transporte,Tarifa de peaje ligeros (pago por uso),wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-peaje-pesados,Transporte,Tarifa de peaje pesados (pago por uso),wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-canon-disponibilidad,Transporte,Canon mensual de la concesión (pago por disponibilidad),wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-restriccion-galibo,Transporte,Restricciones por gálibo,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-restriccion-ancho,Transporte,Restricciones por ancho,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-restriccion-masa,Transporte,Restricciones por masa,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-restriccion-longitud,Transporte,Restricciones por longitud,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-restriccion-otros,Transporte,Restricciones por otros motivos,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-accidentes-viarios,Transporte,Accidentes viarios en la red estatal (con víctimas),wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-tca,Transporte,Tramos de concentración de accidentes (TCA),linea,sí,valor,TENT_red_basica,111,3,0,0,Ficha de muestra verificada
+hermes-tapm,Transporte,Tramos de alto potencial de mejora (TAPM),linea,sí,valor,TENT_red_basica,51,3,0,0,Ficha de muestra verificada
+hermes-actuaciones-sv,Transporte,Actuaciones de mejora de la seguridad vial previstas,punto,sí,valor,Presupuesto,196,5,0,0,Ficha de muestra verificada
+hermes-inversion-cef,Transporte,Inversión financiada con CEF,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-inversion-mensual,Transporte,Inversión mensual por modos,punto,sí,valor,Inv_carreteras,671,5,0,0,Ficha de muestra verificada
+hermes-inversion-conservacion,Transporte,Inversión en conservación estatal,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-inversion-conservacion-ccaa,Transporte,Inversión en conservación por comunidad,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-inversion-conservacion-provincia,Transporte,Inversión en conservación por provincia,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-coste-conservacion-tramo,Transporte,Coste anual de conservación por tramo (m€/km),wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-coste-conservacion-sector,Transporte,Coste anual de conservación por sector (m€/km),wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-inversion-concesionario,Transporte,Inversión por concesionario,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-inversion-concesion,Transporte,Inversión por concesión,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-actuaciones-cef-atlantico,Transporte,Actuaciones CEF en el corredor Atlántico,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-actuaciones-cef-mediterraneo,Transporte,Actuaciones CEF en el corredor Mediterráneo,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-obras-curso,Transporte,Obras en curso,punto,sí,valor,presupuesto_vigente,40,5,0,0,Ficha de muestra verificada
+hermes-obras-proyectos,Transporte,"Obras, proyectos y planificación",wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-superficies-aeroportuarias,Transporte,Superficies aeroportuarias,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-trafico-aeronaves,Transporte,Tráfico de aeronaves por aeropuerto (anual),punto,sí,valor,Total,192,5,0,0,Ficha de muestra verificada
+hermes-trafico-pasajeros,Transporte,Tráfico de pasajeros por aeropuerto (anual),punto,sí,valor,Total,191,5,0,0,Ficha de muestra verificada
+hermes-trafico-mercancias-aereas,Transporte,Tráfico de mercancías por aeropuerto (kg/año),punto,sí,valor,Total,191,5,0,0,Ficha de muestra verificada
+hermes-prevista-mercancias,Transporte,Evolución prevista del tráfico de mercancías 2022-2026 (%),punto,sí,valor,Mercancias,48,6,0,0,Ficha de muestra verificada
+hermes-prevista-operaciones,Transporte,Evolución prevista de operaciones 2022-2026 (%),punto,sí,valor,Operaciones,48,6,0,0,Ficha de muestra verificada
+hermes-prevista-pasajeros,Transporte,Evolución prevista del tráfico de pasajeros 2022-2026 (%),punto,sí,valor,Pasajeros,48,6,0,0,Ficha de muestra verificada
+hermes-aerodromo-atc,Transporte,Aeródromos con ATC en horario,punto,sí,valor,TENT_red_basica,49,3,0,0,Ficha de muestra verificada
+hermes-aerodromo-afis,Transporte,Aeródromos con servicio AFIS,punto,sí,valor,TENT_red_basica,49,3,0,0,Ficha de muestra verificada
+hermes-aerodromo-twr,Transporte,Aeródromos con control de aeródromo (TWR),punto,sí,valor,TENT_red_basica,49,3,0,0,Ficha de muestra verificada
+hermes-aerodromo-app,Transporte,Aeródromos con control de aproximación (APP),punto,sí,valor,TENT_red_basica,49,3,0,0,Ficha de muestra verificada
+hermes-aeropuerto-pca,Transporte,Aeropuertos con suministro de aire acondicionado (PCA),punto,sí,valor,TENT_red_basica,58,3,0,0,Ficha de muestra verificada
+hermes-aeropuertos-saf,Transporte,Aeropuertos con combustible sostenible (SAF),punto,sí,derivado,recuento_celda,2,1,0,0,Ficha de muestra verificada · Un solo color en este lote
+hermes-autoridades-portuarias,Transporte,Autoridades portuarias,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-darsenas,Transporte,Instalaciones y dársenas,punto,sí,valor,TENT_red_basica,57,3,0,0,Ficha de muestra verificada
+hermes-superficies-portuarias,Transporte,Superficies portuarias (zona de servicio),wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-zona-aguas-i,Transporte,Zona de aguas I,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-zona-aguas-ii,Transporte,Zona de aguas II,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-vts,Transporte,Servicio de tráfico de buques (VTS),wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-licencias-puertos,Transporte,Licencias abiertas al uso general en puertos,punto,sí,valor,TENT_red_basica,44,3,0,0,Ficha de muestra verificada
+hermes-mercancias-manipuladas,Transporte,Mercancías manipuladas por puerto de interés general (t/año),wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-contenedores-teu,Transporte,Contenedores manipulados por puerto de interés general (TEU/año),wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-buques-escala,Transporte,Buques que hacen escala por puerto de interés general (año),wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-puertos-gnl,Transporte,Puertos con licencia de suministro de GNL,punto,sí,valor,TENT_red_basica,10,2,0,0,Ficha de muestra verificada
+hermes-vias-navegables,Transporte,Vías navegables interiores,linea,sí,derivado,longitud_mapa,1,1,0,0,Ficha de muestra verificada · Un solo color en este lote
+hermes-ris,Transporte,Sistema de navegación fluvial (RIS),linea,sí,valor,TENT,3,2,0,0,Ficha de muestra verificada
+hermes-navegabilidad,Transporte,Navegabilidad (porcentaje),linea,sí,valor,TENT,3,2,0,0,Ficha de muestra verificada
+hermes-calado,Transporte,Días bajo calado objetivo,linea,sí,valor,TENT,3,2,0,0,Ficha de muestra verificada
+hermes-ferrocarriles,Transporte,Red ferroviaria (visor Hermes),linea,sí,valor,TENT_red_basica,1174,3,0,0,Ficha de muestra verificada
+hermes-ertms-version,Transporte,ERTMS: versión base,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-ertms-nivel,Transporte,ERTMS: nivel,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-electrificado,Transporte,Ferrocarril electrificado,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-carga-eje,Transporte,Carga máxima por eje y longitud,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-velocidad-mercancias-ff,Transporte,Velocidad máxima de mercancías,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-longitud-basica,Transporte,Longitud máxima básica de mercancías,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-longitud-especial,Transporte,Longitud máxima especial de mercancías,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-ertms-reglamento,Transporte,Despliegue del ERTMS según Reglamento 2017/6,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-ertms-prevision-n2,Transporte,Previsión de despliegue de ERTMS N2,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-ertms-prevision-n1,Transporte,Previsión de despliegue de ERTMS N1,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-nucleos-cercanias,Transporte,Núcleos de cercanías,linea,sí,valor,TENT,212,2,0,0,Ficha de muestra verificada
+hermes-conexion-ffcc,Transporte,Tipo de conexión de las terminales al ferrocarril,punto,sí,valor,TENT_red_basica,53,3,0,0,Ficha de muestra verificada
+hermes-terminales-ferroviarias,Transporte,Terminales ferroviarias de mercancías,punto,sí,derivado,recuento_celda,19,1,0,0,Ficha de muestra verificada · Un solo color en este lote
+hermes-terminales-viajeros,Transporte,Terminales intermodales de viajeros,punto,sí,valor,Titular,1804,6,0,0,Ficha de muestra verificada
+hermes-ff-actuaciones,Transporte,Ferrocarriles con actuaciones planificadas,linea,sí,valor,TENT_Corredor,149,4,0,0,Ficha de muestra verificada
+hermes-tent-aeropuertos,Transporte,Red TEN-T 2024: aeropuertos,punto,sí,valor,CORRIDOR,5,2,0,0,Ficha de muestra verificada
+hermes-tent-puertos,Transporte,Red TEN-T 2024: puertos,punto,sí,valor,CORRIDOR,9,2,0,0,Ficha de muestra verificada
+hermes-tent-terminales,Transporte,Red TEN-T 2024: terminales ferroviarias,punto,sí,valor,CORRIDOR,9,2,0,0,Ficha de muestra verificada
+hermes-tent-nodos,Transporte,Red TEN-T 2024: nodos urbanos,poligono,sí,valor,CORRIDOR,26,2,0,0,Ficha de muestra verificada
+hermes-tent-carreteras,Transporte,Red TEN-T 2024: carreteras,linea,sí,valor,CORRIDOR,77,2,0,0,Ficha de muestra verificada
+hermes-tent-ff-pasajeros,Transporte,Red TEN-T 2024: ferrocarril de pasajeros,linea,sí,valor,PAS_NETWORK,180,2,0,0,Ficha de muestra verificada
+hermes-tent-ff-mercancias,Transporte,Red TEN-T 2024: ferrocarril de mercancías,linea,sí,valor,PAS_NETWORK,274,2,0,0,Ficha de muestra verificada
+hermes-tent-navegables,Transporte,Red TEN-T 2024: vías navegables,linea,sí,valor,TYPE,2,2,0,0,Ficha de muestra verificada
+hermes-rnfa-viajeros-basica,Transporte,"RNFA (propuesta de reglamento): viajeros, red básica",linea,sí,valor,TENT_Corredor,397,4,0,0,Ficha de muestra verificada
+hermes-rnfa-viajeros-ampliada,Transporte,"RNFA (propuesta): viajeros, red básica ampliada",linea,sí,derivado,longitud_mapa,1,1,0,0,Ficha de muestra verificada · Un solo color en este lote
+hermes-rnfa-viajeros-global,Transporte,"RNFA (propuesta): viajeros, red global",linea,sí,valor,TENT_Corredor,568,4,0,0,Ficha de muestra verificada
+hermes-chinchilla-murcia,Transporte,Chinchilla-Murcia,linea,sí,valor,TENT_Tipo,6,2,0,0,Ficha de muestra verificada
+hermes-rnfa-mercancias-basica,Transporte,"RNFA (propuesta): mercancías, red básica",linea,sí,valor,TENT_Corredor,571,4,0,0,Ficha de muestra verificada
+hermes-rnfa-mercancias-ampliada,Transporte,"RNFA (propuesta): mercancías, red básica ampliada",linea,sí,valor,TENT_Corredor,14,3,0,0,Ficha de muestra verificada
+hermes-rnfa-mercancias-global,Transporte,"RNFA (propuesta): mercancías, red global",linea,sí,valor,TENT_Corredor,852,4,0,0,Ficha de muestra verificada
+hermes-proyectos-cef,Transporte,Proyectos cofinanciados con CEF,punto,sí,valor,Estado,244,3,0,0,Ficha de muestra verificada
+hermes-proyectos-cef-atlantico,Transporte,Proyectos CEF en el corredor Atlántico,punto,sí,valor,Estado,78,3,0,0,Ficha de muestra verificada
+hermes-proyectos-cef-mediterraneo,Transporte,Proyectos CEF en el corredor Mediterráneo,punto,sí,valor,Estado,93,3,0,0,Ficha de muestra verificada
+hermes-proyectos-cef-fuera,Transporte,Proyectos CEF fuera de corredores,punto,sí,valor,Estado,120,3,0,0,Ficha de muestra verificada
+hermes-carreteras-actuaciones,Transporte,Carreteras con actuaciones planificadas,linea,sí,valor,Longitud,10,5,0,0,Ficha de muestra verificada
+hermes-proyectos-atlantico,Transporte,Proyectos del corredor Atlántico,punto,sí,valor,Coste_total,101,5,0,0,Ficha de muestra verificada
+hermes-proyectos-mediterraneo,Transporte,Proyectos del corredor Mediterráneo,punto,sí,valor,Coste_total,154,5,0,0,Ficha de muestra verificada
+hermes-estaciones-alternativos,Transporte,"Estaciones de servicio con combustibles alternativos (bioetanol, biodiésel, GNC, GLP)",punto,sí,valor,Hidrogeno,11557,2,0,0,Ficha de muestra verificada
+hermes-afir-h26-tramos,Transporte,Corredor AFIR H26: tramos de carga para ligeros,linea,sí,valor,R_cumple,349,2,0,0,Ficha de muestra verificada
+hermes-afir-h28-basica-tramos,Transporte,"Corredor AFIR H28: tramos, red básica",linea,sí,valor,R_cumple,316,2,0,0,Ficha de muestra verificada
+hermes-afir-h28-global-tramos,Transporte,"Corredor AFIR H28: tramos, red global",linea,sí,valor,R_cumple,994,2,0,0,Ficha de muestra verificada
+hermes-afir-h31-global-tramos,Transporte,"Corredor AFIR H31: tramos, red global",linea,sí,valor,R_cumple,994,2,0,0,Ficha de muestra verificada
+hermes-afir-h36-global-tramos,Transporte,"Corredor AFIR H36: tramos, red global",linea,sí,valor,R_cumple,717,2,0,0,Ficha de muestra verificada
+hermes-afir-puntos,Transporte,"Corredores AFIR: puntos de recarga para ligeros (H26, H28, H31, H36)",punto,sí,valor,pot_grupo,10753,5,0,0,Ficha de muestra verificada
+hermes-gaus,Transporte,Zonificación GAUS (grandes áreas urbanas),poligono,sí,derivado,area_mapa,2273,5,0,0,Ficha de muestra verificada
+hermes-pernoctaciones,Transporte,Pernoctaciones de camiones (16 de octubre),wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-pernoctaciones-verano,Transporte,Pernoctaciones de camiones (27 de agosto),wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+hermes-pernoctaciones-nadie,Transporte,Pernoctaciones de camiones: zonas sin pernoctación (27 de agosto),poligono,sí,derivado,area_mapa,88,5,0,0,Ficha de muestra verificada
+hermes-pernoctaciones-menos10,Transporte,Pernoctaciones de camiones: menos de 10 (27 de agosto),poligono,sí,derivado,area_mapa,121,5,0,0,Ficha de muestra verificada
+dana-ferrocarriles,Transporte,DANA 2024: ferrocarriles afectados,wms,sí,servicio,,,,,,HERMES · símbolos oficiales
+dana-tramos-cortados,Transporte,DANA 2024: tramos de carretera cortados,linea,sí,valor,SENTIDO,45,2,0,0,Ficha de muestra verificada
+dana-redes,Transporte,DANA 2024: redes de transporte,wms,sí,servicio,,,,,,Grupo vacío en HERMES
+dana-paradas-cercanias,Transporte,DANA 2024: paradas de Cercanías,punto,sí,derivado,recuento_celda,78,3,0,0,Ficha de muestra verificada
+dana-servicios-sustitutivos,Transporte,DANA 2024: servicios sustitutivos,linea,sí,derivado,longitud_mapa,5,2,0,0,Ficha de muestra verificada
+dana-viajes,Transporte,DANA 2024: viajes principales entre municipios afectados,linea,sí,valor,VIAJES,190,5,0,0,Ficha de muestra verificada
+dana-variacion,Transporte,DANA 2024: variación 29-30 de octubre,poligono,sí,valor,variacion_pct,286,5,0,0,Ficha de muestra verificada
+dana-diferencia,Transporte,DANA 2024: diferencia 29-30 de octubre,poligono,sí,valor,diferencia,286,5,0,0,Ficha de muestra verificada
+nap-metro,Transporte,Paradas de Metro de Madrid,punto,sí,derivado,recuento_celda,1050,3,0,0,Ficha de muestra verificada
+nap-cercanias,Transporte,Paradas de Cercanías Renfe,punto,sí,derivado,recuento_celda,1167,3,0,0,Ficha de muestra verificada
+nap-ave,Transporte,Renfe AVE y largo recorrido (NAP),punto,sí,derivado,recuento_celda,1006,3,0,0,Ficha de muestra verificada
+estaciones-cercanias,Transporte,Estaciones de Cercanías (salidas en vivo),punto,sí,valor,nucleo,405,11,0,0,Ficha de muestra verificada
+gtfsrt,Transporte,Últimas posiciones (GTFS-RT),punto,sí,derivado,recuento_celda,341,4,0,0,Ficha de muestra verificada
+calidad-aire-vivo,Medio ambiente,Calidad del aire · ahora (ICA),punto,sí,valor,indice,536,6,0,0,Ficha de muestra verificada
+incendios-activos,Riesgo,Focos de calor activos (NASA FIRMS),punto,sí,valor,frp_total_mw,28,18,0,0,Ficha de muestra verificada
+ruido-lden,Medio ambiente,Ruido de tráfico · Lden (MITECO),wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+ruido-ln,Medio ambiente,Ruido de tráfico · noche Ln (MITECO),wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+inundacion-t10,Riesgo de inundación,Zona inundable fluvial · T=10 años · 10% anual,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+inundacion-t50,Riesgo de inundación,Zona inundable fluvial · T=50 años · 2% anual,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+inundacion-t100,Riesgo de inundación,Zona inundable fluvial · T=100 años · 1% anual,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+inundacion-t500,Riesgo de inundación,"Zona inundable fluvial · T=500 años · 0,2% anual",wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+inundacion-costera,Riesgo de inundación,Zona inundable marina · T=100 años · 1% anual,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+inundacion-costera-t500,Riesgo de inundación,"Zona inundable marina · T=500 años · 0,2% anual",wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+aemet-zonas,Riesgo,Avisos AEMET (zonas),poligono,sí,valor,nivel,17,1,0,0,Ficha de muestra verificada · Un solo color en este lote
+sismos,Riesgo,Terremotos (7 días),punto,sí,valor,magnitud,80,18,0,0,Ficha de muestra verificada
+estaciones-gas,Transporte,Estaciones GNL/GNC/H₂,punto,sí,valor,Hidrogeno,116,2,0,0,Ficha de muestra verificada
+peajes,Transporte,Autopistas de peaje (OSM),linea,sí,valor,longitud_km,5386,5,0,0,Ficha de muestra verificada
+peajes-cabinas,Transporte,Cabinas de peaje (OSM),punto,sí,valor,operador,238,9,0,0,Ficha de muestra verificada
+aeropuertos,Transporte,Aeropuertos comerciales (OurAirports),punto,sí,valor,tipo,553,6,0,0,Ficha de muestra verificada
+otle-aeropuertos,Transporte,Pasajeros por aeropuerto (OTLE),punto,sí,valor,pasajeros,44,42,0,0,Ficha de muestra verificada
+otle-puertos,Transporte,Tráfico portuario por Autoridad Portuaria (OTLE),punto,sí,valor,mercancia_t,28,27,0,0,Ficha de muestra verificada
+alertas-gdacs,Riesgo,Alertas de desastre (120 días),punto,sí,valor,color,1,1,0,0,Ficha de muestra verificada · Un solo color en este lote
+incendios-effis,Riesgo,Incendios · superficie quemada (EFFIS),poligono,sí,valor,hectareas,9952,5,0,0,Ficha de muestra verificada
+fallas-qafi,Riesgo,Fallas activas (QAFI · IGME),linea,sí,valor,actividad,201,3,0,0,Ficha de muestra verificada
+aforos,Agua,Estaciones de aforo (SAIH-ROEA),punto,sí,valor,tipo,2191,14,0,0,Ficha de muestra verificada
+canales-miteco,Agua,Canales principales (MITECO),linea,sí,valor,demarcacion,792,4,0,0,Ficha de muestra verificada
+calidad-aire-estaciones,Medio ambiente,Estaciones de medida · catálogo (MITECO),punto,sí,derivado,recuento_celda,783,3,0,0,Ficha de muestra verificada
+masas-subterraneas,Agua,Masas de agua subterránea,poligono,sí,valor,estado_global,804,2,0,0,Ficha de muestra verificada
+rios-mtn,Agua,Ríos del MTN (IGN),linea,sí,valor,longitud_km,2597,5,0,0,Ficha de muestra verificada
+presas,Agua,Presas (IGN),linea,sí,derivado,longitud_mapa,1072,3,0,0,Ficha de muestra verificada
+humedales,Agua,Humedales (Inventario Español),poligono,sí,valor,area_ha,1211,5,0,0,Ficha de muestra verificada
+tuneles-rce,Transporte,Túneles de la RCE (MITMA),linea,sí,valor,longitud_m,366,6,0,0,Ficha de muestra verificada
+puentes-rce,Transporte,Puentes y viaductos de la RCE,punto,sí,valor,tipo,10939,4,0,0,Ficha de muestra verificada
+vias-verdes,Transporte,Vías verdes (IGN),linea,sí,valor,longitud_km,142,5,0,0,Ficha de muestra verificada
+caminos-naturales,Transporte,Caminos Naturales (MITECO),linea,sí,valor,longitud_km,733,5,0,0,Ficha de muestra verificada
+caminos-naturales-poi,Transporte,Caminos Naturales · puntos de interés,punto,sí,valor,tipologia,4792,11,0,0,Ficha de muestra verificada
+caminos-santiago,Transporte,Caminos de Santiago (IGN),linea,sí,valor,agrupacion,756,9,0,0,Ficha de muestra verificada
+cable-ign,Transporte,Transporte por cable (IGN),linea,sí,valor,tipo,310,3,0,0,Ficha de muestra verificada
+ferris-ign,Transporte,Líneas de ferri (IGN),linea,sí,valor,destino,58,6,0,0,Ficha de muestra verificada
+aviacion-ligera,Transporte,Aeródromos y helipuertos pequeños (IGN),punto,sí,valor,tipo,1748,2,0,0,Ficha de muestra verificada
+patrimonio-ign,Patrimonio,Patrimonio cultural (IGN),punto,sí,valor,categoria,20116,10,0,0,Ficha de muestra verificada
+sanidad-ign,Sanidad,Sanidad · hospitales y centros (IGN),punto,sí,valor,tipo,3531,2,0,0,Ficha de muestra verificada
+residencias-ign,Sanidad,Residencias de mayores (IGN),punto,sí,derivado,recuento_celda,420,3,0,0,Ficha de muestra verificada
+depositos-ign,Agua,Depósitos de agua (IGN),punto,sí,valor,tipo,423,3,0,0,Ficha de muestra verificada
+ciudad-aparcamientos,Ciudad,Aparcamientos (IGN),punto,sí,derivado,recuento_celda,12679,5,0,0,Ficha de muestra verificada
+ciudad-cementerios,Ciudad,Cementerios (IGN),punto,sí,derivado,recuento_celda,19242,4,0,0,Ficha de muestra verificada
+ciudad-zonas-verdes,Ciudad,Zonas verdes (IGN),poligono,sí,valor,superficie_m2,11476,5,0,0,Ficha de muestra verificada
+ciudad-deportivas,Ciudad,Instalaciones deportivas (IGN),poligono,sí,valor,superficie_m2,9804,5,0,0,Ficha de muestra verificada
+ciudad-comercio,Ciudad,Centros comerciales (IGN),poligono,sí,valor,superficie_m2,125,5,0,0,Ficha de muestra verificada
+ciudad-ferias,Ciudad,Ferias y congresos (IGN),poligono,sí,valor,superficie_m2,210,5,0,0,Ficha de muestra verificada
+ciudad-recreo,Ciudad,Áreas recreativas y de descanso (IGN),punto,sí,valor,tipo,915,2,0,0,Ficha de muestra verificada
+ciudad-docencia,Educación,Docencia · universidades y centros (IGN),punto,sí,valor,tipo,33232,4,0,0,Ficha de muestra verificada
+ciudad-antenas,Servicios,Antenas de telecomunicaciones (IGN),punto,sí,derivado,recuento_celda,16361,5,0,0,Ficha de muestra verificada
+ciudad-mineria,Servicios,Explotaciones mineras (IGN),punto,sí,valor,tipo,1490,2,0,0,Ficha de muestra verificada
+ciudad-singulares,Servicios,Centros penitenciarios y observatorios (IGN),punto,sí,valor,tipo,134,2,0,0,Ficha de muestra verificada
+ciudad-logistica,Servicios,Centros logísticos (IGN),poligono,sí,valor,superficie_m2,41,5,0,0,Ficha de muestra verificada
+ciudad-ciencia,Servicios,Parques científicos (IGN),poligono,sí,valor,superficie_m2,75,5,0,0,Ficha de muestra verificada
+ciudad-acuicultura,Servicios,Acuicultura (IGN),poligono,sí,valor,superficie_m2,285,5,0,0,Ficha de muestra verificada
+alojamiento-ign,Equipamientos,"Alojamiento (campings, albergues, autocaravanas)",punto,sí,valor,tipo,2703,5,0,0,Ficha de muestra verificada
+ocio-ign,Equipamientos,"Ocio y nieve (parques, circuitos, estaciones)",punto,sí,valor,tipo,837,3,0,0,Ficha de muestra verificada
+cimas-ign,Relieve,Cimas y puntos acotados (IGN),punto,sí,valor,cota_m,14793,515,0,0,Ficha de muestra verificada
+sierras-ign,Relieve,Alineaciones montañosas (IGN),linea,sí,valor,jerarquia,4946,5,0,0,Ficha de muestra verificada
+puntos-acotados,Relieve,Puntos acotados,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+lidar,Relieve,Mapa LiDAR · superficies y vegetación,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+sombreado,Relieve,Sombreado del relieve (MDT),xyz,sí,servicio,,,,,,Teselas de imagen · simbología del proveedor
+planimetrias,Cartografía histórica,Planimetrías históricas · minutas del IGN,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+nombres-geograficos,Cartografía,Nombres geográficos (NGBE),wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+cubierta-terrestre,Ocupación del suelo,Cubierta terrestre · IGN,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+usos-suelo,Ocupación del suelo,Usos del suelo · IGN,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+corine-2018,Ocupación del suelo,CORINE 2018,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+corine-2012,Ocupación del suelo,CORINE 2012,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+corine-2006,Ocupación del suelo,CORINE 2006,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+corine-2000,Ocupación del suelo,CORINE 2000,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+corine-1990,Ocupación del suelo,CORINE 1990,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+siose-2014,Ocupación del suelo,SIOSE 2014,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+siose-2011,Ocupación del suelo,SIOSE 2011,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+siose-2009,Ocupación del suelo,SIOSE 2009,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+siose-2005,Ocupación del suelo,SIOSE 2005,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+mfe-formaciones-arboladas,Medio ambiente,Mapa Forestal · formaciones arboladas,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+mfe-tipo-bosque,Medio ambiente,Mapa Forestal · tipo de bosque,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+mfe-usos,Medio ambiente,Mapa Forestal · usos,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+red-hidrografica,Agua,Red hidrográfica,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+masas-agua-superficiales,Agua,"Embalses, lagos y lagunas · polígonos",wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+zona-flujo-preferente,Riesgo de inundación,Zona de flujo preferente · SNCZI,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+sigpac-recintos,Agricultura,Recintos SIGPAC,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+sigpac-cultivo-declarado,Agricultura,SIGPAC: cultivo declarado,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+magna-50,Geología,MAGNA · Geología 1:50.000,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+geode-50,Geología,GEODE · Geología 1:50.000,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+relieve,Relieve,Sombreado del terreno (IGN),wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+curvas-nivel,Relieve,Curvas de nivel (IGN),wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+dpmt,Costas,Dominio público marítimo-terrestre,linea,sí,valor,tipo_linea,12684,6,0,0,Ficha de muestra verificada
+espacios-protegidos,Medio ambiente,Espacios naturales protegidos (IGN),poligono,sí,valor,categoria,873,8,0,0,Ficha de muestra verificada
+red-natura,Medio ambiente,Red Natura 2000 (LIC y ZEPA),poligono,sí,valor,categoria,1790,2,0,0,Ficha de muestra verificada
+clima-temperatura,Clima,Temperatura ahora (provincia),poligono,sí,valor,tramo,52,5,0,0,Ficha de muestra verificada
+clima-viento,Clima,Viento ahora (campo interpolado),linea,sí,valor,tramo,242,3,0,0,Ficha de muestra verificada
+miteco-aemet-estaciones-auto,Clima,Estaciones Automáticas (AEMET),punto,sí,valor,amt_nm_altitud,852,5,0,0,Ficha de muestra verificada
+miteco-agua-zi-presasdemolidas,Agua,Azudes y pequeñas presas obsoletas demolidas,punto,sí,valor,dh,1050,11,0,0,Ficha de muestra verificada
+miteco-agua-aprov-hidro-toma,Agua,Toma,punto,sí,valor,potencia_t,995,5,0,0,Ficha de muestra verificada
+miteco-agua-manantiales,Agua,Red Hidrométrica de Manantiales,punto,sí,valor,condicion,908,2,0,0,Ficha de muestra verificada
+miteco-agua-aprov-hidro-central,Agua,Central,punto,sí,valor,potencia_t,876,5,0,0,Ficha de muestra verificada
+miteco-agua-aprov-hidro-restitucion,Agua,Restitución,punto,sí,valor,z_restituc,801,5,0,0,Ficha de muestra verificada
+miteco-agua-dph-deslindado,Agua,Cauces con DPH deslindado,poligono,sí,valor,long_km,579,5,0,0,Ficha de muestra verificada
+miteco-agua-zi-constescalapeces,Agua,Escalas y otras estructuras construidas para el paso de peces,punto,sí,valor,dh,522,11,7,0,Ficha de muestra verificada · Se omiten registros sin geometría
+miteco-agua-zi-pryrestauracionrios,Agua,Proyectos ejecutados de la Estrategia Nacional de Restauración de Ríos,linea,sí,valor,tipologia,422,8,0,0,Ficha de muestra verificada
+miteco-agua-uudd-urbana-2027-p,Agua,Unidades de demanda urbana (puntos),punto,sí,derivado,recuento_celda,414,3,0,0,Ficha de muestra verificada
+miteco-agua-zonas-sensibles-q2023-a,Agua,Zonas sensibles identificadas por polígonos (Q2023. Dir 91/271/CEE),poligono,sí,valor,sup_km2,395,5,0,0,Ficha de muestra verificada
+miteco-agua-rios-princ,Agua,Ríos principales (superficie de cuenca mayor de 500 km2),linea,sí,valor,long_rio,359,5,0,0,Ficha de muestra verificada
+miteco-agua-pertigas-erhin,Agua,Red de pértigas del programa ERHIN,punto,sí,valor,cota,282,5,0,0,Ficha de muestra verificada
+miteco-agua-zonprot-moluscos-2027,Agua,Zonas protegidas especies acuáticas: moluscos,poligono,sí,valor,area_masa,247,5,0,0,Ficha de muestra verificada
+miteco-agua-masas-aguasub-nbec-2027,Agua,Masas de agua subterráneas que no alcanzan el buen estado por razones ,poligono,sí,valor,estcudesc,242,2,0,0,Ficha de muestra verificada
+miteco-agua-cuencashidro-rnf-decl,Agua,Cuencas hidrográficas de las Reservas Naturales Fluviales declaradas,poligono,sí,valor,superficie,217,5,0,0,Ficha de muestra verificada
+miteco-agua-iasup-fosforo-total-2024,Agua,Contenido de fósforo total en lagos (2024),punto,sí,valor,valoracion,153,4,0,0,Ficha de muestra verificada
+miteco-agua-horizontes-masas-aguasub-2027,Agua,Horizontes de las masas de agua subterránea,poligono,sí,valor,horizon,74,2,0,0,Ficha de muestra verificada
+miteco-agua-subcuencas-nivales,Agua,Subcuencas nivales de las cuencas hidrográficas,poligono,sí,valor,area_sub,73,5,0,0,Ficha de muestra verificada
+miteco-agua-sectorizacion-riparia,Agua,Caracterización de la vegetación de ribera,poligono,sí,valor,situacion,25,13,0,0,Ficha de muestra verificada
+miteco-agua-rns-decl,Agua,Reservas Naturales Subterráneas declaradas,poligono,sí,valor,sup_km2,22,5,0,0,Ficha de muestra verificada
+miteco-agua-rns-decl-manantial,Agua,Manantiales de las Reservas Naturales Subterráneas declaradas,punto,sí,valor,z_mdt5ign,22,5,0,0,Ficha de muestra verificada
+miteco-agua-zi-dana-dph-propuesto,Riesgo de inundación,Superficie estimada del DPH tras la DANA (consulta pública),poligono,sí,valor,long_km,21,5,0,0,Ficha de muestra verificada
+miteco-costas-estaciones-seguimiento,Costas,Estaciones de seguimiento - Estrategias marinas,punto,sí,valor,prof,1475,5,0,0,Ficha de muestra verificada
+miteco-costas-zim-poblacion-afect-q500,Costas,Riesgo a la población de origen marino T=500 años,poligono,sí,valor,num_hab_zi,626,5,0,0,Ficha de muestra verificada
+miteco-costas-pr-ive-mediterraneo,Costas,Índice de vulnerabilidad Ecológica - Mediterráneo,linea,sí,valor,ive,377,5,0,0,Ficha de muestra verificada
+miteco-costas-pr-ivs-mediterraneo,Costas,Índice de vulnerabilidad Socioeconómica - Mediterráneo,linea,sí,valor,ivso,377,3,0,0,Ficha de muestra verificada
+miteco-costas-pr-re-mediterraneo,Costas,Riesgo Ecológico Total - Mediterráneo,linea,sí,valor,re_total,377,5,0,0,Ficha de muestra verificada
+miteco-costas-pr-rs-mediterraneo,Costas,Riesgo Socioeconómico Total - Mediterráneo,linea,sí,valor,rs_total,377,5,0,0,Ficha de muestra verificada
+miteco-costas-pr-sde-crudo-mediterraneo,Costas,Daños Severidad ecológicos - Crudo - Mediterráneo,linea,sí,valor,cr_f9d,377,5,0,0,Ficha de muestra verificada
+miteco-costas-pr-sde-fuelpesado-mediterraneo,Costas,Daños Severidad ecológicos - Fuel pesado - Mediterráneo,linea,sí,valor,fp_f9d,377,5,0,0,Ficha de muestra verificada
+miteco-costas-pr-sde-gasoil-mediterraneo,Costas,Daños Severidad ecológicos – Gasoil - Mediterráneo,linea,sí,valor,gasoil_f9d,377,5,0,0,Ficha de muestra verificada
+miteco-costas-pr-sds-crudo-mediterraneo,Costas,Daños Severidad socioeconómicos - Crudo - Mediterráneo,linea,sí,valor,cr_f9ds,377,5,0,0,Ficha de muestra verificada
+miteco-costas-pr-sds-fuelpesado-mediterraneo,Costas,Daños Severidad socioeconómicos - Fuel pesado - Mediterráneo,linea,sí,valor,fp_f9ds,377,5,0,0,Ficha de muestra verificada
+miteco-costas-pr-sds-gasoil-mediterraneo,Costas,Daños Severidad socioeconómicos – Gasoil - Mediterráneo,linea,sí,valor,gasoil_f9d,377,5,0,0,Ficha de muestra verificada
+miteco-costas-pr-sev-gasoil-mediterraneo,Costas,Llegada potencial Severidad de contaminación – Gasoil - Mediterráneo,linea,sí,valor,gasoil_f9s,377,5,0,0,Ficha de muestra verificada
+miteco-costas-pr-tramosfichas-mediterraneo,Costas,Tramos Fichas - Mediterráneo,linea,sí,derivado,longitud_mapa,377,5,0,0,Ficha de muestra verificada
+miteco-costas-pr-vol-gasoil-mediterraneo,Costas,Llegada potencial Volumen arribado a la costa – Gasoil - Mediterráneo,linea,sí,valor,gasoil_f9v,377,5,0,0,Ficha de muestra verificada
+miteco-costas-poem-alto-pot-aridos-zapea,Costas,Zonas de alto potencial para la extracción de áridos destinados a la p,poligono,sí,valor,sup_km2,374,5,0,0,Ficha de muestra verificada
+miteco-costas-pr-ive-noratlantico,Costas,Índice de vulnerabilidad Ecológica - Noratlántico,linea,sí,valor,ive,369,5,0,0,Ficha de muestra verificada
+miteco-costas-pr-ivs-noratlantico,Costas,Índice de vulnerabilidad Socioeconómica - Noratlántico,linea,sí,valor,ivso,369,5,0,0,Ficha de muestra verificada
+miteco-costas-pr-re-noratlantico,Costas,Riesgo Ecológico Total - Noratlántico,linea,sí,valor,re_total,369,5,0,0,Ficha de muestra verificada
+miteco-costas-pr-rs-noratlantico,Costas,Riesgo Socioeconómico Total - Noratlántico,linea,sí,valor,rs_total,369,5,0,0,Ficha de muestra verificada
+miteco-costas-pr-tramosfichas-noratlantico,Costas,Tramos Fichas - Noratlántico,linea,sí,derivado,longitud_mapa,369,5,0,0,Ficha de muestra verificada
+miteco-costas-dpmt-terrenos-incluidos,Costas,Terrenos íntegramente incluidos en DPMT,poligono,sí,valor,estado,186,2,0,0,Ficha de muestra verificada
+miteco-costas-areas-marinas,Costas,Áreas marinas de evaluación de la eutrofización - Estrategias marinas,poligono,sí,derivado,area_mapa,163,4,0,0,Ficha de muestra verificada
+miteco-costas-pr-ive-canarias,Costas,Índice de vulnerabilidad Ecológica - Canarias,linea,sí,valor,ive,148,5,0,0,Ficha de muestra verificada
+miteco-costas-pr-ivs-canarias,Costas,Índice de vulnerabilidad Socioeconómica - Canarias,linea,sí,valor,ivso,148,5,0,0,Ficha de muestra verificada
+miteco-costas-pr-re-canarias,Costas,Riesgo Ecológico Total - Canarias,linea,sí,valor,re_total,148,5,0,0,Ficha de muestra verificada
+miteco-costas-pr-rs-canarias,Costas,Riesgo Socioeconómico Total - Canarias,linea,sí,valor,rs_total,148,5,0,0,Ficha de muestra verificada
+miteco-costas-pr-tramosfichas-canarias,Costas,Tramos Fichas - Canarias,linea,sí,derivado,longitud_mapa,148,3,0,0,Ficha de muestra verificada
+miteco-costas-transectos-de-seguimiento,Costas,Transectos de seguimiento - Estrategias marinas,linea,sí,valor,prof,81,5,0,0,Ficha de muestra verificada
+miteco-costas-servidumbre-proteccion,Costas,Información adicional para la Servidumbre de Protección,poligono,sí,valor,estado,78,3,0,0,Ficha de muestra verificada
+miteco-costas-poem-alto-pot-act-por-zapap,Costas,Zonas de alto potencial para la actividad portuaria,poligono,sí,valor,tipo,53,2,0,0,Ficha de muestra verificada
+miteco-costas-poem-uso-prio-aridos-zupea,Costas,Zonas de uso prioritario para la extracción de áridos destinados a la ,poligono,sí,valor,sup_km2,38,5,0,0,Ficha de muestra verificada
+miteco-costas-poem-uso-prio-pat-cul-zuppc,Costas,Zonas de uso prioritario para la protección del patrimonio cultural,poligono,sí,valor,sup_m2,34,5,0,0,Ficha de muestra verificada
+miteco-ea-re-inst-gst-industrias-extr,Medio ambiente,Instalaciones para la gestión de residuos de industrias extractivas,punto,sí,derivado,recuento_celda,1261,4,0,0,Ficha de muestra verificada
+miteco-ea-re-poblacion-aislada,Medio ambiente,Poblaciones aisladas en el ámbito RD 1481/2001,punto,sí,valor,altitud,1003,5,0,0,Ficha de muestra verificada
+miteco-ea-mer-ferrocarril-lden,Medio ambiente,Líneas ferroviarias Lden,linea,sí,valor,lden,978,5,0,0,Ficha de muestra verificada
+miteco-ea-ca-red-estaciones,Medio ambiente,Estaciones de calidad del aire,punto,sí,derivado,recuento_celda,783,3,0,0,Ficha de muestra verificada
+miteco-ea-ei-gp-combustion,Medio ambiente,Grandes Plantas de Combustión (LCP/GIC),punto,sí,derivado,recuento_celda,758,3,0,0,Ficha de muestra verificada
+miteco-ea-mer-ferrocarril-ln,Medio ambiente,Líneas ferroviarias Ln,linea,sí,valor,ln,628,5,0,0,Ficha de muestra verificada
+miteco-ea-ume-carretera,Medio ambiente,Carreteras,poligono,sí,valor,traffic,614,5,0,0,Ficha de muestra verificada
+miteco-ea-re-vertedero,Medio ambiente,Vertedero de Residuos,punto,sí,derivado,recuento_celda,259,3,0,0,Ficha de muestra verificada
+miteco-ea-mer-ferrocarril-ld,Medio ambiente,Líneas ferroviarias Ld,linea,sí,valor,ld,91,5,0,0,Ficha de muestra verificada
+miteco-ea-mer-aeropuerto-lden,Medio ambiente,Aeropuertos Lden,linea,sí,valor,lden,89,5,0,0,Ficha de muestra verificada
+miteco-ea-mer-ferrocarril-le,Medio ambiente,Líneas ferroviarias Le,linea,sí,valor,le,88,5,0,0,Ficha de muestra verificada
+miteco-ea-mer-aeropuerto-ln,Medio ambiente,Aeropuertos Ln,linea,sí,valor,ln,87,5,0,0,Ficha de muestra verificada
+miteco-ea-mer-aeropuerto-ld,Medio ambiente,Aeropuertos Ld,linea,sí,valor,ld,72,5,0,0,Ficha de muestra verificada
+miteco-ea-ei-incineracion,Medio ambiente,Plantas Industriales de Incineración o Coincineración,punto,sí,derivado,recuento_celda,68,3,0,0,Ficha de muestra verificada
+miteco-ea-mer-aeropuerto-le,Medio ambiente,Aeropuertos Le,linea,sí,valor,le,66,5,0,0,Ficha de muestra verificada
+miteco-ea-ca-red-seguimiento-cont-atm,Medio ambiente,Red de lugares para el seguimiento de la Contaminación Atmosférica en ,punto,sí,valor,monitoring,46,4,0,0,Ficha de muestra verificada
+miteco-ea-ume-ferrocarril,Medio ambiente,Líneas ferroviarias,poligono,sí,valor,traffic,30,5,0,0,Ficha de muestra verificada
+miteco-ea-ume-aglomeracion,Medio ambiente,Aglomeraciones,poligono,sí,valor,agl_numhab,25,5,0,0,Ficha de muestra verificada
+miteco-reto-proyectossingulares,Demografía,Distribución proyectos singulares,punto,sí,derivado,recuento_celda,494,3,0,0,Ficha de muestra verificada
+miteco-aemet-estaciones-pluv,Clima,Estaciones Pluviométricas (AEMET),punto,sí,valor,amt_nm_altitud,2362,5,0,0,Ficha de muestra verificada
+miteco-agua-concmedia-no3-aguasup-2023,Agua,Concentración media de nitratos en aguas superficiales para el período,punto,sí,valor,media_2023,5203,5,0,0,Ficha de muestra verificada
+miteco-agua-esttrofico-no3-aguasup-2023,Agua,Estado trófico de aguas superficiales para el período 2020-2023,punto,sí,valor,eutrofia,5203,4,0,0,Ficha de muestra verificada
+miteco-agua-redcontrol-no3-aguasup-2023,Agua,Red de control de nitratos en aguas superficiales (Informe cuatrienio ,punto,sí,valor,activo,5203,2,0,0,Ficha de muestra verificada
+miteco-agua-grado-eutrofizacion-2019,Agua,Evaluación del grado de eutrofización durante el periodo 2016-2019,punto,sí,valor,altitud,4606,5,0,0,Ficha de muestra verificada
+miteco-agua-subcuencas-mspf,Agua,Subcuencas de las masas de agua superficiales de la DMA,poligono,sí,valor,area_cmspf,4161,5,0,0,Ficha de muestra verificada
+miteco-agua-iasub-intrusion-salina-2022,Agua,dentificación de la intrusión salina en aguas subterráneas (2022),punto,sí,valor,valoracion,3602,3,0,0,Ficha de muestra verificada
+miteco-agua-iasub-intrusion-salina-2020,Agua,Identificación de la intrusión salina en aguas subterráneas (2020),punto,sí,valor,valoracion,3459,3,0,0,Ficha de muestra verificada
+miteco-costas-pr-sde-crudo-canarias,Costas,Daños ecológicos por crudo · Canarias,linea,sí,valor,cr_f9d,148,5,0,0,Ficha de muestra verificada
+miteco-costas-pr-sds-crudo-canarias,Costas,Daños socioeconómicos por crudo · Canarias,linea,sí,valor,cr_f9ds,148,5,0,0,Ficha de muestra verificada
+miteco-costas-pr-sev-crudo-canarias,Costas,Severidad de contaminación por crudo · Canarias,linea,sí,valor,cr_f9s,148,5,0,0,Ficha de muestra verificada
+miteco-costas-pr-vol-crudo-canarias,Costas,Volumen de crudo arribado · Canarias,linea,sí,valor,cr_f9v,148,5,0,0,Ficha de muestra verificada
+miteco-costas-zim-area-imp-medamb-q100,Costas,Áreas de importancia ambiental marina · T=100,poligono,sí,derivado,area_mapa,405,5,0,0,Ficha de muestra verificada
+miteco-costas-zim-poblacion-afect-q100,Costas,Riesgo a la población de origen marino · T=100,poligono,sí,valor,num_hab_zi,625,5,0,0,Ficha de muestra verificada
+miteco-costas-zim-ptos-esp-import-q100,Costas,Riesgo en puntos de importancia marina · T=100,punto,sí,valor,tipo_afecc,1325,4,0,0,Ficha de muestra verificada
+miteco-agua-iasub-plaguicidas-2020,Agua,Plaguicidas en aguas subterráneas (2020),punto,sí,valor,valoracion,1173,3,0,0,Ficha de muestra verificada
+miteco-agua-iasup-grado-trofico-2020,Agua,Grado trófico de aguas lénticas (2020),punto,sí,valor,valoracion,533,2,0,0,Ficha de muestra verificada
+miteco-agua-masas-aguaspf-a,Agua,Masas de agua superficial (DMA 2005),poligono,sí,valor,categ_id,1236,4,0,0,Ficha de muestra verificada
+miteco-agua-zi-arpsi,Riesgo de inundación,Áreas de riesgo potencial significativo de inundación (ARPSI),linea,sí,valor,estado,3094,3,0,0,Ficha de muestra verificada
+miteco-agua-iasup-amonio-2024,Agua,Contenido de amonio en ríos (2024),punto,sí,valor,valoracion,3047,4,0,0,Ficha de muestra verificada
+miteco-agua-iasup-fosfatos-2024,Agua,Contenido de fosfatos en ríos (2024),punto,sí,valor,valoracion,3047,4,0,0,Ficha de muestra verificada
+miteco-agua-iasup-plaguicidas-2022,Agua,Detección de plaguicidas en las aguas superficiales (2022),punto,sí,valor,valoracion,2994,3,0,0,Ficha de muestra verificada
+miteco-agua-aguasbanio24,Agua,Censo de zonas de aguas de baño 2024,punto,sí,valor,w_evolution,2310,4,0,0,Ficha de muestra verificada
+miteco-agua-iasup-fitobentos-2022,Agua,Fitobentos en ríos (2022),punto,sí,valor,valoracion,1997,3,0,0,Ficha de muestra verificada
+miteco-agua-iasup-macroinvertebrados-2022,Agua,Macroinvertebrados bentónicos en ríos (2022),punto,sí,valor,valoracion,1960,2,0,0,Ficha de muestra verificada
+miteco-agua-afloramientos,Agua,Afloramientos Permeables,poligono,sí,valor,desc_lito,1663,5,0,0,Ficha de muestra verificada
+miteco-agua-iasub-plaguicidas-2022,Agua,Detección de plaguicidas en las aguas subterráneas (2022),punto,sí,valor,valoracion,1644,3,0,0,Ficha de muestra verificada
+miteco-agua-estado-masas-aguasub-2027,Agua,"Estado de masas subterráneas (2027) · global, cuantitativo y químico",poligono,sí,valor,est_global,804,2,0,0,Ficha de muestra verificada
+miteco-agua-estado-cuant-masas-aguasub-2021,Agua,Estado cuantitativo y químico de masas subterráneas (2021),poligono,sí,valor,estcu_nom,762,3,0,0,Ficha de muestra verificada
+miteco-agua-masas-aguaspf-2015-a,Agua,Masas de agua superficial (2015),poligono,sí,valor,naturalidad,1141,3,0,0,Ficha de muestra verificada
+miteco-agua-excepcion-masas-aguaspf-a-oma,Agua,Excepciones OMA de masas superficiales,poligono,sí,valor,esteco_nom,1141,6,0,0,Ficha de muestra verificada
+miteco-agua-excepcion-masas-aguasub,Agua,Excepciones OMA de masas subterráneas,poligono,sí,valor,horizonte,716,4,0,0,Ficha de muestra verificada
+miteco-agua-iasup-fosforo-total-2020,Agua,Fósforo total en lagos (2020),punto,sí,valor,valoracion,132,4,0,0,Ficha de muestra verificada
+miteco-agua-iasup-fosforo-total-2021,Agua,Fósforo total en lagos (2021),punto,sí,valor,valoracion,142,4,0,0,Ficha de muestra verificada
+miteco-agua-iasup-fosforo-total-2022,Agua,Fósforo total en lagos (2022),punto,sí,valor,valoracion,133,4,0,0,Ficha de muestra verificada
+miteco-agua-iasup-grado-trofico-2021,Agua,Grado trófico de aguas lénticas (2021),punto,sí,valor,valoracion,549,2,0,0,Ficha de muestra verificada
+miteco-agua-iasup-grado-trofico-2022,Agua,Grado trófico de aguas lénticas (2022),punto,sí,valor,valoracion,547,3,0,0,Ficha de muestra verificada
+miteco-agua-iasup-macroinvertebrados-2023,Agua,Macroinvertebrados en ríos (2023),punto,sí,valor,valoracion,1464,3,0,0,Ficha de muestra verificada
+miteco-agua-masas-aguasub-2005,Agua,Masas de agua subterránea DMA 2005,poligono,sí,valor,riesgo_ue,699,4,0,0,Ficha de muestra verificada
+miteco-cc-mc-inst-com-der-emision,Medio ambiente,Instalaciones sujetas a comercio de derechos de emisión,punto,sí,derivado,recuento_celda,1438,4,0,0,Ficha de muestra verificada
+miteco-agua-estado-eco-masas-aguaspf-2021-a,Agua,Estado ecológico y químico de masas superficiales (2021),poligono,sí,valor,esteco_nom,1194,6,0,0,Ficha de muestra verificada
+miteco-agua-zonas-sensibles-inter-2019-a,Agua,Zonas sensibles (2019),poligono,sí,valor,superf_km2,171,5,0,0,Ficha de muestra verificada
+miteco-agua-zonas-sensibles-inter-2023-a,Agua,Zonas sensibles (2023),poligono,sí,valor,superf_km2,176,5,0,0,Ficha de muestra verificada
+miteco-agua-zonas-sensibles-q2011-a,Agua,Zonas sensibles (2011),poligono,sí,valor,tipo_zsen,181,3,0,0,Ficha de muestra verificada
+miteco-agua-zonas-vulnerables-2011,Agua,Zonas vulnerables a nitratos (2011),poligono,sí,derivado,area_mapa,121,3,0,0,Ficha de muestra verificada
+miteco-agua-zonas-vulnerables-2015,Agua,Zonas vulnerables a nitratos (2015),poligono,sí,valor,superf_km2,125,5,0,0,Ficha de muestra verificada
+miteco-agua-zonas-vulnerables-2021,Agua,Zonas vulnerables a nitratos (2021),poligono,sí,valor,sup_km2,493,5,0,0,Ficha de muestra verificada
+miteco-agua-zonprot-moluscos-2015,Agua,Zonas protegidas de moluscos (2015),poligono,sí,derivado,area_mapa,218,4,0,0,Ficha de muestra verificada
+miteco-agua-zonprot-potables-2015-l,Agua,Zonas protegidas de aguas potables (2015),linea,sí,derivado,longitud_mapa,975,5,0,0,Ficha de muestra verificada
+miteco-agua-zonsen-captacion-inter-2019,Agua,Captación de zonas sensibles (2019),poligono,sí,derivado,area_mapa,201,3,0,0,Ficha de muestra verificada
+miteco-agua-zonsen-captacion-inter-2023,Agua,Captación de zonas sensibles (2023),poligono,sí,derivado,area_mapa,203,3,0,0,Ficha de muestra verificada
+miteco-agua-iasub-plaguicidas-2021,Agua,Plaguicidas en aguas subterráneas (2021),punto,sí,valor,valoracion,1310,3,0,0,Ficha de muestra verificada
+miteco-agua-aguasbanio25,Agua,Censo de zonas de aguas de baño 2025,punto,sí,valor,w_evolution,2304,4,0,0,Ficha de muestra verificada
+miteco-agua-iasub-intrusion-salina-2024,Agua,Identificación de la intrusión salina en aguas subterráneas (2024),punto,sí,valor,valoracion,3259,3,0,0,Ficha de muestra verificada
+miteco-agua-iasub-nitratos-2024,Agua,Contenido de nitratos de origen agrario en las aguas subterráneas (2024),punto,sí,valor,valoracion,2928,3,0,0,Ficha de muestra verificada
+miteco-agua-iasub-plaguicidas-2024,Agua,Detección de plaguicidas en las aguas subterráneas (2024),punto,sí,valor,valoracion,1582,3,0,0,Ficha de muestra verificada
+miteco-agua-iasup-fitobentos-2024,Agua,Fitobentos en ríos (2024),punto,sí,valor,valoracion,1890,3,0,0,Ficha de muestra verificada
+miteco-agua-iasup-grado-trofico-2024,Agua,Grado trófico de las aguas lénticas superficiales (2024),punto,sí,valor,valoracion,514,3,0,0,Ficha de muestra verificada
+miteco-agua-iasup-macroinvertebrados-2024,Agua,Macroinvertebrados bentónicos en ríos (2024),punto,sí,valor,valoracion,1911,3,0,0,Ficha de muestra verificada
+miteco-agua-iasup-nitratos-2024,Agua,Contenido de nitratos de origen agrario en las aguas superficiales (2024),punto,sí,valor,valoracion,2984,3,0,0,Ficha de muestra verificada
+miteco-agua-iasup-plaguicidas-2024,Agua,Detección de plaguicidas en las aguas superficiales (2024),punto,sí,valor,valoracion,2689,3,0,0,Ficha de muestra verificada
+miteco-aemet-estaciones-comp,Clima,Estaciones completas (AEMET),punto,sí,valor,amt_nm_altitud,111,5,0,0,Ficha de muestra verificada
+miteco-agua-zonas-vulnerables-2026,Agua,Zonas vulnerables a nitratos (junio 2026),poligono,sí,valor,areakm2,580,5,0,0,Ficha de muestra verificada
+valor-tasado,Vivienda,Valor tasado de la vivienda (provincia),poligono,sí,valor,clase_mapa,52,5,0,0,Ficha de muestra verificada
+precio-suelo,Vivienda,Precio medio del suelo (€/m²),poligono,sí,valor,clase_mapa,52,6,0,0,Ficha de muestra verificada
+vivienda-protegida,Vivienda,Vivienda protegida y rehabilitación,poligono,sí,valor,clase_mapa,52,5,0,0,Ficha de muestra verificada
+parque-viviendas,Vivienda,Parque de viviendas (provincia),poligono,sí,valor,clase_mapa,52,6,0,0,Ficha de muestra verificada
+demanda-calefaccion,Vivienda,Demanda de calefacción (kWh/m²·año),poligono,sí,valor,clase_mapa,52,6,0,0,Ficha de muestra verificada
+demanda-calef-vivienda,Vivienda,Demanda de calefacción por vivienda (kWh/vivienda·año),poligono,sí,valor,clase_mapa,52,6,0,0,Ficha de muestra verificada
+equipamiento-vivienda-provincia,Vivienda,Viviendas con refrigeración · % por provincia (Censo 2021),punto,sí,valor,pct_refrigeracion,52,49,0,0,Ficha de muestra verificada
+equipamiento-vivienda-municipios,Vivienda,"Viviendas con refrigeración · % por municipio (capitales y +50.000 hab., Censo 2021)",punto,sí,valor,pct_refrigeracion,151,108,0,0,Ficha de muestra verificada
+superficie-media-vivienda,Vivienda,Superficie media de la vivienda (m²),poligono,sí,valor,clase_mapa,52,6,0,0,Ficha de muestra verificada
+subastas-judiciales,Servicios,Subastas judiciales · tabla sin coordenadas,punto,sí,tabla,,82207,,,,Tabla paginada sin coordenadas
+telecom-geografico,Servicios,Telecomunicaciones (provincia),poligono,sí,valor,clase_mapa,52,2,0,0,Ficha de muestra verificada
+portus-estaciones,Mar,Estaciones oceanográficas en tiempo real (Portus),punto,sí,valor,oleaje_hm0,241,52,0,0,Ficha de muestra verificada
+portus-sst,Mar,Temperatura superficial del mar · satélite (STERNA),xyz,sí,servicio,,,,,,Teselas de imagen · simbología del proveedor
+flota-espanola,Mar,Flota pesquera española,punto,sí,valor,modalidad_pesca,14724,10,0,0,Ficha de muestra verificada
+recarga-vehiculos,Transporte,Puntos de recarga de vehículos eléctricos,punto,sí,valor,tipo_de_carga,43552,3,0,0,Ficha de muestra verificada
+guardia-civil-dependencias,Servicios,Dependencias · Guardia Civil,punto,sí,derivado,recuento_celda,2445,3,0,0,Ficha de muestra verificada
+zonas-portuarias,Transporte,Zonas portuarias (Puertos del Estado),poligono,sí,valor,superficie,66,5,0,0,Ficha de muestra verificada
+caladas-portuarias,Transporte,Caladas portuarias (fairways),poligono,sí,valor,superficie,98,5,0,0,Ficha de muestra verificada
+instalaciones-emision,Medio ambiente,Instalaciones con derechos de emisión (RENADE),punto,sí,derivado,recuento_celda,1438,4,0,0,Ficha de muestra verificada
+estaciones-calidad-aire,Medio ambiente,Estaciones de calidad del aire (red nacional),punto,sí,derivado,recuento_celda,775,3,0,0,Ficha de muestra verificada
+aeropuertos-evaluacion,Medio ambiente,Aeropuertos · evaluación de ruido (UME),poligono,sí,valor,fase_end,13,2,0,0,Ficha de muestra verificada
+aglomeraciones-ruido,Medio ambiente,Aglomeraciones · ruido ambiental (UME),poligono,sí,valor,agl_numhab,25,5,0,0,Ficha de muestra verificada
+ruido-aeropuertos-lden,Medio ambiente,Ruido de aeropuertos · isófonas Lden,linea,sí,valor,lden,89,5,0,0,Ficha de muestra verificada
+demarcaciones-marinas,Costas,Demarcaciones marinas,poligono,sí,valor,superficie,5,5,0,0,Ficha de muestra verificada
+poem-ambito,Costas,Ámbito del POEM,poligono,sí,valor,sup_km2,5,5,0,0,Ficha de muestra verificada
+sondeos-catalogo,Agua,Sondeos · catálogo de aguas subterráneas,punto,sí,derivado,recuento_celda,8054,4,0,0,Ficha de muestra verificada
+censo-vertidos,Agua,Censo Nacional de Vertidos,punto,sí,valor,volumen_anual,35185,5,0,0,Ficha de muestra verificada
+catastro-minero,Economía,Catastro minero · derechos sección A,punto,sí,derivado,recuento_celda,6866,5,0,0,Ficha de muestra verificada
+evalacion-co-zonas,Medio ambiente,Calidad del aire · zonas de evaluación (CO),wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+ganado-pac-madrid,Agricultura,Ganado declarado en la PAC · Madrid (2022),poligono,sí,valor,NM_TOTAL_CABEZAS,181,5,0,0,Ficha de muestra verificada
+clases-agrologicas-madrid,Agricultura,Clases agrológicas del suelo · Madrid,poligono,sí,valor,DS_CLASE1,11793,9,1,0,Ficha de muestra verificada · Se omiten registros sin geometría
+vegetacion-madrid-1998,Medio ambiente,Vegetación y usos del suelo · Madrid (1998),poligono,sí,valor,DS_DESCRIP,5230,13,0,0,Ficha de muestra verificada
+calidad-paisaje-madrid,Medio ambiente,Calidad del paisaje · Madrid,poligono,sí,valor,IT_CAL_TOTAL,237,6,0,0,Ficha de muestra verificada
+fragilidad-paisaje-madrid,Medio ambiente,Fragilidad del paisaje · Madrid,poligono,sí,valor,IT_FRAGILID,237,6,0,0,Ficha de muestra verificada
+parque-forestal-madrid,Medio ambiente,Parques forestales periurbanos · Madrid,poligono,sí,valor,NM_AREA_HA,4,4,0,0,Ficha de muestra verificada
+cultivos-pac-madrid,Agricultura,Cultivos declarados en la PAC · Madrid (2022),wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+catastro-parcelas,Catastro,Parcelas catastrales,wms,sí,servicio,,,,,,"Catastro · petición probada localmente, sin respuesta externa"
+catastro-edificios,Catastro,Edificios y construcciones,wms,sí,servicio,,,,,,"Catastro · petición probada localmente, sin respuesta externa"
+catastro-direcciones,Catastro,Portales y direcciones,wms,sí,servicio,,,,,,"Catastro · petición probada localmente, sin respuesta externa"
+catastro-zonificacion,Catastro,Zonificación catastral · polígonos,wms,sí,servicio,,,,,,"Catastro · petición probada localmente, sin respuesta externa"
+fosas-guerra-civil,Patrimonio,Fosas y enterramientos de la Guerra Civil,punto,sí,valor,senalizada,6317,2,0,0,Ficha de muestra verificada
+bombardeos-euskadi,Patrimonio,Bombardeos de la Guerra Civil en Euskadi,punto,sí,valor,bando,197,5,0,0,Ficha de muestra verificada
+cofradias-pescadores-canarias,Economía,Cofradías de pescadores · Canarias (sep 2022),punto,sí,valor,direccion_isla_nombre,25,8,0,0,Ficha de muestra verificada
+comarcas-vina-tenerife,Agricultura,Comarcas de cultivo de la viña · Tenerife,poligono,sí,valor,zona_cultivo,17,3,0,0,Ficha de muestra verificada
+miteco-agua-masas-aguaspf-2027-a,Agua,Masas de agua superficial (polígonos),poligono,sí,valor,naturldad,1331,3,0,0,Ficha de muestra verificada
+miteco-agua-uudd-urbana-2027-a,Agua,Unidades de demanda urbana (polígonos),poligono,sí,derivado,area_mapa,1197,5,0,0,Ficha de muestra verificada
+miteco-agua-masas-aguasub-2027,Agua,Masas de agua subterránea,poligono,sí,valor,area_masa,804,5,0,0,Ficha de muestra verificada
+miteco-costas-zim-laminas-q100,Costas,Zona inundable marina · T=100,poligono,sí,valor,area_km2,397,5,0,0,Ficha de muestra verificada
+miteco-agua-masas-aguaspf-2021-a,Agua,Masas de agua superficial (2021),poligono,sí,valor,naturalidad,1192,3,0,0,Ficha de muestra verificada
+miteco-agua-estado-masas-aguaspf-2027-a-global,Agua,Estado global de masas superficiales (2027),poligono,sí,valor,est_global,1331,5,0,0,Ficha de muestra verificada
+miteco-agua-estado-masas-aguaspf-2027-a-qui,Agua,Estado químico de masas superficiales (2027),poligono,sí,valor,est_qu_desc,1331,3,0,0,Ficha de muestra verificada
+miteco-agua-zonas-vulnerables-2019,Agua,Zonas vulnerables a nitratos (2019),poligono,sí,valor,sup_km2,472,5,0,0,Ficha de muestra verificada
+miteco-agua-zi-laminas-q50,Riesgo de inundación,Z.I. de inundación frecuente (T=50 años) de origen fluvial,poligono,sí,valor,long_km,3352,5,0,0,Ficha de muestra verificada
+geologia-1m,Geología,Litología · Mapa Geológico 1:1.000.000,poligono,sí,valor,clase_mapa,19137,8,0,0,Ficha de muestra verificada
+permeabilidad-1m,Geología,Permeabilidad del terreno 1:1.000.000,poligono,sí,valor,clase_mapa,2310,9,0,0,Ficha de muestra verificada
+karst-1m,Geología,Karst de España 1:1.000.000,poligono,sí,valor,clase_mapa,1236,4,0,0,Ficha de muestra verificada
+arcillas-expansivas-1m,Geología,Arcillas expansivas · riesgo 1:1.000.000,poligono,sí,valor,clase_mapa,852,5,0,0,Ficha de muestra verificada
+lugares-interes-geologico,Geología,Lugares de interés geológico (IELIG),punto,sí,valor,interes_principal,1735,10,0,0,Ficha de muestra verificada
+movimientos-terreno,Geología,Movimientos del terreno registrados (BDMOVES),punto,sí,valor,tipo_movimiento,4533,14,0,0,Ficha de muestra verificada
+suelos-espana,Suelos,Tipos de suelo · España 1:1.000.000 (IGN),poligono,sí,valor,orden_suelo,7294,10,0,0,Ficha de muestra verificada
+mineria-crm,Geología,Yacimientos de materias primas críticas · tonelaje (GSEU 2024),punto,sí,valor,sustancia,31,11,0,0,Ficha de muestra verificada
+cnmc-capacidad-distribucion,Red eléctrica,Capacidad de acceso a la distribución (CNMC),punto,sí,valor,cap_disponible_mw,6215,5,0,0,Ficha de muestra verificada
+cnmc-demanda-distribucion,Red eléctrica,Demanda en la red de distribución (CNMC),punto,sí,valor,cap_disponible_mw,6237,5,0,0,Ficha de muestra verificada
+dgt-zbe,Transporte,Zonas de bajas emisiones (DGT),poligono,sí,valor,estado,59,2,0,0,Ficha de muestra verificada
+dgt-radares,Transporte,Radares y tramos de velocidad media (DGT),punto,sí,valor,tipo,737,2,0,0,Ficha de muestra verificada
+dgt-tramos-invive,Transporte,Tramos INVIVE con riesgo (DGT),linea,sí,derivado,longitud_mapa,1331,5,0,0,Ficha de muestra verificada
+dgt-tramos-tefiva,Transporte,Tramos TEFIVA con riesgo de atasco (DGT),linea,sí,valor,longitud_km,150,5,0,0,Ficha de muestra verificada
+dgt-tramos-riesgo-motos,Transporte,Tramos con riesgo de moto (DGT),linea,sí,valor,longitud_km,97,5,0,0,Ficha de muestra verificada
+prtr-emisiones-electricas,Generación,Emisiones declaradas por centrales (PRTR 2024),punto,sí,valor,co2_ton,83,6,0,0,Ficha de muestra verificada
+aemet-estaciones,Clima,Estaciones de observación (AEMET),punto,sí,valor,temperatura_c,848,5,0,0,Ficha de muestra verificada
+aemet-playas,Costas,Playas con su estado del mar (AEMET),punto,sí,valor,uv_max,591,3,0,0,Ficha de muestra verificada
+aemet-municipios,Clima,Cobertura de predicción horaria (AEMET),punto,sí,valor,variables,1746,2,0,0,Ficha de muestra verificada
+opensky-vuelos,Transporte,Vuelos en el aire sobre España (OpenSky),punto,sí,valor,baro_altitud_m,398,6,0,0,Ficha de muestra verificada
+cm-plan-sectores-2025,Ocupación del suelo,Ámbitos y sectores · 2025,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+cm-plan-sectores-2019,Ocupación del suelo,Ámbitos y sectores · 2019,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+cm-plan-clases-2025,Ocupación del suelo,Clasificación del suelo · 2025,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+cm-plan-clases-2019,Ocupación del suelo,Clasificación del suelo · 2019,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+cm-plan-ordenanzas-2025,Ocupación del suelo,Ordenanzas · 2025,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+cm-plan-ordenanzas-2019,Ocupación del suelo,Ordenanzas · 2019,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+cm-plan-redes-2025,Ocupación del suelo,Sistemas y redes públicas · 2025,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+cm-urbano,Ocupación del suelo,Usos urbanos y urbanizables ocupados · 2016,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+cm-vacante,Ocupación del suelo,Suelo vacante y ocupado · 2016,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+cm-agrologia,Ocupación del suelo,Clases agrológicas,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+cm-paisaje-calidad,Ocupación del suelo,Calidad visual del paisaje,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+cm-paisaje-fragilidad,Ocupación del suelo,Fragilidad visual del paisaje,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+cm-ladera,Riesgo,Peligrosidad por movimientos de ladera,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+cm-hundimiento,Riesgo,Peligrosidad por hundimientos,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+cm-subsidencia,Riesgo,Peligrosidad por subsidencias,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+cm-expansivo,Riesgo,Peligrosidad por terrenos expansivos,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+cm-contaminacion,Riesgo,Peligrosidad por contaminación del suelo,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+cm-eiel-colector,Agua,Colectores · EIEL 2023,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+cm-eiel-conduccion,Agua,Conducciones · EIEL 2023,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+cm-eiel-ramal,Agua,Ramales de saneamiento · EIEL 2023,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+cm-eiel-vertido,Agua,Puntos de vertido · EIEL 2023,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+cm-eiel-distribucion,Agua,Distribución de agua · EIEL 2023,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+cm-eiel-emisario,Agua,Emisarios · EIEL 2023,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+cm-eiel-alumbrado,Ciudad,Alumbrado público · EIEL 2023,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+cm-eiel-viaria,Transporte,Infraestructura viaria municipal · EIEL 2023,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+cm-eiel-carretera,Transporte,Tramos de carretera · EIEL 2023,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+cm-isla-calor,Riesgo,Isla de calor · Madrid capital 2020,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+es-derechos-mineros,Economía,Derechos mineros · polígonos,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+es-lulucf-2021,Ocupación del suelo,Uso de la tierra · 2021,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+es-lulucf-cambio-2021,Ocupación del suelo,Cambios de uso · 2018–2021,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+es-lulucf-2018,Ocupación del suelo,Uso de la tierra · 2018,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+es-lulucf-cambio-2018,Ocupación del suelo,Cambios de uso · 2015–2018,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+es-lulucf-2015,Ocupación del suelo,Uso de la tierra · 2015,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+es-lulucf-cambio-2015,Ocupación del suelo,Cambios de uso · 2012–2015,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+es-lulucf-2012,Ocupación del suelo,Uso de la tierra · 2012,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+es-lulucf-cambio-2012,Ocupación del suelo,Cambios de uso · 2009–2012,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+es-lulucf-2009,Ocupación del suelo,Uso de la tierra · 2009,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+es-lulucf-cambio-2009,Ocupación del suelo,Cambios de uso · 2006–2009,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+es-lulucf-2006,Ocupación del suelo,Uso de la tierra · 2006,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+es-lulucf-cambio-2006,Ocupación del suelo,Cambios de uso · 2000–2006,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+es-lulucf-2000,Ocupación del suelo,Uso de la tierra · 2000,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+es-lulucf-cambio-2000,Ocupación del suelo,Cambios de uso · 1990–2000,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+es-lulucf-1990,Ocupación del suelo,Uso de la tierra · 1990,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+es-lulucf-cambio-1990,Ocupación del suelo,Cambios de uso · 1970–1990,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+es-lulucf-1970,Ocupación del suelo,Uso de la tierra · 1970,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+es-piezometria,Agua,Red piezométrica,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+es-aglomeraciones-2023,Agua,Aglomeraciones de aguas residuales · 2023,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+es-sensibilidad-eolica,Medio ambiente,Clases de sensibilidad · eólica,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+es-sensibilidad-fotovoltaica,Medio ambiente,Clases de sensibilidad · fotovoltaica,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+es-sensibilidad-indice-eolica,Medio ambiente,Índice de sensibilidad · eólica,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+es-sensibilidad-indice-fv,Medio ambiente,Índice de sensibilidad · fotovoltaica,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+es-industria-emisiones,Medio ambiente,Emisiones de complejos industriales,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+es-industria-complejos,Medio ambiente,Emplazamientos y complejos industriales,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+es-industria-instalaciones,Medio ambiente,Instalaciones industriales,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+es-industria-residuos,Medio ambiente,Transferencias de residuos,wms,sí,servicio,,,,,,Nombre de capa verificado en WMS
+solar-28079-2026,Territorio,Paneles solares en cubiertas · 2026,poligono,sí,valor,TIPOLOGIA,22331,3,0,0,Ficha de muestra verificada
+idee-watercourselinksequence,Agua,Secuencias de cauce sin bifurcaciones,ogc,sí,servicio,,,,,,Colección anunciada · consulta por vista
+idee-standingwater,Agua,Masas de agua interiores · polígonos,ogc,sí,servicio,,,,,,Colección anunciada · consulta por vista
+idee-landwaterboundary,Agua,Líneas de contacto tierra-agua,ogc,sí,servicio,,,,,,Colección anunciada · consulta por vista
+idee-cablewaynode,Transporte,Nodos de transporte por cable,ogc,sí,servicio,,,,,,Colección anunciada · consulta por vista
+ign-red_ergnss,Relieve,Estaciones de referencia GNSS · ERGNSS,ogc,sí,servicio,,,,,,Colección anunciada · consulta por vista
+ign-red_nap,Relieve,Nivelación de alta precisión · REDNAP,ogc,sí,servicio,,,,,,Colección anunciada · consulta por vista
+ign-red_regente,Relieve,Vértices geodésicos · REGENTE,ogc,sí,servicio,,,,,,Colección anunciada · consulta por vista
+ign-red_roi,Relieve,Vértices geodésicos · Red de Orden Inferior,ogc,sí,servicio,,,,,,Colección anunciada · consulta por vista
+ign-red_mareografos,Costas,Red de mareógrafos del IGN,ogc,sí,servicio,,,,,,Colección anunciada · consulta por vista
+ign-opob,Demografía,Otras poblaciones del IGN,ogc,sí,servicio,,,,,,Colección anunciada · consulta por vista
+ign-sin_toponimo,Demografía,Lugares sin topónimo conocido,ogc,sí,servicio,,,,,,Colección anunciada · consulta por vista
+idee-markerpost,Transporte,Hitos kilométricos de transporte,ogc,sí,servicio,,,,,,Colección anunciada · consulta por vista
+idee-roadservicearea,Transporte,Áreas de servicio viarias,ogc,sí,servicio,,,,,,Colección anunciada · consulta por vista
+idee-roadnode,Transporte,Nodos viarios,ogc,sí,servicio,,,,,,Colección anunciada · consulta por vista
+idee-roadlink,Transporte,Tramos viarios de todas las redes,ogc,sí,servicio,,,,,,Colección anunciada · consulta por vista
+idee-railwaynode,Transporte,Nodos ferroviarios,ogc,sí,servicio,,,,,,Colección anunciada · consulta por vista
+idee-railwaystationarea,Transporte,Recintos de estaciones ferroviarias,ogc,sí,servicio,,,,,,Colección anunciada · consulta por vista
+idee-railwaylink,Transporte,Tramos ferroviarios INSPIRE,ogc,sí,servicio,,,,,,Colección anunciada · consulta por vista
+idee-apronarea,Transporte,Plataformas de aeronaves,ogc,sí,servicio,,,,,,Colección anunciada · consulta por vista
+idee-taxiwayarea,Transporte,Calles de rodaje,ogc,sí,servicio,,,,,,Colección anunciada · consulta por vista
+idee-aerodromearea,Transporte,Recintos de aeródromos,ogc,sí,servicio,,,,,,Colección anunciada · consulta por vista
+idee-portnode,Transporte,Nodos portuarios,ogc,sí,servicio,,,,,,Colección anunciada · consulta por vista
+idee-waterwaylink,Transporte,Tramos de vías navegables,ogc,sí,servicio,,,,,,Colección anunciada · consulta por vista
+idee-waterwaynode,Transporte,Nodos de vías navegables,ogc,sí,servicio,,,,,,Colección anunciada · consulta por vista
+idee-crossing,Agua,Cruces hidráulicos,ogc,sí,servicio,,,,,,Colección anunciada · consulta por vista
+idee-ford,Agua,Vados,ogc,sí,servicio,,,,,,Colección anunciada · consulta por vista
+idee-lock,Agua,Esclusas,ogc,sí,servicio,,,,,,Colección anunciada · consulta por vista
+idee-damorweir,Agua,Presas y azudes INSPIRE,ogc,sí,servicio,,,,,,Colección anunciada · consulta por vista
+idee-hydronode,Agua,Nodos hidrográficos,ogc,sí,servicio,,,,,,Colección anunciada · consulta por vista
+idee-watercourselink,Agua,Tramos de cauce consultables,ogc,sí,servicio,,,,,,Colección anunciada · consulta por vista
+idee-falls,Agua,Saltos de agua,ogc,sí,servicio,,,,,,Colección anunciada · consulta por vista
+idee-drainagebasin,Agua,Cuencas de drenaje,ogc,sí,servicio,,,,,,Colección anunciada · consulta por vista
+idee-shorelineconstruction,Costas,Construcciones costeras,ogc,sí,servicio,,,,,,Colección anunciada · consulta por vista
+idee-existinglanduseobject,Ocupación del suelo,SIOSE AR 2017 · usos vectoriales,ogc,sí,servicio,,,,,,Colección anunciada · consulta por vista
+idee-landcoverunit,Ocupación del suelo,SIOSE AR 2017 · coberturas vectoriales,ogc,sí,servicio,,,,,,Colección anunciada · consulta por vista

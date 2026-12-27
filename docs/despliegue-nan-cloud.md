@@ -71,7 +71,7 @@ que habla con el modelo.
 
 El flujo `.github/workflows/refresco.yml` usa el código de `main`, recupera la publicación anterior y procesa las fuentes. El paso final genera un único `vivo.zip` en la rama [datos-vivos](https://github.com/Ntizar/OpenInfraES/tree/datos-vivos). El árbol de cada commit contiene exclusivamente ese paquete. El envío es por avance rápido y se rechaza si otro escritor ha cambiado la rama. El flujo no publica el directorio de trabajo ni las claves.
 
-El servidor comprueba la rama cada dos minutos mediante una petición condicional. Valida la lista cerrada de 46 rutas, la suma SHA-256 de cada fichero, el tamaño, el formato y las estructuras básicas. La integridad depende de los permisos de escritura del repositorio y del transporte HTTPS. La descarga puede tardar en aparecer por la caché de GitHub.
+El servidor comprueba la rama cada dos minutos mediante una petición condicional. Valida la lista cerrada de 102 rutas o el formato anterior de 46 rutas, la suma SHA-256 de cada fichero, el tamaño, el formato y las estructuras básicas. La integridad depende de los permisos de escritura del repositorio y del transporte HTTPS. La descarga puede tardar en aparecer por la caché de GitHub.
 
 La copia aceptada se conserva en `/data/publicaciones/vivo.zip`. Cada petición mantiene la misma revisión durante toda su vida. Un paquete corrupto o más antiguo no sustituye al anterior. En arranque se intenta recuperar la última copia y se utiliza la imagen si falta. Se puede desactivar el canal con `OPENINFRA_VIVOS=0` al arrancar. Para recuperar un dato anterior, corrige el capturador y vuelve a publicar un paquete con nueva fecha desde Actions.
 

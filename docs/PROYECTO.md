@@ -21,15 +21,25 @@ La ESM 2024 del CRTM reúne 7.143 encuestas válidas. Puedes alternar entre viaj
 
 [Powered by CRTM](https://www.crtm.es/) · [Resultados, tabla 29](https://crtm.es/media/b3djxhie/memoria-de-los-resultados-esm24.pdf#page=51) · [Datos y procedencia](../datos/crtm-esm24_recibo.json) · [GeoJSON](../datos/crtm-esm24.geojson)
 
+## Mapas recuperados
+
+| Mapa | Qué muestra |
+|---|---|
+| [Autobuses en proyecto](https://openinfraes-ntizar-ntizar.apps.nan.builders/#c=corredores-bus) | 537 itinerarios en proyecto y 5 en anteproyecto. Filtra por anexo y ruta para consultar 7.155 referencias a paradas aproximadas. Pueden repetirse entre rutas. [Método y límites](CORREDORES-BUS.md). |
+| [Cubiertas solares de Madrid](https://openinfraes-ntizar-ntizar.apps.nan.builders/#c=solar-28079-2026) | En Territorio elige Madrid. Desde zoom 15 aparecen 22.331 polígonos municipales de 2026. La fuente identifica 290 fotovoltaicos y 6 térmicos. Los 22.035 restantes carecen de tipo confirmado. [Fuente y descarga](../territorio/CAPAS-LOCALES.md). |
+| [Tráfico DGC](TRAFICO-DGC.md) | En Tráfico puedes elegir estaciones y tramos de 2015 a 2021 y consultar vehículos diarios por tipo en la zona visible. Aforos mantiene la serie histórica por estación. |
+
+En móvil, abre **Capas → Activas** para quitar una capa, recuperar la leyenda o comparar dos capas. La cruz del panel vuelve al mapa y conserva la selección. Los botones Ampliar y Reducir cambian la altura del panel.
+
 ## Cómo leer el inventario
 
-**466 capas en 26 grupos temáticos** · 1.176.635 objetos · 2.393 campos distintos · 44 organismos · sin clave de API
+**467 capas en 26 grupos temáticos** · 1.177.177 objetos · 2.395 campos distintos · 45 organismos · sin clave de API
 
-La cifra anterior cuenta las capas del inventario que genera la tabla por temas. La [auditoría del 27 de diciembre de 2026](AUDITORIA-VISOR.md) cuenta además las vistas disponibles en la interfaz. Encontró **664 entradas** entre 629 definiciones del visor y 35 colecciones OGC.
+La cifra anterior cuenta las capas del inventario que genera la tabla por temas. La [auditoría del 27 de diciembre de 2026](AUDITORIA-VISOR.md) cuenta además las vistas disponibles en la interfaz. Encontró **666 entradas** entre 630 definiciones del visor, una capa municipal de cubiertas solares y 35 colecciones OGC.
 
 | Entradas | Qué puedes consultar |
 |---:|---|
-| 407 | Colores según el valor o la categoría del registro. La ficha muestra el atributo individual. |
+| 409 | Colores según el valor o la categoría del registro. La ficha muestra el atributo individual. |
 | 51 | Longitud, superficie o número de registros por celda calculados a partir de la geometría. |
 | 205 | Servicios cartográficos, imágenes y redes de transporte. La consulta depende del proveedor. |
 | 1 | Tabla paginada de subastas sin coordenadas. |
