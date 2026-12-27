@@ -104,6 +104,8 @@ PLANTILLA = """<!doctype html>
   select,#externas button {background:var(--panel);color:var(--tinta);border:1px solid var(--borde);border-radius:6px;padding:9px;max-width:100%;margin:2px;cursor:pointer}
   #externas button:disabled {opacity:.5}
 </style>
+<meta name="oiesource" content="OIE-2026-Q4J7-FET7-DQGK-WQ3U">
+<link rel="author" href="CANARIO.md">
 </head>
 <body>
 <header>

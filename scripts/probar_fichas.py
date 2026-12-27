@@ -61,6 +61,32 @@ with sync_playwright() as pw:
         }""")
         pagina.wait_for_function("Array.isArray(datos['aemet-zonas']) && document.getElementById('carga-visor').dataset.estado==='listo'")
         pagina.evaluate("ponerCapa('aemet-zonas',false)")
+        pagina.evaluate("""async () => {
+          const check=(v,m)=>{if(!v)throw Error(m)};
+          const espera=async f=>{for(let i=0;i<200;i++){if(f())return;await new Promise(r=>setTimeout(r,40))}throw Error("Tiempo de espera")};
+          const id='crtm-esm24';
+          const anterior=mapa.getCenter(), zoom=mapa.getZoom();
+          check(CAPAS.every(c=>document.querySelector('[data-capa="'+c.id+'"]')), 'Control perdido');
+          check(ponerCapa(id,true),'ESM24');
+          await espera(()=>elementos[id].length===84);
+          for(const k of ['generados','ratio_ga','validas','error_pct','realizacion_pct','saldo','atraidos']){
+            document.querySelector('[data-metrica="'+k+'"]').click();
+            check(new Set(elementos[id].map(l=>l.options.fillColor)).size>1,k);
+          }
+          const zona=elementos[id].find(l=>l.feature.properties.zt84==="7901");
+          zona.fire("click",{latlng:zona.getCenter()});
+          check(document.querySelector("#panel-dato-cuerpo").innerText.includes("713.204"), "Centro");
+          document.getElementById("panel-dato-x").click();
+          ponerCapa(id,false);
+          mapa.setView(anterior,zoom,{animate:false});
+          const cat=CAPAS.find(c=>c.id==="catastro-parcelas");
+          const q=new URL(consultaWMS(cat,L.latLng(40.416,-3.703),16)).searchParams;
+          check(q.get("CRS")==="EPSG:3857" && q.get("I")==="128" && Number(q.get("BBOX").split(",")[0]) < -400000,"Catastro en metros");
+          const piloto={tipo:"punto",id:"prtr-emisiones-electricas"};
+          lecturaMapa.tratar(piloto,[]);
+          check(colorDe(piloto,{co2_ton:0})!==colorDe(piloto,{co2_ton:null}),"cero y nulo");
+          check(colorDe({colorCampo:"nivel",colores:{0:"#123456"}},{nivel:0})==="#123456","categoría cero");
+        }""")
         assert pagina.evaluate("async () => (await OpenInfraES.cpAsync('03300'))[0].municipio") == "Orihuela"
         assert sum('/datos/cp_municipios.json' in u for u in peticiones) == 1
         pagina.evaluate("""async () => {

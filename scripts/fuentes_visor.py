@@ -242,6 +242,7 @@ ORIGEN = {
     "dgt-tramos-riesgo-motos": ("fichero", "NAP de Tráfico · DATEX 1.0, PredefinedLocationsPublication/tramosriesgomotos"),
     "prtr-emisiones-electricas": ("fichero", "PRTR de MITECO (ZIP oficial de emisiones y complejos 2024)"),
     "aemet-estaciones": ("fichero", "Conjunto udat de AEMET (tar.gz de observación horaria y diaria)"),
+    "crtm-esm24": ("pdf", "Tablas 3 y 29 de resultados, tabla 5 de campo y cartografía oficial ZT84"),
     "aemet-playas": ("fichero", "Descarga de playas de AEMET (tar.gz, 9 variables)"),
     "aemet-municipios": ("fichero", "Descarga de predicción municipal de AEMET (12 tar.gz anidados)"),
     "opensky-vuelos": ("api", "API states/all de OpenSky Network (bbox España)"),
@@ -1105,6 +1106,11 @@ def main():
                 "url": r.get("url"), "metodo": r.get("metodo") or r.get("producto"),
             }
 
+    encuesta = leer("crtm-esm24_recibo.json", {})
+    if encuesta:
+        clave, detalle = ORIGEN["crtm-esm24"]
+        fuentes["crtm-esm24"] = dict(encuesta, origen=clave, origen_txt=ORIGEN_TXT[clave],
+                                       origen_detalle=detalle)
     fuentes.update(leer("inundacion_wms.json", {}))
     ruta_auto = os.path.join(DATOS, "fichas_auto.json")
     if os.path.exists(ruta_auto):

@@ -13,8 +13,8 @@
  "nota": "591 playas con oleaje, altura de bajamar y pleamar, temperatura del agua, viento, estado del cielo, máxima, UV e índice térmico.",
  "aviso": "Oleaje, bajamar y pleamar vienen en metros; la temperatura del agua en °C. La capa es la situación del momento, no una serie.",
  "atribucion": "© AEMET · Agencia Estatal de Meteorología (reutilización con atribución)",
- "sha256": "b4fcc780efd1019f6412ad356e5aae0eb2f8fb47c4834c215b096386a21f5653",
- "bytes": 192565,
+ "sha256": "62e2741574527cca5e8cb42edcf10fbc1d185b390c55ec05b842557387d7ecef",
+ "bytes": 211477,
  "huella_de": "aemet-playas.geojson",
  "sellado": "2026-12-23T12:58:49",
  "canarias": 80,
@@ -30,5 +30,6 @@
   "temperatura_max_c",
   "uv_max",
   "sensacion_termica_c"
- ]
+ ],
+ "transformacion": "Normalización GeoJSON 2026-12-27, misma descarga de origen"
 }

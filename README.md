@@ -1,10 +1,10 @@
 # OpenInfraES — el agrupador de datos de España para agentes
 
-**465 capas en 26 grupos temáticos** · 1.176.551 objetos · 2.364 campos distintos · 43 organismos · sin clave de API
+**466 capas en 26 grupos temáticos** · 1.176.635 objetos · 2.393 campos distintos · 44 organismos · sin clave de API
 
 El agrupador de datos de infraestructura, territorio y economía de España hecho para que **cualquier agente construya proyectos con él**: un catálogo, un servidor MCP y un visor. Cada dato llega con su fuente, su fecha y su licencia; cuando no hay dato, se dice.
 
-[Visor](https://openinfraes-ntizar-ntizar.apps.nan.builders/) · [Servidor MCP](https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp) · [Catálogo navegable](https://openinfraes-ntizar-ntizar.apps.nan.builders/catalogo.html) · [Estado](estado.html) · [Índice de datos](docs/INDICE-DATOS.md) · [Cómo incorporar un dato](docs/INCORPORAR-DATOS.md) · [Recorrido para agentes](llms.txt)
+[Visor](https://openinfraes-ntizar-ntizar.apps.nan.builders/) · [Servidor MCP](https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp) · [Catálogo navegable](https://openinfraes-ntizar-ntizar.apps.nan.builders/catalogo.html) · [Estado](estado.html) · [Índice de datos](docs/INDICE-DATOS.md) · [Cómo incorporar un dato](docs/INCORPORAR-DATOS.md) · [Recorrido para agentes](llms.txt) · [Auditoría del visor y encuesta de Madrid](docs/AUDITORIA-VISOR.md)
 
 ![OpenInfraES — el visor con embalses y depuradoras sobre el centro de España](docs/img/visor.png)
 
@@ -270,7 +270,7 @@ Estas no son estilo: cada una sale de un error que ya se cometió.
 - **Un cero falso es peor que un «no lo tengo».** Si el MITECO no publica un dato para un municipio, se dice; no se rellena con 0.
 - **Un municipio inventado es peor que ninguno.** El municipio se asigna por polígono del INE, nunca por proximidad.
 - **Fuente oficial y más nueva primero.** Cuando dos capas enseñan lo mismo, se queda la oficial y la otra se retira del visor.
-- **Nada repetido, todo accesible.** `scripts/duplicados.py` y `scripts/auditar_capas.py` lo comprueban: 465 capas en el visor, 0 identificadores y 0 etiquetas repetidas.
+- **Nada repetido, todo accesible.** `scripts/duplicados.py` y `scripts/auditar_capas.py` lo comprueban: 466 capas en el visor, 0 identificadores y 0 etiquetas repetidas.
 - **No se reinterpretan siglas.** Los códigos se traducen por (capa, campo): `yes` en un puente no es `yes` en una vía ciclista.
 - **El día de la semana no se supone.** El índice GTFS guarda tres perfiles (laborable, sábado, domingo); un festivo nacional usa el de domingo.
 - **Lo que se publica se verifica en lo que se sirve**, no en el repositorio: el HTML y el JavaScript pueden no coincidir.
@@ -306,15 +306,15 @@ El conjunto sin red corre en las solicitudes a `main`, antes del commit del refr
 
 | | |
 |---|---|
-| Capas en el visor | **628** (465 indexadas y 163 WMS) |
+| Capas en el visor | **629** (466 indexadas y 163 WMS) |
 | Consultas geográficas configuradas | 205 |
 | Grupos temáticos | **26** |
-| Objetos | **1.176.551** |
-| Campos distintos documentados | **2.364** |
-| Entradas en el catálogo | **487** |
-| Organismos citados | **43** |
+| Objetos | **1.176.635** |
+| Campos distintos documentados | **2.393** |
+| Entradas en el catálogo | **488** |
+| Organismos citados | **44** |
 | Capas servidas por WMS (imagen) | 163 |
-| Tamaño de `datos/` | 965 MB |
+| Tamaño de `datos/` | 966 MB |
 
 Las consultas configuradas incluyen capas ya presentes en el visor. Se cuentan por identificador y pueden depender de la disponibilidad del proveedor.
 

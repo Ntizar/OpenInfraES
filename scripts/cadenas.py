@@ -20,6 +20,8 @@ HOY = "2026-11-16"
 
 # capa -> (productor primario, como llega, nota)
 CADENAS = {
+    "crtm-esm24": ("Consorcio Regional de Transportes de Madrid", "CRTM · ESM 2024 y ZT84",
+                    "Tablas 3 y 29 de resultados y 5 de trabajo de campo. Unión por CD_ZT84."),
     # --- capas vectorizadas: los eslabones que el propio dato declara
     "embalses": ("MITECO — Boletín Hidrológico (parte semanal)", "Descarga directa del organismo",
                  "El parte trae fecha propia en el campo fecha_dato y se conserva tal cual."),
@@ -205,7 +207,7 @@ def main():
             "nota": nota or "",
         }
         # tres fechas distintas, y ninguna se inventa
-        v["fecha_dato"] = v.get("actualizado") if capa in ("embalses",) else None
+        v["fecha_dato"] = v.get("fecha_dato") or (v.get("actualizado") if capa == "embalses" else None)
         v["fecha_publicacion"] = v.get("actualizado")
         v["fecha_descarga"] = v.get("descargado")
         if prod:

@@ -534,7 +534,7 @@
   #filtro-capa select { flex:1 1 auto; min-width:0; background:var(--panel-solido);
     color:var(--tinta); border:1px solid var(--borde); border-radius:3px;
     padding:4px 6px; font:inherit; font-size:11.6px; }
-  #leyenda { position:fixed; right:14px; top:78px; width:clamp(180px, 16vw, 230px);
+  #leyenda { position:fixed; right:14px; top:78px; width:clamp(225px, 20vw, 280px);
     max-height:calc(100vh - 200px); overflow-y:auto;
     background:rgba(8,12,20,.97); border:1px solid rgba(255,255,255,.22); border-radius:6px;
     padding:9px 11px; z-index:880; font-size:11.4px; color:var(--tinta);
@@ -544,13 +544,22 @@
   #leyenda-x { position:absolute; top:5px; right:6px; background:transparent; border:0;
     color:var(--suave); font-size:13px; cursor:pointer; padding:1px 4px; line-height:1; }
   #leyenda-x:hover { color:var(--tinta); }
-  #leyenda h5 { margin:0 0 6px; padding-right:18px; font-size:10.6px; text-transform:uppercase; letter-spacing:.08em;
+  #leyenda h5 { min-height:28px; margin:0 0 6px; padding-right:40px; font-size:10.6px; text-transform:uppercase; letter-spacing:.08em;
     color:var(--suave); font-weight:600; }
   /* dos bloques (temperatura + viento) pegados se leian como uno: el total del primero
      parecia el del segundo */
   #leyenda h5:not(:first-of-type) { margin-top:12px; padding-top:10px;
                                     border-top:1px solid rgba(255,255,255,.09); }
-  #leyenda .ly-nota { font-size:10px; opacity:.72; margin:-2px 0 6px; font-style:italic; }
+  .lectura { font-size:12px; line-height:1.45; margin:6px 0 9px; overflow-wrap:anywhere; }
+  .lectura a,#leyenda a { color:#72c7ff; }
+  #leyenda .ly-nota { font-size:11.5px; line-height:1.4; margin:4px 0 6px; }
+  #leyenda .chip,#leyenda .ly-chips .chip { min-height:32px; font-size:11.5px; }
+  #leyenda .ly span { overflow-wrap:anywhere; }
+  #leyenda .badge-color,.pd-res .badge-color { display:inline-block; width:12px; height:12px; border:1px solid #fff9; border-radius:3px; margin-right:6px; }
+  #info-der .tabla-datos { width:100%; overflow-wrap:anywhere; font-size:12px; }
+  #info-der .tabla-datos td { padding:7px 3px; border-bottom:1px solid #ffffff24; }
+  #info-der .paginas { display:flex; gap:8px; align-items:center; margin:8px 0; }
+  #info-der .paginas button { color:inherit; background:#17436a; padding:7px; border:0; border-radius:5px; }
   #leyenda .ly { display:flex; align-items:center; gap:6px; margin-bottom:2px; }
   #leyenda .ly i { width:13px; height:13px; border-radius:2px; flex:0 0 auto;
     border:1px solid rgba(255,255,255,.45); box-shadow:0 0 0 1px rgba(0,0,0,.4); }
@@ -854,7 +863,7 @@
     #estado .der { display:none; }
     #panel-dato { max-height:42vh; }
     /* la leyenda sí se queda: es lo único que explica los colores. Compacta, no oculta. */
-    #leyenda { display:block; max-height:24vh; font-size:10px; }
+    #leyenda { display:block; max-height:30vh; font-size:10px; }
   }
   #explorar, #mesa, #comparador { font:13px var(--sans,system-ui); color:var(--tinta) }
   #explorar, .herramientas, #comparador { display:flex; gap:5px; align-items:center }
@@ -1270,7 +1279,7 @@ body :is(#leyenda-x,#panel-dato-x,#salud-x,#preguntas-x,#cerrar-info-der,a.leafl
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="cartografia.js?v=1"></script>
+<script src="cartografia.js?v=20261227"></script>
 <script src="seguridad.js?v=2026-11-29a"></script>
 <script src="territorio/espana.js?v=unico1"></script>
 <script src="territorio/municipios.js?v=unico1"></script>
@@ -1803,11 +1812,11 @@ function etiquetaCorta(p, c) {
   if (p.mensaje) return p.mensaje + (p.carretera ? " — " + p.carretera : "");
   // algunas capas no traen nombre ni por asomo (el muro de una presa del IGN): se dice qué es,
   // que un "1" de id no informa de nada
-  if (c.tituloFijo) return c.tituloFijo;
+
   const campos = [c.popupTitulo, "nombre", "name", "Nombre", "Nombre_terminal",
-                  "Rotulo", "rotulo", "Direccion", "direccion", "carretera", "label"];
+                  "Rotulo", "rotulo", "Direccion", "direccion", "carretera", "label", "municipio", "subestacion", "nom_masa", "nombre_masa", "amt_ds_nom_estacion", "lugar", "rio", "id_estacion", "codigo", "id"];
   for (const k of campos) {
-    if (k && p[k]) {
+    if (k && p[k]!=null && String(p[k]).trim()) {
       let t = String(p[k]);
       if (p.km) t += " · km " + p.km;
       else if (p.codigo_postal) t += " · CP " + p.codigo_postal;
@@ -1815,37 +1824,47 @@ function etiquetaCorta(p, c) {
       return t;
     }
   }
-  return "sin nombre";
+  if(c.tema?.valor)return c.label+" · "+(c.tema.valor(p)??"Sin dato");
+  const k = c.tema?.campo || c.escala?.campo || c.etiquetaCampo;
+  return k && p[k]!=null ? nombreCampo(k,c)+" · "+p[k] : (c.tituloFijo || c.label || "Sin nombre");
 }
 
 /* Ficha de un grupo: lista los elementos y CADA UNO se puede abrir.
    Antes solo pintaba ocho nombres en <li> muertos y, en capas sin campo
    `nombre` (camaras: carretera + km), salian todos como "sin nombre". */
 let GRUPO_ITEMS = [], GRUPO_CAPA = null;
-function fichaGrupo(items, c) {
-  GRUPO_ITEMS = items; GRUPO_CAPA = c;
-  const tope = 14;
-  let h = '<div class="ficha"><div class="ft">' + items.length + " " + esc(c.label.toLowerCase()) + "</div>";
-  h += '<div class="fs">' + esc(c.label) + " — toca uno para ver su ficha</div>";
-  h += '<ul class="lista-grupo">';
-  items.slice(0, tope).forEach((f, i) => {
-    h += '<li><a href="#" data-grupo-i="' + i + '">' + esc(etiquetaCorta(f.properties || {}, c)) + "</a></li>";
+function fichaGrupo(items, c, pagina=0) {
+  GRUPO_ITEMS=items; GRUPO_CAPA=c;
+  const tope=12, desde=pagina*tope;
+  let h='<div class="ficha"><div class="ft">'+nf(items.length)+" · "+esc(c.label)+'</div>';
+  if(items.length>tope)h+='<div class="fs">'+
+    `<button data-grupo-pagina="${pagina-1}" ${pagina?"":"disabled"}>Anterior</button> ${pagina+1} / ${Math.ceil(items.length/tope)} `+
+    `<button data-grupo-pagina="${pagina+1}" ${desde+tope<items.length?"":"disabled"}>Siguiente</button></div>`;
+  h+='<ul class="lista-grupo">';
+  items.slice(desde,desde+tope).forEach((f,i)=>{
+    const p=f.properties||{},col=colorDe(c,p);
+    h+='<li><a href="#" data-grupo-i="'+(desde+i)+'"><span style="color:'+col+'">●</span> '+esc(etiquetaCorta(p,c))+'</a></li>';
   });
-  if (items.length > tope) h += '<li class="mas">y ' + (items.length - tope) + " más…</li>";
-  h += "</ul></div>";
-  return h;
+  return h+"</ul></div>";
 }
 
 /* engancha los clics de la lista del grupo ya abierto */
 function engancharGrupo() {
   const el = POPUP.getElement();
   if (!el) return;
+  for(const btn of el.querySelectorAll("[data-grupo-pagina]")){
+    btn.onclick=ev=>{
+      ev.stopPropagation();
+      POPUP.setContent(fichaGrupo(GRUPO_ITEMS,GRUPO_CAPA,Number(btn.dataset.grupoPagina)));
+      engancharGrupo();
+    };
+  }
   el.querySelectorAll("[data-grupo-i]").forEach(a => {
     a.addEventListener("click", ev => {
       ev.preventDefault(); ev.stopPropagation();
       const f = GRUPO_ITEMS[Number(a.dataset.grupoI)];
       if (!f) return;
-      const [lng, lat] = f.geometry.coordinates;
+      const [lng, lat] = puntoDe(f.geometry);
       abrirFicha(f.properties || {}, GRUPO_CAPA, L.latLng(lat, lng));
     });
   });
@@ -1963,9 +1982,10 @@ function abrirInfoCapa(id) {
   const c = CAPAS.find(x => x.id === id);
   if (!c) return;
   const f = c.fuenteAtlas || (FUENTES && FUENTES.capas && FUENTES.capas[c.fuenteBase || id]) || {};
+  if (c.soloTabla) { verTabla(c); return; }
   if (c.coleccion) {
     document.getElementById("info-der-cuerpo").innerHTML =
-      "<h4>"+esc(c.label)+"</h4><p>IGN · IDEE · OGC API Features · zoom ≥ "+c.zoomMin+
+      "<h4>"+esc(c.label)+"</h4>"+guia(c)+"<p>IGN · IDEE · OGC API Features · zoom ≥ "+c.zoomMin+
       "</p><p>Hasta 200 objetos por vista. El signo + indica resultados parciales. Pulsa un objeto para consultar sus atributos.</p>"+
       "<a href='"+c.url+"' target='_blank' rel='noopener'>Fuente y licencia ↗</a>";
     INFO_DER.classList.add("on");
@@ -1973,12 +1993,14 @@ function abrirInfoCapa(id) {
   }
   if (c.tipo === "wms") {
     const url = new URL(c.url);
-    url.searchParams.set("SERVICE","WMS");
-    url.searchParams.set("REQUEST","GetCapabilities");
+    if(!c.servicioArcgis){
+      url.searchParams.set("SERVICE","WMS");
+      url.searchParams.set("REQUEST","GetCapabilities");
+    }
     document.getElementById("info-der-cuerpo").innerHTML =
       `<h4>${esc(c.label)}</h4><div class="sub">${esc(c.grupo)} · WMS</div>` +
-      `<p>${esc(c.atribucion || "")}</p><p>Zoom ${c.zoomMin || 0}–${c.zoomMax} · ${esc(c.wmsCapa)}</p>` +
-      `<p>${esc(c.nota || "Imagen del organismo. La cobertura varía por zona y escala. Sin recuento local.")}</p>` +
+      `<p>${esc(c.atribucion || "")}</p><p>Zoom ${c.zoomMin || 0}–${c.zoomMax} · ${esc(c.wmsCapa || "ArcGIS · "+c.arcgisCapa)}</p>` +
+      `${guia(c)}` +
       `<a href="${esc(url.href)}" target="_blank" rel="noopener">Servicio oficial ↗</a>` +
       (c.leyendaWms ? ` · <a target="_blank" rel="noopener" href="${esc(c.leyendaWms)}">Leyenda oficial ↗</a>` : "");
     INFO_DER.classList.add("on");
@@ -2003,6 +2025,7 @@ function abrirInfoCapa(id) {
   }
   const n = conteo[id] || f.features;
   let h = `<h4>${esc(c.label)}</h4><div class="sub">${esc(c.grupo)}</div>`;
+  h += guia(c);
   h += `<span class="cifra-g">${n != null ? nf(n) : "—"}</span>`;
   h += `<div class="dato"><span>objetos</span><span>${n != null ? nf(n) : "aún sin cargar"}</span></div>`;
   if (f.organismo || f.fuente) h += `<div class="dato"><span>organismo</span><span>${esc(f.organismo || f.fuente)}</span></div>`;
@@ -2082,6 +2105,12 @@ function pintarAvisos() {
 
 /* ---------------- capas ---------------- */
 const CAPAS = [
+  { id:"crtm-esm24", grupo:"Transporte", subgrupo:"Encuestas de movilidad", label:"Madrid · Movilidad y viajes · ESM 2024", tipo:"poligono", on:false,
+    fichero:"datos/crtm-esm24.geojson", zonaCM:"region", zoomMin:9, zoomMax:19, opacidad:.79, peso:1, color:"#0284c7",
+    busqueda:"CRTM encuesta sintética ESM24 ZT84 viajes generados atraídos saldo Madrid", popupTitulo:"nombre",
+    nota:"Estimaciones diarias de todos los modos en 84 zonas. El saldo resta los viajes generados a los atraídos. El error corresponde a la muestra de cada zona.",
+    campos:["nombre","generados","atraidos","saldo","ratio_ga","validas","error_pct","objetivo","campo","realizacion_pct","zt84"],
+    etiquetas:{nombre:"Zona",generados:"Viajes generados (viajes/día)",atraidos:"Viajes atraídos (viajes/día)",saldo:"Saldo de atracción (viajes/día)",ratio_ga:"Generados / atraídos",validas:"Encuestas válidas",error_pct:"Error muestral ± (%)",objetivo:"Objetivo de campo",campo:"Realizadas sin sobremuestra",realizacion_pct:"Realización publicada (%)",zt84:"Código ZT84"} },
   { id:"l400", grupo:"Red eléctrica",subgrupo:"Red de transporte eléctrico", label:"Líneas 400 kV", tipo:"linea", on:false, color:"#ff2d55",
     fichero:"datos/simplificado/lineas_hv.geojson", peso:2.8, opacidad:.96, zoomMax:18,
     filtro:f => f.properties.voltage === 400000 },
@@ -3686,7 +3715,7 @@ const CAPAS = [
 {id:"miteco-agua-zonas-vulnerables-2015",grupo:"Agua",subgrupo:"Calidad y estado de las masas de agua",label:"Zonas vulnerables a nitratos (2015)",tipo:"poligono",color:"#14b8a6",fichero:"datos/miteco-agua-zonas-vulnerables-2015.geojson",popupTitulo:"tituloFijo",tituloFijo:"Zonas vulnerables a nitratos (2015)",campos:{cod_zvul:"cod_zvul",nom_zvul:"nom_zvul",dt_design:"dt_design",superf_decl:"superf_decl",superf_km2:"superf_km2"},etiquetas:{cod_zvul:"Cod zvul",nom_zvul:"Nom zvul",dt_design:"Dt design",superf_decl:"Superf decl",superf_km2:"Superf km2"},zoomMin:7,on:false},
 {id:"miteco-agua-zonas-vulnerables-2021",grupo:"Agua",subgrupo:"Calidad y estado de las masas de agua",label:"Zonas vulnerables a nitratos (2021)",tipo:"poligono",color:"#14b8a6",fichero:"datos/miteco-agua-zonas-vulnerables-2021.geojson",popupTitulo:"tituloFijo",tituloFijo:"Zonas vulnerables a nitratos (2021)",campos:{cod_zv:"cod_zv",nom_zv:"nom_zv",f_design:"f_design",sup_km2:"sup_km2"},etiquetas:{cod_zv:"Código de zona",nom_zv:"Nom zv",f_design:"F design",sup_km2:"Sup km2"},zoomMin:7,on:false},
 {id:"miteco-agua-zonprot-moluscos-2015",grupo:"Agua",subgrupo:"Protección y dominio público hidráulico",label:"Zonas protegidas de moluscos (2015)",tipo:"poligono",color:"#0ea5e9",fichero:"datos/miteco-agua-zonprot-moluscos-2015.geojson",popupTitulo:"tituloFijo",tituloFijo:"Zonas protegidas de moluscos (2015)",campos:{cod_tema:"cod_tema",tipo_zona:"tipo_zona",tamanio:"tamanio",nom_schtema:"nom_schtema",nom_zona:"nom_zona",dt_design:"dt_design",nom_legalb:"nom_legalb",link_legalb:"link_legalb"},etiquetas:{cod_tema:"Cod tema",tipo_zona:"Tipo de zona",tamanio:"Tamanio",nom_schtema:"Nom schtema",nom_zona:"Nom zona",dt_design:"Dt design",nom_legalb:"Nom legalb",link_legalb:"Link legalb"},zoomMin:7,on:false},
-{id:"miteco-agua-zonprot-potables-2015-l",grupo:"Agua",subgrupo:"Protección y dominio público hidráulico",label:"Zonas protegidas de aguas potables (2015)",tipo:"poligono",color:"#0ea5e9",fichero:"datos/miteco-agua-zonprot-potables-2015-l.geojson",popupTitulo:"tituloFijo",tituloFijo:"Zonas protegidas de aguas potables (2015)",campos:{cod_tema:"cod_tema",tipo_zona:"tipo_zona",tamanio:"tamanio",nom_schtema:"nom_schtema",nom_zona:"nom_zona",nom_zona_inter:"nom_zona_inter",dt_design:"dt_design",nom_lebalb:"nom_lebalb"},etiquetas:{cod_tema:"Cod tema",tipo_zona:"Tipo de zona",tamanio:"Tamanio",nom_schtema:"Nom schtema",nom_zona:"Nom zona",nom_zona_inter:"Nom zona inter",dt_design:"Dt design",nom_lebalb:"Nom lebalb"},zoomMin:7,on:false},
+{id:"miteco-agua-zonprot-potables-2015-l",grupo:"Agua",subgrupo:"Protección y dominio público hidráulico",label:"Zonas protegidas de aguas potables (2015)",tipo:"linea",color:"#0ea5e9",fichero:"datos/miteco-agua-zonprot-potables-2015-l.geojson",popupTitulo:"tituloFijo",tituloFijo:"Zonas protegidas de aguas potables (2015)",campos:{cod_tema:"cod_tema",tipo_zona:"tipo_zona",tamanio:"tamanio",nom_schtema:"nom_schtema",nom_zona:"nom_zona",nom_zona_inter:"nom_zona_inter",dt_design:"dt_design",nom_lebalb:"nom_lebalb"},etiquetas:{cod_tema:"Cod tema",tipo_zona:"Tipo de zona",tamanio:"Tamanio",nom_schtema:"Nom schtema",nom_zona:"Nom zona",nom_zona_inter:"Nom zona inter",dt_design:"Dt design",nom_lebalb:"Nom lebalb"},zoomMin:7,on:false},
 {id:"miteco-agua-zonsen-captacion-inter-2019",grupo:"Agua",subgrupo:"Calidad y estado de las masas de agua",label:"Captación de zonas sensibles (2019)",tipo:"poligono",color:"#14b8a6",fichero:"datos/miteco-agua-zonsen-captacion-inter-2019.geojson",popupTitulo:"tituloFijo",tituloFijo:"Captación de zonas sensibles (2019)",campos:{cod_czsen:"cod_czsen",cod_zsen:"cod_zsen"},etiquetas:{cod_czsen:"Cod czsen",cod_zsen:"Cod zsen"},zoomMin:7,on:false},
 {id:"miteco-agua-zonsen-captacion-inter-2023",grupo:"Agua",subgrupo:"Calidad y estado de las masas de agua",label:"Captación de zonas sensibles (2023)",tipo:"poligono",color:"#14b8a6",fichero:"datos/miteco-agua-zonsen-captacion-inter-2023.geojson",popupTitulo:"tituloFijo",tituloFijo:"Captación de zonas sensibles (2023)",campos:{cod_czsen:"cod_czsen",cod_zsen:"cod_zsen"},etiquetas:{cod_czsen:"Cod czsen",cod_zsen:"Cod zsen"},zoomMin:7,on:false},
 {id:"miteco-agua-iasub-plaguicidas-2021",grupo:"Agua",subgrupo:"Calidad y estado de las masas de agua",label:"Plaguicidas en aguas subterráneas (2021)",tipo:"punto",color:"#14b8a6",fichero:"datos/miteco-agua-iasub-plaguicidas-2021.geojson",popupTitulo:"tituloFijo",tituloFijo:"Plaguicidas en aguas subterráneas (2021)",campos:{cod_punto:"cod_punto",valoracion:"valoracion",utmx:"utmx",utmy:"utmy",huso:"huso",demarcacion:"demarcacion"},etiquetas:{cod_punto:"Punto",valoracion:"Valoración",utmx:"Utmx",utmy:"Utmy",huso:"Huso",demarcacion:"Demarcación"},zoomMin:8,on:false},
@@ -3712,7 +3741,7 @@ const CAPAS = [
   { id:"equipamiento-vivienda-provincia", grupo:"Vivienda", subgrupo:"Eficiencia y demanda energética", label:"Viviendas con refrigeración · % por provincia (Censo 2021)", tipo:"punto", on:false, color:"#22d3ee", fichero:"datos/equipamiento_vivienda_provincia.geojson", radio:8, popupTitulo:"provincia", zoomMin:5, escala:{ campo:"pct_refrigeracion", min:0, max:100, unidad:"% de viviendas" }, colorPorEscala:true, campos:["viviendas","con_refrigeracion","pct_refrigeracion","pct_refrig_post1990","pct_refrig_pre1991","con_calefaccion","pct_calefaccion","pct_calef_colectiva","pct_calef_individual","pct_sin_calefaccion","pct_solo_aparatos","provincia","ccaa"], etiquetas:{viviendas:"Viviendas principales (Censo 2021)", con_refrigeracion:"Viviendas con refrigeración", pct_refrigeracion:"Viviendas con refrigeración (%)", pct_refrig_post1990:"Con refrigeración, edificios posteriores a 1990 (%)", pct_refrig_pre1991:"Con refrigeración, edificios de 1990 o anteriores (%)", con_calefaccion:"Viviendas con instalación de calefacción", pct_calefaccion:"Con instalación de calefacción (%)", pct_calef_colectiva:"Calefacción colectiva (%)", pct_calef_individual:"Calefacción individual (%)", pct_sin_calefaccion:"Sin calefacción (%)", pct_solo_aparatos:"Sin instalación, solo aparatos sueltos (%)", provincia:"Provincia", ccaa:"CCAA"}, nota:"Equipamiento declarado en el Censo 2021 (INE): si la vivienda tiene sistema de refrigeración (aire acondicionado) o instalación de calefacción. No es consumo ni demanda: la demanda de calefacción está en «Demanda de calefacción». El estudio ERESEE no calcula demanda de refrigeración." },
 { id:"equipamiento-vivienda-municipios", grupo:"Vivienda", subgrupo:"Eficiencia y demanda energética", label:"Viviendas con refrigeración · % por municipio (capitales y +50.000 hab., Censo 2021)", tipo:"punto", on:false, color:"#22d3ee", fichero:"datos/equipamiento_vivienda_municipios.geojson", radio:7, popupTitulo:"municipio", zoomMin:7, escala:{ campo:"pct_refrigeracion", min:0, max:100, unidad:"% de viviendas" }, colorPorEscala:true, campos:["municipio","cod_ine","provincia","viviendas","con_refrigeracion","pct_refrigeracion","con_calefaccion","pct_calefaccion","pct_calef_colectiva","pct_calef_individual","pct_sin_calefaccion","pct_solo_aparatos"], etiquetas:{municipio:"Municipio", cod_ine:"Código INE", provincia:"Provincia", viviendas:"Viviendas principales (Censo 2021)", con_refrigeracion:"Viviendas con refrigeración", pct_refrigeracion:"Viviendas con refrigeración (%)", con_calefaccion:"Viviendas con instalación de calefacción", pct_calefaccion:"Con instalación de calefacción (%)", pct_calef_colectiva:"Calefacción colectiva (%)", pct_calef_individual:"Calefacción individual (%)", pct_sin_calefaccion:"Sin calefacción (%)", pct_solo_aparatos:"Sin instalación, solo aparatos sueltos (%)"}, nota:"Equipamiento declarado en el Censo 2021 (INE): si la vivienda tiene sistema de refrigeración (aire acondicionado) o instalación de calefacción. No es consumo ni demanda: la demanda de calefacción está en «Demanda de calefacción». El estudio ERESEE no calcula demanda de refrigeración. El INE solo publica estos municipios (más de 50.000 habitantes y capitales de provincia); para el resto, la capa provincial." },
 { id:"superficie-media-vivienda", grupo:"Vivienda",subgrupo:"Parque y usos residenciales", label:"Superficie media de la vivienda (m²)", tipo:"punto", on:false, color:"#0ea5e9", fichero:"datos/superficie_media_vivienda.geojson", radio:8, popupTitulo:"provincia", zoomMin:5, escala:{campo:"sup_media_m2", min:70, max:120, unidad:"m²/vivienda"}, colorPorEscala:true, campos:{provincia:"provincia",sup_media_m2:"sup_media_m2",viviendas:"viviendas",ccaa:"ccaa"}, etiquetas:{provincia:"Provincia",cprov:"Código INE provincia",sup_media_m2:"Superficie media (m²/vivienda)",viviendas:"Viviendas (Censo 2011)",ccaa:"CCAA"}, nota:"Superficie media por vivienda del parque (ERESEE 2020, estudio 02; ponderada por viviendas). Gris: sin dato (Ceuta y Melilla)." },
-  { id:"subastas-judiciales", grupo:"Servicios",subgrupo:"Subastas judiciales", label:"Subastas judiciales", tipo:"punto", on:false, color:"#64748b", fichero:"datos/subastas_judiciales.geojson", radio:4, popupTitulo:"Procedimiento", zoomMin:6, campos:{TipoSubasta:"TipoSubasta",Procedimiento:"Procedimiento",importeSubasta:"importeSubasta",Estado:"Estado",Fecha_Publicada:"Fecha_Publicada"}, etiquetas:{TipoSubasta:"Tipo",Procedimiento:"Procedimiento",importeSubasta:"Importe subasta (€)",Estado:"Estado",Fecha_Publicada:"Fecha"} },
+  { id:"subastas-judiciales", grupo:"Servicios",subgrupo:"Subastas judiciales", label:"Subastas judiciales · tabla sin coordenadas", tipo:"punto", soloTabla:true, on:false, color:"#64748b", fichero:"datos/subastas_judiciales.geojson", radio:4, popupTitulo:"Procedimiento", zoomMin:6, campos:{TipoSubasta:"TipoSubasta",Procedimiento:"Procedimiento",importeSubasta:"importeSubasta",Estado:"Estado",Fecha_Publicada:"Fecha_Publicada"}, etiquetas:{TipoSubasta:"Tipo",Procedimiento:"Procedimiento",importeSubasta:"Importe subasta (€)",Estado:"Estado",Fecha_Publicada:"Fecha"} },
   { id:"telecom-geografico", grupo:"Servicios",subgrupo:"Telecomunicaciones", label:"Telecomunicaciones (provincia)", tipo:"punto", on:false, color:"#0ea5e9", fichero:"datos/telecom_geografico.geojson", radio:9, popupTitulo:"provincia", zoomMin:5, campos:{provincia:"provincia",anio:"anio",ccaa:"ccaa"}, etiquetas:{provincia:"Provincia",anio:"Año",ccaa:"CCAA"} },
   /* --- Portus (Puertos del Estado): la red de medida del medio marino. Una chincheta por sitio
      físico (boyas REDCOS/REDEXT, mareógrafos REDMAR, estaciones meteorológicas, ADCP, radares HF y
@@ -3979,7 +4008,7 @@ const CAPAS = [
     campos:["id","nombre","oleaje_m","temperatura_agua_c","viento_kmh","estado_cielo","temperatura_max_c","uv_max","sensacion_termica_c"],
     etiquetas:{id:"Código",nombre:"Playa",oleaje_m:"Oleaje (m)",temperatura_agua_c:"Temperatura del agua (°C)",viento_kmh:"Viento (km/h)",estado_cielo:"Estado del cielo",temperatura_max_c:"Máxima (°C)",uv_max:"UV máx",sensacion_termica_c:"Sensación térmica (°C)"},
     nota:"591 playas (80 canarias, 511 peninsulares) con oleaje, altura de bajamar y pleamar, temperatura del agua, viento, estado del cielo, máxima, UV e índice térmico. Es la situación del momento, no una serie." },
-  { id:"aemet-municipios", grupo:"Clima",subgrupo:"Variables e indicadores climáticos", label:"Municipios con predicción horaria (AEMET)", tipo:"punto", on:false,
+  { id:"aemet-municipios", grupo:"Clima",subgrupo:"Variables e indicadores climáticos", label:"Cobertura de predicción horaria (AEMET)", tipo:"punto", on:false,
     color:"#818cf8", fichero:"datos/aemet-municipios.geojson", radio:2.6, zoomMin:6,
     popupTitulo:"municipio",
     campos:["ID","municipio"],
@@ -4052,10 +4081,10 @@ const CAPAS = [
 
 // Respetar límites explícitos. El detalle disponible no caduca al acercarse.
 for (const c of CAPAS) {
-  if (c.consultaMcp !== undefined && c.wmsCapa) {
+  if (c.wmsCapa && !c.leyendaWms) {
     const leyenda = new URL(c.url);
-    leyenda.search = new URLSearchParams({SERVICE:"WMS",VERSION:"1.3.0",REQUEST:"GetLegendGraphic",
-      FORMAT:"image/png",LAYER:c.wmsCapa,SLD_VERSION:"1.1.0"});
+    for (const [k,v] of Object.entries({SERVICE:"WMS",VERSION:c.version || "1.1.1",REQUEST:"GetLegendGraphic",
+      FORMAT:"image/png",LAYER:c.wmsCapa,SLD_VERSION:"1.1.0"})) leyenda.searchParams.set(k,v);
     c.leyendaWms = leyenda.href;
   }
   cartografia.preparar(c);
@@ -4068,7 +4097,7 @@ for (const c of CAPAS) {
 
 // Version de los datos: se sube al regenerar los geojson. Sin ella el navegador puede seguir
 // sirviendo de cache un fichero viejo y los cambios no aparecen por mucho que recargues.
-const VER_DATOS = "2026-12-21taxonomia1";
+const VER_DATOS = "2026-12-27lectura";
 
 const grupos = {}, capas = {}, conteo = {}, elementos = {}, datos = {}, INDICE = [];
 let INFO_CAPA = null;   // la capa cuyo resumen está abierto en el panel derecho (no se suelta)
@@ -4122,6 +4151,7 @@ function limpiarIDEE(c) {
   c.peticionIDEE?.abort();
   c.peticionIDEE = null;
   c.vistaIDEE = null;
+  datos[c.id]=null; c.tema=null; c.__claveLeyenda=null;
   capas[c.id].clearLayers();
   conteo[c.id] = 0;
 }
@@ -4146,14 +4176,17 @@ function pintarIDEE(c, visible) {
       const fc = await res.json();
       if (signal.aborted) return;
       if (!Array.isArray(fc.features)) throw Error("GeoJSON");
-      const estilo = {color:c.color, weight:3, fillOpacity:.27};
+      c.__error=null;
+      datos[c.id]=fc.features;
+      lecturaMapa.tratar(c,fc.features);
+      actualizarLeyenda();
       L.geoJSON(fc,{
-        style:()=>estilo,
-        pointToLayer:(_,p)=>L.circleMarker(p,{radius:6,color:"#fff",weight:2,fillColor:c.color,fillOpacity:1}),
+        style:f=>({color:colorDe(c,f.properties),weight:3,fillOpacity:.55}),
+        pointToLayer:(f,p)=>L.circleMarker(p,estiloPunto(colorDe(c,f.properties),6)),
         onEachFeature:(f,l)=>l.on('click', e=>{
           const filas = Object.entries(f.properties || {}).filter(([,v])=>v != null && v !== "")
-            .map(([k,v])=>"<tr><th>"+esc(k)+"</th><td>"+esc(String(v))+"</td></tr>").join("");
-          const html = "<strong>"+esc(c.label)+"</strong><table style='overflow-wrap:anywhere'>"+filas+
+            .map(([k,v])=>"<tr><th>"+esc(k)+"</th><td>"+esc(typeof v==="object"?JSON.stringify(v):String(v))+"</td></tr>").join("");
+          const html = "<strong>"+esc(c.label)+"</strong>"+guia(c)+"<table style='overflow-wrap:anywhere'>"+filas+
             "</table><a target='_blank' rel='noopener' href='"+c.url+"'>IGN · IDEE ↗</a>";
           c.popupIDEE = L.popup({maxHeight:280,maxWidth:Math.min(290,mapa.getSize().x-65)})
             .setLatLng(e.latlng).setContent(html).openOn(mapa);
@@ -4168,6 +4201,8 @@ function pintarIDEE(c, visible) {
       if (control !== c.peticionIDEE) return;
       c.vistaIDEE = null;
       indicar("Error");
+      c.__error="Servicio sin respuesta. Mueve el mapa para reintentar.";
+      actualizarLeyenda();
       avisoZoom(c.label+" · El servicio no responde. Mueve el mapa para reintentar.");
     } finally { clearTimeout(fin); }
   }),250);
@@ -4275,8 +4310,14 @@ document.body.append(limitesTerritoriales);
 const limiteCantabria = controles.get("cantabria").closest(".fila");
 const grupoCantabria = limiteCantabria.closest(".grupo");
 limitesTerritoriales.append(limiteCantabria, controles.get("cantabria-municipios").closest(".fila"));
+// El grupo compartido contiene también los indicadores nacionales y de Madrid.
 grupoCantabria.remove();
-delete grupos.Cantabria;
+const filasTerritorio=[...grupoCantabria.querySelectorAll(".fila")];
+for(const id of ["cantabria","cantabria-municipios"]){
+  const input=controles.get(id);
+  input.onchange=()=>ponerCapa(id,input.checked);
+  input.closest(".fila").querySelector(".inf").onclick=e=>{e.preventDefault();abrirInfoCapa(id)};
+}
 const seleccionadas = () => CAPAS.filter(c => controles.get(c.id)?.checked);
 let pareja = [], respaldo = null, firmaMesa = null;
 function abrirMesa(ver, atlas = false) {
@@ -5297,6 +5338,24 @@ if (typeof ResizeObserver !== "undefined") {
 }
 const BOTON_LEYENDA = '<button id="leyenda-x" title="Cerrar la leyenda" aria-label="Cerrar">✕</button>';
 function engancharCierreLeyenda(el) {
+  for(const btn of el.querySelectorAll("[data-metrica]")) btn.onclick=()=>{
+    const c=CAPAS.find(x=>x.id===btn.dataset.id), fs=datos[c.id];
+    if(!fs)return;
+    c.metrica=btn.dataset.metrica;
+    lecturaMapa.tratar(c,fs);
+    if(c.tipo==="punto"){
+      c.__marcas?.forEach(m=>capas[c.id].removeLayer(m));
+      c.__marcas=null;
+      c.__nivel=undefined;
+      encolarPintado();
+    }else pintarVector(c,fs);
+    actualizarLeyenda();
+  };
+  for(const btn of el.querySelectorAll("[data-encuadrar]")) btn.onclick=()=>{
+    const c=CAPAS.find(x=>x.id===btn.dataset.encuadrar);
+    const b=cajaCapa(c);
+    if(b)mapa.fitBounds([[b[1],b[0]],[b[3],b[2]]],{padding:[24,24],maxZoom:Math.min(14,c.zoomMax||18)});
+  };
   // chips del conmutador de combustible: el nombre del campo y el de la capa vienen del repo,
   // pero viajan por data-* y se leen aquí, no en un onclick inline
   el.querySelectorAll("button.chip[data-comb]").forEach(ch => {
@@ -5314,26 +5373,98 @@ function engancharCierreLeyenda(el) {
   };
 }
 
-/* HTML de la leyenda de UNA capa, o null si esa capa no tiene nada que contar.
-   Se separa del pintado porque al encender Clima hay DOS capas con color (la temperatura en el
-   polígono y las flechas de viento): con un solo dueño la leyenda explicaba el viento y dejaba
-   los colores del mapa sin escala. */
-/* Capas de un solo trazo y sin categorías (ríos del MTN, presas del IGN): la leyenda es una
-   fila con el color y el recuento. Las que tienen tramos o categorías no pasan por aquí. */
-function singleColor(c) {
-  if (!c.color) return null;
-  const feats = datos[c.id];
-  if (!feats || !feats.length) return null;
-  const punto = c.tipo === "punto";   // una capa de puntos no se cuenta en «trazos»
-  return "<h5>" + esc(c.label || c.id) + "</h5>" +
-    '<div class="ly"><i style="background:' + colorSeguro(c.color, "#94a3b8") +
-    (punto ? ";width:3px;height:3px;border-radius:50%" : ";height:3px;border-radius:2px") +
-    '"></i><span>' + esc(c.nota || (punto ? "puntos" : "trazos")) + "</span>" +
-    "<b>" + nf(feats.length) + "</b></div>";
+function verTabla(c, pagina=0) {
+  const panel=document.getElementById("info-der-cuerpo"), fs=datos[c.id]||[], n=20;
+  const filas=fs.slice(pagina*n,(pagina+1)*n).map(({properties:p})=>
+    `<tr><td>${esc(p.TipoSubasta)} · ${esc(p.Estado)}<br>${esc(p.Procedimiento)}<br>${esc(p.Fecha_Publicada)}</td><td>${esc(p.importeSubasta??"—")} €</td></tr>`).join("");
+  panel.innerHTML="<h4>"+esc(c.label)+"</h4>"+guia(c)+
+    (fs.length?`<div class="paginas"><button ${pagina?"":"disabled"}>Anterior</button>${pagina+1} / ${Math.ceil(fs.length/n)}<button ${(pagina+1)*n>=fs.length?"disabled":""}>Siguiente</button></div>
+    <table class="tabla-datos"><thead><tr><th>Procedimiento</th><th>Importe</th></tr></thead><tbody>${filas}</tbody></table>`:"Activa la tabla para consultar las filas.")+
+    '<a href="estado.html?capa=subastas-judiciales" target="_blank" rel="noopener">Fuente y estado ↗</a>';
+  panel.querySelectorAll(".paginas button").forEach((b,i)=>b.onclick=()=>verTabla(c,pagina+(i?1:-1)));
+  INFO_DER.classList.add("on");
 }
-
-function bloqueLeyenda(c) {
-  if (!c) return null;
+function cajaCapa(c){
+  const ambito=c.__bbox && !c.carpeta ? c.__bbox : AMBITOS?.[c.id]?.bbox;
+  if(ambito)return ambito;
+  if(!c.carpeta)return c.__bbox;
+  const partes=c.__idx?.partes;
+  if(!partes?.length)return null;
+  return partes.reduce((b,p)=>b.map((v,i)=>i<2?Math.min(v,p.bbox[i]):Math.max(v,p.bbox[i])),partes[0].bbox);
+}
+function guia(c){
+  const forma=({punto:"Cada punto sitúa un registro",poligono:"Cada superficie delimita una zona",linea:"Cada línea representa un tramo",ogc:"Solo se consultan los objetos de la vista actual"})[c.tipo];
+  const info=c.nota && !/^\d+ objetos con ficha/.test(c.nota)?c.nota:null;
+  const imagen=c.tipo==="wms"||c.tipo==="xyz";
+  let descripcion=info || (forma?forma+" de la capa «"+c.label+"».":c.subgrupo+" · "+c.label);
+  if(c.soloTabla)descripcion="Justicia publica los importes y procedimientos sin coordenadas. Se consultan en tabla.";
+  if(c.id==="aemet-municipios")descripcion="El color cuenta las variables disponibles en cada municipio. Los puntos son referencias municipales. La capa indica cobertura, sin valores de pronóstico.";
+  if(c.id==="dana-redes")return '<div class="lectura">HERMES publica este grupo vacío. Consulta las capas de tramos cortados, ferrocarriles y servicios sustitutivos de la DANA. <a target="_blank" rel="noopener" href="'+esc(c.url)+'">Fuente ↗</a></div>';
+  if(c.servicioArcgis)descripcion=c.label+" · "+c.subgrupo+". Cartografía de Transportes.";
+  if(imagen)descripcion+=" La fuente fija los colores. "+(c.tipo==="xyz"||c.infoWms===""?"Imagen sin ficha individual.":"Pulsa el mapa para consultar la fuente.");
+  else if(c.tema?.nota)descripcion=c.tema.nota;
+  if(c.id==="crtm-esm24"&&c.tema?.nota)descripcion="ESM 2024 · todos los modos. "+descripcion;
+  if(c.carpeta)descripcion+=" Recuento de los bloques descargados.";
+  const campo=c.tema?.titulo||((c.colorPorEscala?c.escala?.campo:c.etiquetaCampo||c.colorCampo) || "");
+  if(campo && !c.tema?.nota && campo!=="color")descripcion+=" Color según "+(c.tema?.titulo||nombreCampo(campo,c))+".";
+  if(c.tipo==="punto"&&!c.soloTabla&&!c.siempreIndividual)descripcion+=" La cifra del círculo cuenta registros. "+(c.colorPorEscala?"El borde indica la media.":"El borde indica la clase más frecuente.");
+  if(c.tema?.auto)descripcion+=" Intervalos calculados con los valores cargados.";
+  if(c.colorPorEscala&&c.escala?.log)descripcion+=" Escala logarítmica.";
+  if(c.colorPorEscala)descripcion+=" Gris indica ausencia de dato.";
+  return '<div class="lectura">'+esc(descripcion)+(c.id==="crtm-esm24"?
+    ' <a href="https://www.crtm.es/" target="_blank" rel="noopener">Powered by CRTM</a> · datos explotados · <a href="https://crtm.es/media/b3djxhie/memoria-de-los-resultados-esm24.pdf#page=51" target="_blank" rel="noopener">Resultados</a> · <a href="https://crtm.es/media/3ezcs5gw/memoria-del-trabajo-de-campo-esm24.pdf" target="_blank" rel="noopener">Campo</a>':"")+"</div>";
+}
+function detalleColor(c,p){
+  const k=c.tema?.campo || (c.colorPorEscala?c.escala?.campo:c.etiquetaCampo || c.colorCampo);
+  const valor=k && k!=="color" ? valorLegible(c.tema?.valor?c.tema.valor(p):p[k],k) : null;
+  const dato=k && k!=="color" ? esc(c.tema?.valor?c.tema.titulo:nombreCampo(k,c))+" · "+esc(valor??"Sin dato") : esc(c.label);
+  return '<div class="pd-res"><i class="badge-color" style="background:'+colorDe(c,p)+'"></i>'+dato+'</div>'+guia(c);
+}
+let simbolosHermes, pidiendoSimbolos;
+function claveImagen(c){
+  if(c.servicioArcgis){
+    if(c.id==="dana-redes")return "";
+    const items=simbolosHermes?.[c.id];
+    const enlace=`<a href="${esc(c.url)}" target="_blank" rel="noopener">Ficha oficial de HERMES ↗</a>`;
+    if(!items)return enlace;
+    return items.map(([texto,png])=>`<div class="ly"><img alt="" width="22" height="22" src="data:image/png;base64,${esc(png)}"><span>${esc(texto)}</span></div>`).join("")+enlace;
+  }
+  return c.leyendaWms?`<a target="_blank" rel="noopener" href="${esc(c.leyendaWms)}">Leyenda oficial ↗</a>`:"";
+}
+function bloqueLeyenda(c){
+  if(!c)return null;
+  const fs=datos[c.id]||[];
+  const titulo="<h5>"+esc(c.label||c.id)+"</h5>";
+  if(c.tipo==="wms"||c.tipo==="xyz"||c.tipo==="tm")return titulo+
+    (c.__error?`<div class="lectura" role="status">${esc(c.__error)}</div>`:"")+guia(c)+claveImagen(c);
+  const b=cajaCapa(c);
+  const ubicar=b?`<button class="chip" data-encuadrar="${esc(c.id)}">Ver extensión</button>`:"";
+  let h=titulo;
+  if(c.tema?.opciones?.length>1) h+='<div class="ly ly-chips">'+c.tema.opciones.map(([k,label])=>
+    `<button class="chip${c.tema.campo===k?" on":""}" aria-pressed="${c.tema.campo===k}" data-id="${esc(c.id)}" data-metrica="${esc(k)}">${esc(label)}</button>`).join("")+'</div>';
+  if(c.__error || c.__fondo || fueraDeBanda(c,mapa.getZoom()) || c.__aparcada || !fs.length) {
+    const mensaje=c.__error || (c.__fondo?"En espera. Apaga otra capa de puntos para verla.":c.__aparcada?"En espera por memoria disponible.":fueraDeBanda(c,mapa.getZoom())?"Ajusta el zoom entre "+(c.ocultaHasta||c.zoomMin||0)+" y "+c.zoomMax+".":c.__cargando?"Cargando los atributos…":"Sin objetos en esta vista.");
+    return h+guia(c)+'<div class="ly-nota">'+esc(mensaje)+'</div>'+ubicar;
+  }
+  if(c.tema){
+    if(c.__claveLeyenda!==fs || c.__temaLeyenda!==c.tema){
+      c.__filas=lecturaMapa.filas(c.tema,fs);
+      c.__claveLeyenda=fs;c.__temaLeyenda=c.tema;
+    }
+    if(!c.tema.opciones || c.tema.opciones.length===1)
+      h+='<div class="ly-nota">'+esc(c.tema.titulo)+'</div>';
+    h+=c.__filas.map(x=>`<div class="ly"><i style="background:${x.col}"></i><span>${esc(x.lab)}</span><b>${nf(x.n)}</b></div>`).join("");
+  }else{
+    // El desplazamiento del mapa no cambia los datos de las leyendas categóricas.
+    const original=c.__claveLeyenda===fs && !c.colorPorEscala && !c.corteVar ?
+      c.__leyendaHTML : leyendaAnterior(c);
+    c.__claveLeyenda=fs;
+    c.__leyendaHTML=original;
+    h=original||h+'<div class="ly"><i style="background:'+colorSeguro(c.color,"#94a3b8")+'"></i><span>Ubicación · '+nf(fs.length)+' registros</span></div>';
+  }
+  return h+guia(c)+(c.__sinGeo?'<div class="ly-nota">'+nf(c.__sinGeo)+' registros sin geometría excluidos del mapa.</div>':"")+ubicar;
+}
+function leyendaAnterior(c) {
   // capas con magnitud continua: la leyenda es la rampa con sus dos extremos, no una lista
   if (c.colorPorEscala && c.escala) {
     const e = c.escala;
@@ -5358,12 +5489,12 @@ function bloqueLeyenda(c) {
     const feats = datos[c.id] || [];
     const cuenta = col => feats.reduce((a, f) => a + ((f.properties || {}).color === col ? 1 : 0), 0);
     return "<h5>" + esc(c.label || c.id) + "</h5>" +
-      (c.nota ? '<div class="ly-nota">' + esc(c.nota) + "</div>" : "") +
+
       c.rampa.map(x => `<div class="ly"><i style="background:${colorSeguro(x.color, c.color)}"></i>` +
         `<span>${esc(x.etiqueta)}</span><b>${nf(cuenta(x.color))}</b></div>`).join("") +
       `<div class="ly-total">${nf(feats.length)} tramos</div>`;
   }
-  if (!c.colorCampo) return c.leyendaSimple ? singleColor(c) : null;
+  if (!c.colorCampo) return null;
   const feats = datos[c.id];
   if (!feats || !feats.length) return null;
 
@@ -5371,13 +5502,16 @@ function bloqueLeyenda(c) {
   const campoColor = c.colorCampo;
   const campoTramo = campoColor === "color" ? "tramo_poblacion"
                    : "tramo_" + campoColor.replace(/^color_/, "");
-  const cuenta = {};
+  const cuenta = Object.create(null);
   feats.forEach(f => {
     const p = f.properties || {};
     const v = p[campoColor];
-    if (v === undefined || v === null || v === "") return;
+    if (v === undefined || v === null || v === "") {
+      (cuenta["Sin dato"] ||= {col:lecturaMapa.gris,n:0}).n++;
+      return;
+    }
     // el color puede venir del propio dato (municipios traen #hex): se valida, no se escapa
-    const col = c.colores ? (c.colores[v] || c.color) : colorSeguro(v, c.color);
+    const col = colorDe(c,p);
     // etiquetaCampo manda: en las lineas de Cercanias el color no es la etiqueta, la linea si
     let etiqueta = (c.etiquetaCampo && p[c.etiquetaCampo]) ? nombreTecnologia(p[c.etiquetaCampo])
                  : (p[campoTramo] || p.nivel || p.tramo || null);
@@ -5402,7 +5536,7 @@ function bloqueLeyenda(c) {
         : b.n - a.n;
     });
   // Cercanias tiene 12 lineas + las de otros nucleos (R11, R17...): con tope 14 se ocultaba entera
-  if (pares.length < 2 || pares.length > 40) return null;
+  if (!pares.length) return null;
 
   const cortes = (window.__cortes && c.corteVar) ? window.__cortes[c.corteVar] : null;
   const unidad = (c.corteVar || "").indexOf("paro") !== -1 ? " %"
@@ -5412,8 +5546,8 @@ function bloqueLeyenda(c) {
                : (c.corteVar || "").indexOf("ipc") !== -1 ? " %"
                : (c.corteVar || "").indexOf("poblacion") !== -1 ? " hab" : "";
   return "<h5>" + esc(c.label || c.id) + "</h5>" +
-    (c.nota ? '<div class="ly-nota">' + esc(c.nota) + "</div>" : "") +
-    pares.map(x => {
+
+    pares.slice(0,40).map(x => {
       // `rangos`: el tramo con su intervalo al lado ("frío · 5–10 °C")
       let etiqueta = (c.rangos && c.rangos[x.lab]) ? x.lab + " · " + c.rangos[x.lab] : x.lab;
       if (cortes && cortes.length === 3) {
@@ -5430,6 +5564,7 @@ function bloqueLeyenda(c) {
       return `<div class="ly"><i style="background:${colorSeguro(x.col, c.color)}"></i>` +
              `<span>${esc(etiqueta)}</span><b>${nf(x.n)}</b></div>`;
     }).join("") +
+    (pares.length>40 ? `<div class="ly-nota">40 de ${pares.length} clases. Pulsa un objeto para ver su valor.</div>`:"") +
     `<div class="ly-total">${nf(pares.reduce((a, x) => a + x.n, 0))} datos</div>`;
 }
 
@@ -5445,13 +5580,13 @@ function cambiarCombustible(id, campo) {
   if (!op) return;
   c.escala = { campo: op.campo, min: op.min, max: op.max, unidad: op.unidad || "€/l" };
   c.combustible = campo;
-  try { if (capas && capas[id]) capas[id].clearLayers(); } catch (e) {}
-  c.__cargada = false;
+  c.__marcas?.forEach(m=>capas[id].removeLayer(m));
+  c.__marcas=null;
   // sin esto, pintarPuntos sale por el atajo «la vista ya está pintada» y no repinta nada
   c.__paso = null;
   c.__vista = null;
-  cargar(c);
-  pintarLeyenda(c);
+  encolarPintado();
+  actualizarLeyenda();
 }
 window.cambiarCombustible = cambiarCombustible;
 
@@ -5478,28 +5613,9 @@ function actualizarLeyenda() {
   // en la derecha manda el cuadro abierto: la leyenda espera, o se pisarían
   if (!document.getElementById("panel-dato").hidden ||
       document.getElementById("info-der").classList.contains("on")) { el.hidden = true; return; }
-  const estaOn = id => {
-    const chk = document.querySelector('[data-capa="' + id + '"]');
-    return !!(chk && chk.checked);
-  };
-  // `leyendaSimple`: capas de un solo trazo que también merecen una fila (ríos, presas del IGN)
-  const conColor = CAPAS.filter(x => x.colorCampo || x.colorPorEscala || x.leyendaSimple);
-  let dueno = null;
-  if (window.__leyendaDe && estaOn(window.__leyendaDe)) dueno = window.__leyendaDe;
-  else if (ULTIMA_CON_COLOR && estaOn(ULTIMA_CON_COLOR)) dueno = ULTIMA_CON_COLOR;
-  if (!dueno) {
-    const vivas = conColor.filter(x => estaOn(x.id));
-    dueno = vivas.length ? vivas[vivas.length - 1].id : null;
-  }
-  if (!dueno) { window.__leyendaDe = null; el.hidden = true; return; }
-  // Lo que LLENA el mapa va primero: polígonos, luego líneas, luego puntos. Sin esto, con Clima
-  // activo la leyenda abría con las flechas y la escala de color del coropleta quedaba debajo.
-  const rangoTipo = { poligono: 0, linea: 1, punto: 2 };
-  const ids = [dueno].concat(conColor.map(x => x.id).filter(id => id !== dueno && estaOn(id)))
-    .map(id => conColor.find(x => x.id === id))
-    .sort((a, b) => (rangoTipo[a.tipo] ?? 3) - (rangoTipo[b.tipo] ?? 3))
-    .map(x => x.id);
-  const trozos = ids.map(id => bloqueLeyenda(conColor.find(x => x.id === id))).filter(Boolean);
+  const activas=CAPAS.filter(c=>c.__encendida && !c.soloTabla);
+  const dueno=activas.find(c=>c.id===ULTIMA_CON_COLOR)?.id || activas.at(-1)?.id;
+  const trozos=activas.sort((a,b)=>Number(b.id===dueno)-Number(a.id===dueno)).map(bloqueLeyenda).filter(Boolean);
   if (!trozos.length) { window.__leyendaDe = null; el.hidden = true; return; }
   window.__leyendaDe = dueno;
   el.innerHTML = BOTON_LEYENDA + trozos.join("");
@@ -5615,7 +5731,8 @@ const ETIQUETA = {
 function nombreCampo(k, c) {
   // Lo que declara la capa gana al diccionario global: `etiquetas` llevaba 100 capas escrito
   // para nada, y es donde una capa sabe que su `km` es un punto kilometrico y no una distancia.
-  if (c && c.etiquetas && c.etiquetas[k]) return c.etiquetas[k];
+  if (c && c.etiquetas && c.etiquetas[k] && c.etiquetas[k] !== k) return c.etiquetas[k];
+  if (Object.hasOwn(lecturaMapa.nombres,k)) return lecturaMapa.nombres[k];
   return ETIQUETA[k] || k.replace(/_/g, " ").replace(/\b\w/g, m => m.toUpperCase());
 }
 
@@ -6097,9 +6214,9 @@ function abrirPanelDato(p, c, latlng) {
   const viaTit = p.carretera
     ? p.carretera + ((p.km ?? p.kilometro ?? p.distancia) != null ? " · km " + (p.km ?? p.kilometro ?? p.distancia) : "")
     : null;
-  const titulo = p[c.popupTitulo] || p.nombre || p.name || p.nombre_oficial || p.nom_demar || viaTit || p.puerto || p.municipio ||
+  const titulo = (String(p[c.popupTitulo]??"").trim() || null) || p.nombre || p.name || p.nombre_oficial || p.nom_demar || viaTit || p.puerto || p.municipio ||
                  (p.mensaje ? p.mensaje + (p.carretera ? " — " + p.carretera : "") : null) ||
-                 p.lugar || c.label || "Sin nombre";
+                 p.lugar || etiquetaCorta(p,c);
 
   // atributos: los declarados por la capa primero, luego el resto.
   // `campos` llega del catálogo de DOS formas: lista de campos (las capas nuevas) u objeto
@@ -6132,6 +6249,11 @@ function abrirPanelDato(p, c, latlng) {
     filas += `<div class="pd-k"><span>${esc(nombreCampo(k, c))}</span><span>${esc(v)}</span></div>`;
   }
 
+  if(!filas && latlng){
+    const lat=latlng.lat??latlng[0],lon=latlng.lng??latlng[1];
+    filas='<div class="pd-k"><span>Posición consultada</span><span>'+esc(Number(lat).toFixed(5)+", "+Number(lon).toFixed(5))+
+      '</span></div><div class="pd-k"><span>Ficha de origen</span><span>Sin descripción individual</span></div>';
+  }
   // métricas destacadas: los números que importan, en grande y con su unidad
   let hl = "", nhl = 0;
   for (const [k, etq, uni] of METRICAS) {
@@ -6223,6 +6345,7 @@ function abrirPanelDato(p, c, latlng) {
   cuerpo.innerHTML =
     `<h3>${esc(titulo)}</h3>` +
     `<div class="pd-cap"><b>${esc(c.grupo)}</b> · ${esc(c.label)}</div>` +
+    detalleColor(c,p) +
     (resumen ? `<div class="pd-res">${esc(resumen)}</div>` : "") +
     (disponible ? '<details data-territorio><summary>Ficha del '+escalaLocal+' · '+esc(localId)+'</summary><div></div></details>' : "") +
 
@@ -6722,13 +6845,13 @@ function consultaWMS(c, ll, zoom) {
   const b = mapa.unproject(centro.add([128,128]), zoom);
   const moderna = c.version === "1.3.0";
   const u = new URL(c.url);
-  // El Catastro solo responde en EPSG:3857: la caja se proyecta a metros (escala 0 = unidades del mapa).
-  const metro = ll => mapa.options.crs.latLngToPoint(ll, 0);
+  // El Catastro solo responde en EPSG:3857: la caja se proyecta a metros, no a píxeles de pantalla.
+  const metro = ll => L.CRS.EPSG3857.project(ll);
   const pa = metro(a), pb = metro(b);
   const params = {SERVICE:"WMS", REQUEST:"GetFeatureInfo", VERSION:c.version || "1.1.1",
     LAYERS:c.wmsCapa, QUERY_LAYERS:c.wmsCapa, WIDTH:256, HEIGHT:256, STYLES:"",
     FORMAT:c.formato || "image/png", INFO_FORMAT:c.infoWms || "application/json", FEATURE_COUNT:5,
-    ...(c.crs3857 ? {SRS:"EPSG:3857",X:128,Y:128,BBOX:[Math.min(pa.x,pb.x),Math.min(pa.y,pb.y),Math.max(pa.x,pb.x),Math.max(pa.y,pb.y)]}
+    ...(c.crs3857 ? {...(moderna?{CRS:"EPSG:3857",I:128,J:128}:{SRS:"EPSG:3857",X:128,Y:128}),BBOX:[Math.min(pa.x,pb.x),Math.min(pa.y,pb.y),Math.max(pa.x,pb.x),Math.max(pa.y,pb.y)]}
                 : moderna ? {CRS:"EPSG:4326",I:128,J:128,BBOX:[b.lat,a.lng,a.lat,b.lng]}
                 : {SRS:"EPSG:4326",X:128,Y:128,BBOX:[a.lng,b.lat,b.lng,a.lat]})};
   for (const [k,v] of Object.entries(params)) u.searchParams.set(k,v);
@@ -6902,15 +7025,17 @@ function colorRampa(t) {
   return "rgb(" + [0, 1, 2].map(k => Math.round(a[k] + (b[k] - a[k]) * f)).join(",") + ")";
 }
 const colorDe = (c, p) => {
+  if(c.tema)return lecturaMapa.clase(c.tema,p);
   if (c.colorCampo && p) {
     const v = p[c.colorCampo];
-    if (v) return c.colores ? colorSeguro(c.colores[v] || c.color, c.color) : colorSeguro(v, c.color);
+    if(v==null || v==="")return lecturaMapa.gris;
+    return colorSeguro(c.colores ? c.colores[v] : v, lecturaMapa.gris);
   }
   if (c.colorPorEscala && c.escala && p) {
     const raw = p[c.escala.campo];
-    if (raw === null || raw === undefined || raw === "") return "#94a3b8";
-    const v = Number(raw);
-    if (isFinite(v)) {
+    if (lecturaMapa.numero(raw)===null) return lecturaMapa.gris;
+    const v = lecturaMapa.numero(raw);
+    if (v!==null) {
       const e = c.escala;
       const t = e.log
         ? (Math.log10(Math.max(v, 1e-6)) - Math.log10(e.min)) / (Math.log10(e.max) - Math.log10(e.min))
@@ -7163,6 +7288,7 @@ function pedirResumen(c) {
 
 function pintarPuntos(c) {
   const completo = datos[c.id];
+  if(c.soloTabla)return;
   const feats = completo || (RESUMEN[c.id] && RESUMEN[c.id].feats);
   if (!feats) return;
   const z = mapa.getZoom();
@@ -7236,9 +7362,9 @@ function pintarPuntos(c) {
     if (!(lat >= vS && lat <= vN && lng >= vO && lng <= vE)) return;
     /* La cifra de una burbuja es la suma de sus puntos: en el resumen previo cada celda ya trae
        su cuenta en `__n` (una celda = n puntos reales). */
-    let n = 1;
+    let n = f.properties?.__n || 1;
     if (items) { n = 0; for (const it of items) n += (it.properties && it.properties.__n) || 1; }
-    const clave = n === 1 ? f : items;
+    const clave = items && n>1 ? items : f;
     /* Burbuja con el número dentro: sin cifra, 416 círculos naranjas parecen una trama y el mapa
        deja de leerse. Y el tamaño dice cuánto hay: 11 y 435 no pueden pesar igual. */
     const radio = n > 1 ? Math.min(18, 9 + 1.25 * Math.log2(n + 1)) : 0;
@@ -7246,7 +7372,7 @@ function pintarPuntos(c) {
        cimas): la que llega después cede el sitio en vez de apilarse encima. */
     if (n > 1) {
       const pto = mapa.latLngToContainerPoint([lat, lng]);
-      if (!sitioLibre(pto.x, pto.y, radio)) return;
+      // Mantener la marca incluso cuando hay otra capa en la misma celda.
       ocuparSitio(pto.x, pto.y, radio);
     }
     if (anteriores.has(clave)) {
@@ -7258,7 +7384,15 @@ function pintarPuntos(c) {
       const lado = Math.round(radio * 2);
       // color del tipo dominante en la celda: 40 campings y 2 balnearios se pintan de camping
       let tinte = c.color;
-      if (c.colorCampo) {
+      if(completo && c.colorPorEscala && c.escala && !c.tema){
+        const k=c.escala.campo;
+        let suma=0,total=0;
+        for(const it of items){
+          const valor=lecturaMapa.numero(it.properties?.[k]);
+          if(valor!==null){suma+=valor;total++}
+        }
+        tinte=colorDe(c,{[k]:total?suma/total:null});
+      }else if (completo && (c.tema || c.colorCampo)) {
         const cuenta = {};
         items.forEach(f => {
           const k = colorDe(c, f.properties || {});
@@ -7278,7 +7412,7 @@ function pintarPuntos(c) {
            de abrir un panel vacío. */
         POPUP.setLatLng(e.latlng).setContent(completo ? fichaGrupo(items, c)
           : `<div class="ficha"><h4>${n} ${n === 1 ? "punto" : "puntos"}</h4>
-             <p class="nota">Los datos completos de «${esc(c.label || c.id)}» están llegando: la cifra
+             <p class="nota" data-previa>Los datos completos de «${esc(c.label || c.id)}» están llegando: la cifra
              ya es la real, la ficha por punto aparece en cuanto termine la descarga.</p></div>`).openOn(mapa);
         if (completo) engancharGrupo();
         L.DomEvent.stopPropagation(e);
@@ -7292,7 +7426,8 @@ function pintarPuntos(c) {
       ...estiloPunto(colorDe(c, p), radioDe(c, p))
     });
     m.on("click", e => {
-      abrirFicha(p, c, e.latlng);
+      if(completo) abrirFicha(p, c, e.latlng);
+      else avisoZoom("Vista previa · descargando la ficha de "+c.label);
       L.DomEvent.stopPropagation(e);
     });
     m.addTo(capas[c.id]);
@@ -7468,11 +7603,8 @@ function objetoVector(c, grande, destino) {
           //   - con `colores`: mapa valor->color (nivel de aviso de AEMET)
           //   - sin `colores`: el propio dato trae el color (lineas de metro, color oficial)
           style: (f) => {
-            let col = c.color;
-            if (c.colorCampo && f && f.properties) {
-              const v = f.properties[c.colorCampo];
-              if (v) col = (c.colores ? (c.colores[v] || c.color) : v);
-            }
+            if(f?.geometry?.type==="Point"||f?.geometry?.type==="MultiPoint")return estiloPunto(colorDe(c,f.properties),c.radio||5.5);
+            const col=colorDe(c,f?.properties);
             // En polígonos el TRAZO va en un tono oscuro fijo: dos comunidades con el mismo
             // dato comparten relleno y sin borde propio se leían como una sola mancha.
             // Salvo que la capa pida `borde:"propio"`: sobre un mapa oscuro un borde casi negro
@@ -7488,7 +7620,7 @@ function objetoVector(c, grande, destino) {
             return { color: trazo,
                      weight: cartografia.geologia[c.id] ? .45 : Math.max(esPoli ? .75 : 1.35, (esPoli ? Math.max(1.2, pesoBase) : peso) * (c.__factor || 1)),
                      opacity: esPoli ? (trazoPropio ? .95 : .8) : Math.max(.92, c.opacidad || 0),
-                     fillColor: col, fillOpacity: esPoli ? Math.max(.24, c.opacidad ?? .3) : .12 };
+                     fillColor: col, fillOpacity: esPoli ? Math.max(.46, c.opacidad ?? .56) : .12 };
           },
           onEachFeature: (f, layer) => {
             elementos[c.id].push(layer);
@@ -7572,7 +7704,10 @@ function aplicarFiltro() {
   }
   const sub = FILTRO.valor === "*" ? c.__feats
     : c.__feats.filter(f => String((f.properties || {})[campo]) === FILTRO.valor);
-  dibujarVector(c, sub);
+  if(c.tipo==="punto"){
+    c.__nivel=undefined;c.__vista=c.__zonaGrupos=null;
+    encolarPintado();
+  }else pintarVector(c,sub);
   datos[c.id] = sub;      // `datos` es lo que se ve: la leyenda y el panel cuentan eso, no el total
   conteo[c.id] = sub.length;
   const el = document.getElementById("n-" + c.id);
@@ -7679,7 +7814,10 @@ function cajaDeFeatsDiferida(c, feats) {
       if (k[2] > x1) x1 = k[2]; if (k[3] > y1) y1 = k[3];
     }
     if (i < feats.length) setTimeout(tanda, 0);
-    else c.__bbox = x0 > x1 ? null : [x0, y0, x1, y1];
+    else if(c.__feats===feats){
+      c.__bbox = x0 > x1 ? null : [x0, y0, x1, y1];
+      if(feats.length>300 && c.__encendida) actualizarLeyenda();
+    }
   };
   tanda();
 }
@@ -7736,6 +7874,8 @@ function soltarDatos(c) {
   if (INFO_CAPA === c.id) return false;          // la ficha del panel derecho está en esta capa
   c.__peticion?.abort();
   delete RESUMEN[c.id]; c.__resumenPedido = false;
+  c.__leyendaHTML=c.__claveLeyenda=c.__temaLeyenda=c.__filas=c.tema=null;
+  c.__error=null; c.__sinGeo=0;
   capas[c.id].clearLayers();
   if (c.__dibujo) { try { capas[c.id].removeLayer(c.__dibujo); } catch (e) {} }
   if (c.__renderer) { try { mapa.removeLayer(c.__renderer); } catch (e) {} }
@@ -7876,6 +8016,7 @@ function marcarFila(c) {
 mapa.on("moveend", () => {
   refrescarCarga();
   estado();
+  actualizarLeyenda();
 });
 
 /* ------------------------- turnos de descarga -------------------------
@@ -7979,17 +8120,26 @@ function dibujarPartes(c) {
   const sub = (campo && FILTRO.valor && FILTRO.valor !== "*")
     ? c.__feats.filter(f => String((f.properties || {})[campo]) === FILTRO.valor)
     : c.__feats;
+  if(sub.length)c.__error=null;
+  lecturaMapa.tratar(c,sub);
+  if(c.tema && c.__marcas){
+    c.__marcas.forEach(m=>capas[c.id].removeLayer(m));
+    c.__marcas=null;
+  }
   datos[c.id] = sub;
   conteo[c.id] = sub.length;
   refrescarDossierPunto();
   /* Al final de la cola, no aquí: `pintarVector` de una capa grande monta miles de objetos y
      congela el hilo; la cola los reparte en trozos de 8 ms. */
   if (c.tipo === "punto") { c.__nivel = undefined; c.__vista = c.__zonaGrupos = null; }
-  else { c.__claveVista = null; c.__pintadoEn = null; }
+  else {
+    c.__claveVista = null; c.__pintadoEn = null;
+    if(!sub.length)dibujarVector(c,[]);
+  }
   encolarPintado();
   const el = document.getElementById("n-" + c.id);
   if (el) el.textContent = nf(sub.length);
-  if (c.colorCampo || c.colorPorEscala || c.leyendaSimple) actualizarLeyenda();
+  actualizarLeyenda();
   estado();
 }
 
@@ -8004,7 +8154,9 @@ async function cargarPartesAlEntrar(c) {
     console.warn("capa partida sin indice:", c.id, e.message);
     if (rot) rot.textContent = "—";
     c.__cargada = false;
+    c.__error="Índice no disponible. Desactiva y vuelve a activar la capa.";
     cerrarCarga(c);
+    actualizarLeyenda();
     return;
   }
   c.__feats = [];
@@ -8037,8 +8189,10 @@ async function cargarPartesAlEntrar(c) {
   if (!c.__feats.length) {
     const el = document.getElementById("n-" + c.id);
     if (el) el.textContent = "—";
+    if(lista.length)c.__error="No se pudieron cargar los bloques de esta zona.";
   }
   cerrarCarga(c);
+  actualizarLeyenda();
 }
 
 /* Indice del buscador: nombre + coordenadas. Sirve para cualquier capa, tambien para las
@@ -8061,7 +8215,7 @@ function indexar(c, feats) {
 }
 
 function cargar(c) {
-  if (c.coleccion) return;
+  if (c.coleccion || c.tipo==="tm") return;
   if (c.__cargada || c.__cargando) return;
   /* Fuera de su banda de zoom no se descarga NADA: el detalle urbano no se baja a zoom de país y
      una capa nacional no se baja por encima de su techo (a zoom de calle sólo se vería un trozo
@@ -8081,6 +8235,7 @@ function cargar(c) {
       c.__aparcada = true; marcarFila(c); estado(); return;
     }
   }
+  c.__error=null;
   c.__cargada = true;
   c.__cargando = true;
   c.__peticion = new AbortController();
@@ -8089,7 +8244,7 @@ function cargar(c) {
   /* El resumen (50-100 KB, precalculado por `scripts/resumen_puntos.py`) se pide a la vez que el
      fichero completo: mientras el GeoJSON viaja y se parsea, el mapa ya enseña las burbujas
      nacionales con las cifras reales. */
-  if (c.tipo === "punto" && coste(c) > 1024 * 1024) pedirResumen(c);
+  if (!c.soloTabla && c.tipo === "punto" && coste(c) > 1024 * 1024) pedirResumen(c);
   // Capas ráster (teselas ya dibujadas): no hay GeoJSON que descargar.
   if (c.tipo === "xyz") {
     cerrarCarga(c);
@@ -8132,6 +8287,16 @@ function cargar(c) {
   }
   if (c.tipo === "wms") {
     cerrarCarga(c);
+    if(c.id==="dana-redes"){
+      const rot=document.getElementById("n-"+c.id);
+      if(rot)rot.textContent="Sin datos";
+      return;
+    }
+    if(c.servicioArcgis && !simbolosHermes && !pidiendoSimbolos){
+      pidiendoSimbolos=fetch("datos/leyendas-hermes.json?v="+VER_DATOS)
+        .then(r=>r.json()).then(d=>{simbolosHermes=d.capas;actualizarLeyenda()})
+        .catch(()=>{pidiendoSimbolos=null});
+    }
     if (!mapa.getPane("wmsPane")) {
       const pane = mapa.createPane("wmsPane");
       pane.style.zIndex = 320;
@@ -8162,6 +8327,15 @@ function cargar(c) {
       uppercase: true,
       zIndex: c.zIndex != null ? c.zIndex : 350
     });
+    let aciertos=0, fallos=0;
+    capa.on("loading",()=>{aciertos=fallos=0});
+    capa.on("tileload",()=>aciertos++);
+    capa.on("tileerror",()=>fallos++);
+    capa.on("load",()=>{
+      if(!c.__encendida || (c.servicioArcgis && mapa.getZoom()<=9))return;
+      c.__error=!aciertos&&fallos?"La fuente no ha entregado teselas para esta vista. Prueba otro zoom o vuelve a activar la capa.":null;
+      actualizarLeyenda();
+    });
     cargaVisor.teselas(capa, c.label);
     capas[c.id].addLayer(capa);
     const el = document.getElementById("n-" + c.id);
@@ -8187,7 +8361,12 @@ function cargar(c) {
     .then(({gj, bytes}) => {
       if (signal.aborted) return;
       sumarReal(c, bytes);
-      const feats = c.filtro ? gj.features.filter(c.filtro) : gj.features;
+      const originales = c.filtro ? gj.features.filter(c.filtro) : gj.features;
+      const feats=c.soloTabla?originales:originales.filter(f=>f.geometry?.coordinates?.length);
+      c.__sinGeo=originales.length-feats.length;
+      lecturaMapa.tratar(c,feats);
+      if(RESUMEN[c.id] && POPUP.getElement()?.querySelector("[data-previa]"))mapa.closePopup(POPUP);
+      delete RESUMEN[c.id];
       if (c.colorCampo === "clase_mapa") {
         for (const f of feats) f.properties.clase_mapa=cartografia.clasificar(c,f.properties);
       }
@@ -8201,8 +8380,8 @@ function cargar(c) {
       datos[c.id] = feats;      // siempre: el panel derecho analiza el GeoJSON al abrirse
       refrescarDossierPunto();  // si hay una consulta por punto abierta, que cuente esta capa
       c.__feats = feats;        // la copia completa: el filtro repinta desde aqui, sin red
-      c.__bbox = cajaDeFeatsDiferida(c, feats);
-      if (c.colorCampo) actualizarLeyenda();
+      if(c.soloTabla){ if(c.__encendida)abrirInfoCapa(c.id); estado(); return; }
+      cajaDeFeatsDiferida(c, feats);
       /* La pintura va a la cola (8 ms por turno) en vez de aquí: `pintarVector` de una capa de
          miles de tramos tarda más de un segundo y este es el momento en que llegan varias a la
          vez. */
@@ -8213,7 +8392,7 @@ function cargar(c) {
       estado();
       // la leyenda se pide al encender la capa, cuando `datos` aun viene vacio: si la capa trae
       // leyenda (tramos, rampa o una simple fila de trazo), hay que repintarla ya con datos.
-      if (c.colorCampo || c.colorPorEscala || c.leyendaSimple) actualizarLeyenda();
+      actualizarLeyenda();
       pintarFiltro();
     })
     .catch(e => {
@@ -8221,6 +8400,12 @@ function cargar(c) {
       const el = document.getElementById("n-" + c.id);
       if (el) el.textContent = "—";
       c.__cargada = false;      // una capa que fallo se puede reintentar al volver a encenderla
+      c.__error="No se pudo cargar la capa. Desactívala y vuelve a activarla.";
+      delete RESUMEN[c.id];
+      c.__marcas?.forEach(m=>capas[c.id].removeLayer(m));
+      c.__marcas=null;
+      actualizarLeyenda();
+      avisoZoom(c.label+" · "+c.__error);
       console.warn("capa no disponible:", c.id, e.message);
     })
     .finally(() => { if (!signal.aborted) cerrarCarga(c); });
@@ -8259,7 +8444,8 @@ function ponerCapa(id, on, silencioso) {
     c.__encendida = !!on;
     const el = document.getElementById("n-" + id);
     if (el) el.textContent = on ? (c.objetos ? nf(c.objetos) : "en vivo") : "";
-    if (!silencioso) estado();
+    if(on){ ULTIMA_CON_COLOR=id; window.__leyendaOff=false; }
+    if (!silencioso) {estado();actualizarLeyenda();}
     return true;
   }
   c.__encendida = !!on;          // encendida aunque `ocultaHasta` la deje fuera del mapa
@@ -8267,7 +8453,9 @@ function ponerCapa(id, on, silencioso) {
      España encendía el check y no aparecía nada, y el usuario concluía que la capa está vacía. */
   c.__manual = !!on;
   if (on) {
-    if (!silencioso && c.zonaCM) {
+    if (!silencioso && c.id==="crtm-esm24") {
+      mapa.fitBounds([[39.88,-4.59],[41.18,-3.04]],{animate:false,padding:[20,20]});
+    } else if (!silencioso && c.zonaCM) {
       const [w,s,e,n] = areasMadrid[id].bbox;
       const p = mapa.getCenter();
       if (p.lat<s || p.lat>n || p.lng<w || p.lng>e || (c.zonaCM==="eiel" && mapa.getZoom()<10)) {
@@ -8293,7 +8481,7 @@ function ponerCapa(id, on, silencioso) {
         avisoZoom(`«${c.label}» · zoom ajustado a ${z}`);
       }
     }
-    if (c.colorCampo || c.colorPorEscala) { ULTIMA_CON_COLOR = id; window.__leyendaOff = false; }
+    ULTIMA_CON_COLOR=id; window.__leyendaOff=false;
   } else {
     mapa.removeLayer(capas[id]);
     if (c.coleccion) { limpiarIDEE(c); c.popupIDEE?.remove(); }
@@ -8441,9 +8629,10 @@ function aplicarBandaZoom() {
   for (const c of CAPAS) {
     if (!c.__encendida || !capas[c.id]) continue;
     const dentro = !fueraDeBanda(c, z);
+    if (c.tipo === "tm") continue;
     if (c.tipo === "wms") {
       const n = document.getElementById("n-"+c.id);
-      if (n) n.textContent = dentro ? "WMS" : (fueraDeBanda(c,z) === "baja" ? "z ≥ "+(c.ocultaHasta || c.zoomMin) : "z ≤ "+c.zoomMax);
+      if (n) n.textContent = c.id==="dana-redes"?"Sin datos":dentro ? "WMS" : (fueraDeBanda(c,z) === "baja" ? "z ≥ "+(c.ocultaHasta || c.zoomMin) : "z ≤ "+c.zoomMax);
     }
     const debe = dentro && (c.tipo !== "punto" || turno.has(c));
     const esta = mapa.hasLayer(capas[c.id]);
@@ -9176,8 +9365,9 @@ function estadoUrl() {
   const pd = document.getElementById("panel-dato");
   const punto = (PUNTO_ACTUAL && pd && !pd.hidden && pd.dataset.punto === "1")
     ? "&p=" + PUNTO_ACTUAL.lat.toFixed(5) + "," + PUNTO_ACTUAL.lon.toFixed(5) + "," + PUNTO_ACTUAL.radio : "";
+  const indicadores=CAPAS.filter(x=>x.__encendida && x.metrica).map(x=>x.id+":"+x.metrica);
   return "#z=" + mapa.getZoom().toFixed(2) + "&lat=" + c.lat.toFixed(4) + "&lng=" + c.lng.toFixed(4) +
-         "&c=" + activas.join(",") + "&b=" + (document.documentElement.dataset.base || "lineas") +
+         "&c=" + activas.join(",") + (indicadores.length?"&indicadores="+indicadores.join(","):"") + "&b=" + (document.documentElement.dataset.base || "lineas") +
          "&t=" + (document.documentElement.dataset.tema || "oscuro") + punto +
          (vuelo.value ? "&vuelo="+encodeURIComponent(vuelo.value)+"&corte="+corte.value : "");
 }
@@ -9195,6 +9385,11 @@ function aplicarUrl() {
   if (isFinite(lat) && isFinite(lng)) mapa.setView([lat, lng], isFinite(z) ? z : mapa.getZoom());
   const c = p.get("c");
   if (c) {
+    for(const par of (p.get("indicadores")||"").split(",")){
+      const [id,k]=par.split(":");
+      const capa=CAPAS.find(x=>x.id===id);
+      if(capa && /^[a-z_]+$/.test(k||""))capa.metrica=k;
+    }
     const quiere = new Set(c.split(",").filter(Boolean));
     CAPAS.forEach(x => {
       const chk = document.querySelector(`[data-capa="${x.id}"]`);
@@ -9235,10 +9430,19 @@ setInterval(() => {
   pintarKPIs();
 }, 5 * 60 * 1000);
 const territorio=iniciarTerritorio(codigo => {
-  if (codigo === "39") $("#selector-atlas").after(limiteCantabria);
-  else limitesTerritoriales.append(limiteCantabria);
+  const limites=[limiteCantabria, controles.get("cantabria-municipios").closest(".fila")];
+  if (codigo === "39") $("#selector-atlas").after(...limites);
+  else limitesTerritoriales.append(...limites);
 });
 limiteCantabria.querySelector(".txt").textContent = "Límite autonómico";
+const limitesBase=document.createElement("details");
+limitesBase.innerHTML="<summary>Límites e indicadores territoriales</summary>";
+for(const fila of filasTerritorio){
+  fila.querySelector(".inf").onclick=e=>{e.preventDefault();abrirInfoCapa(fila.dataset.fila)};
+  fila.querySelector("input").onchange=e=>ponerCapa(fila.dataset.fila,e.target.checked);
+  limitesBase.append(fila);
+}
+$("#territorial").append(limitesBase);
 const vistasTerritorio=(new URLSearchParams(location.hash.slice(1)).get("c")||"").split(",").filter(v=>/^terr-\d\d-(municipio|distrito|barrio)-[a-z0-9]+$/.test(v));
 const vistasAtlas=(new URLSearchParams(location.hash.slice(1)).get("c")||"").split(",").filter(v=>v.startsWith("atlas-"));
 if(vistasAtlas.length||vistasTerritorio.length) Promise.allSettled([...vistasTerritorio.map(territorio.restaurar),...(vistasAtlas.length?[atlasMadrid().then(a=>{

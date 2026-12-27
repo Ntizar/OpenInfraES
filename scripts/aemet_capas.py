@@ -134,8 +134,31 @@ def abre(url, destino):
     return len(crudo), "descarga"
 
 
+def normalizar(cid, filas):
+    """Los tar de playas y cobertura son filas planas. No son GeoJSON todavía."""
+    if cid not in ("aemet-playas", "aemet-municipios"):
+        return filas
+    puntos = {}
+    if cid == "aemet-municipios":
+        with open(os.path.join(DATOS, "perfil_municipal.geojson"), encoding="utf-8") as src:
+            puntos = {f["properties"]["cod_ine"]: f["geometry"] for f in json.load(src)["features"]}
+    salida = []
+    for fila in filas:
+        p = dict(fila)
+        g = p.pop("geometry", None)
+        if cid == "aemet-municipios":
+            cod = p["ID"].removeprefix("id")
+            g = puntos.get(cod)
+            p.update(cod_ine=cod, geo_precision="municipio",
+                     variables=sum(v is True for k, v in p.items() if k.startswith("pred_")))
+        if not g or g["type"] != "Point":
+            raise ValueError(f"{cid} sin punto de referencia {p.get('ID', p.get('id'))}")
+        salida.append(dict(type="Feature", geometry=g, properties=p))
+    return salida
+
+
 def sella(cid, titulo, feats, extra, nota, aviso, fuente="AEMET", url=None, producto=""):
-    geo = {"type": "FeatureCollection", "features": feats}
+    geo = {"type": "FeatureCollection", "features": normalizar(cid, feats)}
     texto = json.dumps(geo, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     fichero = cid + ".geojson"
     with open(os.path.join(DATOS, fichero), "wb") as fh:
@@ -149,6 +172,9 @@ def sella(cid, titulo, feats, extra, nota, aviso, fuente="AEMET", url=None, prod
               "sha256": sha, "bytes": len(texto), "huella_de": fichero,
               "sellado": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")}
     recibo.update(extra)
+    if cid == "aemet-municipios":
+        recibo.update(geometria="Punto de referencia de perfil_municipal.geojson (MITECO), por código INE",
+                      nota="Disponibilidad de variables por municipio. No contiene valores de pronóstico.")
     with open(os.path.join(DATOS, cid + "_recibo.json"), "w", encoding="utf-8") as fh:
         json.dump(recibo, fh, ensure_ascii=False, indent=1)
     return len(texto), sha, len(feats)
@@ -207,7 +233,7 @@ def municipios(mpl_dir, probar=False):
     """1.746 municipios. Se leen los tar.gz anidados sin descomprimir a disco.
 
     Cada `descarga_<var>.tar.gz` trae 894 geojson (una por zona y horizonte). Para la capa
-    se queda **un punto por municipio** con la predicción más reciente de cada variable.
+    se registra la presencia de cada variable por municipio, sin inferir su valor.
     """
     vars_mpl = {}
     for tgz in sorted(glob.glob(os.path.join(mpl_dir, "descarga_*.tar.gz"))):
