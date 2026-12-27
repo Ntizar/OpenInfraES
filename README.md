@@ -6,6 +6,8 @@ Explora un municipio, compara redes de transporte y energía o consulta los dato
 
 ## Estudios de movilidad
 
+[Capacidad del sureste de Madrid](https://openinfraes-ntizar-ntizar.apps.nan.builders/?estudio=movilidad&modo=sureste) · Diez secciones con IMD 2018–2024 y escenarios de 08 a 09 h, rutas de muestra, demanda de transporte y CSV. `es.movilidad.sureste` ofrece capacidad, telefonia, giros, emt, renfe y metro. [Método y límites](scripts/sureste/README.md).
+
 La ficha y el CSV incluyen padrón anual por barrio (2018–2026), [hogares de 2025](https://datos.madrid.es/dataset/300438-0-hogares-tamano) por distrito y tamaño (1, 2, 3, 4 y 5 o más personas, Ayuntamiento de Madrid, CC BY 4.0). La opción de usar la media distrital permite comparar con el supuesto inicial de 2,6 personas por hogar. La media no atribuye a un barrio la composición del distrito.
 
 La EDM 2018 aporta viajes en coche (modos 11–16) y como conductor (11–13). `es.movilidad.zona` devuelve `barrios`, `hogares_2025`, `coche_2018` y `destinos_conductor_2018`. Externos son viajes a otra zona regional identificada. Se omiten estimaciones con menos de diez observaciones, incluidos los pares OD. El desglose es parcial y no asigna vehículos a carreteras.
