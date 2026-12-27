@@ -5,8 +5,8 @@ from playwright.sync_api import sync_playwright
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM"))
-    for ancho, alto in [(390,820),(820,390),(1366,820)]:
-        mobile = ancho <= 820
+    for ancho, alto in [(390,820),(820,390),(844,390),(896,414),(932,430),(1366,820)]:
+        mobile = ancho <= 820 or (ancho <= 1024 and alto <= 500)
         p = browser.new_page(viewport={"width":ancho,"height":alto},has_touch=mobile,is_mobile=mobile)
         p.set_default_timeout(12000)
         errores = []
@@ -28,6 +28,19 @@ with sync_playwright() as pw:
         click('#ver-activas')
         assert p.locator('#lista-activa button').count()==1
         if mobile:
+            p.wait_for_timeout(300)
+            def estado():
+                return p.evaluate('()=>[visualViewport.scale,scrollY,mapa.getZoom(),mapa.getCenter().lat,mapa.getCenter().lng,document.querySelector("#hud").getBoundingClientRect().top]')
+            posicion=estado()
+            box=p.locator('#hud').bounding_box()
+            ses=p.context.new_cdp_session(p)
+            for i in range(10):
+                pts=[dict(x=ancho/2+sign*(22+7*i),y=box['y']+box['height']*.5,id=sign+2) for sign in [-1,1]]
+                ses.send('Input.dispatchTouchEvent',dict(type='touchStart' if not i else 'touchMove',touchPoints=pts))
+            ses.send('Input.dispatchTouchEvent',dict(type='touchEnd',touchPoints=[]))
+            p.wait_for_timeout(300)
+            assert estado()==posicion
+            ses.detach()
             before=p.evaluate('mapa.getZoom()')
             click('#asa-hud')
             click('#cerrar-hoja')
