@@ -12,7 +12,7 @@
  "features": 241,
  "con_ultimo_dato": 175,
  "sin_ultimo_dato": 46,
- "con_dato_de_hoy": 174,
+ "con_dato_de_hoy": 173,
  "por_tipo": {
   "Antena de radar HF": 20,
   "Boya de oleaje": 17,
@@ -36,12 +36,12 @@
   "IGN": 10
  },
  "catalogos_leidos": 10,
- "descargado": "2026-12-27T06:44:27Z",
+ "descargado": "2026-12-27T07:44:28Z",
  "metodo": "GET estaciones/rt/{WAVE,SEA_LEVEL,AGITATION,WIND,SALINITY,AIR_PRESURE,WATER_TEMP,AIR_TEMP,CURRENTS,SEICHE}?locale=es + GET antenas?locale=es + POST lastData/station/{id}?locale=es por estación (221 llamadas, 0.15 s de pausa); valores = valor/factor de la API",
  "nota": "Los valores publicados son la ÚLTIMA observación disponible en el momento del refresco, no una serie. Las estaciones con incidencia se publican igual, marcadas con `incidencia`; `dato_reciente` dice si el último valor es de menos de 24 h. Se excluyen los 58 nudos de propagación del modelo (redes 71/72) y los 916 puntos de predicción Nivmar: no son sensores.",
  "fichero": "portus_estaciones.geojson",
- "sha256": "0fd2933bdb60908f83ad69fc24fe9075d75fb41df9052a12ae3e35638f8bd588",
- "bytes": 163545,
+ "sha256": "574101c6d5e522fadf97be12d18543656161de03426a7286c0aa610a78844291",
+ "bytes": 163557,
  "huella_de": "portus_estaciones.geojson",
- "sellado": "2026-12-27T06:44:29+00:00"
+ "sellado": "2026-12-27T07:44:30+00:00"
 }
