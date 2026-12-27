@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="308 capas de infraestructuras de España en datos abiertos: visor, atlas municipal, asistente y servidor MCP. 8.131 municipios, 30 organismos, sin clave de API.">
+<meta name="description" content="Explora las infraestructuras de España y la movilidad de Madrid. Mapas temáticos, fichas con fuentes, atlas municipal y consultas por MCP.">
 <meta property="og:title" content="OpenInfraES — la infraestructura de España, en datos">
-<meta property="og:description" content="308 capas · 23 grupos · visor, atlas municipal, asistente y MCP. 8.131 municipios, 30 organismos, sin clave de API.">
-<meta property="og:image" content="https://ntizar.github.io/OpenInfraES/docs/img/visor.png">
+<meta property="og:description" content="Explora las infraestructuras de España y la movilidad de Madrid. Mapas temáticos, fichas con fuentes, atlas municipal y consultas por MCP.">
+<meta property="og:image" content="https://openinfraes-ntizar-ntizar.apps.nan.builders/docs/img/madrid-esm24.png">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://ntizar.github.io/OpenInfraES/">
+<meta property="og:url" content="https://openinfraes-ntizar-ntizar.apps.nan.builders/">
 <meta name="twitter:card" content="summary_large_image">
 <title>Infraestructura de España — OpenInfraES</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -1184,69 +1184,34 @@ body :is(#leyenda-x,#panel-dato-x,#salud-x,#preguntas-x,#cerrar-info-der,a.leafl
 
 <div id="velo3"><div id="proyecto">
   <button class="cerrar" id="cerrar-proyecto" aria-label="Cerrar">×</button>
-  <h2>Qué es esto</h2>
-
-  <p class="entrada">Una <b>base de datos de la infraestructura española</b> y el mapa para mirarla.
-  No es un visor con datos dentro: es el dato ordenado para poder volver a usarlo. Cada capa sabe de qué
-  organismo sale, de cuándo es y qué licencia tiene. Eso es lo que la hace reutilizable en cualquier otro
-  proyecto sin repetir el trabajo.</p>
-
-  <p><a href="estado.html">Estado del sistema y procedencia</a></p>
+  <h2>OpenInfraES · Infraestructuras y territorio</h2>
+  <p class="entrada">Explora un municipio, cruza redes de transporte y energía y consulta la fuente de cada dato. El visor y el servidor MCP permiten trabajar con los mismos identificadores.</p>
+  <p><a href="catalogo.html">Catálogo</a> · <a href="estado.html">Estado y procedencia</a></p>
   <div class="cifras">
-    <div class="cifra"><b id="n-capas">—</b><span>capas en el visor</span></div>
+    <div class="cifra"><b id="n-capas">—</b><span>entradas del visor</span></div>
     <div class="cifra"><b id="n-catalogo">—</b><span>en el catálogo</span></div>
     <div class="cifra"><b id="n-obj">—</b><span>objetos descargados</span></div>
-    <div class="cifra"><b id="n-org">16</b><span>organismos</span></div>
+    <div class="cifra"><b id="n-org">—</b><span>organismos</span></div>
   </div>
 
-  <h3>Qué se puede consultar</h3>
+  <h3>¿Dónde se concentran los viajes en Madrid?</h3>
+  <p>La ESM 2024 del CRTM recoge 7.143 encuestas válidas. Compara 84 zonas con siete indicadores. El saldo diario resta los viajes generados a los atraídos. En Tetuán es de <b>+122.272 viajes</b>. Incluye todos los modos de transporte.</p>
+  <p><a href="./#z=9&lat=40.49&lng=-3.68&c=crtm-esm24" target="_blank" rel="noopener">Abrir el mapa de movilidad en otra pestaña ↗</a></p>
+  <h3>Cómo interpretar el mapa</h3>
   <ul>
-    <li><b>Energía</b> — red de 400 y 220 kV, 657 recintos de subestación, 7 reactores nucleares,
-    678 gasoductos, 7 regasificadoras, 5 almacenamientos, 10 refinerías, eólica y fotovoltaica.</li>
-    <li><b>Agua</b> — 402 embalses con capacidad y volumen del parte semanal, 28 desaladoras,
-    4.784 depuradoras fundidas de tres fuentes (2.083 con capacidad y caudal), 1.551 potabilizadoras,
-    11 trazos de trasvase, 10.777 canales y 260 ríos con caudal en vivo, dentro de sus
-    <b>25 demarcaciones hidrográficas</b>.</li>
-    <li><b>Transporte</b> — 1.602 carreteras, 45 puertos, 440 terminales portuarias, 383 nodos de
-    mercancías, 405 estaciones de Cercanías y 418 trenes en circulación.</li>
-    <li><b>Sistema eléctrico</b> — demanda, mix de generación, emisiones, intercambios internacionales y
-    bombeo cada 5 minutos; el agregado del día y la previsión.</li>
-    <li><b>Riesgo</b> — sismos de la última semana y precios de 11.433 carburantes.</li>
+    <li><b>Activa una capa.</b> La leyenda explica los colores, los intervalos y las unidades. Algunas medidas se calculan sobre la geometría o los registros descargados.</li>
+    <li><b>Pulsa un objeto.</b> Consulta sus atributos y su procedencia. Un valor ausente se distingue del cero. Las imágenes externas dependen de la consulta que admita el proveedor.</li>
+    <li><b>Compara territorios.</b> Explora transporte público y aforos, red eléctrica y generación, embalses e inundaciones, usos del suelo, población y servicios municipales.</li>
   </ul>
-
-  <h3>De dónde sale cada dato</h3>
-  <p class="nota">Solo se cita al organismo que produce el dato. No hay agregadores en la cadena.</p>
+  <h3>Fuentes y reutilización</h3>
+  <p>Comprueba las fechas, la cobertura y las condiciones de cada fuente. La reutilización comercial de las tablas de la encuesta está pendiente de revisión.</p>
   <div class="organismos" id="organismos">
     <span class="org">MITECO</span><span class="org">IGN</span><span class="org">REE</span>
     <span class="org">MITMA</span><span class="org">Enagás</span><span class="org">CORES</span>
     <span class="org">CSN</span><span class="org">Renfe</span><span class="org">EMSC-CSEM</span>
   </div>
 
-  <h3>Cómo crece</h3>
-  <ul>
-    <li><b>Fichas que se rellenan solas.</b> Una presa no es solo capacidad y volumen: falta el año de
-    construcción, quién la promovió, su expediente y el enlace a su confederación. Eso lo completa un
-    agente, campo a campo, y <b>cada valor declara su procedencia</b>.</li>
-    <li><b>Un hueco declarado vale más que un número inventado.</b> Si falta el año de una presa, se deja
-    vacío con su nota. Rellenarlo con una estimación plausible arruina la base entera.</li>
-    <li><b>Nada se escribe a mano.</b> Todo entra por un script o por una ficha con su fuente. Si se
-    escribe a mano, no se puede regenerar y el repositorio se pudre.</li>
-  </ul>
-
-  <h3>Las reglas</h3>
-  <ul>
-    <li>El dato y su fecha viajan juntos: <b>una cifra sin periodo no es un dato</b>.</li>
-    <li>Lo que el dato no permite se declara: el Tajo-Segura solo llega a Alarcón porque el resto no está
-    mapeado; el caudal de los ríos es <b>modelado</b>, no aforado.</li>
-    <li>Licencia por capa, y aviso cuando mezclar ODbL con CC BY obliga a compartir igual.</li>
-  </ul>
-
-  <div class="pie-proy">
-    El detalle de cada organismo —qué publica, su URL, cómo se obtiene, licencia y limitaciones— está en
-    el botón <b>ⓘ Fuentes</b>. El proyecto completo, con el estudio de cada fuente, vive en el repositorio
-    privado <b>Ntizar/OpenInfraES</b>.<br>
-    Hecho con ❤️ por David Antizar.
-  </div>
+  <div class="pie-proy">OpenInfraES · David Antizar · <a href="https://www.crtm.es/">Powered by CRTM</a> para la movilidad de Madrid.</div>
 </div></div>
 
 <style>

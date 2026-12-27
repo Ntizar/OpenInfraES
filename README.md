@@ -1,23 +1,37 @@
-# OpenInfraES — el agrupador de datos de España para agentes
+# OpenInfraES · Infraestructuras y territorio de España
+
+Explora un municipio, compara redes de transporte y energía o consulta los datos desde un agente. El visor, el catálogo y el servidor MCP comparten identificadores para que puedas reproducir una consulta y comprobar su fuente.
+
+[**Abrir el visor**](https://openinfraes-ntizar-ntizar.apps.nan.builders/) · [Movilidad de Madrid](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=9&lat=40.49&lng=-3.68&c=crtm-esm24) · [Catálogo](https://openinfraes-ntizar-ntizar.apps.nan.builders/catalogo.html) · [Estado](https://openinfraes-ntizar-ntizar.apps.nan.builders/estado.html) · [Presentación](docs/PROYECTO.md) · [MCP](https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp)
+
+## ¿Qué zonas de Madrid atraen más viajes de los que generan?
+
+[![Saldo diario de viajes en las 84 zonas de transporte de Madrid según la ESM 2024 del CRTM](docs/img/madrid-esm24.png)](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=9&lat=40.49&lng=-3.68&c=crtm-esm24)
+
+En **Transporte → Encuestas de movilidad**, el azul indica que llegan más viajes de los que se generan, el naranja indica lo contrario y el amarillo agrupa los saldos cercanos a cero. Selecciona una zona para consultar los valores. Por ejemplo, **Tetuán** genera 339.493 viajes diarios y atrae 461.765. Su saldo es de **+122.272 viajes al día**.
+
+La ESM 2024 del CRTM reúne 7.143 encuestas válidas. Puedes alternar entre viajes generados, atraídos, saldo, cociente G/A, entrevistas válidas, error muestral y realización del trabajo de campo. Son estimaciones para todos los modos. Para estimar la demanda de una línea hacen falta también los flujos entre orígenes y destinos.
+
+[Powered by CRTM](https://www.crtm.es/) · [Resultados, tabla 29](https://crtm.es/media/b3djxhie/memoria-de-los-resultados-esm24.pdf#page=51) · [Datos y procedencia](datos/crtm-esm24_recibo.json) · [GeoJSON](datos/crtm-esm24.geojson)
+
+## Cómo leer el inventario
 
 **466 capas en 26 grupos temáticos** · 1.176.635 objetos · 2.393 campos distintos · 44 organismos · sin clave de API
 
-El agrupador de datos de infraestructura, territorio y economía de España hecho para que **cualquier agente construya proyectos con él**: un catálogo, un servidor MCP y un visor. Cada dato llega con su fuente, su fecha y su licencia; cuando no hay dato, se dice.
+La cifra anterior cuenta las capas del inventario que genera la tabla por temas. La [auditoría del 27 de diciembre de 2026](docs/AUDITORIA-VISOR.md) cuenta además las vistas disponibles en la interfaz. Encontró **664 entradas** entre 629 definiciones del visor y 35 colecciones OGC.
 
-[Visor](https://openinfraes-ntizar-ntizar.apps.nan.builders/) · [Servidor MCP](https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp) · [Catálogo navegable](https://openinfraes-ntizar-ntizar.apps.nan.builders/catalogo.html) · [Estado](estado.html) · [Índice de datos](docs/INDICE-DATOS.md) · [Cómo incorporar un dato](docs/INCORPORAR-DATOS.md) · [Recorrido para agentes](llms.txt) · [Auditoría del visor y encuesta de Madrid](docs/AUDITORIA-VISOR.md)
+| Entradas | Qué puedes consultar |
+|---:|---|
+| 407 | Colores según el valor o la categoría del registro. La ficha muestra el atributo individual. |
+| 51 | Longitud, superficie o número de registros por celda calculados a partir de la geometría. |
+| 205 | Servicios cartográficos, imágenes y redes de transporte. La consulta depende del proveedor. |
+| 1 | Tabla paginada de subastas sin coordenadas. |
 
-![OpenInfraES — el visor con embalses y depuradoras sobre el centro de España](docs/img/visor.png)
+[Inventario por capa](docs/auditoria-visor.csv) · [Guía del visor](docs/VISOR-USO.md) · [Copia estática](https://ntizar.github.io/OpenInfraES/)
 
-**Visor:** <https://openinfraes-ntizar-ntizar.apps.nan.builders> · **Copia estática:** <https://ntizar.github.io/OpenInfraES/>
+Consulta la fecha y la licencia de cada fuente antes de reutilizarla. La revisión detectó 137 registros sin geometría, un grupo vacío de redes DANA y cuatro capas del Catastro sin respuesta durante la prueba. Sigue pendiente confirmar las condiciones de uso comercial de las tablas de la ESM.
 
-## Qué es
-
-OpenInfraES reúne en un solo lugar la infraestructura de España que publican más de 40 organismos —IGN, MITECO, MITMA/NAP, INE, DGT, REE, AEMET, Adif, Renfe, Catastro, Eurostat…— y la sirve de dos maneras sobre los mismos datos:
-
-- **Un servidor MCP** en `https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp`: 58 herramientas sobre las mismas capas, más INE, energía en vivo, transporte público, viajes e inundaciones. Cinco herramientas genéricas (`es.capa.lista`, `es.capa.esquema`, `es.capa.consulta`, `es.capa.agregado`, `es.capa.cerca`) consultan el catálogo y los datos locales. [Consulta geográfica bajo demanda](docs/CONSULTA-GEOGRAFICA.md) explica cómo combinar hasta cuatro capas con `es.geo.federada`.
-- **Un visor** con las mismas capas sobre el mapa: ficha por objeto, agregados, comparador, buscador y chat en castellano.
-
-No es un mapa bonito ni un chatbot: es la capa de datos que un agente necesita para no montar cuarenta conectores otra vez ni rellenar con ceros lo que no existe.
+El servidor MCP ofrece 58 herramientas para consultar capas, filtrar objetos, agregar valores por territorio y comprobar la procedencia de los datos.
 
 ## Empieza en 30 segundos
 
