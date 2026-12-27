@@ -3,19 +3,19 @@
  "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
  "url": "https://open-meteo.com/",
  "licencia": "CC BY 4.0",
- "descargado": "2026-12-27T10:42:40Z",
- "actualizado": "2026-12-27T11:30",
+ "descargado": "2026-12-27T11:42:41Z",
+ "actualizado": "2026-12-27T12:30",
  "features": 52,
  "barbas": 242,
  "provincias": 52,
- "temperatura_media": 9.2,
+ "temperatura_media": 10.6,
  "mas_caliente": {
-  "provincia": "Almería",
-  "temperatura": 19.6
+  "provincia": "Málaga",
+  "temperatura": 20.6
  },
  "mas_frio": {
   "provincia": "Valladolid",
-  "temperatura": -0.6
+  "temperatura": 0.8
  },
  "nota": "Modelo interpolado, no estación oficial. Los avisos oficiales son la capa aemet-zonas.",
  "metodo": "una llamada por lotes a /v1/forecast (current) y rejilla IDW vectorial propia"
