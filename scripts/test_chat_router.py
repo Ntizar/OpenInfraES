@@ -64,6 +64,7 @@ class TestPreguntas(unittest.TestCase):
         ("¿cuándo se actualizó la red eléctrica?", "es.datos.fuente"),
         ("¿cuándo se actualizó la red eléctrica?", "es.energia.estado_ahora"),
         ("estaciones de cercanías de Alcalá de Henares", "es.transporte.ruta"),
+        ("movilidad con nuevas viviendas en Tetuán", "es.movilidad.zona"),
         ("aforos de la A-7 en El Ejido", "es.aforos.serie"),
         ("cobertura de aforos por año y provincia", "es.aforos.cobertura"),
         ("informe de aforos por provincia", "es.aforos.informe"),

@@ -13,7 +13,8 @@ class EstudiosMovilidad(unittest.TestCase):
         self.assertEqual(set(zonas), {f["properties"]["zt84"] for f in geo["features"]})
         self.assertEqual(len(zonas), 84)
         self.assertEqual(sum(d["n"] for d in zonas.values()), 221653)
-        self.assertEqual(sum("p2018" in d for d in zonas.values()), 50)
+        self.assertEqual(sum("p2018" in d and "padron" not in d for d in zonas.values()), 50)
+        self.assertEqual({k for k,d in zonas.items() if "padron" in d}, {str(7900+i) for i in range(1,22)})
         self.assertEqual(pack["anios"], list(range(2018, 2025)))
         estaciones = set()
         for k, d in zonas.items():
