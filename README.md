@@ -14,15 +14,25 @@ La ESM 2024 del CRTM reúne 7.143 encuestas válidas. Puedes alternar entre viaj
 
 [Powered by CRTM](https://www.crtm.es/) · [Resultados, tabla 29](https://crtm.es/media/b3djxhie/memoria-de-los-resultados-esm24.pdf#page=51) · [Datos y procedencia](datos/crtm-esm24_recibo.json) · [GeoJSON](datos/crtm-esm24.geojson)
 
+## Mapas recuperados
+
+| Mapa | Qué muestra |
+|---|---|
+| [Autobuses en proyecto](https://openinfraes-ntizar-ntizar.apps.nan.builders/#c=corredores-bus) | 537 itinerarios en proyecto y 5 en anteproyecto. Filtra por anexo y ruta para consultar 7.155 referencias a paradas aproximadas. Pueden repetirse entre rutas. [Método y límites](docs/CORREDORES-BUS.md). |
+| [Cubiertas solares de Madrid](https://openinfraes-ntizar-ntizar.apps.nan.builders/#c=solar-28079-2026) | En Territorio elige Madrid. Desde zoom 15 aparecen 22.331 polígonos municipales de 2026. La fuente identifica 290 fotovoltaicos y 6 térmicos. Los 22.035 restantes carecen de tipo confirmado. [Fuente y descarga](territorio/CAPAS-LOCALES.md). |
+| [Tráfico DGC](docs/TRAFICO-DGC.md) | En Tráfico puedes elegir estaciones y tramos de 2015 a 2021 y consultar vehículos diarios por tipo en la zona visible. Aforos mantiene la serie histórica por estación. |
+
+En móvil, abre **Capas → Activas** para quitar una capa, recuperar la leyenda o comparar dos capas. La cruz del panel vuelve al mapa y conserva la selección. Los botones Ampliar y Reducir cambian la altura del panel.
+
 ## Cómo leer el inventario
 
-**466 capas en 26 grupos temáticos** · 1.176.635 objetos · 2.393 campos distintos · 44 organismos · sin clave de API
+**467 capas en 26 grupos temáticos** · 1.177.177 objetos · 2.395 campos distintos · 45 organismos · sin clave de API
 
-La cifra anterior cuenta las capas del inventario que genera la tabla por temas. La [auditoría del 27 de diciembre de 2026](docs/AUDITORIA-VISOR.md) cuenta además las vistas disponibles en la interfaz. Encontró **664 entradas** entre 629 definiciones del visor y 35 colecciones OGC.
+La cifra anterior cuenta las capas del inventario que genera la tabla por temas. La [auditoría del 27 de diciembre de 2026](docs/AUDITORIA-VISOR.md) cuenta además las vistas disponibles en la interfaz. Encontró **666 entradas** entre 630 definiciones del visor, una capa municipal de cubiertas solares y 35 colecciones OGC.
 
 | Entradas | Qué puedes consultar |
 |---:|---|
-| 407 | Colores según el valor o la categoría del registro. La ficha muestra el atributo individual. |
+| 409 | Colores según el valor o la categoría del registro. La ficha muestra el atributo individual. |
 | 51 | Longitud, superficie o número de registros por celda calculados a partir de la geometría. |
 | 205 | Servicios cartográficos, imágenes y redes de transporte. La consulta depende del proveedor. |
 | 1 | Tabla paginada de subastas sin coordenadas. |
@@ -284,7 +294,7 @@ Estas no son estilo: cada una sale de un error que ya se cometió.
 - **Un cero falso es peor que un «no lo tengo».** Si el MITECO no publica un dato para un municipio, se dice; no se rellena con 0.
 - **Un municipio inventado es peor que ninguno.** El municipio se asigna por polígono del INE, nunca por proximidad.
 - **Fuente oficial y más nueva primero.** Cuando dos capas enseñan lo mismo, se queda la oficial y la otra se retira del visor.
-- **Nada repetido, todo accesible.** `scripts/duplicados.py` y `scripts/auditar_capas.py` lo comprueban: 466 capas en el visor, 0 identificadores y 0 etiquetas repetidas.
+- **Nada repetido, todo accesible.** `scripts/duplicados.py` y `scripts/auditar_capas.py` lo comprueban: 467 capas en el visor, 0 identificadores y 0 etiquetas repetidas.
 - **No se reinterpretan siglas.** Los códigos se traducen por (capa, campo): `yes` en un puente no es `yes` en una vía ciclista.
 - **El día de la semana no se supone.** El índice GTFS guarda tres perfiles (laborable, sábado, domingo); un festivo nacional usa el de domingo.
 - **Lo que se publica se verifica en lo que se sirve**, no en el repositorio: el HTML y el JavaScript pueden no coincidir.
@@ -320,15 +330,15 @@ El conjunto sin red corre en las solicitudes a `main`, antes del commit del refr
 
 | | |
 |---|---|
-| Capas en el visor | **629** (466 indexadas y 163 WMS) |
+| Capas en el visor | **630** (467 indexadas y 163 WMS) |
 | Consultas geográficas configuradas | 205 |
 | Grupos temáticos | **26** |
-| Objetos | **1.176.635** |
-| Campos distintos documentados | **2.393** |
-| Entradas en el catálogo | **488** |
-| Organismos citados | **44** |
+| Objetos | **1.177.177** |
+| Campos distintos documentados | **2.395** |
+| Entradas en el catálogo | **489** |
+| Organismos citados | **45** |
 | Capas servidas por WMS (imagen) | 163 |
-| Tamaño de `datos/` | 966 MB |
+| Tamaño de `datos/` | 984 MB |
 
 Las consultas configuradas incluyen capas ya presentes en el visor. Se cuentan por identificador y pueden depender de la disponibilidad del proveedor.
 
@@ -347,7 +357,7 @@ El refresco horario (GitHub Actions a los :07 UTC y la VM a los :42) intenta act
 
 ## Publicar y desplegar
 
-El [refresco de GitHub Actions](https://github.com/Ntizar/OpenInfraES/actions/workflows/refresco.yml) publica 46 ficheros en [datos-vivos](https://github.com/Ntizar/OpenInfraES/tree/datos-vivos). NaN Cloud comprueba si hay revisión nueva cada dos minutos y la activa sin reiniciar el servidor; si una descarga falla, mantiene la última copia aceptada. Se comprueba en `publicacion` dentro de [salud](https://openinfraes-ntizar-ntizar.apps.nan.builders/api/salud). Los cambios de código y los crons de la VM (`~/.hermes/scripts/openinfra-{vivo,diario,semanal}.sh`, con el cerrojo de `scripts/refresco_con_bloqueo.sh`) siguen publicando en `main`; tras un push, el contenedor puede devolver HTTP 503 unos minutos mientras redespliega, y la [copia estática](https://ntizar.github.io/OpenInfraES/) puede ir por detrás.
+El [refresco de GitHub Actions](https://github.com/Ntizar/OpenInfraES/actions/workflows/refresco.yml) publica un paquete ampliado de 102 ficheros en [datos-vivos](https://github.com/Ntizar/OpenInfraES/tree/datos-vivos). NaN Cloud comprueba si hay revisión nueva cada dos minutos y la activa sin reiniciar el servidor; si una descarga falla, mantiene la última copia aceptada. Se comprueba en `publicacion` dentro de [salud](https://openinfraes-ntizar-ntizar.apps.nan.builders/api/salud). Los cambios de código y los crons de la VM (`~/.hermes/scripts/openinfra-{vivo,diario,semanal}.sh`, con el cerrojo de `scripts/refresco_con_bloqueo.sh`) siguen publicando en `main`; tras un push, el contenedor puede devolver HTTP 503 unos minutos mientras redespliega, y la [copia estática](https://ntizar.github.io/OpenInfraES/) puede ir por detrás.
 
 [Despliegue en NaN Cloud](docs/despliegue-nan-cloud.md) · [Operación de la VM](docs/HERMES.md) · [Guía de trabajo](GUIA.md)
 

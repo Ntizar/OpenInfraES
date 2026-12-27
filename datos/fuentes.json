@@ -2254,6 +2254,23 @@
    "origen_detalle": "Servicio web del organismo",
    "bytes": 24045
   },
+  "corredores-bus": {
+   "capa": "corredores-bus",
+   "titulo": "Concesiones de autobús · rutas en proyecto",
+   "fuente": "Ministerio de Transportes y Movilidad Sostenible",
+   "editor": "Dirección General de Transporte por Carretera y Ferrocarril",
+   "licencia": "Reutilización pública sujeta a Ley 37/2007. Condiciones específicas sin verificar.",
+   "features": 542,
+   "metodo": "Itinerario destacado del GeoPDF, ETRS89 UTM 30N a WGS84, simplificación de 12 m.",
+   "descargado": "2026-12-21T15:00:22+00:00",
+   "actualizado": null,
+   "aviso": "Trazados de proyecto. El archivo C01 indica C08 en su cartela. Sin adjudicación verificada.",
+   "url": "https://www.transportes.gob.es/transporte-terrestre",
+   "origen": "pdf",
+   "origen_txt": "PDF",
+   "origen_detalle": "Documento PDF del organismo",
+   "bytes": 19180875
+  },
   "paradas-autobus": {
    "capa": "paradas-autobus",
    "titulo": "Paradas de autobús",
@@ -8273,5 +8290,5 @@
    "kb": 18
   }
  },
- "total_capas": 488
+ "total_capas": 489
 }

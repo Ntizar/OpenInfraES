@@ -1,0 +1,208 @@
+{
+  "total": 22331,
+  "tipologias": {
+    "Solar sin distinguir": 22035,
+    "Fotovoltaica": 290,
+    "Térmica": 6
+  },
+  "fuente": "Ayuntamiento de Madrid · Geoportal",
+  "licencia": "CC BY 4.0",
+  "fecha": "2026-03-30",
+  "url": "https://geoportal.madrid.es/IDEAM_WBGEOPORTAL/dataset.iam?id=SPA_28079_PANELES_SOLARES_2026",
+  "descarga": "https://geoportal.madrid.es/fsdescargas/IDEAM_WBGEOPORTAL/SATELITE/PANELES_SOLARES/PR_2026/Paneles_Solares_2026.zip",
+  "sha256": "3b57c707ff496eed6cfa7291475ee5a5b29572fde52bd7c6ea08abaf29e902ac",
+  "partes": [
+    {
+      "slug": "0",
+      "fichero": "00.geojson.gz",
+      "n": 1395,
+      "bbox": [
+        -3.8220479,
+        40.3208531,
+        -3.7014263,
+        40.3837732
+      ],
+      "sha256": "279ed9c0c44e25fb1680bedde2165a12f6d970568d4ad348ec3fa713a0b7385a"
+    },
+    {
+      "slug": "1",
+      "fichero": "01.geojson.gz",
+      "n": 1396,
+      "bbox": [
+        -3.8359489,
+        40.3837686,
+        -3.7018022,
+        40.4484367
+      ],
+      "sha256": "37d19ad688db241c560052efc7caa48c53b8ea567861ef8f10c88197f8c8e8ac"
+    },
+    {
+      "slug": "2",
+      "fichero": "02.geojson.gz",
+      "n": 1395,
+      "bbox": [
+        -3.7019185,
+        40.3198878,
+        -3.6642249,
+        40.394968
+      ],
+      "sha256": "51021b3166562fd579d34f8a6652d4af03b245e9778d8d0eadffad92dfa29af5"
+    },
+    {
+      "slug": "3",
+      "fichero": "03.geojson.gz",
+      "n": 1396,
+      "bbox": [
+        -3.7019019,
+        40.3948937,
+        -3.6651865,
+        40.4485443
+      ],
+      "sha256": "853c29d6761b4f56168c6c272b617dd59183e1c469895dc439bf5e9bae75a924"
+    },
+    {
+      "slug": "4",
+      "fichero": "04.geojson.gz",
+      "n": 1395,
+      "bbox": [
+        -3.8348776,
+        40.4484378,
+        -3.7142663,
+        40.4688796
+      ],
+      "sha256": "833d04c1764803447b172fe0722c0fac118f6e8a369c6c278d06d01cfbb26930"
+    },
+    {
+      "slug": "5",
+      "fichero": "05.geojson.gz",
+      "n": 1396,
+      "bbox": [
+        -3.8381612,
+        40.4687206,
+        -3.714397,
+        40.5356065
+      ],
+      "sha256": "6674fec27c15ba9e28c6570a07731493eb0f6a962209d1f1aa13d2df29387b35"
+    },
+    {
+      "slug": "6",
+      "fichero": "06.geojson.gz",
+      "n": 1396,
+      "bbox": [
+        -3.7145052,
+        40.4483596,
+        -3.6652144,
+        40.490873
+      ],
+      "sha256": "a3fd0a59ece748e3321890e045f78945ad91d30bf76b822b779fcf87f4889565"
+    },
+    {
+      "slug": "7",
+      "fichero": "07.geojson.gz",
+      "n": 1396,
+      "bbox": [
+        -3.7143682,
+        40.4906385,
+        -3.6640763,
+        40.5624106
+      ],
+      "sha256": "00df89d7a51ebd10076a6156d4ad24463434026077d91c0e1b25c3e7c15e2374"
+    },
+    {
+      "slug": "8",
+      "fichero": "08.geojson.gz",
+      "n": 1395,
+      "bbox": [
+        -3.6653086,
+        40.3226783,
+        -3.6158652,
+        40.3996468
+      ],
+      "sha256": "c789fa2e71095df2286de527036bf6ca1b85fc853c1d9add2f986a72f4e5d8b6"
+    },
+    {
+      "slug": "9",
+      "fichero": "09.geojson.gz",
+      "n": 1396,
+      "bbox": [
+        -3.6652405,
+        40.3994917,
+        -3.6163728,
+        40.4463425
+      ],
+      "sha256": "185f529424b44594e172c6ab17c8417c0d2cfafc889b373bdf46a673ded75c3c"
+    },
+    {
+      "slug": "10",
+      "fichero": "10.geojson.gz",
+      "n": 1396,
+      "bbox": [
+        -3.6163951,
+        40.3232689,
+        -3.5421244,
+        40.395752
+      ],
+      "sha256": "135ebc6425d31479f7f0ea85e0430689ddfd4796acec8e140849a55024b1ea7b"
+    },
+    {
+      "slug": "11",
+      "fichero": "11.geojson.gz",
+      "n": 1396,
+      "bbox": [
+        -3.6163852,
+        40.3955738,
+        -3.5206042,
+        40.4471174
+      ],
+      "sha256": "adb2a4268a5da0d89376d652247de2efa540c1421a05cc114ee38669171b42c4"
+    },
+    {
+      "slug": "12",
+      "fichero": "12.geojson.gz",
+      "n": 1395,
+      "bbox": [
+        -3.6653059,
+        40.4462734,
+        -3.6208438,
+        40.4721036
+      ],
+      "sha256": "f0b823f6823c28e7d3464db3737918ea77f4c7bf76a243559a43a8ed07857c3f"
+    },
+    {
+      "slug": "13",
+      "fichero": "13.geojson.gz",
+      "n": 1396,
+      "bbox": [
+        -3.665313,
+        40.4720392,
+        -3.6209566,
+        40.5215235
+      ],
+      "sha256": "1b2e2ac5bd781958e1570b9a4ca53359987d5d32c168cf619b6c867545022bf2"
+    },
+    {
+      "slug": "14",
+      "fichero": "14.geojson.gz",
+      "n": 1396,
+      "bbox": [
+        -3.6210285,
+        40.4462761,
+        -3.5332584,
+        40.4818307
+      ],
+      "sha256": "9d551b2eeb82c72e727c463a444e670e610ea08284398a2a3e8448030a4e832c"
+    },
+    {
+      "slug": "15",
+      "fichero": "15.geojson.gz",
+      "n": 1396,
+      "bbox": [
+        -3.6206045,
+        40.48382,
+        -3.5430247,
+        40.5388818
+      ],
+      "sha256": "443ec1ba9eee1fc7e59563d30de8ecdaa11ded03787a9182b411e160ce336e1c"
+    }
+  ]
+}

@@ -29,7 +29,7 @@
   * { box-sizing:border-box; }
   html, body { margin:0; height:100%; overflow:hidden; background:var(--fondo);
     font-family:"Segoe UI",Inter,system-ui,Arial,sans-serif; color:var(--tinta); }
-  #mapa { position:absolute; inset:0; background:var(--fondo); }
+  #mapa { position:absolute; inset:0; overflow:hidden; isolation:isolate; background:var(--fondo); }
 
   /* El IGN gris solo viene en claro. En vez de invertirlo (que aplasta la geografía
      y deja el mapa en negro sin costas) se desatura y se oscurece: queda una base
@@ -526,6 +526,8 @@
   #panel-dato .pd-cerca a em.pd-n { font-style:normal; color:var(--suave); font-size:10px; }
 
   /* filtro de capa (comunidad, provincia...): vive en el panel, debajo de la lista */
+  #filtro-corredores {padding:8px 14px;color:var(--txt);font-size:12px}
+  #filtro-corredores select {width:100%;margin:3px 0;padding:5px;border:1px solid var(--borde);border-radius:6px;color:inherit;background:var(--panel-solido)}
   #filtro-capa { padding:9px 16px 11px; border-top:1px solid var(--borde);
     display:flex; gap:8px; align-items:center; }
   #filtro-capa[hidden] { display:none; }
@@ -988,6 +990,33 @@
   #selector-atlas button {color:var(--cian)}
   #capas .cerrado #selector-atlas {display:none}
   #capas .cerrado > .chip { display:none }
+#cab-hoja{display:none}
+#mesa .herramientas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#mesa .herramientas button{padding:4px;min-height:44px;white-space:normal;font-size:12px}
+#leyenda #leyenda-x{position:sticky;float:right;top:0;z-index:5;background:var(--panel-solido)}
+#panel-dato-x,#cerrar-info-der{z-index:5}
+#hud .lista-activa{overscroll-behavior:contain}
+#hud .activa-item input{width:20px;height:20px}
+
+#mesa{flex:1;overflow:hidden}
+#lista-activa{flex:1;overflow-y:auto}
+#mesa .activa-item label,#mesa .activa-item span{min-width:0;overflow-wrap:anywhere}
+#mesa button[data-quitar],#cerrar-hoja{flex:none;width:44px;height:44px;display:grid;place-items:center;padding:0;color:#38bdf8;font:24px/1 system-ui}
+#filtro-corredores{max-height:24dvh;overflow:auto;flex:none;color:var(--tinta)}
+#hud:is(.opciones,.lugares) #filtro-corredores,#hud:has(#mesa:not([hidden]),#territorial:not([hidden])) :is(#filtro-corredores,#filtro-capa){display:none!important}
+@media(min-width:821px){#leyenda,#panel-dato,#info-der{top:16px}}
+@media(max-width:820px){
+ .leaflet-top.leaflet-left{top:env(safe-area-inset-top,0px)}
+ #hud{touch-action:pan-y;overscroll-behavior:contain;max-height:calc(100dvh - env(safe-area-inset-top) - 6px)}
+ #hud :is(input,select,textarea){font-size:16px!important}
+ #cab-hoja{display:flex;flex:none;align-items:center;justify-content:space-between;padding:0 10px;position:sticky;top:0;background:var(--panel-solido);z-index:4;border-radius:20px 20px 0 0}
+ #hud #cab-hoja button{display:grid;place-items:center;min-height:44px;background:transparent;border:0;color:var(--cian);touch-action:manipulation}
+ #hud #asa-hud{height:44px;width:auto;margin:0;font:600 14px system-ui}
+ #asa-hud:after{display:none}
+ body.hud-abierto :is(#leyenda,#panel-dato,#info-der){visibility:hidden}
+ #hud:has(#mesa:not([hidden])){min-height:min(420px,96dvh)}
+ #mesa .herramientas{flex:none}
+}
 </style>
 <style>
 #visor-sismos {padding:0;width:min(1400px,96vw);height:94dvh;max-height:100dvh;max-width:100vw;background:#09131e;border:1px solid var(--borde);border-radius:14px}
@@ -1008,6 +1037,11 @@
 #territorial #selector-atlas #anadir-atlas{background:var(--cian);color:var(--fondo);font-weight:650}
 #territorial button:disabled{opacity:.5;cursor:default}
 #territorial #nota-atlas{overflow-wrap:anywhere;line-height:1.45}
+#territorial .capas-locales{margin:14px 0;color:var(--tinta);border-top:1px solid var(--borde)}
+#territorial .capas-locales summary{padding:12px 0;cursor:pointer;font:600 14px system-ui}
+#territorial .capas-locales small{display:block;color:var(--suave);line-height:1.55}
+#territorial .capas-locales a{color:var(--cian)}
+#territorial .capas-locales input[type=checkbox]{width:18px;height:18px;min-height:18px!important;margin:0;flex:none}
 #territorial #n-atlas{float:right;color:var(--cian)}
 @media(max-width:820px){
  #visor-sismos{width:100vw;height:100dvh;border:none;border-radius:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
@@ -1098,7 +1132,7 @@ body :is(#leyenda-x,#panel-dato-x,#salud-x,#preguntas-x,#cerrar-info-der,a.leafl
 </dialog>
 <div id="hud">
   <button id="volver-mapa">Ver mapa</button>
-  <div id="asa-hud" title="Tocar para agrandar o encoger"></div>
+  <div id="cab-hoja"><button id="asa-hud" aria-label="Cambiar altura del panel" aria-expanded="false">Ampliar</button><button id="cerrar-hoja" aria-label="Cerrar panel">×</button></div>
   <div id="cabeza">
     <div class="marca"><span class="punto-vivo"></span><h1>Infraestructura España</h1></div>
     <div class="sub" id="sub-hud">—</div>
@@ -1106,6 +1140,7 @@ body :is(#leyenda-x,#panel-dato-x,#salud-x,#preguntas-x,#cerrar-info-der,a.leafl
   </div>
   <div id="acciones">
     <button id="btn-estado" title="Estado del sistema eléctrico: en vivo, del día y previsión"><b>⚡</b>Energía</button>
+    <button id="btn-dgc" aria-expanded="false" title="Tramos y estaciones DGC 2015–2021"><b>↝</b>Tráfico</button>
     <button id="btn-series-dgc" aria-haspopup="dialog" title="Aforos históricos de la DGC: serie por estación, selector de año y comparador"><b>↗</b>Aforos</button>
     <button id="btn-sismos" aria-haspopup="dialog" title="Terremotos y fallas activas por profundidad y fecha"><b>≋</b>Sismos</button>
     <button id="btn-punto" title="Consulta por punto: toca el mapa y sale qué hay alrededor" aria-pressed="false"><b>⌖</b>Punto</button>
@@ -1123,9 +1158,16 @@ body :is(#leyenda-x,#panel-dato-x,#salud-x,#preguntas-x,#cerrar-info-der,a.leafl
   <div id="resultados"></div>
   <div id="explorar"><button id="ver-catalogo" aria-pressed="true">Explorar</button><button id="ver-territorio" aria-pressed="false">Territorio</button><button id="ver-activas" aria-pressed="false">Activas · 0</button></div>
   <div id="buscar-capa"><input id="qc" type="search" aria-label="Buscar capas" placeholder="Capa, tema u organismo…" autocomplete="off"><b id="qc-n" aria-live="polite"></b><button id="qc-amb" class="chip on" type="button">En zona</button></div>
+  <section id="filtro-corredores" hidden>
+    <b>Concesiones de autobús</b>
+    <select id="bus-anexo" aria-label="Anexo de concesiones"></select>
+    <select id="bus-ruta" aria-label="Ruta de proyecto"></select>
+    <select id="bus-parada" aria-label="Parada de proyecto"></select>
+    <div id="bus-aviso" role="status"></div>
+  </section>
   <div id="capas"><p id="sin-capas" hidden>Sin coincidencias. Prueba otro término o desactiva «En zona».</p></div>
   <section id="mesa" hidden>
-    <div class="herramientas"><button id="comparar" class="principal">Comparar</button><button id="vaciar">Quitar todas</button></div>
+    <div class="herramientas"><button id="comparar" class="principal">Comparar</button><button id="recuperar-leyenda">Leyenda</button><button id="vaciar">Quitar todas</button></div>
     <p id="instruccion"></p><div id="lista-activa" class="lista-activa"></div>
   </section>
   <div id="filtro-capa" hidden></div>
@@ -1143,7 +1185,7 @@ body :is(#leyenda-x,#panel-dato-x,#salud-x,#preguntas-x,#cerrar-info-der,a.leafl
   <div class="pg-nota" id="preguntas-nota">Cargando…</div>
   <div id="preguntas-cuerpo"></div>
 </div></div>
-<div id="kpis"></div>
+
 <div id="leyenda" hidden></div>
 <div id="comparar-vuelo" hidden>
   <div><span></span> / PNOA actual <button type="button" aria-label="Cerrar comparación">×</button>
@@ -1197,6 +1239,8 @@ body :is(#leyenda-x,#panel-dato-x,#salud-x,#preguntas-x,#cerrar-info-der,a.leafl
   <h3>¿Dónde se concentran los viajes en Madrid?</h3>
   <p>La ESM 2024 del CRTM recoge 7.143 encuestas válidas. Compara 84 zonas con siete indicadores. El saldo diario resta los viajes generados a los atraídos. En Tetuán es de <b>+122.272 viajes</b>. Incluye todos los modos de transporte.</p>
   <p><a href="./#z=9&lat=40.49&lng=-3.68&c=crtm-esm24" target="_blank" rel="noopener">Abrir el mapa de movilidad en otra pestaña ↗</a></p>
+  <h3>Tráfico, autobuses y cubiertas solares</h3>
+  <p>En Tráfico puedes consultar estaciones y tramos de 2015 a 2021. En Transporte hay 542 itinerarios de autobús en proyecto o anteproyecto. Las paradas son aproximadas. En Territorio elige Madrid para consultar 22.331 polígonos solares de 2026 a partir del zoom 15.</p>
   <h3>Cómo interpretar el mapa</h3>
   <ul>
     <li><b>Activa una capa.</b> La leyenda explica los colores, los intervalos y las unidades. Algunas medidas se calculan sobre la geometría o los registros descargados.</li>
@@ -1248,6 +1292,7 @@ body :is(#leyenda-x,#panel-dato-x,#salud-x,#preguntas-x,#cerrar-info-der,a.leafl
 <script src="seguridad.js?v=2026-11-29a"></script>
 <script src="territorio/espana.js?v=unico1"></script>
 <script src="territorio/municipios.js?v=unico1"></script>
+<script src="territorio/capas-locales.js?v=1"></script>
 <script src="territorio/visor.js?v=territorio3"></script>
 <script>
 /* ---------------------------------------------------------------------------------------------
@@ -1841,7 +1886,7 @@ function engancharGrupo() {
    el dato es, cuanto tiene, de que organismo sale y con que licencia. Sale de
    datos/fuentes.json, no de una tabla escrita a mano. */
 const INFO_DER = document.getElementById("info-der");
-function cerrarInfoDer() { INFO_DER.classList.remove("on"); actualizarLeyenda(); }
+function cerrarInfoDer() { INFO_CAPA=null; INFO_DER.classList.remove("on"); actualizarLeyenda(); }
 document.getElementById("cerrar-info-der").addEventListener("click", cerrarInfoDer);
 
 
@@ -1905,7 +1950,6 @@ function bloqueResumen(id) {
   const a = analizarCapa(id);
   if (!a) return "";
   const capa = CAPAS.find(x => x.id === id);
-  INFO_CAPA = id;
   let h = "";
   // categoricos: top 5 por campo, maximo 2 campos para no hacer un muro
   let nCat = 0;
@@ -1943,6 +1987,8 @@ function bloqueResumen(id) {
 }
 
 function abrirInfoCapa(id) {
+  if(matchMedia("(max-width:820px)").matches)plegarHud(false);
+  INFO_CAPA=id;
   cerrarPanelesDerecha("info");
   const c = CAPAS.find(x => x.id === id);
   if (!c) return;
@@ -1999,6 +2045,7 @@ function abrirInfoCapa(id) {
   if (f.licencia) h += `<div class="dato"><span>licencia</span><span>${esc(String(f.licencia).slice(0,34))}</span></div>`;
   if (f.metodo) h += `<div class="dato"><span>cómo</span><span>${esc(String(f.metodo).slice(0,44))}</span></div>`;
   const urlFuente = urlSegura(f.url);
+  if (c.provinciaLocal && c.nota) h += `<div class="nota">${esc(c.nota)}</div>`;
   if (urlFuente) h += `<div class="nota"><a href="${urlFuente}" target="_blank" rel="noopener">fuente oficial ↗</a></div>`;
   h += bloqueResumen(id) || (c.tipo === "wms"
     ? '<div class="nota">Imagen WMS. Pulsa sobre el mapa para consultar la fuente. Sin recuento local.</div>'
@@ -2631,6 +2678,9 @@ const CAPAS = [
      catálogo de siempre, y los agentes las encienden con la misma acción `capa` que las demás. */
   { id:"tm-paradas", grupo:"Transporte",subgrupo:"Redes y servicios multimodales", label:"Paradas · todos los modos (NAP)", tipo:"tm", tm:"paradas",
     on:false, color:"#94a3b8", objetos:207943, nota:"207.943 paradas de todas las redes" },
+  { id:"corredores-bus", grupo:"Transporte",subgrupo:"Transporte por autobús", label:"Concesiones de autobús · rutas en proyecto", tipo:"linea", on:false,
+    colorCampo:"fase", colores:{"Proyecto":"#0284c7","Anteproyecto":"#f97316"}, color:"#0066eb", fichero:"datos/corredores_bus.geojson", peso:3, opacidad:.85,
+    popupTitulo:"nombre", nota:"Anexo III · trazados de proyecto, sin confirmar adjudicación ni servicio" },
   { id:"tm-bus", grupo:"Transporte",subgrupo:"Transporte por autobús", label:"Líneas de autobús · NAP", tipo:"tm", tm:"bus",
     on:false, color:"#f59e0b", objetos:31970, nota:"rutas de autobús de todas las redes" },
   { id:"tm-rail", grupo:"Transporte",subgrupo:"Transporte ferroviario", label:"Tren, metro y tranvía · NAP", tipo:"tm", tm:"rail",
@@ -4062,8 +4112,9 @@ for (const c of CAPAS) {
 
 // Version de los datos: se sube al regenerar los geojson. Sin ella el navegador puede seguir
 // sirviendo de cache un fichero viejo y los cambios no aparecen por mucho que recargues.
-const VER_DATOS = "2026-12-27lectura";
+const VER_DATOS = "2026-12-27mapas";
 
+capasLocales.registrar(CAPAS);
 const grupos = {}, capas = {}, conteo = {}, elementos = {}, datos = {}, INDICE = [];
 let INFO_CAPA = null;   // la capa cuyo resumen está abierto en el panel derecho (no se suelta)
 // IDEE: catálogo común con scripts/geo_federada.py. Sólo se consulta la ventana visible.
@@ -4276,6 +4327,7 @@ const limiteCantabria = controles.get("cantabria").closest(".fila");
 const grupoCantabria = limiteCantabria.closest(".grupo");
 limitesTerritoriales.append(limiteCantabria, controles.get("cantabria-municipios").closest(".fila"));
 // El grupo compartido contiene también los indicadores nacionales y de Madrid.
+const mostrarLocales=capasLocales.organizar(panel,controles,limitesTerritoriales,abrirInfoCapa);
 grupoCantabria.remove();
 const filasTerritorio=[...grupoCantabria.querySelectorAll(".fila")];
 for(const id of ["cantabria","cantabria-municipios"]){
@@ -4293,7 +4345,8 @@ function abrirMesa(ver, atlas = false) {
   panel.hidden = $("#buscar-capa").hidden = ver || atlas;
   $("#ver-activas").setAttribute("aria-pressed", String(ver));
   $("#ver-catalogo").setAttribute("aria-pressed", String(!ver && !atlas));
-  if (ver) pintarMesa(seleccionadas());
+  if (ver) { pintarMesa(seleccionadas()); $("#lista-activa").scrollTop=0; }
+  $("#hud").scrollTop=0;
 }
 function pintarMesa(lista) {
   const firma = lista.map(c => c.id).join(",");
@@ -4301,22 +4354,24 @@ function pintarMesa(lista) {
   firmaMesa = firma;
   $("#ver-activas").textContent = "Activas · " + lista.length;
   for (const [nombre, grupo] of Object.entries(grupos)) {
-    const n = grupo.filter(c => controles.get(c.id).checked).length;
+    const n = grupo.filter(c => controles.get(c.id)?.checked).length;
     if (nombre === "Territorio") continue; // Pestaña independiente, sin contador de carpeta.
-    const cuenta = controles.get(grupo[0].id).closest(".grupo").querySelector(".cuenta");
+    const cuenta = controles.get(grupo[0].id)?.closest(".grupo")?.querySelector(".cuenta");
+    if(!cuenta)continue;
     cuenta.textContent = n ? n + " / " + grupo.length : grupo.length;
     cuenta.style.color = n ? "var(--cian)" : "";
   }
   pareja = pareja.filter(id => controles.get(id)?.checked);
   if (lista.length <= 2) pareja = lista.map(c => c.id);
   else if (mesa.hidden) pareja = [];
-  $("#instruccion").textContent = lista.length < 2 ? "Añade dos capas desde el catálogo para compararlas." :
+  $("#instruccion").textContent = !lista.length ? "No hay capas activas. Añade una desde Explorar o Territorio." : lista.length < 2 ? "Añade dos capas desde el catálogo para compararlas." :
     "Marca dos capas para alternarlas o verlas juntas sobre el mapa.";
   $("#lista-activa").innerHTML = lista.map(c =>
     '<div class="activa-item"><label><input type="checkbox" data-par="' + esc(c.id) + '"' +
     (pareja.includes(c.id) ? " checked" : "") + '><span>' + esc(c.label) +
     '<small>' + esc(c.grupo) + '</small></span></label><button data-quitar="' + esc(c.id) +
     '" aria-label="Quitar ' + esc(c.label) + '">×</button></div>').join("");
+  $("#recuperar-leyenda").disabled=!lista.some(c=>!c.soloTabla);
   $("#vaciar").disabled = !lista.length;
   actualizarPareja();
 }
@@ -4334,7 +4389,7 @@ function mostrarConjunto(ids) {
   actualizarLeyenda();
   estado();
 }
-$("#ver-activas").onclick = () => abrirMesa(true);
+$("#ver-activas").onclick = () => abrirMesa(mesa.hidden);
 $("#ver-catalogo").onclick = () => abrirMesa(false);
 mesa.onchange = e => {
   if (e.target.dataset.par) {
@@ -4344,6 +4399,12 @@ mesa.onchange = e => {
 };
 mesa.onclick = e => {
   if (e.target.dataset.quitar) ponerCapa(e.target.dataset.quitar, false);
+};
+$("#recuperar-leyenda").onclick=()=>{
+  cerrarPanelesDerecha("leyenda");
+  window.__leyendaOff=false;
+  actualizarLeyenda();
+  plegarHud(false);
 };
 $("#vaciar").onclick = () => mostrarConjunto([]);
 function modoAB(modo) {
@@ -4457,7 +4518,7 @@ if (btAmb) {
 
 /* Con ?v= y no Date.now(): la URL es estable y el navegador puede cachear el fichero. Con un
    sello de tiempo se vuelve a bajar en cada visita y no hay caché que valga. */
-fetch("datos/ambitos.json?v=" + VER_DATOS)
+const cargaAmbitos=fetch("datos/ambitos.json?v=" + VER_DATOS)
   .then(r => r.json())
   .then(d => {
     AMBITOS = {...d.capas, ...areasMadrid};
@@ -4812,9 +4873,9 @@ function indicadores(D) {
   if (agr.carburantes) {
     const c = agr.carburantes;
     anade({ id: "carburante", dominio: "transporte", icono: "⛽",
-      valor: nf1(Number(c.gasoleo_mediana)) + " €", etiqueta: "gasóleo A · mediana de hoy",
-      nota: nf(c.n) + " surtidores",
-      ventana: "foto del día · precios comunicados al MITECO",
+      valor: nf1(Number(c.gasoleo_mediana)) + " €", etiqueta: "gasóleo A · mediana",
+      nota: (c.fecha || "Sin fecha") + " · " + nf(c.n) + " surtidores",
+      ventana: "Último dato disponible · " + (c.fecha || "sin fecha") + " · MITECO",
       detalle: [["Gasóleo A · mediana", nf1(Number(c.gasoleo_mediana)) + " €/l"],
                 ["Gasóleo A · mín/máx", nf1(Number(c.gasoleo_min)) + " – " + nf1(Number(c.gasoleo_max)) + " €/l"],
                 ...(c.gasolina_mediana != null
@@ -4933,7 +4994,7 @@ function rotarKPI() {
 }
 
 function pintarKPIs() {
-  if (!document.getElementById("kpis")) return;
+
   const v = VER_DATOS;
   const pide = f => fetch("datos/" + f + "?v=" + v).then(r => r.json()).catch(() => null);
   Promise.all([pide("entsoe_mix.json"), pide("omie_precio.json"), pide("ree_vivo.json"),
@@ -4944,32 +5005,8 @@ function pintarKPIs() {
       window.__cortes = agr?.cortes || {};
       if (ULTIMA_CON_COLOR) actualizarLeyenda();
       window.__KPI = { mix, omie, vivo, aemet, cat, agr, prov };
-      const pool = indicadores(window.__KPI);
-      if (!pool.length) return;
-      KPI_POOL = pool;
-      /* Al refrescar los datos (cada 5 min) se conservan los chips que ya estaban: la barra no
-         se baraja sola delante del visitante; solo rota cuando toca rotar. */
-      let siguientes = KPI_VISIBLES
-        .map(x => pool.filter(y => y.id === x.id)[0])
-        .filter(Boolean);
-      if (siguientes.length < 4) {
-        const libres = pool.filter(x => !siguientes.some(y => y.dominio === x.dominio));
-        siguientes = siguientes.concat(reparteIndicadores(libres, 4 - siguientes.length));
-      }
-      KPI_VISIBLES = fijos.length ? pool.filter(x => fijos.includes(x.id)) : siguientes.slice(0, 4);
-      pintarBarraKPIs();
     });
 }
-
-const barraKPI = document.getElementById("kpis");
-if (barraKPI) {
-  const pausa = v => { KPI_PAUSA = v; };
-  barraKPI.addEventListener("mouseenter", () => pausa(true));
-  barraKPI.addEventListener("mouseleave", () => pausa(false));
-  barraKPI.addEventListener("focusin", () => pausa(true));
-  barraKPI.addEventListener("focusout", () => pausa(false));
-}
-setInterval(rotarKPI, 18000);
 
 /* ---------------- paneles de los KPIs ----------------
    Un chip que no se puede pinchar es un adorno. Cada panel enseña el dato completo, de donde
@@ -5408,7 +5445,7 @@ function bloqueLeyenda(c){
   if(c.tema?.opciones?.length>1) h+='<div class="ly ly-chips">'+c.tema.opciones.map(([k,label])=>
     `<button class="chip${c.tema.campo===k?" on":""}" aria-pressed="${c.tema.campo===k}" data-id="${esc(c.id)}" data-metrica="${esc(k)}">${esc(label)}</button>`).join("")+'</div>';
   if(c.__error || c.__fondo || fueraDeBanda(c,mapa.getZoom()) || c.__aparcada || !fs.length) {
-    const mensaje=c.__error || (c.__fondo?"En espera. Apaga otra capa de puntos para verla.":c.__aparcada?"En espera por memoria disponible.":fueraDeBanda(c,mapa.getZoom())?"Ajusta el zoom entre "+(c.ocultaHasta||c.zoomMin||0)+" y "+c.zoomMax+".":c.__cargando?"Cargando los atributos…":"Sin objetos en esta vista.");
+    const mensaje=c.__error || (c.__fondo?"En espera. Apaga otra capa de puntos para verla.":c.__aparcada?"En espera por memoria disponible.":fueraDeBanda(c,mapa.getZoom())?"Ajusta el zoom entre "+(c.ocultaHasta||c.zoomMin||0)+" y "+(c.zoomMax??mapa.getMaxZoom())+".":c.__cargando?"Cargando los atributos…":"Sin objetos en esta vista.");
     return h+guia(c)+'<div class="ly-nota">'+esc(mensaje)+'</div>'+ubicar;
   }
   if(c.tema){
@@ -5961,6 +5998,7 @@ function cercanosA(c, lat, lon, km) {
    (que es automática) deja el sitio y vuelve cuando no hay panel. */
 function cerrarPanelesDerecha(excepto) {
   if (excepto !== "info") {
+    INFO_CAPA=null;
     const i = document.getElementById("info-der");
     if (i) i.classList.remove("on");
   }
@@ -6172,6 +6210,7 @@ function abrirPanelDato(p, c, latlng) {
   const panel = document.getElementById("panel-dato");
   const cuerpo = document.getElementById("panel-dato-cuerpo");
   if (!panel || !cuerpo) return;
+  panel.dataset.origen=c.id;
   delete panel.dataset.punto;   // una ficha normal sustituye al dossier de punto
   quitaMarcaPunto();
 
@@ -6233,7 +6272,16 @@ function abrirPanelDato(p, c, latlng) {
 
   // fuente oficial de la capa
   const f = c.fuenteAtlas || FUENTES?.capas?.[c.fuenteBase || c.id];
-  let pie = `<a href="estado.html?capa=${encodeURIComponent(c.id)}" target="_blank" rel="noopener">Fuente y estado del dato ↗</a>`;
+  let pie = c.provinciaLocal && c.fuenteAtlas ? "" : `<a href="estado.html?capa=${encodeURIComponent(c.id)}" target="_blank" rel="noopener">Fuente y estado del dato ↗</a>`;
+  if (c.id === "corredores-bus") {
+    const boe = (ref, texto) => `<a href="https://www.boe.es/buscar/doc.php?id=BOE-B-${ref}" target="_blank" rel="noopener">${texto} ↗</a>`;
+    if (p.anexo === "C01") {
+      pie += boe("2025-19523", "Anteproyecto de 2025 · corredor 8");
+      pie += boe("2012-28165", "Antecedente de 2012 · formalización VAC-220");
+    } else if (p.anexo === "C02") {
+      pie += boe("2025-13226", "Anteproyecto Madrid–Valencia de 2025 · corredor 12");
+    }
+  }
   if (f) {
     const urlF = urlSegura(f.url);
     const enlace = urlF
@@ -6285,7 +6333,7 @@ function abrirPanelDato(p, c, latlng) {
     pie += `<a href="${urlSegura(v)}" target="_blank" rel="noopener noreferrer">${esc(k)} ↗</a>`;
   if (!urlSegura(f?.url)) pie += '<span>Sin URL de fuente documentada</span>';
   const btnJson = `<a href="#" id="pd-json">Descargar este dato (JSON) ↓</a>`;
-  const btnCsv = `<a href="#" id="pd-csv">Descargar la capa (CSV) ↓</a>`;
+  const btnCsv = `<a href="#" id="pd-csv">${c.carpeta?"Descargar objetos cargados":"Descargar la capa"} (CSV) ↓</a>`;
 
   const fotoUrl = urlSegura(p.imagen);
   const foto = fotoUrl
@@ -7521,6 +7569,88 @@ function pintarVector(c, feats) {
    temporizador entre tandas; si llega otra pintura, la anterior se abandona (`__token`). */
 const TROZO_VECTOR = 1500;
 
+function configurarCorredores(c) {
+  const panel = $("#filtro-corredores"), anexo = $("#bus-anexo"), ruta = $("#bus-ruta");
+  const lista = $("#bus-parada"), aviso = $("#bus-aviso");
+  if (c.marcasBus) capas[c.id].removeLayer(c.marcasBus);
+  const marcas = c.marcasBus = L.layerGroup().addTo(capas[c.id]);
+  const renderer = c.rendererBus ||= L.svg({pane:"markerPane"});
+  let paradas;
+  panel.hidden = !c.__encendida;
+  anexo.replaceChildren(new Option("Todos los anexos", ""));
+  for (const id of new Set(c.__feats.map(f => f.properties.anexo))) anexo.add(new Option(id,id));
+  function mostrar(centrar) {
+    marcas.clearLayers();
+    lista.hidden = true;
+    const sub = c.__feats.filter(({properties:p}) => (!anexo.value || p.anexo === anexo.value) &&
+        (!ruta.value || p.pagina === Number(ruta.value)));
+    datos[c.id] = sub;
+    conteo[c.id] = sub.length;
+    $("#n-corredores-bus").textContent = nf(sub.length);
+    c.__claveVista = c.__pintadoEn = null;
+    dibujarVector(c,sub);
+    actualizarLeyenda();
+    estado();
+    aviso.textContent = sub.length + " rutas · Elige un itinerario para ver sus paradas.";
+    if (centrar && sub.length) {
+      const bounds = L.latLngBounds([]);
+      for(const f of sub)bounds.extend(L.geoJSON(f).getBounds());
+      if(!bounds.isValid())return;
+      mapa.fitBounds(bounds,{paddingTopLeft:[innerWidth>800?355:25,115],paddingBottomRight:[50,65],maxZoom:13});
+    }
+    if (!ruta.value) return;
+    if (!paradas) {
+      aviso.textContent = "Cargando paradas…";
+      return;
+    }
+    const puntos = paradas[anexo.value+"-"+ruta.value] || [];
+    aviso.textContent = puntos.length + " paradas de proyecto · Posición aproximada según el anexo III.";
+    lista.replaceChildren(new Option("Ver una parada…",""));
+    lista.hidden = !puntos.length;
+    const markers = puntos.map(({nombre,coordinates:[lon,lat]},i) => {
+      const texto = nombre || "Parada sin nombre confirmado";
+      lista.add(new Option(texto,i));
+      const m = L.circleMarker([lat,lon],{renderer,radius:6,weight:2,color:"#132d44",fillColor:"#ffcb45",fillOpacity:1})
+        .bindTooltip(esc(texto),{direction:"top",offset:[0,-6]})
+        .bindPopup(esc(texto)+"<br>"+esc(sub[0].properties.nombre)+"<br>Anexo "+esc(anexo.value)+" · pág. "+Number(ruta.value))
+        .addTo(marcas);
+      m.on("click",()=>{ lista.value=String(i); });
+      return m;
+    });
+    lista.onchange = () => {
+      if (!lista.value) return;
+      const m = markers[Number(lista.value)];
+      mapa.setView(m.getLatLng(),14,{animate:false});
+      m.openPopup();
+    };
+  }
+  function actualizarRutas() {
+    ruta.replaceChildren(new Option("Todas las rutas",""));
+    ruta.hidden = !anexo.value;
+    for (const {properties:p} of c.__feats) if (p.anexo === anexo.value) ruta.add(new Option(p.nombre,p.pagina));
+  }
+  anexo.onchange = () => { actualizarRutas(); mostrar(true); };
+  ruta.onchange = () => mostrar(true);
+  c.elegirProyecto = p => {
+    if (anexo.value !== p.anexo) {
+      anexo.value = p.anexo;
+      actualizarRutas();
+    }
+    ruta.value=String(p.pagina);
+    mostrar(false);
+  };
+  ruta.hidden = lista.hidden = true;
+  aviso.textContent = "Selecciona un anexo y una ruta para ver las paradas.";
+  fetch("datos/paradas_corredores.json?v="+VER_DATOS).then(r=>{
+    if(!r.ok) throw Error(r.status);
+    return r.json();
+  }).then(d=>{
+    paradas=d;
+    if (ruta.value && c.__feats && c.marcasBus===marcas && c.__encendida) mostrar(false);
+  }).catch(()=>{aviso.textContent="No se han podido cargar las paradas.";});
+}
+
+
 function dibujarVector(c, feats) {
   c.__factor = factorTrazo(mapa.getZoom());
   c.__tenue = undefined;
@@ -7589,7 +7719,11 @@ function objetoVector(c, grande, destino) {
           },
           onEachFeature: (f, layer) => {
             elementos[c.id].push(layer);
-            layer.on("click", e => { abrirFicha(f.properties || {}, c, e.latlng); L.DomEvent.stopPropagation(e); });
+            layer.on("click", e => {
+              if (c.elegirProyecto && !MODO_PUNTO) c.elegirProyecto(f.properties);
+              abrirFicha(f.properties || {}, c, e.latlng);
+              L.DomEvent.stopPropagation(e);
+            });
           },
           /* Una capa de líneas puede traer puntos sueltos: la red de hidrógeno son tres
              hidroductos y cinco estaciones de compresión, y sin `pointToLayer` Leaflet pinta
@@ -7676,7 +7810,10 @@ function aplicarFiltro() {
   datos[c.id] = sub;      // `datos` es lo que se ve: la leyenda y el panel cuentan eso, no el total
   conteo[c.id] = sub.length;
   const el = document.getElementById("n-" + c.id);
-  if (el) el.textContent = nf(sub.length);
+  if(el) {
+    el.textContent=c.__fallos?.size ? (sub.length?"Parcial":"Error") : nf(sub.length);
+    el.title=c.__fallos?.size?"Faltan bloques. Mueve el mapa para reintentar.":"";
+  }
   actualizarLeyenda();
   estado();
 }
@@ -7851,6 +7988,7 @@ function soltarDatos(c) {
     if (mapa._panes) delete mapa._panes["puntos-" + c.id];
   }
   c.__renderer = c.__dibujo = c.__panel = c.__marcas = c.__grupos = null;
+  if (c.marcasBus) { c.marcasBus.clearLayers(); c.elegirProyecto = null; }
   c.__feats = null; c.__idx = null; c.__pedidas = null; c.__bbox = null;
   indicesPuntos.delete(datos[c.id]);
   datos[c.id] = null; elementos[c.id] = [];
@@ -8033,8 +8171,12 @@ function pedirParte(c, p) {
   if (c.__pedidas[p.slug]) return c.__pedidas[p.slug];
   const pedidas = c.__pedidas;
   pedidas[p.slug] = descargarCapaEnTurno(c, c.label + " · " + (p.etiqueta || p.slug), async (t, signal) => {
-      const texto = await cargaVisor.texto(c.carpeta + "/" + p.fichero + "?v=" + VER_DATOS, t, signal);
+      const url=c.carpeta + "/" + p.fichero + "?v=" + VER_DATOS;
+      const texto=p.fichero.endsWith(".gz") ? await capasLocales.leerParte(await fetch(url,{signal})) : await cargaVisor.texto(url,t,signal);
+      if (signal.aborted || pedidas!==c.__pedidas) return [];
       const gj = JSON.parse(texto);
+      if(!Array.isArray(gj.features)) throw Error("GeoJSON inválido");
+      c.__fallos.delete(p.slug);
       sumarReal(c, texto.length);
       if (p.bbox) {   // caja acumulada de lo descargado: decide si la capa sigue en la vista
         const b = c.__bbox;
@@ -8045,6 +8187,7 @@ function pedirParte(c, p) {
     })
     .catch(e => {
       delete pedidas[p.slug];
+      if(e.name!=="AbortError" && pedidas===c.__pedidas)c.__fallos.add(p.slug);
       if (e.name !== "AbortError") console.warn("trozo no disponible:", c.id, p.fichero, e.message);
       return [];
     });
@@ -8126,6 +8269,7 @@ async function cargarPartesAlEntrar(c) {
   }
   c.__feats = [];
   c.__pedidas = {};
+  c.__fallos = new Set();
   c.__bbox = null;
   conteo[c.id] = c.__idx.total || 0;
   const fila = document.querySelector('[data-fila="' + c.id + '"]');
@@ -8151,7 +8295,7 @@ async function cargarPartesAlEntrar(c) {
   const signal = c.__peticion.signal;
   await cargarPartes(c, lista);
   if (signal.aborted) return;
-  if (!c.__feats.length) {
+  if (!c.__feats.length && !c.__fallos?.size) {
     const el = document.getElementById("n-" + c.id);
     if (el) el.textContent = "—";
     if(lista.length)c.__error="No se pudieron cargar los bloques de esta zona.";
@@ -8344,7 +8488,7 @@ function cargar(c) {
 
       datos[c.id] = feats;      // siempre: el panel derecho analiza el GeoJSON al abrirse
       refrescarDossierPunto();  // si hay una consulta por punto abierta, que cuente esta capa
-      c.__feats = feats;        // la copia completa: el filtro repinta desde aqui, sin red
+      c.__feats = feats; if(c.id==="corredores-bus") configurarCorredores(c);        // la copia completa: el filtro repinta desde aqui, sin red
       if(c.soloTabla){ if(c.__encendida)abrirInfoCapa(c.id); estado(); return; }
       cajaDeFeatsDiferida(c, feats);
       /* La pintura va a la cola (8 ms por turno) en vez de aquí: `pintarVector` de una capa de
@@ -8390,6 +8534,26 @@ function avisoZoom(texto) {
   clearTimeout(AVISO_ZOOM_T);
   AVISO_ZOOM_T = setTimeout(() => el.classList.remove("on"), 3500);
 }
+function enfocarMapa(c) {
+  if(c.id==="solar-28079-2026")return mapa.setView([40.46748,-3.68772],17,{animate:false});
+  const z = mapa.getZoom();
+  const min = c.ocultaHasta || c.zoomMin || 0;
+  const max = c.zoomMax || 18;
+  const a = AMBITOS?.[c.id];
+  let centro = mapa.getCenter(), zoom = z;
+  if (c.municipioLocal === "28079" && !L.latLngBounds([[40.31,-3.89],[40.65,-3.51]]).contains(centro)) {
+    centro = [40.4168,-3.7038];
+  } else if (a?.bbox?.length === 4 && ["provincia","ccaa"].includes(a.ambito)) {
+    const [w,s,e,n] = a.bbox;
+    const caja = L.latLngBounds([[s,w],[n,e]]);
+    if (!caja.contains(centro)) {
+      centro = caja.getCenter();
+      zoom = mapa.getBoundsZoom(caja);
+    }
+  }
+  mapa.setView(centro, Math.max(min, Math.min(max,zoom)), {animate:false});
+}
+
 function ponerCapa(id, on, silencioso) {
   const c = CAPAS.find(x => x.id === id);
   const chk = document.querySelector('[data-capa="' + id + '"]');
@@ -8398,6 +8562,12 @@ function ponerCapa(id, on, silencioso) {
     window.OpenInfraES?.transporte?.limpiarRuta();
     const otra = id === "tm-paradas" ? "paradas-autobus" : "tm-paradas";
     if (controles.get(otra)?.checked) ponerCapa(otra, false, silencioso);
+  }
+  if (id === "corredores-bus") $("#filtro-corredores").hidden = !on || !c.__feats;
+  if(!on){
+    const ficha=$("#panel-dato");
+    if(ficha.dataset.origen===id && !ficha.dataset.punto) ficha.hidden=true;
+    if(INFO_CAPA===id){INFO_CAPA=null;INFO_DER.classList.remove("on");}
   }
   if (chk.checked !== on) chk.checked = on;
   /* Teselas vectoriales del NAP: las pinta transporte-mapa.js en su propio canvas. No pasan por
@@ -8418,7 +8588,11 @@ function ponerCapa(id, on, silencioso) {
      España encendía el check y no aparecía nada, y el usuario concluía que la capa está vacía. */
   c.__manual = !!on;
   if (on) {
-    if (!silencioso && c.id==="crtm-esm24") {
+    if (!silencioso && c.id==="solar-28079-2026") {
+      const centro=mapa.getCenter();
+      if(L.latLngBounds([40.31,-3.84],[40.65,-3.51]).contains(centro)) mapa.setView(centro,Math.max(16,mapa.getZoom()),{animate:false});
+      else enfocarMapa(c);
+    } else if (!silencioso && c.id==="crtm-esm24") {
       mapa.fitBounds([[39.88,-4.59],[41.18,-3.04]],{animate:false,padding:[20,20]});
     } else if (!silencioso && c.zonaCM) {
       const [w,s,e,n] = areasMadrid[id].bbox;
@@ -8484,13 +8658,24 @@ function plegarHud(abierto) {
     BTN_HUD.setAttribute("aria-expanded", abierto ? "true" : "false");
     BTN_HUD.setAttribute("aria-label", abierto ? "Cerrar capas y controles" : "Capas y controles");
   }
-  if (!abierto) CAJON_HUD.classList.remove("alto");   // al cerrar vuelve a media hoja
+  if (!abierto) { CAJON_HUD.classList.remove("alto"); $("#asa-hud").textContent="Ampliar";$("#asa-hud").setAttribute("aria-expanded","false"); }   // al cerrar vuelve a media hoja
 }
 /* Asa de la hoja: un toque la sube al 92 % o la baja al 62 %. Dos posiciones no necesitan
    arrastre con inercia; el gesto de tocar es el que todo el mundo prueba primero. */
 const ASA_HUD = document.getElementById("asa-hud");
 if (ASA_HUD && CAJON_HUD) {
-  ASA_HUD.addEventListener("click", () => CAJON_HUD.classList.toggle("alto"));
+  ASA_HUD.onclick=()=>{
+    const alto=CAJON_HUD.classList.toggle("alto");
+    ASA_HUD.textContent=alto?"Reducir":"Ampliar";
+    ASA_HUD.setAttribute("aria-expanded",String(alto));
+  };
+  $("#cerrar-hoja").onclick=()=>plegarHud(false);
+  CAJON_HUD.addEventListener("keydown",e=>{if(e.key==="Escape")plegarHud(false)});
+  for(const tipo of ["touchstart","touchmove","gesturestart"]){
+    CAJON_HUD.addEventListener(tipo,e=>{
+      if((tipo==="gesturestart" || e.touches?.length>1) && e.cancelable)e.preventDefault();
+    },{passive:false});
+  }
 }
 $("#volver-mapa").onclick = () => plegarHud(false);
 $("#movil-nav").onclick = e => {
@@ -8502,7 +8687,8 @@ $("#movil-nav").onclick = e => {
   CAJON_HUD.classList.remove("alto");
   plegarHud(true);
   if (opcion === "lugares") cajaQ.focus();
-  if (opcion === "capas") abrirMesa(false);
+  if (opcion === "capas" && $("#territorial").hidden) abrirMesa(!mesa.hidden);
+  CAJON_HUD.scrollTop=0;
 };
 const BTN_VOLVER_MENU = document.getElementById("btn-volver");
 if (BTN_VOLVER_MENU) BTN_VOLVER_MENU.addEventListener("click", () => {
@@ -8521,7 +8707,7 @@ mapa.on("click", () => {
 
 document.querySelectorAll("[data-capa]").forEach(chk => {
   chk.addEventListener("change", e => {
-    ponerCapa(e.target.dataset.capa, e.target.checked);
+    if(!chk.onchange)ponerCapa(e.target.dataset.capa, e.target.checked);
   });
 });
 
@@ -8869,8 +9055,8 @@ function pintarFuentes() {
   const orden = new Map((window.CATALOGO?.orden_prioridad || []).map((id, i) => [id, i]));
   const directas = new Set(window.CATALOGO?.con_enlace_productor || []);
   const filas = [...CAPAS].sort((a,b) => (orden.get(a.id) ?? Infinity) - (orden.get(b.id) ?? Infinity)).map(c => {
-    const f = FUENTES.capas[c.fuenteBase || c.id] || {};
-    const n = conteo[c.id] ?? f.features;
+    const f = c.fuenteAtlas || FUENTES.capas[c.fuenteBase || c.id] || {};
+    const n = c.provinciaLocal && c.carpeta ? f.features : conteo[c.id] ?? f.features;
     const act = f.fecha_dato || f.actualizado || "—";
     return `<tr class="fila-f" data-f="${esc(c.id)}"><td><b>${esc(c.label)}</b><br><span class="lic">${esc(c.grupo)}</span></td>
       <td><b>${esc(f.organismo || f.fuente || "—")}</b>${
@@ -8888,7 +9074,7 @@ function pintarFuentes() {
       const id = tr.dataset.f;
       const sig = tr.nextElementSibling;
       if (sig && sig.classList.contains("det")) { sig.remove(); return; }
-      const f = (FUENTES.capas[id] || {});
+      const f = CAPAS.find(c=>c.id===id)?.fuenteAtlas || FUENTES.capas[id] || {};
       const cd = f.cadena || {};
       const fila = document.createElement("tr");
       fila.className = "det";
@@ -9362,6 +9548,16 @@ function aplicarUrl() {
       if (!chk || chk.checked === on) return;
       ponerCapa(x.id, on, true);
     });
+    if (quiere.size === 1 && !p.has("lat") && !p.has("lng") && !p.has("p")) {
+      const unica = CAPAS.find(x => quiere.has(x.id));
+      if (unica) {
+        enfocarMapa(unica);
+        const inicio = mapa.getCenter(), nivel = mapa.getZoom();
+        if (!AMBITOS) cargaAmbitos.then(() => {
+          if (unica.__encendida && mapa.getCenter().equals(inicio) && mapa.getZoom() === nivel) enfocarMapa(unica);
+        });
+      }
+    }
     aplicarBandaZoom();     // en lote: una sola pasada decide qué se dibuja con este zoom
     actualizarLeyenda();
     estado();
@@ -9395,6 +9591,7 @@ setInterval(() => {
   pintarKPIs();
 }, 5 * 60 * 1000);
 const territorio=iniciarTerritorio(codigo => {
+  mostrarLocales(codigo);
   const limites=[limiteCantabria, controles.get("cantabria-municipios").closest(".fila")];
   if (codigo === "39") $("#selector-atlas").after(...limites);
   else limitesTerritoriales.append(...limites);
@@ -9691,7 +9888,7 @@ document.getElementById("preguntas-cuerpo").addEventListener("click", e => {
 });
 
 /* los cuatro chips abren su panel; dentro del panel, un botón puede encender la capa */
-document.getElementById("kpis").addEventListener("click", e => {
+document.getElementById("kpis")?.addEventListener("click", e => {
   const b = e.target.closest(".kpi");
   if (b && b.dataset.panel) panelKPI(b.dataset.panel);
 });
@@ -9710,6 +9907,7 @@ setTimeout(estado, 200);
 </script>
 <script src="transporte/vendor/pmtiles.js?v=2026-11-29a"></script>
 <script src="vendor/protomaps-leaflet.js?v=2026-11-29a"></script>
+<script src="trafico-dgc.js"></script>
 <script src="historico/aforos.js?v=2026-12-23aforos"></script>
 <script src="ia.js?v=20261222"></script>
 <script src="transporte-mapa.js?v=20261222b"></script>
