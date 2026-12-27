@@ -6,7 +6,10 @@ Explora un municipio, compara redes de transporte y energía o consulta los dato
 
 ## Estudios de movilidad
 
-[Estudiar una zona de Madrid](https://openinfraes-ntizar-ntizar.apps.nan.builders/?estudio=movilidad) · En móvil abre **Más → Movilidad**. Selecciona una de las 84 zonas y cambia de indicador. El CSV incluye los destinos publicados, población cuando hay correspondencia municipal y aforos comparables.
+[Estudiar una zona de Madrid](https://openinfraes-ntizar-ntizar.apps.nan.builders/?estudio=movilidad) · En móvil abre **Más → Movilidad**. Selecciona una de las 84 zonas y cambia de indicador. El CSV incluye los destinos publicados, modos prioritarios con 10 o más casos por zona y modo, población cuando hay correspondencia municipal o distrital y aforos comparables.
+
+- **Madrid capital**. [Ayuntamiento de Madrid, CC BY 4.0](https://datos.madrid.es/dataset/300557-0-poblacion-distrito-barrio). Suma de 131 barrios en 21 distritos a 1 de enero de 2018 a 2026. Se usan los códigos distritales de cada año, sin corregir posibles cambios de límites.
+- **Simular nuevas viviendas**. Viviendas ocupadas × personas por hogar × viajes por persona. Cuota de transporte público editable, inicializada con los viajes por origen de 2018. El desglose aplica el peso de cada modo sobre todo el transporte público, sin redistribuir casos omitidos. Es una hipótesis de generación bruta, sin descontar traslados de residentes, sin asignación a la red ni validaciones. MCP `es.movilidad.zona` admite `{"zona":"7906","viviendas":1000,"ocupacion":2.6,"tasa":2.7}`. Verificar con `python -m scripts.test_movilidad_zona`.
 
 - **EDM 2018**. De 222.744 registros de viaje, 221.653 tienen origen en la zonificación regional. Se aplica el factor de expansión por viaje. Se incluyen 1.843 relaciones entre zonas distintas con al menos diez registros por par. Los destinos fuera de la región quedan fuera del listado.
 - **ESM 2024**. El saldo es la diferencia entre viajes atraídos y generados. La generación por domicilio y el origen físico de la EDM son conceptos distintos. No calculamos una variación entre ellos.
