@@ -405,9 +405,6 @@
     color:var(--tenue, #94a3b3); border:1px solid var(--borde); border-radius:2px; padding:1px 3px;
     white-space:nowrap; }
   #capas .fila .amb + .n { margin-left:5px; }
-  #capas .chev { display:inline-block; width:10px; font-size:9px; color:var(--tenue, #94a3b3);
-    transition:transform .15s ease; }
-  #capas .grupo.cerrado .chev { transform:rotate(-90deg); }
   #capas .grupo.cerrado .fila { display:none; }
   #capas .grupo-t .cuenta { margin-left:auto; font-family:var(--mono); font-size:8.6px;
     color:var(--tenue, #94a3b3); }
@@ -1100,29 +1097,33 @@ body :is(#leyenda-x,#panel-dato-x,#salud-x,#preguntas-x,#cerrar-info-der,a.leafl
     bottom:calc(94px + env(safe-area-inset-bottom,0px) + var(--alto-ficha,30vh))!important;
   }
 }
-/* Desplegables de la ficha. summary conserva la interacción nativa por teclado. */
-#panel-dato details > summary {
+/* Desplegables de las fichas y el catálogo. summary conserva la interacción nativa por teclado. */
+:is(#panel-dato,#capas,#territorial) details > summary {
   display:flex; align-items:center; justify-content:space-between; gap:12px;
   min-height:44px; padding:8px 0; list-style:none; cursor:pointer;
   font:600 13px/1.35 system-ui; color:var(--tinta); overflow-wrap:anywhere;
   border-top:1px solid var(--borde); touch-action:manipulation;
 }
-#panel-dato details > summary::-webkit-details-marker {display:none}
-#panel-dato details > summary::marker {content:""}
-#panel-dato details > summary::after {
+:is(#panel-dato,#capas,#territorial) details > summary::-webkit-details-marker {display:none}
+:is(#panel-dato,#capas,#territorial) details > summary::marker {content:""}
+:is(#panel-dato,#capas,#territorial) details > summary::after, #capas .carpeta::after {
   content:""; flex:0 0 24px; height:24px; border-radius:7px;
   color:var(--cian); border:1px solid var(--borde);
   background:linear-gradient(currentColor,currentColor) center/12px 2px no-repeat,
              linear-gradient(currentColor,currentColor) center/2px 12px no-repeat,rgba(56,189,248,.09);
 }
-#panel-dato details[open] > summary::after {
+:is(#panel-dato,#capas,#territorial) details[open] > summary::after, #capas .carpeta[aria-expanded=true]::after {
   background-size:12px 2px,0 0; background-color:rgba(56,189,248,.18); border-color:currentColor;
 }
-#panel-dato details > summary:focus-visible {outline:2px solid var(--ambar);outline-offset:-2px;border-radius:6px}
-#panel-dato details > summary:hover::after {border-color:currentColor}
+:is(#panel-dato,#capas,#territorial) details > summary:focus-visible, #capas .carpeta:focus-visible {outline:2px solid var(--ambar);outline-offset:-2px;border-radius:6px}
+:is(#panel-dato,#capas,#territorial) details > summary:hover::after, #capas .carpeta:hover::after {border-color:currentColor}
 #panel-dato details[data-territorio] > summary {border-top:none}
 #panel-dato details[open] > div {padding-bottom:10px}
-html[data-tema="claro"] #panel-dato details > summary::after {color:#0369a1}
+html[data-tema="claro"] :is(#panel-dato,#capas,#territorial) :is(summary,.carpeta)::after {color:#0369a1}
+#capas .grupo-t .carpeta {min-height:44px;min-width:0;touch-action:manipulation;overflow-wrap:anywhere}
+#capas details > summary {font-weight:500; color:var(--cian);padding:8px 0}
+#capas details:first-of-type > summary {border-top:0}
+#capas details {padding-left:12px;margin-right:5px}
 </style><meta name="oiesource" content="OIE-2026-Q4J7-FET7-DQGK-WQ3U">
 <link rel="author" href="CANARIO.md">
 </head>
@@ -4264,13 +4265,13 @@ L.control.scale({ position: "bottomright", metric: true, imperial: false, maxWid
 const panel = $("#capas");
 /* Con 17 grupos y 101 capas, una lista abierta son 120 líneas de scroll: en un móvil eso no se
    usa, se abandona. Cada grupo nace CERRADO (salvo los que traen capas encendidas) y se abre con
-   el chevron; el nombre sigue abriendo la ficha del grupo, que es otra cosa. */
+   el botón del grupo. El botón de información abre su ficha. */
 Object.entries(grupos).sort(([a],[b]) => a.localeCompare(b, "es")).forEach(([nombre, lista]) => {
   const d = document.createElement("div");
   d.className = "grupo";
   d.dataset.grupo = nombre;
   d.classList.add("cerrado");
-  d.innerHTML = '<div class="grupo-t"><button class="carpeta"><span class="chev">▾</span>' + esc(nombre) +
+  d.innerHTML = '<div class="grupo-t"><button class="carpeta">' + esc(nombre) +
     '<span class="cuenta">' + lista.length + '</span></button><button class="info-grupo" aria-label="Información de ' + esc(nombre) + '">ⓘ</button></div>' + lista.map(c =>
     `<label class="fila" data-fila="${esc(c.id)}"><input type="checkbox" data-capa="${esc(c.id)}" ${c.on ? "checked" : ""}>` +
     `<span class="muestra ${c.tipo === "poligono" ? "pol" : ""}" style="background:${colorSeguro(c.color, "#94a3b8")};` +
