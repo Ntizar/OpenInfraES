@@ -259,10 +259,10 @@ CATEGORIAS = (
      r"salida|salidas|pr[oó]xim[oa]s?|horarios?|l[ií]neas?|autobuses|estaci[oó]n|estaciones|apeadero)\b",
      ("es.movilidad.zona", "es.transporte.cerca", "es.transporte.ruta", "es.transporte.nap", "es.visor.cerca")),
     ("aforos",
-     r"\b(aforos?|aforad[oa]s?|aforo|imd|intensidad media diaria|veh[ií]culos?(/| por )d[ií]a|"
+     r"\b(tr[aá]fico por calle|aforos?|aforad[oa]s?|aforo|imd|intensidad media diaria|veh[ií]culos?(/| por )d[ií]a|"
      r"tr[aá]fico (pesado|de carretera|por carretera|hist[oó]rico|medio)|"
      r"carreteras? con m[aá]s tr[aá]fico)\b",
-     ("es.aforos.buscar", "es.aforos.serie", "es.aforos.comparar", "es.aforos.cobertura",
+     ("es.aforos.via", "es.aforos.buscar", "es.aforos.serie", "es.aforos.comparar", "es.aforos.cobertura",
       "es.aforos.informe")),
     ("viaje",
      r"\b(avion|avión|vuelo|vuelos|aeropuerto|volar|tren|trenes|ave|aves|aviones|coches?|alquiler|trayectos?|trasbordos?|transbord|c[oó]mo ir|"

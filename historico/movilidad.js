@@ -1,6 +1,6 @@
 // Estudio independiente por territorio. Los períodos y unidades pertenecen a cada indicador.
 (() => {
-  const madrid = { nombre:"Comunidad de Madrid", datos:"historico/movilidad-madrid.json?v=3",
+  const madrid = { nombre:"Comunidad de Madrid", datos:"historico/movilidad-madrid.json?v=4",
     limites:"datos/crtm-esm24.geojson", campo:"zt84", capa:"crtm-esm24", inicio:"28074" };
   const dialog = document.createElement("dialog");
   dialog.id="estudio-movilidad";
@@ -29,13 +29,10 @@
 #mov-grid summary::-webkit-details-marker{display:none}
 #mov-grid summary:after{content:"＋";color:var(--cian)}
 #mov-grid details[open] summary:after{content:"−"}
-#mov-chart{display:flex;margin-top:8px;font-size:11px;font-variant-numeric:tabular-nums;gap:2px}
-#mov-chart span{text-align:center;flex:1}
-#mov-chart i{display:block;width:60%;margin:4px auto;background:var(--cian);border-radius:3px 3px 0 0}
 #mov-grid footer{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 #mov-grid #mov-open{background:var(--cian);color:#00141d;font-weight:650}
 #mov-msg{padding:18px}
-@media(max-width:720px){#mov-grid{grid-template-columns:100%;padding:12px;gap:12px}#mov-map{height:220px}#estudio-movilidad{width:100vw;max-height:96dvh}#mov-chart{font-size:10px}#mov-grid section:first-child details{display:none}}
+@media(max-width:720px){#mov-grid{grid-template-columns:100%;padding:12px;gap:12px}#mov-map{height:220px}#estudio-movilidad{width:100vw;max-height:96dvh}#mov-grid section:first-child details{display:none}}
 </style>
 <header><div><h2 id="mov-title">Estudios de movilidad</h2><small id="mov-area"></small></div><button id="mov-close" aria-label="Cerrar estudio" autofocus>×</button></header>
 <div id="mov-msg" role="status">Cargando zonas y series…</div>
@@ -44,21 +41,27 @@
 <label>Indicador del mapa<select id="mov-metric">
 <option>Transporte público · 2018 (%)</option><option>Viajes internos · 2018 (%)</option>
 <option>Saldo de viajes · 2024</option><option>Cambio de población · 2018–24 (%)</option>
-<option>Cambio de IMD media · 2018–24 (%)</option></select></label>
+<option value="vias">Tráfico por vía · IMD y aforos</option></select></label>
+<div id="mov-roadControls" hidden>
+<label>Red<select id="mov-network"><option value="estatal">Estatal · estaciones</option><option value="tramos">Madrid · tramos autonómicos</option><option value="puntos">Madrid · estaciones autonómicas</option><option value="urbana">Madrid capital · calles por sentido</option></select></label>
+<label>Año<select id="mov-year"></select></label>
+<label>Carretera o calle<select id="mov-road"></select></label>
+<label>Tramo o punto de aforo<select id="mov-point"></select></label>
+<small>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · En naranja, sección seleccionada</small>
+</div>
 <div id="mov-map" aria-label="Selecciona una zona del mapa"></div>
 <div id="mov-key"></div>
-<footer><button id="mov-open">Ver zona en el visor</button><button id="mov-reset">Toda la región</button></footer>
+<footer><button id="mov-open">Ver zona en el visor</button><button id="mov-reset">Restablecer vista</button></footer>
 </section>
 <section>
-<label>Zona de estudio<select id="mov-zone"></select></label>
+<div id="mov-zones"><label>Zona de estudio<select id="mov-zone"></select></label>
 <div id="mov-data" aria-live="polite"></div>
-<div id="mov-road"><h3>Tráfico · vehículos/día</h3><select id="mov-station" aria-label="Estación de aforo"></select>
-<div id="mov-chart"></div><small id="mov-delta"></small></div>
 <footer><button id="mov-csv">Descargar CSV de la zona</button></footer>
 <details><summary>Fuentes y método</summary>
 <p>Powered by CRTM · datos explotados. <a href="https://datos.comunidad.madrid/dataset/resultados-edm2018" target="_blank" rel="noopener">EDM 2018</a>. Viajes en día laborable por origen ponderados con ELE_G_POND_ESC2. Transporte público regional por modo principal (códigos 1 a 6). Se muestran destinos externos a la zona dentro de la región con al menos diez registros. Las estimaciones tienen incertidumbre muestral.</p>
 <p><a href="https://crtm.es/media/b3djxhie/memoria-de-los-resultados-esm24.pdf" target="_blank" rel="noopener">ESM 2024 · tabla 29</a>. La generación se asocia al domicilio en viajes basados en casa. No equivale al origen físico de 2018. Saldo = atraídos menos generados.</p>
-<p><a href="https://www.ine.es/jaxiT3/Tabla.htm?t=2881" target="_blank" rel="noopener">INE · población municipal</a> en municipios. <a href="https://datos.madrid.es/dataset/300557-0-poblacion-distrito-barrio" target="_blank" rel="noopener">Ayuntamiento de Madrid · padrón a 1 de enero</a> (CC BY 4.0), suma de barrios por distrito. Comunidad de Madrid · DGC, red autonómica. IMD media simple de estaciones con la misma carretera, código y PK durante siete años en la zona y posición estable (menos de 0,001° respecto a 2024). No mide viajeros ni tráfico total.</p></details>
+<p><a href="https://www.ine.es/jaxiT3/Tabla.htm?t=2881" target="_blank" rel="noopener">INE · población municipal</a> en municipios. <a href="https://datos.madrid.es/dataset/300557-0-poblacion-distrito-barrio" target="_blank" rel="noopener">Ayuntamiento de Madrid · padrón a 1 de enero</a> (CC BY 4.0), suma de barrios por distrito.</p></details></div>
+<div id="mov-roadInfo" hidden><button id="mov-export">CSV de la vía</button><div id="mov-detail" aria-live="polite"></div></div>
 </section></div>`;
   document.body.append(dialog);
   const el = id => dialog.querySelector("#mov-"+id);
@@ -74,10 +77,9 @@
     [d=>100*d.internos/d.viajes,[20,40,60,80]],
     [d=>d.p.saldo,[-50000,-10000,10000,50000]],
     [d=>cambio(d.p2018,d.p2024),[0,5,10,20]],
-    [d=>d.media.length?cambio(d.media[0],d.media.at(-1)):null,[-10,0,10,20]]
   ];
-  let map, group, zones, years, selected, loading=false;
-  const zone=el("zone"), metric=el("metric"), station=el("station");
+  let map, group, zones, selected, loading=false;
+  const zone=el("zone"), metric=el("metric");
   function paint(){
     const [value,limits]=metrics[metric.selectedIndex];
     const key=el("key");key.replaceChildren();
@@ -97,18 +99,155 @@
     }
     zones[selected].layer.bringToFront();
   }
-  function chart(){
-    const d=zones[selected], values=station.selectedIndex>0?d.estaciones[station.selectedIndex-1][3]:d.media;
-    const c=el("chart");c.replaceChildren();
-    if(!values.length)return;
-    const max=Math.max(...values);
-    values.forEach((v,i)=>{
-      const node=add(c,"span",fmt(Math.round(v)));
-      const bar=add(node,"i","");bar.style.height=60*v/max+"px";bar.style.marginTop=4+60*(1-v/max)+"px";
-      node.append(years[i]);
-    });
-    el("delta").textContent="Variación "+years[0]+"–"+years.at(-1)+" · "+pct(cambio(values[0],values.at(-1)));
+  const network=el("network"),year=el("year"),road=el("road"),point=el("point");
+  let features=[], roadsLayer, tiles, epoch=0;
+  const inRoads=()=>metric.value==="vias";
+  const get=async path=>{
+    const r=await fetch(path);
+    if(!r.ok)throw Error(path);
+    return r.json();
+  };
+  const pk=n=>n==null?"sin PK":String(n).replace(".",",");
+  const desc=f=>f.perfil?f.estacion+" · "+f.sentido:
+    (f.geometry.type==="Point"?"PK "+pk(f.km):"PK "+pk(f.pk_inicio)+" – "+pk(f.pk_fin))+" · "+f.estacion;
+  async function roadRows(net,y){
+      let rows;
+      if(net==="estatal"){
+        const [meta,data]=await Promise.all([get("historico/datos/estaciones.json"),get("historico/datos/anual/"+y+".json")]);
+        rows=data.filas.map(([id,imd,ligeros,pesados])=>{
+          const p=meta.estaciones[id];
+          if(!p?.carretera||!Number.isFinite(p.lat)||!Number.isFinite(p.lon)||!p.lat)return null;
+          return {via:p.carretera,estacion:id,km:p.pk,imd,pesados,geometry:{type:"Point",coordinates:[p.lon,p.lat]}};
+        }).filter(Boolean);
+      }else if(net==="urbana"){
+        rows=(await get("historico/aforos-urbanos.json")).datos.filter(d=>d.anio===y)
+          .map(d=>({...d,geometry:{type:"Point",coordinates:[d.lon,d.lat]}}));
+      }else{
+        const folder=net==="tramos"?"trafico-madrid-anual":"trafico-madrid-estaciones-anual";
+        rows=(await get("datos/"+folder+"/"+y+".geojson")).features.map(f=>({...f.properties,via:f.properties.carretera,geometry:f.geometry}));
+      }
+      return rows;
   }
+  async function roads(){
+    const token=++epoch;
+    const on=inRoads();
+    el("area").textContent=on?"Aforos por vía y sección":madrid.nombre+" · Powered by CRTM";
+    if(roadsLayer)map.removeLayer(roadsLayer);
+    el("roadControls").hidden=el("roadInfo").hidden=!on;
+    for(const id of ["zones","key","open"])el(id).hidden=on;
+    if(!on){
+      if(tiles)map.removeLayer(tiles);
+      group.addTo(map);paint();fit();return;
+    }
+    map.removeLayer(group);
+    if(!tiles)tiles=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19});
+    tiles.addTo(map);
+    const net=network.value;
+    const prev=road.value;
+    const previous=current[+point.value];
+    current=[];
+    const years=net==="urbana"?[2025,2024]:[2024,2023,2022,2021,2020,2019,2018];
+    const y=years.includes(+year.value)?+year.value:years[0];
+    year.replaceChildren(...years.map(a=>new Option(a,a)));year.value=y;
+    features=[];road.replaceChildren();point.replaceChildren();
+    el("detail").textContent="Cargando aforos…";el("export").disabled=true;
+    try{
+      const rows=await roadRows(net,y);
+      if(token!==epoch)return;
+      features=rows.filter(f=>f.via&&Number.isFinite(f.imd??f.media));
+      const names=[...new Set(features.map(f=>f.via))].sort((a,b)=>a.localeCompare(b,"es",{numeric:true}));
+      if(!names.length)throw Error("Sin aforos");
+      road.replaceChildren(...names.map(v=>new Option(v,v)));
+      const preferred=net==="urbana"?"Calle San Cipriano":net==="estatal"?"A-3":"M-45";
+      road.value=names.includes(prev)?prev:names.includes(preferred)?preferred:names[0];
+      drawRoad(previous);
+    }catch(e){if(token===epoch)el("detail").textContent="Sin datos disponibles. Cambia de año o red para reintentar.";}
+  }
+  let current=[];
+  function drawRoad(previous){
+    if(!features.length)return;
+    if(roadsLayer)map.removeLayer(roadsLayer);
+    current=features.filter(f=>f.via===road.value).sort((a,b)=>(a.km??0)-(b.km??0));
+    if(network.value==="tramos")current.sort((a,b)=>a.pk_inicio-b.pk_inicio);
+    point.replaceChildren(...current.map((f,i)=>new Option(desc(f),i)));
+    const index=previous?current.findIndex(f=>f.via===previous.via&&desc(f)===desc(previous)):-1;
+    if(index>=0)point.value=index;
+    roadsLayer=L.featureGroup().addTo(map);
+    current.forEach((f,i)=>{
+      const layer=L.geoJSON({type:"Feature",properties:{},geometry:f.geometry},{
+        pointToLayer:(_,p)=>L.circleMarker(p,{radius:7,fillOpacity:1})
+      }).addTo(roadsLayer);
+      const tip=document.createElement("span");
+      tip.textContent=f.via+" · "+desc(f)+" · "+fmt(f.imd??f.media)+" veh/día";
+      layer.bindTooltip(tip);
+      layer.on("click",()=>{point.value=i;detail(false);});
+    });
+    el("export").disabled=false;
+    detail(false);map.fitBounds(roadsLayer.getBounds(),{maxZoom:15,padding:[18,18]});
+  }
+  function detail(zoom){
+    const f=current[+point.value],root=el("detail");
+    root.replaceChildren();
+    roadsLayer.getLayers().forEach((l,i)=>{
+      const active=i===+point.value;
+      l.setStyle({color:active?"#e04f00":"#14539b",weight:active?6:3,fillColor:active?"#ff8319":"#2676bc"});
+      if(active){l.bringToFront();if(zoom)map.fitBounds(l.getBounds(),{maxZoom:16,padding:[18,18]});}
+    });
+    add(root,"h3",f.via+" · "+year.value);
+    add(root,"div",desc(f));
+    add(root,"h3",fmt(f.imd??f.media)+" veh/día");
+    const history=add(root,"button","Comparar años en esta sección");
+    history.type="button";
+    const results=add(root,"div","");
+    history.onclick=async()=>{
+      history.disabled=true;results.textContent="Buscando la misma sección…";
+      const net=network.value;
+      const years=Array.from(year.options,o=>+o.value);
+      const data=await Promise.all(years.map(async y=>{
+        try{
+          const group=(await roadRows(net,y)).filter(r=>r.via===f.via&&desc(r)===desc(f));
+          if(group.length!==1)return "Sin sección única";
+          const a=group[0],value=a.imd??a.media;
+          if(!Number.isFinite(value))return "Sin dato";
+          if(f.geometry.type==="Point"){
+            const [x,y]=f.geometry.coordinates,[u,v]=a.geometry.coordinates;
+            if(Math.hypot(x-u,y-v)>=.001)return "Posición distinta";
+          }
+          return fmt(value)+(a.dias?" · "+a.dias+" días":"");
+        }catch{return "Error de carga";}
+      }));
+      results.replaceChildren();
+      data.forEach((v,i)=>add(results,"div",years[i]+" · "+v));
+      add(results,"small","Misma vía, código y PK, extremos o sentido. La ubicación estatal es la del catálogo actual. Comprobar cambios de calzada.");
+      history.disabled=false;
+    };
+    if(f.perfil){
+      add(root,"p","Media en este sentido · "+f.dias+" días válidos. Se excluyen días incompletos o con medio día entero a cero. No es una IMD oficial.");
+      const max=Math.max(...f.perfil);
+      add(root,"strong","Hora de mayor media · "+(f.perfil.indexOf(max)+1)+"ª · "+fmt(max)+" veh/h");
+      f.perfil.forEach((n,i)=>{
+        const line=add(root,"div","");line.className="pair";
+        add(line,"span",String(i).padStart(2,"0")+"–"+String(i+1).padStart(2,"0"));
+        const bar=add(line,"i","");bar.style.cssText="margin-right:auto;background:#2783be;width:"+50*n/max+"%";
+        add(line,"strong",fmt(n));
+      });
+      add(root,"small","Ayuntamiento de Madrid · CC BY 4.0 · franjas 1 a 24 en orden de publicación.");
+    }else{
+      add(root,"p",network.value==="estatal"?"DGC estatal · IMD de estación. Posición y PK de catálogo. Los puntos sin coordenadas se consultan en aforos históricos.":"Comunidad de Madrid · DGC · IMD de "+(network.value==="tramos"?"tramo":"estación"));
+      if(f.pesados_pct!=null)add(root,"div","Pesados · "+pct(f.pesados_pct));
+      if(f.pesados!=null)add(root,"div","Pesados · "+fmt(f.pesados)+" veh/día");
+      add(root,"small","No sumar estaciones consecutivas. Cada sección mide el tráfico que pasa por ella.");
+    }
+  }
+  el("export").onclick=()=>{
+    const rows=[["red","año","vía","estación","pk_ini","pk_fin","sentido","IMD","media_observada","días","lat","lon",...Array.from({length:24},(_,i)=>"H"+(i+1))]];
+    for(const f of current){
+      const xy=f.geometry.type==="Point"?f.geometry.coordinates:[];
+      rows.push([network.value,year.value,f.via,f.estacion,f.pk_inicio??(xy.length?f.km:null),f.pk_fin,f.sentido,f.imd,f.media,f.dias,xy[1],xy[0],...(f.perfil||Array(24).fill(""))]);
+    }
+    descargar("aforos-"+road.value+"-"+year.value+".csv","\ufeff"+rows.map(r=>r.map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(";")).join("\r\n"),"text/csv");
+  };
+  network.onchange=year.onchange=roads;road.onchange=()=>drawRoad();point.onchange=()=>detail(true);
   function show(id){
     selected=zone.value=id;
     const d=zones[id], p=d.p, root=el("data");
@@ -204,16 +343,14 @@
       add(output,"small","Desglose parcial según la muestra disponible. El resto de viajes incluye caminar, bici y vehículo privado.");
     }
     panel.oninput=update;update();
-    el("road").hidden=!d.estaciones.length;
-    if(!d.estaciones.length)add(root,"p","Sin aforo autonómico comparable en esta zona.");
-    station.replaceChildren(new Option("Media de estaciones · "+d.estaciones.length,""));
-    d.estaciones.forEach(([via,cod,km])=>station.add(new Option(via+" · PK "+String(km).replace(".",",")+" · "+cod)));
-    chart();paint();
+    paint();
   }
   function fit(){map.fitBounds(group.getBounds(),{padding:[5,5],animate:false});}
   zone.onchange=()=>{show(zone.value);map.fitBounds(zones[selected].layer.getBounds(),{maxZoom:12});};
-  station.onchange=chart;metric.onchange=paint;
-  el("reset").onclick=fit;
+  metric.onchange=roads;
+  el("reset").onclick=()=>inRoads()?drawRoadIfReady():fit();
+  function drawRoadIfReady(){if(features.length)drawRoad();}
+
   el("close").onclick=()=>dialog.close();
   el("open").onclick=()=>{
     dialog.close();plegarHud(false);
@@ -237,17 +374,15 @@
     for(const [m,v] of Object.entries(d.modos||{}))push(2018,"EDM modo prioritario",v,"viajes/día",m);
     if(d.padron)for(const [y,n] of Object.entries(d.padron))push(y,"Padrón Ayuntamiento de Madrid",n,"habitantes");
     else for(const y of [2018,2024])if(d["p"+y]!=null)push(y,"INE",d["p"+y],"habitantes");
-    for(const [via,cod,km,serie] of d.estaciones)serie.forEach((v,i)=>push(years[i],"IMD",v,"vehículos/día",via+" PK "+km+" · "+cod));
     descargar("movilidad-"+selected+".csv","\ufeff"+rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(";")).join("\r\n"),"text/csv");
   };
   async function load(region){
     const fetchJSON=async url=>{const r=await fetch(url);if(!r.ok)throw Error(r.status);return r.json();};
     const [pack,geo]=await Promise.all([fetchJSON(region.datos),fetchJSON(region.limites)]);
-    zones=pack.zonas;years=pack.anios;
+    zones=pack.zonas;
     for(const f of geo.features){
       const d=zones[f.properties[region.campo]];
       d.p=f.properties;
-      d.media=d.estaciones.length?years.map((_,i)=>d.estaciones.reduce((s,e)=>s+e[3][i],0)/d.estaciones.length):[];
     }
     el("grid").hidden=false;
     map=L.map(el("map"),{attributionControl:false,scrollWheelZoom:false,zoomSnap:.25});
@@ -274,7 +409,9 @@
         console.error(e);
       }finally{loading=false;}
     }
-    if(map && dialog.open){map.invalidateSize();fit();}
+    if(map && dialog.open){map.invalidateSize();
+      if(new URLSearchParams(location.search).get("modo")==="vias")metric.value="vias";
+      if(inRoads())await roads();else fit();}
   };
   if(new URLSearchParams(location.search).get("estudio")==="movilidad")
     document.getElementById("btn-movilidad").click();

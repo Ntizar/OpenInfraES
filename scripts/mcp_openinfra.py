@@ -147,6 +147,7 @@ def capa(capa_id: str) -> dict:
 # Flujos que no son una capa del catálogo pero también se citan: sin url, la respuesta sale sin
 # enlace y el autochequeo la marca como fallo (y con razón: un dato sin fuente no es verificable).
 _FUENTES_SUELTAS = {
+    "aforos-urbanos": ("Ayuntamiento de Madrid · CC BY 4.0", "https://datos.madrid.es/dataset/300233-0-aforo-trafico-permanentes"),
     "movilidad-hogares": ("Ayuntamiento de Madrid · CC BY 4.0", "https://datos.madrid.es/dataset/300438-0-hogares-tamano"),
     "movilidad-edm18": ("CRTM · EDM 2018", "https://www.arcgis.com/sharing/rest/content/items/6afd4db8175d4902ada0803f08ccf50e/data"),
     "movilidad-padron": ("Ayuntamiento de Madrid · CC BY 4.0", "https://datos.madrid.es/dataset/300557-0-poblacion-distrito-barrio"),
@@ -5051,6 +5052,72 @@ def _af_fuentes(filas, extra=()):
     return sorted(ids) or ["aforos/catalogo"]
 
 
+def t_aforos_via(args: dict) -> dict:
+    """Una fila por sección y titular. Nunca agregar secciones consecutivas."""
+    tool = "es.aforos.via"
+    t0 = time.time()
+    via, year = args.get("via"), args.get("anio", 2024)
+    page = args.get("pagina", 1)
+    if not isinstance(via,str) or not via.strip() or len(via)>120:
+        return error(tool,"Indica una carretera o calle")
+    if type(year) is not int or not 2018<=year<=2025 or type(page) is not int or page<1:
+        return error(tool,"Año 2018–2025 y página positiva")
+    import unicodedata
+    def norm(s):
+        return "".join(x for x in unicodedata.normalize("NFD",str(s).lower()) if x.isalnum())
+    key = norm(via)
+    if not key:
+        return error(tool,"Nombre de vía no válido")
+    rows = []
+    sources = []
+    hist = RAIZ / "historico"
+    if year <= 2024:
+        meta = json.loads((hist/"datos/estaciones.json").read_bytes())["estaciones"]
+        annual = json.loads((hist/f"datos/anual/{year}.json").read_bytes())
+        for code, imd, light, heavy, *_ in annual["filas"]:
+            p = meta[code]
+            if p.get("carretera") and norm(p["carretera"]) == key and imd is not None:
+                rows.append(dict(red="Estatal",via=p["carretera"],estacion=code,pk=p["pk"],imd=imd,
+                                 pesados=heavy,lat=p.get("lat"),lon=p.get("lon")))
+        if rows:
+            sources.append("aforos/catalogo")
+        for folder, red in [("trafico-madrid-anual","Tramo CAM"),("trafico-madrid-estaciones-anual","Estación CAM")]:
+            for f in json.loads((RAIZ/f"datos/{folder}/{year}.geojson").read_bytes())["features"]:
+                p=f["properties"]
+                if norm(p["carretera"])!=key or p.get("imd") is None:
+                    continue
+                r=dict(red=red,via=p["carretera"],estacion=p["estacion"],imd=p["imd"],pesados_pct=p.get("pesados_pct"))
+                if red=="Tramo CAM":
+                    r.update(pk_inicio=p["pk_inicio"],pk_fin=p["pk_fin"])
+                else:
+                    lon,lat=f["geometry"]["coordinates"]
+                    r.update(pk=p["km"],lon=lon,lat=lat)
+                rows.append(r)
+                if folder not in sources:
+                    sources.append(folder)
+    if year>=2024:
+        for d in json.loads((hist/"aforos-urbanos.json").read_bytes())["datos"]:
+            if d["anio"]==year and (norm(d["via"])==key or (len(key)>=4 and key in norm(d["via"]))):
+                rows.append(dict(red="Urbana",**d))
+                if "aforos-urbanos" not in sources:
+                    sources.append("aforos-urbanos")
+    if not rows:
+        return error(tool,"Sin aforos para esa vía y año","DGC y CAM 2018–2024. Capital 2024–2025. Para otras series usa es.aforos.buscar.")
+    rows.sort(key=lambda r:(r["red"],r["via"],r.get("pk",r.get("pk_inicio")) or 0,r["estacion"]))
+    block=rows[(page-1)*15:page*15]
+    if not block:
+        return error(tool,"Página fuera de rango")
+    note=("IMD en vehículos/día por sección. No sumar puntos, tramos ni redes. PK estatal de catálogo. "
+          "En calles, media por sentido de días válidos y perfil horario 1–24 en veh/h. Sin IMD municipal.")
+    lines=[]
+    for r in block:
+        pos=(r.get("sentido") or (f'PK {r["pk_inicio"]}–{r["pk_fin"]}' if "pk_inicio" in r else
+             f'PK {r["pk"]}' if r.get("pk") is not None else "sin PK"))
+        lines.append(f'{r["via"]} · {r["red"]} · {r["estacion"]} · {pos} · {r.get("imd",r.get("media"))} veh/día')
+    data=dict(anio=year,total=len(rows),pagina=page,hay_mas=page*15<len(rows),secciones=block,nota=note)
+    return responder(tool,f'{year} · {len(rows)} registros. '+note+'\n'+'\n'.join(lines),data,sources,t0=t0)
+
+
 def t_aforos_buscar(args: dict) -> dict:
     tool = "es.aforos.buscar"
     t0 = time.time()
@@ -5175,10 +5242,10 @@ def t_movilidad_zona(args: dict) -> dict:
              padron_distrito=d.get("padron"), ine_municipal=None if "padron" in d else
              {y:d.get("p"+y) for y in ("2018","2024")}, viajes_2018=d["viajes"],
              transporte_publico_2018=d["tp"], modos_2018=d["modos"], destinos_2018=d["destinos"],
-             imd_anios=pack["anios"], imd_via_codigo_pk_serie=d["estaciones"], fuentes=pack["fuentes"])
+             fuentes=pack["fuentes"])
     texto = (f'{zona} · EDM 2018: {d["viajes"]} viajes por día laborable con origen en la zona, '
              f'{d["tp"]} en transporte público. Modos y destinos parciales (mínimo 10 casos), '
-             'no validaciones. IMD autonómica en vehículos/día. Ausencia de serie no equivale a cero.')
+             'no validaciones. Consulta tráfico por carretera o calle con es.aforos.via. Ausencia de serie no equivale a cero.')
     if "padron" in d:
         texto += f' Padrón municipal a 1 de enero de 2026: {d["padron"]["2026"]} habitantes.'
     if "hogares2025" in d:
@@ -5705,6 +5772,13 @@ HERRAMIENTAS = [
         },
     },
     {
+        "name": "es.aforos.via",
+        "ejemplo": {"via":"A-3","anio":2024},
+        "fn": t_aforos_via,
+        "description": "IMD por carretera, PK, tramo o estación estatal y autonómica madrileña 2018–2024. Calles de Madrid por sentido y perfil horario 2024–2025. 15 filas por página.",
+        "inputSchema":{"type":"object","properties":{"via":{"type":"string"},"anio":{"type":"integer","minimum":2018,"maximum":2025},"pagina":{"type":"integer","minimum":1}},"required":["via"],"additionalProperties":False},
+    },
+    {
         "name": "es.aforos.buscar",
         "ejemplo": {"texto": "El Ejido"},
         "fn": t_aforos_buscar,
@@ -5769,7 +5843,7 @@ HERRAMIENTAS = [
         "name": "es.movilidad.zona",
         "ejemplo": {"zona":"7906","viviendas":1000,"ocupacion":2.6,"tasa":2.7},
         "fn": t_movilidad_zona,
-        "description": "Madrid ZT84: padrón por distrito y barrio 2018-2026, hogares por tamaño (1,2,3,4,5+) y media distrital 2025, destinos como conductor, IMD autonómica, viajes por modo y destino EDM 2018. Escenario opcional con viviendas ocupadas, ocupacion (personas/hogar), tasa (viajes/persona/día) y porcentaje_tp opcional.",
+        "description": "Madrid ZT84: padrón por distrito y barrio 2018-2026, hogares por tamaño (1,2,3,4,5+) y media distrital 2025, destinos como conductor, viajes por modo y destino EDM 2018. Escenario opcional con viviendas ocupadas, ocupacion (personas/hogar), tasa (viajes/persona/día) y porcentaje_tp opcional.",
         "inputSchema": {"type":"object","properties":{
             "zona":{"type":"string"}, "viviendas":{"type":"integer","minimum":0,"maximum":1000000},
             "ocupacion":{"type":"number","minimum":0.1,"maximum":20},
