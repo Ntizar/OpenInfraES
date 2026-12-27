@@ -1,6 +1,6 @@
 // Estudio independiente por territorio. Los períodos y unidades pertenecen a cada indicador.
 (() => {
-  const madrid = { nombre:"Comunidad de Madrid", datos:"historico/movilidad-madrid.json?v=2",
+  const madrid = { nombre:"Comunidad de Madrid", datos:"historico/movilidad-madrid.json?v=3",
     limites:"datos/crtm-esm24.geojson", campo:"zt84", capa:"crtm-esm24", inicio:"28074" };
   const dialog = document.createElement("dialog");
   dialog.id="estudio-movilidad";
@@ -140,15 +140,58 @@
       add(serie,"summary","Padrón anual del distrito");
       for(const [y,n] of Object.entries(d.padron))add(serie,"div",y+" · "+fmt(n));
     }
+    if(d.barrios){
+      const section=add(root,"details","");
+      add(section,"summary","Población por barrio · 2018–2026");
+      const pick=add(section,"select","");
+      pick.setAttribute("aria-label","Barrio del distrito");
+      pick.style.maxWidth="100%";
+      for(const [k,b] of Object.entries(d.barrios))pick.add(new Option(b.nombre,k));
+      const series=add(section,"div","");
+      pick.onchange=()=>{
+        series.replaceChildren();
+        const years=d.barrios[pick.value].serie;
+        for(const [y,n] of Object.entries(years)){
+          const line=add(series,"div","");line.className="pair";
+          add(line,"span",y);add(line,"strong",fmt(n)+" hab.");
+        }
+        if(years[2025] && years[2026])add(series,"small","Cambio anual · "+pct(cambio(years[2025],years[2026])));
+      };
+      pick.onchange();
+      const households=d.hogares2025;
+      add(root,"h3","Hogares · enero 2025");
+      row("Hogares del distrito",fmt(households.total));
+      row("Personas por hogar",households.media.toLocaleString("es-ES"));
+      const sizes=add(root,"details","");
+      add(sizes,"summary","Hogares por tamaño");
+      households.por_tamano.forEach((v,i)=>add(sizes,"div",["1 persona","2 personas","3 personas","4 personas","5 o más"][i]+" · "+fmt(v)));
+      const source=add(sizes,"a","Ayuntamiento de Madrid · CC BY 4.0");
+      source.href="https://datos.madrid.es/dataset/300438-0-hogares-tamano";source.target="_blank";source.rel="noopener";
+    }
+    const car=d.coche||{};
+    if(car.conductores!=null){
+      add(root,"h3","Coche · EDM 2018");
+      row("Viajes como conductor",fmt(car.conductores));
+      if(car.externos!=null)row("A otras zonas de la región",fmt(car.externos));
+      const od=add(root,"details","");
+      add(od,"summary","Destinos en coche como conductor");
+      const pairs=Object.entries(car).filter(([id])=>zones[id]).sort((a,b)=>b[1]-a[1]);
+      for(const [id,n] of pairs)add(od,"div",zones[id].p.nombre+" · "+fmt(n));
+      add(od,"small","Estimaciones en laborable con al menos diez casos por par. Los destinos omitidos no equivalen a cero.");
+    }
     const panel=add(root,"details","");
     add(panel,"summary","Simular nuevas viviendas");
     add(panel,"small","Hipótesis editables · día laborable. Se aplica el reparto por origen de 2018 a los viajes de nuevos residentes. Sin asignación a vías o estaciones.");
-    const fields=[["Viviendas ocupadas",1000,0,1000000,1],["Personas por hogar",2.6,0.1,20,.1],["Viajes por persona",2.7,0,20,.1],["Transporte público (%)",Math.round(1000*d.tp/d.viajes)/10,0,100,.1]];
+    const fields=[["Viviendas ocupadas",1000,0,1000000,1],["Personas por hogar",2.6,0.1,20,.01],["Viajes por persona",2.7,0,20,.1],["Transporte público (%)",Math.round(1000*d.tp/d.viajes)/10,0,100,.1]];
     const inputs=fields.map(([name,v,min,max,step])=>{
       const label=add(panel,"label",name); label.className="pair";
       const i=add(label,"input","");Object.assign(i,{type:"number",required:true,min,max,step,value:v});
       i.style.width="6em";return i;
     });
+    if(d.hogares2025){
+      const use=add(panel,"button","Usar media del distrito de 2025");
+      use.type="button";use.onclick=()=>{inputs[1].value=d.hogares2025.media;update();};
+    }
     const output=add(panel,"div",""); output.setAttribute("aria-live","polite");
     function update(){
       output.replaceChildren();
@@ -184,6 +227,13 @@
     for(const k of ["viajes","tp","internos"])push(2018,"EDM "+k,d[k]);
     for(const [k,n] of Object.entries(d.destinos))push(2018,"EDM destino",n,"viajes/día",zones[k].p.nombre);
     for(const k of ["generados","atraidos","saldo"])push(2024,"ESM "+k,p[k]);
+    for(const [code,b] of Object.entries(d.barrios||{}))for(const [year,n] of Object.entries(b.serie))push(year,"Padrón de barrio",n,"habitantes",code+" "+b.nombre);
+    if(d.hogares2025){
+      push(2025,"Hogares",d.hogares2025.total,"hogares");
+      push(2025,"Media del distrito",d.hogares2025.media,"personas/hogar");
+      d.hogares2025.por_tamano.forEach((n,i)=>push(2025,"Tamaño",n,"hogares",i===4?"5+":String(i+1)));
+    }
+    for(const [k,n] of Object.entries(d.coche||{}))push(2018,"EDM coche",n,"viajes/día",zones[k]?"Conductor a "+zones[k].p.nombre:({personas:"Personas en coche",conductores:"Como conductor",externos:"Conductor a otra zona regional"})[k]);
     for(const [m,v] of Object.entries(d.modos||{}))push(2018,"EDM modo prioritario",v,"viajes/día",m);
     if(d.padron)for(const [y,n] of Object.entries(d.padron))push(y,"Padrón Ayuntamiento de Madrid",n,"habitantes");
     else for(const y of [2018,2024])if(d["p"+y]!=null)push(y,"INE",d["p"+y],"habitantes");

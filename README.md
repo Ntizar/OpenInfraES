@@ -6,6 +6,10 @@ Explora un municipio, compara redes de transporte y energía o consulta los dato
 
 ## Estudios de movilidad
 
+La ficha y el CSV incluyen padrón anual por barrio (2018–2026), [hogares de 2025](https://datos.madrid.es/dataset/300438-0-hogares-tamano) por distrito y tamaño (1, 2, 3, 4 y 5 o más personas, Ayuntamiento de Madrid, CC BY 4.0). La opción de usar la media distrital permite comparar con el supuesto inicial de 2,6 personas por hogar. La media no atribuye a un barrio la composición del distrito.
+
+La EDM 2018 aporta viajes en coche (modos 11–16) y como conductor (11–13). `es.movilidad.zona` devuelve `barrios`, `hogares_2025`, `coche_2018` y `destinos_conductor_2018`. Externos son viajes a otra zona regional identificada. Se omiten estimaciones con menos de diez observaciones, incluidos los pares OD. El desglose es parcial y no asigna vehículos a carreteras.
+
 [Estudiar una zona de Madrid](https://openinfraes-ntizar-ntizar.apps.nan.builders/?estudio=movilidad) · En móvil abre **Más → Movilidad**. Selecciona una de las 84 zonas y cambia de indicador. El CSV incluye los destinos publicados, modos prioritarios con 10 o más casos por zona y modo, población cuando hay correspondencia municipal o distrital y aforos comparables.
 
 - **Madrid capital**. [Ayuntamiento de Madrid, CC BY 4.0](https://datos.madrid.es/dataset/300557-0-poblacion-distrito-barrio). Suma de 131 barrios en 21 distritos a 1 de enero de 2018 a 2026. Se usan los códigos distritales de cada año, sin corregir posibles cambios de límites.
