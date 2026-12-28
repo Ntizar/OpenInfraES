@@ -25925,6 +25925,251 @@
 -3.5833,
 40.494
 ]
+},
+"crtm-disuasion": {
+"ambito": "parcial",
+"etiqueta": "Castilla-La Mancha / Comunidad de Madrid",
+"provincias": [
+"28",
+"45"
+],
+"ccaa": [
+"Castilla-La Mancha",
+"Comunidad de Madrid"
+],
+"features": 71,
+"bbox": [
+-4.1323,
+40.0349,
+-3.2988,
+40.742
+]
+},
+"crtm-metro": {
+"ambito": "provincia",
+"etiqueta": "Madrid",
+"provincias": [
+"28"
+],
+"ccaa": [
+"Comunidad de Madrid"
+],
+"features": 293,
+"bbox": [
+-3.8747,
+40.2827,
+-3.4475,
+40.5598
+]
+},
+"crtm-cercanias": {
+"ambito": "parcial",
+"etiqueta": "Aragón / Castilla y León / Castilla-La Mancha / Comunidad de",
+"provincias": [
+"05",
+"19",
+"28",
+"40",
+"42",
+"45",
+"47",
+"50"
+],
+"ccaa": [
+"Aragón",
+"Castilla y León",
+"Castilla-La Mancha",
+"Comunidad de Madrid"
+],
+"features": 111,
+"bbox": [
+-4.9099,
+39.8691,
+-2.0595,
+41.6422
+]
+},
+"crtm-ligero": {
+"ambito": "provincia",
+"etiqueta": "Madrid",
+"provincias": [
+"28"
+],
+"ccaa": [
+"Comunidad de Madrid"
+],
+"features": 57,
+"bbox": [
+-3.9038,
+40.2219,
+-3.6514,
+40.5082
+]
+},
+"crtm-accesos": {
+"ambito": "provincia",
+"etiqueta": "Madrid",
+"provincias": [
+"28"
+],
+"ccaa": [
+"Comunidad de Madrid"
+],
+"features": 1035,
+"bbox": [
+-3.8746,
+40.2826,
+-3.4475,
+40.5602
+]
+},
+"crtm-vestibulos": {
+"ambito": "parcial",
+"etiqueta": "Aragón / Castilla y León / Comunidad de Madrid",
+"provincias": [
+"05",
+"28",
+"40",
+"47",
+"50"
+],
+"ccaa": [
+"Aragón",
+"Castilla y León",
+"Comunidad de Madrid"
+],
+"features": 486,
+"bbox": [
+-4.9096,
+40.2824,
+-2.0595,
+41.3172
+]
+},
+"crtm-andenes": {
+"ambito": "parcial",
+"etiqueta": "Castilla y León / Castilla-La Mancha / Comunidad de Madrid",
+"provincias": [
+"05",
+"19",
+"28",
+"40",
+"42",
+"45"
+],
+"ccaa": [
+"Castilla y León",
+"Castilla-La Mancha",
+"Comunidad de Madrid"
+],
+"features": 1000,
+"bbox": [
+-4.6616,
+39.8691,
+-2.2462,
+41.1669
+]
+},
+"crtm-emt": {
+"ambito": "provincia",
+"etiqueta": "Madrid",
+"provincias": [
+"28"
+],
+"ccaa": [
+"Comunidad de Madrid"
+],
+"features": 4966,
+"bbox": [
+-3.8202,
+40.3355,
+-3.5423,
+40.5172
+]
+},
+"crtm-interurbanos": {
+"ambito": "parcial",
+"etiqueta": "Castilla y León / Castilla-La Mancha / Comunidad de Madrid",
+"provincias": [
+"05",
+"16",
+"19",
+"28",
+"45"
+],
+"ccaa": [
+"Castilla y León",
+"Castilla-La Mancha",
+"Comunidad de Madrid"
+],
+"features": 8716,
+"bbox": [
+-4.4409,
+39.6024,
+-2.9493,
+41.0438
+]
+},
+"crtm-urbanos": {
+"ambito": "parcial",
+"etiqueta": "Castilla-La Mancha / Comunidad de Madrid",
+"provincias": [
+"28",
+"45"
+],
+"ccaa": [
+"Castilla-La Mancha",
+"Comunidad de Madrid"
+],
+"features": 3482,
+"bbox": [
+-4.1513,
+40.0247,
+-3.3431,
+40.7597
+]
+},
+"crtm-oficinas": {
+"ambito": "parcial",
+"etiqueta": "Castilla-La Mancha / Comunidad de Madrid",
+"provincias": [
+"28",
+"45"
+],
+"ccaa": [
+"Castilla-La Mancha",
+"Comunidad de Madrid"
+],
+"features": 24,
+"bbox": [
+-4.0087,
+40.0348,
+-3.3663,
+40.627
+]
+},
+"crtm-venta": {
+"ambito": "parcial",
+"etiqueta": "Castilla y León / Castilla-La Mancha / Comunidad de Madrid",
+"provincias": [
+"05",
+"16",
+"19",
+"28",
+"45"
+],
+"ccaa": [
+"Castilla y León",
+"Castilla-La Mancha",
+"Comunidad de Madrid"
+],
+"features": 1295,
+"bbox": [
+-4.6972,
+39.8412,
+-2.9961,
+40.9942
+]
 }
 }
 }
