@@ -790,6 +790,18 @@ class Handler(BaseHTTPRequestHandler):
             resto -= len(trozo)
 
     def do_POST(self):
+        if self.path.split("?")[0] == "/api/flota-mixta":
+            try:
+                largo = int(self.headers.get("Content-Length") or 0)
+                if not 0 < largo <= 1024:
+                    self.close_connection = True
+                    return self._json({"error":"Tamaño incorrecto"}, 400)
+                from scripts.flota_mixta import optimizar
+                return self._json(optimizar(json.loads(self.rfile.read(largo))))
+            except (ValueError, RecursionError):
+                return self._json({"error":"Revisa los parámetros o reintenta el cálculo."}, 400)
+            except ImportError:
+                return self._json({"error":"OR-Tools no instalado en este servidor."}, 503)
         ruta = self.path.split("?")[0]
         if ruta in ("/mcp", "/api/mcp"):
             return self.rpc_mcp()
