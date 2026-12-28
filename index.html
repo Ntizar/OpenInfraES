@@ -2025,7 +2025,7 @@ function abrirInfoCapa(id) {
   if (c.soloTabla) { verTabla(c); return; }
   if (c.coleccion) {
     document.getElementById("info-der-cuerpo").innerHTML =
-      "<h4>"+esc(c.label)+"</h4>"+guia(c)+"<p>IGN · IDEE · OGC API Features · zoom ≥ "+c.zoomMin+
+      "<h4>"+esc(c.label)+"</h4>"+guia(c)+"<p>"+(c.sigeof?"IGME · SIGEOF · ArcGIS REST":"IGN · IDEE · OGC API Features")+" · zoom ≥ "+c.zoomMin+
       "</p><p>Hasta 200 objetos por vista. El signo + indica resultados parciales. Pulsa un objeto para consultar sus atributos.</p>"+
       "<a href='"+c.url+"' target='_blank' rel='noopener'>Fuente y licencia ↗</a>";
     INFO_DER.classList.add("on");
@@ -4243,6 +4243,34 @@ for (const [grupo,subgrupo,coleccion,label,z,origen="idee"] of IDEE_VECTORES) {
     url:"https://api-features."+origen+".es/collections/"+coleccion});
 }
 
+// SIGEOF: una entrada por método, sin repetir variantes de formato.
+const SIGEOF = [
+  [0,"Diagrafías de sondeos · LAS",8,"#a13e88"],
+  [1,"Líneas de prospección sísmica · SEG-P1 y TIF",8,"#bc3908"],
+  [3,"Sondeos eléctricos verticales · datos y modelos",10,"#006db0"],
+  [4,"Sondeos electromagnéticos en el dominio del tiempo",9,"#6943b8"],
+  [5,"Perfiles eléctricos · datos y modelos",9,"#e35e00"],
+  [6,"Sondeos magnetotelúricos",8,"#005f73"],
+  [7,"Sondeos de resonancia magnética",8,"#b72064"],
+  [8,"Petrofísica · puntos de ensayo",9,"#825529"],
+  [9,"Gravimetría · estaciones de medida",11,"#3455c5"],
+  [10,"Vuelos de magnetometría y radiometría",9,"#00796b"]
+];
+for(const [num,label,z,color] of SIGEOF){
+  const id="igme-sigeof-"+num;
+  CAPAS.push({id,grupo:"Geología",subgrupo:"Geofísica del subsuelo · SIGEOF",
+    label,tipo:"ogc",color,on:false,coleccion:id,sigeof:true,
+    ocultaHasta:z,zoomMin:z,zoomMax:21,
+    nota:"Inventario de mediciones del IGME. La presencia de un estudio no acredita la aptitud geotécnica del terreno.",
+    url:"https://mapas.igme.es/gis/rest/services/Cartografia_Tematica/IGME_SIGEOF/MapServer/"+num});
+}
+function consultaVectorial(c,caja){
+  if(!c.sigeof)return c.url+"/items?"+new URLSearchParams({f:"json",bbox:caja,limit:200});
+  return c.url+"/query?"+new URLSearchParams({f:"geojson",where:"1=1",geometry:caja,
+    geometryType:"esriGeometryEnvelope",inSR:4326,outSR:4326,spatialRel:"esriSpatialRelIntersects",
+    outFields:"*",returnGeometry:true,resultRecordCount:201});
+}
+
 function limpiarIDEE(c) {
   clearTimeout(c.demora);
   c.peticionIDEE?.abort();
@@ -4267,12 +4295,13 @@ function pintarIDEE(c, visible) {
     if (signal.aborted) return;
     const fin = setTimeout(() => control.abort(), 30000);
     try {
-      const params = new URLSearchParams({f:"json",bbox:caja,limit:200});
-      const res = await fetch(c.url+"/items?"+params,{signal});
+      const res = await fetch(consultaVectorial(c,caja),{signal});
       if (!res.ok) throw Error(res.status);
       const fc = await res.json();
       if (signal.aborted) return;
       if (!Array.isArray(fc.features)) throw Error("GeoJSON");
+      const truncado=c.sigeof && (fc.features.length>200 || fc.exceededTransferLimit || fc.properties?.exceededTransferLimit);
+      if(c.sigeof) fc.features=fc.features.slice(0,200);
       c.__error=null;
       datos[c.id]=fc.features;
       lecturaMapa.tratar(c,fc.features);
@@ -4284,13 +4313,13 @@ function pintarIDEE(c, visible) {
           const filas = Object.entries(f.properties || {}).filter(([,v])=>v != null && v !== "")
             .map(([k,v])=>"<tr><th>"+esc(k)+"</th><td>"+esc(typeof v==="object"?JSON.stringify(v):String(v))+"</td></tr>").join("");
           const html = "<strong>"+esc(c.label)+"</strong>"+guia(c)+"<table style='overflow-wrap:anywhere'>"+filas+
-            "</table><a target='_blank' rel='noopener' href='"+c.url+"'>IGN · IDEE ↗</a>";
+            "</table><a target='_blank' rel='noopener' href='"+c.url+"'>"+(c.sigeof?"IGME · SIGEOF":"IGN · IDEE")+" ↗</a>";
           c.popupIDEE = L.popup({maxHeight:280,maxWidth:Math.min(290,mapa.getSize().x-65)})
             .setLatLng(e.latlng).setContent(html).openOn(mapa);
         })
       }).addTo(capas[c.id]);
       const total = conteo[c.id] = fc.features.length;
-      const parcial = Number(fc.numberMatched)>total || fc.links?.some(l=>l.rel==="next");
+      const parcial = truncado || Number(fc.numberMatched)>total || fc.links?.some(l=>l.rel==="next");
       indicar(total+(parcial?"+":""));
       if (parcial) avisoZoom(c.label+" · se muestran "+total+" objetos. Acerca el mapa para ver más.");
       estado();
