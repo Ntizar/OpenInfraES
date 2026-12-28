@@ -13,10 +13,10 @@
  "nota": "848 estaciones con la última hora observada: temperatura, precipitación, presión, humedad, viento (velocidad y dirección), racha y tendencia, más la máxima, la mínima y la precipitación de las últimas 6 h.",
  "aviso": "Es la última hora publicada por el conjunto udat, no una media: un valor a 0 puede ser 0 mm o falta de dato. El `IDEMA` es el código AEMET de la estación.",
  "atribucion": "© AEMET · Agencia Estatal de Meteorología (reutilización con atribución)",
- "sha256": "a89fa9f06328f96cc2514ccc1e89786a566aaae7c0b8287fce7362cee39f3408",
- "bytes": 279564,
+ "sha256": "f8747bba34462d936059d1ec2006af4225f20128ad28c1b4e1bca44b152a9b98",
+ "bytes": 277822,
  "huella_de": "aemet-estaciones.geojson",
- "sellado": "2026-12-23T12:58:49",
+ "sellado": "2026-12-28T04:50:31+00:00",
  "ultima_observacion": "2026-12-23T11:00:00",
  "variables": [
   "temperatura_c",

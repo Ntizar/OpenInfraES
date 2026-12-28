@@ -7,9 +7,9 @@
  "url": "https://otle.transportes.gob.es/datos-graficos-mapas/datos-recientes-mensualestrimestrales",
  "informe": "https://apps.fomento.gob.es/BDOTLE/visorBDpop.aspx?i=329",
  "metodo": "Visor BDOTLE: exportación XML del informe SSRS (Reserved.ReportViewerWebControl.axd, OpType=Export) con la cookie de sesión; la tabla es una matriz de años en columnas con subtotales en los datos, que se descartan; cruce con aeropuertos.geojson POR CÓDIGO IATA (no por nombre)",
- "fecha_dato": "2026-12-15 (año 2025, último publicado)",
- "actualizado": "2026-12-15",
- "descargado": "2026-12-15T08:32:51Z",
+ "fecha_dato": "2026-12-28 (año 2025, último publicado)",
+ "actualizado": "2026-12-28",
+ "descargado": "2026-12-28T04:33:03Z",
  "anio_dato": 2025,
  "anios_en_el_informe": [
   "2019",
@@ -33,5 +33,5 @@
  "sha256": "ea1dae2c9e7414f4c1d6a26fcbb76a8132ccddbec00de6e43a59336c45122484",
  "bytes": 14732,
  "huella_de": "otle_aeropuertos.geojson",
- "sellado": "2026-12-15T08:39:21+00:00"
+ "sellado": "2026-12-28T04:50:31+00:00"
 }

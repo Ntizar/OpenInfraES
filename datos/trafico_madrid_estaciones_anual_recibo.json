@@ -50,15 +50,15 @@
  },
  "nota": "Los puntos de aforo de la DGC, uno por estación y año. `ID_ESTACION` es el código de la DGC; el punto es el mismo entre años, así que la serie de un punto se lee cambiando de año. Serie anual de la red autonómica: cada año es la capa del año, con su geometría y su IMD. El código de estación (ID_ESTACION) es el mismo entre años (434 de 473 estaciones aparecen los 7 años), así que la serie de un punto se lee cambiando de año en el visor o cruzando los GeoJSON por `estacion`. No hay serie anterior a 2018 en el GeoServer: la DGC publica una capa por año y empieza en …_18.",
  "huellas": {
-  "2018.geojson": "8e250de70fa79590645d0eebf34811462aa6fb33ae5d5d6518c99b7032718a2a",
-  "2019.geojson": "a735390b8ec987f5ed45887a20ce3076365c66a79dc4c609816a485a6139dab9",
-  "2020.geojson": "eb35b4b8355cb9818b3d726878ea6f248e6afc9692376d464e71a0fe1e032b9a",
-  "2021.geojson": "dc54091a96fea89e9b0d6bb03f7589ed09435cb2c6931e145cc7f0ab1f18702a",
-  "2022.geojson": "a1d1988976844c025733672625d0bb568647517f5c0dcff39be102e22c82d9ff",
-  "2023.geojson": "808adc10476c486785602fc220c281cc49e1f2fceb0b26f1ca75e7e5d0be6302",
-  "2024.geojson": "be0595b5d31d39b8d823cbdfdbb608b8ec4071dfefa3bc642a9a5b84d96bed4a",
-  "trafico_madrid_estaciones_anual.geojson": "ef41652c276f3e08f42b148336d9da9507e79a683d5abf90dd4cb12dc50330c5"
+  "2018.geojson": "d938c6e266d8c39a05a12159d138f28798335fc4410bd7a30852145131d45db1",
+  "2019.geojson": "26efa4e4dbbfc02a255fdc47b6a478a35df1a8b3e28d894f4e8a13a5bd93cac6",
+  "2020.geojson": "1aacac2973f89fbbd5a70f85ea979cc4bd3464f9828ffd2104a4b3b793a5607a",
+  "2021.geojson": "33b8fa4b4aad23b2c9b6f09e29e16faff05bcf70997f4673aeea85e6a10e6c8b",
+  "2022.geojson": "baa7e8a251f612990055ea240e1d856d3d62d8c96bd580d7d5b48619261855e6",
+  "2023.geojson": "25b0a17f80440c764d707d2fb7585c790f9b9dce24885b7ace6f761dfb26390b",
+  "2024.geojson": "e26ed9a91efd712236fd6c82c143211dae0f952a1ca97c252133257995f84792",
+  "trafico_madrid_estaciones_anual.geojson": "b556572200c761e5ef867cb658b3ae1bce6bc3c29681aea97b631fbd154ea74d"
  },
  "huellas_bytes": 2517629,
- "sellado": "2026-12-24T11:47:56+00:00"
+ "sellado": "2026-12-28T04:50:31+00:00"
 }

@@ -2,15 +2,15 @@
  "capa": "vocabulario",
  "titulo": "Vocabulario de códigos de las fuentes",
  "fuente": "datos/vocabulario.json (a mano) medido sobre los GeoJSON publicados",
- "generado": "2026-12-27T06:21:50Z",
+ "generado": "2026-12-28T04:49:30Z",
  "campos_declarados": 148,
  "codigos_comunes": 42,
  "sin_diccionario": 34,
- "campos_enumerados": 397,
+ "campos_enumerados": 399,
  "campos_con_diccionario": 146,
- "campos_con_huecos": 237,
- "valores": 493761,
- "cobertura_pct": 91.6,
+ "campos_con_huecos": 239,
+ "valores": 493936,
+ "cobertura_pct": 91.58,
  "huecos": {
   "accidentes-ferroviarios.metodo_geo": {
    "via_pk": 209,
@@ -190,6 +190,22 @@
   },
   "geologia-1m.piso": {
    "MESSINIENSE": 194
+  },
+  "gtfsrt_vehiculos.linea": {
+   "C2": 14,
+   "C1": 11,
+   "C3": 11,
+   "R2": 10,
+   "C5": 9,
+   "R4": 7,
+   "C6": 4,
+   "R1": 3,
+   "C4": 3,
+   "C7": 2,
+   "RL4": 1,
+   "R15": 1,
+   "C8": 1,
+   "C10": 1
   },
   "guardia_civil_dependencias.direccion": {
    "VILLARDOMPARDO": 1,
@@ -1299,6 +1315,22 @@
   "trafico_estaciones.carretera": {
    "VL": 1
   },
+  "trenes.linea": {
+   "C2": 14,
+   "C1": 11,
+   "C3": 11,
+   "R2": 10,
+   "C5": 9,
+   "R4": 7,
+   "C6": 4,
+   "R1": 3,
+   "C4": 3,
+   "C7": 2,
+   "RL4": 1,
+   "R15": 1,
+   "C8": 1,
+   "C10": 1
+  },
   "zonas-portuarias.cod_zs": {
    "ZT": 66
   },
@@ -1310,5 +1342,5 @@
    "SUBSUELO": 1
   }
  },
- "texto": "397 campos enumerados · 91.6% de los valores con etiqueta · 237 campos con códigos sin traducir"
+ "texto": "399 campos enumerados · 91.6% de los valores con etiqueta · 239 campos con códigos sin traducir"
 }
