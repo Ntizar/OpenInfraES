@@ -173,9 +173,34 @@ function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTr
   let vR=0, informe="";
   for(const z of Object.keys(zonasRurales))zona.add(new Option((["Rincón","Pisueña"].includes(z)?"Piloto · ":"")+z,z));
   zona.value="Pisueña";
-  function resetR(){vR++;desc.disabled=true;vista.textContent="";}
+  const compraR=document.createElement("details");
+  compraR.style.cssText="margin:14px 0;padding:10px;border:1px solid var(--borde)";
+  dr.append(compraR);
+  compraR.innerHTML=`<summary>Decisión de compra · bus regular, escolar y a demanda</summary>
+  <p>Referencias de Cantabria. El <a target="_blank" rel="noopener" href="https://participacion.cantabria.es/documents/10711/1140151/Anteproyecto_Corredor_VallesPasiegos.pdf/7b28df21-6fa3-b5b1-b56e-2c6cee4b6ac0?t=1764751494040">anteproyecto de Valles Pasiegos</a> estima 272.692,96 €/año para Santander–Selaya (1,76 €/km) y 110.470,55 €/año para toda la red a demanda (1,14 €/km), incluido Villafufre–Vega. No son facturas ni ahorros disponibles.</p>
+  <p>Escolar · <a target="_blank" rel="noopener" href="https://contratos.gobierto.es/licitaciones/4863628">Calasanz, Villacarriedo, lote 203, curso 2025/26</a>: 34.011,25 € adjudicados. Verificar duración, IVA, plazas, acompañante y condiciones del lote antes de ofertar. No se asignan plazas escolares al público.</p>
+  <p>Compara un mismo periodo, fiscalidad, itinerario, horarios, plazas y accesibilidad. Introduce importes del servicio que puede sustituirse, nunca toda una concesión por un tramo. Si se mantiene el contrato, usa cero como gasto evitable.</p>
+  <form style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px"></form>
+  <p><label><input type="checkbox" style="width:auto"> He verificado equivalencia, permisos y gasto evitable. En escolar, también tiempos individuales, acompañamiento y requisitos del <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2001-8503" target="_blank" rel="noopener">RD 443/2001</a>.</label></p>
+  <div aria-live="polite"></div>`;
+  const cf=compraR.querySelector("form"), cr=compraR.querySelector("div"), validado=compraR.querySelector("input");
+  cf.innerHTML=["Bus regular evitable (€)","Escolar evitable (€)","A demanda evitable (€)","Transición y extras (€)","Oferta nueva completa (€)","Ahorro objetivo (%)"].map((x,i)=>'<label>'+x+'<input style="width:95%;font-size:16px" type="number" min="0" max="'+(i===5?100:100000000)+'" step="0.01" value="'+(i===5?10:0)+'" required></label>').join("");
+  function calcularCompra(){
+    if(!cf.checkValidity()){cr.textContent="Revisa los importes.";return;}
+    const [regular,escolar,tad,extra,oferta,meta]=Array.from(cf.elements,e=>+e.value);
+    const base=regular+escolar+tad, techo=base*(1-meta/100)-extra, ahorro=base-extra-oferta;
+    const eur=x=>x.toLocaleString("es-ES",{style:"currency",currency:"EUR"});
+    cr.textContent=base===0?"Sin gasto evitable acreditado. Valora solo el coste adicional de ampliar la cobertura.":
+      (techo<=0?"Sin margen para contratar.":"Oferta máxima para el objetivo: "+eur(Math.floor(techo*100+1e-6)/100)+". ")+
+      (oferta>0?" Ahorro neto: "+eur(ahorro)+". "+(!validado.checked?"Comparación pendiente de verificar.":oferta<=techo?"Cumple el objetivo económico.":"No alcanza el objetivo."):" Introduce una oferta.");
+  }
+  cf.onsubmit=e=>e.preventDefault();
+  cf.oninput=()=>{validado.checked=false;calcularCompra();};
+  validado.onchange=calcularCompra;
+  calcularCompra();
+  function resetR(){validado.checked=false;calcularCompra();vR++;desc.disabled=true;vista.textContent="";}
   function cargarR(){
-    resetR();
+    cf.reset();resetR();
     const [base,...p]=zonasRurales[zona.value];
     dr.querySelectorAll("p")[1].textContent="Destino: "+base[1]+" · "+p.reduce((s,n)=>s+n[2],0)+" residentes de origen. Se excluye la cabecera.";
     form.innerHTML=p.map(x=>'<label>'+x[1]+' · '+x[2]+' hab.<input type="number" style="width:95%;font-size:16px" min="0" max="500" required value="'+Math.round(x[2]*Number(tasa.value)/1000)+'"></label>').join("");
