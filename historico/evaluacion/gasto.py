@@ -62,5 +62,8 @@ assert m.id.count()==6735 and m.ine.is_unique and (m['441'].fillna(0)<=m['44'].f
 assert np.isclose(m['441'].sum(),1682924519.72) and len(f)==5463
 cols=['municipio','provincia','ccaa','poblacion','441','44','padron','anual','evitable','ine']
 data=m[cols].sort_values('municipio')
-html=Path('gasto.html').read_text().replace('/*DATOS*/',data.to_json(orient='values',double_precision=2))
-Path('OpenInfraES-Gasto.html').write_text(html)
+from paquetes import escribir
+municipios=data.to_json(orient='values',double_precision=2)
+escribir('municipios-gasto.json',municipios.encode())
+html=Path('gasto.html').read_text().replace('/*DATOS*/',municipios)
+escribir('OpenInfraES-Gasto.html',html.encode())
