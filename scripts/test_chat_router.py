@@ -48,6 +48,8 @@ class TestCobertura(unittest.TestCase):
 
 class TestPreguntas(unittest.TestCase):
     CASOS = [
+        ("Viajeros del CRTM en noviembre", "es.movilidad.crtm"),
+        ("Aparca+T en Las Rozas", "es.movilidad.zona"),
         ("¿cuánto cuesta la luz ahora mismo?", "es.energia.precio_cuarto_hora"),
         ("¿cuánta agua hay embalsada en España?", "es.agua.embalses"),
         ("¿cuántos habitantes tiene Zamora?", "es.geo.municipio"),

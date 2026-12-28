@@ -354,7 +354,7 @@
         if(!res.ok)throw Error(res.status);
         return res.json();
       };
-      const [dem,services]=await Promise.all([get("demanda"),get("servicios")]);
+      const [dem,services,items]=await Promise.all([get("demanda"),get("servicios"),get("directorio").catch(()=>null)]);
       root.replaceChildren();
       add(root,"h3","Viajeros de cuatro modos · toda la región");
       add(root,"small","Los totales no representan personas únicas ni todo el sistema. No se reparten entre distritos.");
@@ -389,6 +389,27 @@
           add(root,"div",name+" · "+fmt(n)+" plazas · "+(["Colmenar Viejo","Antiguo Matadero"].includes(name)?"5–15 h":"5–16 h"));
         add(root,"small","Antiguo Matadero corresponde a Pozuelo. Las plazas del programa pueden diferir del inventario de recintos. No sumar.");
         enlace(root,"Condiciones de Aparca+T",regional.programa_url);
+      }
+      if(items){
+        const directory=add(root,"details","");
+        add(directory,"summary",Object.keys(items).length+" recursos del CRTM · buscador");
+        add(directory,"small","Catálogo externo. La fecha indica la modificación de la ficha. Abrir la fuente para comprobar cobertura y licencia.");
+        const filter=add(directory,"input","");
+        filter.type="search";filter.placeholder="GTFS, EDM2004, zonas, rutas…";
+        filter.setAttribute("aria-label","Buscar recursos del CRTM");
+        const matches=add(directory,"div","");
+        matches.style.cssText="max-height:300px;overflow:auto;overflow-wrap:anywhere";
+        const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+        filter.oninput=()=>{
+          matches.replaceChildren();
+          const words=norm(filter.value).trim().split(/\s+/);
+          for(const [id,item] of Object.entries(items)){
+            const label=item.titulo+" · "+item.tipo+" · "+item.fecha;
+            if(words.every(w=>norm(label).includes(w)))enlace(add(matches,"p",""),label,"https://www.arcgis.com/home/item.html?id="+id);
+          }
+          if(!matches.childElementCount)add(matches,"small","Sin resultados");
+        };
+        directory.ontoggle=()=>{if(directory.open)filter.oninput();};
       }
       const list=add(root,"details","");
       add(list,"summary",Object.keys(services).length+" servicios originales del CRTM");

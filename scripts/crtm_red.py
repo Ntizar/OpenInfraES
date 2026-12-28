@@ -107,8 +107,32 @@ def point(i,j,p):
                 fecha=p.get('FECHAACTUAL'))
 
 
+def directory():
+    items = {}
+    start = 1
+    while start > 0:
+        url = ('https://www.arcgis.com/sharing/rest/search?q=owner%3AConsorcioRegional'
+               f'&num=100&start={start}&f=json')
+        page = read(url,'official' if start==1 else 'official2')
+        for r in page['results']:
+            if r['owner']!='ConsorcioRegional' or r['access']!='public':
+                continue
+            items[r['id']] = dict(titulo=r['title'],tipo=r['type'],
+                fecha=datetime.fromtimestamp(r['modified']/1000,timezone.utc).date().isoformat())
+        following=page['nextStart']
+        if following>0 and following<=start:
+            raise ValueError('Paginación del directorio CRTM')
+        start=following
+    if len(items)!=page['total']:
+        raise ValueError('Directorio incompleto')
+    return items
+
+
 def run():
     services=json.loads((ROOT/'crtm-servicios.json').read_bytes())
+    items=directory()
+    for service in services.values():
+        service['modificado']=items[service['id']]['fecha']
     limits=list(boundaries())
     zones={z:{'oferta':{},'disuasorios':[]} for *_,z in limits}
     if set(zones)!=set(json.loads(Path('historico/movilidad-madrid.json').read_bytes())['zonas']):
@@ -156,6 +180,8 @@ def run():
         if p['Metrica'] in values:
             raise ValueError(period)
         values[p['Metrica']]=p['Valor']
+    save(ROOT/'crtm-directorio.json',items)
+    save(ROOT/'crtm-servicios.json',services)
     for name,(fs,receipt) in outputs.items():
         receipt.update(save(ROOT/receipt['fichero'],dict(type='FeatureCollection',features=fs)))
         save(ROOT/(name+'_recibo.json'),receipt)

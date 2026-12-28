@@ -147,6 +147,7 @@ def capa(capa_id: str) -> dict:
 # Flujos que no son una capa del catálogo pero también se citan: sin url, la respuesta sale sin
 # enlace y el autochequeo la marca como fallo (y con razón: un dato sin fuente no es verificable).
 _FUENTES_SUELTAS = {
+    "crtm-directorio": ("Powered by CRTM · catálogo público", "https://www.arcgis.com/home/search.html?q=owner%3AConsorcioRegional"),
     "crtm-demanda": ("Powered by CRTM · Observatorio de demanda · datos explotados", "https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/CRTM_Observatorio_Unificado/FeatureServer/0"),
     "crtm-aparcat": ("Powered by CRTM · Aparca+T", "https://crtm.es/tu-transporte-publico/intermodalidad/aparcaplust/"),
     "sureste-madrid": ("OpenInfraES · fuentes y método", "https://github.com/Ntizar/OpenInfraES/tree/main/scripts/sureste"),
@@ -5269,6 +5270,16 @@ def t_movilidad_sureste(args: dict) -> dict:
 
 def t_crtm_demanda(args: dict) -> dict:
     tool = "es.movilidad.crtm"
+    if "buscar" in args:
+        items = json.loads((RAIZ/"datos/crtm-directorio.json").read_bytes())
+        terms = _norm(args["buscar"]).split()
+        rows = [dict(**v,url="https://www.arcgis.com/home/item.html?id="+k)
+                for k,v in items.items() if all(w in _norm(" ".join(v.values())) for w in terms)]
+        offset = args.get("inicio",0)
+        if type(offset) is not int or offset<0:
+            return error(tool,"Inicio inválido")
+        return responder(tool,f"CRTM · {len(rows)} fichas externas. La fecha es de modificación del recurso.",
+                         dict(total=len(rows),inicio=offset,recursos=rows[offset:offset+20]),["crtm-directorio"])
     d = json.loads((RAIZ/"datos/crtm-demanda.json").read_bytes())
     series = d["series"]
     meses = sorted(k for k in series if len(k)==7)
@@ -5930,8 +5941,8 @@ HERRAMIENTAS = [
         "name": "es.movilidad.crtm",
         "ejemplo": {"periodo":"2026-11"},
         "fn": t_crtm_demanda,
-        "description":"Observatorio CRTM. Viajeros de Metro, EMT, concesiones y Cercanías por día o mes en toda la red. Último mes por defecto.",
-        "inputSchema":{"type":"object","properties":{"periodo":{"type":"string","description":"AAAA-MM o AAAA-MM-DD"}},"additionalProperties":False},
+        "description":"Observatorio CRTM. Viajeros de Metro, EMT, concesiones y Cercanías por día o mes en toda la red. Último mes por defecto. Con buscar consulta el catálogo externo (por ejemplo EDM2004 o GTFS) en páginas de 20.",
+        "inputSchema":{"type":"object","properties":{"buscar":{"type":"string"},"inicio":{"type":"integer","minimum":0},"periodo":{"type":"string","description":"AAAA-MM o AAAA-MM-DD"}},"additionalProperties":False},
     },
     {
         "name": "es.movilidad.zona",

@@ -254,6 +254,9 @@ CATEGORIAS = (
      r"altitud|elevaci[oó]n|perfil topogr[aá]fico|desnivel|mdt|lidar|geolog\w*|geode|magna|igme|corine|siose|bosque|hermes|"
      r"wms|wfs|wcs|ogc|idee|cnig|ortofotos?|geogr[aá]fic\w*|capas? remotas?)\b",
      ("es.geo.federada", "es.punto.resumen", "es.punto.inundacion")),
+    ("crtm",
+     r"\b(crtm|emt|aparca\+t|aparcamientos?|parkings?|disuasorios?|edm ?(?:2004|2018)|gtfs|viajeros|demanda de transporte|transbordos?)\b",
+     ("es.movilidad.crtm", "es.movilidad.zona", "es.capa.consulta")),
     ("transporte_cerca",
      r"\b(sureste|berrocales|ahijones|valdecarros|cañaveral|movilidad|viviendas|hogares|conductores|padr[oó]n por barrio|zt84|cerca|parada|paradas|metro|bus|buses|cercan[ií]as|autob[uú]s|linea de|lineas de|"
      r"salida|salidas|pr[oó]xim[oa]s?|horarios?|l[ií]neas?|autobuses|estaci[oó]n|estaciones|apeadero)\b",
