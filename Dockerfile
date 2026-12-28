@@ -1,7 +1,7 @@
 FROM python:3.12-slim
 
-# Sin dependencias: el servidor usa sólo la biblioteca estándar. Así el build no puede fallar por
-# un pip install caído y la imagen arranca siempre.
+# Google OR-Tools para planificación de flotas. Mantener la instalación en caché.
+RUN python -m pip install --no-cache-dir --only-binary=:all: ortools==9.15.6755
 WORKDIR /app
 COPY . /app
 
@@ -10,7 +10,7 @@ ENV PORT=3000 \
     PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1
 
-RUN mkdir -p /data && python -m unittest scripts.test_contratos scripts.test_canal scripts.test_capas_atlas
+RUN mkdir -p /data && python scripts/reparto_ortools.py && python -m unittest scripts.test_contratos scripts.test_canal scripts.test_capas_atlas
 EXPOSE 3000
 
 HEALTHCHECK --interval=30s --timeout=4s --start-period=15s --retries=3 \
