@@ -31,11 +31,14 @@
 #mov-grid details[open] summary:after{content:"−"}
 #mov-grid footer{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 #mov-grid #mov-open{background:var(--cian);color:#00141d;font-weight:650}
+#mov-estudios{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:8px;padding:12px 16px;border-bottom:1px solid var(--borde)}
+#mov-estudios a{display:flex;align-items:center;box-sizing:border-box;min-height:44px;border:1px solid var(--borde);padding:8px 12px;border-radius:8px;background:var(--fondo)}
+#mov-estudios a:is(:hover,:focus-visible){border-color:var(--cian)}
 #mov-msg{padding:18px}
 @media(max-width:720px){#mov-grid{grid-template-columns:100%;padding:12px;gap:12px}#mov-map{height:220px}#estudio-movilidad{width:100vw;max-height:96dvh}#mov-grid section:first-child details:not(#mov-simulador details){display:none}}
 </style>
 <header><div><h2 id="mov-title">Estudios de movilidad</h2><small id="mov-area"></small></div><button id="mov-close" aria-label="Cerrar estudio" autofocus>×</button></header>
-<div style="padding:14px 18px;border-bottom:1px solid var(--borde)"><a href="historico/evaluacion/observatorio.html" target="_blank" rel="noopener"><b>Observatorio de eficiencia del transporte público ↗</b></a><br><a href="historico/atlas-ferroviario.html" target="_blank" rel="noopener"><b>Atlas ferroviario · todos los escenarios ↗</b></a><br><a href="historico/acceso-ferroviario.html" target="_blank" rel="noopener"><b>Mapa peninsular · abrir o cerrar una parada ↗</b></a><br><a href="historico/puerta-a-puerta.html" target="_blank" rel="noopener"><b>Puerta a puerta · alta velocidad y coche autónomo ↗</b></a></div><details id="mov-autonomia" style="padding:14px 18px;border-bottom:1px solid var(--borde)">
+<nav id="mov-estudios" aria-label="Herramientas de movilidad"><a href="historico/evaluacion/observatorio.html" target="_blank" rel="noopener"><b>Observatorio de eficiencia del transporte público ↗</b></a><a href="historico/atlas-ferroviario.html" target="_blank" rel="noopener"><b>Atlas ferroviario · todos los escenarios ↗</b></a><a href="historico/acceso-ferroviario.html" target="_blank" rel="noopener"><b>Mapa peninsular · abrir o cerrar una parada ↗</b></a><a href="historico/puerta-a-puerta.html" target="_blank" rel="noopener"><b>Puerta a puerta · alta velocidad y coche autónomo ↗</b></a></nav><details id="mov-autonomia" style="padding:14px 18px;border-bottom:1px solid var(--borde)">
 <summary style="cursor:pointer;font-weight:700">Movilidad autónoma · comparar flota y costes</summary>
 <p>El Cañaveral – Vicálvaro · supuesto editable de lanzadera regular. Adapta distancia y demanda a otra zona. Sin datos en vivo.</p>
 <form style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px"></form>
@@ -801,6 +804,11 @@ function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTr
     el("msg").hidden=true;
   }
   document.getElementById("btn-movilidad").onclick=async()=>{
+    for(const a of dialog.querySelectorAll('#mov-estudios a')){
+      const url=new URL(a.href);
+      url.searchParams.set('t',document.documentElement.dataset.tema==='claro'?'claro':'oscuro');
+      a.href=url.href;
+    }
     dialog.showModal();
     if(loading)return;
     el("area").textContent=madrid.nombre+" · Powered by CRTM";
