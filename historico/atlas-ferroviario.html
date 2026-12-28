@@ -5,7 +5,38 @@
 <header><b>Open<i>Infra</i><em>ES</em></b><small>ESTUDIOS / MOVILIDAD &nbsp; · &nbsp; 01 / FERROCARRIL</small></header>
 <h1>¿Quién gana o pierde acceso al tren?</h1>
 <p>España peninsular · Escenarios independientes de apertura y cierre de paradas de Renfe. Población municipal de 2023.</p>
-<div id="stats" class="stats">Calculando la red…</div>
+<article><small>MODELO VIARIO · 28/12/2026</small><h2>Resultados por carretera y flotas</h2><p>El mapa inferior conserva el cálculo geométrico. El análisis viario nacional obtuvo 4.000.738 residentes a más de 30 minutos entre 7.832 municipios válidos. Para consultar costes y tiempos de la red viaria, abre accesos.csv, aperturas.csv o cierres.csv del paquete de resultados. La lectura se hace en tu navegador. <a href="https://github.com/Ntizar/OpenInfraES/tree/main/historico/evaluacion">Motor y supuestos ↗</a></p>
+<input id="roadfile" type="file" accept=".csv" aria-label="CSV de evaluación"><input id="roadquery" placeholder="Municipio o parada" aria-label="Filtrar evaluación"><p id="roadcount"></p><div class="scroll"><table id="roadtable"></table></div></article>
+<script>
+(()=>{
+const el=id=>document.getElementById(id)
+let data=[],keys=[]
+function renderFile(){
+const q=el('roadquery').value.toLowerCase(),rows=data.filter(r=>r.join(' ').toLowerCase().includes(q))
+el('roadcount').textContent=rows.length+' registros · primeros 100. Importes en euros, tiempos en minutos y CO₂ en toneladas anuales. Comprueba apta o evaluado antes de comparar.'
+let table=el('roadtable');table.replaceChildren()
+for(const [i,row] of [keys,...rows.slice(0,100)].entries()){
+const tr=table.insertRow()
+for(const val of row){const cell=document.createElement(i?'td':'th');cell.textContent=val||'—';tr.append(cell)}
+}}
+el('roadquery').oninput=renderFile
+el('roadfile').onchange=async e=>{
+const f=e.target.files[0];if(!f)return
+const [header,...lines]=(await f.text()).trim().split(/\r?\n/)
+const fields=header.split(',')
+keys=(fields.includes('apta')?'municipio provincia apta basenombre basemin basekm Q E4 E8 E16 Bus CAPEX OPEX eur_viaje eur_pkm CO2 anual_bus VAN_vs_bus':'municipio provincia parada evaluado cruce diez horas tCO2 VAN TIR_pct captacion_equilibrio_pct').split(' ').filter(k=>fields.includes(k))
+data=[];el('roadtable').replaceChildren()
+if(keys.length<5){el('roadcount').textContent='Formato no reconocido.';return}
+const idx=keys.map(k=>fields.indexOf(k))
+for(const l of lines){
+const row=l.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/)
+if(row.length!==fields.length)continue
+data.push(idx.map(i=>row[i].replace(/^"|"$/g,'').replaceAll('""','"')))
+}
+renderFile()
+}
+})()
+</script><div id="stats" class="stats">Calculando la red…</div>
 <nav><select id="mode" aria-label="Mapa"><option value="base">01 · Acceso actual estimado</option><option value="open">02 · Abrir una parada</option><option value="close">03 · Cerrar una parada</option></select><select id="v" aria-label="Velocidad"><option value="0">35 km/h</option><option value="1" selected>50 km/h</option><option value="2">65 km/h</option></select><input id="q" placeholder="Buscar municipio, provincia o estación" aria-label="Buscar"><button id="export">Descargar CSV</button></nav>
 <section class="grid"><article><h2 id="heading"></h2><canvas width="1320" height="1030" id="map"></canvas><small id="legend"></small><p id="note"></p></article>
 <article><h2 id="result"></h2><div class="scroll"><table><thead id="head"></thead><tbody id="rank"></tbody></table></div><small>Primeros 100 resultados del filtro. Selecciona una fila o un punto del mapa. El CSV incluye todas las filas filtradas.</small></article></section>
