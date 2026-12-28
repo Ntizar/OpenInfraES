@@ -790,6 +790,18 @@ class Handler(BaseHTTPRequestHandler):
             resto -= len(trozo)
 
     def do_POST(self):
+        if self.path.split("?")[0] == "/api/movilidad-rural":
+            try:
+                n = int(self.headers.get("Content-Length") or 0)
+                if not 0 < n <= 2048:
+                    self.close_connection = True
+                    return self._json({"error":"Tamaño incorrecto"}, 400)
+                from scripts.movilidad_rural import rural
+                return self._json(rural(json.loads(self.rfile.read(n))))
+            except (ValueError, RecursionError) as exc:
+                return self._json({"error":str(exc)[:180]}, 400)
+            except ImportError:
+                return self._json({"error":"OR-Tools no disponible"}, 503)
         if self.path.split("?")[0] == "/api/flota-mixta":
             try:
                 largo = int(self.headers.get("Content-Length") or 0)
