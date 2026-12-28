@@ -64,14 +64,17 @@ def ruta(rel):
     return foto.rutas.get(str(rel)) if foto else None
 
 
-def empaquetar(destino, base=BASE, instante=None):
+def empaquetar(destino, base=BASE, instante=None, *, observatorio=None):
     huellas = {}
     with zipfile.ZipFile(destino, "w", zipfile.ZIP_DEFLATED, compresslevel=5) as z:
         for nombre in sorted(ARCHIVOS):
             contenido = (base / nombre).read_bytes()
             huellas[nombre] = hashlib.sha256(contenido).hexdigest()
             z.writestr(nombre, contenido)
-        z.writestr("publicacion.json", json.dumps(dict(formato=1, fecha=instante or int(time.time()), sha256=huellas)))
+        meta = dict(formato=1, fecha=instante or int(time.time()), sha256=huellas)
+        if observatorio is not None:
+            meta.update(cortes=observatorio[0], ine_mensual=observatorio[1])
+        z.writestr("publicacion.json", json.dumps(meta))
     return leer(Path(destino).read_bytes())[0]
 
 
@@ -161,14 +164,16 @@ def activar(blob, directorio, persistir=True):
             archivos[k] = json.dumps(base, ensure_ascii=False).encode()
         directorio = Path(directorio)
         directorio.mkdir(parents=True, exist_ok=True)
-        foto = Foto(archivos)
+        from scripts import cortes_observatorio
+        estado_obs, extras = cortes_observatorio.activar(meta)
+        foto = Foto({**archivos, **extras})
         foto.revision = revision
         if persistir:
             tmp = directorio / "vivo.tmp"
             tmp.write_bytes(blob)
             tmp.replace(directorio / "vivo.zip")
         _actual = foto
-        _estado = dict(origen="datos-vivos", revision=revision, fecha=meta["fecha"], archivos=len(archivos))
+        _estado = dict(origen="datos-vivos", revision=revision, fecha=meta["fecha"], archivos=len(archivos), observatorio=estado_obs)
         return True
 
 
@@ -209,7 +214,11 @@ if __name__ == "__main__":
     if sys.argv[1] == "restaurar":
         restaurar(sys.argv[2])
     elif sys.argv[1] == "crear":
-        meta = empaquetar(sys.argv[2])
+        from scripts import cortes_observatorio as obs
+        previo = Path(sys.argv[2]).with_name("anterior.zip")
+        serie = leer(previo.read_bytes())[0].get("ine_mensual") if previo.is_file() else None
+        cortes = obs.archivo()[0]
+        meta = empaquetar(sys.argv[2], observatorio=(cortes, obs.publicar(serie)))
         print(len(meta["sha256"]), "ficheros validados")
     else:
         raise SystemExit("Usa crear o restaurar y la ruta del ZIP")
