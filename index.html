@@ -1171,6 +1171,7 @@ html[data-tema="claro"] :is(#panel-dato,#capas,#territorial) :is(summary,.carpet
     <button id="btn-movilidad" aria-haspopup="dialog" title="Estudios de movilidad por zona"><b>⇄</b>Movilidad</button>
     <button id="btn-series-dgc" aria-haspopup="dialog" title="Aforos históricos de la DGC: serie por estación, selector de año y comparador"><b>↗</b>Aforos</button>
     <button id="btn-sismos" aria-haspopup="dialog" title="Terremotos y fallas activas por profundidad y fecha"><b>≋</b>Sismos</button>
+    <button id="btn-galileo" aria-haspopup="dialog" title="Visibilidad de satélites en el centro del mapa"><b>◎</b>Galileo</button>
     <button id="btn-punto" title="Consulta por punto: toca el mapa y sale qué hay alrededor" aria-pressed="false"><b>⌖</b>Punto</button>
 
     <button id="btn-volver" title="Volver a la vista anterior del mapa"><b>⟲</b>Volver</button>
@@ -9997,5 +9998,87 @@ setTimeout(estado, 200);
 <script src="historico/aforos.js?v=2026-12-23aforos"></script>
 <script src="ia.js?v=20261222"></script>
 <script src="transporte-mapa.js?v=20261222b"></script>
+<dialog id="gal-panel" style="box-sizing:border-box;width:min(420px,94vw);max-height:85dvh;border:0;border-radius:16px;padding:20px;color:#133253;background:white;font:14px/1.5 system-ui;overflow:auto">
+<form method="dialog" style="float:right"><button aria-label="Cerrar" style="color:#0767bb;font-size:23px;width:40px;height:40px">×</button></form>
+<strong style="font-size:20px">Galileo · cielo visible</strong><br>
+Centro del mapa · <output></output>
+<p>Estimación a cielo abierto, sin edificios ni relieve. Para estudiar otro punto, centra el mapa y vuelve a abrir Galileo.</p>
+<label>Elevación mínima <select><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option><option>45</option></select> °</label>
+<label style="display:block">Ahora → +24 h · pasos de 15 min<input style="width:100%" type="range" min="0" max="96" value="0"></label>
+<section aria-live="polite"></section>
+<p>Previsión geométrica orientativa. No mide precisión ni disponibilidad real. Acimut desde el norte en sentido horario.</p>
+<a href="https://www.gsc-europa.eu/gsc-products/almanac" target="_blank" rel="noopener">Almanaque oficial del GSC ↗</a>
+<label style="display:block">Abrir XML local<input type="file" accept=".xml" style="max-width:100%"></label>
+</dialog>
+<script>
+(()=>{
+const d=document.getElementById("gal-panel"), q=k=>d.querySelector(k), out=q("section");
+const {PI,sin,cos,sqrt,atan2,hypot}=Math, rad=PI/180, week=604800;
+let sats=[], origin="", start, point;
+function read(xml,date){
+ const doc=new DOMParser().parseFromString(xml,"application/xml");
+ const ref=Date.parse(date+"T12:00Z")/1000-935280000+18;
+ if(!Number.isFinite(ref)||doc.querySelector("parsererror")) throw Error();
+ const rows=[];
+ for(const node of doc.getElementsByTagNameNS("*","SVID")){
+  const fields={};
+  for(const el of node.parentElement.getElementsByTagName("*"))fields[el.localName.toLowerCase()]=el.textContent.trim();
+  const keys="svid asqroot ecc deltai omega0 omegadot w m0 t0a wna statuse1b".split(" ");
+  if(keys.some(k=>!fields[k]||!Number.isFinite(+fields[k])))continue;
+  const [id,da,e,di,o,rate,w,m,t,n,h]=keys.map(k=>+fields[k]);
+  if(h!==0||id<1||id>36||e<0||e>=1||Math.abs(da)>500||rows.some(r=>r.id===id))continue;
+  const epoch=t+week*(n+4*Math.round(((ref-t)/week-n)/4));
+  rows.push({id,a:(sqrt(29600000)+da)**2,e,i:56*rad+di*PI,o:o*PI,rate:rate*PI,w:w*PI,m:m*PI,t,epoch});
+ }
+ if(!rows.length)throw Error();
+ sats=rows;origin=date;draw();
+}
+function look(s,time,p){
+ const dt=time-s.epoch, M=s.m+sqrt(3.986004418e14/s.a**3)*dt;
+ let E=M;
+ for(let j=0;j<9;j++) E=M+s.e*sin(E);
+ const u=atan2(sqrt(1-s.e*s.e)*sin(E),cos(E)-s.e)+s.w;
+ const O=s.o+s.rate*dt-7.2921151467e-5*(dt+s.t);
+ const r=s.a*(1-s.e*cos(E)), x=r*cos(u),y=r*sin(u);
+ const f=p.lat*rad,l=p.lng*rad,b=.00669437999014,N=6378137/sqrt(1-b*sin(f)**2);
+ const X=x*cos(O)-y*cos(s.i)*sin(O)-N*cos(f)*cos(l);
+ const Y=x*sin(O)+y*cos(s.i)*cos(O)-N*cos(f)*sin(l);
+ const Z=y*sin(s.i)-N*(1-b)*sin(f), a=X*cos(l)+Y*sin(l);
+ const east=Y*cos(l)-X*sin(l),north=Z*cos(f)-a*sin(f);
+ return {id:s.id,az:(atan2(east,north)/rad+360)%360,el:atan2(a*cos(f)+Z*sin(f),hypot(east,north))/rad};
+}
+function draw(){
+ if(!sats.length)return;
+ const mask=+q("select").value,k=+q("input[type=range]").value;
+ const time=j=>start+j*900000;
+ const utc=j=>new Date(time(j)).toISOString().slice(5,16).replace("T"," ");
+ const view=j=>sats.map(s=>look(s,time(j)/1000-935280000+18,point)).filter(s=>s.el>=mask);
+ const counts=Array.from({length:97},(_,j)=>view(j).length),max=Math.max(...counts);
+ const v=view(k).sort((a,b)=>b.el-a.el);
+ out.innerHTML='<small>GSC · '+origin+' · '+sats.length+' satélites E1-B con estado 0</small>'+
+ (Math.abs(Date.parse(origin)-start)>7*86400000?'<p>Almanaque antiguo o fuera de fecha. Actualízalo antes de interpretar el resultado.</p>':'')+
+ '<h3>'+v.length+' visibles · '+utc(k)+' UTC</h3>'+
+ '<div style="display:flex;height:52px;align-items:end;gap:1px">'+counts.map((n,j)=>'<i style="flex:1;background:'+(j===k?'#f97316':'#147aca')+';height:'+Math.max(3,100*n/(max||1))+'%"></i>').join("")+'</div>'+
+ '<p>Próximas 24 h · mínimo '+Math.min(...counts)+' · máximo '+max+' a las '+utc(counts.indexOf(max))+' UTC</p>'+
+ '<table style="width:100%;text-align:right"><thead><tr><th>Galileo</th><th>Acimut</th><th>Elevación</th></tr></thead><tbody>'+v.map(s=>'<tr><td>E'+String(s.id).padStart(2,"0")+'</td><td>'+s.az.toFixed(1)+'°</td><td>'+s.el.toFixed(1)+'°</td></tr>').join("")+'</tbody></table>';
+}
+let seq=0;
+async function load(file){
+ const id=++seq;
+ sats=[];out.textContent="Leyendo almanaque…";
+ try{
+  const a=file?{xml:await file.text(),fecha:file.name.match(/\d{4}-\d\d-\d\d/)?.[0]}:await (await fetch("/api/galileo")).json();
+  if(id===seq)read(a.xml,a.fecha);
+ }catch{if(id===seq)out.textContent="No se pudo leer el almanaque. Descarga el XML del GSC y ábrelo con su nombre original AAAA-MM-DD.xml."}
+}
+q("input[type=file]").onchange=e=>{if(e.target.files[0])load(e.target.files[0])};
+q("input[type=range]").oninput=draw;q("select").onchange=draw;
+document.getElementById("btn-galileo").onclick=()=>{
+ point=mapa.getCenter();start=Date.now();q("input[type=range]").value=0;
+ q("output").textContent=point.lat.toFixed(5)+", "+point.lng.toFixed(5);
+ d.showModal();if(sats.length)draw();else load();
+};
+})();
+</script>
 </body>
 </html>
