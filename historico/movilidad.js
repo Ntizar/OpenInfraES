@@ -61,6 +61,7 @@
 </section>
 <section>
 <div id="mov-report" hidden><button id="mov-seCSV">Exportar escenarios</button><div id="mov-findings"></div></div><div id="mov-zones"><label>Zona de estudio<select id="mov-zone"></select></label>
+<details id="mov-tablas"></details>
 <details id="mov-crtm"><summary>CRTM · demanda regional, Aparca+T y servicios</summary>
 <p><a href="https://www.crtm.es/" target="_blank" rel="noopener">Powered by CRTM</a> · datos explotados · <a href="https://www.crtm.es/licencia-de-uso/" target="_blank" rel="noopener">Licencia</a></p>
 <div id="mov-observatorio"></div></details>
@@ -419,6 +420,7 @@
   };
   function show(id){
     selected=zone.value=id;
+    zone.dispatchEvent(new Event("zona-activa"));
     const d=zones[id], p=d.p, root=el("data");
     root.replaceChildren();
     const row=(name,value)=>{

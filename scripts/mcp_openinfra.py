@@ -147,6 +147,7 @@ def capa(capa_id: str) -> dict:
 # Flujos que no son una capa del catálogo pero también se citan: sin url, la respuesta sale sin
 # enlace y el autochequeo la marca como fallo (y con razón: un dato sin fuente no es verificable).
 _FUENTES_SUELTAS = {
+    "movilidad-tablas": ("OpenInfraES · estudios de Madrid · fuentes y huellas en cada tabla", "https://github.com/Ntizar/OpenInfraES/tree/main/historico/estudios"),
     "crtm-directorio": ("Powered by CRTM · catálogo público", "https://www.arcgis.com/home/search.html?q=owner%3AConsorcioRegional"),
     "crtm-demanda": ("Powered by CRTM · Observatorio de demanda · datos explotados", "https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/CRTM_Observatorio_Unificado/FeatureServer/0"),
     "crtm-aparcat": ("Powered by CRTM · Aparca+T", "https://crtm.es/tu-transporte-publico/intermodalidad/aparcaplust/"),
@@ -5268,6 +5269,37 @@ def t_movilidad_sureste(args: dict) -> dict:
     return responder(tool,txt+" "+s["aviso"],r,["sureste-madrid"],t0=t0)
 
 
+def t_movilidad_tablas(args: dict) -> dict:
+    tool="es.movilidad.tablas"
+    folder=RAIZ/"historico/estudios"
+    index=json.loads((folder/"indice.json").read_bytes())
+    key=args.get("tabla")
+    if not key:
+        return responder(tool, f"{len(index)} tablas disponibles. Indica tabla por id.",dict(tablas=index),["movilidad-tablas"])
+    if not isinstance(key,str) or key not in [r["id"] for r in index] or not re.fullmatch("[a-z0-9]+",key):
+        return error(tool,"Tabla desconocida","Llama sin argumentos para ver el índice.")
+    d=json.loads((folder/(key+".json")).read_bytes())
+    fields=d["campos"]
+    filters=args.get("filtros",{})
+    start=args.get("inicio",0)
+    limit=args.get("limite",10)
+    if type(start)!=int or start<0 or type(limit)!=int or not 1<=limit<=50:
+        return error(tool,"Paginación inválida")
+    if not isinstance(filters,dict) or any(k not in fields for k in filters):
+        return error(tool,"Campo desconocido",", ".join(fields))
+    wanted=[(fields.index(k),str(v).casefold()) for k,v in filters.items()]
+    words=_norm(args.get("buscar","")).split()
+    matches=[]
+    for row in d.pop("filas"):
+        if any(str(row[i]).casefold()!=v for i,v in wanted):continue
+        if words:
+            label=_norm(" ".join(map(str,row)))
+            if any(w not in label for w in words):continue
+        matches.append(row)
+    data=dict(d,filas=matches[start:start+limit],total=len(matches),inicio=start)
+    return responder(tool,f'{d["titulo"]} · {len(matches)} filas. {d["nota"]}',data,["movilidad-tablas"])
+
+
 def t_crtm_demanda(args: dict) -> dict:
     tool = "es.movilidad.crtm"
     if "buscar" in args:
@@ -5936,6 +5968,13 @@ HERRAMIENTAS = [
         "fn": t_movilidad_sureste,
         "description":"Sureste de Madrid. Escenarios A-3, M-40, M-45, M-23, giros simulados, telefonía MITMA, EMT por linea, Renfe por estacion y Metro red por mes.",
         "inputSchema":{"type":"object","properties":{"tema":{"type":"string","enum":["capacidad","giros","telefonia","emt","renfe","metro"]},"linea":{"type":"string"},"estacion":{"type":"string"},"mes":{"type":"string"}},"additionalProperties":False},
+    },
+    {
+        "name": "es.movilidad.tablas",
+        "ejemplo":{"tabla":"od2018","filtros":{"ZT84":"7906","Hora":8}},
+        "fn": t_movilidad_tablas,
+        "description":"Madrid. Sin argumentos lista las tablas y columnas. Datos EDM 2004 y 2018 por hora, OD, etapas, enlaces, parking, SER, GTFS, flota, velocidad, dotación EMT, empleo, educación, hospitales, vivienda y BiciMAD. Filtros exactos por nombre de columna. buscar es texto libre.",
+        "inputSchema":{"type":"object","properties":{"tabla":{"type":"string"},"buscar":{"type":"string"},"filtros":{"type":"object","additionalProperties":{"type":["string","number"]}},"inicio":{"type":"integer","minimum":0},"limite":{"type":"integer","minimum":1,"maximum":50}},"additionalProperties":False},
     },
     {
         "name": "es.movilidad.crtm",
