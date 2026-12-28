@@ -42,7 +42,7 @@
 <output style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin:12px 0"></output>
 <button type="button">Exportar escenario CSV</button>
 <p>Coste por viaje con inversión anualizada al 4 %. Servicio regular de ida y vuelta, 330 días. Mitad de viajes en 4 h punta (75 % en sentido dominante), resto en 12 h valle equilibradas. Carga máxima 85 %, reserva 15 %, regulación 6 min/ciclo. Espera ideal sin colas. El ferrocarril se imputa íntegramente al corredor.</p>
-<details><summary>Hipótesis económicas y técnicas</summary><p>En orden autónomo / bus / Metro / Cercanías. Plazas editables / 65 / 600 / 800. Tren a 32 / 40 km/h. Unidades en miles de euros editable / 615 / 8500 / 11000, vida 8 / 12 / 30 / 30 años. Infraestructura en M€ 0,6 / 0,4 / 100 por km / editable por km, vida 20 años en carretera y 50 en ferrocarril. OPEX €/km 0,55 / 1,05 / 13 / 16 más €/h 42 dividido entre ratio / 38 / 65 / 75 y fijos anuales en miles de euros 90 / 45 / 1500 / 1800. Valores de escenario, sin tarifas, congestión ni rutas a demanda.</p></details>
+<details><summary>Hipótesis económicas y técnicas</summary><p>Los tres modelos pequeños y el configurable se evalúan por separado en línea fija con supervisión compartida. Precios y costes por km hipotéticos editables. En orden autónomo / bus / Metro / Cercanías. Plazas editables / 65 / 600 / 800. Tren a 32 / 40 km/h. Unidades en miles de euros editable / 615 / 8500 / 11000, vida 8 / 12 / 30 / 30 años. Infraestructura en M€ 0,6 / 0,4 / 100 por km / editable por km, vida 20 años en carretera y 50 en ferrocarril. OPEX €/km editable / 1,05 / 13 / 16 más €/h 42 dividido entre ratio / 38 / 65 / 75 y fijos anuales en miles de euros 90 / 45 / 1500 / 1800. Valores de escenario, sin tarifas, congestión ni rutas a demanda.</p></details>
 </details>
 <div id="mov-msg" role="status">Cargando zonas y series…</div>
 <div id="mov-grid" hidden>
@@ -84,11 +84,12 @@
 <div id="mov-roadInfo" hidden><button id="mov-export">CSV de la vía</button><div id="mov-detail" aria-live="polite"></div></div>
 </section></div>`;
   document.body.append(dialog);
-function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTren){
+function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTren,coste=.55,p2=80,k2=.25,p4=110,k4=.32,p6=150,k6=.4){
   // Euros constantes. Ciclo completo con regulación. Dos franjas de demanda.
   const anual=(capital,n)=>capital*.04/(1-1.04**(-n));
   return [
-    ["Autónomo",plazas,precio*1000,8,0.55,42/ratio,velocidad,0.6,90000],
+    ...[[2,p2,k2],[4,p4,k4],[6,p6,k6],[plazas,precio,coste]].map(([n,valor,kmCoste],i)=>
+      ["Autónomo "+n+" plazas"+(i===3?" · configurable":""),n,valor*1000,8,kmCoste,42/ratio,velocidad,0.6,90000]),
     ["Bus eléctrico",65,615000,12,1.05,38,velocidad,0.4,45000],
     ["Metro",600,8500000,30,13,65,32,100*km,1500000],
     ["Cercanías",800,11000000,30,16,75,40,obraTren*km,1800000]
@@ -111,9 +112,9 @@ function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTr
   });
 }
   const panel=dialog.querySelector("#mov-autonomia");
-  const campos=["Viajes/día","Km por sentido","Intervalo máximo (min)","Autónomo (miles €)","Vehículos por supervisor","Plazas autónomo","Velocidad vial (km/h)","Obra Cercanías (M€/km)"];
-  const limites=[[1,50000],[.5,50],[2,60],[50,1500],[1,30],[2,50],[5,80],[0,300]];
-  panel.querySelector("form").innerHTML=campos.map((x,i)=>'<label>'+x+'<input style="width:100%;box-sizing:border-box;padding:6px;font-size:16px" type="number" required min="'+limites[i][0]+'" max="'+limites[i][1]+'" step="'+(i===1?.1:1)+'" value="'+[2400,5,10,250,5,12,20,35][i]+'"></label>').join("");
+  const campos=["Viajes/día","Km por sentido","Intervalo máximo (min)","Configurable (miles €)","Vehículos por supervisor","Plazas configurables","Velocidad vial (km/h)","Obra Cercanías (M€/km)","Configurable €/km","2 plazas (miles €)","2 plazas €/km","4 plazas (miles €)","4 plazas €/km","6 plazas (miles €)","6 plazas €/km"];
+  const limites=[[1,50000],[.5,50],[2,60],[50,1500],[1,30],[2,50],[5,80],[0,300],[0,20],[1,1500],[0,20],[1,1500],[0,20],[1,1500],[0,20]];
+  panel.querySelector("form").innerHTML=campos.map((x,i)=>'<label>'+x+'<input style="width:100%;box-sizing:border-box;padding:6px;font-size:16px" type="number" required min="'+limites[i][0]+'" max="'+limites[i][1]+'" step="'+(i===1 ? .1 : i>=8 && i%2===0 ? .01 : 1)+'" value="'+[2400,5,10,250,5,12,20,35,.55,80,.25,110,.32,150,.4][i]+'"></label>').join("");
   const entradas=Array.from(panel.querySelectorAll("input"));
   let filas;
   function calcularFlota(){
