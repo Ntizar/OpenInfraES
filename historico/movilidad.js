@@ -35,6 +35,15 @@
 @media(max-width:720px){#mov-grid{grid-template-columns:100%;padding:12px;gap:12px}#mov-map{height:220px}#estudio-movilidad{width:100vw;max-height:96dvh}#mov-grid section:first-child details:not(#mov-simulador details){display:none}}
 </style>
 <header><div><h2 id="mov-title">Estudios de movilidad</h2><small id="mov-area"></small></div><button id="mov-close" aria-label="Cerrar estudio" autofocus>×</button></header>
+<details id="mov-autonomia" style="padding:14px 18px;border-bottom:1px solid var(--borde)">
+<summary style="cursor:pointer;font-weight:700">Movilidad autónoma · comparar flota y costes</summary>
+<p>El Cañaveral – Vicálvaro · supuesto editable de lanzadera regular. Adapta distancia y demanda a otra zona. Sin datos en vivo.</p>
+<form style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px"></form>
+<output style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin:12px 0"></output>
+<button type="button">Exportar escenario CSV</button>
+<p>Coste por viaje con inversión anualizada al 4 %. Servicio regular de ida y vuelta, 330 días. Mitad de viajes en 4 h punta (75 % en sentido dominante), resto en 12 h valle equilibradas. Carga máxima 85 %, reserva 15 %, regulación 6 min/ciclo. Espera ideal sin colas. El ferrocarril se imputa íntegramente al corredor.</p>
+<details><summary>Hipótesis económicas y técnicas</summary><p>En orden autónomo / bus / Metro / Cercanías. Plazas editables / 65 / 600 / 800. Tren a 32 / 40 km/h. Unidades en miles de euros editable / 615 / 8500 / 11000, vida 8 / 12 / 30 / 30 años. Infraestructura en M€ 0,6 / 0,4 / 100 por km / editable por km, vida 20 años en carretera y 50 en ferrocarril. OPEX €/km 0,55 / 1,05 / 13 / 16 más €/h 42 dividido entre ratio / 38 / 65 / 75 y fijos anuales en miles de euros 90 / 45 / 1500 / 1800. Valores de escenario, sin tarifas, congestión ni rutas a demanda.</p></details>
+</details>
 <div id="mov-msg" role="status">Cargando zonas y series…</div>
 <div id="mov-grid" hidden>
 <section>
@@ -75,6 +84,54 @@
 <div id="mov-roadInfo" hidden><button id="mov-export">CSV de la vía</button><div id="mov-detail" aria-live="polite"></div></div>
 </section></div>`;
   document.body.append(dialog);
+function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTren){
+  // Euros constantes. Ciclo completo con regulación. Dos franjas de demanda.
+  const anual=(capital,n)=>capital*.04/(1-1.04**(-n));
+  return [
+    ["Autónomo",plazas,precio*1000,8,0.55,42/ratio,velocidad,0.6,90000],
+    ["Bus eléctrico",65,615000,12,1.05,38,velocidad,0.4,45000],
+    ["Metro",600,8500000,30,13,65,32,100*km,1500000],
+    ["Cercanías",800,11000000,30,16,75,40,obraTren*km,1800000]
+  ].map(([modo,cap,p,vida,variable,hora,v,infra,fijo])=>{
+    const ciclo=120*km/v+6;
+    const franjas=[[4,.5,.75],[12,.5,.5]].map(([h,parte,sentido])=>{
+      const demanda=viajes*parte*sentido/h;
+      const flota=Math.ceil(Math.max(ciclo/intervalo,demanda*ciclo/(60*cap*.85)));
+      const paso=ciclo/flota;
+      return {flota,paso,horas:h*flota,kmDia:120*km*h/paso,plazasHora:cap*60/paso};
+    });
+    const [punta,valle]=franjas, compra=Math.ceil(punta.flota*1.15);
+    const kmAnuales=(punta.kmDia+valle.kmDia)*330;
+    const horas=(punta.horas+valle.horas)*330;
+    const capex=compra*p+infra*1e6;
+    const opex=kmAnuales*variable+horas*hora+fijo;
+    const coste=opex+anual(compra*p,vida)+anual(infra*1e6,vida===30?50:20);
+    return {modo,punta:punta.flota,valle:valle.flota,compra,paso:punta.paso,
+      espera:(punta.paso+valle.paso)/4,kmAnuales,horas,capex,opex,coste,porViaje:coste/(330*viajes)};
+  });
+}
+  const panel=dialog.querySelector("#mov-autonomia");
+  const campos=["Viajes/día","Km por sentido","Intervalo máximo (min)","Autónomo (miles €)","Vehículos por supervisor","Plazas autónomo","Velocidad vial (km/h)","Obra Cercanías (M€/km)"];
+  const limites=[[1,50000],[.5,50],[2,60],[50,1500],[1,30],[2,50],[5,80],[0,300]];
+  panel.querySelector("form").innerHTML=campos.map((x,i)=>'<label>'+x+'<input style="width:100%;box-sizing:border-box;padding:6px;font-size:16px" type="number" required min="'+limites[i][0]+'" max="'+limites[i][1]+'" step="'+(i===1?.1:1)+'" value="'+[2400,5,10,250,5,12,20,35][i]+'"></label>').join("");
+  const entradas=Array.from(panel.querySelectorAll("input"));
+  let filas;
+  function calcularFlota(){
+    const salida=panel.querySelector("output");
+    panel.querySelector("button").disabled=!panel.querySelector("form").checkValidity();
+    if(panel.querySelector("button").disabled){salida.textContent="Revisa los valores fuera de rango.";return;}
+    filas=compararFlotas(...entradas.map(x=>+x.value));
+    const fmt=n=>n.toLocaleString("es-ES",{maximumFractionDigits:2});
+    salida.innerHTML=filas.map(r=>'<div style="border:1px solid var(--borde);padding:10px;border-radius:10px"><b>'+r.modo+' · '+fmt(r.porViaje)+' €/viaje</b><br>CAPEX '+fmt(r.capex/1e6)+' M€ · OPEX '+fmt(r.opex/1e6)+' M€/año<br>Flota punta / valle / compra '+[r.punta,r.valle,r.compra].join(" / ")+'<br>Espera media '+fmt(r.espera)+' min · '+fmt(Math.round(r.kmAnuales))+' km/año</div>').join("");
+  }
+  panel.oninput=calcularFlota;
+  panel.querySelector("form").onsubmit=e=>e.preventDefault();
+  panel.querySelector("button").onclick=()=>{
+    const csv=[[...campos,...Object.keys(filas[0])],...filas.map(f=>[...entradas.map(x=>+x.value),...Object.values(f)])].map(row=>row.map(x=>typeof x==="number"?String(+x.toFixed(5)).replace(".",","):x).join(";")).join("\n");
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\uFEFF",csv],{type:"text/csv"}));a.download="movilidad-autonoma.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  };
+  calcularFlota();
+
   const el = id => dialog.querySelector("#mov-"+id);
   const fmt = n => n.toLocaleString("es-ES",{useGrouping:"always",maximumFractionDigits:1});
   const cambio = (a,b) => a>0 ? (b/a-1)*100 : null;
