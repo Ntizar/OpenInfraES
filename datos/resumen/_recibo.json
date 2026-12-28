@@ -1,76 +1,16 @@
 {
  "paso": 0.05,
- "generado": "2026-12-28T07:42:42Z",
+ "generado": "2026-12-28T08:42:43Z",
  "capas": {
-  "crtm-disuasion": {
-   "total": 71,
-   "celdas": 51,
-   "bytes": 823
-  },
-  "crtm-metro": {
-   "total": 293,
-   "celdas": 30,
-   "bytes": 511
-  },
-  "crtm-cercanias": {
-   "total": 111,
-   "celdas": 71,
-   "bytes": 1127
-  },
-  "crtm-ligero": {
-   "total": 57,
-   "celdas": 8,
-   "bytes": 177
-  },
-  "crtm-accesos": {
-   "total": 1035,
-   "celdas": 77,
-   "bytes": 1238
-  },
-  "crtm-vestibulos": {
-   "total": 486,
-   "celdas": 77,
-   "bytes": 1230
-  },
-  "crtm-andenes": {
-   "total": 1000,
-   "celdas": 84,
-   "bytes": 1346
-  },
-  "crtm-emt": {
-   "total": 4966,
-   "celdas": 25,
-   "bytes": 463
-  },
-  "crtm-interurbanos": {
-   "total": 8716,
-   "celdas": 408,
-   "bytes": 6356
-  },
-  "crtm-urbanos": {
-   "total": 3482,
-   "celdas": 86,
-   "bytes": 1421
-  },
-  "crtm-oficinas": {
-   "total": 24,
-   "celdas": 15,
-   "bytes": 285
-  },
-  "crtm-venta": {
-   "total": 1295,
-   "celdas": 252,
-   "bytes": 3851
-  },
   "gtfsrt": {
-   "total": 477,
-   "celdas": 222,
-   "bytes": 3345
+   "total": 417,
+   "celdas": 209,
+   "bytes": 3127
   },
   "calidad-aire-vivo": {
-   "total": 529,
-   "celdas": 410,
-   "bytes": 6177
+   "total": 541,
+   "celdas": 419,
+   "bytes": 6310
   },
   "incendios-activos": {
    "total": 14,
@@ -82,30 +22,15 @@
    "celdas": 74,
    "bytes": 1178
   },
-  "madrid-aparcamientos-pr": {
-   "total": 5,
-   "celdas": 5,
-   "bytes": 142
-  },
-  "madrid-aparcamientos-pub": {
-   "total": 58,
-   "celdas": 7,
-   "bytes": 176
-  },
-  "madrid-aparcamientos-par": {
-   "total": 234,
-   "celdas": 13,
-   "bytes": 270
-  },
   "portus-estaciones": {
    "total": 241,
    "celdas": 164,
    "bytes": 2492
   },
   "opensky-vuelos": {
-   "total": 318,
-   "celdas": 294,
-   "bytes": 4410
+   "total": 374,
+   "celdas": 332,
+   "bytes": 4948
   }
  }
 }
