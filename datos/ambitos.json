@@ -25874,6 +25874,57 @@
 2.9266,
 43.939
 ]
+},
+"madrid-aparcamientos-pr": {
+"ambito": "provincia",
+"etiqueta": "Madrid",
+"provincias": [
+"28"
+],
+"ccaa": [
+"Comunidad de Madrid"
+],
+"features": 5,
+"bbox": [
+-3.7836,
+40.3652,
+-3.5988,
+40.4942
+]
+},
+"madrid-aparcamientos-pub": {
+"ambito": "provincia",
+"etiqueta": "Madrid",
+"provincias": [
+"28"
+],
+"ccaa": [
+"Comunidad de Madrid"
+],
+"features": 58,
+"bbox": [
+-3.7841,
+40.3873,
+-3.6225,
+40.4645
+]
+},
+"madrid-aparcamientos-par": {
+"ambito": "provincia",
+"etiqueta": "Madrid",
+"provincias": [
+"28"
+],
+"ccaa": [
+"Comunidad de Madrid"
+],
+"features": 234,
+"bbox": [
+-3.783,
+40.3424,
+-3.5833,
+40.494
+]
 }
 }
 }
