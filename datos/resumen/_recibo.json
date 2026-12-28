@@ -1,11 +1,11 @@
 {
  "paso": 0.05,
- "generado": "2026-12-28T00:42:42Z",
+ "generado": "2026-12-28T01:42:41Z",
  "capas": {
   "calidad-aire-vivo": {
-   "total": 528,
-   "celdas": 409,
-   "bytes": 6162
+   "total": 481,
+   "celdas": 379,
+   "bytes": 5683
   },
   "incendios-activos": {
    "total": 31,
@@ -23,9 +23,9 @@
    "bytes": 2492
   },
   "opensky-vuelos": {
-   "total": 25,
-   "celdas": 22,
-   "bytes": 378
+   "total": 22,
+   "celdas": 21,
+   "bytes": 361
   }
  }
 }
