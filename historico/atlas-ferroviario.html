@@ -1,0 +1,127 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpenInfraES · Atlas de acceso ferroviario</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1260px;padding:20px;background:#05080d;color:#e8f2f9;font:15px/1.5 system-ui}header,nav,.stats,.grid{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #243241;padding-bottom:14px}header b{font-size:23px;letter-spacing:-1px}i,a,em{color:#22d3ee;font-style:normal}em{color:#ff994b}small,label,th{font:12px/1.5 monospace;color:#93a9bd}h1{font-size:clamp(28px,4vw,48px);letter-spacing:-.04em;margin:28px 0 0;line-height:1.12}h2{font-size:20px;margin:6px 0 12px}p{color:#b6cadd;margin:10px 0 16px}article,.stats div,nav{background:#0a1119;border:1px solid #203040;border-radius:12px;padding:16px;margin:7px 0}.stats div{flex:1;min-width:155px}strong{font-size:26px;display:block}button,select,input{font:inherit;background:#101e2b;color:inherit;padding:10px;border-radius:7px;border:1px solid #385066;max-width:100%}button,select{cursor:pointer}button:hover,select:focus{border-color:#22d3ee}button{color:#22d3ee}nav input{flex:1;min-width:140px}canvas{width:100%;display:block;cursor:crosshair}.grid{align-items:stretch}.grid article{flex:1;min-width:0}.grid article:first-child{flex:1.45}.scroll{overflow:auto;max-height:405px}table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{padding:8px 5px;text-align:right;border-bottom:1px solid #223343}th{position:sticky;top:0;background:#0a1119}td:first-child,th:first-child{text-align:left}tbody tr:hover,.sel{background:#14354b}#rank tr{cursor:pointer}#detail{border-left:3px solid #22d3ee}summary{cursor:pointer}details{margin:10px 0}#note{color:#ffb36b}@media(max-width:800px){body{padding:12px}.grid{display:block}.stats div{min-width:130px;padding:10px;margin:0}.stats{gap:6px;margin:14px 0}strong{font-size:21px}}@media print{body{print-color-adjust:exact}article{break-inside:avoid}nav{display:none}}
+</style>
+<header><b>Open<i>Infra</i><em>ES</em></b><small>ESTUDIOS / MOVILIDAD &nbsp; · &nbsp; 01 / FERROCARRIL</small></header>
+<h1>¿Quién gana o pierde acceso al tren?</h1>
+<p>España peninsular · Escenarios independientes de apertura y cierre de paradas de Renfe. Población municipal de 2023.</p>
+<div id="stats" class="stats">Calculando la red…</div>
+<nav><select id="mode" aria-label="Mapa"><option value="base">01 · Acceso actual estimado</option><option value="open">02 · Abrir una parada</option><option value="close">03 · Cerrar una parada</option></select><select id="v" aria-label="Velocidad"><option value="0">35 km/h</option><option value="1" selected>50 km/h</option><option value="2">65 km/h</option></select><input id="q" placeholder="Buscar municipio, provincia o estación" aria-label="Buscar"><button id="export">Descargar CSV</button></nav>
+<section class="grid"><article><h2 id="heading"></h2><canvas width="1320" height="1030" id="map"></canvas><small id="legend"></small><p id="note"></p></article>
+<article><h2 id="result"></h2><div class="scroll"><table><thead id="head"></thead><tbody id="rank"></tbody></table></div><small>Primeros 100 resultados del filtro. Selecciona una fila o un punto del mapa. El CSV incluye todas las filas filtradas.</small></article></section>
+<article id="detail"></article>
+<article><small>04 / SENSIBILIDAD</small><h2>¿Qué cambia al variar la velocidad?</h2><div class="scroll"><table><thead><tr><th>Acceso</th><th>Fuera de 30 min</th><th>Aperturas con ganancia</th><th>Cierres con pérdida</th></tr></thead><tbody id="scenario"></tbody></table></div><p>El radio de cobertura crece con la velocidad. A veces una nueva parada gana más población al ampliar su alcance. Otras veces la estación existente ya cubre a esos residentes y el efecto disminuye. Nunca sumes proyectos independientes, ya que pueden cubrir los mismos municipios.</p></article>
+<section class="grid"><article><small>05 / INVERSIÓN</small><h2>El punto de mayor ganancia puede ser inviable</h2><p>En el escenario central, Tàrbena encabeza la lista. Su posición acerca geométricamente varios municipios a la vez. La simulación ignora el relieve, el trazado de las vías y otras redes, incluido el TRAM de Alicante. Hay que contrastar esa cifra con tiempos por carretera y con los servicios existentes antes de considerar obra nueva.</p><p>En Buitrago del Lozoya, compara primero una conexión alimentadora con una nueva estación. Presupuesta por separado la vía, la parada, el material y el servicio. Una parada aislada carece de utilidad sin conexión y frecuencia.</p></article>
+<article><small>06 / CONTINUIDAD</small><h2>Un cierre afecta también a quienes siguen dentro del umbral</h2><p>En Granada, el escenario central afecta a más residentes con incrementos de diez minutos que con pérdida de cobertura a 30 minutos. En Albacete, el indicador depende de muy pocos municipios grandes. Divide los términos extensos en núcleos antes de valorar su impacto.</p><p>Un cero significa que nadie atraviesa el umbral según este modelo. Aún podrían perderse viajes directos, frecuencias, enlaces o la única opción para personas sin coche. Exige una alternativa con horarios equivalentes y calcula únicamente el gasto que desaparecería.</p></article></section>
+<article><small>07 / TRAZABILIDAD</small><h2>Qué mide cada punto</h2><p id="scope"></p><p>Se calcula la distancia de círculo máximo (radio terrestre de 6.371 km) × 1,30 × 60 / velocidad. El umbral incluye exactamente 30 minutos. Se compara la parada más próxima con la segunda para cada cierre. Para cada apertura se añade un punto municipal a la red inicial y se vuelve a elegir el más cercano. El municipio anfitrión obtiene cero minutos por construcción. Los empates conservan el orden del fichero.</p>
+<p>Se asigna toda la población a un punto por municipio. Los resultados representan exposición potencial, sin inferir usuarios, ahorro anual, rentabilidad o emisiones. No se modelan servicios pasantes, cierres de línea, barreras geográficas ni demanda. Se excluyen islas y ciudades autónomas para evitar enlaces marítimos ficticios.</p>
+<p>Fuentes de OpenInfraES · <a href="https://github.com/Ntizar/OpenInfraES/blob/main/datos/perfil_municipal.geojson">Perfil municipal</a> · <a href="https://github.com/Ntizar/OpenInfraES/blob/main/datos/nap_paradas_renfe-ave.geojson">NAP Renfe</a> · <a href="https://github.com/Ntizar/OpenInfraES/blob/main/datos/nap_paradas_cercanias-renfe.geojson">Cercanías</a>. Se unifican identificadores dando preferencia a Cercanías y ubicaciones idénticas. Se excluyen las referencias turísticas identificadas y 15 paradas extranjeras. El inventario puede omitir operadores y contener paradas sin servicio regular.</p></article>
+<script>// Coordenadas lon, lat. Conservar el orden de entrada para desempates.
+function atlas([all,long,local]){
+ const excluded=['07','35','38','51','52'],m=all.filter(x=>!excluded.includes(x[2].slice(0,2)))
+ const ids=new Map([...long,...local].map(x=>[x[2],x]))
+ const sites=new Map()
+ for(const x of ids.values()){
+ if(x[2].startsWith('87')||['79316','94346','94021','96122','94033','22402'].includes(x[2])||/tur.stico/i.test(x[3]))continue
+ const key=x[0]+','+x[1]
+ if(!sites.has(key))sites.set(key,x)
+ }
+ const s=[...sites.values()],rad=Math.PI/180
+ const project=([x,y])=>[Math.cos(y*rad)*Math.cos(x*rad),Math.cos(y*rad)*Math.sin(x*rad),Math.sin(y*rad)]
+ const sq=(a,b)=>(a[0]-b[0])**2+(a[1]-b[1])**2+(a[2]-b[2])**2
+ const km=d=>12742*Math.asin(Math.min(1,Math.sqrt(d)/2))
+ const a=m.map(project),b=s.map(project)
+ const base=a.map(p=>{
+ let d=Infinity,e=Infinity,j=-1,k=-1
+ for(let i=0;i<b.length;i++){let r=sq(p,b[i]);if(r<d){e=d;k=j;d=r;j=i}else if(r<e){e=r;k=i}}
+ return [km(d),km(e),j,k,d]
+ })
+ // Por velocidad: residentes que cruzan el umbral, municipios, residentes con cambio >=10 min, minutos-persona potenciales.
+ const fresh=()=>[0,0,0,0,0,0,0,0,0,0,0,0]
+ const speeds=[35,50,65],open=m.map(fresh),close=s.map(fresh)
+ function add(row,pop,lo,hi){
+ for(let v=0;v<3;v++){
+ const k=v*4,t=78/speeds[v],diff=(hi-lo)*t
+ if(lo*t<=30&&hi*t>30){row[k]+=pop;row[k+1]++}
+ if(diff>=10)row[k+2]+=pop
+ row[k+3]+=pop*diff
+ }}
+ for(let i=0;i<m.length;i++){
+ const [lo,hi,j,,d]=base[i],pop=m[i][6]
+ add(close[j],pop,lo,hi)
+ for(let h=0;h<m.length;h++){
+ const r=sq(a[i],a[h])
+ if(r<d)add(open[h],pop,km(r),lo)
+ }}
+ function delta(mode,index,i){
+ const [lo,hi,j]=base[i]
+ return mode==='open'?Math.min(0,km(sq(a[index],a[i]))-lo):j===index?hi-lo:0
+ }
+ return {all,m,s,base,open,close,delta,speeds}
+}
+if(typeof module!=='undefined')module.exports=atlas
+
+const $=id=>document.getElementById(id),fmt=x=>Math.round(x).toLocaleString('de-DE'),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;'),norm=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+async function load(){
+ const names=['perfil_municipal','nap_paradas_renfe-ave','nap_paradas_cercanias-renfe']
+ return Promise.all(names.map(async n=>(await (await fetch('../datos/'+n+'.geojson')).json()).features.map(({geometry:g,properties:p})=>[...g.coordinates.slice(0,2),...(p.cod_ine?[p.cod_ine,p.municipio,p.provincia,p.ccaa,p.poblacion_2023]:[p.id,p.nombre])])))
+}
+function start(data){
+ const A=atlas(data),{m,s,base,open,close,speeds,delta}=A
+ const pop=m.reduce((n,x)=>n+x[6],0),canvas=$('map'),ctx=canvas.getContext('2d')
+ const proj=([x,y])=>[(x+9.65)*100,(44.1-y)*123]
+ let mode,v,k,t,points,indices,sel
+ const outside=t=>m.reduce((n,x,i)=>n+(base[i][0]*t>30?x[6]:0),0)
+ const score=i=>mode==='base'?base[i][0]*t:A[mode][i][k]
+ const tr=r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>'
+ $('scope').textContent=fmt(m.length)+' de '+fmt(A.all.length)+' municipios del fichero y '+fmt(s.length)+' ubicaciones ferroviarias. Cada simulación cambia una sola parada. Los tres escenarios usan el mismo inventario.'
+ $('scenario').innerHTML=speeds.map((x,i)=>tr([x+' km/h',fmt(outside(78/x)),fmt(open.filter(r=>r[i*4]).length),fmt(close.filter(r=>r[i*4]).length)])).join('')
+ function draw(){
+ ctx.clearRect(0,0,1320,1030)
+ function dot(p,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.arc(...proj(p),r,0,7);ctx.fill()}
+ for(const p of m)dot(p,2.4,'#314459')
+ for(let h=indices.length-1;h>=0;h--){
+ const i=indices[h],z=score(i)
+ if(mode==='base')dot(points[i],3.7,z<=30?'#24b5ca':z<=60?'#ffae52':'#f55c56')
+ else dot(points[i],z?3+Math.sqrt(z)*.026:2,z?(mode==='open'?'#22d3eeca':'#ff964cd9'):'#54687c')
+ }
+ if(sel!=null){ctx.strokeStyle='white';ctx.lineWidth=3;ctx.beginPath();ctx.arc(...proj(points[sel]),24,0,7);ctx.stroke()}
+ }
+ function select(i){
+ sel=i;draw()
+ for(const el of $('rank').children)el.classList.toggle('sel',+el.dataset.i===i)
+ if(i==null){$('detail').textContent='Sin coincidencias';return}
+ const p=points[i],title='<h2>'+esc(p[3])+' · '+esc(p[4]||p[2])+'</h2>'
+ if(mode==='base'){
+ const [d,e,j,h]=base[i]
+ $('detail').innerHTML=title+'<p>'+fmt(p[6])+' habitantes · '+esc(s[j][3])+' a '+(d*t).toFixed(1)+' min. Segunda opción geométrica, '+esc(s[h][3])+' a '+(e*t).toFixed(1)+' min. Tras cerrar la primera, el acceso aumenta '+((e-d)*t).toFixed(1)+' minutos.</p>';return}
+ const r=A[mode][i],hits=[]
+ m.forEach((x,j)=>{const a=base[j][0]*t,d=delta(mode,i,j)*t,b=a+d;if(Math.abs(d)>.00001)hits.push([x[3],x[6],a,b,d,(a<=30)!==(b<=30)])})
+ hits.sort((x,y)=>y[1]-x[1])
+ $('detail').innerHTML=title+'<p>'+fmt(r[k])+' residentes en '+r[k+1]+' municipios cruzan el umbral. '+fmt(r[k+2])+' residentes experimentan un cambio de al menos diez minutos. Con 35 / 50 / 65 km/h cruzan el umbral '+[0,4,8].map(j=>fmt(r[j])).join(' / ')+'.</p><details open><summary>Municipios con algún cambio · '+hits.length+' por población</summary><div class="scroll"><table><thead><tr><th>Municipio</th><th>Hab.</th><th>Antes</th><th>Después</th><th>Δ min</th><th>Cruza</th></tr></thead><tbody>'+hits.map(x=>tr([x[0],fmt(x[1]),...x.slice(2,5).map(n=>n.toFixed(1)),x[5]?'Sí':'—'])).join('')+'</tbody></table></div></details>'
+ }
+ function render(){
+ mode=$('mode').value;v=+$('v').value;k=4*v;t=78/speeds[v];points=mode==='close'?s:m
+ const q=norm($('q').value.trim()),isBase=mode==='base'
+ indices=points.map((x,i)=>i).filter(i=>norm(points[i].slice(2,6).join(' ')).includes(q)).sort((a,b)=>score(b)-score(a)||points[a][2].localeCompare(points[b][2]))
+ $('stats').innerHTML=[[fmt(m.length+s.length),'casos por velocidad'],[fmt(pop),'residentes en el ámbito'],[fmt(outside(t)),'fuera de 30 min'],[(100-100*outside(t)/pop).toFixed(1)+' %','dentro de 30 min']].map(([n,l])=>'<div><strong>'+n+'</strong><small>'+l+'</small></div>').join('')
+ $('heading').textContent=isBase?'Tiempo hasta la parada más próxima':mode==='open'?'Residentes que entran en cobertura':'Residentes que pierden cobertura'
+ $('legend').innerHTML=isBase?'<i>● Hasta 30 min</i> · <em>● 30 a 60</em> · <span style="color:#f55c56">● Más de 60</span>':'El tamaño crece con los residentes que cruzan el umbral. Gris · sin cruce o fuera del filtro.'
+ $('note').textContent='El filtro limita los puntos y la tabla. Los indicadores superiores son peninsulares. Anillo blanco · selección.'
+ $('result').textContent=fmt(indices.length)+(isBase?' municipios':' escenarios')
+ $('head').innerHTML='<tr><th>Ubicación</th><th>'+(isBase?'Hab.':'Cruzan')+'</th><th>'+(isBase?'Min':'Δ ≥10 min')+'</th></tr>'
+ $('rank').innerHTML=indices.slice(0,100).map(i=>'<tr data-i="'+i+'"><td>'+esc(points[i][3])+'<br><small>'+esc(points[i][4]||points[i][2])+'</small></td><td>'+fmt(isBase?m[i][6]:score(i))+'</td><td>'+(isBase?score(i).toFixed(1):fmt(A[mode][i][k+2]))+'</td></tr>').join('')
+ select(indices[0])
+ }
+ $('rank').onclick=e=>{const el=e.target.closest('tr');if(el)select(+el.dataset.i)}
+ canvas.onclick=e=>{let best=Infinity,index;for(const i of indices){const [x,y]=proj(points[i]),d=(x-e.offsetX*1320/canvas.clientWidth)**2+(y-e.offsetY*1030/canvas.clientHeight)**2;if(d<best){best=d;index=i}}if(best<1600)select(index)}
+ $('mode').onchange=()=>{$('q').value='';render()};$('v').onchange=render;$('q').oninput=render
+ $('export').onclick=()=>{
+ const rows=[['modo','id','nombre','lon','lat',...(mode==='base'?['provincia','poblacion','estacion','alternativa',...speeds.map(x=>'min_'+x)]:speeds.flatMap(x=>['residentes_'+x,'municipios_'+x,'cambio10_'+x]))]]
+ for(const i of indices){const p=points[i];rows.push([mode,p[2],p[3],p[0],p[1],...(mode==='base'?[p[4],p[6],s[base[i][2]][3],s[base[i][3]][3],...speeds.map(x=>(base[i][0]*78/x).toFixed(3))]:A[mode][i].filter((x,j)=>j%4!==3))])}
+ const a=document.createElement('a');a.download='OpenInfraES-'+mode+'.csv';a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(x=>typeof x==='number'?x:'"'+(/^[\s]*[=+@-]/.test(x)?"'":"")+String(x).replaceAll('"','""')+'"').join(';')).join('\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+ }
+ render()
+}
+load().then(start).catch(e=>{$('stats').textContent='Error al leer la red. Comprueba los tres GeoJSON.';console.error(e)})
+</script></html>
