@@ -67,6 +67,7 @@ DATOS = RAIZ / "datos"
 if str(RAIZ) not in sys.path:
     sys.path.insert(0, str(RAIZ))
 import canal_datos
+from scripts import escenarios_movilidad as escenarios
 
 # El visor es donde se comprueba cada dato. Toda respuesta que trae datos lleva su enlace:
 # un dato sin enlace a su ficha es un dato que no se puede verificar.
@@ -5269,6 +5270,26 @@ def t_movilidad_sureste(args: dict) -> dict:
     return responder(tool,txt+" "+s["aviso"],r,["sureste-madrid"],t0=t0)
 
 
+def t_simular_movilidad(args: dict) -> dict:
+    tool="es.movilidad.simular"
+    try:
+        d=escenarios.simulate(args)
+    except ValueError as exc:
+        return error(tool,str(exc))
+    t=d["totales"]
+    text=(f'{d["parametros"]["anio"]} · hipótesis de {t["viviendas"]} viviendas adicionales. '
+          f'{t["viajes_dia"]} viajes/día. Entre 08 y 09 h, {t["coches_h"]} coches y '
+          f'{t["tp_h"]} viajeros en transporte público hacia otras zonas. '
+          f'{t["expediciones_extra_h"]} expediciones equivalentes adicionales y {t["deficit_pr"]} plazas P+R adicionales. ')
+    if t["externos_h"] is None:
+        text=f'{d["parametros"]["anio"]} · {t["viviendas"]} viviendas adicionales. {t["viajes_dia"]} viajes/día. '
+    if d["secciones"]:
+        text+="Secciones con demanda igual o superior a capacidad: "+(", ".join(
+            f'{r["via"]} PK {r["pk"]} ({r["indice"]})' for r in d["secciones"] if r["indice"]>=1) or "ninguna")+". "
+    d["visor"]="https://openinfraes-ntizar-ntizar.apps.nan.builders/?estudio=movilidad&modo=simular"
+    return responder(tool,text+d["origen"]+" "+d["aviso"],d,["sureste-madrid","movilidad-tablas"])
+
+
 def t_movilidad_tablas(args: dict) -> dict:
     tool="es.movilidad.tablas"
     folder=RAIZ/"historico/estudios"
@@ -5968,6 +5989,17 @@ HERRAMIENTAS = [
         "fn": t_movilidad_sureste,
         "description":"Sureste de Madrid. Escenarios A-3, M-40, M-45, M-23, giros simulados, telefonía MITMA, EMT por linea, Renfe por estacion y Metro red por mes.",
         "inputSchema":{"type":"object","properties":{"tema":{"type":"string","enum":["capacidad","giros","telefonia","emt","renfe","metro"]},"linea":{"type":"string"},"estacion":{"type":"string"},"mes":{"type":"string"}},"additionalProperties":False},
+    },
+    {
+        "name":"es.movilidad.simular",
+        "ejemplo":{"berrocales":10000,"anio":2030,"coche":46,"tp":30},
+        "fn":t_simular_movilidad,
+        "description":"Escenario 08–09 h. Viviendas ocupadas adicionales por desarrollo del sureste de Madrid, o zona ZT84 y viviendas sin red. Sin argumentos ejemplo de 10000 en Berrocales. Si indicas un ámbito los demás parten de cero. Calcula demanda, destinos, presión vial en diez tramos, expediciones y P+R. Sin calibración.",
+        "inputSchema":{"type":"object","additionalProperties":False,"properties":{
+            **{k:{"type":"integer" if k in escenarios.INTEGERS else "number","description":label,"minimum":lo,"maximum":hi,"default":v}
+               for k,(label,v,lo,hi) in escenarios.PARAMS.items()},
+            **{k:{"type":"integer","minimum":0,"maximum":1000000} for k in escenarios.SITES+["viviendas"]},
+            "zona":{"type":"string","description":"Código ZT84 solo para el modo zonal"}}},
     },
     {
         "name": "es.movilidad.tablas",

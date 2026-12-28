@@ -32,7 +32,7 @@
 #mov-grid footer{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 #mov-grid #mov-open{background:var(--cian);color:#00141d;font-weight:650}
 #mov-msg{padding:18px}
-@media(max-width:720px){#mov-grid{grid-template-columns:100%;padding:12px;gap:12px}#mov-map{height:220px}#estudio-movilidad{width:100vw;max-height:96dvh}#mov-grid section:first-child details{display:none}}
+@media(max-width:720px){#mov-grid{grid-template-columns:100%;padding:12px;gap:12px}#mov-map{height:220px}#estudio-movilidad{width:100vw;max-height:96dvh}#mov-grid section:first-child details:not(#mov-simulador details){display:none}}
 </style>
 <header><div><h2 id="mov-title">Estudios de movilidad</h2><small id="mov-area"></small></div><button id="mov-close" aria-label="Cerrar estudio" autofocus>×</button></header>
 <div id="mov-msg" role="status">Cargando zonas y series…</div>
@@ -43,7 +43,8 @@
 <option>Saldo de viajes · 2024</option><option>Cambio de población · 2018–24 (%)</option>
 <option value="sureste">Sureste · capacidad y evolución</option><option value="vias">Tráfico por vía · IMD y aforos</option></select></label>
 <div id="mov-se" hidden>
-<label>Periodo o escenario<select id="mov-stage"><option value="0">IMD 2018</option><option value="1">IMD 2019</option><option value="2">IMD 2020</option><option value="3">IMD 2021</option><option value="4">IMD 2022</option><option value="5">IMD 2023</option><option value="6">IMD 2024</option><option value="7">Ocupación del saldo · 0 %</option><option value="8">Ocupación del saldo · 25 %</option><option value="9">Ocupación del saldo · 50 %</option><option value="10">Ocupación del saldo · 75 %</option><option value="11">Ocupación del saldo · 100 %</option></select></label>
+<div id="mov-simulador"></div>
+<label>Periodo o escenario<select id="mov-stage"><option value="0">IMD 2018</option><option value="1">IMD 2019</option><option value="2">IMD 2020</option><option value="3">IMD 2021</option><option value="4">IMD 2022</option><option value="5">IMD 2023</option><option value="6">IMD 2024</option><option value="7">Ocupación del saldo · 0 %</option><option value="8">Ocupación del saldo · 25 %</option><option value="9">Ocupación del saldo · 50 %</option><option value="10">Ocupación del saldo · 75 %</option><option value="11">Ocupación del saldo · 100 %</option><option value="12">Escenario personalizado</option></select></label>
 <label>Sección<select id="mov-segment"></select></label>
 <label><input type="checkbox" id="mov-paths"> Muestra de rutas simuladas</label><br>
 <small id="mov-scale"></small><br><small>© OpenStreetMap · ODbL</small>
@@ -155,17 +156,28 @@
       const line=(parent,a,b)=>{
         const row=add(parent,"div","");row.className="pair";add(row,"span",a);add(row,"strong",b);
       };
+      const simPanel=window.simuladorMadrid(el("simulador"),s.ambitos,()=>{stage.value="12";render();});
       function render(){
+        if(epoch!==token)return;
+        const custom=stage.value==="12";
+        simPanel.visible(custom);
+        el("seCSV").hidden=custom;
         if(roadsLayer)map.removeLayer(roadsLayer);
         roadsLayer=L.featureGroup().addTo(map);
         const j=+stage.value,sim=j>=7,phase=j-7;
         target.replaceChildren();
+        const result=custom?simPanel.result():null;
+        if(custom&&!result){
+          el("scale").textContent="Calcula el escenario para ver el mapa.";
+          target.textContent="Introduce las viviendas adicionales de cada ámbito.";
+          return;
+        }
         const r=s.secciones[+pick.value];
         if(el("paths").checked)for(const path of s.rutas){
           L.polyline(path.xy.map(([x,y])=>[y,x]),{color:"#186497",weight:2,opacity:.45,interactive:false}).addTo(roadsLayer);
         }
         s.secciones.forEach((v,i)=>{
-          const val=sim?v.indices[phase]:v.imd[j];
+          const val=custom?result.secciones[i].indice:sim?v.indices[phase]:v.imd[j];
           const rank=sim?val:val/150000;
           const color=rank>=1?"#ba263c":rank>=.85?"#e27414":"#006f78";
           const dot=L.circleMarker([v.y,v.x],{radius:i===+pick.value?11:8,weight:3,fillColor:color,color:i===+pick.value?"#14263e":"white",fillOpacity:1}).addTo(roadsLayer);
@@ -174,6 +186,10 @@
         });
         el("scale").textContent=sim?"Demanda/capacidad estimada · Verde <0,85 · Naranja 0,85–1 · Rojo ≥1":"IMD observada · Verde <127.500 · Naranja hasta 149.999 · Rojo ≥150.000 veh/día";
         add(target,"h3",r.via+" · PK "+r.pk+" · "+r.id);
+        if(custom){
+          simPanel.report(target,+pick.value,i=>{pick.value=String(i);render();});
+          return;
+        }
         line(target,sim?"Demanda / capacidad estimada":"IMD "+(2018+j),sim?size(r.indices[phase]):fmt(r.imd[j])+" veh/día");
         line(target,"Carriles OSM por sentido",r.osm.join(" + "));
         if(r.lanes&&r.lanes!==r.osm.join("+"))add(target,"p","Verificar sección. El catálogo estatal indica "+r.lanes+" carriles.");
@@ -521,8 +537,11 @@
       for(const [id,n] of pairs)add(od,"div",zones[id].p.nombre+" · "+fmt(n));
       add(od,"small","Estimaciones en laborable con al menos diez casos por par. Los destinos omitidos no equivalen a cero.");
     }
+    const advanced=add(root,"details","");
+    add(advanced,"summary","Simular demanda, autobuses y P+R · 08–09 h");
+    window.simuladorMadrid(add(advanced,"div",""),null,null,id,d);
     const panel=add(root,"details","");
-    add(panel,"summary","Simular nuevas viviendas");
+    add(panel,"summary","Estimación diaria de nuevas viviendas");
     add(panel,"small","Hipótesis editables · día laborable. Se aplica el reparto por origen de 2018 a los viajes de nuevos residentes. Sin asignación a vías o estaciones.");
     const fields=[["Viviendas ocupadas",1000,0,1000000,1],["Personas por hogar",2.6,0.1,20,.01],["Viajes por persona",2.7,0,20,.1],["Transporte público (%)",Math.round(1000*d.tp/d.viajes)/10,0,100,.1]];
     const inputs=fields.map(([name,v,min,max,step])=>{
@@ -634,6 +653,7 @@
     if(map && dialog.open){map.invalidateSize();
       if(new URLSearchParams(location.search).get("modo")==="vias")metric.value="vias";
       if(new URLSearchParams(location.search).get("modo")==="sureste"){metric.value="sureste";el("stage").value=11;}
+      if(new URLSearchParams(location.search).get("modo")==="simular"){metric.value="sureste";el("stage").value=12;}
       if(inRoads()||metric.value==="sureste")await roads();else fit();}
   };
   if(new URLSearchParams(location.search).get("estudio")==="movilidad")
