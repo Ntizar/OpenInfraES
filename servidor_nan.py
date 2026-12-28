@@ -498,6 +498,29 @@ def carga_json(relativo):
     return datos
 
 
+from threading import Lock as _GalLock
+_gal_lock = _GalLock()
+_gal_cache = {}
+
+def almanaque_galileo():
+    import time, re, urllib.request
+    base = "https://www.gsc-europa.eu"
+    def leer(url):
+        with urllib.request.urlopen(url, timeout=7) as r:
+            return r.read(512000).decode("utf-8-sig")
+    with _gal_lock:
+        if _gal_cache.get("hasta", 0) <= time.monotonic():
+            try:
+                pagina = leer(base + "/gsc-products/almanac")
+                ruta = max(re.findall(r"/sites/default/files/sites/all/files/\d{4}-\d\d-\d\d\.xml", pagina))
+                xml = leer(base + ruta)
+                if "SVID" not in xml or "<!DOCTYPE" in xml.upper():
+                    raise ValueError()
+                _gal_cache.update(datos={"xml":xml, "fecha":ruta.split("/")[-1][:10]}, hasta=time.monotonic()+21600)
+            except Exception:
+                _gal_cache["hasta"] = time.monotonic()+300
+        return _gal_cache.get("datos")
+
 class Handler(BaseHTTPRequestHandler):
     # La pasarela autentica usuarios y sustituye la cabecera entrante.
     # Nunca enviar la clave al navegador. Si falta la clave, cerrar el acceso.
@@ -655,6 +678,9 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
 
     def do_GET(self):
+        if self.path.split("?")[0] == "/api/galileo":
+            alm = almanaque_galileo()
+            return self._json(alm or {"error":"GSC no disponible"}, 200 if alm else 503)
         ruta = self.path.split("?")[0]
         if ruta in ("/mcp", "/mcp/"):
             return self.pagina_mcp()
