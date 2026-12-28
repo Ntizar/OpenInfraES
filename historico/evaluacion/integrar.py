@@ -11,7 +11,8 @@ def finance(y):
  def table(t):
   path=Path(f'{y}{t}')
   if not path.exists():
-   with path.open('wb') as out:subprocess.run(['mdb-export',db,t],stdout=out,check=True)
+   from paquetes import escribir
+   escribir(path,subprocess.check_output(['mdb-export',db,t]))
   return pd.read_csv(path,dtype={'cdfgr':str})
  a=table('tb_inventario');d=table('tb_funcional_cons')
  a=a[(a.id==a.idente)&a.codbdgel.str.endswith('AA000')&a.id.isin(d.id)].copy()
@@ -24,7 +25,7 @@ def finance(y):
  return a
 F=[finance(y) for y in range(2022,2025)]
 assert abs(F[1]['441'].sum()-1682924519.72)<.1
-names={x[9]:x[:3] for x in json.loads(Path('OpenInfraES-Gasto.html').read_text().split('const data=')[1].split(',el=id=>')[0])}
+names={x[9]:x[:3] for x in load('municipios-gasto.json')}
 provs={k[:2]:v[1:] for k,v in names.items()}
 D['g']=[]
 for i in sorted(set().union(*(set(f.index) for f in F))):
@@ -65,12 +66,11 @@ seen=set()
 for x in load('cat.json'):
  key=(x['codi_organ'],x['codi_expedient'],x.get('numero_lot',''))
  if key in seen:continue
- seen.add(key)
  if not x['import_adjudicacio_sense'].replace('.','',1).isdigit():continue
  val=float(x['import_adjudicacio_sense'])
  if val<=0:continue
+ seen.add(key)
  D['contracts'].append([x['data_formalitzacio_contracte'][:10],x['nom_organ'],key[1],key[2],x['denominacio'],val,x['enllac_publicacio']['url']])
 print({k:len(v) for k,v in D.items()})
-Path('series.json').write_text(json.dumps(D,separators=(',',':'),ensure_ascii=False,allow_nan=False))
-block=base64.b64encode(gzip.compress(Path('series.json').read_bytes(),mtime=0)).decode()
-Path('series.html').write_text(Path('plantilla-series.html').read_text().replace('DATA_HERE',block))
+from paquetes import publicar
+publicar('series', D)
