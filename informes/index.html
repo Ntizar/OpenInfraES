@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Informe de condicionantes de un emplazamiento · OpenInfraES</title>
+<meta name="description" content="Informe con cita y fecha de los condicionantes de un punto en España: Red Natura, incendios, fallas, geotecnia, agua, patrimonio, red eléctrica. Cada dato con su fuente, su licencia y su edad.">
+<style>
+:root{--ink:#16181d;--mut:#5c6472;--line:#e2e5ea;--bg:#fff;--soft:#f6f7f9;--acc:#b4520a;--ok:#1c6b46}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--ink)}
+.wrap{max-width:1000px;margin:0 auto;padding:48px 24px 72px}
+.badge{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);border:1px solid var(--acc);border-radius:2px;padding:2px 8px;margin-bottom:14px}
+h1{font-size:38px;line-height:1.1;letter-spacing:-.02em;margin:0 0 14px;max-width:20ch}
+.lead{font-size:18px;color:var(--mut);max-width:62ch;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0 8px}
+.pie{background:var(--soft);border:1px solid var(--line);padding:18px 18px 16px}
+.pie .precio{font-size:30px;font-weight:700;letter-spacing:-.02em}
+.pie .precio small{font-size:13px;font-weight:500;color:var(--mut);letter-spacing:0}
+.pie h3{margin:0 0 4px;font-size:15px}
+.pie p{margin:8px 0 0;font-size:13.5px;color:var(--mut)}
+h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:46px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.casos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.caso{border:1px solid var(--line);border-left:3px solid var(--ink);padding:15px 16px;text-decoration:none;display:block}
+.caso:hover{border-left-color:var(--acc)}
+.caso .t{font-weight:650;font-size:15px;margin-bottom:4px}
+.caso .m{font-size:12px;color:var(--mut);margin-bottom:9px}
+.caso .d{font-size:13.5px}
+.caso .f{font-size:11.5px;color:var(--mut);margin-top:10px;letter-spacing:.02em}
+ul.lista{padding-left:18px;margin:8px 0}
+ul.lista li{margin-bottom:7px;font-size:14.5px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.aviso{border:1px solid var(--line);background:var(--soft);padding:16px 18px;font-size:14px;margin-top:16px}
+.cta{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;padding:12px 18px;font-weight:600;margin-top:12px}
+.cta:hover{background:var(--acc)}
+.foot{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;font-size:12px;color:var(--mut)}
+@media (max-width:760px){h1{font-size:29px}.grid,.casos,.dos{grid-template-columns:1fr}.wrap{padding:32px 16px 56px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="badge">Versión de lanzamiento · no es un documento oficial</div>
+<h1>Qué le toca a un punto. Con la cita de cada dato.</h1>
+<p class="lead">Das un punto o un polígono y sale un informe con los condicionantes que le caen encima: Red Natura, incendios, fallas, geotecnia, agua, patrimonio, red eléctrica, transporte. Cada línea con su fuente, su licencia y la edad del dato — o con la frase «no cubierto» y el motivo.</p>
+
+<div class="grid">
+  <div class="pie">
+    <h3>Express</h3>
+    <div class="precio">150 € <small>+ IVA</small></div>
+    <p>1 punto · radio 1 km · 55 capas · 24-48 h</p>
+  </div>
+  <div class="pie">
+    <h3>Estándar</h3>
+    <div class="precio">390 € <small>+ IVA</small></div>
+    <p>1 punto · radio 3 km · 55 capas · incluye lectura de los hallazgos</p>
+  </div>
+  <div class="pie">
+    <h3>Ampliado</h3>
+    <div class="precio">490 € <small>+ IVA</small></div>
+    <p>Polígono (finca, planta) en vez de un punto</p>
+  </div>
+</div>
+<p class="lead" style="font-size:13.5px">Precios de lanzamiento. La generación es determinista: mismo punto y misma fecha → mismo informe, cita reproducible.</p>
+
+<h2>Los tres casos de muestra</h2>
+<div class="casos">
+  <a class="caso" href="01_fv_belchite.html">
+    <div class="t">FV rural · Belchite (Zaragoza)</div>
+    <div class="m">41,3446 · -0,6682 · radio 1,5 km</div>
+    <div class="d">Dentro de ZEPA y de LIC a la vez, con un incendio de 30 ha de 2018 en el punto. Arcillas expansivas y karst.</div>
+    <div class="f">9 capas con dato de 55 · HTML</div>
+  </a>
+  <a class="caso" href="02_urbano_medina.html">
+    <div class="t">Urbano · Medina del Campo</div>
+    <div class="m">41,3083 · -4,9158 · radio 1 km</div>
+    <div class="d">10 bienes de patrimonio, zona inundable ARPSI a 270 m y el Zapardiel a 290 m.</div>
+    <div class="f">15 capas con dato de 55 · HTML</div>
+  </a>
+  <a class="caso" href="03_evacuacion_caceres.html">
+    <div class="t">Evacuación · norte de Cáceres</div>
+    <div class="m">39,3685 · -5,4443 · radio 2 km</div>
+    <div class="d">Línea de 400 kV a 0 m, 220 kV a 9,9 km y un geoparque dentro. La distancia a la línea no dice si hay capacidad: eso no se vende aquí.</div>
+    <div class="f">8 capas con dato de 55 · HTML</div>
+  </a>
+</div>
+
+<h2>Lo que este informe no cubre</h2>
+<div class="dos">
+  <ul class="lista">
+    <li><strong>Inundabilidad fluvial y costera:</strong> las capas del catálogo son imagen (WMS), no se pueden consultar por punto. Hay que ir al SNCZI o al organismo de cuenca.</li>
+    <li><strong>Catastro parcelario:</strong> sin capa; no se dice qué finca está afectada.</li>
+    <li><strong>Vías pecuarias:</strong> sin capa. Suele ser el primer condicionante en rústico.</li>
+  </ul>
+  <ul class="lista">
+    <li><strong>Servidumbres aeronáuticas:</strong> sin capa; se consulta a AESA/ENAIRE.</li>
+    <li><strong>Capacidad de evacuación y qué hay conectado:</strong> las capas de generación de REE tienen licencia de no reutilización y se excluyen.</li>
+    <li><strong>Planeamiento urbanístico, fauna, vegetación, arqueología y geotecnia de campo:</strong> requieren expediente y trabajo de campo.</li>
+  </ul>
+</div>
+
+<div class="aviso">
+  <strong>Qué es y qué no es.</strong> Es un inventario con cita de los datos territoriales públicos que se pueden consultar por punto, en un radio, a una fecha. <strong>No</strong> es un informe oficial, <strong>no</strong> está firmado por técnico competente, <strong>no</strong> es una evaluación ambiental (ni EIA ni consulta previa) y <strong>no</strong> sustituye al planeamiento urbano ni a las consultas a los organismos. Sirve para saber qué preguntar y a quién. Cada dato conserva la licencia de su organismo; los de más de 180 días aparecen marcados y los que no traen fecha declarada también.
+</div>
+
+<h2>Pedir un informe</h2>
+<p class="lead" style="font-size:15px">Escríbeme con el punto (latitud y longitud) o el polígono, el radio que quieres y para qué lo necesitas. Se responde con el precio, el plazo y un aviso de lo que ese punto concreto no va a poder cubrir.</p>
+<a class="cta" href="mailto:dantizar@gmail.com?subject=Informe%20de%20condicionantes">Pedir un informe</a>
+
+<div class="foot">
+  Hecho con ❤️ por David Antizar · <a href="../index.html">OpenInfraES</a> · datos de los organismos citados en cada informe (IGN, IGME, MITECO, Copernicus, AEMET, OpenStreetMap) bajo su licencia. Las muestras de esta página no son un documento oficial.
+</div>
+</div>
+</body>
+</html>
