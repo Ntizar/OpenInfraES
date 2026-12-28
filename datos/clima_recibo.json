@@ -3,19 +3,19 @@
  "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
  "url": "https://open-meteo.com/",
  "licencia": "CC BY 4.0",
- "descargado": "2026-12-28T04:54:42Z",
- "actualizado": "2026-12-28T05:45",
+ "descargado": "2026-12-28T05:42:41Z",
+ "actualizado": "2026-12-28T06:30",
  "features": 52,
  "barbas": 242,
  "provincias": 52,
  "temperatura_media": 6.8,
  "mas_caliente": {
   "provincia": "Melilla",
-  "temperatura": 13.6
+  "temperatura": 13.3
  },
  "mas_frio": {
-  "provincia": "Palencia",
-  "temperatura": 0.5
+  "provincia": "Granada",
+  "temperatura": 0.7
  },
  "nota": "Modelo interpolado, no estación oficial. Los avisos oficiales son la capa aemet-zonas.",
  "metodo": "una llamada por lotes a /v1/forecast (current) y rejilla IDW vectorial propia"
