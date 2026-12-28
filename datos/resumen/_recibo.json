@@ -1,16 +1,16 @@
 {
  "paso": 0.05,
- "generado": "2026-12-28T22:42:42Z",
+ "generado": "2026-12-28T23:42:43Z",
  "capas": {
   "gtfsrt": {
-   "total": 97,
-   "celdas": 72,
-   "bytes": 1117
+   "total": 9,
+   "celdas": 6,
+   "bytes": 142
   },
   "calidad-aire-vivo": {
-   "total": 530,
-   "celdas": 411,
-   "bytes": 6193
+   "total": 531,
+   "celdas": 412,
+   "bytes": 6207
   },
   "incendios-activos": {
    "total": 35,
@@ -28,9 +28,9 @@
    "bytes": 2492
   },
   "opensky-vuelos": {
-   "total": 171,
-   "celdas": 154,
-   "bytes": 2344
+   "total": 71,
+   "celdas": 65,
+   "bytes": 1021
   }
  }
 }
