@@ -1,0 +1,12 @@
+{
+  "observatorio": {
+    "sha256_json": "d02278d08c69324fe50cfdc8294c95ce25718580159ace98562f01a29e7c5c98",
+    "origen": "Hacienda 2023, perfil municipal 2023 y escenarios de accesos y aperturas de diciembre de 2026",
+    "filas": 8131
+  },
+  "series": {
+    "sha256_json": "c0e6783ec272e627673d6fe45b56239f9452fcc774864e94fac587c3460770f6",
+    "origen": "Fuentes y unidades en SERIES.md. Instantánea de diciembre de 2026",
+    "filas": {"g":7441,"ine":53,"routes":510,"stops":6363,"train":778,"od":2568,"contracts":713}
+  }
+}

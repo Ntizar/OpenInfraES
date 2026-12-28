@@ -1,5 +1,5 @@
 <!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acceso ferroviario · OpenInfraES</title>
-<style>body{margin:auto;max-width:1160px;padding:20px;background:#f2f6fb;color:#123052;font:15px/1.5 system-ui}h1{line-height:1.1;font-size:clamp(28px,5vw,46px);margin:14px 0}article,section{background:white;border-radius:16px;padding:16px;margin:12px 0}section,header{display:flex;flex-wrap:wrap;gap:14px;align-items:center}header{justify-content:space-between}label{flex:1;min-width:120px}label:nth-child(2){flex:3;min-width:min(260px,100%)}input,select,button{box-sizing:border-box;width:100%;padding:10px;border:1px solid #bdd0df;border-radius:8px;font:inherit;background:white;color:inherit}button{background:#104da4;color:white;width:auto;cursor:pointer}b,a{color:#104da4}strong{font-size:24px;display:block}#numbers div{flex:1;min-width:140px}svg{display:block;width:100%;background:#102844;border-radius:10px}circle:hover{stroke:white;stroke-width:2}main{display:grid;grid-template-columns:1.35fr 1fr;gap:14px}main article{min-width:0}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:7px 4px;border-bottom:1px solid #dde6ee;text-align:right}td:first-child,th:first-child{text-align:left}.scroll{overflow:auto;max-height:490px}@media(max-width:780px){main{display:block}}small{color:#49617c}</style>
+<style>body{margin:auto;max-width:1160px;padding:20px;background:#f2f6fb;color:#123052;font:15px/1.5 system-ui}h1{line-height:1.1;font-size:clamp(28px,5vw,46px);margin:14px 0}article,section{background:white;border-radius:16px;padding:16px;margin:12px 0}section,header{display:flex;flex-wrap:wrap;gap:14px;align-items:center}header{justify-content:space-between}label{flex:1;min-width:120px}label:nth-child(2){flex:3;min-width:min(260px,100%)}input,select,button{box-sizing:border-box;width:100%;padding:10px;border:1px solid #bdd0df;border-radius:8px;font:inherit;background:white;color:inherit}button{background:#104da4;color:white;width:auto;cursor:pointer}b,a{color:#104da4}strong{font-size:24px;display:block}#numbers div{flex:1;min-width:140px}svg{display:block;width:100%;background:#102844;border-radius:10px}circle:hover{stroke:white;stroke-width:2}main{display:grid;grid-template-columns:1.35fr 1fr;gap:14px}main article{min-width:0}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:7px 4px;border-bottom:1px solid #dde6ee;text-align:right}td:first-child,th:first-child{text-align:left}.scroll{overflow:auto;max-height:490px}@media(max-width:780px){main{display:block}}small{color:#49617c}</style><link rel="stylesheet" href="estudios.css"><script defer src="estudios.js"></script>
 <header><b>OPENINFRAES / PLANIFICACIÓN</b><a href="puerta-a-puerta.html">Comparar viajes puerta a puerta ↗</a></header>
 <h1>¿Cómo cambia el acceso al tren?</h1>
 Simulación peninsular · Población municipal 2023 · Acceso estimado hasta la parada más próxima
@@ -11,8 +11,8 @@ Simulación peninsular · Población municipal 2023 · Acceso estimado hasta la 
 <article><header><b>Mayores cambios · minutos</b><button id="csv" disabled>CSV</button></header><p><small>Se muestran hasta 100 municipios con cambios de al menos un minuto. El CSV incluye todo el ámbito.</small></p><div class="scroll"><table><thead><tr><th>Municipio</th><th>Hab.</th><th>Antes</th><th>Después</th><th>Δ</th></tr></thead><tbody id="list"></tbody></table></div></article></main>
 <article><b>Cómo interpretar el resultado</b><p>Cada punto representa un municipio completo. Se calcula la distancia esférica desde su punto de referencia a la parada más cercana, se multiplica por el factor de rodeo y se divide por la velocidad. Una apertura añade una parada en ese punto municipal y da acceso cero al municipio anfitrión por construcción. Un cierre elimina únicamente la parada elegida. El resto de la red se mantiene.</p>
 <p>La población expuesta incluye a todos los residentes de cada municipio que cruza el umbral. Puede sobrestimar o infravalorar la cobertura, especialmente en municipios extensos o dispersos. Los tiempos pueden atravesar montañas y otras barreras. Se excluyen islas, Ceuta y Melilla para evitar conexiones ficticias con la península.</p>
-<p>Fuentes de OpenInfraES · <a href="../datos/perfil_municipal.geojson">Perfil municipal</a> y <a href="../datos/nap_paradas_renfe-ave.geojson">paradas NAP Renfe</a>. El fichero incluye apeaderos y puede omitir otras redes. Verifica cada alternativa con rutas viarias, horarios, destinos, transbordos, accesibilidad sin coche, demanda, costes evitables y emisiones antes de valorar una inversión o cierre. Las ubicaciones son ejemplos hipotéticos.</p></article>
-<script>
+<p>Fuentes de OpenInfraES · <a href="../datos/perfil_municipal.geojson">Perfil municipal</a> y <a href="../datos/nap_paradas_renfe-ave.geojson">paradas NAP Renfe</a> y <a href="../datos/nap_paradas_cercanias-renfe.geojson">Cercanías</a>, con la misma depuración que el atlas. El fichero incluye apeaderos y puede omitir otras redes. Verifica cada alternativa con rutas viarias, horarios, destinos, transbordos, accesibilidad sin coche, demanda, costes evitables y emisiones antes de valorar una inversión o cierre. Las ubicaciones son ejemplos hipotéticos.</p></article>
+<script src="../seguridad.js"></script><script src="red-ferroviaria.js"></script><script>
 function impact(municipios,stops,mode,index,speed,factor,limit){
  const rad=Math.PI/180
  const project=([x,y])=>[Math.cos(y*rad)*Math.cos(x*rad),Math.cos(y*rad)*Math.sin(x*rad),Math.sin(y*rad)]
@@ -37,7 +37,7 @@ function impact(municipios,stops,mode,index,speed,factor,limit){
  })
  return rows.sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta))
 }
-const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('es-ES'),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('es-ES')
 let m,s,rows=[],local=false
 const valid=f=>!['07','35','38','51','52'].includes(String(f.properties.cod_ine).padStart(5,'0').slice(0,2))
 function choices(){
@@ -73,7 +73,10 @@ $('csv').onclick=()=>{
  const data=rows.map(r=>[r.code,q(r.name),r.pop,r.before.toFixed(3),r.after.toFixed(3),r.delta.toFixed(3),+r.cross,q(r.other),$('mode').value,q(name),$('speed').value,$('factor').value,$('limit').value].join(';'))
  link.href=URL.createObjectURL(new Blob(['\ufeffINE;Municipio;Pob2023;Antes_min;Despues_min;Cambio_min;Cruza;Sin_parada;Modo;Proyecto;Kmh;Rodeo;Umbral_min\n'+data.join('\n')],{type:'text/csv'}));link.download='Acceso-ferroviario.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
 }
-Promise.all(['perfil_municipal','nap_paradas_renfe-ave'].map(async n=>(await (await fetch('../datos/'+n+'.geojson')).json()).features)).then(data=>{
- ;[m,s]=data;choices();$('controls').onchange=e=>e.target.id==='mode'?choices():update()
+RedFerroviaria.cargar().then(data=>{
+ const red=RedFerroviaria.inventario(data)
+ m=red.m.map(([x,y,cod_ine,municipio,provincia,ccaa,poblacion_2023])=>({geometry:{coordinates:[x,y]},properties:{cod_ine,municipio,provincia,ccaa,poblacion_2023}}))
+ s=red.s.map(([x,y,id,nombre])=>({geometry:{coordinates:[x,y]},properties:{id,nombre}}))
+ choices();$('controls').onchange=e=>e.target.id==='mode'?choices():update()
 }).catch(e=>{$('numbers').textContent='No se pudo cargar la red municipal. Revisa los GeoJSON y vuelve a abrir la página.';console.error(e)})
 </script></html>

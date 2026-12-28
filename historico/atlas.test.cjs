@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path')
-const source=fs.readFileSync(path.join(__dirname,'atlas-ferroviario.html'),'utf8').split('<script>')[1].split('if(typeof module')[0]
-const atlas=Function(source+';return atlas')()
-const {m,s,base,open,close,delta,speeds}=atlas(['perfil_municipal','nap_paradas_renfe-ave','nap_paradas_cercanias-renfe'].map(x=>JSON.parse(fs.readFileSync(path.join(__dirname,'../datos/'+x+'.geojson'),'utf8')).features.map(({geometry:g,properties:p})=>[...g.coordinates.slice(0,2),...(p.cod_ine?[p.cod_ine,p.municipio,p.provincia,p.ccaa,p.poblacion_2023]:[p.id,p.nombre])])))
+const red=require('./red-ferroviaria.js')
+const datos=red.normalizar(red.fuentes.map(x=>JSON.parse(fs.readFileSync(path.join(__dirname,'./../datos/'+x+'.geojson'),'utf8'))))
+const {m,s,base,open,close,delta,speeds}=red.atlas(datos)
 console.log(m.length,s.length,m.reduce((n,x)=>n+x[6],0))
 for(let v=0;v<3;v++){
  const k=v*4
