@@ -1,0 +1,444 @@
+[
+ {
+  "id": "od2018",
+  "titulo": "Origen y destino por hora · EDM 2018",
+  "campos": [
+   "ZT84",
+   "Origen",
+   "Destino ZT84",
+   "Destino",
+   "Hora",
+   "Muestra",
+   "Viajes estimados"
+  ],
+  "registros": 3551
+ },
+ {
+  "id": "od2004",
+  "titulo": "Origen y destino por hora · EDM 2004",
+  "campos": [
+   "ZT84",
+   "Origen",
+   "Destino ZT84",
+   "Destino",
+   "Hora",
+   "Muestra",
+   "Viajes estimados"
+  ],
+  "registros": 4821
+ },
+ {
+  "id": "etapas2018",
+  "titulo": "Viajes y etapas por hora · EDM 2018",
+  "campos": [
+   "ZT84",
+   "Origen",
+   "Hora",
+   "Muestra",
+   "Viajes",
+   "Etapas",
+   "Con transporte público",
+   "Con varias etapas públicas"
+  ],
+  "registros": 1403
+ },
+ {
+  "id": "etapas2004",
+  "titulo": "Viajes y etapas por hora · EDM 2004",
+  "campos": [
+   "ZT84",
+   "Origen",
+   "Hora",
+   "Muestra",
+   "Viajes",
+   "Etapas",
+   "Con transporte público",
+   "Con varias etapas públicas"
+  ],
+  "registros": 1441
+ },
+ {
+  "id": "enlaces2018",
+  "titulo": "Enlaces entre modos públicos · EDM 2018",
+  "campos": [
+   "ZT84",
+   "Origen del viaje",
+   "Primer modo",
+   "Modo siguiente",
+   "Muestra",
+   "Enlaces estimados"
+  ],
+  "registros": 459
+ },
+ {
+  "id": "enlaces2004",
+  "titulo": "Enlaces entre modos públicos · EDM 2004",
+  "campos": [
+   "ZT84",
+   "Origen del viaje",
+   "Primer modo",
+   "Modo siguiente",
+   "Muestra",
+   "Enlaces estimados"
+  ],
+  "registros": 455
+ },
+ {
+  "id": "parking",
+  "titulo": "Ocupación mensual de aparcamientos",
+  "campos": [
+   "Mes",
+   "Aparcamiento",
+   "Código PAR",
+   "Distrito",
+   "Plazas",
+   "Días",
+   "Vehículos/día",
+   "Ocupación %",
+   "9–21 h %",
+   "Control"
+  ],
+  "registros": 4907
+ },
+ {
+  "id": "ser",
+  "titulo": "SER · plazas por calle, barrio y tipo",
+  "campos": [
+   "ZT84",
+   "Distrito",
+   "Barrio",
+   "Calle",
+   "Tipo",
+   "Plazas"
+  ],
+  "registros": 3393
+ },
+ {
+  "id": "tiques",
+  "titulo": "SER · tiques por barrio y hora",
+  "campos": [
+   "Mes",
+   "ZT84",
+   "Distrito",
+   "Barrio",
+   "Tipo",
+   "Hora inicio",
+   "Tiques",
+   "Minutos medios"
+  ],
+  "registros": 6459
+ },
+ {
+  "id": "gtfs",
+  "titulo": "Viajes GTFS por línea, sentido y hora · GTFS",
+  "campos": [
+   "Red",
+   "Fecha",
+   "Línea",
+   "Recorrido",
+   "Ruta",
+   "Sentido",
+   "Total",
+   "00 h",
+   "01 h",
+   "02 h",
+   "03 h",
+   "04 h",
+   "05 h",
+   "06 h",
+   "07 h",
+   "08 h",
+   "09 h",
+   "10 h",
+   "11 h",
+   "12 h",
+   "13 h",
+   "14 h",
+   "15 h",
+   "16 h",
+   "17 h",
+   "18 h",
+   "19 h",
+   "20 h",
+   "21 h",
+   "22 h",
+   "23 h",
+   "24 h o más"
+  ],
+  "registros": 3456
+ },
+ {
+  "id": "flota",
+  "titulo": "EMT · capacidad de flota por modelo",
+  "campos": [
+   "1 de enero",
+   "Marca",
+   "Modelo",
+   "Energía (código)",
+   "Capacidad declarada",
+   "Vehículos"
+  ],
+  "registros": 474
+ },
+ {
+  "id": "trenes",
+  "titulo": "Capacidad ferroviaria de referencia",
+  "campos": [
+   "Red",
+   "Serie",
+   "Composición o rango",
+   "Asientos",
+   "Plazas totales",
+   "Fuente"
+  ],
+  "registros": 4
+ },
+ {
+  "id": "dotacion2026",
+  "titulo": "EMT · dotación por franja 2026",
+  "campos": [
+   "Línea",
+   "Día tipo",
+   "Franja",
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08"
+  ],
+  "registros": 11850
+ },
+ {
+  "id": "dotacion2025",
+  "titulo": "EMT · dotación por franja 2025",
+  "campos": [
+   "Línea",
+   "Día tipo",
+   "Franja",
+   "2025-01",
+   "2025-02",
+   "2025-03",
+   "2025-04",
+   "2025-05",
+   "2025-06",
+   "2025-07",
+   "2025-08",
+   "2025-09",
+   "2025-11",
+   "2025-12"
+  ],
+  "registros": 15568
+ },
+ {
+  "id": "dotacion2024",
+  "titulo": "EMT · dotación por franja 2024",
+  "campos": [
+   "Línea",
+   "Día tipo",
+   "Franja",
+   "2024-01",
+   "2024-02",
+   "2024-03",
+   "2024-04",
+   "2024-05",
+   "2024-06",
+   "2024-07",
+   "2024-08",
+   "2024-09",
+   "2024-10",
+   "2024-11",
+   "2024-12"
+  ],
+  "registros": 16581
+ },
+ {
+  "id": "dotacion2023",
+  "titulo": "EMT · dotación por franja 2023",
+  "campos": [
+   "Línea",
+   "Día tipo",
+   "Franja",
+   "2023-01",
+   "2023-02",
+   "2023-03",
+   "2023-04",
+   "2023-05",
+   "2023-06",
+   "2023-07",
+   "2023-08",
+   "2023-09",
+   "2023-10",
+   "2023-11",
+   "2023-12"
+  ],
+  "registros": 16249
+ },
+ {
+  "id": "dotacion2022",
+  "titulo": "EMT · dotación por franja 2022",
+  "campos": [
+   "Línea",
+   "Día tipo",
+   "Franja",
+   "2022-01",
+   "2022-02",
+   "2022-03",
+   "2022-04",
+   "2022-05",
+   "2022-06",
+   "2022-07",
+   "2022-08",
+   "2022-09",
+   "2022-10",
+   "2022-11",
+   "2022-12"
+  ],
+  "registros": 17136
+ },
+ {
+  "id": "velocidad",
+  "titulo": "EMT · velocidad en línea 2014–2018",
+  "campos": [
+   "Línea",
+   "Denominación",
+   "Año",
+   "Velocidad (km/h)"
+  ],
+  "registros": 1077
+ },
+ {
+  "id": "calidad",
+  "titulo": "EMT · cumplimiento del criterio de ocupación",
+  "campos": [
+   "Año",
+   "Código",
+   "Línea",
+   "Nombre",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12"
+  ],
+  "registros": 1134
+ },
+ {
+  "id": "empleo",
+  "titulo": "Afiliación por centro de trabajo",
+  "campos": [
+   "Año",
+   "Municipio",
+   "INE",
+   "Afiliaciones",
+   "Estado"
+  ],
+  "registros": 4833
+ },
+ {
+  "id": "alumnos",
+  "titulo": "Alumnado no universitario",
+  "campos": [
+   "Año",
+   "Municipio",
+   "INE",
+   "Alumnos",
+   "Estado"
+  ],
+  "registros": 3222
+ },
+ {
+  "id": "colegios",
+  "titulo": "Centros educativos en alta",
+  "campos": [
+   "ZT84",
+   "Municipio",
+   "Tipo",
+   "Centro",
+   "Registro",
+   "Longitud",
+   "Latitud"
+  ],
+  "registros": 3906
+ },
+ {
+  "id": "hospitales",
+  "titulo": "Hospitales registrados por zona",
+  "campos": [
+   "ZT84",
+   "Municipio",
+   "Tipo",
+   "Dirección",
+   "Registro",
+   "Longitud",
+   "Latitud"
+  ],
+  "registros": 85
+ },
+ {
+  "id": "actividad",
+  "titulo": "Actividad hospitalaria · Henares",
+  "campos": [
+   "Centro",
+   "Año",
+   "Consultas externas",
+   "Urgencias",
+   "Ingresos",
+   "Fuente"
+  ],
+  "registros": 1
+ },
+ {
+  "id": "espera",
+  "titulo": "Consultas externas · lista de espera",
+  "campos": [
+   "Año",
+   "Indicador",
+   "Pacientes"
+  ],
+  "registros": 246
+ },
+ {
+  "id": "viviendas",
+  "titulo": "Sureste · hitos residenciales",
+  "campos": [
+   "Ámbito",
+   "Fecha",
+   "Estado",
+   "Hito",
+   "Viviendas",
+   "Fuente"
+  ],
+  "registros": 5
+ },
+ {
+  "id": "emvs",
+  "titulo": "Viviendas construidas y rehabilitadas por EMVS",
+  "campos": [
+   "ZT84",
+   "Año",
+   "Distrito",
+   "Actuación",
+   "Viviendas"
+  ],
+  "registros": 506
+ },
+ {
+  "id": "bici",
+  "titulo": "BiciMAD · viajes diarios",
+  "campos": [
+   "Día",
+   "Viajes"
+  ],
+  "registros": 1034
+ }
+]

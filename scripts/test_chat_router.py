@@ -48,6 +48,7 @@ class TestCobertura(unittest.TestCase):
 
 class TestPreguntas(unittest.TestCase):
     CASOS = [
+        ("Tiques de la zona SER", "es.movilidad.tablas"),
         ("Viajeros del CRTM en noviembre", "es.movilidad.crtm"),
         ("Aparca+T en Las Rozas", "es.movilidad.zona"),
         ("¿cuánto cuesta la luz ahora mismo?", "es.energia.precio_cuarto_hora"),

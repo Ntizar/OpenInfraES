@@ -254,6 +254,9 @@ CATEGORIAS = (
      r"altitud|elevaci[oó]n|perfil topogr[aá]fico|desnivel|mdt|lidar|geolog\w*|geode|magna|igme|corine|siose|bosque|hermes|"
      r"wms|wfs|wcs|ogc|idee|cnig|ortofotos?|geogr[aá]fic\w*|capas? remotas?)\b",
      ("es.geo.federada", "es.punto.resumen", "es.punto.inundacion")),
+    ("estudios_madrid",
+     r"\b(edm|edm2004|edm2018|matri(?:z|ces)|origen.destino|transbordos?|etapas|aparcamientos?|parkings?|zona ser|tiques|bicimad|gtfs|emt|flota|ocupaci[oó]n|alumnado|alumnos|hospitales?|afiliaciones|empleo|viviendas|zt84|dotaci[oó]n|velocidad comercial|movilidad)\b",
+     ("es.movilidad.tablas",)),
     ("crtm",
      r"\b(crtm|emt|aparca\+t|aparcamientos?|parkings?|disuasorios?|edm ?(?:2004|2018)|gtfs|viajeros|demanda de transporte|transbordos?)\b",
      ("es.movilidad.crtm", "es.movilidad.zona", "es.capa.consulta")),
