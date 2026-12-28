@@ -132,6 +132,36 @@ function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTr
     const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\uFEFF",csv],{type:"text/csv"}));a.download="movilidad-autonoma.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
   };
   calcularFlota();
+  const mix=document.createElement("section");
+  panel.append(mix);
+  mix.innerHTML='<h3>Flota mixta por hora · OR-Tools</h3><p>Escenarios hipotéticos. El ejemplo rural aproxima la <a href="https://www.crtm.es/datos_lineas/horarios/8911H1.pdf" target="_blank" rel="noopener">línea 911</a> con 26,2 km, 60 viajes diarios, 40 km/h e intervalo máximo de 60 min. Los ejemplos restablecen los precios.</p><button type="button">La Hiruela – Buitrago</button> <button type="button">El Cañaveral</button> <button type="button">Optimizar valores actuales</button><p>De 06 a 22 h. El 75 % viaja en el sentido dominante en las cuatro horas punta y el 50 % en el resto. A diferencia del cálculo por franjas, aquí varía el reparto cada hora. Capacidad media sin colas, tiempos de recarga ni traslados entre turnos. Reserva del 15 % por tamaño.</p><div aria-live="polite" style="overflow:auto"></div>';
+  const [rural,urbano,calcular]=mix.querySelectorAll("button"), resultado=mix.querySelector("div");
+  let version=0;
+  panel.addEventListener("input",()=>{version++;resultado.textContent=""});
+  async function resolverMix(){
+    if(!panel.querySelector("form").reportValidity())return;
+    const id=++version;
+    resultado.textContent="Calculando…";
+    try{
+      const res=await fetch("/api/flota-mixta",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(entradas.map(x=>+x.value))});
+      const r=await res.json();
+      if(id!==version)return;
+      if(!res.ok){resultado.textContent=r.error;return;}
+      const num=x=>x.toLocaleString("es-ES",{maximumFractionDigits:2});
+      const nombres=r.plazas.map((x,i)=>x+" pl."+(i===3?" config.":""));
+      const tabla=(cab,rows)=>'<table style="width:100%;white-space:nowrap;text-align:right"><thead><tr>'+cab.map(x=>'<th>'+x+'</th>').join("")+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join("")+'</tr>').join("")+'</tbody></table>';
+      resultado.innerHTML='<b>'+(r.optimo?"Mínimo del modelo":"Solución provisional")+' · '+num(r.viaje)+' €/viaje</b><p>Compra por tamaño, con reserva · '+nombres.map((x,i)=>x+" × "+r.compra[i]).join(" · ")+'</p>'+
+        tabla(["Flota","€/viaje","CAPEX M€","OPEX M€/año","km/año"],[r,...r.solos,r.autobus].map((x,i)=>[["Mixta",...nombres,"Bus"][i],num(x.viaje),num(x.capex/1e6),num(x.opex/1e6),num(Math.round(x.km))]))+
+        '<h4>Vehículos activos</h4>'+tabla(["Hora","Viajes %",...nombres],r.horas.map((row,i)=>[(6+i)+" h",r.perfil[i],...row]));
+    }catch{if(id===version)resultado.textContent="Servicio de optimización no disponible.";}
+  }
+  function ejemploMix(valores){
+    entradas.forEach((x,i)=>{x.value=valores[i]??x.defaultValue});
+    calcularFlota();resolverMix();
+  }
+  rural.onclick=()=>ejemploMix({0:60,1:26.2,2:60,6:40});
+  urbano.onclick=()=>ejemploMix({});
+  calcular.onclick=resolverMix;
 
   const el = id => dialog.querySelector("#mov-"+id);
   const fmt = n => n.toLocaleString("es-ES",{useGrouping:"always",maximumFractionDigits:1});
