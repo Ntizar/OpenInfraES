@@ -1,0 +1,103 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>OpenInfraES · Observatorio de movilidad</title>
+<style>body{background:#07101b;color:#e3eff7;font:15px/1.5 system-ui;max-width:1160px;margin:auto;padding:20px}b,a,strong{color:#22d3ee}em{color:#ffa54b;font-style:normal}article,nav,section{background:#0d1d2b;padding:15px;border-radius:12px;margin:12px 0}nav,section{display:flex;gap:14px;flex-wrap:wrap}section div{flex:1;min-width:145px}strong{font-size:24px;display:block}input,select,button{padding:10px;background:#142b40;color:white;border:1px solid #456077;border-radius:8px;max-width:100%}button{cursor:pointer}h1{font-size:clamp(25px,4vw,40px);margin-bottom:0}p,small{color:#b1c7d7}.box{overflow:auto;max-height:520px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}td,th{text-align:right;border-bottom:1px solid #233a4f;padding:9px}td:first-child,th:first-child{text-align:left}th{position:sticky;top:0;background:#16364c}td:nth-child(5){color:#22d3ee}td:last-child{color:#ffa54b}[hidden]{display:none!important}.views{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.views button[aria-pressed=true]{background:#22d3ee;color:#07101b;border-color:#22d3ee;font-weight:bold}.split{display:grid;grid-template-columns:1.35fr 1fr;gap:12px}canvas{width:100%;cursor:crosshair}.pair{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #264157;padding-bottom:7px}#fields{display:flex;gap:12px;flex-wrap:wrap}label input[type=number]{display:block}#results tr:hover{cursor:pointer;background:#173650}@media(max-width:750px){body{padding:10px}.split{display:block}.views button{flex:1;min-width:135px}section div{min-width:120px}h1{line-height:1.1}strong{font-size:19px}} </style>
+<b>OpenInfra<em>ES</em> &nbsp; / &nbsp; MOVILIDAD · 2023</b><h1>Observatorio de eficiencia del transporte público</h1>
+<p>Gasto observado y simulaciones independientes · Liquidaciones municipales consolidadas · Programa 441, transporte de viajeros. No recoge todo lo que pagan la comunidad autónoma, el Estado, los consorcios o los usuarios.</p>
+<nav><select id="reg" aria-label="Comunidad"><option value="">Todas las comunidades</option></select><select id="pr" aria-label="Provincia"></select><input id="q" placeholder="Buscar municipio o INE"><select id="size" aria-label="Población"><option value="0">Todos los tamaños</option><option value="1000">Hasta 1.000 hab.</option><option value="5000">Hasta 5.000 hab.</option><option value="-100000">Más de 100.000 hab.</option></select><button id="save">CSV del filtro</button></nav>
+<div class="views"><button data-v="g">01 · Gasto municipal</button><button data-v="s">02 · Eficiencia del enlace</button><button data-v="a">03 · Accesibilidad</button><button data-v="c">04 · Contratación</button></div>
+<div id="analysis" hidden>
+<section id="metrics"></section>
+<div class="split"><article><h2 id="maptitle"></h2><canvas id="map" width="1000" height="800"></canvas><div id="legend"></div><small>Península · Pulsa un punto para ver su ficha. Los indicadores de flota son simulaciones.</small></article>
+<article><h2 id="selected"></h2><div id="card"></div><p id="method"></p></article></div>
+<div class="box"><table><thead id="thead"></thead><tbody id="results"></tbody></table></div>
+</div>
+<div id="contracts" hidden>
+<article><em>Madrid · Contrato regional plurianual</em><h2>Transporte escolar · 2024/25 a 2026/27</h2><section><div><strong>35.156.545,86 €</strong>Adjudicado con impuestos</div><div><strong>33</strong>Empresas adjudicatarias</div><div><strong>3 cursos</strong>Duración inicial</div></section>
+<p><a href="https://contratos-publicos.comunidad.madrid/contrato-publico/transporte-escolar-centros-docentes-publicos-no-universitarios-dependientes-1">Comunidad de Madrid · A/SER-004330/2024 ↗</a>. Importe de adjudicación. No se asigna a municipios sin reparto acreditado por ruta.</p></article>
+<article><em>Madrid · Financiación del sistema</em><h2>1,25 € de aportaciones al CRTM por viaje</h2><p>En 2023 se registraron 2.005,6 millones de euros de aportaciones y 1.607,3 millones de viajes. La razón incluye distintos modos y administraciones. Las aportaciones municipales pueden estar contabilizadas en Hacienda. <a href="https://www.crtm.es/media/axgptz2n/crtm-memoria2023-web.pdf">Memoria del CRTM ↗</a></p></article>
+<article><h2>Comparar una ruta con sus datos de explotación</h2><p>Introduce magnitudes del mismo servicio y ejercicio. Las cifras se procesan solo en este dispositivo.</p><div id="fields"></div><section id="custom"></section></article></div>
+<div id="expense"><section id="actual"></section>
+<small>La media divide la suma identificada entre residentes de todos los municipios con liquidación. Una raya indica falta de desglose o ausencia de dato. El código 44 engloba el 441 y también administración, infraestructuras y mercancías. Nunca se suman ambos.</small>
+<article><em>Escenario rural · conexión a la estación de referencia</em><p>De doce salidas por sentido, cuatro se mantienen fijas y ocho se activan con reserva. Cambia la proporción de las ocho que tienen que circular. Capital, flota y costes fijos se mantienen.</p>
+<label>Salidas bajo reserva activadas <input type="range" min="0" max="100" step="5" value="50" id="r"> <b id="pct"></b></label><section id="sim"></section><small>Proyección sobre servicios hipotéticos, independiente de la liquidación. Solo núcleos municipales de hasta 5.000 habitantes, con un eléctrico de cuatro plazas por salida y hasta 24 viajes diarios estimados. Cada activación cubre ida y vuelta. No incluye nuevos gastos de reserva ni garantiza que la demanda encaje en esas franjas.</small></article>
+<select id="group" aria-label="Agrupar"><option value="2">Comunidades</option><option value="1">Provincias</option><option value="0">Municipios</option></select>
+<div class="box"><table><thead><tr><th>Zona</th><th>Liquidaciones / fichas</th><th>Con 441</th><th>441 €/año</th><th>441 €/hab.</th><th>44 €/hab.</th><th>Fijo sim. €/hab.</th><th>Flexible sim. €/hab.</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p>Los promedios simulados usan solo la población de los enlaces modelizados. Los totales oficiales solo incluyen ayuntamientos AA000 con liquidación. Ceuta y Melilla quedan sin dato. No se asigna a un municipio la financiación regional. Los importes se expresan en euros anuales. El CSV incluye cada municipio del filtro.</p>
+<p><a href="https://serviciostelematicosext.hacienda.gob.es/SGFAL/CONPREL">Hacienda · liquidación 2023</a> · <a href="https://github.com/Ntizar/OpenInfraES/tree/main/historico/evaluacion">OpenInfraES · modelo de flotas</a> · Población de referencia 2023. Demanda de prueba del 1 % de las salidas interzonales del 18/03/2025. Enlace hipotético durante 250 días. El coste variable es el OPEX menos 10.000 € fijos por vehículo de cuatro plazas.</p>
+</div><script>
+(async()=>{
+
+const data=JSON.parse(await new Response(new Blob([Uint8Array.from(atob('DATOS_GZIP'),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).text()),el=id=>document.getElementById(id),fmt=(x,k=0)=>Number.isFinite(x)?x.toLocaleString('de-DE',{minimumFractionDigits:k,maximumFractionDigits:k}):'—',normal=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),esc=x=>x.replaceAll('&','&amp;').replaceAll('<','&lt;')
+function options(id,values){for(let x of [...new Set(values)].sort())el(id).add(new Option(x,x))}
+options('reg',data.map(x=>x[2]))
+function provinces(){el('pr').replaceChildren(new Option('Todas las provincias',''));options('pr',data.filter(x=>!el('reg').value||el('reg').value===x[2]).map(x=>x[1]))}
+provinces()
+let filtered,scale
+function stat(id,arr){el(id).innerHTML=arr.map(([a,b])=>'<div><strong>'+a+'</strong>'+b+'</div>').join('')}
+function calc(g){
+ const sum=i=>g.reduce((n,x)=>n+(x[i]||0),0),l=g.filter(x=>x[3]!=null).length,n=g.filter(x=>x[4]!=null).length,h=sum(3),p=g.reduce((n,x)=>n+(x[7]!=null?x[6]:0),0)
+ return [l,n,h,n?sum(4):NaN,g.some(x=>x[5]!=null)?sum(5):NaN,p,sum(7),sum(8)*scale]
+}
+function render(){
+ const size=+el('size').value,match=normal(el('q').value),key=+el('group').value
+ scale=(100-el('r').value)/50;el('pct').textContent=el('r').value+' %'
+ filtered=data.filter(x=>(!el('reg').value||x[2]===el('reg').value)&&(!el('pr').value||x[1]===el('pr').value)&&normal(x[0]+x[9]).includes(match)&&(!size||(size>0?(x[3]||x[6])<=size:(x[3]||x[6])>-size)))
+ let [l,n,h,a,b,p,f,s]=calc(filtered)
+ stat('actual',[[fmt(l),'liquidaciones'],[fmt(h),'residentes cubiertos'],[fmt(a),'€ identificados en 441'],[fmt(a/h,2),'€/residente · 441']])
+ stat('sim',[[fmt(p),'residentes del escenario'],[fmt(f/p,2),'€/hab. fijo'],[fmt((f-s)/p,2),'€/hab. flexible'],[fmt(p?s:NaN),'€ variables evitados']])
+ const groups=new Map()
+ for(let x of filtered){let name=key?x[key]:x[0]+' · '+x[9];if(!groups.has(name))groups.set(name,[]);groups.get(name).push(x)}
+ el('rows').innerHTML=[...groups].sort(([a],[b])=>a.localeCompare(b,'es')).map(([name,g])=>{let [l,n,h,a,b,p,f,s]=calc(g);return '<tr>'+[esc(name),l+' / '+g.length,n,fmt(a),fmt(a/h,2),fmt(b/h,2),fmt(f/p,2),fmt((f-s)/p,2)].map(t=>'<td>'+t+'</td>').join('')+'</tr>'}).join('')
+}
+el('reg').oninput=provinces
+document.addEventListener('input',e=>{if(e.target.id==='q')el('group').value='0';render()})
+el('save').onclick=()=>{let a=document.createElement('a'),rows=filtered.map(x=>[...x,...calcRow(x).map(v=>Number.isFinite(v)?v.toFixed(5):null),x[7]==null?null:(x[7]-x[8]*scale).toFixed(2),el('r').value].map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(';'));a.href=URL.createObjectURL(new Blob(['\ufeffMunicipio;Provincia;CCAA;Pob_Hacienda;G441;G44;Pob_modelo;Fijo;Evitable_50;INE;Lon;Lat;Minutos;Anual;Q;Km;CO2;Horas_apertura;Parada;EUR_viaje;EUR_pkm;g_pkm;Acceso;Min_EUR;Flexible;Activacion_pct\n'+rows.join('\n')],{type:'text/csv'}));a.download='Gasto-2023.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+render()
+const fieldNames=['Gasto público anual €','Viajes anuales','Pasajero-km anuales','Emisiones anuales t CO₂','Minutos ahorrados al año','Residentes cubiertos']
+el('fields').innerHTML=fieldNames.map((x,i)=>'<label>'+x+'<input id="f'+i+'" type="number" min="0" step="any"></label>').join('')
+function custom(){
+const [cost,riders,pkm,co,mins,pop]=fieldNames.map((_,i)=>{let v=el('f'+i).valueAsNumber;return v>=0?v:NaN})
+stat('custom',[[fmt(cost/pop,2),'€/residente'],[fmt(cost/riders,2),'€/viaje'],[fmt(cost/pkm,3),'€/p·km'],[fmt(mins/cost,3),'min/€'],[fmt(co*1e6/pkm,1),'g CO₂/p·km']])}
+custom()
+let page='g',selection,shown=[]
+const yearly=10000000*.04/(1-1.04**-30)+300000
+function calcRow(x){
+ const trips=x[14]*250,pkm=trips*x[15]
+ return [x[13]/trips,x[13]/pkm,x[16]*1e6/pkm,x[12],x[17]==null?NaN:x[17]*60/yearly]
+}
+function selectRow(x){
+ selection=x;el('selected').textContent=x?x[0]:'Sin datos para el filtro'
+ if(!x){el('card').textContent='';return}
+ const [price,unit,carbon,time,value]=calcRow(x)
+ el('card').innerHTML='<small>'+esc(x[1])+' · '+x[9]+'</small><p>Parada de referencia · '+esc(x[18]||'Sin dato')+'</p>'+[['Acceso estimado',time==null?'—':fmt(time,1)+' min'],['Coste anual simulado',x[13]==null?'—':fmt(x[13])+' €'],['Coste por viaje',fmt(price,2)+' €'],['Coste por pasajero-km',fmt(unit,3)+' €'],['Emisiones por pasajero-km',fmt(carbon,1)+' g'],['Apertura hipotética',fmt(value,3)+' min/€']].map(([a,b])=>'<p class="pair">'+a+'<b>'+b+'</b></p>').join('')
+}
+const canvas=el('map'),ctx=canvas.getContext('2d'),xy=x=>[(x[10]+9.8)*75,(44-x[11])*96]
+function paint(){
+ ctx.clearRect(0,0,1000,800)
+ const service=page==='s'
+ for(let x of data)if(x[10]!=null){ctx.fillStyle='#243b51';ctx.fillRect(...xy(x),3,3)}
+ for(let x of shown){let z=service?calcRow(x)[0]:x[12];ctx.fillStyle=z<=(service?15:15)?'#22d3ee':z<=(service?40:30)?'#ffb259':'#fa7078';ctx.beginPath();ctx.arc(...xy(x),3.6,0,7);ctx.fill()}
+ if(selection){ctx.strokeStyle='white';ctx.lineWidth=2;ctx.beginPath();ctx.arc(...xy(selection),14,0,7);ctx.stroke()}
+}
+canvas.onclick=e=>{let i,d=Infinity;for(let x of shown){const [a,b]=xy(x),v=Math.hypot(a-e.offsetX*1000/canvas.clientWidth,b-e.offsetY*800/canvas.clientHeight);if(v<d){i=x;d=v}}if(i&&d<28){selectRow(i);paint()}}
+function analysis(){
+ if(page==='g'||page==='c')return
+ const svc=page==='s'
+ shown=filtered.filter(x=>svc?x[13]!=null:x[12]!=null).sort((a,b)=>svc?calcRow(b)[0]-calcRow(a)[0]:b[12]-a[12])
+ const sum=f=>shown.reduce((a,x)=>a+f(x),0),cost=sum(x=>x[13]),trips=sum(x=>x[14]*250),pkm=sum(x=>x[14]*250*x[15])
+ stat('metrics',svc?[[fmt(shown.length),'enlaces simulados'],[fmt(cost/trips,2),'€/viaje'],[fmt(cost/pkm,3),'€/pasajero-km'],[fmt(sum(x=>x[16])*1e6/pkm,1),'g CO₂/pasajero-km']]:[[fmt(shown.length),'municipios válidos'],[fmt(sum(x=>x[6])),'residentes'],[fmt(sum(x=>x[12]>30?x[6]:0)),'residentes a más de 30 min']])
+ el('maptitle').textContent=svc?'Coste por viaje · escenario fijo':'Minutos hasta el tren'
+ el('legend').innerHTML='<b>● Hasta 15</b> &nbsp; <em>● Hasta '+(svc?'40 €':'30 min')+'</em> &nbsp; <span style="color:#fa7078">● Por encima</span>'
+ el('method').textContent=svc?'Oferta fija de 12 expediciones por sentido durante 250 días. El coste anual equivalente incluye compra y operación. Se divide por viajes estimados y kilómetros de acceso. El CO₂ es operativo.':'La apertura de una parada se evalúa por separado. Minutos anuales de acceso ganados / coste anual equivalente de 10 M€ a 30 años al 4 % más 300.000 €/año. Excluye la vía. No sumar aperturas.'
+ el('thead').innerHTML='<tr><th>Municipio</th><th>Provincia</th><th>€/viaje</th><th>€/p·km</th><th>g CO₂/p·km</th><th>Min al tren</th><th>Min/€ apertura</th></tr>'
+ el('results').innerHTML=shown.map((x,i)=>'<tr data-idx="'+i+'"><td>'+esc(x[0])+'</td><td>'+esc(x[1])+'</td>'+calcRow(x).map((v,j)=>'<td>'+fmt(v,[2,3,1,1,3][j])+'</td>').join('')+'</tr>').join('')
+ selectRow(shown[0]);paint()
+}
+el('results').onclick=e=>{let r=e.target.closest('tr');if(r){selectRow(shown[+r.dataset.idx]);paint()}}
+function switchView(v){
+ page=v;el('analysis').hidden=v==='g'||v==='c';el('contracts').hidden=v!=='c';el('expense').hidden=v!=='g';document.querySelector('nav').hidden=v==='c'
+ document.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===v));analysis()
+}
+document.querySelectorAll('[data-v]').forEach(x=>x.onclick=()=>switchView(x.dataset.v))
+document.addEventListener('input',e=>{if(e.target.closest('#fields'))custom();else analysis()})
+switchView('g')
+})().catch(err=>{document.body.insertAdjacentHTML('afterbegin','<p>No se pudo iniciar el observatorio. Abre el archivo en un navegador actualizado.</p>');console.error(err)})</script></html>
