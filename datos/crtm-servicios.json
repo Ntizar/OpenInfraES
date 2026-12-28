@@ -1,0 +1,140 @@
+{
+ "0": {
+  "titulo": "CoronasTarifarias Vigentes CRTM",
+  "url": "https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/CoronasTarifarias_Vigentes_CRTM/FeatureServer",
+  "id": "076c812cd20341ecb9a1b37321ed2c90",
+  "modificado": "2025-05-08"
+ },
+ "2": {
+  "titulo": "CRTM_Observatorio_Demanda",
+  "url": "https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/CRTM_Observatorio_Unificado/FeatureServer",
+  "id": "b91739f65ecf4985a7449050c33c6aed",
+  "modificado": "2026-12-11"
+ },
+ "59": {
+  "titulo": "Datos abiertos: Elementos de la Red de Metro Ligero",
+  "url": "https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/Red_MetroLigero/FeatureServer",
+  "id": "624dfeafb4d64580aa2ac5f24d8e8614",
+  "modificado": "2025-12-16"
+ },
+ "61": {
+  "titulo": "Bici_Publica_TP",
+  "url": "https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/Bici_Publica_TP/FeatureServer",
+  "id": "a303824bb41a45fb99f778d690e4d95b",
+  "modificado": "2026-06-09"
+ },
+ "62": {
+  "titulo": "Datos abiertos: Elementos de la Red de Autobuses Urbanos de Madrid",
+  "url": "https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M9_Red/FeatureServer",
+  "id": "8d7616e278194f4bb878deca42b2369a",
+  "modificado": "2026-12-16"
+ },
+ "63": {
+  "titulo": "Oficinas de gestión de la Tarjeta de Transporte Público en la Comunidad de Madrid",
+  "url": "https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/OOGG/FeatureServer",
+  "id": "90175e0a0fe3457eba86997684f20db0",
+  "modificado": "2026-03-25"
+ },
+ "64": {
+  "titulo": "Ubicaciones puntos de venta asociados a la Tarjeta Transporte Público",
+  "url": "https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/PtosVenta/FeatureServer",
+  "id": "095165c67e2b4f1994f7a7db284da8a9",
+  "modificado": "2026-03-25"
+ },
+ "67": {
+  "titulo": "ZonificacionZT1172",
+  "url": "https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/ZonificacionZT1172/FeatureServer",
+  "id": "dbd3a5c0dcb1493eaa8810fa4e56670e",
+  "modificado": "2022-08-22"
+ },
+ "68": {
+  "titulo": "Datos abiertos: Elementos de la Red de Autobuses Urbanos de Madrid: EMT",
+  "url": "https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M6_Red/FeatureServer",
+  "id": "8ef563f232c244ca9b3a5d2d6a3dc19b",
+  "modificado": "2026-06-04"
+ },
+ "69": {
+  "titulo": "Datos abiertos: Líneas de la Red de Metro",
+  "url": "https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/Lineas_Metro/FeatureServer",
+  "id": "e7dc4825306644e2860de7bb3c5a8a7f",
+  "modificado": "2025-12-29"
+ },
+ "70": {
+  "titulo": "Datos abiertos: Elementos de la Red de Cercanías",
+  "url": "https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M5_Red/FeatureServer",
+  "id": "9e353bbf4c5d4bea87f01d6d579d06ab",
+  "modificado": "2026-12-16"
+ },
+ "71": {
+  "titulo": "Datos abiertos: Elementos de la Red de Autobuses Interurbanos",
+  "url": "https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M8_Red/FeatureServer",
+  "id": "19884a02ac044270b91fa478d80f7858",
+  "modificado": "2026-12-16"
+ },
+ "72": {
+  "titulo": "ZonificacionZT208",
+  "url": "https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/ZonificacionZT208/FeatureServer",
+  "id": "020c30bb29524b88af23ff80b1c29e3e",
+  "modificado": "2020-02-27"
+ },
+ "76": {
+  "titulo": "ZonificacionZT1259",
+  "url": "https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/ZonificacionZT1259/FeatureServer",
+  "id": "97f83bab03664d4e9853acf0e431d893",
+  "modificado": "2020-02-28"
+ },
+ "78": {
+  "titulo": "ZonificacionZT84",
+  "url": "https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/ZonificacionZT84/FeatureServer",
+  "id": "4e36f32e1af74f489ef39fc52e381bcb",
+  "modificado": "2020-02-28"
+ },
+ "79": {
+  "titulo": "Datos abiertos: Elementos de la Red de Metro",
+  "url": "https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Red/FeatureServer",
+  "id": "0a6c45e7bdd94679b67a2ae662c8838b",
+  "modificado": "2026-12-16"
+ },
+ "81": {
+  "titulo": "Datos abiertos: Líneas de la Red de Cercanías",
+  "url": "https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M5_Lineas/FeatureServer",
+  "id": "d8b923d04ffa455981cba8b530e44230",
+  "modificado": "2026-04-17"
+ },
+ "82": {
+  "titulo": "Datos Abiertos: Elementos de la Red de Metro Ligero",
+  "url": "https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M10_Red/FeatureServer",
+  "id": "53c45916691a4256bf0f6f69fb0e182c",
+  "modificado": "2026-12-16"
+ },
+ "85": {
+  "titulo": "Aparcamientos Disuasión",
+  "url": "https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/AparcamientosCM/FeatureServer",
+  "id": "2a2b8fcbd4fc4115a57519ef1587b011",
+  "modificado": "2025-12-16"
+ },
+ "105": {
+  "titulo": "Datos abiertos: Líneas de la Red de Metro",
+  "url": "https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M4_Lineas/FeatureServer",
+  "id": "63d4ed4b069342f8b3ec959e042ee78b",
+  "modificado": "2026-04-21"
+ },
+ "106": {
+  "titulo": "Accesos y Vestíbulos cerrados",
+  "url": "https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/AccVes_cerrados_20200331/FeatureServer",
+  "id": "d68a9777629b4eecbb76cac68a8bbbb1",
+  "modificado": "2020-04-06"
+ },
+ "109": {
+  "titulo": "Datos abiertos: Líneas de la Red de Metro Ligero",
+  "url": "https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M10_Lineas/FeatureServer",
+  "id": "2abf1cf229514fff96bcc3fadfa37935",
+  "modificado": "2026-04-17"
+ },
+ "131": {
+  "titulo": "Viaje de Red de Metro - Estaciones (5 10 15 Minutos)",
+  "url": "https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/Viaje de Red de Metro - Estaciones (5 10 15 Minutos)/FeatureServer",
+  "id": "27699a7a782f42faabaf8d2ee4940858",
+  "modificado": "2017-12-05"
+ }
+}

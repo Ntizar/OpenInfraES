@@ -80,6 +80,7 @@ ORGANISMO = {
 #   pendiente condiciones no evaluadas: NO entra en un MCP público
 #   no        prohibida
 LICENCIA = {
+    "CRTM": ("si", "LDA CRTM · Powered by CRTM · datos explotados", "https://www.crtm.es/licencia-de-uso/"),
     "MITECO": ("si", "Reutilización Ley 37/2007 con atribución",
                "https://www.miteco.gob.es/es/aviso-legal"),
     "IGN": ("si", "CC BY 4.0 · © scne.es", "https://www.ign.es/espmap/notas_leyenda.htm"),
@@ -340,6 +341,7 @@ TTL_DEFECTO = (2592000, "mensual o inferior", "foto")
 # puesto por grupo. Regla: el ritmo REAL del organismo, no el del cron. El defecto queda
 # solo para lo que todavía nadie ha mirado, y ttl_declarado dice cuál es cuál.
 TTL_PREFIJOS = {
+    "crtm-": (2592000, "revisión mensual", "foto"),
     # Visor Hermes del MITMA: vistas sobre datos propios del Ministerio; se refrescan a golpe.
     "hermes-": (2592000, "mensual (visor Hermes MITMA)", "foto"),
     # DANA de octubre de 2024: foto del estado de la red, no cambia.

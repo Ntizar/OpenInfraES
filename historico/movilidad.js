@@ -61,6 +61,9 @@
 </section>
 <section>
 <div id="mov-report" hidden><button id="mov-seCSV">Exportar escenarios</button><div id="mov-findings"></div></div><div id="mov-zones"><label>Zona de estudio<select id="mov-zone"></select></label>
+<details id="mov-crtm"><summary>CRTM · demanda regional, Aparca+T y servicios</summary>
+<p><a href="https://www.crtm.es/" target="_blank" rel="noopener">Powered by CRTM</a> · datos explotados · <a href="https://www.crtm.es/licencia-de-uso/" target="_blank" rel="noopener">Licencia</a></p>
+<div id="mov-observatorio"></div></details>
 <div id="mov-data" aria-live="polite"></div>
 <footer><button id="mov-csv">Descargar CSV de la zona</button></footer>
 <details><summary>Fuentes y método</summary>
@@ -337,6 +340,83 @@
     descargar("aforos-"+road.value+"-"+year.value+".csv","\ufeff"+rows.map(r=>r.map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(";")).join("\r\n"),"text/csv");
   };
   network.onchange=year.onchange=roads;road.onchange=()=>drawRoad();point.onchange=()=>detail(true);
+  let regional;
+  function enlace(parent,title,url){
+    const a=add(parent,"a",title);a.href=url;a.target="_blank";a.rel="noopener";
+  }
+  el("crtm").ontoggle=async()=>{
+    const root=el("observatorio");
+    if(!el("crtm").open||root.dataset.ready)return;
+    root.textContent="Cargando series del CRTM…";
+    try{
+      const get=async name=>{
+        const res=await fetch("datos/crtm-"+name+".json");
+        if(!res.ok)throw Error(res.status);
+        return res.json();
+      };
+      const [dem,services,items]=await Promise.all([get("demanda"),get("servicios"),get("directorio").catch(()=>null)]);
+      root.replaceChildren();
+      add(root,"h3","Viajeros de cuatro modos · toda la región");
+      add(root,"small","Los totales no representan personas únicas ni todo el sistema. No se reparten entre distritos.");
+      const kind=add(root,"select",""),period=add(root,"select",""),result=add(root,"div","");
+      kind.setAttribute("aria-label","Frecuencia de la serie");period.setAttribute("aria-label","Periodo del CRTM");
+      kind.add(new Option("Mensual","7"));kind.add(new Option("Diaria","10"));
+      const dates=()=>Object.keys(dem.series).filter(k=>k.length===+kind.value).sort().reverse();
+      period.onchange=()=>{
+        result.replaceChildren();
+        for(const [code,label] of Object.entries(dem.modos)){
+          const value=dem.series[period.value][code]?.Viajeros;
+          const line=add(result,"div","");line.className="pair";
+          add(line,"span",label);add(line,"strong",value==null?"Sin dato":fmt(value));
+        }
+      };
+      kind.onchange=()=>{
+        period.replaceChildren();
+        for(const date of dates())period.add(new Option(date,date));
+        period.onchange();
+      };
+      kind.onchange();
+      const btn=add(root,"button","Descargar serie regional CSV");
+      btn.type="button";btn.onclick=()=>{
+        const rows=["periodo;modo;viajeros;cuota_fraccion;variacion_mensual;variacion_interanual;media_12_meses"];
+        for(const date of dates().reverse())for(const [code,v] of Object.entries(dem.series[date]))
+          rows.push([date,dem.modos[code],v.Viajeros,v.Cuota_Modal,v.Var_Mensual,v.Var_Interanual,v.Media12M].join(";"));
+        descargar("crtm-"+kind.selectedOptions[0].text+".csv","\ufeff"+rows.join("\r\n"),"text/csv");
+      };
+      if(regional){
+        add(root,"h3","Aparca+T · "+regional.programa_fecha);
+        for(const [name,n] of Object.entries(regional.programa))
+          add(root,"div",name+" · "+fmt(n)+" plazas · "+(["Colmenar Viejo","Antiguo Matadero"].includes(name)?"5–15 h":"5–16 h"));
+        add(root,"small","Antiguo Matadero corresponde a Pozuelo. Las plazas del programa pueden diferir del inventario de recintos. No sumar.");
+        enlace(root,"Condiciones de Aparca+T",regional.programa_url);
+      }
+      if(items){
+        const directory=add(root,"details","");
+        add(directory,"summary",Object.keys(items).length+" recursos del CRTM · buscador");
+        add(directory,"small","Catálogo externo. La fecha indica la modificación de la ficha. Abrir la fuente para comprobar cobertura y licencia.");
+        const filter=add(directory,"input","");
+        filter.type="search";filter.placeholder="GTFS, EDM2004, zonas, rutas…";
+        filter.setAttribute("aria-label","Buscar recursos del CRTM");
+        const matches=add(directory,"div","");
+        matches.style.cssText="max-height:300px;overflow:auto;overflow-wrap:anywhere";
+        const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+        filter.oninput=()=>{
+          matches.replaceChildren();
+          const words=norm(filter.value).trim().split(/\s+/);
+          for(const [id,item] of Object.entries(items)){
+            const label=item.titulo+" · "+item.tipo+" · "+item.fecha;
+            if(words.every(w=>norm(label).includes(w)))enlace(add(matches,"p",""),label,"https://www.arcgis.com/home/item.html?id="+id);
+          }
+          if(!matches.childElementCount)add(matches,"small","Sin resultados");
+        };
+        directory.ontoggle=()=>{if(directory.open)filter.oninput();};
+      }
+      const list=add(root,"details","");
+      add(list,"summary",Object.keys(services).length+" servicios originales del CRTM");
+      for(const item of Object.values(services))enlace(add(list,"p",""),item.titulo+" · "+item.modificado,item.url);
+      root.dataset.ready="1";
+    }catch(e){root.textContent="No se pudieron leer las series. Cierra y abre este apartado para reintentar.";}
+  };
   function show(id){
     selected=zone.value=id;
     const d=zones[id], p=d.p, root=el("data");
@@ -344,6 +424,20 @@
     const row=(name,value)=>{
       const n=add(root,"div","");n.className="pair";add(n,"span",name);add(n,"strong",value);
     };
+    if(d.crtm){
+      const {oferta,disuasorios}=d.crtm;
+      const box=add(root,"details","");
+      add(box,"summary","CRTM · oferta local y aparcamientos ("+disuasorios.length+" en mapa)");
+      for(const [k,n] of Object.entries(oferta))add(box,"div",regional.capas[k]+" · "+fmt(n));
+      for(const x of disuasorios){
+        add(box,"strong",x.nombre);
+        add(box,"div",fmt(x.plazas)+" plazas de inventario"+(x.programa?" · "+fmt(x.programa)+" Aparca+T · "+x.estancia:""));
+        if(x.contraste)add(box,"small",x.contraste);
+      }
+      if(id==="28115")add(box,"p",regional.sin_punto+" · solo programa, sin coordenadas.");
+      add(box,"small","Puntos contenidos en ZT84. Los recuentos por red pueden compartir ubicación. Inventario de aparcamientos de 2025, sin ocupación. No sumar al inventario municipal.");
+      enlace(box,"Powered by CRTM · datos explotados","https://www.crtm.es/");
+    }
     add(root,"h3","EDM 2018 · día laborable");
     row("Viajes con origen aquí",fmt(d.viajes));
     row("En transporte público",fmt(d.tp)+" · "+pct(100*d.tp/d.viajes));
@@ -472,6 +566,14 @@
     for(const [k,n] of Object.entries(d.destinos))push(2018,"EDM destino",n,"viajes/día",zones[k].p.nombre);
     for(const k of ["generados","atraidos","saldo"])push(2024,"ESM "+k,p[k]);
     for(const [code,b] of Object.entries(d.barrios||{}))for(const [year,n] of Object.entries(b.serie))push(year,"Padrón de barrio",n,"habitantes",code+" "+b.nombre);
+    if(d.crtm){
+      for(const [k,n] of Object.entries(d.crtm.oferta))push(regional.descarga.slice(0,4),"CRTM · fecha de descarga",n,"puntos",regional.capas[k]);
+      for(const x of d.crtm.disuasorios){
+        if(x.plazas!=null)push(2025,"CRTM · inventario",x.plazas,"plazas",x.nombre);
+        if(x.programa)push(2026,"Aparca+T · no sumar",x.programa,"plazas",x.nombre);
+      }
+      if(selected==="28115")push(2026,"Aparca+T · sin punto",regional.programa["Antiguo Matadero"],"plazas","Antiguo Matadero");
+    }
     if(d.parking)for(const x of d.parking.items){
       for(const k of ["publicas","residentes"])if(x[k]!=null && !x.cerrado)
         push(d.parking.fecha.slice(0,4),"Plazas "+k,x[k],"plazas nominales",x.pk+" · "+x.nombre);
@@ -489,9 +591,12 @@
   };
   async function load(region){
     const fetchJSON=async url=>{const r=await fetch(url);if(!r.ok)throw Error(r.status);return r.json();};
-    const [pack,geo,parking]=await Promise.all([fetchJSON(region.datos),fetchJSON(region.limites),
-      fetchJSON("datos/madrid-aparcamientos.json").catch(()=>null)]);
+    const [pack,geo,parking,crtm]=await Promise.all([fetchJSON(region.datos),fetchJSON(region.limites),
+      fetchJSON("datos/madrid-aparcamientos.json").catch(()=>null),
+      fetchJSON("datos/crtm-zonas.json").catch(()=>null)]);
+    regional=crtm;
     zones=pack.zonas;
+    if(crtm)for(const [id,d] of Object.entries(zones))d.crtm=crtm.zonas[id];
     if(parking)for(const [id,items] of Object.entries(parking.zonas)){
       if(zones[id])zones[id].parking={items,fecha:parking.fecha};
     }

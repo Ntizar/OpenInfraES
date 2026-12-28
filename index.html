@@ -2145,6 +2145,42 @@ function pintarAvisos() {
 
 /* ---------------- capas ---------------- */
 const CAPAS = [
+  { id:"crtm-disuasion", grupo:"Transporte", subgrupo:"Red y aparcamientos CRTM", label:"CRTM · Aparcamientos disuasorios y Aparca+T", tipo:"punto", on:false,
+    fichero:"datos/crtm-disuasion.geojson", color:"#ff7600", radio:6, zoomMin:8, ocultaHasta:8, zoomDetalle:15,
+    popupTitulo:"nombre", leyendaSimple:true, campos:["codigo", "municipio", "plazas", "pago", "corona", "programa", "estancia", "contraste", "zt84"], etiquetas:{"codigo": "Código CRTM", "municipio": "Municipio", "plazas": "Plazas inventariadas", "pago": "Régimen del inventario", "corona": "Corona tarifaria", "programa": "Plazas Aparca+T", "estancia": "Estancia Aparca+T", "contraste": "Advertencia", "zt84": "Zona ZT84"} },
+  { id:"crtm-metro", grupo:"Transporte", subgrupo:"Red y aparcamientos CRTM", label:"CRTM · Estaciones de Metro", tipo:"punto", on:false,
+    fichero:"datos/crtm-metro.geojson", color:"#235bdb", radio:4, zoomMin:10, ocultaHasta:10, zoomDetalle:15,
+    popupTitulo:"nombre", leyendaSimple:true, campos:["codigo", "corona", "zt84", "red", "fecha", "accesibilidad"], etiquetas:{"codigo": "Código CRTM", "corona": "Corona tarifaria", "zt84": "Zona ZT84", "red": "Red", "fecha": "Fecha CRTM (AAAAMMDD)", "accesibilidad": "Accesibilidad (código CRTM)"} },
+  { id:"crtm-cercanias", grupo:"Transporte", subgrupo:"Red y aparcamientos CRTM", label:"CRTM · Estaciones de Cercanías", tipo:"punto", on:false,
+    fichero:"datos/crtm-cercanias.geojson", color:"#c42540", radio:4, zoomMin:9, ocultaHasta:9, zoomDetalle:15,
+    popupTitulo:"nombre", leyendaSimple:true, campos:["codigo", "corona", "zt84", "red", "fecha", "accesibilidad"], etiquetas:{"codigo": "Código CRTM", "corona": "Corona tarifaria", "zt84": "Zona ZT84", "red": "Red", "fecha": "Fecha CRTM (AAAAMMDD)", "accesibilidad": "Accesibilidad (código CRTM)"} },
+  { id:"crtm-ligero", grupo:"Transporte", subgrupo:"Red y aparcamientos CRTM", label:"CRTM · Estaciones de Metro Ligero", tipo:"punto", on:false,
+    fichero:"datos/crtm-ligero.geojson", color:"#058189", radio:4, zoomMin:10, ocultaHasta:10, zoomDetalle:15,
+    popupTitulo:"nombre", leyendaSimple:true, campos:["codigo", "corona", "zt84", "red", "fecha", "accesibilidad"], etiquetas:{"codigo": "Código CRTM", "corona": "Corona tarifaria", "zt84": "Zona ZT84", "red": "Red", "fecha": "Fecha CRTM (AAAAMMDD)", "accesibilidad": "Accesibilidad (código CRTM)"} },
+  { id:"crtm-accesos", grupo:"Transporte", subgrupo:"Red y aparcamientos CRTM", label:"CRTM · Accesos ferroviarios", tipo:"punto", on:false,
+    fichero:"datos/crtm-accesos.geojson", color:"#7634db", radio:4, zoomMin:13, ocultaHasta:13, zoomDetalle:15,
+    popupTitulo:"nombre", leyendaSimple:true, campos:["codigo", "zt84", "estacion", "red", "fecha"], etiquetas:{"codigo": "Código CRTM", "zt84": "Zona ZT84", "estacion": "Estación CRTM", "red": "Red", "fecha": "Fecha CRTM (AAAAMMDD)"} },
+  { id:"crtm-vestibulos", grupo:"Transporte", subgrupo:"Red y aparcamientos CRTM", label:"CRTM · Vestíbulos ferroviarios", tipo:"punto", on:false,
+    fichero:"datos/crtm-vestibulos.geojson", color:"#b42d7d", radio:4, zoomMin:14, ocultaHasta:14, zoomDetalle:15,
+    popupTitulo:"nombre", leyendaSimple:true, campos:["codigo", "zt84", "estacion", "red", "fecha"], etiquetas:{"codigo": "Código CRTM", "zt84": "Zona ZT84", "estacion": "Estación CRTM", "red": "Red", "fecha": "Fecha CRTM (AAAAMMDD)"} },
+  { id:"crtm-andenes", grupo:"Transporte", subgrupo:"Red y aparcamientos CRTM", label:"CRTM · Andenes ferroviarios", tipo:"punto", on:false,
+    fichero:"datos/crtm-andenes.geojson", color:"#126278", radio:4, zoomMin:14, ocultaHasta:14, zoomDetalle:15,
+    popupTitulo:"nombre", leyendaSimple:true, campos:["codigo", "zt84", "estacion", "red", "fecha"], etiquetas:{"codigo": "Código CRTM", "zt84": "Zona ZT84", "estacion": "Estación CRTM", "red": "Red", "fecha": "Fecha CRTM (AAAAMMDD)"} },
+  { id:"crtm-emt", grupo:"Transporte", subgrupo:"Red y aparcamientos CRTM", label:"CRTM · Paradas EMT", tipo:"punto", on:false,
+    fichero:"datos/crtm-emt.geojson", color:"#027acf", radio:4, zoomMin:13, ocultaHasta:13, zoomDetalle:15,
+    popupTitulo:"nombre", leyendaSimple:true, campos:["codigo", "corona", "zt84", "red", "fecha", "accesibilidad"], etiquetas:{"codigo": "Código CRTM", "corona": "Corona tarifaria", "zt84": "Zona ZT84", "red": "Red", "fecha": "Fecha CRTM (AAAAMMDD)", "accesibilidad": "Accesibilidad (código CRTM)"} },
+  { id:"crtm-interurbanos", grupo:"Transporte", subgrupo:"Red y aparcamientos CRTM", label:"CRTM · Paradas interurbanas", tipo:"punto", on:false,
+    fichero:"datos/crtm-interurbanos.geojson", color:"#038556", radio:4, zoomMin:12, ocultaHasta:12, zoomDetalle:15,
+    popupTitulo:"nombre", leyendaSimple:true, campos:["codigo", "corona", "zt84", "red", "fecha", "accesibilidad"], etiquetas:{"codigo": "Código CRTM", "corona": "Corona tarifaria", "zt84": "Zona ZT84", "red": "Red", "fecha": "Fecha CRTM (AAAAMMDD)", "accesibilidad": "Accesibilidad (código CRTM)"} },
+  { id:"crtm-urbanos", grupo:"Transporte", subgrupo:"Red y aparcamientos CRTM", label:"CRTM · Paradas urbanas de otros municipios", tipo:"punto", on:false,
+    fichero:"datos/crtm-urbanos.geojson", color:"#ca5524", radio:4, zoomMin:12, ocultaHasta:12, zoomDetalle:15,
+    popupTitulo:"nombre", leyendaSimple:true, campos:["codigo", "corona", "zt84", "red", "fecha", "accesibilidad"], etiquetas:{"codigo": "Código CRTM", "corona": "Corona tarifaria", "zt84": "Zona ZT84", "red": "Red", "fecha": "Fecha CRTM (AAAAMMDD)", "accesibilidad": "Accesibilidad (código CRTM)"} },
+  { id:"crtm-oficinas", grupo:"Transporte", subgrupo:"Red y aparcamientos CRTM", label:"CRTM · Oficinas de gestión TTP", tipo:"punto", on:false,
+    fichero:"datos/crtm-oficinas.geojson", color:"#7046cb", radio:4, zoomMin:10, ocultaHasta:10, zoomDetalle:15,
+    popupTitulo:"nombre", leyendaSimple:true, campos:["zt84", "direccion"], etiquetas:{"zt84": "Zona ZT84", "direccion": "Dirección"} },
+  { id:"crtm-venta", grupo:"Transporte", subgrupo:"Red y aparcamientos CRTM", label:"CRTM · Puntos de venta TTP", tipo:"punto", on:false,
+    fichero:"datos/crtm-venta.geojson", color:"#057376", radio:4, zoomMin:12, ocultaHasta:12, zoomDetalle:15,
+    popupTitulo:"nombre", leyendaSimple:true, campos:["codigo", "municipio", "zt84"], etiquetas:{"codigo": "Código CRTM", "municipio": "Municipio", "zt84": "Zona ZT84"} },
   { id:"crtm-esm24", grupo:"Transporte", subgrupo:"Encuestas de movilidad", label:"Madrid · Movilidad y viajes · ESM 2024", tipo:"poligono", on:false,
     fichero:"datos/crtm-esm24.geojson", zonaCM:"region", zoomMin:9, zoomMax:19, opacidad:.79, peso:1, color:"#0284c7",
     busqueda:"CRTM encuesta sintética ESM24 ZT84 viajes generados atraídos saldo Madrid", popupTitulo:"nombre",
@@ -5448,6 +5484,8 @@ function guia(c){
   if(c.servicioArcgis)descripcion=c.label+" · "+c.subgrupo+". Cartografía de Transportes.";
   if(imagen)descripcion+=" La fuente fija los colores. "+(c.tipo==="xyz"||c.infoWms===""?"Imagen sin ficha individual.":"Pulsa el mapa para consultar la fuente.");
   else if(c.tema?.nota)descripcion=c.tema.nota;
+  if(c.id==="crtm-disuasion")descripcion="Inventario regional y plazas del programa Aparca+T. No sumar entre sí ni con el Ayuntamiento. Capacidad nominal, no disponibilidad.";
+  if(c.id.startsWith("crtm-")&&c.id!=="crtm-esm24")return '<div class="lectura">'+esc(descripcion)+' <a href="https://www.crtm.es/" target="_blank" rel="noopener">Powered by CRTM</a> · datos explotados · <a href="https://www.crtm.es/licencia-de-uso/" target="_blank" rel="noopener">Licencia</a></div>';
   if(c.id==="crtm-esm24"&&c.tema?.nota)descripcion="ESM 2024 · todos los modos. "+descripcion;
   if(c.carpeta)descripcion+=" Recuento de los bloques descargados.";
   const campo=c.tema?.titulo||((c.colorPorEscala?c.escala?.campo:c.etiquetaCampo||c.colorCampo) || "");
@@ -9952,7 +9990,7 @@ setTimeout(estado, 200);
 <script src="transporte/vendor/pmtiles.js?v=2026-11-29a"></script>
 <script src="vendor/protomaps-leaflet.js?v=2026-11-29a"></script>
 <script src="trafico-dgc.js"></script>
-<script src="historico/movilidad.js?v=6"></script>
+<script src="historico/movilidad.js?v=7"></script>
 <script src="historico/aforos.js?v=2026-12-23aforos"></script>
 <script src="ia.js?v=20261222"></script>
 <script src="transporte-mapa.js?v=20261222b"></script>

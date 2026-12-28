@@ -147,6 +147,9 @@ def capa(capa_id: str) -> dict:
 # Flujos que no son una capa del catálogo pero también se citan: sin url, la respuesta sale sin
 # enlace y el autochequeo la marca como fallo (y con razón: un dato sin fuente no es verificable).
 _FUENTES_SUELTAS = {
+    "crtm-directorio": ("Powered by CRTM · catálogo público", "https://www.arcgis.com/home/search.html?q=owner%3AConsorcioRegional"),
+    "crtm-demanda": ("Powered by CRTM · Observatorio de demanda · datos explotados", "https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/CRTM_Observatorio_Unificado/FeatureServer/0"),
+    "crtm-aparcat": ("Powered by CRTM · Aparca+T", "https://crtm.es/tu-transporte-publico/intermodalidad/aparcaplust/"),
     "sureste-madrid": ("OpenInfraES · fuentes y método", "https://github.com/Ntizar/OpenInfraES/tree/main/scripts/sureste"),
     "aforos-urbanos": ("Ayuntamiento de Madrid · CC BY 4.0", "https://datos.madrid.es/dataset/300233-0-aforo-trafico-permanentes"),
     "movilidad-hogares": ("Ayuntamiento de Madrid · CC BY 4.0", "https://datos.madrid.es/dataset/300438-0-hogares-tamano"),
@@ -5265,6 +5268,33 @@ def t_movilidad_sureste(args: dict) -> dict:
     return responder(tool,txt+" "+s["aviso"],r,["sureste-madrid"],t0=t0)
 
 
+def t_crtm_demanda(args: dict) -> dict:
+    tool = "es.movilidad.crtm"
+    if "buscar" in args:
+        items = json.loads((RAIZ/"datos/crtm-directorio.json").read_bytes())
+        terms = _norm(args["buscar"]).split()
+        rows = [dict(**v,url="https://www.arcgis.com/home/item.html?id="+k)
+                for k,v in items.items() if all(w in _norm(" ".join(v.values())) for w in terms)]
+        offset = args.get("inicio",0)
+        if type(offset) is not int or offset<0:
+            return error(tool,"Inicio inválido")
+        return responder(tool,f"CRTM · {len(rows)} fichas externas. La fecha es de modificación del recurso.",
+                         dict(total=len(rows),inicio=offset,recursos=rows[offset:offset+20]),["crtm-directorio"])
+    d = json.loads((RAIZ/"datos/crtm-demanda.json").read_bytes())
+    series = d["series"]
+    meses = sorted(k for k in series if len(k)==7)
+    dias = sorted(k for k in series if len(k)==10)
+    periodo = args.get("periodo",meses[-1])
+    if not isinstance(periodo,str) or periodo not in series:
+        return error(tool,"Periodo sin datos",f"Mes {meses[0]} a {meses[-1]} o día {dias[0]} a {dias[-1]}")
+    valores = series[periodo]
+    r = dict(periodo=periodo,region="Red CRTM",modos=d["modos"],valores=valores,
+             licencia=d["licencia"],descarga=d["descarga"],meses=[meses[0],meses[-1]],dias=[dias[0],dias[-1]])
+    texto = (f"CRTM · {periodo}. Viajeros regionales. El total suma cuatro modos, no personas únicas ni todo el sistema. "
+             "Cuotas y variaciones en fracción. " + " · ".join(f"{d['modos'][k]} {v['Viajeros']}" for k,v in valores.items()))
+    return responder(tool,texto,r,["crtm-demanda"])
+
+
 def t_movilidad_zona(args: dict) -> dict:
     tool = "es.movilidad.zona"
     t0 = time.time()
@@ -5285,6 +5315,14 @@ def t_movilidad_zona(args: dict) -> dict:
     texto = (f'{zona} · EDM 2018: {d["viajes"]} viajes por día laborable con origen en la zona, '
              f'{d["tp"]} en transporte público. Modos y destinos parciales (mínimo 10 casos), '
              'no validaciones. Consulta tráfico por carretera o calle con es.aforos.via. Ausencia de serie no equivale a cero.')
+    red = json.loads((RAIZ/"datos/crtm-zonas.json").read_bytes())
+    local = red["zonas"][zona]
+    r["crtm"] = dict(**local, capas=red["capas"], descarga=red["descarga"], licencia=red["licencia"],
+                     programa_fecha=red["programa_fecha"], programa_url=red["programa_url"])
+    if zona=="28115":
+        r["crtm"]["programa_sin_punto"] = red["sin_punto"]
+    texto += (f' CRTM: {len(local["disuasorios"])} aparcamientos en mapa. Inventario de 2025 y programa Aparca+T '
+              'de 2026, sin ocupación. No sumar capacidades entre fuentes. Oferta por puntos, puede haber paradas compartidas.')
     archivo = RAIZ / "datos/madrid-aparcamientos.json"
     if zona.startswith("79") and archivo.is_file():
         inv = json.loads(archivo.read_text(encoding="utf8"))
@@ -5319,7 +5357,7 @@ def t_movilidad_zona(args: dict) -> dict:
             modos_dia={m:int(tp*n/d["tp"]+.5) for m,n in d["modos"].items() if d["tp"]})
         texto += (f' Hipótesis residencial: {int(h*o*t+.5)} viajes/día, {int(tp+.5)} en transporte público. '
                   'Distribución interna según EDM 2018, sin asignar a vías ni estaciones.')
-    return responder(tool, texto, r, ["movilidad-edm18","movilidad-padron"] + (["movilidad-hogares"] if "hogares2025" in d else []), t0=t0)
+    return responder(tool, texto, r, ["movilidad-edm18","movilidad-padron","crtm-disuasion","crtm-aparcat"] + ["crtm-"+k for k in local["oferta"] if k!="disuasion"] + (["movilidad-hogares"] if "hogares2025" in d else []), t0=t0)
 
 def t_aforos_cobertura(args: dict) -> dict:
     tool = "es.aforos.cobertura"
@@ -5900,10 +5938,17 @@ HERRAMIENTAS = [
         "inputSchema":{"type":"object","properties":{"tema":{"type":"string","enum":["capacidad","giros","telefonia","emt","renfe","metro"]},"linea":{"type":"string"},"estacion":{"type":"string"},"mes":{"type":"string"}},"additionalProperties":False},
     },
     {
+        "name": "es.movilidad.crtm",
+        "ejemplo": {"periodo":"2026-11"},
+        "fn": t_crtm_demanda,
+        "description":"Observatorio CRTM. Viajeros de Metro, EMT, concesiones y Cercanías por día o mes en toda la red. Último mes por defecto. Con buscar consulta el catálogo externo (por ejemplo EDM2004 o GTFS) en páginas de 20.",
+        "inputSchema":{"type":"object","properties":{"buscar":{"type":"string"},"inicio":{"type":"integer","minimum":0},"periodo":{"type":"string","description":"AAAA-MM o AAAA-MM-DD"}},"additionalProperties":False},
+    },
+    {
         "name": "es.movilidad.zona",
         "ejemplo": {"zona":"7906","viviendas":1000,"ocupacion":2.6,"tasa":2.7},
         "fn": t_movilidad_zona,
-        "description": "Madrid ZT84: padrón por distrito y barrio 2018-2026, hogares por tamaño (1,2,3,4,5+) y media distrital 2025, destinos como conductor, viajes por modo y destino EDM 2018. Escenario opcional con viviendas ocupadas, ocupacion (personas/hogar), tasa (viajes/persona/día) y porcentaje_tp opcional.",
+        "description": "Madrid ZT84: aparcamientos disuasorios CRTM y Aparca+T, paradas, accesos, estaciones, padrón por distrito y barrio 2018-2026, hogares por tamaño (1,2,3,4,5+) y media distrital 2025, destinos como conductor, viajes por modo y destino EDM 2018. Escenario opcional con viviendas ocupadas, ocupacion (personas/hogar), tasa (viajes/persona/día) y porcentaje_tp opcional.",
         "inputSchema": {"type":"object","properties":{
             "zona":{"type":"string"}, "viviendas":{"type":"integer","minimum":0,"maximum":1000000},
             "ocupacion":{"type":"number","minimum":0.1,"maximum":20},
