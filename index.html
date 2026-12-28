@@ -4198,6 +4198,17 @@ const grupos = {}, capas = {}, conteo = {}, elementos = {}, datos = {}, INDICE =
 let INFO_CAPA = null;   // la capa cuyo resumen está abierto en el panel derecho (no se suelta)
 // IDEE: catálogo común con scripts/geo_federada.py. Sólo se consulta la ventana visible.
 const IDEE_VECTORES = [
+  ["Territorio","Unidades administrativas","administrativeboundary","Límites administrativos · tramos IGN",12,"ign"],
+  ["Territorio","Unidades administrativas","administrativeunit","Unidades administrativas · polígonos IGN",12,"ign"],
+  ["Territorio","Direcciones","address","Direcciones y portales · INSPIRE",18],
+  ["Agua","Cuencas y demarcaciones","riverbasin","Cuencas fluviales · INSPIRE",10],
+  ["Agua","Red y masas de agua superficiales","watercourse","Cursos de agua · elementos físicos",13],
+  ["Agua","Red y masas de agua superficiales","wetland","Humedales · INSPIRE",13],
+  ["Transporte","Transporte aéreo","aerodromenode","Nodos de aeródromos",8],
+  ["Transporte","Transporte aéreo","runwayarea","Superficies de pistas de vuelo",11],
+  ["Transporte","Transporte por cable","cablewaylink","Trazados de transporte por cable",10],
+  ["Transporte","Transporte ferroviario","railwaystationnode","Nodos de estaciones ferroviarias",10],
+  ["Transporte","Transporte marítimo","portarea","Recintos portuarios",10],
   ["Agua","Red y masas de agua superficiales","watercourselinksequence","Secuencias de cauce sin bifurcaciones",14],
   ["Agua","Red y masas de agua superficiales","standingwater","Masas de agua interiores · polígonos",13],
   ["Agua","Red y masas de agua superficiales","landwaterboundary","Líneas de contacto tierra-agua",13],
