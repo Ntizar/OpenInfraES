@@ -19,7 +19,7 @@ El último paso produce el HTML portátil. Los scripts reutilizan descargas comp
 
 ## Comprobaciones antes de actualizar
 
-Las vistas son instantáneas de estudio, independientes del catálogo vivo. Los mapas de cálculo consumen los tres GeoJSON del catálogo a través de red-ferroviaria.js. Las series y los escenarios se regeneran por separado y no deben modificar ESTADO.json, recibos ni los conectores del visor. Las referencias al visor usan el parámetro t de la interfaz principal.
+Las vistas conservan instantáneas de estudio versionadas. El canal vivo verifica y sirve ambos cortes. Los mapas de cálculo consumen los tres GeoJSON del catálogo a través de red-ferroviaria.js. Las series y los escenarios se regeneran por separado y no deben modificar ESTADO.json, recibos ni los conectores del visor. Las referencias al visor usan el parámetro t de la interfaz principal.
 
 1. Reproducir el cálculo en un directorio aislado. Ejecutar gasto.py y observatorio.py antes de las órdenes anteriores. Las entradas estructuradas de ambos generadores proceden de municipios-gasto.json. No extraer datos del HTML.
 2. Revisar origen, licencia, unidades, nulos, fechas, identificadores y diferencias de población y gasto. Para un nuevo corte actualizar las referencias en paquetes.py, comprobar_series.py y cortes.json solo tras reconciliar las diferencias. El resumen SHA-256 corresponde al JSON UTF-8 compacto antes de comprimir. No actualizarlo automáticamente.
@@ -27,3 +27,11 @@ Las vistas son instantáneas de estudio, independientes del catálogo vivo. Los 
 4. Si cambia un proveedor GTFS, conservar la publicación anterior hasta disponer de todas las entradas compatibles. Los ficheros intermedios se pueden descartar y regenerar en una copia limpia. El repositorio conserva el último corte revisado, no un archivo completo de las fuentes externas.
 
 Relevo de auditoría · El recálculo municipal incluye Cercanías y coincide con el atlas. Referencia con los datos del 28/12/2026 para Buitrago del Lozoya a 50 km/h, factor 1,30 y umbral de 30 minutos, 39 municipios y 19.600 residentes. El dato cambia cuando se actualiza el inventario.
+
+## Relevo del canal de publicación tras el PR #56
+
+Al crear vivo.zip se verifican plantillas, huellas y cobertura de ambos cortes. El manifiesto incorpora los recibos. Al activar la publicación se comparan con la imagen instalada y se exponen los JSON verificados en /datos/observatorio/{observatorio,series,estado}.json. Si la imagen va desfasada, coincide=false identifica el corte local. El visor funciona también con el HTML sin conexión.
+
+La comparación mensual se descarga de las tablas 49359, 49360 y 49361 cada 24 h tras un éxito. Conserva los 53 pares de series y convierte miles a viajeros. Si falta un dato, retrocede el periodo o falla la descarga, se mantiene el último resultado con su fecha en /datos/observatorio/ine.json. En el primer fallo sin histórico solo se ofrece el corte revisado. La fecha de comprobación no cambia el mes estadístico. Contrastar /api/salud → publicacion.observatorio con datos_salud y estado.json.
+
+Pruebas con python -m unittest scripts.test_cortes_observatorio y dos anchos de 375 y 1366 px. Las liquidaciones, horarios, contratos, viajes OD y aforos históricos requieren revisión de comparabilidad antes de cambiar cortes. No se recalculan automáticamente los supuestos económicos.

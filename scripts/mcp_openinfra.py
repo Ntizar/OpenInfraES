@@ -661,6 +661,7 @@ def t_datos_salud(args: dict) -> dict:
     vetadas = sorted(k for k, v in capas.items() if not v.get("alias_de")
                      and (v.get("licencia") or {}).get("estado") == "no")
     datos = {
+        "observatorio": cargar_json("observatorio/estado.json") if canal_datos.ruta("observatorio/estado.json") else None,
         "totalCapas": len(capas),
         "caducadas": caducadas,
         "sinLicencia": sin_licencia,
