@@ -1,0 +1,2421 @@
+{
+ "fecha": "2026-12-28",
+ "zonas": {
+  "7901": [
+   {
+    "tipo": "pub",
+    "pk": "11544439",
+    "nombre": "Aparcamiento mixto. Plaza de Santo Domingo",
+    "publicas": null,
+    "residentes": null,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "13449",
+    "nombre": "Aparcamiento público. Luna - Tudescos",
+    "publicas": 481,
+    "residentes": null,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "13451",
+    "nombre": "Aparcamiento público. Mostenses",
+    "publicas": 361,
+    "residentes": null,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "13453",
+    "nombre": "Aparcamiento público. Villa de París",
+    "publicas": 169,
+    "residentes": null,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "13456",
+    "nombre": "Aparcamiento público. Santa Ana",
+    "publicas": 325,
+    "residentes": null,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "13459",
+    "nombre": "Aparcamiento mixto. Jacinto Benavente",
+    "publicas": 285,
+    "residentes": 110,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "13460",
+    "nombre": "Aparcamiento mixto. Sevilla",
+    "publicas": 649,
+    "residentes": 74,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "13463",
+    "nombre": "Aparcamiento público. Plaza de España",
+    "publicas": 800,
+    "residentes": null,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "13466",
+    "nombre": "Aparcamiento mixto. Plaza Mayor",
+    "publicas": 415,
+    "residentes": 279,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "13467",
+    "nombre": "Aparcamiento público. Las Cortes",
+    "publicas": 480,
+    "residentes": null,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "13470",
+    "nombre": "Aparcamiento mixto. Arquitecto Ribera",
+    "publicas": 318,
+    "residentes": 298,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "13472",
+    "nombre": "Aparcamiento público. Plaza del Carmen",
+    "publicas": 450,
+    "residentes": null,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "13473",
+    "nombre": "Aparcamiento público. Descalzas",
+    "publicas": 400,
+    "residentes": null,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "13474",
+    "nombre": "Aparcamiento público. Plaza del Rey",
+    "publicas": 170,
+    "residentes": null,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "13478",
+    "nombre": "Aparcamiento público. Glorieta Puerta de Toledo",
+    "publicas": 240,
+    "residentes": null,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13518",
+    "nombre": "Aparcamiento para residentes. Campillo del Mundo Nuevo",
+    "publicas": null,
+    "residentes": 452,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "183557",
+    "nombre": "Aparcamiento para residentes. Ramales",
+    "publicas": null,
+    "residentes": 455,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "183737",
+    "nombre": "Aparcamiento para residentes. Cabestreros",
+    "publicas": null,
+    "residentes": 360,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "183747",
+    "nombre": "Aparcamiento mixto. Casino de la Reina",
+    "publicas": 135,
+    "residentes": 449,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "19053",
+    "nombre": "Aparcamiento mixto. Sánchez Bustillo",
+    "publicas": 131,
+    "residentes": 408,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "33440",
+    "nombre": "Aparcamiento mixto. Plaza de Oriente",
+    "publicas": 242,
+    "residentes": 511,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "50131646",
+    "nombre": "Aparcamiento para residentes. Fúcar",
+    "publicas": null,
+    "residentes": 200,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "7439839",
+    "nombre": "Aparcamiento para residentes. Alameda (cerrado)",
+    "publicas": null,
+    "residentes": 171,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "8087180",
+    "nombre": "Aparcamiento para residentes del Centro Polivalente Barceló",
+    "publicas": null,
+    "residentes": null,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "81690",
+    "nombre": "Aparcamiento para residentes. Agustín Lara",
+    "publicas": null,
+    "residentes": 343,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "81836",
+    "nombre": "Aparcamiento para residentes. Santa Cruz",
+    "publicas": null,
+    "residentes": 152,
+    "cerrado": false
+   }
+  ],
+  "7902": [
+   {
+    "tipo": "pub",
+    "pk": "11750494",
+    "nombre": "Aparcamiento público. San Epifanio",
+    "publicas": 501,
+    "residentes": null,
+    "cerrado": true
+   },
+   {
+    "tipo": "par",
+    "pk": "13484",
+    "nombre": "Aparcamiento para residentes. Rutilio Gacís",
+    "publicas": null,
+    "residentes": 605,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13558",
+    "nombre": "Aparcamiento para residentes. Esperanza",
+    "publicas": null,
+    "residentes": 986,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13560",
+    "nombre": "Aparcamiento para residentes. Aguilón",
+    "publicas": null,
+    "residentes": 271,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13569",
+    "nombre": "Aparcamiento para residentes. Comandante Benítez",
+    "publicas": null,
+    "residentes": 166,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13579",
+    "nombre": "Aparcamiento para residentes. Juan de Vera",
+    "publicas": null,
+    "residentes": 512,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13611",
+    "nombre": "Aparcamiento para residentes. Virgen del Puerto",
+    "publicas": null,
+    "residentes": 793,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "24095",
+    "nombre": "Aparcamiento para residentes. Arganda",
+    "publicas": null,
+    "residentes": 164,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "24120",
+    "nombre": "Aparcamiento para residentes. General Lacy",
+    "publicas": null,
+    "residentes": 663,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "24131",
+    "nombre": "Aparcamiento para residentes. Peñuelas",
+    "publicas": null,
+    "residentes": 239,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "4831164",
+    "nombre": "Aparcamiento para residentes. Marqués de Samaranch",
+    "publicas": null,
+    "residentes": 233,
+    "cerrado": false
+   }
+  ],
+  "7903": [
+   {
+    "tipo": "pub",
+    "pk": "13465",
+    "nombre": "Aparcamiento mixto. Montalbán",
+    "publicas": 130,
+    "residentes": 146,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13545",
+    "nombre": "Aparcamiento para residentes. Pez Volador",
+    "publicas": null,
+    "residentes": 657,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13551",
+    "nombre": "Aparcamiento para residentes. Doctor Laguna",
+    "publicas": null,
+    "residentes": 537,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13554",
+    "nombre": "Aparcamiento para residentes. Antonio Maura",
+    "publicas": null,
+    "residentes": 510,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13572",
+    "nombre": "Aparcamiento para residentes. Estrella Polar",
+    "publicas": null,
+    "residentes": 401,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13590",
+    "nombre": "Aparcamiento para residentes. Niño Jesús",
+    "publicas": null,
+    "residentes": 404,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13593",
+    "nombre": "Aparcamiento para residentes. Pío Baroja I",
+    "publicas": null,
+    "residentes": 495,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "170634",
+    "nombre": "Aparcamiento para residentes. Espalter",
+    "publicas": null,
+    "residentes": 480,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "183748",
+    "nombre": "Aparcamiento mixto. Daoíz y Velarde",
+    "publicas": 235,
+    "residentes": 253,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "183760",
+    "nombre": "Aparcamiento para residentes. Doce de Octubre",
+    "publicas": null,
+    "residentes": 694,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "24101",
+    "nombre": "Aparcamiento para residentes. Conde de Casal / Mediterraneo",
+    "publicas": null,
+    "residentes": 1650,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "24108",
+    "nombre": "Aparcamiento para residentes. Esteban Villegas",
+    "publicas": null,
+    "residentes": 858,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "24136",
+    "nombre": "Aparcamiento para residentes. Alcalde Sáinz de Baranda",
+    "publicas": null,
+    "residentes": 565,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "24809",
+    "nombre": "Aparcamiento mixto. Fernández Shaw",
+    "publicas": 245,
+    "residentes": 350,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "7432674",
+    "nombre": "Aparcamiento para residentes. Juan Esplandiú",
+    "publicas": null,
+    "residentes": 249,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "81828",
+    "nombre": "Aparcamiento mixto. Reyes Magos",
+    "publicas": 335,
+    "residentes": 359,
+    "cerrado": false
+   }
+  ],
+  "7904": [
+   {
+    "tipo": "pub",
+    "pk": "11544480",
+    "nombre": "Aparcamiento mixto. Alcántara",
+    "publicas": 121,
+    "residentes": 254,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "13454",
+    "nombre": "Aparcamiento público. Plaza de Colón",
+    "publicas": 611,
+    "residentes": null,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "13457",
+    "nombre": "Aparcamiento mixto. Velázquez - Jorge Juan",
+    "publicas": 548,
+    "residentes": 395,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "13458",
+    "nombre": "Aparcamiento mixto. Velázquez - Ayala",
+    "publicas": 443,
+    "residentes": 230,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "13464",
+    "nombre": "Aparcamiento mixto. Felipe II",
+    "publicas": 1175,
+    "residentes": 615,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "13468",
+    "nombre": "Aparcamiento público. Velázquez - Juan Bravo",
+    "publicas": 371,
+    "residentes": null,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "13476",
+    "nombre": "Aparcamiento mixto. Recoletos",
+    "publicas": 102,
+    "residentes": 289,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13490",
+    "nombre": "Aparcamiento para residentes. Marqués de Zafra",
+    "publicas": null,
+    "residentes": 192,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13494",
+    "nombre": "Aparcamiento para residentes. América Española",
+    "publicas": null,
+    "residentes": 282,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13495",
+    "nombre": "Aparcamiento para residentes. Boston",
+    "publicas": null,
+    "residentes": 353,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13497",
+    "nombre": "Aparcamiento para residentes. Narváez",
+    "publicas": null,
+    "residentes": 523,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13522",
+    "nombre": "Aparcamiento para residentes. Goya I",
+    "publicas": null,
+    "residentes": 668,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13543",
+    "nombre": "Aparcamiento para residentes. Ortega y Gasset I",
+    "publicas": null,
+    "residentes": 741,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13544",
+    "nombre": "Aparcamiento para residentes. Ortega y Gasset II",
+    "publicas": null,
+    "residentes": 549,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13549",
+    "nombre": "Aparcamiento para residentes. Ortega y Gasset III",
+    "publicas": null,
+    "residentes": 402,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13553",
+    "nombre": "Aparcamiento para residentes. Ortega y Gasset IV",
+    "publicas": null,
+    "residentes": 369,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13563",
+    "nombre": "Aparcamiento para residentes. Brescia",
+    "publicas": null,
+    "residentes": 399,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13564",
+    "nombre": "Aparcamiento para residentes. Bristol",
+    "publicas": null,
+    "residentes": 317,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13565",
+    "nombre": "Aparcamiento para residentes. Bruselas",
+    "publicas": null,
+    "residentes": 224,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13581",
+    "nombre": "Aparcamiento para residentes. Maldonado",
+    "publicas": null,
+    "residentes": 721,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13615",
+    "nombre": "Aparcamiento para residentes. Gómez Ulla",
+    "publicas": null,
+    "residentes": 191,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13633",
+    "nombre": "Aparcamiento para residentes. Baviera",
+    "publicas": null,
+    "residentes": 208,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "167692",
+    "nombre": "Aparcamiento mixto. San Cayetano",
+    "publicas": 222,
+    "residentes": 261,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "183550",
+    "nombre": "Aparcamiento para residentes. Menorca",
+    "publicas": null,
+    "residentes": 862,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "44724",
+    "nombre": "Aparcamiento mixto. Díaz Porlier",
+    "publicas": 203,
+    "residentes": 421,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "4831001",
+    "nombre": "Aparcamiento para residentes. Elvira",
+    "publicas": null,
+    "residentes": 192,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "4831271",
+    "nombre": "Aparcamiento para residentes. Francisco Altimiras",
+    "publicas": null,
+    "residentes": 59,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "6143690",
+    "nombre": "Aparcamiento mixto. Marqués de Salamanca",
+    "publicas": 356,
+    "residentes": 70,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "7416748",
+    "nombre": "Aparcamiento mixto. Serrano I",
+    "publicas": 307,
+    "residentes": 833,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "7417028",
+    "nombre": "Aparcamiento mixto. Serrano II",
+    "publicas": 379,
+    "residentes": 804,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "7417052",
+    "nombre": "Aparcamiento mixto. Serrano III",
+    "publicas": 261,
+    "residentes": 725,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "81733",
+    "nombre": "Aparcamiento para residentes. Castelló",
+    "publicas": null,
+    "residentes": 303,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "81768",
+    "nombre": "Aparcamiento para residentes. Lagasca",
+    "publicas": null,
+    "residentes": 327,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "81802",
+    "nombre": "Aparcamiento para residentes. Pilar de Zaragoza",
+    "publicas": null,
+    "residentes": 180,
+    "cerrado": false
+   }
+  ],
+  "7905": [
+   {
+    "tipo": "par",
+    "pk": "13488",
+    "nombre": "Aparcamiento para residentes. Pradillo",
+    "publicas": null,
+    "residentes": 143,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13489",
+    "nombre": "Aparcamiento para residentes. Uruguay",
+    "publicas": null,
+    "residentes": 246,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13503",
+    "nombre": "Aparcamiento para residentes. Clara del Rey",
+    "publicas": null,
+    "residentes": 179,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13504",
+    "nombre": "Aparcamiento para residentes. Corazón de María I",
+    "publicas": null,
+    "residentes": 166,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13505",
+    "nombre": "Aparcamiento para residentes. Juan Hurtado de Mendoza",
+    "publicas": null,
+    "residentes": 269,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13506",
+    "nombre": "Aparcamiento para residentes. Rafael Salgado",
+    "publicas": null,
+    "residentes": 372,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13507",
+    "nombre": "Aparcamiento para residentes. Santo Domingo de Silos",
+    "publicas": null,
+    "residentes": 252,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13523",
+    "nombre": "Aparcamiento para residentes. Valparaíso",
+    "publicas": null,
+    "residentes": 582,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13599",
+    "nombre": "Aparcamiento para residentes. Ramos Carrión",
+    "publicas": null,
+    "residentes": 579,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13623",
+    "nombre": "Aparcamiento para residentes. Vasconcelos",
+    "publicas": null,
+    "residentes": 300,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "24103",
+    "nombre": "Aparcamiento para residentes. Corazón de María II",
+    "publicas": 327,
+    "residentes": 750,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "24193",
+    "nombre": "Aparcamiento mixto. República Dominicana",
+    "publicas": 209,
+    "residentes": 892,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "5556588",
+    "nombre": "Aparcamiento para residentes. Juan Ramón Jiménez",
+    "publicas": null,
+    "residentes": 401,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "59060",
+    "nombre": "Aparcamiento mixto. Avenida de América (intercambiador)",
+    "publicas": 261,
+    "residentes": 395,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "63334",
+    "nombre": "Aparcamiento para residentes. Josep Pla",
+    "publicas": null,
+    "residentes": 239,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "7393089",
+    "nombre": "Aparcamiento público. Auditorio Nacional de Música (Príncipe de Vergara)",
+    "publicas": 376,
+    "residentes": null,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "7401268",
+    "nombre": "Aparcamiento para residentes. Pradillo II",
+    "publicas": null,
+    "residentes": 68,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "81746",
+    "nombre": "Aparcamiento para residentes. General Gallegos",
+    "publicas": null,
+    "residentes": 101,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "81799",
+    "nombre": "Aparcamiento para residentes. Panamá",
+    "publicas": null,
+    "residentes": 435,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "81833",
+    "nombre": "Aparcamiento para residentes. San Juan de la Salle",
+    "publicas": null,
+    "residentes": 254,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "88141",
+    "nombre": "Aparcamiento público. Museo de la Ciudad",
+    "publicas": 147,
+    "residentes": null,
+    "cerrado": false
+   }
+  ],
+  "7906": [
+   {
+    "tipo": "pub",
+    "pk": "13475",
+    "nombre": "Aparcamiento mixto. Brasil",
+    "publicas": 226,
+    "residentes": 402,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "13477",
+    "nombre": "Aparcamiento mixto. Condesa de Gavia",
+    "publicas": 146,
+    "residentes": 79,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "13479",
+    "nombre": "Aparcamiento mixto. José Castán Tobeñas",
+    "publicas": 226,
+    "residentes": 43,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13492",
+    "nombre": "Aparcamiento para residentes. Sor Ángela de la Cruz",
+    "publicas": null,
+    "residentes": 250,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13513",
+    "nombre": "Aparcamiento para residentes. Vicente Gaceo",
+    "publicas": null,
+    "residentes": 268,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13514",
+    "nombre": "Aparcamiento para residentes. Ángel Carbajo",
+    "publicas": null,
+    "residentes": 469,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "13515",
+    "nombre": "Aparcamiento mixto. San Germán II (antes General Yagüe)",
+    "publicas": 419,
+    "residentes": 713,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13516",
+    "nombre": "Aparcamiento para residentes. Müller",
+    "publicas": null,
+    "residentes": 139,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13517",
+    "nombre": "Aparcamiento para residentes. Pablo Iglesias II",
+    "publicas": null,
+    "residentes": 504,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13589",
+    "nombre": "Aparcamiento para residentes. Montevideo",
+    "publicas": null,
+    "residentes": 290,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13600",
+    "nombre": "Aparcamiento para residentes. San Amaro",
+    "publicas": null,
+    "residentes": 220,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13603",
+    "nombre": "Aparcamiento para residentes. San Germán",
+    "publicas": null,
+    "residentes": 243,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13634",
+    "nombre": "Aparcamiento para residentes. Francos Rodríguez",
+    "publicas": null,
+    "residentes": 296,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "36270",
+    "nombre": "Aparcamiento mixto. Hernani",
+    "publicas": 115,
+    "residentes": 380,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "36271",
+    "nombre": "Aparcamiento mixto. Presidente Carmona",
+    "publicas": 127,
+    "residentes": 379,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "5298038",
+    "nombre": "Aparcamiento para residentes. Poeta Leopoldo de Luis",
+    "publicas": null,
+    "residentes": 314,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "5517342",
+    "nombre": "Aparcamiento mixto. Orense",
+    "publicas": 129,
+    "residentes": 663,
+    "cerrado": false
+   }
+  ],
+  "7907": [
+   {
+    "tipo": "pub",
+    "pk": "13450",
+    "nombre": "Aparcamiento público. Olavide",
+    "publicas": 397,
+    "residentes": null,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "13452",
+    "nombre": "Aparcamiento público. Almagro",
+    "publicas": 463,
+    "residentes": null,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "13462",
+    "nombre": "Aparcamiento mixto. Fuencarral",
+    "publicas": 410,
+    "residentes": 111,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13529",
+    "nombre": "Aparcamiento para residentes. Joaquín María López",
+    "publicas": null,
+    "residentes": 464,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13530",
+    "nombre": "Aparcamiento para residentes. Bravo Murillo",
+    "publicas": null,
+    "residentes": 629,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13591",
+    "nombre": "Aparcamiento para residentes. Pablo Iglesias I",
+    "publicas": null,
+    "residentes": 180,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13602",
+    "nombre": "Aparcamiento para residentes. San Francisco de Sales I",
+    "publicas": null,
+    "residentes": 284,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13617",
+    "nombre": "Aparcamiento para residentes. Pérez Pillado",
+    "publicas": null,
+    "residentes": 531,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13621",
+    "nombre": "Aparcamiento para residentes. San Juan de la Cruz",
+    "publicas": null,
+    "residentes": 249,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13636",
+    "nombre": "Aparcamiento para residentes. Chamberí",
+    "publicas": null,
+    "residentes": 690,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "21182",
+    "nombre": "Aparcamiento para residentes. Blasco de Garay",
+    "publicas": null,
+    "residentes": 461,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "24119",
+    "nombre": "Aparcamiento para residentes. Galileo",
+    "publicas": null,
+    "residentes": 527,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "24141",
+    "nombre": "Aparcamiento para residentes. Valle de Suchil",
+    "publicas": null,
+    "residentes": 1126,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "39871",
+    "nombre": "Aparcamiento para residentes. Doménico Scarlatti",
+    "publicas": null,
+    "residentes": 480,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "7471768",
+    "nombre": "Aparcamiento para residentes. José Abascal",
+    "publicas": null,
+    "residentes": 126,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "81696",
+    "nombre": "Aparcamiento para residentes. Alonso Cano",
+    "publicas": null,
+    "residentes": 433,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "81710",
+    "nombre": "Aparcamiento para residentes. Canal",
+    "publicas": null,
+    "residentes": 112,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "81748",
+    "nombre": "Aparcamiento para residentes. Islas Filipinas",
+    "publicas": null,
+    "residentes": 397,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "81792",
+    "nombre": "Aparcamiento para residentes. Miguel Ángel",
+    "publicas": null,
+    "residentes": 87,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "81829",
+    "nombre": "Aparcamiento para residentes. Ríos Rosas",
+    "publicas": null,
+    "residentes": 256,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "81831",
+    "nombre": "Aparcamiento para residentes. San Francisco de Sales II",
+    "publicas": null,
+    "residentes": 447,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "81838",
+    "nombre": "Aparcamiento para residentes. Santander",
+    "publicas": null,
+    "residentes": 221,
+    "cerrado": false
+   }
+  ],
+  "7908": [
+   {
+    "tipo": "pr",
+    "pk": "11413620",
+    "nombre": "Aparcamiento disuasorio Pitis",
+    "publicas": 402,
+    "residentes": null,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13491",
+    "nombre": "Aparcamiento para residentes. Ribadeo",
+    "publicas": null,
+    "residentes": 221,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13498",
+    "nombre": "Aparcamiento para residentes. Finisterre",
+    "publicas": null,
+    "residentes": 305,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13501",
+    "nombre": "Aparcamiento para residentes. Bañeza",
+    "publicas": null,
+    "residentes": 239,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13502",
+    "nombre": "Aparcamiento para residentes. Isla de Arosa",
+    "publicas": null,
+    "residentes": 189,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13573",
+    "nombre": "Aparcamiento para residentes. Ferrol",
+    "publicas": null,
+    "residentes": 350,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13575",
+    "nombre": "Aparcamiento para residentes. Isla de Ons",
+    "publicas": null,
+    "residentes": 667,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13576",
+    "nombre": "Aparcamiento para residentes. Isla de Tavira",
+    "publicas": null,
+    "residentes": 326,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13583",
+    "nombre": "Aparcamiento para residentes. Marcos de Orueta",
+    "publicas": null,
+    "residentes": 196,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13588",
+    "nombre": "Aparcamiento para residentes. Mondariz",
+    "publicas": null,
+    "residentes": 282,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13597",
+    "nombre": "Aparcamiento para residentes. Ramón Gómez de la Serna",
+    "publicas": null,
+    "residentes": 597,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13598",
+    "nombre": "Aparcamiento para residentes. Redondela",
+    "publicas": null,
+    "residentes": 661,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13618",
+    "nombre": "Aparcamiento para residentes. Ribadavia",
+    "publicas": null,
+    "residentes": 448,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "17790",
+    "nombre": "Aparcamiento para residentes. Alcazaba",
+    "publicas": null,
+    "residentes": 334,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "183559",
+    "nombre": "Aparcamiento para residentes. Ilustración",
+    "publicas": null,
+    "residentes": 142,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "24138",
+    "nombre": "Aparcamiento para residentes. Sarriá",
+    "publicas": null,
+    "residentes": 517,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "46136",
+    "nombre": "Aparcamiento para residentes. Melchor Fernández Almagro",
+    "publicas": null,
+    "residentes": 255,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "4829668",
+    "nombre": "Aparcamiento para residentes. Ginzo de Limia",
+    "publicas": null,
+    "residentes": 97,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "81745",
+    "nombre": "Aparcamiento para residentes. Fonsagrada",
+    "publicas": null,
+    "residentes": 253,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "81770",
+    "nombre": "Aparcamiento para residentes. Moralzarzal",
+    "publicas": null,
+    "residentes": 224,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "81866",
+    "nombre": "Aparcamiento para residentes. Virgen de Aránzazu",
+    "publicas": null,
+    "residentes": 238,
+    "cerrado": false
+   }
+  ],
+  "7909": [
+   {
+    "tipo": "pub",
+    "pk": "13469",
+    "nombre": "Aparcamiento público. Marqués de Urquijo",
+    "publicas": 482,
+    "residentes": null,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13559",
+    "nombre": "Aparcamiento para residentes. Valladolid",
+    "publicas": null,
+    "residentes": 421,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13562",
+    "nombre": "Aparcamiento para residentes. Antonio Machado",
+    "publicas": null,
+    "residentes": 339,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13619",
+    "nombre": "Aparcamiento para residentes. Paseo de Pintor Rosales I",
+    "publicas": null,
+    "residentes": 315,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13620",
+    "nombre": "Aparcamiento para residentes. Paseo de Pintor Rosales II",
+    "publicas": null,
+    "residentes": 696,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13637",
+    "nombre": "Aparcamiento para residentes. Paseo de Pintor Rosales III",
+    "publicas": null,
+    "residentes": 733,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13638",
+    "nombre": "Aparcamiento para residentes. San Antonio de la Florida",
+    "publicas": null,
+    "residentes": 183,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13640",
+    "nombre": "Aparcamiento para residentes. Ofelia Nieto",
+    "publicas": null,
+    "residentes": null,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "170742",
+    "nombre": "Aparcamiento para residentes. Azuaga",
+    "publicas": null,
+    "residentes": 261,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "183580",
+    "nombre": "Aparcamiento para residentes. Cándido Mateos",
+    "publicas": null,
+    "residentes": 618,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "24125",
+    "nombre": "Aparcamiento para residentes. Martín de Alzaga",
+    "publicas": null,
+    "residentes": 565,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "24139",
+    "nombre": "Aparcamiento para residentes. Valderromán",
+    "publicas": null,
+    "residentes": 424,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "67711",
+    "nombre": "Aparcamiento para residentes. Aguilar de Campoo",
+    "publicas": null,
+    "residentes": 303,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "81736",
+    "nombre": "Aparcamiento mixto. Corona Boreal",
+    "publicas": 125,
+    "residentes": 125,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "81827",
+    "nombre": "Aparcamiento para residentes. Reina Victoria",
+    "publicas": null,
+    "residentes": 383,
+    "cerrado": false
+   }
+  ],
+  "7910": [
+   {
+    "tipo": "pr",
+    "pk": "11483771",
+    "nombre": "Aparcamiento disuasorio Aviación Española",
+    "publicas": 344,
+    "residentes": null,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13499",
+    "nombre": "Aparcamiento para residentes. Camarena",
+    "publicas": null,
+    "residentes": 192,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13508",
+    "nombre": "Aparcamiento para residentes. Mirabel",
+    "publicas": null,
+    "residentes": 617,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13509",
+    "nombre": "Aparcamiento para residentes. Rafael Finat",
+    "publicas": null,
+    "residentes": 311,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13510",
+    "nombre": "Aparcamiento para residentes. Osa de la Vega",
+    "publicas": null,
+    "residentes": 294,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13511",
+    "nombre": "Aparcamiento para residentes. Tembleque",
+    "publicas": null,
+    "residentes": 562,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13525",
+    "nombre": "Aparcamiento para residentes. García Escámez",
+    "publicas": null,
+    "residentes": 260,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13526",
+    "nombre": "Aparcamiento para residentes. José de Cadalso",
+    "publicas": null,
+    "residentes": 259,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13527",
+    "nombre": "Aparcamiento para residentes. Garrovillas",
+    "publicas": null,
+    "residentes": 324,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13528",
+    "nombre": "Aparcamiento para residentes. Villamanín II",
+    "publicas": null,
+    "residentes": 307,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13609",
+    "nombre": "Aparcamiento para residentes. Villamanín I",
+    "publicas": null,
+    "residentes": 195,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13627",
+    "nombre": "Aparcamiento para residentes. Illescas",
+    "publicas": null,
+    "residentes": 261,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13628",
+    "nombre": "Aparcamiento para residentes. Pablo Casals",
+    "publicas": null,
+    "residentes": 152,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "17449",
+    "nombre": "Aparcamiento para residentes. Avenida de las Águilas (antes General Fanjul)",
+    "publicas": null,
+    "residentes": 574,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "19060",
+    "nombre": "Aparcamiento para residentes. Aluche",
+    "publicas": null,
+    "residentes": 208,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "5898885",
+    "nombre": "Aparcamiento mixto. Avenida de Portugal",
+    "publicas": 428,
+    "residentes": 445,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "7410134",
+    "nombre": "Aparcamiento para residentes. El Greco",
+    "publicas": null,
+    "residentes": 225,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "81793",
+    "nombre": "Aparcamiento para residentes. Navalmoral de la Mata",
+    "publicas": null,
+    "residentes": 204,
+    "cerrado": false
+   }
+  ],
+  "7911": [
+   {
+    "tipo": "pr",
+    "pk": "11544464",
+    "nombre": "Aparcamiento disuasorio Islazul",
+    "publicas": 224,
+    "residentes": null,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13546",
+    "nombre": "Aparcamiento para residentes. Jacinto Verdaguer",
+    "publicas": null,
+    "residentes": 545,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13548",
+    "nombre": "Aparcamiento para residentes. Antonio López",
+    "publicas": null,
+    "residentes": 1111,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13577",
+    "nombre": "Aparcamiento para residentes. Iván de Vargas",
+    "publicas": null,
+    "residentes": 199,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13586",
+    "nombre": "Aparcamiento para residentes. Mercedes Arteaga",
+    "publicas": null,
+    "residentes": 217,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13592",
+    "nombre": "Aparcamiento para residentes. Pedro Yagüe",
+    "publicas": null,
+    "residentes": 198,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13614",
+    "nombre": "Aparcamiento para residentes. Vista Alegre",
+    "publicas": null,
+    "residentes": 402,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13632",
+    "nombre": "Aparcamiento para residentes. Camino Viejo de Leganés",
+    "publicas": null,
+    "residentes": 284,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "24099",
+    "nombre": "Aparcamiento para residentes. Codorniz",
+    "publicas": null,
+    "residentes": 705,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "24111",
+    "nombre": "Aparcamiento para residentes. Eugenia de Montijo",
+    "publicas": null,
+    "residentes": 387,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "24121",
+    "nombre": "Aparcamiento para residentes. Guadalete",
+    "publicas": null,
+    "residentes": 290,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "24129",
+    "nombre": "Aparcamiento para residentes. Oporto",
+    "publicas": null,
+    "residentes": 456,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "61831",
+    "nombre": "Aparcamiento para residentes. Vía Carpetana",
+    "publicas": null,
+    "residentes": 309,
+    "cerrado": false
+   }
+  ],
+  "7912": [
+   {
+    "tipo": "pub",
+    "pk": "10737574",
+    "nombre": "Aparcamiento público. Usera",
+    "publicas": 36,
+    "residentes": null,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13547",
+    "nombre": "Aparcamiento para residentes. Tomelloso",
+    "publicas": null,
+    "residentes": 213,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "167691",
+    "nombre": "Aparcamiento para residentes. Ortiz Campos",
+    "publicas": null,
+    "residentes": 151,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "24127",
+    "nombre": "Aparcamiento para residentes. Matilde Gayo",
+    "publicas": null,
+    "residentes": 232,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "24132",
+    "nombre": "Aparcamiento para residentes. Rafaela Ybarra",
+    "publicas": null,
+    "residentes": 257,
+    "cerrado": false
+   }
+  ],
+  "7913": [
+   {
+    "tipo": "par",
+    "pk": "13552",
+    "nombre": "Aparcamiento para residentes. Andévalo",
+    "publicas": null,
+    "residentes": 313,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13596",
+    "nombre": "Aparcamiento para residentes. Puerto Monasterio",
+    "publicas": null,
+    "residentes": 244,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "24096",
+    "nombre": "Aparcamiento para residentes. Arroyo del Olivar",
+    "publicas": null,
+    "residentes": 214,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "52114",
+    "nombre": "Aparcamiento mixto. Pedro Zerolo 'antes denominado Vázquez de Mella'",
+    "publicas": 107,
+    "residentes": 261,
+    "cerrado": false
+   }
+  ],
+  "7914": [
+   {
+    "tipo": "par",
+    "pk": "13519",
+    "nombre": "Aparcamiento para residentes. Nuestra Señora de Gracia",
+    "publicas": null,
+    "residentes": 580,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13521",
+    "nombre": "Aparcamiento para residentes. Marroquina",
+    "publicas": null,
+    "residentes": 683,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13524",
+    "nombre": "Aparcamiento para residentes. Encomienda de Palacios",
+    "publicas": null,
+    "residentes": 320,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13533",
+    "nombre": "Aparcamiento para residentes. Cañada",
+    "publicas": null,
+    "residentes": 288,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13534",
+    "nombre": "Aparcamiento para residentes. García Tapia",
+    "publicas": null,
+    "residentes": 252,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13535",
+    "nombre": "Aparcamiento para residentes. Darwin",
+    "publicas": null,
+    "residentes": null,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13536",
+    "nombre": "Aparcamiento para residentes. Arroyo Media Legua",
+    "publicas": null,
+    "residentes": 285,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13537",
+    "nombre": "Aparcamiento para residentes. Arroyo Fontarrón",
+    "publicas": null,
+    "residentes": 307,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13538",
+    "nombre": "Aparcamiento para residentes. Camino de los Vinateros II (El Torito)",
+    "publicas": null,
+    "residentes": 477,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13539",
+    "nombre": "Aparcamiento para residentes. Camino de los Vinateros I",
+    "publicas": null,
+    "residentes": 249,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13540",
+    "nombre": "Aparcamiento para residentes. Moratalaz",
+    "publicas": null,
+    "residentes": 379,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13541",
+    "nombre": "Aparcamiento para residentes. Juan Francisco Luján I",
+    "publicas": null,
+    "residentes": 198,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13542",
+    "nombre": "Aparcamiento para residentes. Pico de los Artilleros",
+    "publicas": null,
+    "residentes": 195,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13594",
+    "nombre": "Aparcamiento para residentes. Pío Baroja II",
+    "publicas": null,
+    "residentes": 268,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13622",
+    "nombre": "Aparcamiento para residentes. Sancho de Córdoba",
+    "publicas": null,
+    "residentes": 472,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13626",
+    "nombre": "Aparcamiento para residentes. Augusto González Besada",
+    "publicas": null,
+    "residentes": 275,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "17452",
+    "nombre": "Aparcamiento para residentes. Juan Francisco Luján II",
+    "publicas": null,
+    "residentes": 298,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "24093",
+    "nombre": "Aparcamiento para residentes. Antonio Mena",
+    "publicas": null,
+    "residentes": 313,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "36269",
+    "nombre": "Aparcamiento mixto. Encuentro",
+    "publicas": 104,
+    "residentes": 550,
+    "cerrado": false
+   }
+  ],
+  "7915": [
+   {
+    "tipo": "par",
+    "pk": "13493",
+    "nombre": "Aparcamiento para residentes. Vital Aza",
+    "publicas": null,
+    "residentes": 202,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13520",
+    "nombre": "Aparcamiento para residentes. Gerardo Cordón",
+    "publicas": null,
+    "residentes": 219,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13556",
+    "nombre": "Aparcamiento para residentes. José del Hierro",
+    "publicas": null,
+    "residentes": 648,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13568",
+    "nombre": "Aparcamiento para residentes. Cidamón",
+    "publicas": null,
+    "residentes": 343,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13571",
+    "nombre": "Aparcamiento para residentes. Condado de Treviño",
+    "publicas": null,
+    "residentes": 195,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13574",
+    "nombre": "Aparcamiento para residentes. Germán Pérez Carrasco",
+    "publicas": null,
+    "residentes": 321,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13578",
+    "nombre": "Aparcamiento para residentes. José Luis Arrese",
+    "publicas": null,
+    "residentes": 380,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13584",
+    "nombre": "Aparcamiento para residentes. Marqués de Corbera II",
+    "publicas": null,
+    "residentes": 203,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13585",
+    "nombre": "Aparcamiento para residentes. Marqués de Corbera I",
+    "publicas": null,
+    "residentes": 287,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13587",
+    "nombre": "Aparcamiento para residentes. Misterios",
+    "publicas": null,
+    "residentes": 183,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13595",
+    "nombre": "Aparcamiento para residentes. Platón",
+    "publicas": null,
+    "residentes": 218,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13604",
+    "nombre": "Aparcamiento para residentes. San Lamberto",
+    "publicas": null,
+    "residentes": 225,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13608",
+    "nombre": "Aparcamiento para residentes. Villaescusa",
+    "publicas": null,
+    "residentes": 228,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13610",
+    "nombre": "Aparcamiento para residentes. Virgen de La Alegría",
+    "publicas": null,
+    "residentes": 138,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13612",
+    "nombre": "Aparcamiento para residentes. Virgen de La Roca I",
+    "publicas": null,
+    "residentes": 172,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13613",
+    "nombre": "Aparcamiento para residentes. Virgen de La Roca II",
+    "publicas": null,
+    "residentes": 203,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13630",
+    "nombre": "Aparcamiento para residentes. Doctor Cirajas",
+    "publicas": null,
+    "residentes": 324,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13635",
+    "nombre": "Aparcamiento para residentes. Francisco Rioja",
+    "publicas": null,
+    "residentes": 392,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13639",
+    "nombre": "Aparcamiento para residentes. Virgen de Lourdes",
+    "publicas": null,
+    "residentes": 296,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "183607",
+    "nombre": "Aparcamiento mixto. Verdaguer y García",
+    "publicas": 83,
+    "residentes": 91,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "24088",
+    "nombre": "Aparcamiento para residentes. Antonio Pirala",
+    "publicas": null,
+    "residentes": 508,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "7397971",
+    "nombre": "Aparcamiento para Residentes. Virgen del Romero",
+    "publicas": null,
+    "residentes": 404,
+    "cerrado": false
+   }
+  ],
+  "7916": [
+   {
+    "tipo": "pr",
+    "pk": "11413444",
+    "nombre": "Aparcamiento disuasorio Fuente de la Mora",
+    "publicas": 368,
+    "residentes": null,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13496",
+    "nombre": "Aparcamiento para residentes. Santa Susana",
+    "publicas": null,
+    "residentes": 329,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13500",
+    "nombre": "Aparcamiento para residentes. Cuevas de Almanzora",
+    "publicas": null,
+    "residentes": 203,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13566",
+    "nombre": "Aparcamiento para residentes. Calanda",
+    "publicas": null,
+    "residentes": 368,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13582",
+    "nombre": "Aparcamiento para residentes. Manizales",
+    "publicas": null,
+    "residentes": 401,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13605",
+    "nombre": "Aparcamiento para residentes. Santa Virgilia",
+    "publicas": null,
+    "residentes": 330,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13606",
+    "nombre": "Aparcamiento para residentes. Villa Rosa",
+    "publicas": null,
+    "residentes": 205,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "24106",
+    "nombre": "Aparcamiento para residentes. Emigrantes",
+    "publicas": null,
+    "residentes": 281,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "5753573",
+    "nombre": "Aparcamiento para residentes. Andorra II",
+    "publicas": null,
+    "residentes": 280,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "63333",
+    "nombre": "Aparcamiento para residentes. Parque de Santa María",
+    "publicas": null,
+    "residentes": 459,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "81700",
+    "nombre": "Aparcamiento para residentes. Belianes",
+    "publicas": null,
+    "residentes": 161,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "81706",
+    "nombre": "Aparcamiento para residentes. Burgo de Osma",
+    "publicas": null,
+    "residentes": 160,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "81734",
+    "nombre": "Aparcamiento para residentes. Chaparral",
+    "publicas": null,
+    "residentes": 226,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "81737",
+    "nombre": "Aparcamiento para residentes. Cumare",
+    "publicas": null,
+    "residentes": 156,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "81841",
+    "nombre": "Aparcamiento para residentes. Somontín",
+    "publicas": null,
+    "residentes": 282,
+    "cerrado": false
+   }
+  ],
+  "7917": [
+   {
+    "tipo": "par",
+    "pk": "13531",
+    "nombre": "Aparcamiento para residentes. Menasalbas",
+    "publicas": null,
+    "residentes": 220,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13532",
+    "nombre": "Aparcamiento para residentes. Bohemios",
+    "publicas": null,
+    "residentes": 340,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13557",
+    "nombre": "Aparcamiento para residentes. Pan y Toros",
+    "publicas": null,
+    "residentes": 226,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13601",
+    "nombre": "Aparcamiento para residentes. San Aureliano",
+    "publicas": null,
+    "residentes": 194,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "81743",
+    "nombre": "Aparcamiento para residentes. Espinillo",
+    "publicas": null,
+    "residentes": 155,
+    "cerrado": false
+   }
+  ],
+  "7918": [
+   {
+    "tipo": "par",
+    "pk": "13555",
+    "nombre": "Aparcamiento para residentes. Santa Eugenia",
+    "publicas": null,
+    "residentes": 530,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13561",
+    "nombre": "Aparcamiento para residentes. Altos de Lillo",
+    "publicas": null,
+    "residentes": 167,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13567",
+    "nombre": "Aparcamiento para residentes. Castrillo de Aza",
+    "publicas": null,
+    "residentes": 297,
+    "cerrado": false
+   }
+  ],
+  "7919": [
+   {
+    "tipo": "par",
+    "pk": "13580",
+    "nombre": "Aparcamiento para residentes. Lardero",
+    "publicas": null,
+    "residentes": 382,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13607",
+    "nombre": "Aparcamiento para residentes. Villacarlos",
+    "publicas": null,
+    "residentes": 316,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "81830",
+    "nombre": "Aparcamiento para residentes. San Cipriano",
+    "publicas": null,
+    "residentes": 149,
+    "cerrado": false
+   }
+  ],
+  "7920": [
+   {
+    "tipo": "pr",
+    "pk": "10489514",
+    "nombre": "Aparcamiento disuasorio Estadio Metropolitano Sur ES-02b",
+    "publicas": 3011,
+    "residentes": null,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "13550",
+    "nombre": "Aparcamiento para residentes. Esfinge",
+    "publicas": null,
+    "residentes": 777,
+    "cerrado": false
+   },
+   {
+    "tipo": "pub",
+    "pk": "182188",
+    "nombre": "Aparcamiento mixto. Miguel Yuste",
+    "publicas": 168,
+    "residentes": 68,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "36275",
+    "nombre": "Aparcamiento para residentes. Marqués de Suances",
+    "publicas": null,
+    "residentes": 339,
+    "cerrado": false
+   },
+   {
+    "tipo": "par",
+    "pk": "5421792",
+    "nombre": "Aparcamiento para residentes. Ilíada",
+    "publicas": null,
+    "residentes": 333,
+    "cerrado": false
+   }
+  ],
+  "7921": [
+   {
+    "tipo": "par",
+    "pk": "13624",
+    "nombre": "Aparcamiento para residentes. Cantabria",
+    "publicas": null,
+    "residentes": 211,
+    "cerrado": false
+   }
+  ]
+ },
+ "fuente": "Ayuntamiento de Madrid · CC BY 4.0",
+ "urls": [
+  "https://datos.madrid.es/dataset/202625-0-aparcamientos-publicos/resource/202625-3-aparcamientos-publicos-csv/download/202625-3-aparcamientos-publicos-csv.csv",
+  "https://datos.madrid.es/dataset/300531-0-aparcamientos-publicos/resource/300531-5-aparcamientos-publicos-csv/download/300531-5-aparcamientos-publicos-csv.csv",
+  "https://datos.madrid.es/dataset/202584-0-aparcamientos-residentes/resource/202584-1-aparcamientos-residentes-csv/download/202584-1-aparcamientos-residentes-csv.csv"
+ ]
+}

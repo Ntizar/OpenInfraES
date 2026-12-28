@@ -48,6 +48,7 @@ ORGANISMO = {
     # nacionales; en España el IGME-CSIC. Agregador, no organismo productor del dato español.
     "GSEU · Geological Service for Europe": "GSEU",
     "Comunidad de Madrid": "Comunidad de Madrid",
+    "Ayuntamiento de Madrid · Datos abiertos": "Ayuntamiento de Madrid",
     "Ayuntamiento de Madrid · sigma.madrid.es": "Ayuntamiento de Madrid",
     "EFFIS · Copernicus Emergency Management Service": "Copernicus EMS",
     "Ministerio de Transportes (ArcGIS REST)": "MITMA",
@@ -346,6 +347,7 @@ TTL_PREFIJOS = {
     # ANU RE100: atlas académico de bombeo, se publica una vez.
     "phes": (31536000, "anual (atlas académico ANU RE100)", "foto"),
     # Divisiones administrativas de Madrid: los barrios no se mueven.
+    "madrid-aparcamientos-": (2592000, "revisión mensual", "foto"),
     "madrid-": (31536000, "anual (divisiones administrativas de Madrid)", "foto"),
     # DGT: datos abiertos que crecen con electrolineras y paneles.
     "dgt-": (7776000, "trimestral (DGT)", "foto"),
@@ -524,6 +526,7 @@ def normaliza_organismo(bruto):
 
 
 LICENCIA_POR_CAPA = {
+    **{"madrid-aparcamientos-"+k: ("si", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/") for k in ("pr", "pub", "par")},
     "crtm-esm24": ("pendiente", "LDA CRTM para ZT84 · comprobar reutilización de las tablas ESM24",
                    "https://www.crtm.es/licencia-de-uso/"),
     # Portus (FAQ e informes INT_1..3 del Banco de Datos): «solo autoriza el uso de los datos para

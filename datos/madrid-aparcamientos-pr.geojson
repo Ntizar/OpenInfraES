@@ -1,0 +1,130 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.598831,
+     40.434154
+    ]
+   },
+   "properties": {
+    "pk": "10489514",
+    "nombre": "Aparcamiento disuasorio Estadio Metropolitano Sur ES-02b",
+    "municipio": "Madrid",
+    "barrio": "ROSAS",
+    "distrito": "SAN BLAS-CANILLEJAS",
+    "zona": "7920",
+    "publicas": 3011,
+    "residentes": null,
+    "cerrado": false,
+    "horario": "Horario de apertura de 6:00 h a 22:00 h los días laborables excepto los días de partido en el estadio Metropolitano",
+    "transporte": null,
+    "detalle": "Plazas: para automóviles: 3011 para motocicletas: 61",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=975b89a80c49e510VgnVCM1000001d4a900aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.6645025127344,
+     40.4844428688153
+    ]
+   },
+   "properties": {
+    "pk": "11413444",
+    "nombre": "Aparcamiento disuasorio Fuente de la Mora",
+    "municipio": "Madrid",
+    "barrio": "VALDEFUENTES",
+    "distrito": "HORTALEZA",
+    "zona": "7916",
+    "publicas": 368,
+    "residentes": null,
+    "cerrado": false,
+    "horario": "Abierto 24 horas",
+    "transporte": "Autobuses: EMT: 150 Cercanias: Estación de cercanias Fuente de la Mora C1, C10 Tranvía: ML1",
+    "detalle": "Plazas: para automóviles: 368 (de las cuales, 10 para coche eléctrico y 12 para coches adaptados PMR) para motocicletas: 35 Código del aparcamiento: 1626",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=cbb3ed735e9f9710VgnVCM1000001d4a900aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.72723600089653,
+     40.4941929509737
+    ]
+   },
+   "properties": {
+    "pk": "11413620",
+    "nombre": "Aparcamiento disuasorio Pitis",
+    "municipio": "Madrid",
+    "barrio": "FUENTELARREINA",
+    "distrito": "FUENCARRAL-EL PARDO",
+    "zona": "7908",
+    "publicas": 402,
+    "residentes": null,
+    "cerrado": false,
+    "horario": "Abierto 24 horas",
+    "transporte": "Autobuses: EMT: 64, 82 Cercanias: Estación de cercanias Pitis C3, C8 Metro: Línea 7",
+    "detalle": "Plazas: para automóviles: 402 (de las cuales, 10 para coche eléctrico y 12 para coches adaptados PMR) para motocicletas: 34 Código del aparcamiento: 828",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=1642e9887f9f9710VgnVCM2000001f4a900aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.783621006318095,
+     40.38323792632855
+    ]
+   },
+   "properties": {
+    "pk": "11483771",
+    "nombre": "Aparcamiento disuasorio Aviación Española",
+    "municipio": "Madrid",
+    "barrio": "LAS AGUILAS",
+    "distrito": "LATINA",
+    "zona": "7910",
+    "publicas": 344,
+    "residentes": null,
+    "cerrado": false,
+    "horario": "Abierto 24 horas",
+    "transporte": "Autobuses: EMT: Línea 17 (destino Pl. Mayor) y línea 39 (destino Pl. España) EMT (Líneas nocturnas): N19 Metro: Aviación Española (L10)",
+    "detalle": "Plazas: para automóviles: 344 (de las cuales, 10 para coche eléctrico) para motocicletas: 25 para bicicletas: 10 Código del aparcamiento: 1024",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=1ec084bc6763c710VgnVCM1000001d4a900aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.737923481612698,
+     40.36521668890186
+    ]
+   },
+   "properties": {
+    "pk": "11544464",
+    "nombre": "Aparcamiento disuasorio Islazul",
+    "municipio": "Madrid",
+    "barrio": "BUENAVISTA",
+    "distrito": "CARABANCHEL",
+    "zona": "7911",
+    "publicas": 224,
+    "residentes": null,
+    "cerrado": false,
+    "horario": null,
+    "transporte": "Autobuses: EMT: SE Plaza Elíptica &ndash; Islazul, 118, E1, 35 y N16 EMT(Líneas nocturnas): N16 Metro: La Peseta (L11)",
+    "detalle": "Número de plazas: 224 plazas Código del aparcamiento: 1114",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=83bf252aa267d710VgnVCM1000001d4a900aRCRD"
+   }
+  }
+ ]
+}

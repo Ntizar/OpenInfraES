@@ -386,6 +386,24 @@
         if(years[2025] && years[2026])add(series,"small","Cambio anual · "+pct(cambio(years[2025],years[2026])));
       };
       pick.onchange();
+      add(root,"h3","Aparcamientos municipales");
+      if(!d.parking)add(root,"small","Inventario no disponible");
+      else {
+        const {items,fecha}=d.parking;
+        const total=(key,list)=>{
+          const known=list.filter(x=>!x.cerrado && x[key]!=null);
+          return known.length?fmt(known.reduce((n,x)=>n+x[key],0)):"Sin dato";
+        };
+        const pr=items.filter(x=>x.tipo==="pr");
+        row("Plazas públicas (incluye P+R)",total("publicas",items));
+        row("De ellas, disuasorias",pr.length?total("publicas",pr):"Sin registros");
+        row("Plazas de residentes",total("residentes",items));
+        const list=add(root,"details","");
+        add(list,"summary",items.length+" fichas de aparcamientos");
+        for(const x of items)add(list,"div",x.nombre+" · "+(x.cerrado?"Cerrado":
+          [x.publicas!=null?fmt(x.publicas)+" públicas":"",x.residentes!=null?fmt(x.residentes)+" residentes":""].filter(Boolean).join(" · ")||"Sin desglose"));
+        add(root,"small","Ayuntamiento de Madrid · "+fecha+" · Capacidad nominal conocida, sin cierres declarados. No mide ocupación. Una ficha sin distrito queda fuera del reparto.");
+      }
       const households=d.hogares2025;
       add(root,"h3","Hogares · enero 2025");
       row("Hogares del distrito",fmt(households.total));
@@ -454,6 +472,10 @@
     for(const [k,n] of Object.entries(d.destinos))push(2018,"EDM destino",n,"viajes/día",zones[k].p.nombre);
     for(const k of ["generados","atraidos","saldo"])push(2024,"ESM "+k,p[k]);
     for(const [code,b] of Object.entries(d.barrios||{}))for(const [year,n] of Object.entries(b.serie))push(year,"Padrón de barrio",n,"habitantes",code+" "+b.nombre);
+    if(d.parking)for(const x of d.parking.items){
+      for(const k of ["publicas","residentes"])if(x[k]!=null && !x.cerrado)
+        push(d.parking.fecha.slice(0,4),"Plazas "+k,x[k],"plazas nominales",x.pk+" · "+x.nombre);
+    }
     if(d.hogares2025){
       push(2025,"Hogares",d.hogares2025.total,"hogares");
       push(2025,"Media del distrito",d.hogares2025.media,"personas/hogar");
@@ -467,8 +489,12 @@
   };
   async function load(region){
     const fetchJSON=async url=>{const r=await fetch(url);if(!r.ok)throw Error(r.status);return r.json();};
-    const [pack,geo]=await Promise.all([fetchJSON(region.datos),fetchJSON(region.limites)]);
+    const [pack,geo,parking]=await Promise.all([fetchJSON(region.datos),fetchJSON(region.limites),
+      fetchJSON("datos/madrid-aparcamientos.json").catch(()=>null)]);
     zones=pack.zonas;
+    if(parking)for(const [id,items] of Object.entries(parking.zonas)){
+      if(zones[id])zones[id].parking={items,fecha:parking.fecha};
+    }
     for(const f of geo.features){
       const d=zones[f.properties[region.campo]];
       d.p=f.properties;
