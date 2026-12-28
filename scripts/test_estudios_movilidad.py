@@ -23,3 +23,41 @@ class EstudiosMovilidad(unittest.TestCase):
             self.assertLessEqual(sum(d["destinos"].values()) + d["internos"],
                                  d["viajes"] + len(d["destinos"]) + 1)
             self.assertNotIn("estaciones", d)
+
+"""Verifica en validar.yml los paquetes publicados sin red, pandas ni regeneración."""
+import importlib.util
+import tempfile
+from unittest.mock import patch
+
+BASE = Path(__file__).resolve().parents[1] / "historico" / "evaluacion"
+spec = importlib.util.spec_from_file_location("paquetes_movilidad", BASE / "paquetes.py")
+paquetes = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(paquetes)
+
+
+class Estudios(unittest.TestCase):
+    def test_fuentes_y_plantillas(self):
+        for nombre in paquetes.MARCAS:
+            with self.subTest(nombre=nombre):
+                html = (BASE / (nombre + ".html")).read_text(encoding="utf-8")
+                paquetes.verificar(nombre, html)
+                self.assertIn('src="../estudios.js"', html)
+                with self.assertRaises(ValueError):
+                    paquetes.verificar(nombre, html + "alterado")
+
+    def test_rechazar_incompletos_antes_de_escribir(self):
+        with patch.object(paquetes, "escribir") as guardar:
+            for nombre in paquetes.MARCAS:
+                with self.assertRaises(ValueError):
+                    paquetes.publicar(nombre, [])
+            guardar.assert_not_called()
+
+    def test_conservar_ultimo_valido(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'publicado.html'
+            paquetes.escribir(out, b'valido')
+            with patch.object(Path, 'replace', side_effect=OSError):
+                with self.assertRaises(OSError):
+                    paquetes.escribir(out, b'fallo')
+            self.assertEqual(out.read_bytes(), b'valido')
+            self.assertEqual(list(out.parent.iterdir()), [out])
