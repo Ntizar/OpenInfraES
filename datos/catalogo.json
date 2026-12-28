@@ -488,7 +488,10 @@
   "subastas-judiciales",
   "telecom-geografico",
   "valor-tasado",
-  "vivienda-protegida"
+  "vivienda-protegida",
+  "madrid-aparcamientos-par",
+  "madrid-aparcamientos-pr",
+  "madrid-aparcamientos-pub"
  ],
  "con_enlace_productor": [
   "navarra-eolicos",
@@ -751,21 +754,21 @@
  "generado": "2026-12-28T04:47:27",
  "esquema": 1,
  "nota": "Contrato machine-readable del catálogo. La licencia va en tres estados y se aplica en el MCP: «si» se sirve; «pendiente» se sirve con aviso; «no» (reutilización prohibida por el organismo) no se sirve: es.capa.* responde con error y es.capa.lista no la lista.",
- "total": 489,
+ "total": 492,
  "resumen": {
-  "licencia_si": 468,
+  "licencia_si": 471,
   "licencia_pendiente": 9,
   "licencia_vetada": 12,
   "caducados": 28,
-  "oficiales": 454,
+  "oficiales": 457,
   "comunitarias": 35,
   "por_jerarquia": {
-   "1": 354,
+   "1": 357,
    "2": 100,
    "3": 35
   },
-  "descargables_ligeros": 298,
-  "kb_total": 850044.3
+  "descargables_ligeros": 301,
+  "kb_total": 850257.6
  },
  "avisos": {
   "pendiente": [
@@ -16473,6 +16476,102 @@
    "fecha_descarga": null,
    "edad_dias": null,
    "caducado": null
+  },
+  "madrid-aparcamientos-par": {
+   "id": "madrid-aparcamientos-par",
+   "titulo": "Aparcamientos · Residentes PAR (Madrid)",
+   "organismo": "Ayuntamiento de Madrid",
+   "oficial": true,
+   "jerarquia": 1,
+   "jerarquia_txt": "organismo productor",
+   "producto": "CSV municipal, longitud con doble signo normalizada en PK 36269. PK único, prioridad disuasorio > público > PAR. Capacidad nominal, sin ocupación.",
+   "alias_de": "",
+   "origen": "fichero",
+   "origen_txt": "Fichero",
+   "origen_detalle": "Fichero descargado del organismo",
+   "licencia": {
+    "estado": "si",
+    "nombre": "CC BY 4.0",
+    "url_terminos": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "endpoint": "https://datos.madrid.es/dataset/202584-0-aparcamientos-residentes",
+   "modo": "foto",
+   "frecuencia_fuente": "revisión mensual",
+   "ttl_segundos": 2592000,
+   "ttl_declarado": true,
+   "ultima_verificacion": "2026-12-28",
+   "crs": "EPSG:4326",
+   "features": 234,
+   "bytes": 167036,
+   "kb": 163.1,
+   "fecha_dato": "2026-12-28",
+   "fecha_descarga": "2026-12-28",
+   "edad_dias": 0,
+   "caducado": false
+  },
+  "madrid-aparcamientos-pr": {
+   "id": "madrid-aparcamientos-pr",
+   "titulo": "Aparcamientos · Disuasorios P+R (Madrid)",
+   "organismo": "Ayuntamiento de Madrid",
+   "oficial": true,
+   "jerarquia": 1,
+   "jerarquia_txt": "organismo productor",
+   "producto": "CSV municipal, longitud con doble signo normalizada en PK 36269. PK único, prioridad disuasorio > público > PAR. Capacidad nominal, sin ocupación.",
+   "alias_de": "",
+   "origen": "fichero",
+   "origen_txt": "Fichero",
+   "origen_detalle": "Fichero descargado del organismo",
+   "licencia": {
+    "estado": "si",
+    "nombre": "CC BY 4.0",
+    "url_terminos": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "endpoint": "https://datos.madrid.es/dataset/300531-0-aparcamientos-publicos",
+   "modo": "foto",
+   "frecuencia_fuente": "revisión mensual",
+   "ttl_segundos": 2592000,
+   "ttl_declarado": true,
+   "ultima_verificacion": "2026-12-28",
+   "crs": "EPSG:4326",
+   "features": 5,
+   "bytes": 4443,
+   "kb": 4.3,
+   "fecha_dato": "2026-12-28",
+   "fecha_descarga": "2026-12-28",
+   "edad_dias": 0,
+   "caducado": false
+  },
+  "madrid-aparcamientos-pub": {
+   "id": "madrid-aparcamientos-pub",
+   "titulo": "Aparcamientos · Públicos y mixtos (Madrid)",
+   "organismo": "Ayuntamiento de Madrid",
+   "oficial": true,
+   "jerarquia": 1,
+   "jerarquia_txt": "organismo productor",
+   "producto": "CSV municipal, longitud con doble signo normalizada en PK 36269. PK único, prioridad disuasorio > público > PAR. Capacidad nominal, sin ocupación.",
+   "alias_de": "",
+   "origen": "fichero",
+   "origen_txt": "Fichero",
+   "origen_detalle": "Fichero descargado del organismo",
+   "licencia": {
+    "estado": "si",
+    "nombre": "CC BY 4.0",
+    "url_terminos": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "endpoint": "https://datos.madrid.es/dataset/202625-0-aparcamientos-publicos",
+   "modo": "foto",
+   "frecuencia_fuente": "revisión mensual",
+   "ttl_segundos": 2592000,
+   "ttl_declarado": true,
+   "ultima_verificacion": "2026-12-28",
+   "crs": "EPSG:4326",
+   "features": 58,
+   "bytes": 47004,
+   "kb": 45.9,
+   "fecha_dato": "2026-12-28",
+   "fecha_descarga": "2026-12-28",
+   "edad_dias": 0,
+   "caducado": false
   }
  }
 }

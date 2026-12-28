@@ -1,0 +1,26 @@
+{
+ "editor": "Ayuntamiento de Madrid",
+ "licencia": "CC BY 4.0",
+ "fuente": "Ayuntamiento de Madrid · Datos abiertos",
+ "descargado": "2026-12-28",
+ "url": "https://datos.madrid.es/dataset/300531-0-aparcamientos-publicos",
+ "originales": {
+  "pub": {
+   "url": "https://datos.madrid.es/dataset/202625-0-aparcamientos-publicos/resource/202625-3-aparcamientos-publicos-csv/download/202625-3-aparcamientos-publicos-csv.csv",
+   "sha256": "fa2a387387d4cb5a1f521f2ce22b186ef0d8898bfe7ea53e4cab3fee813cbcd4"
+  },
+  "pr": {
+   "url": "https://datos.madrid.es/dataset/300531-0-aparcamientos-publicos/resource/300531-5-aparcamientos-publicos-csv/download/300531-5-aparcamientos-publicos-csv.csv",
+   "sha256": "1cd521bf7e4eb639c72076ad89a8b29394d6ca131499e9925905a6319286790f"
+  },
+  "par": {
+   "url": "https://datos.madrid.es/dataset/202584-0-aparcamientos-residentes/resource/202584-1-aparcamientos-residentes-csv/download/202584-1-aparcamientos-residentes-csv.csv",
+   "sha256": "f0d656337f28f35cfe95cd7461b7237a2b5eaf7814c27582a14d4addc49e0a50"
+  }
+ },
+ "metodo": "CSV municipal, longitud con doble signo normalizada en PK 36269. PK único, prioridad disuasorio > público > PAR. Capacidad nominal, sin ocupación.",
+ "fichero": "madrid-aparcamientos-pr.geojson",
+ "features": 5,
+ "bytes": 4443,
+ "sha256": "e8f7fe36f4a768843f8a6b8eb576305dd3b56a80db7f8ebb7d9051f7ba0785ff"
+}

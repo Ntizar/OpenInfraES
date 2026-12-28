@@ -5285,6 +5285,20 @@ def t_movilidad_zona(args: dict) -> dict:
     texto = (f'{zona} · EDM 2018: {d["viajes"]} viajes por día laborable con origen en la zona, '
              f'{d["tp"]} en transporte público. Modos y destinos parciales (mínimo 10 casos), '
              'no validaciones. Consulta tráfico por carretera o calle con es.aforos.via. Ausencia de serie no equivale a cero.')
+    archivo = RAIZ / "datos/madrid-aparcamientos.json"
+    if zona.startswith("79") and archivo.is_file():
+        inv = json.loads(archivo.read_text(encoding="utf8"))
+        if zona in inv["zonas"]:
+            fichas = inv["zonas"][zona]
+            pr = [x for x in fichas if x["tipo"] == "pr"]
+            def capacidad(lista, clave):
+                cifras = [x[clave] for x in lista if x[clave] is not None and not x["cerrado"]]
+                return sum(cifras) if cifras else None
+            r["aparcamientos"] = dict(fecha=inv["fecha"], fuente=inv["fuente"], urls=inv["urls"],
+                fichas=fichas, publicas_incluye_pr=capacidad(fichas,"publicas"),
+                disuasorias=capacidad(pr,"publicas"), residentes=capacidad(fichas,"residentes"))
+            texto += (f' Inventario municipal {inv["fecha"]}: {len(fichas)} fichas, {len(pr)} disuasorias. '
+                      'Capacidades nominales conocidas sin cierres declarados. No miden ocupación.')
     if "padron" in d:
         texto += f' Padrón municipal a 1 de enero de 2026: {d["padron"]["2026"]} habitantes.'
     if "hogares2025" in d:

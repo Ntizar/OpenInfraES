@@ -3403,6 +3403,21 @@ const CAPAS = [
      algo mejor que ya está: estaciones de servicio (está `carburantes`, con precio) y recarga
      eléctrica (está `dgt-electrolineras`, con potencia). Hidrocarburos tampoco: sus 499 puntos son
      vértices de gasoducto, no instalaciones. */
+  { id:"madrid-aparcamientos-pr", grupo:"Ciudad",subgrupo:"Movilidad urbana", label:"Aparcamientos · Disuasorios P+R (Madrid)", tipo:"punto", on:false,
+    color:"#ff7500", fichero:"datos/madrid-aparcamientos-pr.geojson", radio:6, zoomMin:8, ocultaHasta:8, zoomDetalle:14,
+    popupTitulo:"nombre", leyendaSimple:true,
+    campos:["distrito","barrio","publicas","residentes","horario","transporte","detalle","pk"],
+    etiquetas:{distrito:"Distrito",barrio:"Barrio",publicas:"Plazas públicas nominales",residentes:"Plazas residentes",horario:"Horario",transporte:"Conexiones",detalle:"Ficha municipal",pk:"ID municipal"} },
+  { id:"madrid-aparcamientos-pub", grupo:"Ciudad",subgrupo:"Movilidad urbana", label:"Aparcamientos · Públicos y mixtos (Madrid)", tipo:"punto", on:false,
+    color:"#006bd6", fichero:"datos/madrid-aparcamientos-pub.geojson", radio:6, zoomMin:10, ocultaHasta:10, zoomDetalle:14,
+    popupTitulo:"nombre", leyendaSimple:true,
+    campos:["distrito","barrio","publicas","residentes","horario","transporte","detalle","pk"],
+    etiquetas:{distrito:"Distrito",barrio:"Barrio",publicas:"Plazas públicas nominales",residentes:"Plazas residentes",horario:"Horario",transporte:"Conexiones",detalle:"Ficha municipal",pk:"ID municipal"} },
+  { id:"madrid-aparcamientos-par", grupo:"Ciudad",subgrupo:"Movilidad urbana", label:"Aparcamientos · Residentes PAR (Madrid)", tipo:"punto", on:false,
+    color:"#864aca", fichero:"datos/madrid-aparcamientos-par.geojson", radio:6, zoomMin:12, ocultaHasta:12, zoomDetalle:14,
+    popupTitulo:"nombre", leyendaSimple:true,
+    campos:["distrito","barrio","publicas","residentes","horario","transporte","detalle","pk"],
+    etiquetas:{distrito:"Distrito",barrio:"Barrio",publicas:"Plazas públicas nominales",residentes:"Plazas residentes",horario:"Horario",transporte:"Conexiones",detalle:"Ficha municipal",pk:"ID municipal"} },
   { id:"ciudad-aparcamientos", grupo:"Ciudad",subgrupo:"Movilidad urbana", label:"Aparcamientos (IGN)", tipo:"punto", on:false,
     color:"#60a5fa", fichero:"datos/ciudad_aparcamientos.geojson", radio:3, zoomMin:12, ocultaHasta:12, zoomDetalle:14,
     popupTitulo:"nombre", leyendaSimple:true,
@@ -9937,7 +9952,7 @@ setTimeout(estado, 200);
 <script src="transporte/vendor/pmtiles.js?v=2026-11-29a"></script>
 <script src="vendor/protomaps-leaflet.js?v=2026-11-29a"></script>
 <script src="trafico-dgc.js"></script>
-<script src="historico/movilidad.js?v=5"></script>
+<script src="historico/movilidad.js?v=6"></script>
 <script src="historico/aforos.js?v=2026-12-23aforos"></script>
 <script src="ia.js?v=20261222"></script>
 <script src="transporte-mapa.js?v=20261222b"></script>

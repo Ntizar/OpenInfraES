@@ -8116,6 +8116,54 @@
    "origen": "api",
    "origen_txt": "API REST de Eurostat (GISCO)",
    "metodo": "Límite autonómico de Cantabria · NUTS"
+  },
+  "madrid-aparcamientos-par": {
+   "capa": "madrid-aparcamientos-par",
+   "titulo": "Aparcamientos · Residentes PAR (Madrid)",
+   "fuente": "Ayuntamiento de Madrid · Datos abiertos",
+   "editor": "Ayuntamiento de Madrid",
+   "licencia": "CC BY 4.0",
+   "actualizado": "2026-12-28",
+   "descargado": "2026-12-28",
+   "features": 234,
+   "fecha_dato": null,
+   "url": "https://datos.madrid.es/dataset/202584-0-aparcamientos-residentes",
+   "metodo": "CSV municipal, longitud con doble signo normalizada en PK 36269. PK único, prioridad disuasorio > público > PAR. Capacidad nominal, sin ocupación.",
+   "origen": "fichero",
+   "origen_txt": "Fichero",
+   "origen_detalle": "Fichero descargado del organismo"
+  },
+  "madrid-aparcamientos-pr": {
+   "capa": "madrid-aparcamientos-pr",
+   "titulo": "Aparcamientos · Disuasorios P+R (Madrid)",
+   "fuente": "Ayuntamiento de Madrid · Datos abiertos",
+   "editor": "Ayuntamiento de Madrid",
+   "licencia": "CC BY 4.0",
+   "actualizado": "2026-12-28",
+   "descargado": "2026-12-28",
+   "features": 5,
+   "fecha_dato": null,
+   "url": "https://datos.madrid.es/dataset/300531-0-aparcamientos-publicos",
+   "metodo": "CSV municipal, longitud con doble signo normalizada en PK 36269. PK único, prioridad disuasorio > público > PAR. Capacidad nominal, sin ocupación.",
+   "origen": "fichero",
+   "origen_txt": "Fichero",
+   "origen_detalle": "Fichero descargado del organismo"
+  },
+  "madrid-aparcamientos-pub": {
+   "capa": "madrid-aparcamientos-pub",
+   "titulo": "Aparcamientos · Públicos y mixtos (Madrid)",
+   "fuente": "Ayuntamiento de Madrid · Datos abiertos",
+   "editor": "Ayuntamiento de Madrid",
+   "licencia": "CC BY 4.0",
+   "actualizado": "2026-12-28",
+   "descargado": "2026-12-28",
+   "features": 58,
+   "fecha_dato": null,
+   "url": "https://datos.madrid.es/dataset/202625-0-aparcamientos-publicos",
+   "metodo": "CSV municipal, longitud con doble signo normalizada en PK 36269. PK único, prioridad disuasorio > público > PAR. Capacidad nominal, sin ocupación.",
+   "origen": "fichero",
+   "origen_txt": "Fichero",
+   "origen_detalle": "Fichero descargado del organismo"
   }
  },
  "simplificacion": {
@@ -8291,5 +8339,5 @@
    "kb": 18
   }
  },
- "total_capas": 489
+ "total_capas": 492
 }

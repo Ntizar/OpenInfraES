@@ -1,0 +1,1455 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.7063081042559407,
+     40.38728599111143
+    ]
+   },
+   "properties": {
+    "pk": "10737574",
+    "nombre": "Aparcamiento público. Usera",
+    "municipio": "Madrid",
+    "barrio": "MOSCARDO",
+    "distrito": "USERA",
+    "zona": "7912",
+    "publicas": 36,
+    "residentes": null,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 36 Titularidad : Ayuntamiento de Madrid",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=ce8907e1fd534610VgnVCM1000001d4a900aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.7082597874437004,
+     40.42013315230386
+    ]
+   },
+   "properties": {
+    "pk": "11544439",
+    "nombre": "Aparcamiento mixto. Plaza de Santo Domingo",
+    "municipio": "Madrid",
+    "barrio": "PALACIO",
+    "distrito": "CENTRO",
+    "zona": "7901",
+    "publicas": null,
+    "residentes": null,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas Totales: 320 plazas, Plazas motos: 16.",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=58ec252aa267d710VgnVCM1000001d4a900aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.673778093084516,
+     40.428193768950756
+    ]
+   },
+   "properties": {
+    "pk": "11544480",
+    "nombre": "Aparcamiento mixto. Alcántara",
+    "municipio": "Madrid",
+    "barrio": "GOYA",
+    "distrito": "SALAMANCA",
+    "zona": "7904",
+    "publicas": 121,
+    "residentes": 254,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 121 públicas y 254 para residentes Abierto 24 horas Titularidad: Ayuntamiento de Madrid",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=79df252aa267d710VgnVCM1000001d4a900aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.71933799002069,
+     40.4005782139287
+    ]
+   },
+   "properties": {
+    "pk": "11750494",
+    "nombre": "Aparcamiento público. San Epifanio",
+    "municipio": "Madrid",
+    "barrio": "IMPERIAL",
+    "distrito": "ARGANZUELA",
+    "zona": "7902",
+    "publicas": 501,
+    "residentes": null,
+    "cerrado": true,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 501 Actualmente Cerrado Titularidad: Ayuntamiento de Madrid",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=dac3493077fc2810VgnVCM1000001d4a900aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.70568981924281,
+     40.4216849699782
+    ]
+   },
+   "properties": {
+    "pk": "13449",
+    "nombre": "Aparcamiento público. Luna - Tudescos",
+    "municipio": "Madrid",
+    "barrio": "UNIVERSIDAD",
+    "distrito": "CENTRO",
+    "zona": "7901",
+    "publicas": 481,
+    "residentes": null,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 481 Abierto 24 horas Admite Tarjeta BonoRed Titularidad: Ayuntamiento de Madrid",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=54467339ae51c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.70103933152522,
+     40.432878498188
+    ]
+   },
+   "properties": {
+    "pk": "13450",
+    "nombre": "Aparcamiento público. Olavide",
+    "municipio": "Madrid",
+    "barrio": "TRAFALGAR",
+    "distrito": "CHAMBERI",
+    "zona": "7907",
+    "publicas": 397,
+    "residentes": null,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 397 Información sobre accesibilidad: Disponde de escaleras adaptadas 1 ascensor en la salida a la Plaza de Olavide 1 aseo accesible en la 1&ordf; planta Plaza para minusválidos residentes: 8 Abierto 24 horas Admite Tarjeta BonoRed Titularidad: Ayuntamiento de Madrid",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=453881eb5f51c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.70883461506948,
+     40.4227275539507
+    ]
+   },
+   "properties": {
+    "pk": "13451",
+    "nombre": "Aparcamiento público. Mostenses",
+    "municipio": "Madrid",
+    "barrio": "UNIVERSIDAD",
+    "distrito": "CENTRO",
+    "zona": "7901",
+    "publicas": 361,
+    "residentes": null,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 361 Información sobre accesibilidad: No tiene escaleras adaptadas 1 ascensor 1 aseo accesible en 2&ordf; planta Plaza para minusválidos residentes: 16 Abierto 24 horas Admite Tarjeta BonoRed Titularidad: Ayuntamiento de Madrid",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=fe0881eb5f51c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.69323812827144,
+     40.4298019274054
+    ]
+   },
+   "properties": {
+    "pk": "13452",
+    "nombre": "Aparcamiento público. Almagro",
+    "municipio": "Madrid",
+    "barrio": "ALMAGRO",
+    "distrito": "CHAMBERI",
+    "zona": "7907",
+    "publicas": 463,
+    "residentes": null,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 463 Informacion sobre accesibilidad: 1 escalera adaptada No tiene ascensor de salida a calle 1 aseo accesible Plazas para minusválidos residentes: 17 Abierto 24 horas Titularidad : Ayuntamiento de Madrid Gestión: Empresa Municipal de Transportes (EMT) (más información)",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=0e167339ae51c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.69239569495104,
+     40.4251485828521
+    ]
+   },
+   "properties": {
+    "pk": "13453",
+    "nombre": "Aparcamiento público. Villa de París",
+    "municipio": "Madrid",
+    "barrio": "JUSTICIA",
+    "distrito": "CENTRO",
+    "zona": "7901",
+    "publicas": 169,
+    "residentes": null,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas rotación: 169 Plazas motos: 2 Información sobre accesibilidad: No tiene escaleras adaptadas No disponde de ascensor 1 aseo accesible Plaza para minusválidos residentes: 13 Abierto 24 horas Titularidad: Ayuntamiento de Madrid Gestión: Empresa Municipal de Transportes (EMT) (más información)",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=38a881eb5f51c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.6884680270103,
+     40.4254346221439
+    ]
+   },
+   "properties": {
+    "pk": "13454",
+    "nombre": "Aparcamiento público. Plaza de Colón",
+    "municipio": "Madrid",
+    "barrio": "RECOLETOS",
+    "distrito": "SALAMANCA",
+    "zona": "7904",
+    "publicas": 611,
+    "residentes": null,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 611 Abierto 24 horas Admite Tarjeta BonoRed Titularidad: Ayuntamiento de Madrid",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=a5777339ae51c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.70056009896723,
+     40.4145312089554
+    ]
+   },
+   "properties": {
+    "pk": "13456",
+    "nombre": "Aparcamiento público. Santa Ana",
+    "municipio": "Madrid",
+    "barrio": "CORTES",
+    "distrito": "CENTRO",
+    "zona": "7901",
+    "publicas": 325,
+    "residentes": null,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 325 Información sobre accesibilidad: No tiene escaleras adaptadas 1 ascensor 1 aseo accesible en 1&ordf; planta Plaza para minusválidos residentes: 6 Abierto 24 horas Admite Tarjeta BonoRed Titularidad: Ayuntamiento de Madrid",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=9b5881eb5f51c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.68435762446743,
+     40.4242991698907
+    ]
+   },
+   "properties": {
+    "pk": "13457",
+    "nombre": "Aparcamiento mixto. Velázquez - Jorge Juan",
+    "municipio": "Madrid",
+    "barrio": "RECOLETOS",
+    "distrito": "SALAMANCA",
+    "zona": "7904",
+    "publicas": 548,
+    "residentes": 395,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 548 públicas y 395 para residentes Abierto 24 horas Admite Tarjeta BonoRed Titularidad: Ayuntamiento de Madrid",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=d11f15cbed51c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.68408892366904,
+     40.4272702030791
+    ]
+   },
+   "properties": {
+    "pk": "13458",
+    "nombre": "Aparcamiento mixto. Velázquez - Ayala",
+    "municipio": "Madrid",
+    "barrio": "RECOLETOS",
+    "distrito": "SALAMANCA",
+    "zona": "7904",
+    "publicas": 443,
+    "residentes": 230,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 443 públicas y 230 para residentes Abierto 24 horas Admite Tarjeta BonoRed Titularidad: Ayuntamiento de Madrid",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=8bee15cbed51c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.70332121750772,
+     40.4144481124785
+    ]
+   },
+   "properties": {
+    "pk": "13459",
+    "nombre": "Aparcamiento mixto. Jacinto Benavente",
+    "municipio": "Madrid",
+    "barrio": "CORTES",
+    "distrito": "CENTRO",
+    "zona": "7901",
+    "publicas": 285,
+    "residentes": 110,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 285 públicas y 110 para residentes. Plazas motos: 7. Información sobre accesibilidad: No tiene escaleras adaptadas Ascensor con salida a la calle Jacinto benavente, s/n 1 aseo accesible Plaza para minusválidos residentes: 16 Abierto 24 horas Titularidad: Ayuntamiento de Madrid Gestión: Empresa Municipal de Transportes (EMT) (más información)",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=c48f15cbed51c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.7002800119895505,
+     40.41777541448619
+    ]
+   },
+   "properties": {
+    "pk": "13460",
+    "nombre": "Aparcamiento mixto. Sevilla",
+    "municipio": "Madrid",
+    "barrio": "SOL",
+    "distrito": "CENTRO",
+    "zona": "7901",
+    "publicas": 649,
+    "residentes": 74,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 649 públicas rotacionales y 74 para residentes Abierto 24 horas Admite Tarjeta BonoRed Titularidad: Ayuntamiento de Madrid",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=9dd67339ae51c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.70279096159205,
+     40.4296270729669
+    ]
+   },
+   "properties": {
+    "pk": "13462",
+    "nombre": "Aparcamiento mixto. Fuencarral",
+    "municipio": "Madrid",
+    "barrio": "TRAFALGAR",
+    "distrito": "CHAMBERI",
+    "zona": "7907",
+    "publicas": 410,
+    "residentes": 111,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 410 públicas y 111 para residentes Información sobre accesibilidad: No tiene escalera adaptada 1 ascensor con salida a la calle Fuencarral, 117 1 aseo accesible en la 1&ordf; planta Plazas para minusválidos residentes: 7 Abierto 24 horas Admite Tarjeta BonoRed Titularidad: Ayuntamiento de Madrid",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=987e15cbed51c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.71152321262521,
+     40.4237811996075
+    ]
+   },
+   "properties": {
+    "pk": "13463",
+    "nombre": "Aparcamiento público. Plaza de España",
+    "municipio": "Madrid",
+    "barrio": "PALACIO",
+    "distrito": "CENTRO",
+    "zona": "7901",
+    "publicas": 800,
+    "residentes": null,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 800 (hasta 535 abonados) Abierto 24 horas Titularidad: Ayuntamiento de Madrid Gestión: Empresa Municipal de Transportes (EMT) (más información)",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=fb977339ae51c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.67342185936768,
+     40.4242207643363
+    ]
+   },
+   "properties": {
+    "pk": "13464",
+    "nombre": "Aparcamiento mixto. Felipe II",
+    "municipio": "Madrid",
+    "barrio": "RECOLETOS",
+    "distrito": "SALAMANCA",
+    "zona": "7904",
+    "publicas": 1175,
+    "residentes": 615,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 1175 públicas rotacionales y 615 para residentes Información sobre accesibilidad: No tiene escaleras adaptadas Ascensor de salida a la plaza de Felipe II Aseo accesible (1&ordf; planta) Plazas para minusválidos residentes:23 Abierto 24 horas Admite tarjeta BonoRed Titularidad: Ayuntamiento de Madrid",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=425e15cbed51c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.69095813503217,
+     40.4181859174944
+    ]
+   },
+   "properties": {
+    "pk": "13465",
+    "nombre": "Aparcamiento mixto. Montalbán",
+    "municipio": "Madrid",
+    "barrio": "LOS JERONIMOS",
+    "distrito": "RETIRO",
+    "zona": "7903",
+    "publicas": 130,
+    "residentes": 146,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 146 Residenciales 130 Rotacionales Abierto 24 horas Titularidad: Ayuntamiento de Madrid Gestión: Empresa Municipal de Transportes (EMT) (más información)",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=f0967339ae51c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.70689561392158,
+     40.4158677606471
+    ]
+   },
+   "properties": {
+    "pk": "13466",
+    "nombre": "Aparcamiento mixto. Plaza Mayor",
+    "municipio": "Madrid",
+    "barrio": "SOL",
+    "distrito": "CENTRO",
+    "zona": "7901",
+    "publicas": 415,
+    "residentes": 279,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 694 279 Residenciales 415 Rotacionales Abierto 24 horas Titularidad : Ayuntamiento de Madrid Gálibo: 1'85 m",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=2b1981eb5f51c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.695312097854121,
+     40.41567209145918
+    ]
+   },
+   "properties": {
+    "pk": "13467",
+    "nombre": "Aparcamiento público. Las Cortes",
+    "municipio": "Madrid",
+    "barrio": "CORTES",
+    "distrito": "CENTRO",
+    "zona": "7901",
+    "publicas": 480,
+    "residentes": null,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 480 Abierto 24 horas Admite Tarjeta BonoRed Titularidad: Ayuntamiento de Madrid",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=42c77339ae51c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.68345337033197,
+     40.4317523227148
+    ]
+   },
+   "properties": {
+    "pk": "13468",
+    "nombre": "Aparcamiento público. Velázquez - Juan Bravo",
+    "municipio": "Madrid",
+    "barrio": "CASTELLANA",
+    "distrito": "SALAMANCA",
+    "zona": "7904",
+    "publicas": 371,
+    "residentes": null,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 371 Abierto 24 horas Admite Tarjeta BonoRed Titularidad: Ayuntamiento de Madrid",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=e3077339ae51c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.71881499696004,
+     40.4299040013269
+    ]
+   },
+   "properties": {
+    "pk": "13469",
+    "nombre": "Aparcamiento público. Marqués de Urquijo",
+    "municipio": "Madrid",
+    "barrio": "ARGUELLES",
+    "distrito": "MONCLOA-ARAVACA",
+    "zona": "7909",
+    "publicas": 482,
+    "residentes": null,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 482 Abierto 24 horas Admite Tarjeta BonoRed Altura mínima de gálibo 1,95m",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=aa667339ae51c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.70037418702346,
+     40.426273740022
+    ]
+   },
+   "properties": {
+    "pk": "13470",
+    "nombre": "Aparcamiento mixto. Arquitecto Ribera",
+    "municipio": "Madrid",
+    "barrio": "JUSTICIA",
+    "distrito": "CENTRO",
+    "zona": "7901",
+    "publicas": 318,
+    "residentes": 298,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 318 públicas y 298 para residentes Abierto 24 horas Admite Tarjeta BonoRed Titularidad: Ayuntamiento de Madrid",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=a50e15cbed51c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.7030734062842345,
+     40.418722788943874
+    ]
+   },
+   "properties": {
+    "pk": "13472",
+    "nombre": "Aparcamiento público. Plaza del Carmen",
+    "municipio": "Madrid",
+    "barrio": "SOL",
+    "distrito": "CENTRO",
+    "zona": "7901",
+    "publicas": 450,
+    "residentes": null,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 450 Información sobre accesibilidad: No tiene escaleras adaptadas 1 ascensor 1 aseo accesible en 1&ordf; planta Plaza para minusválidos residentes: 7 Abierto 24 horas Admite Tarjeta BonoRed Titularidad: Ayuntamiento de Madrid",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=8ec881eb5f51c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.70704603703524,
+     40.41845756968
+    ]
+   },
+   "properties": {
+    "pk": "13473",
+    "nombre": "Aparcamiento público. Descalzas",
+    "municipio": "Madrid",
+    "barrio": "SOL",
+    "distrito": "CENTRO",
+    "zona": "7901",
+    "publicas": 400,
+    "residentes": null,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 400 Abierto 24 horas Admite Tarjeta BonoRed Titularidad: Ayuntamiento de Madrid",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=98e77339ae51c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.69580666702734,
+     40.4202104053746
+    ]
+   },
+   "properties": {
+    "pk": "13474",
+    "nombre": "Aparcamiento público. Plaza del Rey",
+    "municipio": "Madrid",
+    "barrio": "JUSTICIA",
+    "distrito": "CENTRO",
+    "zona": "7901",
+    "publicas": 170,
+    "residentes": null,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 170 Información sobre accesibilidad: Si tiene escaleras adaptadas 1 ascensor 3 aseos accesibles (uno por planta): 8 Plaza para minusválidos residentes: 16 Abierto 24 horas Admite Tarjeta BonoRed Titularidad: Ayuntamiento de Madrid",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=d4f881eb5f51c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.69349688854822,
+     40.4560925110791
+    ]
+   },
+   "properties": {
+    "pk": "13475",
+    "nombre": "Aparcamiento mixto. Brasil",
+    "municipio": "Madrid",
+    "barrio": "CUATRO CAMINOS",
+    "distrito": "TETUAN",
+    "zona": "7906",
+    "publicas": 226,
+    "residentes": 402,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 226 públicas y 402 para residentes Abierto 24 horas Titularidad: Ayuntamiento de Madrid",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=fb2e15cbed51c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.691841269615146,
+     40.421397488495096
+    ]
+   },
+   "properties": {
+    "pk": "13476",
+    "nombre": "Aparcamiento mixto. Recoletos",
+    "municipio": "Madrid",
+    "barrio": "RECOLETOS",
+    "distrito": "SALAMANCA",
+    "zona": "7904",
+    "publicas": 102,
+    "residentes": 289,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 102 públicas y 289 para residentes Información sobre accesibilidad: No tiene escaleras adaptadas 1 ascensor en la salida al Paseo de Recoletos 1 aseo accesible Plaza para minusválidos residentes: 10 Abierto 24 horas Titularidad : Ayuntamiento de Madrid Gestión: Empresa Municipal de Transportes (EMT) (más información)",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=283f15cbed51c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.7020861495783635,
+     40.44905426535144
+    ]
+   },
+   "properties": {
+    "pk": "13477",
+    "nombre": "Aparcamiento mixto. Condesa de Gavia",
+    "municipio": "Madrid",
+    "barrio": "CUATRO CAMINOS",
+    "distrito": "TETUAN",
+    "zona": "7906",
+    "publicas": 146,
+    "residentes": 79,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 146 públicas y 79 para residentes El horario de apertura para la parte del aparcamiento rotacional es de lunes a viernes de 9:00h a 20:40h. Sábados de 9:00 a 14:30h. Titularidad: Ayuntamiento de Madrid",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=7e5f15cbed51c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.71001515747525,
+     40.407386591674
+    ]
+   },
+   "properties": {
+    "pk": "13478",
+    "nombre": "Aparcamiento público. Glorieta Puerta de Toledo",
+    "municipio": "Madrid",
+    "barrio": "EMBAJADORES",
+    "distrito": "CENTRO",
+    "zona": "7901",
+    "publicas": 240,
+    "residentes": null,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 240 Abierto 24 horas Titularidad: Subdirección General de Patrimonio - Comunidad de Madrid Teléfonos: Servicio de información de la Comunidad de Madrid: 012 91 580 42 60 (desde fuera de la Comunidad de Madrid)",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=5f477339ae51c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.69157198480319,
+     40.4645483266289
+    ]
+   },
+   "properties": {
+    "pk": "13479",
+    "nombre": "Aparcamiento mixto. José Castán Tobeñas",
+    "municipio": "Madrid",
+    "barrio": "CASTILLEJOS",
+    "distrito": "TETUAN",
+    "zona": "7906",
+    "publicas": 226,
+    "residentes": 43,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 226 públicas y 43 para residentes Información sobre accesibilidad: No tiene escaleras adaptadas No disponde ascensor No disponde de aseos accesible Plazas para minusválidos residentes: 5 Abierto 24 horas Titularidad: Ayuntamiento de Madrid",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=35ce15cbed51c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.69333344796644,
+     40.4564090502234
+    ]
+   },
+   "properties": {
+    "pk": "13515",
+    "nombre": "Aparcamiento mixto. San Germán II (antes General Yagüe)",
+    "municipio": "Madrid",
+    "barrio": "CASTILLEJOS",
+    "distrito": "TETUAN",
+    "zona": "7906",
+    "publicas": 419,
+    "residentes": 713,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 419 públicas y 713 residentes Abierto 24 horas Titularidad: Ayuntamiento de Madrid",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=ee9e15cbed51c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.67012877493573,
+     40.4344244682971
+    ]
+   },
+   "properties": {
+    "pk": "167692",
+    "nombre": "Aparcamiento mixto. San Cayetano",
+    "municipio": "Madrid",
+    "barrio": "GUINDALERA",
+    "distrito": "SALAMANCA",
+    "zona": "7904",
+    "publicas": 222,
+    "residentes": 261,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 222 públicas y 261 para residentes Abierto 24 horas Titularidad: Ayuntamiento de Madrid",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=a284ff632081c010VgnVCM1000000b205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.622514147448957,
+     40.43429571608524
+    ]
+   },
+   "properties": {
+    "pk": "182188",
+    "nombre": "Aparcamiento mixto. Miguel Yuste",
+    "municipio": "Madrid",
+    "barrio": "SIMANCAS",
+    "distrito": "SAN BLAS-CANILLEJAS",
+    "zona": "7920",
+    "publicas": 168,
+    "residentes": 68,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 168 públicas y 68 para residentes Abierto: 24 horas Admite Tarjeta BonoRed Titularidad: Ayuntamiento de Madrid",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=1c15bdc85c01c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.6566922711780356,
+     40.4397163141475
+    ]
+   },
+   "properties": {
+    "pk": "183607",
+    "nombre": "Aparcamiento mixto. Verdaguer y García",
+    "municipio": "Madrid",
+    "barrio": "SAN PASCUAL",
+    "distrito": "CIUDAD LINEAL",
+    "zona": "7915",
+    "publicas": 83,
+    "residentes": 91,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 83 públicas y 91 para residentes Información sobre accesibilidad: No tiene escaleras adaptadas 1 ascensor en la salida a la Calle Verdaguer y garcía 1 aseo accesible en la planta -1 Plaza para minusválidos residentes: 4 Abierto 24 horas Titularidad: Ayuntamiento de Madrid",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=6245bdc85c01c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.7038875277131464,
+     40.40709468568204
+    ]
+   },
+   "properties": {
+    "pk": "183747",
+    "nombre": "Aparcamiento mixto. Casino de la Reina",
+    "municipio": "Madrid",
+    "barrio": "EMBAJADORES",
+    "distrito": "CENTRO",
+    "zona": "7901",
+    "publicas": 135,
+    "residentes": 449,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 135 públicas y 449 para residentes Abierto 24 horas Titularidad: Ayuntamiento de Madrid",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=c5f4bdc85c01c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.67763144165245,
+     40.40255344121901
+    ]
+   },
+   "properties": {
+    "pk": "183748",
+    "nombre": "Aparcamiento mixto. Daoíz y Velarde",
+    "municipio": "Madrid",
+    "barrio": "PACIFICO",
+    "distrito": "RETIRO",
+    "zona": "7903",
+    "publicas": 235,
+    "residentes": 253,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 235 públicas y 253 para residentes Abierto 24 horas Titularidad: Ayuntamiento de Madrid",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=0f85bdc85c01c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.693821482712085,
+     40.40885884341386
+    ]
+   },
+   "properties": {
+    "pk": "19053",
+    "nombre": "Aparcamiento mixto. Sánchez Bustillo",
+    "municipio": "Madrid",
+    "barrio": "EMBAJADORES",
+    "distrito": "CENTRO",
+    "zona": "7901",
+    "publicas": 131,
+    "residentes": 408,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 131 públicas y 408 para residentes Abierto 24 horas Titularidad: Ayuntamiento de Madrid",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=27912c798651c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.67651579058803,
+     40.4588693818589
+    ]
+   },
+   "properties": {
+    "pk": "24193",
+    "nombre": "Aparcamiento mixto. República Dominicana",
+    "municipio": "Madrid",
+    "barrio": "NUEVA ESPAÑA",
+    "distrito": "CHAMARTIN",
+    "zona": "7905",
+    "publicas": 209,
+    "residentes": 892,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 209 públicas y 892 para residentes Abierto 24 horas Titularidad: Ayuntamiento de Madrid",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=aabe6545f951c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.668850975462272,
+     40.40489977502076
+    ]
+   },
+   "properties": {
+    "pk": "24809",
+    "nombre": "Aparcamiento mixto. Fernández Shaw",
+    "municipio": "Madrid",
+    "barrio": "ADELFAS",
+    "distrito": "RETIRO",
+    "zona": "7903",
+    "publicas": 245,
+    "residentes": 350,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 245 públicas y 350 para residentes Abierto 24 horas Titularidad: Ayuntamiento de Madrid",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=0e6e6545f951c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.7119903936183274,
+     40.41840695632423
+    ]
+   },
+   "properties": {
+    "pk": "33440",
+    "nombre": "Aparcamiento mixto. Plaza de Oriente",
+    "municipio": "Madrid",
+    "barrio": "PALACIO",
+    "distrito": "CENTRO",
+    "zona": "7901",
+    "publicas": 242,
+    "residentes": 511,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 242 públicas rotacionales (30 plazas para autobuses) y 511 para residentes Abierto 24 horas Admite Tarjeta BonoRed Este PAR está adherido a la zona de APR Titularidad: Ayuntamiento de Madrid",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=7db12c798651c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.65138632197171,
+     40.4058768185719
+    ]
+   },
+   "properties": {
+    "pk": "36269",
+    "nombre": "Aparcamiento mixto. Encuentro",
+    "municipio": "Madrid",
+    "barrio": "MEDIA LEGUA",
+    "distrito": "MORATALAZ",
+    "zona": "7914",
+    "publicas": 104,
+    "residentes": 550,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 104 públicas y 550 para residentes Abierto 24 horas Titularidad: Ayuntamiento de Madrid",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=c3e12c798651c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.6976113125092684,
+     40.44817621258857
+    ]
+   },
+   "properties": {
+    "pk": "36270",
+    "nombre": "Aparcamiento mixto. Hernani",
+    "municipio": "Madrid",
+    "barrio": "CUATRO CAMINOS",
+    "distrito": "TETUAN",
+    "zona": "7906",
+    "publicas": 115,
+    "residentes": 380,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 115 públicas y 380 residentes Información sobre accesibilidad: No tiene escaleras adptadas Ascensor de salida a la calle Hernai, 68 1 aseo accesible en 1&ordf; planta Plazas para minusválidos residentes. 3 Abierto 24 horas Titularidad: Ayuntamiento de Madrid",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=d0712c798651c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.6956837947248724,
+     40.45251614668263
+    ]
+   },
+   "properties": {
+    "pk": "36271",
+    "nombre": "Aparcamiento mixto. Presidente Carmona",
+    "municipio": "Madrid",
+    "barrio": "CUATRO CAMINOS",
+    "distrito": "TETUAN",
+    "zona": "7906",
+    "publicas": 127,
+    "residentes": 379,
+    "cerrado": false,
+    "horario": "De lunes a domingo servicio ininterrumpido",
+    "transporte": null,
+    "detalle": "Plazas: 127 públicas y 379 para residentes Abierto 24 horas Titularidad: Ayuntamiento de Madrid Teléfono: 91 556 62 26",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=8a412c798651c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.6754840133107027,
+     40.434510199279615
+    ]
+   },
+   "properties": {
+    "pk": "44724",
+    "nombre": "Aparcamiento mixto. Díaz Porlier",
+    "municipio": "Madrid",
+    "barrio": "LISTA",
+    "distrito": "SALAMANCA",
+    "zona": "7904",
+    "publicas": 203,
+    "residentes": 421,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 203 públicas y 421 para residentes Abierto 24 horas Titularidad: Ayuntamiento de Madrid",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=9e69946be351c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.69930167470253,
+     40.4208058791525
+    ]
+   },
+   "properties": {
+    "pk": "52114",
+    "nombre": "Aparcamiento mixto. Pedro Zerolo 'antes denominado Vázquez de Mella'",
+    "municipio": "Madrid",
+    "barrio": "JUSTICIA",
+    "distrito": "CENTRO",
+    "zona": "7913",
+    "publicas": 107,
+    "residentes": 261,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 107 públicas y 261 para residentes. Plazas motos: 6. Información sobre accesibilidad: No tiene escaleras adaptadas 1 ascensor con salida a la Plaza de Vazquez de Mella 1 aseo accesible Plaza para minusválidos residentes: 7 Abierto 24 horas Titularidad: Ayuntamiento de Madrid Gestión: Empresa Municipal de Transportes (EMT) (más información) Teléfonos: Residentes - 91 522 50 29 Rotacional - 91 532 19 10",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=e499946be351c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.6941384720253,
+     40.4530722916738
+    ]
+   },
+   "properties": {
+    "pk": "5517342",
+    "nombre": "Aparcamiento mixto. Orense",
+    "municipio": "Madrid",
+    "barrio": "CUATRO CAMINOS",
+    "distrito": "TETUAN",
+    "zona": "7906",
+    "publicas": 129,
+    "residentes": 663,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 129 públicas y 663 para residentes Información sobre accesibilidad: 1 escalera adaptada No dispone de ascensor 1 aseo accesible Plaza para minusválidos residentes: 5 Abierto 24 horas Titularidad: Ayuntamiento de Madrid Gestión: Empresa Municipal de Transportes (EMT) (más información)",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=eee35ed15bb95210VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.73808787568741,
+     40.4112391063366
+    ]
+   },
+   "properties": {
+    "pk": "5898885",
+    "nombre": "Aparcamiento mixto. Avenida de Portugal",
+    "municipio": "Madrid",
+    "barrio": "PUERTA DEL ANGEL",
+    "distrito": "LATINA",
+    "zona": "7910",
+    "publicas": 428,
+    "residentes": 445,
+    "cerrado": false,
+    "horario": "Horario de apertura de 6:00 h a 22:00 h los días laborables.",
+    "transporte": null,
+    "detalle": "Plazas: 428 públicas y 445 para residentes Informacion sobre accesibilidad: No tiene escalera adaptada Tiene ascensor de salida a Avenida de Portugal, s/n 1 aseo accesible (nivel-3) Plazas para minusválidos residentes: 20 Abierto 24 horas Titularidad: Ayuntamiento de Madrid Gestión: Empresa Municipal de Transportes (EMT) (más información)",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=c313e26f2b3fc210VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.67683406459837,
+     40.4381779662151
+    ]
+   },
+   "properties": {
+    "pk": "59060",
+    "nombre": "Aparcamiento mixto. Avenida de América (intercambiador)",
+    "municipio": "Madrid",
+    "barrio": "PROSPERIDAD",
+    "distrito": "CHAMARTIN",
+    "zona": "7905",
+    "publicas": 261,
+    "residentes": 395,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Información sobre accesibilidad: Tiene escaleras adaptadas Ascensor de salida a la calle Avenida de América, 9 Tiene aseos accesibles Plazas para minusválidos Plazas: 261 públicas y 395 para residentes Abierto 24 horas Titularidad: Ayuntamiento de Madrid",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=3f3bc2c6e051c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.67929374257782,
+     40.4304997416021
+    ]
+   },
+   "properties": {
+    "pk": "6143690",
+    "nombre": "Aparcamiento mixto. Marqués de Salamanca",
+    "municipio": "Madrid",
+    "barrio": "CASTELLANA",
+    "distrito": "SALAMANCA",
+    "zona": "7904",
+    "publicas": 356,
+    "residentes": 70,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 356 públicas y 70 para residentes Información sobre accesibilidad: No tiene escaleras adaptadas 1 ascensor en la salida a la plaza del Marqués de Salamanca 1 aseo accesible en 2&ordf; planta Plaza para minusválidos residentes: 14 Abierto 24 horas Titularidad: Ayuntamiento de Madrid",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=cb5b1b2bb5b61310VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.6776974842015506,
+     40.44429510303696
+    ]
+   },
+   "properties": {
+    "pk": "7393089",
+    "nombre": "Aparcamiento público. Auditorio Nacional de Música (Príncipe de Vergara)",
+    "municipio": "Madrid",
+    "barrio": "CIUDAD JARDIN",
+    "distrito": "CHAMARTIN",
+    "zona": "7905",
+    "publicas": 376,
+    "residentes": null,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 376 Abierto 24 horas Admite la Tarjeta Bono Red Titularidad: Ayuntamiento de Madrid",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=ed88f25e040c4410VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.68611338542774,
+     40.4329452991722
+    ]
+   },
+   "properties": {
+    "pk": "7416748",
+    "nombre": "Aparcamiento mixto. Serrano I",
+    "municipio": "Madrid",
+    "barrio": "CASTELLANA",
+    "distrito": "SALAMANCA",
+    "zona": "7904",
+    "publicas": 307,
+    "residentes": 833,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 307 públicas y 833 para residentes Abierto 24 horas Titularidad: Ayuntamiento de Madrid",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=bd61f94ae1d15410VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.68850808858792,
+     40.4303442290635
+    ]
+   },
+   "properties": {
+    "pk": "7417028",
+    "nombre": "Aparcamiento mixto. Serrano II",
+    "municipio": "Madrid",
+    "barrio": "RECOLETOS",
+    "distrito": "SALAMANCA",
+    "zona": "7904",
+    "publicas": 379,
+    "residentes": 804,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 379 públicas y 804 para residentes Abierto 24 horas Titularidad: Ayuntamiento de Madrid",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=bc096f1c35d15410VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.68965177313431,
+     40.4244268291578
+    ]
+   },
+   "properties": {
+    "pk": "7417052",
+    "nombre": "Aparcamiento mixto. Serrano III",
+    "municipio": "Madrid",
+    "barrio": "RECOLETOS",
+    "distrito": "SALAMANCA",
+    "zona": "7904",
+    "publicas": 261,
+    "residentes": 725,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 261 públicas y 725 para residentes Abierto 24 horas Titularidad: Ayuntamiento de Madrid",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=9a1c6f1c35d15410VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.78414489510692,
+     40.4588137783281
+    ]
+   },
+   "properties": {
+    "pk": "81736",
+    "nombre": "Aparcamiento mixto. Corona Boreal",
+    "municipio": "Madrid",
+    "barrio": "ARAVACA",
+    "distrito": "MONCLOA-ARAVACA",
+    "zona": "7909",
+    "publicas": 125,
+    "residentes": 125,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 125 públicas y 125 para residentes Información sobre accesibilidad: No tiene escaleras adaptadas Ascensor de salida a la calle Pérez de Victoria 2 aseos accesibles (1&ordf; planta) Plazas para minusválidos residentes: 3 Abierto 24 horas Titularidad: Ayuntamiento de Madrid",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=db8bc2c6e051c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.6763215894089827,
+     40.408797321706984
+    ]
+   },
+   "properties": {
+    "pk": "81828",
+    "nombre": "Aparcamiento mixto. Reyes Magos",
+    "municipio": "Madrid",
+    "barrio": "NIÑO JESUS",
+    "distrito": "RETIRO",
+    "zona": "7903",
+    "publicas": 335,
+    "residentes": 359,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 335 públicas o de rotación y 359 para residentes Abierto 24 horas Titularidad: Ayuntamiento de Madrid",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=0dfec2c6e051c010VgnVCM2000000c205a0aRCRD"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.67765536310739,
+     40.4442297702559
+    ]
+   },
+   "properties": {
+    "pk": "88141",
+    "nombre": "Aparcamiento público. Museo de la Ciudad",
+    "municipio": "Madrid",
+    "barrio": "CIUDAD JARDIN",
+    "distrito": "CHAMARTIN",
+    "zona": "7905",
+    "publicas": 147,
+    "residentes": null,
+    "cerrado": false,
+    "horario": null,
+    "transporte": null,
+    "detalle": "Plazas: 147 Abierto 24 horas Titularidad: Ayuntamiento de Madrid",
+    "url": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=bdc7bdc85c01c010VgnVCM2000000c205a0aRCRD"
+   }
+  }
+ ]
+}
