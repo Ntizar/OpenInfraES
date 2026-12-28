@@ -1,0 +1,74 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpenInfraES · Series de transporte</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:21px;max-width:1320px;background:#07101b;color:#e3eff7;font:15px/1.53 system-ui}a,b{color:#22d3ee}em{color:#ffa54b;font-style:normal}nav,section,header,aside{display:flex;flex-wrap:wrap;gap:10px;align-items:center}header{justify-content:space-between;border-bottom:1px solid #264157;padding-bottom:12px}h1{font-size:clamp(28px,4vw,47px);letter-spacing:-.04em;margin:19px 0;line-height:1.13}button,select,input{font:inherit;background:#12273a;color:#e3eff7;border:1px solid #335571;padding:9px 13px;border-radius:8px;max-width:100%}button,select,th{cursor:pointer}button.active{background:#22d3ee;color:#07101b}p,small{color:#b4cadb}article,section div{background:#0d1d2b;padding:15px;border-radius:12px;margin:12px 0}section div{flex:1;min-width:145px}strong{font-size:23px;display:block;color:#22d3ee}input{flex:1;min-width:170px}.box{overflow:auto;max-height:62vh}table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:10px;border-bottom:1px solid #264157;min-width:92px}th{position:sticky;top:0;background:#16364c;color:#b1eef5}td.text,th:first-child{text-align:left}td.text{min-width:132px;max-width:310px;overflow-wrap:anywhere}tbody tr:hover{background:#14314a}td:last-child{color:#ffc58c}aside{justify-content:space-between;margin:9px 0}#chart div{display:grid;grid-template-columns:30% auto 20%;align-items:center;font-size:13px;margin:6px 0;gap:6px}#chart i{height:8px;background:#22d3ee;border-radius:3px}#chart span{text-align:right}#chart label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}h2{font-size:19px;margin:6px 0} [hidden]{display:none!important}@media(max-width:680px){body{padding:10px}nav button{flex:1;min-width:120px}section div{margin:0;min-width:130px}section{margin-top:12px}strong{font-size:18px}}
+</style>
+<header><b>OpenInfra<em>ES</em> &nbsp; / &nbsp; OBSERVATORIO</b><a href="observatorio.html">Volver a los escenarios</a></header>
+<h1>Transporte público en cifras</h1>
+<nav id="tabs"></nav><section id="stats"></section><article><h2 id="title"></h2><p id="method"></p><div id="chart"></div><small id="source"></small></article>
+<nav><input id="query" type="search" placeholder="Buscar por nombre, zona o código" aria-label="Buscar"><select id="area" aria-label="Ámbito"></select><select id="year" aria-label="Ejercicio"><option>2024</option><option>2023</option><option>2022</option></select><button id="save">Exportar CSV</button></nav>
+<aside><span id="status">Abriendo series…</span><small>Pulsa una cabecera para ordenar · — sin dato</small></aside>
+<div class="box"><table><thead id="heads"></thead><tbody id="rows"></tbody></table></div>
+<aside><button id="prev">← Anterior</button><small id="counter"></small><button id="next">Siguiente →</button></aside>
+<p>Edición de diciembre de 2026. Las fuentes tienen coberturas y años distintos. Los contratos, viajes registrados, servicios programados y liquidaciones se consultan por separado. Sin conexión externa salvo al abrir las fuentes.</p>
+<script>
+(async()=>{
+const db=JSON.parse(await new Response(new Blob([Uint8Array.from(atob('DATA_HERE'),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).text())
+const $=id=>document.getElementById(id),fmt=(x,n=0)=>Number.isFinite(x)?x.toLocaleString('de-DE',{minimumFractionDigits:n,maximumFractionDigits:n}):'—',esc=v=>String(v??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),norm=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+const gt='https://crtm.maps.arcgis.com/sharing/rest/content/items/885399f83408473c8d815e40c5e702b7/data',rn='https://ssl.renfe.com/ftransit/Fichero_CER_FOMENTO/fomento_transit.zip',ref=(u,n)=>'<a href="'+u+'">'+n+' ↗</a>',feeds=ref(gt,'CRTM')+' · '+ref(rn,'Renfe')
+const sources={
+ g:['Hacienda','Gasto municipal de viajeros · euros corrientes',3,['INE','Municipio','Provincia','Comunidad','Población','441 €','441 €/hab.','44 €','441 en 2022','441 en 2023','441 en 2024'],'Liquidaciones consolidadas. El programa 441 forma parte del 44. El promedio divide el gasto identificado por la población con liquidación. Para medir evolución se comparan solo ayuntamientos con importe 441 en ambos años. Las filas se conservan aunque falte la liquidación del año elegido. El avance de 2025 carece del detalle 441 necesario. No se incluye toda la financiación regional.',ref('https://serviciostelematicosext.hacienda.gob.es/SGFAL/CONPREL','CONPREL · Hacienda')],
+ ine:['Viajeros INE','Viajeros transportados · series anuales y enero–octubre',0,['Tabla','Servicio o territorio','2022','2023','2024','2025','Ene–oct 2025','Ene–oct 2026','Variación %'],'Totales anuales y acumulados comparables de enero a octubre. Valores mensuales publicados en miles y convertidos a viajes. No sumar categorías anidadas. El INE omite cifras en algunos territorios. 49359 recoge modos nacionales, 49360 autobús urbano por comunidad y 49361 ciudades con metro.',[49359,49360,49361].map(i=>ref('https://www.ine.es/jaxiT3/Tabla.htm?t='+i,i)).join(' · ')],
+ od:['Movilidad OD','Salidas interzonales · tres martes de marzo',-1,['Zona','Municipios de referencia','14/03/23','12/03/24','18/03/25','Pasajero-km 2025','08–09 h 2025','Destinos 2025'],'Viajes estimados por telefonía de todos los modos. Se excluyen trayectos internos y la categoría externo. Las zonas _AM agrupan municipios. Se aplica una correspondencia común y pueden existir cambios de zonificación. Son días concretos y no representan un año.',ref('https://movilidad-opendata.mitma.es/','Transportes · estudios básicos')],
+ routes:['Líneas GTFS','Expediciones programadas por identificador de ruta',0,['Red','ID','Línea','Recorrido','Mar 29/12/26','Dom 03/01/27'],'Se cuentan trip_id con servicio activo y excepciones de calendario. Una ruta puede incluir varios sentidos y recorridos parciales. Las fechas son de periodo navideño. Las cifras no indican vehículos ocupados ni expediciones realizadas.',feeds],
+ stops:['Paradas GTFS','Pasos programados por parada',0,['Red','Parada','Nombre','Mar 29/12/26','Primera mar','Última mar','Dom 03/01/27'],'Expediciones distintas por parada, excluido el final de cada recorrido. Las horas superiores a 24 pertenecen a la madrugada siguiente. La parada puede tener restricciones de subida. No sumar pasos para contar viajeros.',feeds],
+ train:['Aforos Renfe','Subidas y bajadas · referencia histórica de 2018',2,['Código','Estación','Núcleo','Subidas','Bajadas','Franja máxima','Subidas punta'],'Se agregan las franjas publicadas por estación y núcleo. Algunos códigos aparecen en varios núcleos. Estas observaciones históricas no permiten estimar la ocupación actual de cada tren.',ref('https://data.renfe.com/dataset/volumen-de-viajeros-por-franja-horaria-estaciones-de-cercanias','Renfe Data · CC BY 4.0')],
+ contracts:['Contratos','Cataluña · formalizaciones desde 2022',1,['Fecha','Órgano','Expediente','Lote','Descripción','€ sin IVA','Fuente'],'Selección por denominación de transporte escolar, urbano y a demanda. Incluye servicios auxiliares. Se conserva un registro por órgano, expediente y lote con importe positivo interpretable. El importe puede corresponder a varios años. No equivale al gasto ejecutado ni se asigna a municipios.',ref('https://analisi.transparenciacatalunya.cat/d/ybgg-dgi6','PSCP · Generalitat')]
+}
+let key,items,page,col,sign
+const totals=(i)=>items.reduce((z,r)=>z+(r[i]||0),0)
+function show(k){
+ key=k;page=col=0;sign=k==='contracts'?-1:1
+ const [name,title,group,head,method,src]=sources[k]
+ $('year').hidden=k!=='g';$('area').hidden=group<0;$('area').replaceChildren(new Option('Todos los ámbitos',''))
+ if(group>=0)for(let v of [...new Set(db[k].map(x=>x[group]))].sort())$('area').add(new Option(v,v))
+ $('query').value='';$('title').textContent=title;$('method').textContent=method;$('source').innerHTML=src
+ for(let b of $('tabs').children)b.classList.toggle('active',b.textContent===name)
+ $('heads').innerHTML='<tr>'+head.map((x,i)=>'<th data-n="'+i+'">'+x+'</th>').join('')+'</tr>';filter()
+}
+function filter(){
+ const q=norm($('query').value),y=+$('year').value,h=4+3*(y-2022)
+ items=db[key].filter(x=>(!$('area').value||x[sources[key][2]]===$('area').value)&&norm(x.join(' ')).includes(q))
+ let cards=[]
+ if(key==='g'){
+  const pairs=items.filter(x=>x[8]!=null&&x[11]!=null),growth=pairs.reduce((n,x)=>n+x[11],0)/pairs.reduce((n,x)=>n+x[8],0)-1
+  items=items.map(x=>[...x.slice(0,4),x[h],x[h+1],x[h+1]==null?null:x[h+1]/x[h],x[h+2],x[5],x[8],x[11]])
+  const count=items.filter(x=>x[5]!=null).length
+  cards=[[fmt(items.filter(x=>x[4]!=null).length),'liquidaciones '+y],[fmt(count),'con gasto 441'],[count?fmt(totals(5)/totals(4),2):'—','€/habitante · '+y],[fmt(growth*100,2)+' %','2023–24 · '+fmt(pairs.length)+' comparables']]
+ }else if(key==='ine'){
+ items=items.map(x=>[...x,x[6]&&x[7]!=null?100*(x[7]/x[6]-1):null])
+ const r=items[0];if(r)cards=[[r[1],'primera serie del filtro'],[fmt(r[5]),'viajes 2025'],[fmt(r[7]),'enero–octubre 2026'],[fmt(r[8],2)+' %','variación interanual']]
+ }else if(key==='routes')cards=[[fmt(items.length),'rutas del filtro'],[fmt(totals(4)),'expediciones martes'],[fmt(totals(5)),'expediciones domingo']]
+ else if(key==='od')cards=[[fmt(items.length),'zonas'],[fmt(totals(4)),'salidas 18/03/25'],[fmt(totals(6)),'entre 08 y 09 h']]
+ else if(key==='train')cards=[[fmt(items.length),'estaciones por núcleo'],[fmt(totals(3)),'subidas'],[fmt(totals(4)),'bajadas']]
+ else if(key==='stops')cards=[[fmt(items.length),'paradas'],[fmt(items.filter(r=>r[3]>0).length),'con pasos el martes'],[fmt(items.filter(r=>r[6]>0).length),'con pasos el domingo']]
+ else cards=[[fmt(items.length),'registros'],[fmt(new Set(items.map(x=>x[1])).size),'órganos'],[fmt(new Set(items.map(x=>x[1]+"/"+x[2])).size),'expedientes por nombre de órgano']]
+ $('stats').innerHTML=cards.map(([v,l])=>'<div><strong>'+esc(v)+'</strong>'+esc(l)+'</div>').join('')
+ const i={routes:4,train:3,od:4,stops:3,g:5}[key],top=i==null?[]:items.filter(x=>x[i]>0).sort((a,b)=>b[i]-a[i]).slice(0,5)
+ $('chart').innerHTML=top.length?'<small>Primeros cinco · '+sources[key][3][i]+'</small>'+top.map(x=>'<div><label>'+esc(key==='routes'?x[2]+' '+x[3]:key==='stops'?x[2]:x[1])+'</label><i style="width:'+100*x[i]/top[0][i]+'%"></i><span>'+fmt(x[i])+'</span></div>').join(''):''
+ sort()
+}
+function sort(){items.sort((a,b)=>a[col]==null?(b[col]==null?0:1):b[col]==null?-1:sign*(typeof a[col]==='number'?a[col]-b[col]:String(a[col]).localeCompare(String(b[col]),'es',{numeric:true})));page=0;draw()}
+function draw(){
+ $('rows').innerHTML=items.slice(page*50,page*50+50).map(r=>'<tr>'+r.map((v,i)=>'<td class="'+(typeof v==='string'?'text':'')+'">'+(key==='contracts'&&i===6&&/^https:\/\/contractaciopublica.cat\/[a-zA-Z0-9_/-]+$/.test(v)?ref(v,'Ficha'):typeof v==='number'?fmt(v,Number.isInteger(v)?0:2):esc(v))+'</td>').join('')+'</tr>').join('')
+ $('status').textContent=fmt(items.length)+' registros';$('counter').textContent=(items.length?page+1:0)+' / '+Math.ceil(items.length/50)
+ $('prev').disabled=!page;$('next').disabled=(page+1)*50>=items.length;document.querySelector('.box').scrollTop=0
+}
+$('heads').onclick=e=>{if(e.target.dataset.n==null)return;const i=+e.target.dataset.n;sign=i===col?-sign:-1;col=i;sort()}
+$('next').onclick=()=>{page++;draw()};$('prev').onclick=()=>{page--;draw()}
+$('year').onchange=$('area').onchange=$('query').oninput=filter
+$('save').onclick=()=>{const csv=[sources[key][3],...items].map(r=>r.map(v=>typeof v==='number'?String(+v.toFixed(5)).replace('.',','):'"'+(/^\s*[+=@-]/.test(v)?"'":"")+String(v??'').replaceAll('"','""')+'"').join(';')).join('\n')
+const a=document.createElement('a');a.download='OpenInfraES-'+key+(key==='g'?$('year').value:'')+'.csv';a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+for(let k in sources){let b=document.createElement('button');b.textContent=sources[k][0];b.onclick=()=>show(k);$('tabs').append(b)}
+show('g')
+})().catch(e=>{document.getElementById('status').textContent='Error de carga. Utiliza un navegador actualizado.';console.error(e)})
+</script></html>
