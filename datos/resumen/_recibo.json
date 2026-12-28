@@ -1,46 +1,76 @@
 {
  "paso": 0.05,
- "generado": "2026-12-28T06:42:40Z",
+ "generado": "2026-12-28T07:42:42Z",
  "capas": {
-  "nucleos": {
-   "total": 37469,
-   "celdas": 12203,
-   "bytes": 182563
+  "crtm-disuasion": {
+   "total": 71,
+   "celdas": 51,
+   "bytes": 823
   },
-  "trafico-estaciones": {
-   "total": 1547,
-   "celdas": 770,
-   "bytes": 11249
+  "crtm-metro": {
+   "total": 293,
+   "celdas": 30,
+   "bytes": 511
   },
-  "trafico-madrid-estaciones-anual": {
-   "total": 3187,
-   "celdas": 236,
-   "bytes": 3740
+  "crtm-cercanias": {
+   "total": 111,
+   "celdas": 71,
+   "bytes": 1127
   },
-  "dgt-electrolineras": {
-   "total": 12144,
-   "celdas": 2793,
-   "bytes": 41705
+  "crtm-ligero": {
+   "total": 57,
+   "celdas": 8,
+   "bytes": 177
   },
-  "paradas-autobus": {
-   "total": 207881,
-   "celdas": 8934,
-   "bytes": 134875
+  "crtm-accesos": {
+   "total": 1035,
+   "celdas": 77,
+   "bytes": 1238
   },
-  "carburantes": {
-   "total": 11466,
-   "celdas": 4328,
-   "bytes": 64656
+  "crtm-vestibulos": {
+   "total": 486,
+   "celdas": 77,
+   "bytes": 1230
+  },
+  "crtm-andenes": {
+   "total": 1000,
+   "celdas": 84,
+   "bytes": 1346
+  },
+  "crtm-emt": {
+   "total": 4966,
+   "celdas": 25,
+   "bytes": 463
+  },
+  "crtm-interurbanos": {
+   "total": 8716,
+   "celdas": 408,
+   "bytes": 6356
+  },
+  "crtm-urbanos": {
+   "total": 3482,
+   "celdas": 86,
+   "bytes": 1421
+  },
+  "crtm-oficinas": {
+   "total": 24,
+   "celdas": 15,
+   "bytes": 285
+  },
+  "crtm-venta": {
+   "total": 1295,
+   "celdas": 252,
+   "bytes": 3851
   },
   "gtfsrt": {
-   "total": 499,
+   "total": 477,
    "celdas": 222,
-   "bytes": 3337
+   "bytes": 3345
   },
   "calidad-aire-vivo": {
-   "total": 528,
-   "celdas": 409,
-   "bytes": 6162
+   "total": 529,
+   "celdas": 410,
+   "bytes": 6177
   },
   "incendios-activos": {
    "total": 14,
@@ -52,25 +82,20 @@
    "celdas": 74,
    "bytes": 1178
   },
-  "patrimonio-ign": {
-   "total": 20116,
-   "celdas": 8157,
-   "bytes": 121286
+  "madrid-aparcamientos-pr": {
+   "total": 5,
+   "celdas": 5,
+   "bytes": 142
   },
-  "ciudad-cementerios": {
-   "total": 19242,
-   "celdas": 10468,
-   "bytes": 155952
+  "madrid-aparcamientos-pub": {
+   "total": 58,
+   "celdas": 7,
+   "bytes": 176
   },
-  "ciudad-docencia": {
-   "total": 33232,
-   "celdas": 5452,
-   "bytes": 81906
-  },
-  "cimas-ign": {
-   "total": 14793,
-   "celdas": 6370,
-   "bytes": 94694
+  "madrid-aparcamientos-par": {
+   "total": 234,
+   "celdas": 13,
+   "bytes": 270
   },
   "portus-estaciones": {
    "total": 241,
@@ -78,9 +103,9 @@
    "bytes": 2492
   },
   "opensky-vuelos": {
-   "total": 300,
-   "celdas": 273,
-   "bytes": 4086
+   "total": 318,
+   "celdas": 294,
+   "bytes": 4410
   }
  }
 }

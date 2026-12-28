@@ -1,1 +1,20 @@
-{"titulo":"CRTM · Oficinas de gestión TTP","fuente":"CRTM","editor":"CRTM","licencia":"LDA CRTM","condiciones":"https://www.crtm.es/licencia-de-uso/","descargado":"2026-12-28","url":"https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/OOGG/FeatureServer/0","servicios":["https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/OOGG/FeatureServer/0"],"actualizado":"2026-03-25","metodo":"ArcGIS REST · Powered by CRTM · datos explotados. Asignación por punto en ZT84. ","features":24,"fichero":"crtm-oficinas.geojson","bytes":5747,"sha256":"f5af9229bb06c71b387cdd60f4eb43261a9c545fda2fac052424d289ada5e70e"}
+{
+ "titulo": "CRTM · Oficinas de gestión TTP",
+ "fuente": "CRTM",
+ "editor": "CRTM",
+ "licencia": "LDA CRTM",
+ "condiciones": "https://www.crtm.es/licencia-de-uso/",
+ "descargado": "2026-12-28",
+ "url": "https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/OOGG/FeatureServer/0",
+ "servicios": [
+  "https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/OOGG/FeatureServer/0"
+ ],
+ "actualizado": "2026-03-25",
+ "metodo": "ArcGIS REST · Powered by CRTM · datos explotados. Asignación por punto en ZT84. ",
+ "features": 24,
+ "fichero": "crtm-oficinas.geojson",
+ "bytes": 5747,
+ "sha256": "f5af9229bb06c71b387cdd60f4eb43261a9c545fda2fac052424d289ada5e70e",
+ "huella_de": "crtm-oficinas.geojson",
+ "sellado": "2026-12-28T07:44:30+00:00"
+}

@@ -1,1 +1,20 @@
-{"titulo":"CRTM · Estaciones de Metro Ligero","fuente":"CRTM","editor":"CRTM","licencia":"LDA CRTM","condiciones":"https://www.crtm.es/licencia-de-uso/","descargado":"2026-12-28","url":"https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M10_Red/FeatureServer/0","servicios":["https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M10_Red/FeatureServer/0"],"actualizado":"2026-12-16","metodo":"ArcGIS REST · Powered by CRTM · datos explotados. Asignación por punto en ZT84. ","features":57,"fichero":"crtm-ligero.geojson","bytes":13265,"sha256":"e7458c93881f651b2a073a786b989536653f013207f9fb7713e2ce85f1f0333d"}
+{
+ "titulo": "CRTM · Estaciones de Metro Ligero",
+ "fuente": "CRTM",
+ "editor": "CRTM",
+ "licencia": "LDA CRTM",
+ "condiciones": "https://www.crtm.es/licencia-de-uso/",
+ "descargado": "2026-12-28",
+ "url": "https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M10_Red/FeatureServer/0",
+ "servicios": [
+  "https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M10_Red/FeatureServer/0"
+ ],
+ "actualizado": "2026-12-16",
+ "metodo": "ArcGIS REST · Powered by CRTM · datos explotados. Asignación por punto en ZT84. ",
+ "features": 57,
+ "fichero": "crtm-ligero.geojson",
+ "bytes": 13265,
+ "sha256": "e7458c93881f651b2a073a786b989536653f013207f9fb7713e2ce85f1f0333d",
+ "huella_de": "crtm-ligero.geojson",
+ "sellado": "2026-12-28T07:44:30+00:00"
+}

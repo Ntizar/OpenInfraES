@@ -1,1 +1,20 @@
-{"titulo":"CRTM · Paradas urbanas de otros municipios","fuente":"CRTM","editor":"CRTM","licencia":"LDA CRTM","condiciones":"https://www.crtm.es/licencia-de-uso/","descargado":"2026-12-28","url":"https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M9_Red/FeatureServer/0","servicios":["https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M9_Red/FeatureServer/0"],"actualizado":"2026-12-16","metodo":"ArcGIS REST · Powered by CRTM · datos explotados. Asignación por punto en ZT84. ","features":3482,"fichero":"crtm-urbanos.geojson","bytes":881190,"sha256":"e187d5d5b1ff8bdaef1808e199957ff4d791697cf570c91047e0bd63746aac32"}
+{
+ "titulo": "CRTM · Paradas urbanas de otros municipios",
+ "fuente": "CRTM",
+ "editor": "CRTM",
+ "licencia": "LDA CRTM",
+ "condiciones": "https://www.crtm.es/licencia-de-uso/",
+ "descargado": "2026-12-28",
+ "url": "https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M9_Red/FeatureServer/0",
+ "servicios": [
+  "https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M9_Red/FeatureServer/0"
+ ],
+ "actualizado": "2026-12-16",
+ "metodo": "ArcGIS REST · Powered by CRTM · datos explotados. Asignación por punto en ZT84. ",
+ "features": 3482,
+ "fichero": "crtm-urbanos.geojson",
+ "bytes": 881190,
+ "sha256": "e187d5d5b1ff8bdaef1808e199957ff4d791697cf570c91047e0bd63746aac32",
+ "huella_de": "crtm-urbanos.geojson",
+ "sellado": "2026-12-28T07:44:30+00:00"
+}

@@ -1,1 +1,20 @@
-{"titulo":"CRTM · Estaciones de Cercanías","fuente":"CRTM","editor":"CRTM","licencia":"LDA CRTM","condiciones":"https://www.crtm.es/licencia-de-uso/","descargado":"2026-12-28","url":"https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M5_Red/FeatureServer/0","servicios":["https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M5_Red/FeatureServer/0"],"actualizado":"2026-12-16","metodo":"ArcGIS REST · Powered by CRTM · datos explotados. Asignación por punto en ZT84. ","features":111,"fichero":"crtm-cercanias.geojson","bytes":24977,"sha256":"6961ee3c3502ed5f036613846292b77ad048f254be1d5adb3bc4932d069f7c55"}
+{
+ "titulo": "CRTM · Estaciones de Cercanías",
+ "fuente": "CRTM",
+ "editor": "CRTM",
+ "licencia": "LDA CRTM",
+ "condiciones": "https://www.crtm.es/licencia-de-uso/",
+ "descargado": "2026-12-28",
+ "url": "https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M5_Red/FeatureServer/0",
+ "servicios": [
+  "https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/M5_Red/FeatureServer/0"
+ ],
+ "actualizado": "2026-12-16",
+ "metodo": "ArcGIS REST · Powered by CRTM · datos explotados. Asignación por punto en ZT84. ",
+ "features": 111,
+ "fichero": "crtm-cercanias.geojson",
+ "bytes": 24977,
+ "sha256": "6961ee3c3502ed5f036613846292b77ad048f254be1d5adb3bc4932d069f7c55",
+ "huella_de": "crtm-cercanias.geojson",
+ "sellado": "2026-12-28T07:44:30+00:00"
+}

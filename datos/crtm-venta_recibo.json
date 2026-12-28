@@ -1,1 +1,20 @@
-{"titulo":"CRTM · Puntos de venta TTP","fuente":"CRTM","editor":"CRTM","licencia":"LDA CRTM","condiciones":"https://www.crtm.es/licencia-de-uso/","descargado":"2026-12-28","url":"https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/PtosVenta/FeatureServer/0","servicios":["https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/PtosVenta/FeatureServer/0"],"actualizado":"2026-03-25","metodo":"ArcGIS REST · Powered by CRTM · datos explotados. Asignación por punto en ZT84. ","features":1295,"fichero":"crtm-venta.geojson","bytes":245425,"sha256":"79270aa7e75caea165324614fcb6360270242fe2448bcb3182074fd44f4bb14b"}
+{
+ "titulo": "CRTM · Puntos de venta TTP",
+ "fuente": "CRTM",
+ "editor": "CRTM",
+ "licencia": "LDA CRTM",
+ "condiciones": "https://www.crtm.es/licencia-de-uso/",
+ "descargado": "2026-12-28",
+ "url": "https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/PtosVenta/FeatureServer/0",
+ "servicios": [
+  "https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/PtosVenta/FeatureServer/0"
+ ],
+ "actualizado": "2026-03-25",
+ "metodo": "ArcGIS REST · Powered by CRTM · datos explotados. Asignación por punto en ZT84. ",
+ "features": 1295,
+ "fichero": "crtm-venta.geojson",
+ "bytes": 245425,
+ "sha256": "79270aa7e75caea165324614fcb6360270242fe2448bcb3182074fd44f4bb14b",
+ "huella_de": "crtm-venta.geojson",
+ "sellado": "2026-12-28T07:44:30+00:00"
+}
