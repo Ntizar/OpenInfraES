@@ -12,3 +12,26 @@ Python 3.12 con osmium, scipy, numpy, pyshp, shapely, pyproj y openpyxl. En una 
 - Las IMD son de la DGC estatal y de la Comunidad de Madrid. Cada estación se vincula a los dos segmentos de sentidos opuestos más próximos con la misma referencia vial. Verificar calzadas, colectoras y obras. Carriles OSM en cada sentido. La configuración de catálogo se muestra separada cuando difiere.
 - Índice por sentido = (IMD 2024 × 0,07 / carriles totales + incremento horario del sentido / carriles del sentido) / 1800. Se publica el mayor de ambos. Incremento central medio de las tres conexiones. Envolvente al 100 % con 6–8,5 % de concentración horaria, 2000–1600 veh/h/carril, 34–58 % coche, 1,35–1,18 personas/coche y mínimo o máximo por origen y sentido. No son aforos de punta ni intervalos probabilísticos. El índice no mide demora.
 - EMT Madrid, demanda por línea y franja, 13 líneas seleccionadas. La E5 corresponde al identificador 405 en GTFS. Renfe CC BY 4.0 subidos y bajados por estación y franja en 2018. Powered by CRTM · datos explotados provisionales de Metro de toda la red. Estas referencias no equivalen a validaciones por estación de Metro y no se usan como aforos viarios.
+
+## Escenario personalizado
+
+Abrir `?estudio=movilidad&modo=simular` o invocar `es.movilidad.simular`
+con `{"berrocales":10000,"anio":2030,"coche":46,"tp":30}`.
+Son hipótesis de viviendas adicionales ocupadas. Al especificar cualquier
+desarrollo, los omitidos valen cero. El año solo afecta al crecimiento compuesto
+de la IMD desde 2024. Fijar comparación conserva la primera corrida en el CSV.
+
+Se multiplican viviendas, tamaño de hogar y viajes por persona. La fracción
+externa de 08 a 09 h se toma del distrito de referencia. Se reescala por
+desarrollo la asignación fija a secciones según coches diarios relativos al
+escenario completo. Se conserva el reparto por sentido agregado. El fondo se
+reparte uniformemente por carril. El índice es la relación demanda/capacidad
+del sentido más exigido. No modela colas, cambios de ruta ni tráfico inducido.
+El contraste 2024 aplica un año de crecimiento a 2023. El bus descuenta plazas
+útiles libres y P+R descuenta plazas disponibles al inicio, sin rotación.
+El acceso en coche al P+R no forma parte de la asignación.
+
+Con `{"zona":"7906","viviendas":1000}` se calcula solo demanda. Fuera
+de Vicálvaro y Villa de Vallecas se utilizan pares externos publicados EDM
+2018 con cobertura parcial. Si faltan todos, la demanda horaria queda nula.
+Pruebas con `python -m unittest scripts.test_escenarios_movilidad`.
