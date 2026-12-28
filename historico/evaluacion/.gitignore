@@ -1,0 +1,19 @@
+# Entradas, cachés y resultados locales del estudio. Solo se versionan vistas revisadas.
+__pycache__/
+conprel2023/
+*.accdb
+*.zip
+*.gz
+*.osm.pbf
+*.bin
+*.tmp
+*.csv
+20??tb_*
+*.json
+!params.json
+!cortes.json
+red
+routes.txt
+points.txt
+snap.txt
+OpenInfraES-*.html
