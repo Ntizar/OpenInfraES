@@ -254,6 +254,9 @@ CATEGORIAS = (
      r"altitud|elevaci[oó]n|perfil topogr[aá]fico|desnivel|mdt|lidar|geolog\w*|geode|magna|igme|corine|siose|bosque|hermes|"
      r"wms|wfs|wcs|ogc|idee|cnig|ortofotos?|geogr[aá]fic\w*|capas? remotas?)\b",
      ("es.geo.federada", "es.punto.resumen", "es.punto.inundacion")),
+    ("telefonia_od",
+     r"\b(od|origen.destino|telefon[ií]a|viajes|desplazamientos|flujos de movilidad|matri(?:z|ces) de movilidad)\b",
+     ("es.movilidad.od",)),
     ("simular_movilidad",
      r"\b(sureste|berrocales|ahijones|cerros|valdecarros|cañaveral|viviendas|saturaci[oó]n|simular movilidad|demanda residencial)\b",
      ("es.movilidad.simular",)),

@@ -48,6 +48,7 @@ class TestCobertura(unittest.TestCase):
 
 class TestPreguntas(unittest.TestCase):
     CASOS = [
+        ("¿Cuántos viajes de Vicálvaro a Chamartín el sábado a las 8?", "es.movilidad.od"),
         ("Tiques de la zona SER", "es.movilidad.tablas"),
         ("Viajeros del CRTM en noviembre", "es.movilidad.crtm"),
         ("Aparca+T en Las Rozas", "es.movilidad.zona"),
