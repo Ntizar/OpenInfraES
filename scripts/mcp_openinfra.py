@@ -5236,6 +5236,23 @@ def from_despues(desde, hasta):
 
 from scripts import linea_od
 
+from scripts import laboratorio as lab_madrid
+
+def t_movilidad_laboratorio(args):
+    tool="es.movilidad.laboratorio"
+    try:
+        r=lab_madrid.run(args)
+    except ValueError as exc:
+        return error(tool,str(exc))
+    if "linea" in args:
+        text=f"{r['nombre']} · viajes y buses reales en marzo {r['marzo'][:2]}, noviembre {r['noviembre'][:2]}. "
+    else:
+        b=r["seleccion"]
+        text=(f"{r['evaluados']} corredores viables. {b['origen']} ↔ {b['destino']} · intervalo {b['intervalo']} min, "
+              f"{b['flota']} buses, {b['viajeros']:.1f} viajes/h simulados, {b['coches']:.1f} desde conductor. ")
+    return responder(tool,text+r["aviso"],r,["movilidad-espacial"])
+
+
 def t_movilidad_espacial(args):
     tool="es.movilidad.espacial"
     folder=RAIZ/"historico/espacial"
@@ -6068,6 +6085,12 @@ HERRAMIENTAS = [
             },
             "required": ["codigos"],
         },
+    },
+    {
+        "name":"es.movilidad.laboratorio","fn":t_movilidad_laboratorio,
+        "ejemplo":{"perfil":"laborable","hora":8,"max_buses":8},
+        "description":"Madrid. Optimizar corredores bidireccionales hipotéticos por coches, viajeros o eficiencia. Distritos 7901–7921, intervalos en minutos, cobertura en %, sin_directo filtra ausencia EMT en ambos sentidos. Cadenas potenciales, modos y vías sin validación causal. Para oferta real y comparación antes/después usar solo linea comercial EMT.",
+        "inputSchema":lab_madrid.SCHEMA,
     },
     {
         "name":"es.movilidad.espacial","fn":t_movilidad_espacial,

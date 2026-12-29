@@ -23,3 +23,29 @@ Las URL de descarga son mutables. Comparar SHA-256 con historico/espacial/resume
 Regresión ridge sobre log(1+viajes), penalización 5. Base de dos variables (salidas y paradas), ampliada con población, potencial bruto y ponderado, proporción con alternativa ferroviaria, proporción interna y cobertura ferroviaria de celdas. Cinco particiones de líneas con semilla 42, normalización solo en entrenamiento. BR1, SE833, 159 y E5 quedan fuera de todo ajuste. Ya se conocían sus resultados históricos, por lo que se requiere una prueba prospectiva independiente. MAE en viajes/h y WAPE en porcentaje. Noviembre reutiliza las predicciones de marzo y mide transferencia.
 
 Pendiente recuperar GTFS coetáneo, contrastar otros horarios y festivos, validar ocupación y sustitución del coche con aforos independientes por tramo. No usar para atribuir tráfico retirado. Mantener separado de es.movilidad.linea.
+
+## Laboratorio de corredores y oferta real
+
+Abrir `?estudio=movilidad&modo=od&laboratorio=1`. MCP y chat usan es.movilidad.laboratorio. Ejemplos de argumentos independientes
+
+    {"linea":"SE833"}
+    {"perfil":"laborable","hora":8,"sin_directo":true,"max_buses":8}
+    {"origen":"7912","destino":"7913","perfil":"domingo","hora":12,"objetivo":"eficiencia"}
+
+### Flota y contraste histórico
+
+El generador historia.py cruza [dotación comercial EMT](https://datos.emtmadrid.es/dataset/03c64a21-3ee8-461a-9f9a-cb4c727a41be) y demanda por línea interna, fecha de servicio y franja natural 8. Solo pares completos con dotación positiva. Un autobús activo en algún momento de la franja cuenta como una unidad comercial. No mide expediciones, plazas, ocupación ni horas efectivas de operación. Procedencia y huellas en descargar.sh e historia.json. Semana del 18 al 24 de marzo de 2025 y dos martes de noviembre del primer año observado de BR1 y SE833 en pares [viajes, buses]. Los vectores marzo y noviembre contienen medias reales de viajes, buses y estimaciones de flota y mixto, en ese orden.
+
+El contraste logarítmico usa la misma penalización y las mismas reservas que el espacial. Solo flota incluye log de autobuses reales. Mixto añade log(1+población), log(1+potencial), porcentaje interno y porcentaje con alternativa ferroviaria de la malla anterior. Se entrena en marzo y se evalúa en líneas excluidas de marzo y noviembre usando la flota del periodo correspondiente. La geometría sigue siendo posterior. La dotación responde a la demanda prevista, por lo que este ajuste no identifica elasticidades de frecuencia. No sustituye una reconstrucción GTFS de cada fecha.
+
+Eventos exploratorios en BR1 y SE833. Día cero es la primera demanda H08 de 2023–25, no una certificación de inauguración. Ventana de 28 días desde ese día, cada laborable con datos se empareja con su homólogo 28 días antes, calendario de referencia de la línea 001 para el periodo previo. Entre las líneas con observaciones completas se eligen hasta cinco con mayor intersección superior al 5 % de las celdas del piloto a 400 m. Las de intersección nula son controles. Cambio ajustado = media posterior de vecinas − media previa de vecinas × cociente posterior/previo del control. Se comparan totales de línea, no solo el tramo común. No se verifican tendencias paralelas. Calendario, cambios simultáneos de flota y geometría posterior impiden una lectura causal.
+
+### Escenarios y límites
+
+- Hasta 210 pares no ordenados, ambos sentidos con datos completos, excluidos viajes internos. Para un origen fijo se comprueban los otros 20. El filtro sin directo requiere cero expediciones EMT en ambos sentidos según el calendario base posterior. Puede existir una buena alternativa ferroviaria. No mide demanda insatisfecha observada.
+- Dos terminales teóricas por corredor. Distancia aproximada entre centros ponderados por residentes × 1,3. Bus a 20 km/h, 10 minutos de regulación por ciclo, 70 plazas, 5/10/15/20/30 min entre salidas o intervalo fijo vía MCP. Flota redondeada al alza. Se maximiza por separado cada corredor y se ordenan hasta diez. Eficiencia en viajes por hora por bus. Sin optimización conjunta de red, paradas o costes.
+- Conductor según EDM o su ajuste por par. Transporte público distribuido según peso de origen entre no conductores. Pesos de EMT, Metro incluido ligero, Cercanías y resto de TP de raíz de expediciones, 3, 2 y 1 respectivamente. El ferrocarril requiere una línea común próxima a alguna celda en cada distrito. Fracción residual a pie exp(−km/1,6), bicicleta 0,12 exp(−km/8), resto otros. Supuestos sin aforo modal por par.
+- Captación de conductor y TP con logit de 0,06 por minuto sobre diferencia de tiempos, cobertura común y tope proporcional de capacidad por sentido. Velocidades y penalizaciones de referencia en scripts/laboratorio.py. Un conductor equivale a un coche en el escenario. Proyección de rutas de od/rutas-od.json sin sumar vías. Los aforos municipales de 2025 por nombre de vía son referencias de intensidad diaria, sin asignación al tramo ni descuento de tráfico.
+- Para A→B→C→A se calcula por día el mínimo de tres flujos a h, h+4 y h+7 y se promedian las cotas. Solo hasta h=16 con todos los datos. No permite conocer motivos, identidades o viajes encadenados efectivos. Cada alternativa comparte flujos con otras y no se suma.
+
+Comprobar con python -m unittest scripts.test_laboratorio scripts.test_espacial scripts.test_chat_router scripts.test_linea_od scripts.test_od_dias. Pendientes una validación independiente de sustitución modal, trazados operativos y tiempos por itinerario.
