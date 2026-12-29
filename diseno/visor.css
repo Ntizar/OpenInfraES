@@ -1170,3 +1170,11 @@ html[data-tema="claro"] :is(#panel-dato,#capas,#territorial) :is(summary,.carpet
 #mov-od label:nth-child(3){grid-row:3}
 #mov-od label:nth-child(6),#mov-od label:nth-child(7){grid-row:4}
 #mov-od .swap{grid-row:5}
+#mov-linea{background:var(--panel-solido);border:1px solid var(--borde);border-radius:var(--radio);padding:4px 12px;margin:6px 0}
+#mov-linea summary{font-weight:650;color:var(--cian)}
+#mov-linea form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+#mov-linea label{display:flex;flex-direction:column;justify-content:space-between}
+#mov-linea input{width:100%;margin-top:5px;font-size:16px}
+#mov-linea form button{background:var(--cian);color:var(--contraste);align-self:end;font-weight:650}
+#mov-linea>strong{white-space:normal;display:block}
+#mov-linea p{font-size:14px}
