@@ -395,9 +395,9 @@ function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTr
   if(odParams.has("hora")&&/^(?:-1|[0-9]|1[0-9]|2[0-3])$/.test(odParams.get("hora")))hourOD.selectedIndex=Number(odParams.get("hora"))+1;
   let timerOD;
   let linesOD;
-  const playOD=add(odPanel,"button","▶ Recorrer 24 h");
+  const playOD=add(odPanel,"button","Recorrer 24 h");
   function pauseOD(){
-    clearInterval(timerOD);timerOD=null;playOD.textContent="▶ Recorrer 24 h";
+    clearInterval(timerOD);timerOD=null;playOD.textContent="Recorrer 24 h";
   }
   playOD.onclick=()=>{
     if(timerOD)return pauseOD();
@@ -413,6 +413,92 @@ function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTr
   const odRank=add(el("odResult").parentNode,"div","");
   odRank.id="mov-odRank";
   odResult.before(odRank);
+  // La simulación y el chat consumen el mismo cálculo publicado en MCP.
+  const lineBox=add(odRank.parentNode,"details","");
+  odRank.before(lineBox);
+  lineBox.id="mov-linea";
+  lineBox.hidden=true;
+  lineBox.open=odParams.get("linea")==="1";
+  add(lineBox,"summary","Simular una nueva línea");
+  const endpoints=add(lineBox,"strong","");
+  add(lineBox,"p","Un sentido, perfil A. Cambia origen y destino en el mapa. Los tiempos y la cobertura son supuestos editables. Las paradas se aplican al cálculo, el mapa une los extremos.");
+  const middle=add(lineBox,"div","");
+  const insert=add(lineBox,"button","+ Distrito intermedio");
+  const fields=add(lineBox,"form","");
+  const controls={};
+  for(const [id,title,value,min,max,step] of [
+    ["actual","Tiempo actual en transporte público (min)",45,1,240,1],
+    ["bordo","Nueva línea a bordo (min)",22,1,240,1],
+    ["acceso","Acceso y salida (min)",10,0,120,1],
+    ["frecuencia","Intervalo (min)",10,1,120,1],
+    ["plazas","Plazas por vehículo",70,1,3000,1],
+    ["cobertura","Viajes al alcance (%)",30,0,100,1],
+    ["beta","Sensibilidad por minuto",.04,.001,.2,.001]]){
+    const input=add(add(fields,"label",title),"input","");
+    Object.assign(input,{type:"number",required:true,min,max,step,value});
+    controls[id]=input;
+  }
+  add(fields,"button","Calcular escenario").type="submit";
+  const resultLine=add(lineBox,"div","");
+  resultLine.setAttribute("aria-live","polite");
+  let jobLine=0;
+  function resetLine(){jobLine++;resultLine.replaceChildren();}
+  lineBox.oninput=resetLine;
+  insert.onclick=()=>{
+    if(middle.children.length>=6)return;
+    const row=add(middle,"div","");
+    const stop=add(row,"select","");
+    stop.setAttribute("aria-label","Distrito intermedio");
+    stop.add(new Option("Selecciona distrito",""));
+    districts.forEach(id=>stop.add(new Option(zones[id].p.nombre,id)));
+    add(row,"button","Quitar").onclick=()=>{row.remove();resetLine();};
+    resetLine();
+  };
+  fields.onsubmit=async event=>{
+    event.preventDefault();pauseOD();resetLine();
+    const id=jobLine;
+    const args=Object.fromEntries(Object.entries(controls).map(([k,input])=>[k,input.valueAsNumber]));
+    args.hora=+hourOD.value-1;
+    args.perfil=["laborable","martes","miercoles","jueves","viernes","sabado","domingo","lunes"][dayA.value];
+    args.paradas=[districts[originOD.value],...Array.from(middle.querySelectorAll("select"),s=>s.value),districts[destOD.value]];
+    if(args.hora<0){resultLine.textContent="Selecciona una hora de salida.";return;}
+    if(args.paradas.includes("")||new Set(args.paradas).size!==args.paradas.length){resultLine.textContent="Elige distritos distintos y completa las paradas.";return;}
+    resultLine.textContent="Calculando…";
+    try{
+      const response=await fetch("mcp",{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({jsonrpc:"2.0",id,method:"tools/call",params:{name:"es.movilidad.linea",arguments:args}})});
+      if(!response.ok)throw Error();
+      const {result}=await response.json();
+      if(id!==jobLine)return;
+      if(result?.isError){resultLine.textContent=result.content[0].text;return;}
+      const r=result.structuredContent||result.structuredData;
+      resultLine.replaceChildren();
+      add(resultLine,"h3",r.paradas.join(" → "));
+      const pair=(title,value)=>{
+        const row=add(resultLine,"div","");
+        row.className="pair";add(row,"span",title);add(row,"strong",fmt(value));
+      };
+      pair("Viajeros estimados por hora",r.viajeros);
+      pair("Desde otros servicios públicos",r.desde_tp);
+      pair("Coches potencialmente retirados por hora",r.vehiculos);
+      pair("Demanda sin atender por hora",r.demanda-r.viajeros);
+      add(resultLine,"p",r.aviso);
+      add(resultLine,"h3","Coches retirados por vía y hora");
+      for(const [via,v] of r.vias.slice(0,8))pair(via,v);
+      const csv=add(resultLine,"button","Todas las vías · CSV");
+      csv.onclick=()=>descargar("Escenario-linea.csv","\ufeffvia;coches_h\r\n"+r.vias.map(([n,v])=>'"'+n.replace(/^[=+@-]/,"' $&").replaceAll('"','""')+'";'+v.toFixed(3).replace(".",",")).join("\r\n"),"text/csv");
+      const info=add(resultLine,"details","");
+      add(info,"summary","Tramos, sensibilidad y método");
+      r.carga.forEach((v,i)=>pairInfo(r.paradas[i]+" → "+r.paradas[i+1]+" · "+fmt(v)+" de "+fmt(r.capacidad)+" plazas/h"));
+      function pairInfo(txt){add(info,"p",txt);}
+      for(const x of r.sensibilidad)pairInfo("Sensibilidad "+fmtBeta(x.beta)+" · "+fmt(x.viajeros)+" viajeros/h y "+fmt(x.vehiculos)+" coches/h");
+      function fmtBeta(x){return x.toLocaleString("es-ES",{maximumFractionDigits:4});}
+      for(const x of r.pares)pairInfo(zones[x.origen].p.nombre+" → "+zones[x.destino].p.nombre+" · conductores "+pct(x.cuota_conductor*100)+" ("+x.base+")");
+      pairInfo("Cuota de conductor ajustada en "+r.pares_ajuste+" pares. Error de validación cruzada "+r.mae_pp+" puntos. La sensibilidad es un supuesto. Tiempos entre paradas repartidos por igual. Espera de medio intervalo. Sin congestión.");
+      add(resultLine,"small",r.red);
+      enlace(resultLine," Licencia ODbL","https://www.openstreetmap.org/copyright");
+    }catch{if(id===jobLine)resultLine.textContent="No se pudo consultar el modelo. Usa el visor de NaN y vuelve a intentarlo.";}
+  };
   let originOD,destOD;
   function fitOD(){
     map.fitBounds(L.featureGroup(districts.map(id=>zones[id].layer)).getBounds(),{animate:false});
@@ -457,6 +543,8 @@ function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTr
     }
     const display=v=>v==null?"s/d":fmt(v);
     const k=o*21+d,a=trips(A,k),b=trips(B,k);
+    resetLine();
+    endpoints.textContent=name(o)+" → "+name(d)+" · "+labels[dayA.value]+" · "+hourOD.selectedOptions[0].text;
     odResult.replaceChildren();
     const pair=(x,y)=>{
       const r=add(odResult,"div","");r.className="pair";add(r,"span",x);add(r,"strong",y);
@@ -591,7 +679,7 @@ function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTr
     const od=metric.value==="od";
     pauseOD();
     if(linesOD)linesOD.clearLayers().remove();
-    odRank.hidden=odPanel.hidden=odResult.hidden=!od;
+    lineBox.hidden=odRank.hidden=odPanel.hidden=odResult.hidden=!od;
     if(od){
       el("zones").hidden=el("open").hidden=true;
       return openOD(token);

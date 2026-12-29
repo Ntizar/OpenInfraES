@@ -5233,6 +5233,20 @@ def from_despues(desde, hasta):
     return desde > hasta
 
 
+from scripts import linea_od
+
+def t_movilidad_linea(args):
+    tool="es.movilidad.linea"
+    t0=time.time()
+    try:
+        r=linea_od.simular(args)
+    except ValueError as exc:
+        return error(tool,str(exc))
+    vias=", ".join(f"{nombre} {n:.1f}" for nombre,n in r["vias"][:5])
+    txt=f"{' → '.join(r['paradas'])}. {r['viajeros']:.1f} viajeros/h, {r['vehiculos']:.1f} coches/h potencialmente retirados. {vias}. {r['aviso']} {r['red']}"
+    return responder(tool,txt,r,["sureste-madrid"],t0=t0)
+
+
 def t_movilidad_od(args: dict) -> dict:
     tool = "es.movilidad.od"
     t0 = time.time()
@@ -6030,6 +6044,12 @@ HERRAMIENTAS = [
             },
             "required": ["codigos"],
         },
+    },
+    {
+        "name":"es.movilidad.linea","fn":t_movilidad_linea,
+        "ejemplo":{"paradas":["7919","7905"],"hora":8},
+        "description":"Escenario de nueva línea de transporte público en Madrid. Paradas en orden, códigos de distrito 7901–7921. Actual es tiempo TP previo de extremo a extremo, bordo es tiempo nuevo a bordo, acceso suma ambos extremos, frecuencia es intervalo en minutos, plazas por vehículo, cobertura en %, beta sensibilidad por minuto. Supuestos editables, sin validación de captación.",
+        "inputSchema":linea_od.SCHEMA,
     },
     {
         "name": "es.movilidad.od",
