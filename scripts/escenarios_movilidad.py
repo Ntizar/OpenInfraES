@@ -8,6 +8,8 @@ PARAMS = {
     # Nombre, valor inicial, mínimo, máximo
     "anio": ("Año objetivo", 2030, 2026, 2060),
     "hogar": ("Personas por vivienda", 2.7, .1, 10),
+    "traslados": ("Residentes trasladados dentro de la región (%)", 0, 0, 100),
+    "servicios": ("Expediciones adicionales de bus por hora", 0, 0, 1000),
     "tasa": ("Viajes diarios por persona", 2.7, 0, 10),
     "coche": ("Viajes en coche (%)", 46, 0, 100),
     "tp": ("Transporte público (%)", 30, 0, 100),
@@ -21,7 +23,7 @@ PARAMS = {
     "pr": ("Usuarios de TP que llegan en coche (%)", 10, 0, 100),
     "aparcamiento": ("Plazas P+R libres al inicio de la punta", 0, 0, 100000),
 }
-INTEGERS = {"anio","plazas","libres","aparcamiento"}
+INTEGERS = {"servicios","anio","plazas","libres","aparcamiento"}
 SITES = ["canaveral","cerros","ahijones","berrocales","valdecarros"]
 NOTICE = ("Simulación incremental sin calibrar, 08–09 h. Viviendas adicionales ocupadas, no entregas previstas. "
           "No sumar secciones sucesivas. El índice mide presión teórica, no colas. "
@@ -100,12 +102,16 @@ def simulate(args):
                 otros_h=round(peak*(100-p['coche']-p['tp'])/100,2),
                 viajeros_bus_h=round(bus,2),expediciones_extra_h=math.ceil(max(0,bus-p['libres'])/p['plazas']),
                 plazas_pr=math.ceil(parking),deficit_pr=max(0,math.ceil(parking)-p['aparcamiento']))
+    totals.update(habitantes_netos_region=round(sum(homes)*p['hogar']*(1-p['traslados']/100),2),
+                  oferta_bus_h=p['libres']+p['servicios']*p['plazas'],
+                  saldo_bus_h=round(p['libres']+p['servicios']*p['plazas']-bus,2))
+    totals['expediciones_extra_h']=max(0,totals['expediciones_extra_h']-p['servicios'])
     missing = bool(z and not flows)
     if missing:
         source += " Sin pares externos publicados a las 08 h. Demanda horaria desconocida."
         for row in [totals,*sites]:
             for k in row:
-                if k.endswith("_h") or k in ("plazas_pr","deficit_pr"):
+                if (k.endswith("_h") and k!="oferta_bus_h") or k in ("plazas_pr","deficit_pr"):
                     row[k]=None
     sections=[]
     for r in ([] if z else s['secciones']):
@@ -119,15 +125,40 @@ def simulate(args):
         inc=max(v/l for v,l in zip(direction,lanes))/p['capacidad']
         # Contraste retrospectivo del supuesto de crecimiento, independiente del escenario residencial.
         previous=r['imd'][-2]*(1+p['crecimiento']/100)
+        # No se conoce la correspondencia de los sentidos del catálogo.
+        catalog=list(map(int,r['lanes'].split('+'))) if r['lanes'] else []
+        variants=[lanes]
+        if catalog and catalog!=lanes:
+            variants.extend([catalog,catalog[::-1]])
+        ratios=[(background*p['punta']/100/sum(ls)+max(v/l for v,l in zip(direction,ls)))/p['capacidad'] for ls in variants]
         sections.append(dict(error_2024_pct=round(100*(previous/r['imd'][-1]-1),2),id=r['id'],via=r['via'],pk=r['pk'],imd_fondo=round(background),
             base=round(base,4),extra_h=round(extra,2),indice=round(base+inc,4),
             exceso_h=round(max(0,max(v-(1-base)*l*p['capacidad'] for v,l in zip(direction,lanes))),1),
             cuota_coche_limite_pct=round(min(100, max(0, (1-base)*p['coche']/inc)),2) if inc and base<1 else None,
             reparto_estimado=sum(v>0 for v in r['hora'])>1,
+            catalogo=catalog or None, indice_min=round(min(ratios),4),indice_max=round(max(ratios),4),
+            cambia_diagnostico=min(ratios)<1<=max(ratios),
             carriles=lanes,contrastar=bool(r['lanes'] and r['lanes']!='+'.join(r['osm']))))
     destinations=[dict(codigo=k[0],nombre=k[1],viajes_h=round(v,2),coches_h=round(v*p['coche']/100/p['ocupacion'],2),
                        tp_h=round(v*p['tp']/100,2)) for k,v in sorted(dest.items(),key=lambda x:-x[1]) if v>0]
-    return dict(parametros=p,totales=totals,ambitos=sites,secciones=sections,destinos=destinations,
+    validation={}
+    if sections:
+        for i in range(1,7):
+            err=[100*(r['imd'][i-1]/r['imd'][i]-1) for r in s['secciones'] if r['imd'][i] and r['imd'][i-1]]
+            if err:
+                validation[str(2018+i)]=round(sum(map(abs,err))/len(err),2)
+    cam=read('empleo-cam.json')
+    code="28079" if not z or z.startswith('79') else z
+    employment={}
+    if code in cam['municipios']:
+        rec=cam['municipios'][code]
+        employment=dict(municipio=rec['nombre'],ine=code,fuente=cam['fuente'],
+                        nota="Centro de trabajo a 31/12 (suma aproximada de seis regímenes redondeados) y residencia a 01/01 siguiente. Ámbito municipal. La diferencia no mide desplazamientos.",
+                        centro_url=cam['urls'][0],residencia_url=cam['urls'][1])
+        for year,(work,home) in sorted(rec['serie'].items()):
+            employment['centro_'+year]=work
+            employment['residencia_'+str(int(year)+1)]=home
+    return dict(empleo=employment,mape_persistencia_pct=validation,parametros=p,totales=totals,ambitos=sites,secciones=sections,destinos=destinations,
                 sin_destino_h=None if missing else round(max(0,peak-sum(dest.values())),2),origen=source,
                 aviso=NOTICE+(" Sin asignación viaria para ZT84." if z else
-                " Se reutilizan rutas OSM fijas y el reparto por sentido del escenario completo."))
+                " Índices centrales con carriles OSM. Si discrepa el catálogo, los extremos ensayan ambas orientaciones. Sin catálogo no hay contraste. Se reutilizan rutas OSM fijas y el reparto por sentido del escenario completo."))

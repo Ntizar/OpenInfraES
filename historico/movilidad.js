@@ -317,12 +317,13 @@ function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTr
         s.secciones.forEach((v,i)=>{
           const val=custom?result.secciones[i].indice:sim?v.indices[phase]:v.imd[j];
           const rank=sim?val:val/150000;
-          const color=rank>=1?"#ba263c":rank>=.85?"#e27414":"#006f78";
+          const uncertain=custom&&result.secciones[i].cambia_diagnostico;
+          const color=uncertain?"#7347a8":rank>=1?"#ba263c":rank>=.85?"#e27414":"#006f78";
           const dot=L.circleMarker([v.y,v.x],{radius:i===+pick.value?11:8,weight:3,fillColor:color,color:i===+pick.value?"#14263e":"white",fillOpacity:1}).addTo(roadsLayer);
-          dot.bindTooltip(v.via+" · "+v.pk+" · "+size(val)+(sim?" demanda/capacidad":" veh/día"));
+          dot.bindTooltip(v.via+" · "+v.pk+" · "+size(val)+(uncertain?" · depende de los carriles":"")+(sim?" demanda/capacidad":" veh/día"));
           dot.on("click",()=>{pick.value=i;render();});
         });
-        el("scale").textContent=sim?"Demanda/capacidad estimada · Verde <0,85 · Naranja 0,85–1 · Rojo ≥1":"IMD observada · Verde <127.500 · Naranja hasta 149.999 · Rojo ≥150.000 veh/día";
+        el("scale").textContent=sim?"Demanda/capacidad estimada · Verde <0,85 · Naranja 0,85–1 · Rojo ≥1"+(custom?" · Morado si cambia el diagnóstico según los carriles":""):"IMD observada · Verde <127.500 · Naranja hasta 149.999 · Rojo ≥150.000 veh/día";
         add(target,"h3",r.via+" · PK "+r.pk+" · "+r.id);
         if(custom){
           simPanel.report(target,+pick.value,i=>{pick.value=String(i);render();});
@@ -330,6 +331,7 @@ function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTr
         }
         line(target,sim?"Demanda / capacidad estimada":"IMD "+(2018+j),sim?size(r.indices[phase]):fmt(r.imd[j])+" veh/día");
         line(target,"Carriles OSM por sentido",r.osm.join(" + "));
+        if(!r.lanes)add(target,"p","Sin contraste de carriles en catálogo. Capacidad basada en OSM.");
         if(r.lanes&&r.lanes!==r.osm.join("+"))add(target,"p","Verificar sección. El catálogo estatal indica "+r.lanes+" carriles.");
         line(target,"Aumento a plena ocupación",fmt(r.extra)+" veh/h");
         line(target,"Rango del índice al 100 %",r.rango.map(size).join(" – "));

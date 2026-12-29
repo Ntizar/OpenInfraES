@@ -26,6 +26,8 @@ window.simuladorMadrid=function(panel,areas,onResult,zone,reference){
   const assumptions=add(form,"details");
   add(assumptions,"summary","Hipótesis de viaje, capacidad y plazas libres");
   field(assumptions,"hogar","Personas por vivienda",reference?.hogares2025?.media||2.7,.1,10);
+  field(assumptions,"traslados","Residentes procedentes de la región (%)",0);
+  field(assumptions,"servicios","Expediciones de bus previstas adicionales/h",0,0,1000,1);
   field(assumptions,"tasa","Viajes por persona y día",2.7,0,10);
   field(assumptions,"ocupacion","Personas por coche",1.25,1,8);
   if(!zone){
@@ -52,7 +54,7 @@ window.simuladorMadrid=function(panel,areas,onResult,zone,reference){
   const csv=button("CSV",()=>{
     const rows=[["escenario","grupo","elemento","indicador","valor"]];
     for(const [name,v] of [["Referencia",baseline],["Actual",active]])if(v){
-      for(const key of ["parametros","totales"])for(const [k,n] of Object.entries(v[key]))rows.push([name,key,zone||"sureste",k,n]);
+      for(const key of ["parametros","totales","empleo","mape_persistencia_pct"])for(const [k,n] of Object.entries(v[key]||{}))rows.push([name,key,zone||"sureste",k,n]);
       for(const key of ["ambitos","destinos","secciones"])for(const item of v[key])
         for(const [k,n] of Object.entries(item))rows.push([name,key,item.id||item.codigo||item.nombre,k,n]);
       rows.push([name,"notas","","método",v.aviso],[name,"notas","","origen",v.origen],[name,"destinos","","sin_destino_h",v.sin_destino_h]);
@@ -104,7 +106,20 @@ window.simuladorMadrid=function(panel,areas,onResult,zone,reference){
     };
     add(root,"h3","Demanda adicional · "+active.parametros.anio);
     if(baseline)add(root,"p","Entre paréntesis, variación respecto a la referencia de "+fmt(baseline.totales.viviendas)+" viviendas.");
-    for(const [k,n] of Object.entries({habitantes:"Habitantes",viajes_dia:"Viajes diarios",externos_h:"Viajes externos 08–09 h",coches_h:"Vehículos/h",tp_h:"Viajeros de transporte público/h",otros_h:"Otros modos · viajes/h",viajeros_bus_h:"Viajeros de bus/h",expediciones_extra_h:"Salidas de bus adicionales equivalentes/h",plazas_pr:"Demanda P+R en la hora",deficit_pr:"Plazas P+R adicionales"}))row(root,n,t[k],baseline?.totales[k]);
+    for(const [k,n] of Object.entries({habitantes:"Habitantes",habitantes_netos_region:"Nuevos residentes netos en la región",oferta_bus_h:"Plazas de bus disponibles con refuerzo/h",saldo_bus_h:"Saldo de plazas/h (negativo indica déficit)",viajes_dia:"Viajes diarios",externos_h:"Viajes externos 08–09 h",coches_h:"Vehículos/h",tp_h:"Viajeros de transporte público/h",otros_h:"Otros modos · viajes/h",viajeros_bus_h:"Viajeros de bus/h",expediciones_extra_h:"Salidas de bus adicionales equivalentes/h",plazas_pr:"Demanda P+R en la hora",deficit_pr:"Plazas P+R adicionales"}))row(root,n,t[k],baseline?.totales[k]);
+    add(root,"small","Los traslados internos reducen el crecimiento regional. Los viajes locales son brutos porque se desconocen los recorridos que dejan de hacerse.");
+    const e=active.empleo;
+    if(e?.municipio){
+      const box=add(root,"details");
+      add(box,"summary","Afiliaciones · municipio de "+e.municipio);
+      add(box,"p",e.nota);
+      for(let y=2025;y>=2021;y--)row(box,y+" · centro / residencia",fmt(e["centro_"+y])+" / "+fmt(e["residencia_"+(y+1)]));
+      add(box,"small",e.fuente+" · ");
+      for(const k of ["centro","residencia"]){
+        const a=add(box,"a",k+" ");
+        a.href=e[k+"_url"];a.target="_blank";a.rel="noopener";
+      }
+    }
     add(root,"small",active.origen+" "+active.aviso);
     if(!zone){
       const road=active.secciones[index];
@@ -114,13 +129,21 @@ window.simuladorMadrid=function(panel,areas,onResult,zone,reference){
       row(root,"Demanda/capacidad sin viviendas",road.base);
       row(root,"Demanda/capacidad con viviendas",road.indice,baseline?.secciones[index].indice);
       row(root,"Exceso en el sentido crítico · veh/h",road.exceso_h);
-      if(road.contrastar)add(root,"p","El catálogo y OSM discrepan en los carriles. Verifica la sección.");
+      add(root,"p","Carriles OSM "+road.carriles.join("+")+" · catálogo "+(road.catalogo?.join("+")||"sin contraste"));
+      if(road.contrastar){
+        add(root,"strong","Según carriles y sentido del catálogo u OSM · "+fmt(road.indice_min)+" – "+fmt(road.indice_max));
+        add(root,"p",road.cambia_diagnostico?"La conclusión cambia según la geometría. Verifica la sección antes de decidir.":"Verifica la sección. Las fuentes discrepan.");
+      }
+      const history=add(root,"details");
+      add(history,"summary","Error histórico de referencia · 10 secciones");
+      add(history,"p","Error porcentual absoluto medio al repetir la IMD del año anterior. Incluye la pandemia. No cuantifica el error del escenario futuro.");
+      for(const [year,value] of Object.entries(active.mape_persistencia_pct||{}))row(history,year+" (%)",value);
       row(root,"Error al proyectar 2023 a 2024 (%)",road.error_2024_pct);
       add(root,"small","Contraste de la tasa de fondo con la IMD observada de 2024. No valida el reparto de los nuevos viajes.");
       add(root,"h3","Tramos por presión estimada");
       active.secciones.map((r,i)=>({r,i})).sort((a,b)=>b.r.indice-a.r.indice).forEach(({r,i})=>{
-        const b=add(root,"button",r.via+" · PK "+r.pk+"   "+fmt(r.base)+" → "+fmt(r.indice));
-        b.type="button";b.style.cssText="width:100%;margin:3px 0;text-align:left;border-left:5px solid "+(r.indice>=1?"#d64150":r.indice>=.85?"#ec8a29":"#00867c");
+        const b=add(root,"button",r.via+" · PK "+r.pk+(r.cambia_diagnostico?" · incierto ":r.contrastar?" · revisar ":!r.catalogo?" · sin contraste ":"   ")+fmt(r.base)+" → "+fmt(r.indice));
+        b.type="button";b.style.cssText="width:100%;margin:3px 0;text-align:left;border-left:5px solid "+(r.cambia_diagnostico?"#7347a8":r.indice>=1?"#d64150":r.indice>=.85?"#ec8a29":"#00867c");
         b.onclick=()=>select(i);
       });
     }

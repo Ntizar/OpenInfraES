@@ -5418,8 +5418,11 @@ def t_simular_movilidad(args: dict) -> dict:
     if t["externos_h"] is None:
         text=f'{d["parametros"]["anio"]} · {t["viviendas"]} viviendas adicionales. {t["viajes_dia"]} viajes/día. '
     if d["secciones"]:
-        text+="Secciones con demanda igual o superior a capacidad: "+(", ".join(
+        text+="Con carriles OSM, índice igual o superior a 1: "+(", ".join(
             f'{r["via"]} PK {r["pk"]} ({r["indice"]})' for r in d["secciones"] if r["indice"]>=1) or "ninguna")+". "
+        changes=[f'{r["via"]} PK {r["pk"]}' for r in d["secciones"] if r["cambia_diagnostico"]]
+        if changes:
+            text+="El diagnóstico cambia con los carriles en "+", ".join(changes)+". "
     d["visor"]="https://openinfraes-ntizar-ntizar.apps.nan.builders/?estudio=movilidad&modo=simular"
     return responder(tool,text+d["origen"]+" "+d["aviso"],d,["sureste-madrid","movilidad-tablas"])
 
