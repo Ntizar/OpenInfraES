@@ -418,6 +418,9 @@ function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTr
   odRank.before(lineBox);
   const spatial=window.crearEspacial?.() || document.createElement("div");
   lineBox.before(spatial);
+  let lab=document.createElement("div");
+  spatial.before(lab);
+  let focusLab=odParams.get("laboratorio")==="1";
   let focusSpatial=odParams.get("espacial")==="1";
   lineBox.id="mov-linea";
   lineBox.hidden=true;
@@ -682,7 +685,8 @@ function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTr
     const od=metric.value==="od";
     pauseOD();
     if(linesOD)linesOD.clearLayers().remove();
-    spatial.hidden=lineBox.hidden=odRank.hidden=odPanel.hidden=odResult.hidden=!od;
+    lab.hidden=spatial.hidden=lineBox.hidden=odRank.hidden=odPanel.hidden=odResult.hidden=!od;
+    if(od&&focusLab){focusLab=false;lab.open=true;requestAnimationFrame(()=>lab.scrollIntoView({block:"start"}));}
     if(od&&focusSpatial){focusSpatial=false;spatial.open=true;requestAnimationFrame(()=>spatial.scrollIntoView({block:"start"}));}
     if(od){
       el("zones").hidden=el("open").hidden=true;
@@ -1071,6 +1075,7 @@ function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTr
       const d=zones[f.properties[region.campo]];
       d.p=f.properties;
     }
+    if(window.laboratorioMadrid){const next=window.laboratorioMadrid(districts.map(id=>zones[id].p.nombre),geo);lab.replaceWith(next);lab=next;}
     el("grid").hidden=false;
     map=L.map(el("map"),{attributionControl:false,scrollWheelZoom:false,zoomSnap:.25});
     group=L.geoJSON(geo,{onEachFeature(f,layer){
