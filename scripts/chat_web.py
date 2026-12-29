@@ -254,6 +254,9 @@ CATEGORIAS = (
      r"altitud|elevaci[oó]n|perfil topogr[aá]fico|desnivel|mdt|lidar|geolog\w*|geode|magna|igme|corine|siose|bosque|hermes|"
      r"wms|wfs|wcs|ogc|idee|cnig|ortofotos?|geogr[aá]fic\w*|capas? remotas?)\b",
      ("es.geo.federada", "es.punto.resumen", "es.punto.inundacion")),
+    ("espacial_emt",
+     r"\b(br1|se833|e5|159|acceso peatonal|accesibilidad peatonal|is[oó]cronas?|demanda emt|l[ií]nea (?:emt )?\d+|modelo espacial)\b",
+     ("es.movilidad.espacial",)),
     ("linea_od",
      r"\b(nuevas? l[ií]neas?|captaci[oó]n|retirar[ií]a|coches retirados|simula(?:r)? (?:una )?l[ií]nea)\b",
      ("es.movilidad.linea",)),
