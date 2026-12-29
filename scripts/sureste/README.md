@@ -35,3 +35,35 @@ Con `{"zona":"7906","viviendas":1000}` se calcula solo demanda. Fuera
 de Vicálvaro y Villa de Vallecas se utilizan pares externos publicados EDM
 2018 con cobertura parcial. Si faltan todos, la demanda horaria queda nula.
 Pruebas con `python -m unittest scripts.test_escenarios_movilidad`.
+
+## Contrastes de oferta y demanda
+
+El escenario personalizado conserva el índice con carriles OSM para comparar
+con ediciones previas. Si el catálogo difiere se ensayan ambos órdenes de sus
+carriles por sentido. El color morado indica que el rango cruza el umbral 1.
+Si falta el catálogo no se puede contrastar la geometría. El MAPE histórico
+compara la IMD del año anterior con la observada en diez secciones, con el
+mismo peso por sección. No mide la incertidumbre de la proyección.
+
+En es.movilidad.simular, el ejemplo
+`{"berrocales":10000,"dia_perfil":18,"traslados":20,"servicios":3}`
+permite inspeccionar tres cálculos separados.
+
+- El 20 % de traslados internos se descuenta solo en habitantes netos
+  regionales. Se desconocen los recorridos sustituidos.
+- Las tres expediciones de refuerzo por hora aportan 195 plazas con los
+  valores iniciales. Se suman a las plazas libres antes de calcular el déficit.
+- El perfil de 24 horas compara los viajes de telefonía del día elegido
+  (18–24 de marzo de 2025) con la oferta directa base de EMT de diciembre
+  de 2026 a diciembre de 2027, sin excepciones. En cada hora se consideran
+  hasta veinte distritos de destino por origen. Los valores ausentes se
+  excluyen del numerador y denominador. Una relación sin bus directo puede
+  disponer de Metro, tren, otras líneas o transbordos. El día del perfil
+  no modifica los coeficientes del escenario de viviendas.
+
+Regenerar las afiliaciones con `python -m scripts.empleo_cam`. El fichero
+historico/empleo-cam.json conserva enlaces y huellas de ambas descargas
+del Instituto de Estadística de la Comunidad de Madrid (CC BY). Cada año
+2021–2025 empareja el centro de trabajo a 31 de diciembre con la residencia
+a 1 de enero siguiente. La suma de los seis regímenes está redondeada en
+origen. No se asigna empleo municipal a distritos ni zonas agrupadas.
