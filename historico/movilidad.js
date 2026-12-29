@@ -416,11 +416,39 @@ function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTr
   const dayA=odSelect("Marzo de 2025 · A",labels,0);
   const dayB=odSelect("Comparar con B",labels,5);
   const hourOD=odSelect("Hora de salida",["Día completo",...Array.from({length:24},(_,i)=>i+":00 – "+(i+1)+":00")],9);
+  const odModes=["destinos","atraccion","generacion","saldo","flujos","sin_directo"];
+  const odViews=["Destinos desde el origen","Atracción · viajes recibidos","Generación · viajes emitidos","Saldo · entradas menos salidas","Flujos entre distritos","Sin EMT directa · explorar oferta"];
+  const odParams=new URLSearchParams(location.search);
+  const odView=odSelect("Contenido del mapa",odViews,Math.max(0,odModes.indexOf(odParams.get("vista"))));
+  const dayIndex=["laborable","martes","miercoles","jueves","viernes","sabado","domingo","lunes"].indexOf(odParams.get("perfil"));
+  if(dayIndex>=0)dayA.selectedIndex=dayIndex;
+  if(odParams.has("hora")&&/^(?:-1|[0-9]|1[0-9]|2[0-3])$/.test(odParams.get("hora")))hourOD.selectedIndex=Number(odParams.get("hora"))+1;
+  let timerOD;
+  let linesOD;
+  const playOD=add(odPanel,"button","▶ Recorrer 24 h");
+  function pauseOD(){
+    clearInterval(timerOD);timerOD=null;playOD.textContent="▶ Recorrer 24 h";
+  }
+  playOD.onclick=()=>{
+    if(timerOD)return pauseOD();
+    playOD.textContent="Ⅱ Pausar";
+    hourOD.selectedIndex=1;renderOD();
+    timerOD=setInterval(()=>{
+      if(hourOD.selectedIndex===24)return pauseOD();
+      hourOD.selectedIndex++;renderOD();
+    },1500);
+  };
+  dialog.addEventListener("close",pauseOD);
+  hourOD.addEventListener("change",pauseOD);
+  const odRank=add(el("odResult").parentNode,"div","");
+  odRank.id="mov-odRank";
+  odResult.before(odRank);
   let originOD,destOD;
   function fitOD(){
     map.fitBounds(L.featureGroup(districts.map(id=>zones[id].layer)).getBounds(),{animate:false});
   }
   async function openOD(token){
+    odRank.replaceChildren();
     el("area").textContent="Madrid capital · telefonía · marzo de 2025";
     if(tiles)map.removeLayer(tiles);
     group.addTo(map);
@@ -487,17 +515,79 @@ function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTr
     const matches=odData[8]?.datos.filter(r=>r.anio===2025&&emt?.aforos[o]?.some(([id,s])=>id===r.estacion&&s===r.sentido))||[];
     for(const r of matches)pair(r.via+" · "+r.estacion+" "+r.sentido,display(h<0?r.media:r.perfil[h])+(h<0?" veh/día":" veh/h"));
     add(odResult,"small",(matches.length?"":"Sin estaciones disponibles. ")+"Ayuntamiento de Madrid. Medias por sentido de días válidos, sin atribución al par OD.");
-    const values=districts.map((_,i)=>trips(A,o*21+i));
-    const max=Math.max(1,...values);
-    el("key").hidden=false;
-    el("key").textContent="Destinos desde "+name(o)+" · A · azul más intenso = más viajes · gris sin dato";
+    const mode=+odView.value;
+    const flows=[],incoming=Array(21).fill(0),outgoing=Array(21).fill(0);
+    const nIn=Array(21).fill(0),nOut=Array(21).fill(0);
+    for(let i=0;i<21;i++)for(let j=0;j<21;j++){
+      if(i===j)continue;
+      const v=trips(A,i*21+j);
+      if(v==null)continue;
+      incoming[j]+=v;outgoing[i]+=v;nIn[j]++;nOut[i]++;
+      flows.push({i,j,v,bus:buses(A[0],i*21+j)});
+    }
+    const shown=flows.filter(f=>mode===5?f.bus===0:mode!==0||f.i===o).sort((a,b)=>b.v-a.v);
+    const values=districts.map((_,i)=>{
+      if(mode===0)return trips(A,o*21+i);
+      if(mode===1)return nIn[i]?incoming[i]:null;
+      if(mode===3)return nIn[i]&&nOut[i]?incoming[i]-outgoing[i]:null;
+      if(mode===5)return emt&&nOut[i]?shown.reduce((s,f)=>s+(f.i===i?f.v:0),0):null;
+      return nOut[i]?outgoing[i]:null;
+    });
+    const max=Math.max(1,...values.map(Math.abs));
+    const key=el("key");
+    key.hidden=false;
+    key.textContent=["Desde "+name(o)+" · incluye internos","Entradas desde otros distritos","Salidas a otros distritos","Naranja recibe más · azul emite más","Salidas y principales pares","Salidas sin EMT directa de referencia"][mode]+
+      " · A · intensidad relativa al máximo de esta vista ("+display(max)+") · gris sin dato";
     for(const [id,z] of Object.entries(zones)){
       const i=districts.indexOf(id),v=values[i];
       z.layer.unbindTooltip();
-      z.layer.setStyle({color:i===d?"#ff8521":"#61758b",weight:i===d?3:.6,fillColor:v==null?"#999":"#0878cb",fillOpacity:i<0?.03:v==null?.35:.12+.85*Math.sqrt(v/max)});
-      if(i>=0)z.layer.bindTooltip(name(i)+" · "+display(v),{sticky:true});
+      z.layer.setStyle({color:i===d?"#ff8521":"#61758b",weight:i===d?3:.6,
+        fillColor:v==null?"#999":mode===5||mode===1||(mode===3&&v>0)?"#e66c18":"#0878cb",
+        fillOpacity:i<0?.03:v==null?.35:.09+.8*Math.sqrt(Math.abs(v)/max)});
+      if(i>=0)z.layer.bindTooltip(name(i)+" · "+display(v)+" viajes",{sticky:true});
     }
     zones[districts[d]].layer.bringToFront();
+    linesOD=linesOD||L.layerGroup();
+    linesOD.clearLayers().addTo(map);
+    odRank.replaceChildren();
+    add(odRank,"h3",odViews[mode]+" · "+labels[dayA.value]);
+    add(odRank,"small",flows.length+"/420 pares externos completos. Se omiten los incompletos. Las líneas unen distritos y no representan recorridos reales.");
+    if(mode===5)add(odRank,"p",emt?"Viajes de todos los modos en marzo de 2025 sin expedición directa de EMT según el calendario base 2026–27. Revisar Metro, Cercanías y transbordos antes de interpretar una carencia. No mide saturación.":"Sin GTFS disponible.");
+    const isFlow=[0,4,5].includes(mode);
+    const ranking=isFlow?shown:values.map((v,i)=>({i,v})).filter(x=>x.v!=null).sort((a,b)=>b.v-a.v);
+    if(isFlow)for(const f of shown.slice(0,10)){
+      const center=i=>zones[districts[i]].layer.getCenter();
+      const p=center(f.i),q=center(f.j);
+      const mid=[(p.lat+q.lat)/2+(q.lng-p.lng)*.08,(p.lng+q.lng)/2-(q.lat-p.lat)*.08];
+      L.polyline([p,mid,q],{weight:1+6*f.v/Math.max(1,shown[0].v),color:mode===5?"#a12c07":"#173f70",opacity:.78})
+        .bindTooltip(name(f.i)+" → "+name(f.j)+" · "+display(f.v))
+        .on("click",()=>choose(f)).addTo(linesOD);
+    }
+    function choose(f){
+      pauseOD();
+      if(mode===1)destOD.value=f.i;
+      else {originOD.value=f.i;if(isFlow)destOD.value=f.j;}
+      renderOD();
+    }
+    const list=add(odRank,"div","");
+    list.style.cssText="max-height:215px;overflow:auto";
+    for(const f of ranking.slice(0,25)){
+      const b=add(list,"button","");
+      b.style.cssText="display:flex;justify-content:space-between;text-align:left;width:100%;gap:8px;align-items:center;margin:3px 0";
+      const label=isFlow?name(f.i)+" → "+name(f.j):name(f.i);
+      add(b,"span",label);
+      add(b,"strong",display(f.v));
+      b.onclick=()=>choose(f);
+    }
+    if(!ranking.length)add(list,"p","Sin resultados para esta selección.");
+    add(odRank,"button","Descargar clasificación CSV").onclick=()=>{
+      const rows=[["perfil","hora","vista","origen_o_zona","destino","viajes","EMT_directas","pares_entrada","pares_salida"]];
+      for(const f of ranking)rows.push([labels[dayA.value],h<0?"día":h,odModes[mode],name(f.i),isFlow?name(f.j):"",f.v,f.bus,nIn[f.i],nOut[f.i]]);
+      descargar("Madrid-"+odModes[mode]+".csv","\ufeff"+rows.map(r=>r.join(";")).join("\r\n"),"text/csv");
+    };
+    add(odRank,"button","Presión viaria · sureste").onclick=()=>{
+      metric.value="sureste";el("stage").value=11;roads();
+    };
     add(odResult,"button","CSV · matrices A y B").onclick=()=>{
       const rows=[["origen","destino","perfil_A_marzo_2025","perfil_B_marzo_2025","hora_inicio","viajes_A","viajes_B","EMT_base_2026_27_A","EMT_base_2026_27_B"]];
       for(let j=0;j<441;j++)rows.push([name(Math.floor(j/21)),name(j%21),labels[dayA.value],labels[dayB.value],h<0?"día":h,trips(A,j),trips(B,j),buses(A[0],j),buses(B[0],j)]);
@@ -516,7 +606,9 @@ function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTr
     el("roadControls").hidden=el("roadInfo").hidden=!on;
     for(const id of ["zones","key","open"])el(id).hidden=on||se;
     const od=metric.value==="od";
-    odPanel.hidden=odResult.hidden=!od;
+    pauseOD();
+    if(linesOD)linesOD.clearLayers().remove();
+    odRank.hidden=odPanel.hidden=odResult.hidden=!od;
     if(od){
       el("zones").hidden=el("open").hidden=true;
       return openOD(token);

@@ -26,3 +26,21 @@ class TestOD(unittest.TestCase):
         k=next(i for i,row in enumerate(rows) if None in row)
         data=t_movilidad_od(dict(origen=str(7901+k//21),destino=str(7901+k%21)))['structuredData']
         self.assertIsNone(data['media_mar_jue'])
+
+    def test_ranking(self):
+        for perfil,top in [('laborable','Chamartín'),('sabado','Centro')]:
+            data=t_movilidad_od(dict(vista='atraccion',perfil=perfil,hora=8))['structuredData']
+            self.assertEqual(data['pares_validos'],420)
+            self.assertEqual(data['filas'][0]['zona'],top)
+            self.assertAlmostEqual(sum(x['saldo'] for x in data['filas']),0)
+        data=t_movilidad_od(dict(vista='sin_directo',hora=8))['structuredData']
+        self.assertTrue(data['filas'])
+        self.assertTrue(all(f['emt']==0 for f in data['filas']))
+        self.assertTrue(t_movilidad_od(dict(vista='saldo',hora=25))['isError'])
+        self.assertEqual(len(t_movilidad_od(dict(vista='flujos',hora=8,offset=415))['structuredData']['filas']),5)
+
+    def test_consulta(self):
+        from scripts.od_analisis import consulta
+        self.assertIn('Chamartín',consulta('Qué distritos de Madrid atraen más viajes a las 8')['texto'])
+        self.assertIn('98.0',consulta('Viajes de Vicálvaro a Chamartín el sábado a las 8')['texto'])
+        self.assertIsNone(consulta('Viajes de Madrid a Bilbao'))

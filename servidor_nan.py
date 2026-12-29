@@ -226,6 +226,13 @@ def relevar(pregunta: str, intencion: dict, historial: list | None = None,
     3. Si el modelo no está o falla, se devuelve la respuesta de reglas tal cual: nunca un error.
     """
     historial = historial or []
+    from scripts.od_analisis import consulta
+    try:
+        od = consulta(pregunta)
+    except (OSError,ValueError,KeyError):
+        od = None
+    if od:
+        return od
     if (intencion.get("dato") or {}).get("consumo_local"):
         intencion["via"] = "reglas"
         return intencion

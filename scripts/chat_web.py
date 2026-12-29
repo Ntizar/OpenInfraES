@@ -255,7 +255,7 @@ CATEGORIAS = (
      r"wms|wfs|wcs|ogc|idee|cnig|ortofotos?|geogr[aá]fic\w*|capas? remotas?)\b",
      ("es.geo.federada", "es.punto.resumen", "es.punto.inundacion")),
     ("telefonia_od",
-     r"\b(od|origen.destino|telefon[ií]a|viajes|desplazamientos|flujos de movilidad|matri(?:z|ces) de movilidad)\b",
+     r"\b(od|origen.destino|telefon[ií]a|viajes|desplazamientos|atracci[oó]n de viajes|distritos atraen|saldo de movilidad|sin emt directa|flujos de movilidad|matri(?:z|ces) de movilidad)\b",
      ("es.movilidad.od",)),
     ("simular_movilidad",
      r"\b(sureste|berrocales|ahijones|cerros|valdecarros|cañaveral|viviendas|saturaci[oó]n|simular movilidad|demanda residencial)\b",
