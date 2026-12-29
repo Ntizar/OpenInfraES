@@ -2,15 +2,15 @@
  "capa": "vocabulario",
  "titulo": "Vocabulario de códigos de las fuentes",
  "fuente": "datos/vocabulario.json (a mano) medido sobre los GeoJSON publicados",
- "generado": "2026-12-28T06:21:38Z",
+ "generado": "2026-12-29T06:21:31Z",
  "campos_declarados": 148,
  "codigos_comunes": 42,
  "sin_diccionario": 34,
- "campos_enumerados": 397,
+ "campos_enumerados": 413,
  "campos_con_diccionario": 146,
- "campos_con_huecos": 237,
- "valores": 493763,
- "cobertura_pct": 91.6,
+ "campos_con_huecos": 252,
+ "valores": 529118,
+ "cobertura_pct": 85.49,
  "huecos": {
   "accidentes-ferroviarios.metodo_geo": {
    "via_pk": 209,
@@ -101,6 +101,83 @@
    "CARTUJA220": 5,
    "BIT": 2,
    "ST_ALGINET": 1
+  },
+  "crtm-cercanias.corona": {
+   "A": 35,
+   "B1": 20,
+   "B2": 13,
+   "B3": 10,
+   "C1": 8,
+   "C2": 7,
+   "E1": 2
+  },
+  "crtm-cercanias.accesibilidad": {
+   "T": 42,
+   "N": 41,
+   "P": 28
+  },
+  "crtm-disuasion.corona": {
+   "A": 21,
+   "B1": 17,
+   "B2": 15,
+   "B3": 10,
+   "C1": 6,
+   "C2": 2
+  },
+  "crtm-emt.corona": {
+   "A": 4862,
+   "B1": 101,
+   "B2": 2
+  },
+  "crtm-emt.accesibilidad": {
+   "T": 4907,
+   "N": 40,
+   "P": 19
+  },
+  "crtm-interurbanos.corona": {
+   "B1": 2148,
+   "B2": 1956,
+   "B3": 1882,
+   "C1": 982,
+   "C2": 774,
+   "A": 538,
+   "E1": 209,
+   "E2": 123,
+   "SZ": 74
+  },
+  "crtm-interurbanos.accesibilidad": {
+   "T": 6038,
+   "N": 2678
+  },
+  "crtm-ligero.corona": {
+   "B2": 27,
+   "B1": 18,
+   "A": 12
+  },
+  "crtm-ligero.accesibilidad": {
+   "T": 57
+  },
+  "crtm-metro.corona": {
+   "A": 240,
+   "B1": 39,
+   "B2": 10,
+   "B3": 2
+  },
+  "crtm-metro.accesibilidad": {
+   "T": 195,
+   "N": 92,
+   "P": 6
+  },
+  "crtm-urbanos.corona": {
+   "B2": 1091,
+   "B3": 1064,
+   "B1": 1030,
+   "C1": 257,
+   "C2": 40
+  },
+  "crtm-urbanos.accesibilidad": {
+   "T": 2552,
+   "N": 930
   },
   "demarcaciones.nom_demar": {
    "LANZAROTE": 1,
@@ -226,6 +303,29 @@
    "CALIZAS": 10,
    "PIZARRAS": 1,
    "CUATERNARIO": 1
+  },
+  "madrid-aparcamientos-pr.barrio": {
+   "ROSAS": 1,
+   "VALDEFUENTES": 1,
+   "FUENTELARREINA": 1,
+   "BUENAVISTA": 1
+  },
+  "madrid-aparcamientos-pr.distrito": {
+   "HORTALEZA": 1,
+   "LATINA": 1,
+   "CARABANCHEL": 1
+  },
+  "madrid-aparcamientos-pub.distrito": {
+   "CENTRO": 19,
+   "SALAMANCA": 13,
+   "TETUAN": 7,
+   "RETIRO": 4,
+   "CHAMARTIN": 4,
+   "CHAMBERI": 3,
+   "USERA": 1,
+   "ARGANZUELA": 1,
+   "MORATALAZ": 1,
+   "LATINA": 1
   },
   "mineria-crm.clase_tamano": {
    "C": 14,
@@ -1287,9 +1387,6 @@
    "A_LEZL": 5,
    "A_LEBB": 5
   },
-  "sismos.region": {
-   "FRANCE": 1
-  },
   "subastas_judiciales.procedimiento": {
    "ORGA": 536
   },
@@ -1310,5 +1407,5 @@
    "SUBSUELO": 1
   }
  },
- "texto": "397 campos enumerados · 91.6% de los valores con etiqueta · 237 campos con códigos sin traducir"
+ "texto": "413 campos enumerados · 85.5% de los valores con etiqueta · 252 campos con códigos sin traducir"
 }
