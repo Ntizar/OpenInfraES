@@ -61,6 +61,7 @@
     <button id="btn-movilidad" aria-haspopup="dialog" title="Estudios de movilidad por zona"><b>⇄</b>Movilidad</button>
     <button id="btn-series-dgc" aria-haspopup="dialog" title="Aforos históricos de la DGC: serie por estación, selector de año y comparador"><b>↗</b>Aforos</button>
     <button id="btn-sismos" aria-haspopup="dialog" title="Terremotos y fallas activas por profundidad y fecha"><b>≋</b>Sismos</button>
+    <button data-mds50 title="Abrir modelo digital de superficies del CNIG"><b>▧</b>MDS50</button>
     <button id="btn-galileo" aria-haspopup="dialog" title="Visibilidad de satélites en el centro del mapa"><b>◎</b>Galileo</button>
     <button id="btn-punto" title="Consulta por punto: toca el mapa y sale qué hay alrededor" aria-pressed="false"><b>⌖</b>Punto</button>
 
@@ -4413,6 +4414,7 @@ function detalleColor(c,p){
 }
 let simbolosHermes, pidiendoSimbolos;
 function claveImagen(c){
+  if(c.id==="lidar")return `<a target="_blank" rel="noopener" href="${esc(c.leyendaWms)}">Leyenda oficial ↗</a> <button class="chip" data-mds50>Abrir MDS50 · CNIG</button>`;
   if(c.servicioArcgis){
     if(c.id==="dana-redes")return "";
     const items=simbolosHermes?.[c.id];
@@ -8986,6 +8988,117 @@ document.getElementById("btn-galileo").onclick=()=>{
  q("output").textContent=point.lat.toFixed(5)+", "+point.lng.toFixed(5);
  d.showModal();if(sats.length)draw();else load();
 };
+})();
+</script>
+<script>
+(() => {
+  const panel = L.control({position:'bottomleft'});
+  const box = L.DomUtil.create('div','leaflet-bar');
+  box.style.cssText='background:white;color:#163457;padding:10px;width:min(245px,65vw);font:13px/1.45 system-ui';
+  box.innerHTML = '<button style="float:right;min-width:36px;min-height:36px" aria-label="Cerrar y quitar hoja">×</button><b>MDS50 · CNIG</b><br>3.ª cobertura · 2022–2025<br><a style="display:inline;background:none;color:#075db3" href="https://centrodedescargas.cnig.es/CentroDescargas/modelo-digital-superficies-mds50cm-tercera-cobertura" target="_blank" rel="noopener">Descargar hoja COG ↗</a><br><label>Abrir hoja local (.tif)<input type="file" accept=".tif,.tiff" style="width:100%"></label><div role="status">La malla de 50 cm incluye árboles y edificios. Comprueba la versión y cobertura. Menor fiabilidad sobre agua.</div><output></output>';
+  panel.onAdd = () => box;
+  L.DomEvent.disableClickPropagation(box);
+  L.DomEvent.disableScrollPropagation(box);
+  const input = box.querySelector('input'), status = box.querySelector('div'), out = box.querySelector('output');
+  let layer, generation = 0, selection = 0;
+  document.addEventListener('click', e => {
+    if(e.target.closest('[data-mds50]') && !box.isConnected) panel.addTo(mapa);
+  });
+  box.querySelector('button').onclick = () => {
+    generation++; selection++;
+    if(layer) layer.remove();
+    layer = null;
+    panel.remove();
+    input.value = out.textContent = '';
+    input.disabled = false;
+    status.textContent = 'Selecciona una hoja del CNIG.';
+  };
+  function library(name,path){
+    if(window[name]) return Promise.resolve();
+    return new Promise((resolve,reject)=>{
+      const s = document.createElement('script');
+      s.src='https://unpkg.com/'+path;
+      s.onload=()=>window[name]?resolve():reject();
+      s.onerror=reject;
+      document.head.append(s);
+    });
+  }
+  input.onchange = async () => {
+    const file = input.files[0];
+    if(!file) return;
+    const token = ++generation;
+    input.disabled=true;
+    status.textContent='Leyendo la hoja en este dispositivo…';
+    try {
+      await Promise.all([library('GeoTIFF','geotiff@2.1.3/dist-browser/geotiff.js'), library('proj4','proj4@2.11.0/dist/proj4.js')]);
+      const image = await (await GeoTIFF.fromBlob(file)).getImage();
+      const keys = image.getGeoKeys(), code = keys.ProjectedCSTypeGeoKey;
+      const zone = code===4082?27:code===4083?28:code%100;
+      const utm = [4082,4083,25828,25829,25830,25831,32627,32628,32629,32630,32631].includes(code);
+      const w=image.getWidth(), h=image.getHeight(), [x,y]=image.getOrigin(), [dx,dy]=image.getResolution();
+      if((!utm && (code || keys.GeographicTypeGeoKey!==4326)) || image.getSamplesPerPixel()!==1 ||
+         w*h>80000000 || !(dx>0 && dy<0) || image.fileDirectory.ModelTransformation ||
+         (utm && (Math.abs(dx-.5)>.001 || Math.abs(dy+.5)>.001))) throw Error();
+      const crs=utm?'+proj=utm +zone='+zone+' +ellps=GRS80 +units=m +no_defs':'EPSG:4326';
+      const convert=proj4('EPSG:4326',crs);
+      const bounds=L.latLngBounds([[x,y],[x+w*dx,y],[x,y+h*dy],[x+w*dx,y+h*dy]].map(p=>convert.inverse(p).reverse()));
+      const a=mapa.project(bounds.getNorthWest(),18), b=mapa.project(bounds.getSouthEast(),18);
+      const size=600, canvas=document.createElement('canvas');
+      canvas.width=canvas.height=size;
+      const ctx=canvas.getContext('2d'), pixels=ctx.createImageData(size,size);
+      const nodata=image.getGDALNoData(), valid=v=>Number.isFinite(v)&&v!==nodata&&v>-1000&&v<10000;
+      let min=Infinity,max=-Infinity;
+      const buffer=new Float32Array(size*size).fill(NaN);
+      const cell=ll=>{
+        const [u,v]=convert.forward([ll.lng,ll.lat]);
+        return [Math.floor((u-x)/dx),Math.floor((v-y)/dy)];
+      };
+      // Leer por bandas para no descomprimir la hoja entera en memoria.
+      for(let j=0;j<size;j+=20){
+        if(token!==generation)return;
+        const cells=[];
+        let top=h,end=0;
+        for(let k=j*size;k<(j+20)*size;k++){
+          const [col,row]=cell(mapa.unproject([a.x+(b.x-a.x)*(k%size+.5)/size,a.y+(b.y-a.y)*(Math.floor(k/size)+.5)/size],18));
+          if(col<0||row<0||row>=h||col>=w)continue;
+          cells.push([k,col,row]); top=Math.min(top,row);end=Math.max(end,row+1);
+        }
+        if(!cells.length)continue;
+        const [data]=await image.readRasters({window:[0,top,w,end]});
+        for(const [k,col,row] of cells){
+          const v=data[(row-top)*w+col];
+          if(valid(v)){buffer[k]=v;min=Math.min(min,v);max=Math.max(max,v);}
+        }
+      }
+      if(!Number.isFinite(min))throw Error();
+      buffer.forEach((v,k)=>{
+        if(valid(v)){
+          const t=(v-min)/(max-min||1);
+          pixels.data.set([22+230*t,83+91*t,173-139*t,205],4*k);
+        }
+      });
+      ctx.putImageData(pixels,0,0);
+      if(token!==generation)return;
+      const next=L.imageOverlay(canvas.toDataURL(),bounds,{interactive:true,bubblingMouseEvents:false,attribution:'MDS · IGN/CNIG'}).addTo(mapa);
+      if(layer)layer.remove();
+      layer=next; selection++;
+      mapa.fitBounds(bounds);
+      status.textContent='Vista reducida · azul '+min.toFixed(1)+' a naranja '+max.toFixed(1)+' m. Pulsa para leer la celda original.';
+      out.textContent='';
+      layer.on('click',async e=>{
+        const id=++selection;
+        const [i,j]=cell(e.latlng);
+        out.textContent='Sin dato';
+        if(i<0||j<0||i>=w||j>=h)return;
+        try{
+          const [band]=await image.readRasters({window:[i,j,i+1,j+1]});
+          if(id===selection && valid(band[0]))out.textContent='Cota de superficie · '+band[0].toFixed(2)+' m';
+        }catch{if(id===selection)out.textContent='Error de lectura';}
+      });
+    } catch {
+      if(token===generation)status.textContent='No se pudo abrir la hoja. Comprueba la conexión y el GeoTIFF monobanda del CNIG (UTM o WGS84).';
+    } finally {if(token===generation){input.disabled=false;input.value='';}}
+  };
 })();
 </script>
 </body>
