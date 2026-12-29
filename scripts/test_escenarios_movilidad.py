@@ -60,3 +60,15 @@ class TestEscenarios(unittest.TestCase):
         self.assertEqual(len(read("empleo-cam.json")["municipios"]),179)
         self.assertEqual(simulate({"zona":"7906"})["empleo"]["ine"],"28079")
         self.assertFalse(simulate({"zona":"99901"})["empleo"])
+
+    def test_perfiles(self):
+        for day in range(18,25):
+            d=simulate({"dia_perfil":day,"berrocales":1,"valdecarros":1})
+            self.assertEqual(len(d["perfil_horario"]),48)
+            for h in d["perfil_horario"]:
+                self.assertLessEqual(h["pares"],20)
+                if h["pares"]:
+                    self.assertLessEqual(h["sin_emt"],h["viajes"])
+        self.assertFalse(simulate({"zona":"28002"})["perfil_horario"])
+        with self.assertRaises(ValueError):
+            simulate({"dia_perfil":19.5})

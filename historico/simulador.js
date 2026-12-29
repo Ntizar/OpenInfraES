@@ -21,6 +21,12 @@ window.simuladorMadrid=function(panel,areas,onResult,zone,reference){
   field(form,"anio","Año objetivo",2030,2026,2060,1);
   if(zone)field(form,"viviendas","Viviendas",1000,0,1000000,1);
   else areas.forEach((v,i)=>field(form,["canaveral","cerros","ahijones","berrocales","valdecarros"][i],v.nombre,i===3?10000:0,0,1000000,1));
+  if(!zone||String(zone).startsWith("79")){
+    const label=add(form,"label","Perfil observado · marzo de 2025 ");
+    const day=fields.dia_perfil=add(label,"select");
+    ["Martes 18","Miércoles 19","Jueves 20","Viernes 21","Sábado 22","Domingo 23","Lunes 24"].forEach((n,i)=>day.add(new Option(n,18+i)));
+    day.style.cssText="min-height:36px;font-size:16px";
+  }
   field(form,"coche","Coche (%)",46);
   field(form,"tp","Transporte público (%)",30);
   const assumptions=add(form,"details");
@@ -57,6 +63,8 @@ window.simuladorMadrid=function(panel,areas,onResult,zone,reference){
       for(const key of ["parametros","totales","empleo","mape_persistencia_pct"])for(const [k,n] of Object.entries(v[key]||{}))rows.push([name,key,zone||"sureste",k,n]);
       for(const key of ["ambitos","destinos","secciones"])for(const item of v[key])
         for(const [k,n] of Object.entries(item))rows.push([name,key,item.id||item.codigo||item.nombre,k,n]);
+      for(const h of v.perfil_horario||[])for(const k of ["pares","viajes","sin_emt"])rows.push([name,"perfil",h.zona+" · "+h.dia+"/03/2025 · "+h.hora+" h",k,h[k]]);
+      if(v.nota_perfil)rows.push([name,"notas","","perfil",v.nota_perfil]);
       rows.push([name,"notas","","método",v.aviso],[name,"notas","","origen",v.origen],[name,"destinos","","sin_destino_h",v.sin_destino_h]);
     }
     descargar("escenario-"+(zone||"sureste")+"-"+active.parametros.anio+".csv","\ufeff"+rows.map(r=>r.map(x=>'"'+String(x??"").replaceAll('"','""')+'"').join(";")).join("\r\n"),"text/csv");
@@ -75,7 +83,7 @@ window.simuladorMadrid=function(panel,areas,onResult,zone,reference){
   };
   async function calculate(){
     const token=++version;
-    const args=Object.fromEntries(Object.entries(fields).map(([k,i])=>[k,i.valueAsNumber]));
+    const args=Object.fromEntries(Object.entries(fields).map(([k,i])=>[k,i.tagName==="SELECT"?Number(i.value):i.valueAsNumber]));
     if(zone)args.zona=zone;
     run.disabled=true;status.textContent="Calculando…";
     try{
@@ -108,6 +116,23 @@ window.simuladorMadrid=function(panel,areas,onResult,zone,reference){
     if(baseline)add(root,"p","Entre paréntesis, variación respecto a la referencia de "+fmt(baseline.totales.viviendas)+" viviendas.");
     for(const [k,n] of Object.entries({habitantes:"Habitantes",habitantes_netos_region:"Nuevos residentes netos en la región",oferta_bus_h:"Plazas de bus disponibles con refuerzo/h",saldo_bus_h:"Saldo de plazas/h (negativo indica déficit)",viajes_dia:"Viajes diarios",externos_h:"Viajes externos 08–09 h",coches_h:"Vehículos/h",tp_h:"Viajeros de transporte público/h",otros_h:"Otros modos · viajes/h",viajeros_bus_h:"Viajeros de bus/h",expediciones_extra_h:"Salidas de bus adicionales equivalentes/h",plazas_pr:"Demanda P+R en la hora",deficit_pr:"Plazas P+R adicionales"}))row(root,n,t[k],baseline?.totales[k]);
     add(root,"small","Los traslados internos reducen el crecimiento regional. Los viajes locales son brutos porque se desconocen los recorridos que dejan de hacerse.");
+    const series=active.perfil_horario||[];
+    for(const id of new Set(series.map(h=>h.zona))){
+      const hours=series.filter(h=>h.zona===id);
+      const box=add(root,"details");
+      const title=({"7918":"Villa de Vallecas","7919":"Vicálvaro"})[id]||"Distrito "+id;
+      add(box,"summary",title+" · 24 horas · "+hours[0].dia+"/03/2025");
+      add(box,"p",active.nota_perfil);
+      const peak=hours.filter(h=>h.pares===20).sort((a,b)=>b.sin_emt-a.sin_emt)[0];
+      if(peak?.sin_emt>0)add(box,"strong","Máximo sin EMT directa entre horas con 20 destinos observados · "+peak.hora+" h · "+fmt(peak.sin_emt)+" viajes");
+      const table=add(box,"table");table.style.cssText="width:100%;text-align:right;font-size:13px;font-variant-numeric:tabular-nums";
+      const head=add(table,"tr");
+      for(const label of ["Hora","Pares","Viajes","Sin EMT","%"])add(head,"th",label);
+      for(const h of hours){
+        const tr=add(table,"tr");
+        for(const v of [h.hora+" h",h.pares+"/20",fmt(h.viajes),fmt(h.sin_emt),h.viajes?fmt(100*h.sin_emt/h.viajes):"—"])add(tr,"td",v);
+      }
+    }
     const e=active.empleo;
     if(e?.municipio){
       const box=add(root,"details");

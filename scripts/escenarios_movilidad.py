@@ -6,6 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1] / "historico"
 PARAMS = {
     # Nombre, valor inicial, mínimo, máximo
+    "dia_perfil": ("Día de marzo 2025 del perfil distrital", 18, 18, 24),
     "anio": ("Año objetivo", 2030, 2026, 2060),
     "hogar": ("Personas por vivienda", 2.7, .1, 10),
     "traslados": ("Residentes trasladados dentro de la región (%)", 0, 0, 100),
@@ -23,7 +24,7 @@ PARAMS = {
     "pr": ("Usuarios de TP que llegan en coche (%)", 10, 0, 100),
     "aparcamiento": ("Plazas P+R libres al inicio de la punta", 0, 0, 100000),
 }
-INTEGERS = {"servicios","anio","plazas","libres","aparcamiento"}
+INTEGERS = {"dia_perfil","servicios","anio","plazas","libres","aparcamiento"}
 SITES = ["canaveral","cerros","ahijones","berrocales","valdecarros"]
 NOTICE = ("Simulación incremental sin calibrar, 08–09 h. Viviendas adicionales ocupadas, no entregas previstas. "
           "No sumar secciones sucesivas. El índice mide presión teórica, no colas. "
@@ -36,6 +37,32 @@ def number(value,lo,hi,integer=False):
     if type(value) not in (int,float) or not lo<=value<=hi or (integer and type(value)!=int):
         raise ValueError(f"Se requiere un valor entre {lo} y {hi}")
     return value
+
+def profile(code,day):
+    """Perfil observado independiente del escenario de viviendas."""
+    if not code.startswith("79"):
+        return []
+    origin=int(code)-7901
+    trips=read(f"od/2025-03-{day}.json")["viajes"]
+    direct=read("od/emt.json")["directos"]
+    services={21:["LA","VV"],22:["SA"],23:["FE"]}.get(day,["LA","LJ"])
+    hours=[]
+    for h in range(24):
+        total=gap=pairs=0
+        for dest in range(21):
+            if dest==origin:
+                continue
+            key=origin*21+dest
+            count=trips[key][h]
+            if count is None:
+                continue
+            pairs+=1
+            total+=count
+            if not any(direct[s].get(str(key),[0]*24)[h] for s in services):
+                gap+=count
+        hours.append(dict(zona=code,dia=day,hora=h,pares=pairs,
+                          viajes=total if pairs else None,sin_emt=gap if pairs else None))
+    return hours
 
 def simulate(args):
     unknown=set(args)-set(PARAMS)-set(SITES)-{'zona','viviendas'}
@@ -158,7 +185,13 @@ def simulate(args):
         for year,(work,home) in sorted(rec['serie'].items()):
             employment['centro_'+year]=work
             employment['residencia_'+str(int(year)+1)]=home
-    return dict(empleo=employment,mape_persistencia_pct=validation,parametros=p,totales=totals,ambitos=sites,secciones=sections,destinos=destinations,
+    districts=[z] if z else sorted(set(a for a,n in zip(targets,homes) if n))
+    hourly=[r for a in districts for r in profile(a,p["dia_perfil"])]
+    note=("Telefonía MITMA · viajes de todos los modos a otros distritos de Madrid, marzo 2025. "
+          "Sin EMT indica viajes en pares sin expedición directa en esa hora según GTFS base dic 2026–dic 2027, "
+          "sin excepciones. No implica falta de Metro o tren ni demanda capturable. Se omiten pares sin dato. "
+          "El día cambia solo el perfil observado, no la proyección residencial.") if hourly else ""
+    return dict(perfil_horario=hourly,nota_perfil=note,empleo=employment,mape_persistencia_pct=validation,parametros=p,totales=totals,ambitos=sites,secciones=sections,destinos=destinations,
                 sin_destino_h=None if missing else round(max(0,peak-sum(dest.values())),2),origen=source,
                 aviso=NOTICE+(" Sin asignación viaria para ZT84." if z else
                 " Índices centrales con carriles OSM. Si discrepa el catálogo, los extremos ensayan ambas orientaciones. Sin catálogo no hay contraste. Se reutilizan rutas OSM fijas y el reparto por sentido del escenario completo."))
