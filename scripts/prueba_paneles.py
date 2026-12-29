@@ -13,12 +13,11 @@ def probar(browser,width):
     def route(r):
         u=urlparse(r.request.url)
         f=u.path.strip("/") or "index.html"
-        if u.hostname=="unpkg.com":
-            f=f.split("/")[-1]
-            if not Path(f).is_file():
-                return r.continue_()
-        elif u.hostname!="localhost":
+        if u.hostname!="localhost":
             return r.abort()
+        if f=="index.html" and Path("bloques/recarga-vehiculos/index.json").exists():
+            doc=Path(f).read_text().replace('<html lang="es"', '<html data-bloques="1" lang="es"')
+            return r.fulfill(body=doc,content_type="text/html; charset=utf-8")
         if f in failed:
             return r.fulfill(status=503,body="unavailable")
         if Path(f).is_file() and Path(f).resolve().is_relative_to(Path.cwd()):
@@ -49,6 +48,15 @@ def probar(browser,width):
     p.locator('[data-capa="paradas-autobus"]').first.evaluate("(b)=>b.click()")
     p.wait_for_function("document.getElementById('n-paradas-autobus').dataset.estado==='loaded'",timeout=9000)
     assert p.evaluate("conteo['paradas-autobus']>0 && PESO<=PRESUPUESTO")
+    p.locator("#q").evaluate("""b=>{b.value="INE 28079";b.dispatchEvent(new Event("input"))}""")
+    p.wait_for_function("document.querySelector('[data-mun=\"28079\"]')?.textContent.includes('Madrid')",timeout=6000)
+    if Path("bloques/recarga-vehiculos/index.json").exists():
+        for key in ["recarga-vehiculos","censo-vertidos"]:
+            p.locator(f'[data-capa="{key}"]').first.evaluate("(b)=>b.click()")
+            p.wait_for_function("""key=>document.getElementById('n-'+key).dataset.estado==='loaded'""",arg=key,timeout=14000)
+            assert p.evaluate("""id=>{const c=CAPAS.find(c=>c.id===id);return c.__feats.length>0&&c.__feats.length<c.__idx.total}""",key)
+    p.evaluate("""()=>{const c=CAPAS.find(c=>c.id==='nuclear'); abrirFicha(c.__feats[0].properties,c,[40,-3])}""")
+    assert p.locator("#panel-dato-cuerpo").text_content()
     assert not errors,errors
     print(width,p.locator("#s-capas").text_content(),p.locator("#n-obj").text_content(),p.locator("#n-nuclear").text_content())
     p.close()

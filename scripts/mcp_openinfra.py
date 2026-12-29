@@ -58,7 +58,7 @@ else:
     import comovaespana as comova
 from pathlib import Path
 
-VERSION = "1.9.0"
+VERSION = "1.10.0"
 SERVIDOR = "mcp-openinfra"
 PROTOCOLOS = {"2024-11-05", "2025-03-26", "2025-06-18"}
 
@@ -6865,6 +6865,13 @@ ATENDER = None
 
 
 def manejar(peticion: dict) -> dict | None:
+    def invalida(code, message):
+        return {"jsonrpc":"2.0","id":peticion.get("id") if isinstance(peticion,dict) else None,
+                "error":{"code":code,"message":message}}
+    if not isinstance(peticion,dict) or not isinstance(peticion.get("method"),str):
+        return invalida(-32600,"Se requiere un objeto JSON-RPC con método")
+    if not isinstance(peticion.get("params",{}),dict):
+        return invalida(-32602,"params debe ser un objeto JSON")
     metodo = peticion.get("method")
     ident = peticion.get("id")
     if ident is None:  # notificación: nunca se responde
@@ -6893,17 +6900,26 @@ def manejar(peticion: dict) -> dict | None:
     if metodo == "ping":
         return {"jsonrpc": "2.0", "id": ident, "result": {}}
     if metodo == "tools/list":
-        return {"jsonrpc": "2.0", "id": ident, "result": {"tools": lista_herramientas()}}
+        params=peticion.get("params",{})
+        tools=lista_herramientas()
+        # El contrato previo devuelve la lista completa si no se solicita paginación.
+        limit=params.get("limit",len(tools))
+        cursor=params.get("cursor","0")
+        if (type(limit) is not int or not 1<=limit<=1000 or
+                not isinstance(cursor,str) or not re.fullmatch(r"[0-9]{1,6}",cursor)):
+            return invalida(-32602,"limit debe ser un entero de 1 a 1000 y cursor una cadena numérica")
+        inicio=int(cursor)
+        result={"tools":tools[inicio:inicio+limit]}
+        if inicio+limit<len(tools):
+            result["nextCursor"]=str(inicio+limit)
+        return {"jsonrpc":"2.0","id":ident,"result":result}
     if metodo == "tools/call":
         params = peticion.get("params") or {}
         nombre = params.get("name")
         args = params.get("arguments", {})
-        if nombre not in POR_NOMBRE:
-            return {
-                "jsonrpc": "2.0", "id": ident,
-                "result": {"content": [{"type": "text", "text": f"Herramienta desconocida: {nombre}"}],
-                           "isError": True},
-            }
+        if not isinstance(nombre,str) or nombre not in POR_NOMBRE:
+            return {"jsonrpc":"2.0","id":ident,"result":error("tools/call","Herramienta desconocida","Consulta tools/list")}
+        comienzo=time.monotonic()
         try:
             if not isinstance(args, dict) or ("filtros" in args and not isinstance(args["filtros"], dict)):
                 resultado = error(nombre, "Los argumentos y filtros deben ser objetos JSON", 'Ejemplo: {"filtros":{"provincia":"Burgos"}}')
@@ -6919,6 +6935,7 @@ def manejar(peticion: dict) -> dict | None:
         except Exception as exc:  # noqa: BLE001
             _log(f"fallo en {nombre}: {exc!r}")
             resultado = error(nombre, f"Fallo interno: {exc}", "revisa los argumentos y los datos del repo")
+        resultado.setdefault("meta",{}).update(contractVersion=1,latencyMs=round((time.monotonic()-comienzo)*1000,2))
         # MCP 2025-06-18. Conserva structuredData para los clientes del visor.
         if isinstance(resultado.get("structuredData"), dict) and not resultado.get("isError"):
             resultado.setdefault("structuredContent", resultado["structuredData"])

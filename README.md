@@ -349,6 +349,14 @@ El conjunto sin red corre en las solicitudes a `main`, antes del commit del refr
 
 ## Estado
 
+### Componentes del visor y del servicio
+
+El mapa usa scripts clásicos ordenados para mantener la compatibilidad con las extensiones del visor. Las fichas viven en `visor-fichas.js`, el dibujo en `visor-render.js`, las descargas en `visor-capas.js` y la búsqueda en `visor-busqueda.js`. Busca «INE 28079», «provincia de Madrid» o escribe cinco cifras para un código postal. El presupuesto mide datos geográficos estimados, no la memoria total del proceso.
+
+La construcción de la imagen ejecuta `scripts/preparar_imagen.py`. Divide recarga y vertidos por la mediana espacial en bloques comprimidos de hasta 1.200 puntos, comprueba los recuentos y prepara los índices GTFS empaquetados. La copia estática mantiene los GeoJSON originales. Los horarios de redes adicionales siguen dependiendo del proveedor. Para comprobar paneles, reintentos, búsqueda y pintura, ejecuta `python scripts/prueba_paneles.py` con Chromium de Playwright instalado.
+
+El [estado de las fuentes](https://openinfraes-ntizar-ntizar.apps.nan.builders/status/fuentes) recalcula la vigencia al consultar y separa fechas de referencia, descarga y restricciones. El contrato MCP v1 se ofrece en `/mcp/v1` y en `/mcp`. En tools/list se puede indicar limit (1–1000) y reenviar nextCursor como cursor con el mismo límite. Por defecto se conserva el listado completo. Se aceptan hasta 50 elementos por lote. Los tiempos y errores de MCP en /status se acumulan desde el arranque del proceso. No se incluyen argumentos de usuario en esos indicadores.
+
 El servidor expone [salud del catálogo](https://openinfraes-ntizar-ntizar.apps.nan.builders/health) y [estado de la revisión activa](https://openinfraes-ntizar-ntizar.apps.nan.builders/status). Pages usa el resumen estático. La fecha de generación y la publicación de datos vivos son independientes. El número de entradas caducadas corresponde al corte del catálogo. La disponibilidad de cada proveedor externo puede variar.
 
 Al añadir una capa, sigue [la guía](GUIA.md), ejecuta `python scripts/catalogo.py` para generar el catálogo y su resumen, y comprueba `python -m unittest scripts.test_contratos.Contratos.test_estado_catalogo`. El módulo `paneles-visor.js` gestiona fuentes, inventario, energía y plazos de descarga. `carga-visor.js` muestra progreso y errores de teselas.

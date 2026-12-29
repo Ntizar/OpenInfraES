@@ -31,3 +31,21 @@ def guardar(doc, carpeta):
 if __name__=="__main__":
     base=Path(__file__).resolve().parents[1]/"datos"
     guardar(json.loads((base/"catalogo.json").read_bytes()),base)
+
+def incidencias(doc):
+    """Distinción entre fecha del producto y fecha del último acceso."""
+    from scripts.catalogo import vigencia
+    resultados=[]
+    for clave,c in doc["capas"].items():
+        ttl=c.get("ttl_segundos")
+        dias,vence=vigencia(c.get("fecha_dato"),c.get("fecha_descarga"),ttl) if ttl else (None,None)
+        licencia=c["licencia"]["estado"]
+        if not vence and licencia=="si":
+            continue
+        resultados.append(dict(id=clave,organismo=c["organismo"],fecha_dato=c.get("fecha_dato"),
+            fecha_descarga=c.get("fecha_descarga"),edad_dias=dias,ttl_segundos=ttl,
+            caducado=vence,licencia=licencia,terminos=c["licencia"].get("url_terminos")))
+    return dict(generado=doc["generado"],incidencias=resultados,
+                caducadas=sum(bool(c["caducado"]) for c in resultados),
+                pendientes=sum(c["licencia"]=="pendiente" for c in resultados),
+                restringidas=sum(c["licencia"]=="no" for c in resultados))

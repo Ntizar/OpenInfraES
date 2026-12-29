@@ -63,3 +63,9 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 &
           trap 'kill $!' EXIT
           python scripts/probar_fichas.py
+          python - <<'PY'
+          from scripts.preparar_imagen import ROOT, PUNTOS, generar
+          for key, name in PUNTOS.items():
+              generar(ROOT/"datos"/name, ROOT/"bloques"/key)
+          PY
+          python scripts/prueba_paneles.py
