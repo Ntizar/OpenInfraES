@@ -1198,3 +1198,11 @@ html[data-tema="claro"] :is(#panel-dato,#capas,#territorial) :is(summary,.carpet
 #mov-contraste label{display:block;min-width:0}
 #mov-contraste :is(input,select){width:100%;min-width:0;max-width:100%;font-size:16px;box-sizing:border-box}
 #mov-contraste h4{margin:12px 0}
+#mov-choice .lab-grid:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+#mov-choice label{display:block;min-width:0;font-size:14px}
+#mov-choice select{width:100%;font-size:16px;min-width:0;max-width:100%;margin:4px 0 8px}
+#mov-choice p,#mov-choice-result p{font-size:14px;line-height:1.45;margin:10px 0}
+#mov-choice p:last-child{font-weight:650;color:var(--cian)}
+#mov-choice-result progress{display:block;width:100%;accent-color:var(--cian);margin:6px 0}
+#mov-choice-result small{display:block;margin:4px 0 12px}
+#mov-choice:not([hidden])~#mov-map{height:clamp(280px,42dvh,470px)}
