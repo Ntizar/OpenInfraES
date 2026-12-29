@@ -148,6 +148,7 @@ def capa(capa_id: str) -> dict:
 # Flujos que no son una capa del catálogo pero también se citan: sin url, la respuesta sale sin
 # enlace y el autochequeo la marca como fallo (y con razón: un dato sin fuente no es verificable).
 _FUENTES_SUELTAS = {
+    "movilidad-espacial": ("EMT, CRTM, Madrid, Transportes y © OpenStreetMap · ODbL", "https://github.com/Ntizar/OpenInfraES/tree/main/scripts/espacial"),
     "movilidad-tablas": ("OpenInfraES · estudios de Madrid · fuentes y huellas en cada tabla", "https://github.com/Ntizar/OpenInfraES/tree/main/historico/estudios"),
     "crtm-directorio": ("Powered by CRTM · catálogo público", "https://www.arcgis.com/home/search.html?q=owner%3AConsorcioRegional"),
     "crtm-demanda": ("Powered by CRTM · Observatorio de demanda · datos explotados", "https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/CRTM_Observatorio_Unificado/FeatureServer/0"),
@@ -5235,6 +5236,29 @@ def from_despues(desde, hasta):
 
 from scripts import linea_od
 
+def t_movilidad_espacial(args):
+    tool="es.movilidad.espacial"
+    folder=RAIZ/"historico/espacial"
+    db=json.loads((folder/"resumen.json").read_bytes())
+    key=str(args.get("linea","")).upper().strip()
+    codes=[c for c,r in db["lineas"].items() if r["nombre"].split(" · ")[0].upper()==key]
+    if not codes and key in db["reserva"]:
+        codes=[key]
+    if len(codes)!=1:
+        return error(tool,"Indica una línea EMT disponible por nombre, por ejemplo BR1, SE833, 159 o E5.")
+    code=codes[0]
+    row=db["lineas"][code].copy()
+    if code in db["reserva"]:
+        cells=json.loads((folder/(code+".json")).read_bytes())["celdas"]
+        row["residentes_por_metro"]={str(m):round(sum(c[5] for c in cells if c[4]<=m)) for m in (400,600,800)}
+    row.update(pruebas=db["pruebas"],fechas=db["fechas"],contraste=db["contraste"],reservada=code in db["reserva"])
+    txt=(f"{row['nombre']} · media 18–20 marzo 2025, 08–09 h, ambos sentidos. EMT {row['real']} viajes/h, "
+         f"base {row['simple']}, espacial {row['espacial']}. Residentes estimados a 800 m andando {row['poblacion']}. "
+         f"Viajes potenciales internos al distrito {row['internos']} %, con la misma línea ferroviaria cerca en ambos extremos {row['tren']} %. "
+         "Oferta de diciembre 2026. Ejercicio retrospectivo, sin estimación de coches retirados.")
+    return responder(tool,txt,row,["movilidad-espacial"])
+
+
 def t_movilidad_linea(args):
     tool="es.movilidad.linea"
     t0=time.time()
@@ -6044,6 +6068,12 @@ HERRAMIENTAS = [
             },
             "required": ["codigos"],
         },
+    },
+    {
+        "name":"es.movilidad.espacial","fn":t_movilidad_espacial,
+        "ejemplo":{"linea":"BR1"},
+        "description":"Acceso peatonal, población estimada y prueba de demanda EMT Madrid a las 8 h por nombre comercial de línea. BR1, SE833, 159 y E5 incluyen 400, 600 y 800 m.",
+        "inputSchema":{"type":"object","properties":{"linea":{"type":"string"}},"required":["linea"],"additionalProperties":False},
     },
     {
         "name":"es.movilidad.linea","fn":t_movilidad_linea,

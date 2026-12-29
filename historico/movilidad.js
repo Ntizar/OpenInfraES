@@ -416,6 +416,9 @@ function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTr
   // La simulación y el chat consumen el mismo cálculo publicado en MCP.
   const lineBox=add(odRank.parentNode,"details","");
   odRank.before(lineBox);
+  const spatial=window.crearEspacial?.() || document.createElement("div");
+  lineBox.before(spatial);
+  let focusSpatial=odParams.get("espacial")==="1";
   lineBox.id="mov-linea";
   lineBox.hidden=true;
   lineBox.open=odParams.get("linea")==="1";
@@ -679,7 +682,8 @@ function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTr
     const od=metric.value==="od";
     pauseOD();
     if(linesOD)linesOD.clearLayers().remove();
-    lineBox.hidden=odRank.hidden=odPanel.hidden=odResult.hidden=!od;
+    spatial.hidden=lineBox.hidden=odRank.hidden=odPanel.hidden=odResult.hidden=!od;
+    if(od&&focusSpatial){focusSpatial=false;spatial.open=true;requestAnimationFrame(()=>spatial.scrollIntoView({block:"start"}));}
     if(od){
       el("zones").hidden=el("open").hidden=true;
       return openOD(token);
