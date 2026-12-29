@@ -122,6 +122,19 @@ class Contratos(unittest.TestCase):
         with patch.object(m, "avisos_de", return_value=["CADUCADO"]):
             self.assertTrue(texto(rpc("es.agua.embalses")).startswith("AVISO: CADUCADO"))
 
+    def test_estado_catalogo(self):
+        from scripts.estado_catalogo import resumen
+        base = Path(__file__).resolve().parents[1] / "datos"
+        cat = json.loads((base/"catalogo.json").read_bytes())
+        status = json.loads((base/"status.json").read_bytes())
+        self.assertEqual(status, resumen(cat))
+        self.assertEqual(status["entradas"], len(cat["capas"]))
+        self.assertEqual(sum(status["licencias"].values()), status["entradas"])
+        for campo, clave in (("si","si"), ("no","vetada"), ("pendiente","pendiente")):
+            self.assertEqual(status["licencias"][campo],cat["resumen"]["licencia_"+clave])
+        with self.assertRaises(ValueError):
+            resumen(dict(cat,total=-1))
+
     def test_licencias(self):
         salud = self.dato("es.datos.salud")
         cat = self.dato("es.datos.catalogo", licencia_pendiente=True, limit=500)

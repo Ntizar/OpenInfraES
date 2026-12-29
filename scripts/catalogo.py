@@ -726,6 +726,11 @@ def main():
     json.dump(salida, open(os.path.join(DATOS, "catalogo.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
 
+    if __package__:
+        from .estado_catalogo import guardar
+    else:
+        from estado_catalogo import guardar
+    guardar(salida, DATOS)
     print("  catálogo: %d capas" % len(catalogo))
     print("   oficiales: %d · comunitarias: %d" % (
         salida["resumen"]["oficiales"], salida["resumen"]["comunitarias"]))

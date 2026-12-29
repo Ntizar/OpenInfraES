@@ -48,9 +48,9 @@ En móvil, abre **Capas → Activas** para quitar una capa, recuperar la leyenda
 
 ## Cómo leer el inventario
 
-**491 capas en 26 grupos temáticos** · 1.229.075 objetos · 2.419 campos distintos · 45 organismos · sin clave de API
+[Inventario en producción](https://openinfraes-ntizar-ntizar.apps.nan.builders/status) · [Resumen de esta revisión](datos/status.json) · [Catálogo](datos/catalogo.json)
 
-La cifra anterior cuenta las capas del inventario que genera la tabla por temas. La [auditoría del 27 de diciembre de 2026](docs/AUDITORIA-VISOR.md) cuenta además las vistas disponibles en la interfaz. Encontró **666 entradas** entre 630 definiciones del visor, una capa municipal de cubiertas solares y 35 colecciones OGC.
+**Proyecto** cuenta por separado las entradas del visor en ejecución, las entradas del catálogo y los objetos declarados por fuente sin duplicar alias. Las entradas incluyen vistas externas y colecciones que no aportan geometrías al inventario. La barra del mapa cuenta solo las capas activas. La tabla temática suma los objetos de los ficheros de cada grupo y puede repetir datos compartidos entre grupos. La [auditoría histórica](docs/AUDITORIA-VISOR.md) corresponde al 27 de diciembre de 2026.
 
 | Entradas | Qué puedes consultar |
 |---:|---|
@@ -317,7 +317,7 @@ Estas no son estilo: cada una sale de un error que ya se cometió.
 - **Un cero falso es peor que un «no lo tengo».** Si el MITECO no publica un dato para un municipio, se dice; no se rellena con 0.
 - **Un municipio inventado es peor que ninguno.** El municipio se asigna por polígono del INE, nunca por proximidad.
 - **Fuente oficial y más nueva primero.** Cuando dos capas enseñan lo mismo, se queda la oficial y la otra se retira del visor.
-- **Nada repetido, todo accesible.** `scripts/duplicados.py` y `scripts/auditar_capas.py` lo comprueban: 491 capas en el visor, 0 identificadores y 0 etiquetas repetidas.
+- **Control de duplicados.** Ejecuta `scripts/duplicados.py` y `scripts/auditar_capas.py` para revisar identificadores y etiquetas.
 - **No se reinterpretan siglas.** Los códigos se traducen por (capa, campo): `yes` en un puente no es `yes` en una vía ciclista.
 - **El día de la semana no se supone.** El índice GTFS guarda tres perfiles (laborable, sábado, domingo); un festivo nacional usa el de domingo.
 - **Lo que se publica se verifica en lo que se sirve**, no en el repositorio: el HTML y el JavaScript pueden no coincidir.
@@ -349,14 +349,18 @@ El conjunto sin red corre en las solicitudes a `main`, antes del commit del refr
 
 ## Estado
 
+El servidor expone [salud del catálogo](https://openinfraes-ntizar-ntizar.apps.nan.builders/health) y [estado de la revisión activa](https://openinfraes-ntizar-ntizar.apps.nan.builders/status). Pages usa el resumen estático. La fecha de generación y la publicación de datos vivos son independientes. El número de entradas caducadas corresponde al corte del catálogo. La disponibilidad de cada proveedor externo puede variar.
+
+Al añadir una capa, sigue [la guía](GUIA.md), ejecuta `python scripts/catalogo.py` para generar el catálogo y su resumen, y comprueba `python -m unittest scripts.test_contratos.Contratos.test_estado_catalogo`. El módulo `paneles-visor.js` gestiona fuentes, inventario, energía y plazos de descarga. `carga-visor.js` muestra progreso y errores de teselas.
+
 **Estas cifras no se escriben a mano**: `scripts/cifras.py` las cuenta de los ficheros en cada refresco.
 
 | | |
 |---|---|
-| Capas en el visor | **654** (491 indexadas y 163 WMS) |
+| Vistas disponibles | Recuento dinámico en Proyecto, incluida la carga territorial |
 | Consultas geográficas configuradas | 206 |
 | Grupos temáticos | **26** |
-| Objetos | **1.229.075** |
+| Objetos del catálogo sin alias | [Campo objetos de status.json](datos/status.json) |
 | Campos distintos documentados | **2.419** |
 | Entradas en el catálogo | **513** |
 | Organismos citados | **45** |

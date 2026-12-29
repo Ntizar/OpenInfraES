@@ -14,6 +14,6 @@ RUN mkdir -p /data && python scripts/reparto_ortools.py && python -m unittest sc
 EXPOSE 3000
 
 HEALTHCHECK --interval=30s --timeout=4s --start-period=15s --retries=3 \
-  CMD python3 -c "import urllib.request;urllib.request.urlopen('http://127.0.0.1:3000/api/salud',timeout=3)"
+  CMD python3 -c "import urllib.request;urllib.request.urlopen('http://127.0.0.1:3000/health',timeout=3)"
 
 CMD ["python3", "servidor_nan.py"]

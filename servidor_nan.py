@@ -689,6 +689,19 @@ class Handler(BaseHTTPRequestHandler):
             alm = almanaque_galileo()
             return self._json(alm or {"error":"GSC no disponible"}, 200 if alm else 503)
         ruta = self.path.split("?")[0]
+        if ruta in ("/health", "/status", "/datos/status.json"):
+            from scripts.estado_catalogo import leer
+            try:
+                revision = canal_datos.revision()
+                path = canal_datos.ruta("catalogo.json") or os.path.join(RAIZ, "datos", "catalogo.json")
+                resumen = leer(str(path), revision)
+                if ruta == "/datos/status.json":
+                    return self._json(resumen)
+                if ruta == "/health":
+                    return self._json({"estado":"ok", "revision":revision})
+                return self._json(dict(resumen, estado="ok", revision=revision))
+            except (OSError, ValueError, KeyError, TypeError, AttributeError):
+                return self._json({"estado":"degradado","error":"Catálogo no disponible o incoherente"},503)
         if ruta in ("/mcp", "/mcp/"):
             return self.pagina_mcp()
         if ruta == "/api/mcp":
