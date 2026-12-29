@@ -6,37 +6,7 @@
   dialog.id="estudio-movilidad";
   dialog.setAttribute("aria-labelledby","mov-title");
   dialog.innerHTML = `
-<style>
-#estudio-movilidad{width:min(960px,96vw);max-width:100%;max-height:92dvh;background:var(--panel-solido);color:var(--tinta);border:1px solid var(--borde);padding:0;border-radius:16px;overscroll-behavior:contain;font:14px/1.45 system-ui;margin:auto;overflow:auto}
-#estudio-movilidad::backdrop{background:#010810ba}
-#estudio-movilidad header{display:flex;align-items:center;justify-content:space-between;background:var(--panel-solido);padding:10px 18px;position:sticky;top:0;z-index:1100;border-bottom:1px solid var(--borde)}
-#estudio-movilidad h2{font-size:19px;margin:0}
-#estudio-movilidad :is(small,label,summary){color:var(--suave);font-size:13px}
-#estudio-movilidad :is(button:not(.leaflet-control button),select){border-radius:8px;min-height:44px;background:var(--fondo);border:1px solid var(--borde);color:var(--tinta);font:inherit;padding:6px 10px;cursor:pointer}
-#estudio-movilidad select{width:100%;margin:4px 0;font-size:16px!important}
-#estudio-movilidad :is(button,a,summary){color:var(--cian)}
-#estudio-movilidad #mov-close{font-size:26px;width:44px;color:var(--cian);padding:0}
-#mov-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:20px;padding:16px 20px}
-#mov-grid[hidden]{display:none}
-#mov-grid section{min-width:0}
-#mov-map{height:325px;background:var(--fondo);border-radius:10px;margin:8px 0;isolation:isolate}
-#mov-grid h3{margin:12px 0 6px;font-size:15px}
-#mov-grid .pair{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--borde)}
-#mov-grid strong{color:var(--cian);font-variant-numeric:tabular-nums;white-space:nowrap}
-#mov-key{display:flex;gap:8px;flex-wrap:wrap;font-size:12px}
-#mov-key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
-#mov-grid summary{cursor:pointer;list-style:none;padding:10px 0;display:flex;justify-content:space-between}
-#mov-grid summary::-webkit-details-marker{display:none}
-#mov-grid summary:after{content:"＋";color:var(--cian)}
-#mov-grid details[open] summary:after{content:"−"}
-#mov-grid footer{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-#mov-grid #mov-open{background:var(--cian);color:#00141d;font-weight:650}
-#mov-estudios{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:8px;padding:12px 16px;border-bottom:1px solid var(--borde)}
-#mov-estudios a{display:flex;align-items:center;box-sizing:border-box;min-height:44px;border:1px solid var(--borde);padding:8px 12px;border-radius:8px;background:var(--fondo)}
-#mov-estudios a:is(:hover,:focus-visible){border-color:var(--cian)}
-#mov-msg{padding:18px}
-@media(max-width:720px){#mov-grid{grid-template-columns:100%;padding:12px;gap:12px}#mov-map{height:220px}#estudio-movilidad{width:100vw;max-height:96dvh}#mov-grid section:first-child details:not(#mov-simulador details){display:none}}
-</style>
+
 <header><div><h2 id="mov-title">Estudios de movilidad</h2><small id="mov-area"></small></div><button id="mov-close" aria-label="Cerrar estudio" autofocus>×</button></header>
 <nav id="mov-estudios" aria-label="Herramientas de movilidad"><a href="historico/evaluacion/observatorio.html" target="_blank" rel="noopener"><b>Observatorio de eficiencia del transporte público ↗</b></a><a href="historico/atlas-ferroviario.html" target="_blank" rel="noopener"><b>Atlas ferroviario · todos los escenarios ↗</b></a><a href="historico/acceso-ferroviario.html" target="_blank" rel="noopener"><b>Mapa peninsular · abrir o cerrar una parada ↗</b></a><a href="historico/puerta-a-puerta.html" target="_blank" rel="noopener"><b>Puerta a puerta · alta velocidad y coche autónomo ↗</b></a></nav><details id="mov-autonomia" style="padding:14px 18px;border-bottom:1px solid var(--borde)">
 <summary style="cursor:pointer;font-weight:700">Movilidad autónoma · comparar flota y costes</summary>
@@ -404,7 +374,7 @@ function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTr
   const districts=Array.from({length:21},(_,i)=>String(7901+i));
   const days=["Mar 18","Mié 19","Jue 20","Vie 21","Sáb 22","Dom 23","Lun 24"];
   const profiles=[[0,1,2],...days.map((_,i)=>[i])];
-  const labels=["Laborable · mar–jue (3 días)",...days];
+  const labels=["Mar–jue · media",...days];
   function odSelect(title,options,index){
     const select=add(add(odPanel,"label",title),"select","");
     options.forEach((v,i)=>select.add(new Option(v,i)));
@@ -452,12 +422,12 @@ function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTr
     el("area").textContent="Madrid capital · telefonía · marzo de 2025";
     if(tiles)map.removeLayer(tiles);
     group.addTo(map);
-    fitOD();
+    map.invalidateSize();fitOD();
     if(!originOD){
       const names=districts.map(id=>zones[id].p.nombre);
       originOD=odSelect("Origen",names,18);
-      destOD=odSelect("Destino · también en el mapa",names,4);
-      add(odPanel,"button","Invertir sentido").onclick=()=>{
+      destOD=odSelect("Destino",names,4);
+      const reverse=add(odPanel,"button","⇄ Invertir sentido");reverse.className="swap";reverse.onclick=()=>{
         [originOD.value,destOD.value]=[destOD.value,originOD.value];renderOD();
       };
     }
@@ -500,12 +470,11 @@ function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTr
     const scale=Math.max(1,...odData.slice(0,7).flatMap(x=>x.viajes[k]));
     for(let i=0;i<24;i++){
       const x=trips(A,k,i),y=trips(B,k,i),r=add(odResult,"div","");
-      r.style.cssText="display:grid;grid-template-columns:3em 1fr 8em;align-items:center;font-size:12px;padding:2px 0";
-      if(h===i)r.style.background="var(--borde)";
+      r.className=h===i?"hourly active":"hourly";
       add(r,"span",String(i).padStart(2,"0")+" h");
       const bars=add(r,"div","");
-      for(const [v,c] of [[x,"#2689da"],[y,"#ef852c"]])
-        add(bars,"div","").style.cssText="height:5px;margin:1px 0;background:"+c+";width:"+100*v/scale+"%";
+      for(const v of [x,y])
+        add(bars,"i","").style.width=100*v/scale+"%";
       add(r,"span",display(x)+" / "+display(y)).style.textAlign="right";
     }
     add(odResult,"h3","Oferta de referencia · EMT");
@@ -536,15 +505,16 @@ function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTr
     const max=Math.max(1,...values.map(Math.abs));
     const key=el("key");
     key.hidden=false;
+    const isFlow=[0,4,5].includes(mode);
     key.textContent=["Desde "+name(o)+" · incluye internos","Entradas desde otros distritos","Salidas a otros distritos","Naranja recibe más · azul emite más","Salidas y principales pares","Salidas sin EMT directa de referencia"][mode]+
       " · A · intensidad relativa al máximo de esta vista ("+display(max)+") · gris sin dato";
     for(const [id,z] of Object.entries(zones)){
       const i=districts.indexOf(id),v=values[i];
       z.layer.unbindTooltip();
-      z.layer.setStyle({color:i===d?"#ff8521":"#61758b",weight:i===d?3:.6,
+      z.layer.setStyle({color:isFlow&&i===d?"#ff8521":"#61758b",weight:isFlow&&i===d?2:.6,
         fillColor:v==null?"#999":mode===5||mode===1||(mode===3&&v>0)?"#e66c18":"#0878cb",
-        fillOpacity:i<0?.03:v==null?.35:.09+.8*Math.sqrt(Math.abs(v)/max)});
-      if(i>=0)z.layer.bindTooltip(name(i)+" · "+display(v)+" viajes",{sticky:true});
+        fillOpacity:i<0?.02:v==null?.25:.06+(isFlow?.45:.8)*Math.sqrt(Math.abs(v)/max)});
+      if(i>=0&&!L.Browser.touch)z.layer.bindTooltip(name(i)+" · "+display(v)+" viajes",{sticky:true});
     }
     zones[districts[d]].layer.bringToFront();
     linesOD=linesOD||L.layerGroup();
@@ -553,16 +523,29 @@ function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTr
     add(odRank,"h3",odViews[mode]+" · "+labels[dayA.value]);
     add(odRank,"small",flows.length+"/420 pares externos completos. Se omiten los incompletos. Las líneas unen distritos y no representan recorridos reales.");
     if(mode===5)add(odRank,"p",emt?"Viajes de todos los modos en marzo de 2025 sin expedición directa de EMT según el calendario base 2026–27. Revisar Metro, Cercanías y transbordos antes de interpretar una carencia. No mide saturación.":"Sin GTFS disponible.");
-    const isFlow=[0,4,5].includes(mode);
     const ranking=isFlow?shown:values.map((v,i)=>({i,v})).filter(x=>x.v!=null).sort((a,b)=>b.v-a.v);
-    if(isFlow)for(const f of shown.slice(0,10)){
+    if(isFlow){
+      const label=key.textContent;
+      key.replaceChildren();
+      add(key,"span","A · "+name(o)+" → B · "+name(d)+" · "+display(a)+" viajes").className="od-route";
+      if(mode===5)add(key,"span",o===d?"Trayecto interno sin evaluación":!emt?"Sin datos de oferta":buses(A[0],k)>0?"Este par sí tiene EMT directa. Elige otro en la lista.":"Sin EMT directa en el calendario de referencia.");
+      add(key,"span","Línea esquemática del par seleccionado. "+label);
+    }
+    if(isFlow&&o!==d&&a!=null){
+      const f={i:o,j:d};
       const center=i=>zones[districts[i]].layer.getCenter();
       const p=center(f.i),q=center(f.j);
-      const mid=[(p.lat+q.lat)/2+(q.lng-p.lng)*.08,(p.lng+q.lng)/2-(q.lat-p.lat)*.08];
-      L.polyline([p,mid,q],{weight:1+6*f.v/Math.max(1,shown[0].v),color:mode===5?"#a12c07":"#173f70",opacity:.78})
-        .bindTooltip(name(f.i)+" → "+name(f.j)+" · "+display(f.v))
-        .on("click",()=>choose(f)).addTo(linesOD);
-    }
+      const from=map.latLngToLayerPoint(p),to=map.latLngToLayerPoint(q);
+      const angle=Math.atan2(to.y-from.y,to.x-from.x)*180/Math.PI;
+      const style=getComputedStyle(odPanel);
+      for(const [color,weight] of [["--contraste",8],["--ruta",4]])
+        L.polyline([p,q],{weight,color:style.getPropertyValue(color).trim(),interactive:false}).addTo(linesOD);
+      for(const [at,text,className] of [[p,"A","od-pin"],[q,"B","od-pin od-end"]])
+        L.marker(at,{icon:L.divIcon({className,html:text,iconSize:[25,25]}),interactive:false,keyboard:false}).addTo(linesOD);
+      L.marker(L.latLngBounds(p,q).getCenter(),{icon:L.divIcon({className:"od-arrow",
+        html:'<div style="transform:rotate('+angle+'deg)"></div>',iconSize:[22,22]}),interactive:false,keyboard:false}).addTo(linesOD);
+      if(!timerOD)map.fitBounds([p,q],{padding:[50,50],maxZoom:12,animate:false});
+    }else if(!timerOD)fitOD();
     function choose(f){
       pauseOD();
       if(mode===1)destOD.value=f.i;
@@ -570,10 +553,10 @@ function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTr
       renderOD();
     }
     const list=add(odRank,"div","");
-    list.style.cssText="max-height:215px;overflow:auto";
+    list.className="od-list";
     for(const f of ranking.slice(0,25)){
       const b=add(list,"button","");
-      b.style.cssText="display:flex;justify-content:space-between;text-align:left;width:100%;gap:8px;align-items:center;margin:3px 0";
+      b.setAttribute("aria-pressed",String(isFlow?f.i===o&&f.j===d:f.i===(mode===1?d:o)));
       const label=isFlow?name(f.i)+" → "+name(f.j):name(f.i);
       add(b,"span",label);
       add(b,"strong",display(f.v));
@@ -613,6 +596,7 @@ function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTr
       el("zones").hidden=el("open").hidden=true;
       return openOD(token);
     }
+    map.invalidateSize();
     if(!on&&!se){
       if(tiles)map.removeLayer(tiles);
       group.addTo(map);paint();fit();return;
