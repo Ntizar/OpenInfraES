@@ -376,11 +376,11 @@ El refresco horario (GitHub Actions a los :07 UTC y la VM a los :42) intenta act
 - El contenedor de producción **no puede bajar los releases GTFS** completos: las horas de paso reales se sirven desde el índice local; si falta, la respuesta dice por qué (`salidas_motivo`) y da el intervalo publicado.
 - La **DGT no publica estado del tráfico** ni cubre Cataluña y Euskadi (competencia transferida): se contesta con cámara + IMD y se avisa.
 - Las **isófonas de ruido** son curvas oficiales, no el nivel de cada fachada.
-- La **IMD es de 2021**: último año en el servicio de la DGC.
+- La vista de tramos DGC cubre 2015–2021. Los estudios del sureste incluyen series de IMD hasta 2024.
 - Los **carriles bici de Madrid** son de OSM; el dato oficial está pendiente.
 - Sin fuente oficial con geometría: **trasvases, conducciones y puentes menores** se cubren con OSM y se declara.
 - Las **EDAR** no las publica nadie completas: se fusionan IGN, I-ReWater y OSM, y cada ficha dice de qué fuente viene cada campo.
-- **Licencias**: hoy 7 capas tienen la licencia `pendiente` (6 de ANU/pumped hydro, sin licencia publicada) y 10 de REE son de uso informativo con reutilización restringida; el catálogo lo declara y se consulta con `es.datos.salud`.
+- **Licencias**. Consulta los recuentos en [status.json](datos/status.json) y los términos de cada registro en el catálogo. Las entradas restringidas se identifican como informativas en Fuentes y el MCP. Para excluirlas de la lista utiliza `incluir_vetadas=false`.
 
 ## Publicar y desplegar
 

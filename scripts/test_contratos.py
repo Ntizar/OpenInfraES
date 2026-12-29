@@ -135,6 +135,10 @@ class Contratos(unittest.TestCase):
         with self.assertRaises(ValueError):
             resumen(dict(cat,total=-1))
 
+    def test_aviso_restringido(self):
+        with patch.object(m,"frescura",return_value={"licencia_estado":"no"}):
+            self.assertIn("SOLO INFORMATIVO",m.avisos_de(["prueba"])[0])
+
     def test_licencias(self):
         salud = self.dato("es.datos.salud")
         cat = self.dato("es.datos.catalogo", licencia_pendiente=True, limit=500)

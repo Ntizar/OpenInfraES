@@ -4484,7 +4484,9 @@ function claveImagen(c){
 function bloqueLeyenda(c){
   if(!c)return null;
   const fs=datos[c.id]||[];
-  const titulo="<h5>"+esc(c.label||c.id)+"</h5>"+(c.__error?'<button class="chip" data-reintentar-capa="'+esc(c.id)+'">Reintentar</button>':"");
+  const restriccion=window.CATALOGO?.capas?.[c.fuenteBase||c.id]?.licencia?.estado;
+  const licencia=restriccion==="no"?"Solo informativo · no redistribuir":restriccion==="pendiente"?"Reutilización pendiente de verificar":"";
+  const titulo="<h5>"+esc(c.label||c.id)+"</h5>"+(licencia?'<strong class="ly-nota">'+licencia+'</strong>':"")+(c.__error?'<button class="chip" data-reintentar-capa="'+esc(c.id)+'">Reintentar</button>':"");
   if(c.tipo==="wms"||c.tipo==="xyz"||c.tipo==="tm")return titulo+
     (c.__error?`<div class="lectura" role="status">${esc(c.__error)}</div>`:"")+guia(c)+claveImagen(c);
   const b=cajaCapa(c);
@@ -6930,7 +6932,9 @@ metadatos("fuentes").then(d => {
   estado();
 }).catch(() => {});
 
-function coste(c) { return PESO_CAPA[c.id] || ESTIMADO[c.id] || 0.5 * 1048576; }
+// En una capa territorial solo se reserva el índice inicial. Cada bloque
+// contabiliza su propia descarga, incluso con peticiones concurrentes.
+function coste(c) { return PESO_CAPA[c.id] || (c.carpeta ? 65536 : ESTIMADO[c.id]) || 0.5 * 1048576; }
 
 function reservar(c) { const e = coste(c); c.__reserva = e; PESO_CAPA[c.id] = e; PESO += e; }
 
@@ -6942,7 +6946,7 @@ function cerrarCarga(c) {
   c.__reserva = 0; c.__real = 0; c.__cargando = false;
   const badge=document.getElementById("n-"+c.id);
   if(badge){
-    badge.dataset.estado=!c.__encendida?"idle":c.__error?"error":c.__feats?.length===0?"empty":"loaded";
+    badge.dataset.estado=!c.__encendida?"idle":c.__error?(c.__feats?.length?"partial":"error"):c.__feats?.length===0?"empty":"loaded";
     badge.setAttribute("aria-busy","false");
     if(badge.dataset.estado==="empty")badge.textContent="Sin datos";
   }
@@ -7126,7 +7130,7 @@ function refrescarCarga() {
   let aparcadas = 0;
   for (const c of CAPAS) {
     if (c.coleccion) continue;
-    if (!c.__encendida || c.__cargada || c.__cargando) continue;
+    if (!c.__encendida || c.__cargada || c.__cargando || c.__error) continue;
     if (c.__fondo) continue;                 // encendida pero sin turno de dibujo: no se pide nada
     const fuera = fueraDeBanda(c, z);
     if (fuera) {
@@ -7167,7 +7171,7 @@ function refrescarCarga() {
 function marcarFila(c) {
   const el = document.getElementById("n-" + c.id);
   if (!el || c.__cargando) return;
-  if(c.__error){el.textContent="Error";el.title=c.__error;return;}
+  if(c.__error){el.textContent=c.__feats?.length?"Parcial":"Error";el.title=c.__error;return;}
   if(!c.__encendida){el.textContent="";el.title="";return;}
   const entra = c.ocultaHasta || c.zoomMin || 0;
   if (c.__aparcada) { el.textContent = "en espera"; el.title = "No cabe en la memoria del aparato ahora mismo"; }
@@ -7234,10 +7238,25 @@ function descargarCapaEnTurno(c, nombre, fn) {
 function pedirParte(c, p) {
   if (c.__pedidas[p.slug]) return c.__pedidas[p.slug];
   const pedidas = c.__pedidas;
+  const estimacion = Number(p.bytes) || (p.n || 1)*(BYTES_OBJETO[c.tipo]||400);
+  if(PESO+estimacion>PRESUPUESTO){
+    c.__limitadas.add(p.slug);
+    return Promise.resolve([]);
+  }
+  c.__limitadas.delete(p.slug);
+  PESO+=estimacion;
+  let reservado=true;
+  const liberar=()=>{if(reservado){PESO=Math.max(0,PESO-estimacion);reservado=false;}};
   pedidas[p.slug] = descargarCapaEnTurno(c, c.label + " · " + (p.etiqueta || p.slug), async (t, signal) => {
       const url=c.carpeta + "/" + p.fichero + "?v=" + VER_DATOS;
       const texto=p.fichero.endsWith(".gz") ? await capasLocales.leerParte(await fetch(url,{signal})) : await cargaVisor.texto(url,t,signal);
       if (signal.aborted || pedidas!==c.__pedidas) return [];
+      liberar();
+      if(PESO+texto.length>PRESUPUESTO){
+        c.__limitadas.add(p.slug);
+        delete pedidas[p.slug];
+        return [];
+      }
       const gj = JSON.parse(texto);
       if(!Array.isArray(gj.features)) throw Error("GeoJSON inválido");
       c.__fallos.delete(p.slug);
@@ -7254,7 +7273,7 @@ function pedirParte(c, p) {
       if(e.name!=="AbortError" && pedidas===c.__pedidas)c.__fallos.add(p.slug);
       if (e.name !== "AbortError") console.warn("trozo no disponible:", c.id, p.fichero, e.message);
       return [];
-    });
+    }).finally(liberar);
   return c.__pedidas[p.slug];
 }
 
@@ -7292,7 +7311,8 @@ function dibujarPartes(c) {
   const sub = (campo && FILTRO.valor && FILTRO.valor !== "*")
     ? c.__feats.filter(f => String((f.properties || {})[campo]) === FILTRO.valor)
     : c.__feats;
-  if(sub.length)c.__error=null;
+  c.__error=c.__limitadas?.size?"Falta memoria para "+c.__limitadas.size+" bloques. Libera capas y reintenta.":
+      c.__fallos?.size?"Faltan "+c.__fallos.size+" bloques de datos. Reintenta la carga.":null;
   lecturaMapa.tratar(c,sub);
   if(c.tema && c.__marcas){
     c.__marcas.forEach(m=>capas[c.id].removeLayer(m));
@@ -7310,7 +7330,11 @@ function dibujarPartes(c) {
   }
   encolarPintado();
   const el = document.getElementById("n-" + c.id);
-  if (el) el.textContent = nf(sub.length);
+  if(el){
+    el.textContent=c.__error?(sub.length?"Parcial":"Error"):nf(sub.length);
+    el.dataset.estado=c.__error?(sub.length?"partial":"error"):sub.length?"loaded":"empty";
+    el.title=c.__error||"";
+  }
   actualizarLeyenda();
   estado();
 }
@@ -7334,6 +7358,7 @@ async function cargarPartesAlEntrar(c) {
   c.__feats = [];
   c.__pedidas = {};
   c.__fallos = new Set();
+  c.__limitadas = new Set();
   c.__bbox = null;
   conteo[c.id] = c.__idx.total || 0;
   const fila = document.querySelector('[data-fila="' + c.id + '"]');
@@ -7359,12 +7384,8 @@ async function cargarPartesAlEntrar(c) {
   const signal = c.__peticion.signal;
   await cargarPartes(c, lista);
   if (signal.aborted) return;
-  if (!c.__feats.length && !c.__fallos?.size) {
-    const el = document.getElementById("n-" + c.id);
-    if (el) el.textContent = "—";
-    if(lista.length)c.__error="No se pudieron cargar los bloques de esta zona.";
-  }
   cerrarCarga(c);
+  estado();
   actualizarLeyenda();
 }
 

@@ -45,6 +45,10 @@ def probar(browser,width):
     failed.clear()
     p.locator('[data-reintentar-capa="nuclear"]').first.evaluate("(b)=>b.click()",timeout=3500)
     p.wait_for_function("document.getElementById('n-nuclear').dataset.estado==='loaded' && capas.nuclear.getLayers().length>0",timeout=6000)
+    p.evaluate("mapa.setView([40.4168,-3.7038],13,{animate:false}) && true")
+    p.locator('[data-capa="paradas-autobus"]').first.evaluate("(b)=>b.click()")
+    p.wait_for_function("document.getElementById('n-paradas-autobus').dataset.estado==='loaded'",timeout=9000)
+    assert p.evaluate("conteo['paradas-autobus']>0 && PESO<=PRESUPUESTO")
     assert not errors,errors
     print(width,p.locator("#s-capas").text_content(),p.locator("#n-obj").text_content(),p.locator("#n-nuclear").text_content())
     p.close()

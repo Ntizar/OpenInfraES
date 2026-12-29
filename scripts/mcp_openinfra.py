@@ -311,6 +311,8 @@ def avisos_de(capas: list[str]) -> list[str]:
             out.append(
                 f"{cid}: dato de {f.get('fecha_dato') or f.get('fecha_descarga')} ({f.get('edad_dias')} días, TTL {f.get('ttl')}) — CADUCADO"
             )
+        if f.get("licencia_estado") == "no":
+            out.append(f"{cid}: SOLO INFORMATIVO · reutilización restringida. No redistribuir.")
         if f.get("licencia_estado") == "pendiente":
             out.append(
                 f"{cid}: licencia sin evaluar — cita la fuente y no reutilices el dato sin comprobar sus términos"
@@ -447,6 +449,7 @@ def responder(tool: str, texto: str, datos: dict, fuentes: list[str],
                 "producto": p.get("producto") or p.get("flujo"),
                 "url": p.get("url") or p.get("endpoint"),
                 "licencia": p.get("licencia"),
+                "licencia_estado": p.get("licencia_estado"),
                 "licencia_url": p.get("licencia_url"),
                 "enlace": p.get("enlace"),
                 "fecha_dato": p.get("fecha_dato") or p.get("actualizado"),
@@ -610,7 +613,7 @@ def t_datos_catalogo(args: dict) -> dict:
         f"Catálogo OpenInfraES: {c['capas'].__len__()} capas, "
         f"{c['resumen'].get('oficiales')} de organismo productor y "
         f"{c['resumen'].get('comunitarias')} comunitarias; "
-        f"{c['resumen'].get('licencia_pendiente')} con licencia sin evaluar (no se exponen en un MCP público) "
+        f"{c['resumen'].get('licencia_pendiente')} con licencia sin evaluar (comprobar condiciones antes de reutilizar) "
         f"y {c['resumen'].get('caducados')} caducadas. "
         f"Coincidencias con el filtro: {len(capas)} (se devuelven {len(filas)})."
     )
@@ -667,15 +670,15 @@ def t_datos_salud(args: dict) -> dict:
         "caducadas": caducadas,
         "sinLicencia": sin_licencia,
         "licenciaVetada": vetadas,
-        "politicaLicencia": ("si → se sirve · pendiente → se sirve con aviso · no → no se sirve: "
-                             "es.capa.* responde con error y es.capa.lista no la lista"),
+        "politicaLicencia": ("si → se sirve · pendiente → se sirve con aviso · no → solo informativo: "
+                             "reutilización restringida. No redistribuir."),
         "vivos": estado,
         "resumen": c.get("resumen"),
         "generado": c.get("generado"),
     }
     texto = (
         f"Salud de la federación: {len(capas)} capas, {len(caducadas)} caducadas, "
-        f"{len(sin_licencia)} sin licencia evaluada, {len(vetadas)} con licencia que prohíbe la reutilización (no se sirven); "
+        f"{len(sin_licencia)} sin licencia evaluada, {len(vetadas)} con reutilización restringida (solo informativo); "
         f"{sum(1 for e in estado if e['estado'] == 'ok')}/{len(estado)} conjuntos vivos legibles."
     )
     return responder("es.datos.salud", texto, datos, [], caducadas[:10], t0)
