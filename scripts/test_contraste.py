@@ -36,3 +36,14 @@ class Contraste(unittest.TestCase):
             self.assertAlmostEqual(b['modos']['Otros'],a['modos']['Otros'])
             self.assertTrue(all(0<t<=180 for t in b['minutos_edm']))
         self.assertGreater(run(dict(linea='BR1'))['error_mixto_pct']['marzo'],0)
+
+    def test_control(self):
+        from statistics import median
+        d=horario(dict(evento='SE833'))
+        self.assertEqual(len(d['dias']),20)
+        self.assertEqual(d['dias'][10:],[i+14 for i in d['dias'][:10]])
+        self.assertEqual(d['ruido_pct'],median(abs(x['placebo_pct']) for x in d['puntos']))
+        for x in d['puntos']:
+            self.assertLessEqual(x['metros'],250)
+            self.assertEqual(len(set(x['controles'])),10)
+            self.assertNotIn(x['id'],x['controles'])

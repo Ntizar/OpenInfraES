@@ -5245,6 +5245,8 @@ def t_movilidad_contraste(args):
         r=horario(args)
     except ValueError as exc:
         return error(tool,str(exc))
+    if 'puntos' in r:
+        return responder(tool,f"{len(r['puntos'])} puntos, mediana ajustada {r['mediana_pct']:.2f} %, placebo absoluto mediano {r['ruido_pct']:.2f} %. "+r['aviso'],r,["movilidad-espacial"])
     txt=(f"{r['linea']} · {r['fecha']} · {len(r['salidas'])} salidas en la hora. " if args else
          f"Cuota conductor {r['modal']['mae_pp']} puntos de error absoluto medio. Aforos WAPE {r['wape']} %. ")
     return responder(tool,txt+r['aviso'],r,["movilidad-espacial"])
@@ -6103,8 +6105,8 @@ HERRAMIENTAS = [
     {
         "name":"es.movilidad.contraste","fn":t_movilidad_contraste,
         "ejemplo":{"fecha":"2023-11-14","linea":"159","hora":8,"sentido":0},
-        "description":"Sin argumentos devuelve validación modal y aforos. Con argumentos, horario histórico GTFS de 159 o E5 del 30/03/2023 al 29/03/2024. Fecha YYYY-MM-DD. Primera expedición con paradas, llegada y salida. Traza latitud,longitud.",
-        "inputSchema":{"type":"object","additionalProperties":False,"properties":{"fecha":{"type":"string"},"linea":{"type":"string","enum":["159","E5"]},"hora":{"type":"integer","minimum":0,"maximum":23},"sentido":{"type":"integer","enum":[0,1]}}},
+        "description":"Sin argumentos devuelve validación modal y aforos. Con solo evento SE833, tráfico antes y después de su apertura. Con fecha, horario histórico GTFS de 159 o E5 del 30/03/2023 al 29/03/2024. Fecha YYYY-MM-DD. Primera expedición con paradas, llegada y salida. Traza latitud,longitud.",
+        "inputSchema":{"type":"object","additionalProperties":False,"properties":{"evento":{"type":"string","enum":["SE833"]},"fecha":{"type":"string"},"linea":{"type":"string","enum":["159","E5"]},"hora":{"type":"integer","minimum":0,"maximum":23},"sentido":{"type":"integer","enum":[0,1]}}},
     },
     {
         "name":"es.movilidad.laboratorio","fn":t_movilidad_laboratorio,

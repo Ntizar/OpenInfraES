@@ -61,11 +61,33 @@ window.contrasteMadrid=function(metric){
       }
     }catch(e){content.textContent=e.message;}
   };
+  const event=section(container,"Las Tablas · tráfico antes y después");
+  const results=put(event,"div","");
+  event.ontoggle=async()=>{
+    if(!event.open||results.childElementCount)return;
+    results.textContent="Consultando aforos…";
+    try{
+      const data=await call({evento:"SE833"});
+      results.replaceChildren();
+      put(results,"h4","SE833 · cambio mediano ajustado "+fmt(data.mediana_pct)+" %");
+      put(results,"p","Apertura el 16 de octubre de 2024. Intensidad de 08 a 09 h en "+data.puntos.length+" puntos urbanos a 250 m o menos de las paradas de referencia. Se comparan 10 días de lunes a viernes del 2 al 15 con sus equivalentes del 16 al 29.");
+      put(results,"p","Cada punto se compara con los 10 de intensidad previa más parecida entre "+fmt(data.controles)+" controles a 1,5–5 km. Los cambios pueden incluir obras, desvíos y otras causas. No se pueden sumar detectores ni atribuir el cambio a la línea.");
+      put(results,"p","Prueba sin apertura · cambio absoluto mediano de "+fmt(data.ruido_pct)+" % al comparar las dos semanas anteriores. Mide variación previa, no un margen de confianza.");
+      const pick=select("Punto y sentido",data.puntos.map(x=>x.id+" · "+x.nombre),results);
+      const detail=put(results,"p","");
+      pick.onchange=()=>{
+        const x=data.puntos[+pick.value];
+        detail.textContent=x.nombre+" · a "+x.metros+" m. Antes "+fmt(x.antes)+" y después "+fmt(x.despues)+" veh/h. Controles "+fmt(x.control_pct)+" %. Cambio ajustado "+fmt(x.diferencia)+" veh/h ("+fmt(x.diferencia_pct)+" %). Prueba previa "+fmt(x.placebo_pct)+" %.";
+      };
+      pick.onchange();
+      put(results,"a","Datos por punto y fuentes municipales ↗").href="historico/espacial/evento833.json";
+    }catch(e){results.textContent=e.message;}
+  };
   const old=section(container,"Horario histórico · 159 y E5");
   put(old,"p","Archivo CRTM de 31/03/2023. Oferta programada con excepciones de calendario. Sin registros de paso real. BR1 y SE833 no aparecen en esta edición.");
   const grid=put(old,"div","");grid.className="lab-grid";
-  function select(text,items){
-    const s=put(put(grid,"label",text),"select","");
+  function select(text,items,where=grid){
+    const s=put(put(where,"label",text),"select","");
     items.forEach((x,i)=>s.add(new Option(x,i)));
     return s;
   }
@@ -102,7 +124,7 @@ window.contrasteMadrid=function(metric){
   return ()=>{
     update();
     if(focus){
-      const selected=focus==="gtfs"?old:checks;
+      const selected=focus==="gtfs"?old:focus==="se833"?event:checks;
       selected.open=true;requestAnimationFrame(()=>selected.scrollIntoView({block:"start"}));
     }
   };

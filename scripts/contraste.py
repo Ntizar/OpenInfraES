@@ -14,6 +14,8 @@ def calidad():
         aviso='EDM 2018: minutos declarados y cuota de conductor entre conductor y TP. Aforos 08–09 h, 21–24 marzo 2025, ambos sentidos. Estimación de referencia por nombre de vía. Error de coches retirados sin medir.')
 
 def horario(args):
+    if args=={'evento':'SE833'}:
+        return read('espacial/evento833.json')
     if not isinstance(args,dict) or set(args)-{'fecha','linea','sentido','hora'}:raise ValueError('Parámetros desconocidos')
     if not args:return calidad()
     line=args.get('linea','159')
