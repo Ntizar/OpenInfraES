@@ -5233,6 +5233,39 @@ def from_despues(desde, hasta):
     return desde > hasta
 
 
+def t_movilidad_od(args: dict) -> dict:
+    tool = "es.movilidad.od"
+    t0 = time.time()
+    ids = [str(7901+i) for i in range(21)]
+    o, d = args.get("origen","7919"), args.get("destino","7905")
+    h = args.get("hora")
+    if o not in ids or d not in ids or (h is not None and (type(h)!=int or not 0<=h<24)):
+        return error(tool,"Distritos de Madrid 7901 a 7921 y hora de 0 a 23. Omite hora para día completo.")
+    root = RAIZ/"historico/od"
+    k = 21*ids.index(o)+ids.index(d)
+    gtfs = json.loads((root/"emt.json").read_bytes())
+    def value(row):
+        return row[h] if h is not None else (sum(row) if None not in row else None)
+    dias = {}
+    for n in range(18,25):
+        fecha = f"2025-03-{n}"
+        data = json.loads((root/(fecha+".json")).read_bytes())
+        services = ["SA"] if n==22 else ["FE"] if n==23 else ["LA","VV" if n==21 else "LJ"]
+        dias[fecha] = dict(viajes=value(data["viajes"][k]), fuente=data["url"],
+                           emt_base_2026_27=None if o==d else sum(value(gtfs["directos"][s].get(str(k),[0]*24)) for s in services))
+    work = [r["viajes"] for r in list(dias.values())[:3]]
+    sensors = gtfs["aforos"].get(str(ids.index(o)),[])
+    traffic = [dict(via=r["via"],sentido=r["sentido"],estacion=r["estacion"],dias=r["dias"],
+                    vehiculos=r["media"] if h is None else r["perfil"][h])
+               for r in json.loads((RAIZ/"historico/aforos-urbanos.json").read_bytes())["datos"]
+               if r["anio"]==2025 and [r["estacion"],r["sentido"]] in sensors]
+    result = dict(origen=o,destino=d,hora=h,dias=dias,media_mar_jue=sum(work)/3 if None not in work else None,
+                  medias_aforos_origen_2025=traffic,visor=VISOR+"?estudio=movilidad&modo=od")
+    result.update(fuente_emt="https://www.arcgis.com/sharing/rest/content/items/868df0e58fca47e79b942902dffd7da0/data",fuente_aforos="https://datos.madrid.es/dataset/300233-0-aforo-trafico-permanentes")
+    resumen = ", ".join(f"{f}: {r['viajes'] if r['viajes'] is not None else 's/d'}" for f,r in dias.items())
+    return responder(tool,f"{o} → {d}, {str(h)+' h' if h is not None else 'día completo'}. {resumen}. Telefonía MITMA, viajes estimados todos los modos, 18–24 marzo 2025. Nulo si falta cobertura. EMT son expediciones directas del calendario base dic 2026–dic 2027. Aforos municipales por sentido en origen, media 2025 por hora o día. No son tráfico OD ni medidas simultáneas.",result,["sureste-madrid"],t0=t0)
+
+
 def t_movilidad_sureste(args: dict) -> dict:
     tool="es.movilidad.sureste"
     t0=time.time()
@@ -5983,6 +6016,13 @@ HERRAMIENTAS = [
             },
             "required": ["codigos"],
         },
+    },
+    {
+        "name": "es.movilidad.od",
+        "ejemplo":{"origen":"7919","destino":"7905","hora":8},
+        "fn":t_movilidad_od,
+        "description":"Compara viajes entre distritos de Madrid (7901 a 7921) del 18 al 24 de marzo de 2025, media martes a jueves, oferta EMT posterior y aforos de referencia. Omite hora para día completo.",
+        "inputSchema":{"type":"object","properties":{"origen":{"type":"string"},"destino":{"type":"string"},"hora":{"type":"integer","minimum":0,"maximum":23}},"additionalProperties":False},
     },
     {
         "name": "es.movilidad.sureste",

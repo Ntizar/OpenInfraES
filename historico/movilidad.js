@@ -53,8 +53,8 @@
 <label>Indicador del mapa<select id="mov-metric">
 <option>Transporte público · 2018 (%)</option><option>Viajes internos · 2018 (%)</option>
 <option>Saldo de viajes · 2024</option><option>Cambio de población · 2018–24 (%)</option>
-<option value="sureste">Sureste · capacidad y evolución</option><option value="vias">Tráfico por vía · IMD y aforos</option></select></label>
-<div id="mov-se" hidden>
+<option value="od">Telefonía · comparar días y horas</option><option value="sureste">Sureste · capacidad y evolución</option><option value="vias">Tráfico por vía · IMD y aforos</option></select></label>
+<div id="mov-od" hidden></div><div id="mov-se" hidden>
 <div id="mov-simulador"></div>
 <label>Periodo o escenario<select id="mov-stage"><option value="0">IMD 2018</option><option value="1">IMD 2019</option><option value="2">IMD 2020</option><option value="3">IMD 2021</option><option value="4">IMD 2022</option><option value="5">IMD 2023</option><option value="6">IMD 2024</option><option value="7">Ocupación del saldo · 0 %</option><option value="8">Ocupación del saldo · 25 %</option><option value="9">Ocupación del saldo · 50 %</option><option value="10">Ocupación del saldo · 75 %</option><option value="11">Ocupación del saldo · 100 %</option><option value="12">Escenario personalizado</option></select></label>
 <label>Sección<select id="mov-segment"></select></label>
@@ -73,7 +73,7 @@
 <footer><button id="mov-open">Ver zona en el visor</button><button id="mov-reset">Restablecer vista</button></footer>
 </section>
 <section>
-<div id="mov-report" hidden><button id="mov-seCSV">Exportar escenarios</button><div id="mov-findings"></div></div><div id="mov-zones"><label>Zona de estudio<select id="mov-zone"></select></label>
+<div id="mov-odResult" hidden></div><div id="mov-report" hidden><button id="mov-seCSV">Exportar escenarios</button><div id="mov-findings"></div></div><div id="mov-zones"><label>Zona de estudio<select id="mov-zone"></select></label>
 <details id="mov-tablas"></details>
 <details id="mov-crtm"><summary>CRTM · demanda regional, Aparca+T y servicios</summary>
 <p><a href="https://www.crtm.es/" target="_blank" rel="noopener">Powered by CRTM</a> · datos explotados · <a href="https://www.crtm.es/licencia-de-uso/" target="_blank" rel="noopener">Licencia</a></p>
@@ -400,6 +400,112 @@ function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTr
     }catch(e){if(epoch===token)target.textContent="Error al cargar el estudio. Vuelve a seleccionar el indicador.";console.error(e);}
   }
   function resetSE(){map.fitBounds([[40.325,-3.652],[40.436,-3.508]],{padding:[5,5]});}
+  const odPanel=el("od"), odResult=el("odResult");
+  const districts=Array.from({length:21},(_,i)=>String(7901+i));
+  const days=["Mar 18","Mié 19","Jue 20","Vie 21","Sáb 22","Dom 23","Lun 24"];
+  const profiles=[[0,1,2],...days.map((_,i)=>[i])];
+  const labels=["Laborable · mar–jue (3 días)",...days];
+  function odSelect(title,options,index){
+    const select=add(add(odPanel,"label",title),"select","");
+    options.forEach((v,i)=>select.add(new Option(v,i)));
+    select.selectedIndex=index;
+    select.onchange=renderOD;
+    return select;
+  }
+  let odData;
+  const dayA=odSelect("Marzo de 2025 · A",labels,0);
+  const dayB=odSelect("Comparar con B",labels,5);
+  const hourOD=odSelect("Hora de salida",["Día completo",...Array.from({length:24},(_,i)=>i+":00 – "+(i+1)+":00")],9);
+  let originOD,destOD;
+  function fitOD(){
+    map.fitBounds(L.featureGroup(districts.map(id=>zones[id].layer)).getBounds(),{animate:false});
+  }
+  async function openOD(token){
+    el("area").textContent="Madrid capital · telefonía · marzo de 2025";
+    if(tiles)map.removeLayer(tiles);
+    group.addTo(map);
+    fitOD();
+    if(!originOD){
+      const names=districts.map(id=>zones[id].p.nombre);
+      originOD=odSelect("Origen",names,18);
+      destOD=odSelect("Destino · también en el mapa",names,4);
+      add(odPanel,"button","Invertir sentido").onclick=()=>{
+        [originOD.value,destOD.value]=[destOD.value,originOD.value];renderOD();
+      };
+    }
+    odResult.textContent="Cargando matrices…";
+    try{
+      odData=odData||await Promise.all([...days.map((_,i)=>get("historico/od/2025-03-"+(18+i)+".json")),
+        get("historico/od/emt.json").catch(()=>null),get("historico/aforos-urbanos.json").catch(()=>null)]);
+      if(token===epoch)renderOD();
+    }catch(e){
+      if(token===epoch)odResult.textContent="No se pudieron leer las matrices. Cambia de indicador y vuelve a intentarlo.";
+    }
+  }
+  function renderOD(){
+    if(!odData||metric.value!=="od")return;
+    const o=+originOD.value,d=+destOD.value,h=+hourOD.value-1;
+    const A=profiles[dayA.value],B=profiles[dayB.value],emt=odData[7];
+    const name=i=>zones[districts[i]].p.nombre;
+    const total=(row,t)=>t>=0?row[t]:row.includes(null)?null:row.reduce((a,b)=>a+b,0);
+    function trips(list,k,t=h){
+      const values=list.map(i=>total(odData[i].viajes[k],t));
+      return values.includes(null)?null:values.reduce((a,b)=>a+b,0)/values.length;
+    }
+    function buses(i,k){
+      if(!emt||Math.floor(k/21)===k%21)return null;
+      const services=i===4?["SA"]:i===5?["FE"]:["LA",i===3?"VV":"LJ"];
+      return services.reduce((s,key)=>s+total(emt.directos[key][k]||Array(24).fill(0),h),0);
+    }
+    const display=v=>v==null?"s/d":fmt(v);
+    const k=o*21+d,a=trips(A,k),b=trips(B,k);
+    odResult.replaceChildren();
+    const pair=(x,y)=>{
+      const r=add(odResult,"div","");r.className="pair";add(r,"span",x);add(r,"strong",y);
+    };
+    add(odResult,"h3",name(o)+" → "+name(d));
+    pair("A · "+labels[dayA.value],display(a));
+    pair("B · "+labels[dayB.value],display(b));
+    pair("Cambio de A a B",a>0&&b!=null?pct(cambio(a,b)):"s/d");
+    add(odResult,"small","Viajes estimados, todos los modos. Solo pares dentro de Madrid capital. Una semana de muestra. Si falta una hora o un día, el total figura sin dato.");
+    add(odResult,"h3","Salidas por hora · A en azul y B en naranja");
+    const scale=Math.max(1,...odData.slice(0,7).flatMap(x=>x.viajes[k]));
+    for(let i=0;i<24;i++){
+      const x=trips(A,k,i),y=trips(B,k,i),r=add(odResult,"div","");
+      r.style.cssText="display:grid;grid-template-columns:3em 1fr 8em;align-items:center;font-size:12px;padding:2px 0";
+      if(h===i)r.style.background="var(--borde)";
+      add(r,"span",String(i).padStart(2,"0")+" h");
+      const bars=add(r,"div","");
+      for(const [v,c] of [[x,"#2689da"],[y,"#ef852c"]])
+        add(bars,"div","").style.cssText="height:5px;margin:1px 0;background:"+c+";width:"+100*v/scale+"%";
+      add(r,"span",display(x)+" / "+display(y)).style.textAlign="right";
+    }
+    add(odResult,"h3","Oferta de referencia · EMT");
+    pair("Expediciones directas A / B",display(buses(A[0],k))+" / "+display(buses(B[0],k)));
+    add(odResult,"small","GTFS ordinario dic 2026–dic 2027, sin excepciones. Primera parada de subida en origen con bajada posterior en destino. No mide viajeros ni la oferta de marzo de 2025. Sin cálculo intradistrital.");
+    add(odResult,"h3","Aforos del origen · media 2025");
+    const matches=odData[8]?.datos.filter(r=>r.anio===2025&&emt?.aforos[o]?.some(([id,s])=>id===r.estacion&&s===r.sentido))||[];
+    for(const r of matches)pair(r.via+" · "+r.estacion+" "+r.sentido,display(h<0?r.media:r.perfil[h])+(h<0?" veh/día":" veh/h"));
+    add(odResult,"small",(matches.length?"":"Sin estaciones disponibles. ")+"Ayuntamiento de Madrid. Medias por sentido de días válidos, sin atribución al par OD.");
+    const values=districts.map((_,i)=>trips(A,o*21+i));
+    const max=Math.max(1,...values);
+    el("key").hidden=false;
+    el("key").textContent="Destinos desde "+name(o)+" · A · azul más intenso = más viajes · gris sin dato";
+    for(const [id,z] of Object.entries(zones)){
+      const i=districts.indexOf(id),v=values[i];
+      z.layer.unbindTooltip();
+      z.layer.setStyle({color:i===d?"#ff8521":"#61758b",weight:i===d?3:.6,fillColor:v==null?"#999":"#0878cb",fillOpacity:i<0?.03:v==null?.35:.12+.85*Math.sqrt(v/max)});
+      if(i>=0)z.layer.bindTooltip(name(i)+" · "+display(v),{sticky:true});
+    }
+    zones[districts[d]].layer.bringToFront();
+    add(odResult,"button","CSV · matrices A y B").onclick=()=>{
+      const rows=[["origen","destino","perfil_A_marzo_2025","perfil_B_marzo_2025","hora_inicio","viajes_A","viajes_B","EMT_base_2026_27_A","EMT_base_2026_27_B"]];
+      for(let j=0;j<441;j++)rows.push([name(Math.floor(j/21)),name(j%21),labels[dayA.value],labels[dayB.value],h<0?"día":h,trips(A,j),trips(B,j),buses(A[0],j),buses(B[0],j)]);
+      descargar("Madrid-OD.csv","\ufeff"+rows.map(r=>r.join(";")).join("\r\n"),"text/csv");
+    };
+    const source=add(odResult,"p","");
+    enlace(source,"Ministerio de Transportes · datos explotados","https://movilidad-opendata.mitma.es/");
+  }
   async function roads(){
     const token=++epoch;
     const se=metric.value==="sureste";
@@ -409,6 +515,12 @@ function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTr
     if(roadsLayer)map.removeLayer(roadsLayer);
     el("roadControls").hidden=el("roadInfo").hidden=!on;
     for(const id of ["zones","key","open"])el(id).hidden=on||se;
+    const od=metric.value==="od";
+    odPanel.hidden=odResult.hidden=!od;
+    if(od){
+      el("zones").hidden=el("open").hidden=true;
+      return openOD(token);
+    }
     if(!on&&!se){
       if(tiles)map.removeLayer(tiles);
       group.addTo(map);paint();fit();return;
@@ -736,7 +848,7 @@ function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTr
   function fit(){map.fitBounds(group.getBounds(),{padding:[5,5],animate:false});}
   zone.onchange=()=>{show(zone.value);map.fitBounds(zones[selected].layer.getBounds(),{maxZoom:12});};
   metric.onchange=roads;
-  el("reset").onclick=()=>metric.value==="sureste"?resetSE():inRoads()?drawRoadIfReady():fit();
+  el("reset").onclick=()=>metric.value==="od"?fitOD():metric.value==="sureste"?resetSE():inRoads()?drawRoadIfReady():fit();
   function drawRoadIfReady(){if(features.length)drawRoad();}
 
   el("close").onclick=()=>dialog.close();
@@ -795,7 +907,7 @@ function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTr
     map=L.map(el("map"),{attributionControl:false,scrollWheelZoom:false,zoomSnap:.25});
     group=L.geoJSON(geo,{onEachFeature(f,layer){
       const id=f.properties[region.campo];
-      zones[id].layer=layer;layer.on("click",()=>show(id));
+      zones[id].layer=layer;layer.on("click",()=>{if(metric.value!=="od")show(id);else if(destOD&&districts.includes(id)){destOD.value=districts.indexOf(id);renderOD();}});
     }}).addTo(map);
     zone.replaceChildren();
     Object.entries(zones).sort((a,b)=>a[1].p.nombre.localeCompare(b[1].p.nombre,"es"))
@@ -825,7 +937,8 @@ function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTr
       if(new URLSearchParams(location.search).get("modo")==="vias")metric.value="vias";
       if(new URLSearchParams(location.search).get("modo")==="sureste"){metric.value="sureste";el("stage").value=11;}
       if(new URLSearchParams(location.search).get("modo")==="simular"){metric.value="sureste";el("stage").value=12;}
-      if(inRoads()||metric.value==="sureste")await roads();else fit();}
+      if(new URLSearchParams(location.search).get("modo")==="od")metric.value="od";
+      if(metric.value==="od"||inRoads()||metric.value==="sureste")await roads();else fit();}
   };
   if(new URLSearchParams(location.search).get("estudio")==="movilidad")
     document.getElementById("btn-movilidad").click();
