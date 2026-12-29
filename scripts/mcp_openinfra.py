@@ -5238,6 +5238,21 @@ from scripts import linea_od
 
 from scripts import laboratorio as lab_madrid
 
+from scripts import eleccion as eleccion_madrid
+
+def t_movilidad_eleccion(args):
+    tool="es.movilidad.eleccion"
+    try:
+        r=eleccion_madrid.analizar(args)
+    except ValueError as exc:
+        return error(tool,str(exc))
+    d=r['datos']
+    text=(f"{d['nombre']}. Transporte público con vehículo disponible {d['con']['tp']} %, "
+          f"sin él {d['sin']['tp']} %. Conductor con vehículo disponible {d['con']['conductor']} %. ")
+    if d['escenario']:
+        text+=f"Cambio simulado {d['escenario']['cambio']:+.1f} movimientos de vehículo por mil viajes. "
+    return responder(tool,text+r["aviso"],r,["movilidad-espacial"])
+
 def t_movilidad_contraste(args):
     from scripts.contraste import horario
     tool="es.movilidad.contraste"
@@ -6101,6 +6116,12 @@ HERRAMIENTAS = [
             },
             "required": ["codigos"],
         },
+    },
+    {
+        "name":"es.movilidad.eleccion","fn":t_movilidad_eleccion,
+        "ejemplo":{"zona":"7906","ocupacion":1.5},
+        "description":"Madrid. Uso de TP con y sin vehículo disponible, motivos y coche autónomo. Zona total o distrito 7901–7921. Aparcamiento es % de usuarios de TP que citan aparcamiento y cambian, sustitucion % de conductores que cambian, ocupacion personas por vehículo ocupado, vacio recorridos vacíos por 100 ocupados. Hipótesis sin predicción causal.",
+        "inputSchema":eleccion_madrid.SCHEMA,
     },
     {
         "name":"es.movilidad.contraste","fn":t_movilidad_contraste,

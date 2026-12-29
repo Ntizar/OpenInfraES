@@ -254,6 +254,9 @@ CATEGORIAS = (
      r"altitud|elevaci[oó]n|perfil topogr[aá]fico|desnivel|mdt|lidar|geolog\w*|geode|magna|igme|corine|siose|bosque|hermes|"
      r"wms|wfs|wcs|ogc|idee|cnig|ortofotos?|geogr[aá]fic\w*|capas? remotas?)\b",
      ("es.geo.federada", "es.punto.resumen", "es.punto.inundacion")),
+    ("eleccion_emt",
+     r"\b(coches? aut[oó]nomos?|veh[ií]culos? (?:disponibles?|aut[oó]nomos?)|disponibilidad de coche|elecci[oó]n modal|aparcar|con coche|sin coche|cambio modal)\b",
+     ("es.movilidad.eleccion",)),
     ("contraste_emt",
      r"\b(error(?:es)?|validaci[oó]n|horarios? hist[oó]ricos?|gtfs hist[oó]rico|tiempos? puerta a puerta|aforos?|159|e5|se833|las tablas)\b",
      ("es.movilidad.contraste",)),

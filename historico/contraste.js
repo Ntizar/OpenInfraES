@@ -23,7 +23,8 @@ window.contrasteMadrid=function(metric){
     "INE municipal y padrón de Madrid por distrito. Variación porcentual de 2018 a 2024 sobre la cifra inicial. No mide viajes ni población flotante.",
     "Telefonía de Transportes, 18–24 de marzo de 2025. Viajes estimados entre distritos de Madrid capital, todos los modos. El perfil laborable promedia martes a jueves. EMT usa calendario base de 2026–27. Un hueco puede deberse a falta de datos.",
     "Sureste de Madrid. IMD 2018–24 en secciones de carretera y escenarios de vivienda, ocupación, reparto y rutas. Los intervalos son variaciones de supuestos. La carga futura y la saturación no están validadas.",
-    "Aforos municipales, estatales y autonómicos por estación o tramo, año y red elegidos. La IMD se expresa en vehículos/día. Comprueba sentido, periodo y cobertura antes de comparar."
+    "Aforos municipales, estatales y autonómicos por estación o tramo, año y red elegidos. La IMD se expresa en vehículos/día. Comprueba sentido, periodo y cobertura antes de comparar.",
+    "EDM 2018. El vehículo estaba disponible para ese viaje. La ficha estima incertidumbre muestral de la cuota de TP por hogares. La adopción del coche autónomo es hipotética."
   ];
   function update(){
     description.textContent=sources[metric.selectedIndex]+" Error específico de este indicador sin cuantificar.";

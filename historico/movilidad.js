@@ -23,7 +23,7 @@
 <label>Indicador del mapa<select id="mov-metric">
 <option>Transporte público · 2018 (%)</option><option>Viajes internos · 2018 (%)</option>
 <option>Saldo de viajes · 2024</option><option>Cambio de población · 2018–24 (%)</option>
-<option value="od">Telefonía · comparar días y horas</option><option value="sureste">Sureste · capacidad y evolución</option><option value="vias">Tráfico por vía · IMD y aforos</option></select></label>
+<option value="od">Telefonía · comparar días y horas</option><option value="sureste">Sureste · capacidad y evolución</option><option value="vias">Tráfico por vía · IMD y aforos</option><option value="eleccion">Vehículo disponible y coche autónomo</option></select></label>
 <div id="mov-od" hidden></div><div id="mov-se" hidden>
 <div id="mov-simulador"></div>
 <label>Periodo o escenario<select id="mov-stage"><option value="0">IMD 2018</option><option value="1">IMD 2019</option><option value="2">IMD 2020</option><option value="3">IMD 2021</option><option value="4">IMD 2022</option><option value="5">IMD 2023</option><option value="6">IMD 2024</option><option value="7">Ocupación del saldo · 0 %</option><option value="8">Ocupación del saldo · 25 %</option><option value="9">Ocupación del saldo · 50 %</option><option value="10">Ocupación del saldo · 75 %</option><option value="11">Ocupación del saldo · 100 %</option><option value="12">Escenario personalizado</option></select></label>
@@ -228,6 +228,7 @@ function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTr
   let map, group, zones, selected, loading=false;
   const zone=el("zone"), metric=el("metric");
   const openChecks=window.contrasteMadrid?.(metric);
+  let choice;
   function paint(){
     const [value,limits]=metrics[metric.selectedIndex];
     const key=el("key");key.replaceChildren();
@@ -687,6 +688,16 @@ function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTr
     pauseOD();
     if(linesOD)linesOD.clearLayers().remove();
     lab.hidden=spatial.hidden=lineBox.hidden=odRank.hidden=odPanel.hidden=odResult.hidden=!od;
+    const behaviour=metric.value==="eleccion";
+    choice?.toggle(behaviour);
+    if(behaviour){
+      el("zones").hidden=el("open").hidden=true;
+      el("area").textContent="Madrid capital · EDM 2018 · día laborable";
+      if(tiles)map.removeLayer(tiles);
+      group.addTo(map);
+      map.invalidateSize();fitOD();
+      return choice.render();
+    }
     if(od&&focusLab){focusLab=false;lab.open=true;requestAnimationFrame(()=>lab.scrollIntoView({block:"start"}));}
     if(od&&focusSpatial){focusSpatial=false;spatial.open=true;requestAnimationFrame(()=>spatial.scrollIntoView({block:"start"}));}
     if(od){
@@ -1024,7 +1035,7 @@ function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTr
   function fit(){map.fitBounds(group.getBounds(),{padding:[5,5],animate:false});}
   zone.onchange=()=>{show(zone.value);map.fitBounds(zones[selected].layer.getBounds(),{maxZoom:12});};
   metric.onchange=roads;
-  el("reset").onclick=()=>metric.value==="od"?fitOD():metric.value==="sureste"?resetSE():inRoads()?drawRoadIfReady():fit();
+  el("reset").onclick=()=>["od","eleccion"].includes(metric.value)?fitOD():metric.value==="sureste"?resetSE():inRoads()?drawRoadIfReady():fit();
   function drawRoadIfReady(){if(features.length)drawRoad();}
 
   el("close").onclick=()=>dialog.close();
@@ -1086,8 +1097,10 @@ function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTr
     map=L.map(el("map"),{attributionControl:false,scrollWheelZoom:false,zoomSnap:.25});
     group=L.geoJSON(geo,{onEachFeature(f,layer){
       const id=f.properties[region.campo];
-      zones[id].layer=layer;layer.on("click",()=>{if(metric.value!=="od")show(id);else if(destOD&&districts.includes(id)){destOD.value=districts.indexOf(id);renderOD();}});
+      zones[id].layer=layer;layer.on("click",()=>{if(metric.value==="eleccion")choice.pick(id);else if(metric.value!=="od")show(id);else if(destOD&&districts.includes(id)){destOD.value=districts.indexOf(id);renderOD();}});
     }}).addTo(map);
+    if(window.eleccionMadrid)choice=window.eleccionMadrid({districts,zones,el,metric});
+    else metric.querySelector('option[value="eleccion"]')?.remove();
     zone.replaceChildren();
     Object.entries(zones).sort((a,b)=>a[1].p.nombre.localeCompare(b[1].p.nombre,"es"))
       .forEach(([id,d])=>zone.add(new Option(d.p.nombre,id)));
@@ -1113,11 +1126,12 @@ function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTr
       }finally{loading=false;}
     }
     if(map && dialog.open){map.invalidateSize();
+      if(choice&&new URLSearchParams(location.search).get("modo")==="eleccion")metric.value="eleccion";
       if(new URLSearchParams(location.search).get("modo")==="vias")metric.value="vias";
       if(new URLSearchParams(location.search).get("modo")==="sureste"){metric.value="sureste";el("stage").value=11;}
       if(new URLSearchParams(location.search).get("modo")==="simular"){metric.value="sureste";el("stage").value=12;}
       if(new URLSearchParams(location.search).get("modo")==="od")metric.value="od";
-      if(metric.value==="od"||inRoads()||metric.value==="sureste")await roads();else fit();openChecks?.();}
+      if(metric.value==="eleccion"||metric.value==="od"||inRoads()||metric.value==="sureste")await roads();else fit();openChecks?.();}
   };
   if(new URLSearchParams(location.search).get("estudio")==="movilidad")
     document.getElementById("btn-movilidad").click();
