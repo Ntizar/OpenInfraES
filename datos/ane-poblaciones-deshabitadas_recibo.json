@@ -1,0 +1,23 @@
+{
+ "capa": "ane-poblaciones-deshabitadas",
+ "titulo": "Poblaciones deshabitadas · 2016 (ANE)",
+ "fuente": "IGN",
+ "editor": "IGN · Atlas Nacional de España · Poblaciones deshabitadas 2016",
+ "producto": "ArcGIS Feature Service público (f=geojson, outSR=4326, paginado por objectIds de 200 en 200) · 4.506 puntos",
+ "url": "https://services4.arcgis.com/bFQCiZqoe0LrqfWM/arcgis/rest/services/Poblaciones_deshabitada_2016/FeatureServer/0",
+ "licencia": "CC BY 4.0 · IGN · Atlas Nacional de España (scne.es)",
+ "crs": "EPSG:4326 (el servicio está en ETRS89; convertido por outSR)",
+ "features": 4506,
+ "descargado": "2026-12-29",
+ "metodo": "ArcGIS Feature Service público (f=geojson, outSR=4326, paginado por objectIds de 200 en 200) · 4.506 puntos",
+ "servicio": "https://services4.arcgis.com/bFQCiZqoe0LrqfWM/arcgis/rest/services/Poblaciones_deshabitada_2016/FeatureServer/0/query",
+ "lote": 200,
+ "simplificacion_grados": 0,
+ "nota": "Pueblos y lugares abandonados (deshabitados) inventariados en 2016: nombre (provincia y topónimo) y descripción si la trae.",
+ "aviso": "Es un inventario: un pueblo que no está en la lista no quiere decir que esté habitado, ni al revés.",
+ "atribucion": "© IGN · Atlas Nacional de España (CC BY 4.0)",
+ "sha256": "873e32f361bae8b3fd32dfead8fd3071d7ffa0a94dc3314c6fb14a9a3094ce53",
+ "bytes": 571399,
+ "huella_de": "ane-poblaciones-deshabitadas.geojson",
+ "sellado": "2026-12-29T17:07:51"
+}

@@ -1,0 +1,23 @@
+{
+ "capa": "ane-juventud-2018",
+ "titulo": "Grado de juventud · 2018 (ANE)",
+ "fuente": "IGN",
+ "editor": "IGN · Atlas Nacional de España · Grado de juventud 2018",
+ "producto": "ArcGIS Feature Service público (f=geojson, outSR=4326, paginado por objectIds de 200 en 200, maxAllowableOffset=0,002°) · 8.205 polígonos",
+ "url": "https://services4.arcgis.com/bFQCiZqoe0LrqfWM/arcgis/rest/services/grado_juventud_2018/FeatureServer/0",
+ "licencia": "CC BY 4.0 · IGN · Atlas Nacional de España (scne.es)",
+ "crs": "EPSG:4326 (el servicio está en ETRS89; convertido por outSR)",
+ "features": 8205,
+ "descargado": "2026-12-29",
+ "metodo": "ArcGIS Feature Service público (f=geojson, outSR=4326, paginado por objectIds de 200 en 200, maxAllowableOffset=0,002°) · 8.205 polígonos",
+ "servicio": "https://services4.arcgis.com/bFQCiZqoe0LrqfWM/arcgis/rest/services/grado_juventud_2018/FeatureServer/0/query",
+ "lote": 200,
+ "simplificacion_grados": 0.002,
+ "nota": "Porcentaje de población joven por término municipal en 2018 y población total. El campo `porc_jovenes` es el grado de juventud del ANE.",
+ "aviso": "Dato de 2018: foto fija de un indicador que se mueve despacio, no el último padrón.",
+ "atribucion": "© IGN · Atlas Nacional de España (CC BY 4.0)",
+ "sha256": "43e463518344f3f42408525f89dcdc743243d1517a35f9455f9908d400e83457",
+ "bytes": 6117366,
+ "huella_de": "ane-juventud-2018.geojson",
+ "sellado": "2026-12-29T17:06:22"
+}

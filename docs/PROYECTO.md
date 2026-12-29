@@ -33,7 +33,7 @@ En móvil, abre **Capas → Activas** para quitar una capa, recuperar la leyenda
 
 ## Cómo leer el inventario
 
-**467 capas en 26 grupos temáticos** · 1.177.177 objetos · 2.395 campos distintos · 45 organismos · sin clave de API
+**491 capas en 26 grupos temáticos** · 1.229.075 objetos · 2.419 campos distintos · 45 organismos · sin clave de API
 
 La cifra anterior cuenta las capas del inventario que genera la tabla por temas. La [auditoría del 27 de diciembre de 2026](AUDITORIA-VISOR.md) cuenta además las vistas disponibles en la interfaz. Encontró **666 entradas** entre 630 definiciones del visor, una capa municipal de cubiertas solares y 35 colecciones OGC.
 
