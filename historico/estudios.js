@@ -12,6 +12,22 @@
   back.href = visor.href;
   back.textContent = "← OpenInfraES · Estudios de movilidad";
   document.body.prepend(back);
+  const metodos={
+    "observatorio.html":"Eficiencia del transporte público. Corte municipal de 2023 y datos de distintas administraciones. Las diferencias de gasto por habitante también reflejan población atendida y alcance de cada servicio.",
+    "series.html":"Series oficiales. Liquidaciones de Hacienda de 2022–24 y series de viajeros del INE con cobertura propia. Compara el mismo periodo y perímetro y distingue falta de datos de un cero.",
+    "atlas-ferroviario.html":"Acceso ferroviario. Población municipal de 2023 y escenarios de acceso a paradas Renfe. El resultado depende del punto representativo y de la red utilizada. No mide viajeros captados.",
+    "acceso-ferroviario.html":"Población municipal peninsular de 2023. El cambio simula abrir o cerrar una parada. La parada más cercana puede no ser la más conveniente por destino u horario.",
+    "puerta-a-puerta.html":"Tren y coche autónomo eléctrico. Comparación de tiempos y costes por persona con supuestos editables. Ocupación, accesos, espera y precio alteran el resultado. No hay observaciones de demanda del servicio hipotético."
+  };
+  const texto=metodos[location.pathname.split("/").pop()];
+  if(texto){
+    const ficha=document.createElement("details");
+    const title=document.createElement("summary");
+    title.textContent="Datos, método y margen de error";
+    ficha.append(title,document.createTextNode(texto+" Sin porcentaje de error verificado para este resultado. Los escenarios no son intervalos de confianza."));
+    const heading=document.querySelector("main h1, article h1");
+    (heading||back).after(ficha);
+  }
   for (const a of document.querySelectorAll("a[href]")) {
     const url = new URL(a.href);
     if (url.origin === base.origin && url.pathname.startsWith(base.pathname+"historico/") && url.pathname.endsWith(".html")) {

@@ -1,0 +1,22 @@
+{
+  "edm.zip": {
+    "url": "https://www.arcgis.com/sharing/rest/content/items/6afd4db8175d4902ada0803f08ccf50e/data",
+    "sha256": "2e8334307e6dab395ba98dba63237d8f58d31881e2a385a4db60772f98671f2b"
+  },
+  "zt.json": {
+    "url": "https://services5.arcgis.com/UxADft6QPcvFyDU1/arcgis/rest/services/ZonificacionZT1259/FeatureServer/0/query?where=1%3D1&outFields=ZT1259&outSR=4326&geometryPrecision=5&f=geojson",
+    "sha256": "15c670f2a51f69ca09a25597ce88edf86083467675cb4f66402506e5db667e2f"
+  },
+  "af0": {
+    "url": "https://datos.madrid.es/dataset/300233-0-aforo-trafico-permanentes/resource/300233-112-aforo-trafico-permanentes-csv/download/300233-112-aforo-trafico-permanentes-csv.csv",
+    "sha256": "9a12176c80a8dc337312b630f8e6f38a6de59c341e8a53ce56d8e14aaa7557f5"
+  },
+  "af1": {
+    "url": "https://datos.madrid.es/dataset/300233-0-aforo-trafico-permanentes/resource/300233-1-aforo-trafico-permanentes-csv/download/300233-1-aforo-trafico-permanentes-csv.csv",
+    "sha256": "9cbaa776dce3858345215ef91534434fada291893ae15093b985da0c3e757ad1"
+  },
+  "old.zip": {
+    "url": "https://storage.googleapis.com/download/storage/v1/b/mdb-latest/o/es-madrid-cercanias-madrid-gtfs-993.zip?generation=1753058278156928&alt=media",
+    "sha256": "83eecf8d77342766abee77b736c1c782961cbc497099a7061503e558892d8b39"
+  }
+}

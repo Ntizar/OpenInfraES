@@ -49,3 +49,25 @@ Eventos exploratorios en BR1 y SE833. Día cero es la primera demanda H08 de 202
 - Para A→B→C→A se calcula por día el mínimo de tres flujos a h, h+4 y h+7 y se promedian las cotas. Solo hasta h=16 con todos los datos. No permite conocer motivos, identidades o viajes encadenados efectivos. Cada alternativa comparte flujos con otras y no se suma.
 
 Comprobar con python -m unittest scripts.test_laboratorio scripts.test_espacial scripts.test_chat_router scripts.test_linea_od scripts.test_od_dias. Pendientes una validación independiente de sustitución modal, trazados operativos y tiempos por itinerario.
+
+## Contraste de tiempos, horarios y tráfico
+
+En el visor abrir `?estudio=movilidad&modo=od&contraste=1` o `&contraste=gtfs`. En MCP, es.movilidad.contraste sin argumentos devuelve las métricas y los conteos de prueba. Con fecha, linea, hora y sentido devuelve el horario y la primera expedición. En es.movilidad.laboratorio usar calibrar=true para activar el ajuste EDM. La opción de referencia conserva el escenario previo.
+
+Descargar en un directorio temporal los cinco archivos indicados en fuentes-contraste.json conservando sus nombres locales. Desde ese directorio ejecutar con Python 3.12, numpy, scipy, shapely 2 y openpyxl los programas scripts/espacial/contraste.py y scripts/espacial/horario.py usando sus rutas absolutas. Se comprueban las huellas SHA-256. No publicar la encuesta individual. Los insumos territoriales del repositorio son datos/crtm-esm24.geojson, historico/espacial/historia.json, historico/movilidad-madrid.json y los archivos de historico/od.
+
+### Tiempos y elección modal
+
+Powered by CRTM · datos explotados. EDM 2018, viajes entre distritos de Madrid capital asignando cada zona ZT1259 por punto interior. Horas declaradas de inicio y fin, entre 1 y 180 minutos, distancia informada positiva inferior a 100 km y ponderación ELE_G_POND_ESC2 positiva. Agrupación por hogar con cinco bloques deterministas. Los bloques 1 y 2 ajustan dos regresiones ridge de duración por origen, destino, distancia entre centros de población y hora punta (7–9 y 17–19 inclusive). El bloque 0 se reserva para evaluación. Los bloques 3 y 4 ajustan una regresión logística de elección entre conductor (11–13) y TP (1–6) con la diferencia de tiempos estimados y las variables anteriores. Los tiempos de la alternativa no elegida son imputados. La geografía utiliza centros ponderados posteriores a la encuesta. La separación de hogares comprueba generalización dentro de 2018, no transferencia a 2025.
+
+MAE de cuota en puntos porcentuales ponderado por viajes expandidos en pares con al menos diez registros de prueba de conductor o TP. La referencia es una cuota única del conjunto de ajuste. Los errores de minutos y WAPE de tiempo se ponderan también con el elevador. El ajuste conserva la suma conductor + TP del escenario inicial y modifica su reparto y los tiempos de referencia. Los tiempos de TP son comunes a sus submodos. La nueva línea sigue siendo hipotética. No se ha estimado la elasticidad causal ni se dispone de error de captación. El fin de semana extrapola la encuesta laborable.
+
+### Tráfico por estación
+
+Ayuntamiento de Madrid, aforos permanentes, marzo de 2025, HOR9 de la primera mitad del día, suma de los dos sentidos en cada estación. Se usan vías con coincidencia literal en rutas OSM, series completas y positivas. Se pondera cada flujo de telefonía por su cuota de conductor EDM y la fracción de rutas que usa la vía. Para cada estación se escala esa serie por el cociente de sumas observadas y simuladas del 18–20. Contraste temporal 21–24 con la telefonía de cada día y aforos reservados. La referencia repite la media del 18–20. WAPE = suma de diferencias absolutas dividida por suma observada, en porcentaje. Es una reconstrucción contemporánea con días reservados, no un pronóstico. Dos estaciones de la misma vía comparten señal. No hay identificación de ramal ni de efectos de una apertura. Faltan geometrías históricas completas y aforos con control antes/después para estimar tráfico retirado.
+
+### Horario histórico
+
+GTFS de CRTM, feed_version 20230331, copia de Mobility Database fijada por generación y huella. Solo 159 y E5. Se usan calendar, calendar_dates, trips, stop_times, stops y shapes. Las horas de salida se leen literalmente de stop_times, sin corregir la hora por el texto de un identificador. Algunas etiquetas de trip_id difieren dos horas del dato horario. No certificar la hora de paso sin cotejar con un horario oficial adicional. No se extrapola el archivo a aperturas posteriores. Sin observaciones AVL no se puede medir puntualidad.
+
+Pruebas adicionales con python -m unittest scripts.test_contraste. Cada estudio distingue las cifras observadas de las modeladas. Una falta de validación no equivale a error cero.

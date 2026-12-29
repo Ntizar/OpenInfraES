@@ -44,6 +44,7 @@ window.laboratorioMadrid=function(names,geo){
   cover.value="30";
   const target=choose(form,"Priorizar",[["coches","Cambio desde el coche"],["viajeros","Viajes captados"],["eficiencia","Viajes por bus"]]);
   const direct=choose(form,"Servicio EMT de referencia",[["","Todos los corredores"],["1","Sin EMT directa en ambos sentidos"]]);
+  const model=choose(form,"Modelo de tiempos y elección",[["0","Supuestos de referencia"],["1","Ajuste puerta a puerta · EDM 2018"]]);
   const history=put(box,"div","");
   history.hidden=true;
   const line=choose(history,"Línea EMT",[["BR1","BR1 · Valdebebas"],["SE833","SE833 · Las Tablas"],["159","159 · El Cañaveral"],["E5","E5 · El Cañaveral"]]);
@@ -57,6 +58,7 @@ window.laboratorioMadrid=function(names,geo){
     for(const [key,label] of [["marzo","18–20 marzo"],["noviembre","11–13 y 18–20 noviembre"]]){
       const [real,buses,base,mix]=r[key];
       put(result,"h4",label+" · "+fmt(buses)+" buses en servicio");
+      put(result,"p","Error absoluto del modelo mixto frente a EMT · "+(r.error_mixto_pct[key]==null?"sin denominador":fmt(r.error_mixto_pct[key])+" %"));
       bar(result,"EMT",real,max);bar(result,"Solo flota",base,max);bar(result,"Mixto",mix,max);
     }
     const week=section(result,"Semana del 18 al 24 de marzo");
@@ -94,7 +96,14 @@ window.laboratorioMadrid=function(names,geo){
     });
     map.fitBounds(L.featureGroup(layers).getBounds(),{padding:[8,8],animate:false});
     put(result,"p","Telefonía · todos los modos. Azul, desde "+b.origen+" · "+fmt(b.sentidos[0].viajes)+" viajes/h. Naranja, desde "+b.destino+" · "+fmt(b.sentidos[1].viajes)+" viajes/h. Se muestran distritos, sin trazado de línea.");
-    put(result,"p",r.aviso);
+    put(result,"p",r.aviso+" Error de captación y reducción de tráfico sin validar.");
+    if(r.calibrar){
+      const m=r.validacion;
+      put(result,"h4","Ajuste por hogar · EDM 2018");
+      put(result,"p","Error medio de cuota de conductor entre conductor y TP · "+fmt(m.mae_pp)+" puntos en "+m.pares+" pares. Error absoluto medio en minutos · "+fmt(m.tiempos[0].mae)+" conductor y "+fmt(m.tiempos[1].mae)+" TP.");
+      b.sentidos.forEach((s,i)=>put(result,"p","Desde "+(i?b.destino:b.origen)+" · "+fmt(s.minutos_edm[0])+" min en coche y "+fmt(s.minutos_edm[1])+" en TP. Cuota condicional de conductor "+fmt(100*s.cuota_condicional)+" %."));
+      put(result,"p","Se estiman tiempos declarados por par y franja. Se conserva el conjunto conductor + TP y se reparte según la cuota ajustada. La encuesta es laborable. Su aplicación en fin de semana es una extrapolación.");
+    }
     const top=section(result,"Comparar corredores");
     top.open=false;
     for(const x of r.ranking){
@@ -135,7 +144,7 @@ window.laboratorioMadrid=function(names,geo){
     form.hidden=historical;history.hidden=!historical;
     end.disabled=!start.value;
     if(!start.value)end.value="";
-    const args=historical?{linea:line.value}:{perfil:profile.value,hora:+hour.value,max_buses:+fleet.value,cobertura:+cover.value,objetivo:target.value,sin_directo:!!direct.value};
+    const args=historical?{linea:line.value}:{perfil:profile.value,hora:+hour.value,max_buses:+fleet.value,cobertura:+cover.value,objetivo:target.value,sin_directo:!!direct.value,calibrar:model.value==="1"};
     if(!historical&&start.value)args.origen=start.value;
     if(!historical&&end.value)args.destino=end.value;
     if(map){map.remove();map=null;}

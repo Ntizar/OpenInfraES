@@ -73,7 +73,7 @@
       if(token!==version)return;
       data=current;
       el("limit").hidden=data.campos[0]!=="ZT84";
-      el("nota").textContent=data.nota;
+      el("nota").textContent=(data.nota||"")+" Consulta el periodo y la unidad en la fuente. Sin error global verificado para esta tabla.";
       data.fuentes.forEach(({url},i)=>{
         const link=node(node(el("fuentes"),"div",""),"a",(i+1)+" · "+new URL(url).hostname);
         link.href=url;link.target="_blank";link.rel="noopener";

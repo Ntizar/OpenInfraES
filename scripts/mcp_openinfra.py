@@ -5238,6 +5238,18 @@ from scripts import linea_od
 
 from scripts import laboratorio as lab_madrid
 
+def t_movilidad_contraste(args):
+    from scripts.contraste import horario
+    tool="es.movilidad.contraste"
+    try:
+        r=horario(args)
+    except ValueError as exc:
+        return error(tool,str(exc))
+    txt=(f"{r['linea']} · {r['fecha']} · {len(r['salidas'])} salidas en la hora. " if args else
+         f"Cuota conductor {r['modal']['mae_pp']} puntos de error absoluto medio. Aforos WAPE {r['wape']} %. ")
+    return responder(tool,txt+r['aviso'],r,["movilidad-espacial"])
+
+
 def t_movilidad_laboratorio(args):
     tool="es.movilidad.laboratorio"
     try:
@@ -5265,6 +5277,8 @@ def t_movilidad_espacial(args):
         return error(tool,"Indica una línea EMT disponible por nombre, por ejemplo BR1, SE833, 159 o E5.")
     code=codes[0]
     row=db["lineas"][code].copy()
+    from scripts.contraste import error_pct
+    row["error_espacial_pct"]=error_pct(row['real'],row['espacial'])
     if code in db["reserva"]:
         cells=json.loads((folder/(code+".json")).read_bytes())["celdas"]
         row["residentes_por_metro"]={str(m):round(sum(c[5] for c in cells if c[4]<=m)) for m in (400,600,800)}
@@ -6087,9 +6101,15 @@ HERRAMIENTAS = [
         },
     },
     {
+        "name":"es.movilidad.contraste","fn":t_movilidad_contraste,
+        "ejemplo":{"fecha":"2023-11-14","linea":"159","hora":8,"sentido":0},
+        "description":"Sin argumentos devuelve validación modal y aforos. Con argumentos, horario histórico GTFS de 159 o E5 del 30/03/2023 al 29/03/2024. Fecha YYYY-MM-DD. Primera expedición con paradas, llegada y salida. Traza latitud,longitud.",
+        "inputSchema":{"type":"object","additionalProperties":False,"properties":{"fecha":{"type":"string"},"linea":{"type":"string","enum":["159","E5"]},"hora":{"type":"integer","minimum":0,"maximum":23},"sentido":{"type":"integer","enum":[0,1]}}},
+    },
+    {
         "name":"es.movilidad.laboratorio","fn":t_movilidad_laboratorio,
         "ejemplo":{"perfil":"laborable","hora":8,"max_buses":8},
-        "description":"Madrid. Optimizar corredores bidireccionales hipotéticos por coches, viajeros o eficiencia. Distritos 7901–7921, intervalos en minutos, cobertura en %, sin_directo filtra ausencia EMT en ambos sentidos. Cadenas potenciales, modos y vías sin validación causal. Para oferta real y comparación antes/después usar solo linea comercial EMT.",
+        "description":"Madrid. Optimizar corredores bidireccionales hipotéticos por coches, viajeros o eficiencia. Distritos 7901–7921, calibrar activa tiempos y cuota condicional EDM 2018, intervalos en minutos, cobertura en %, sin_directo filtra ausencia EMT en ambos sentidos. Cadenas potenciales, modos y vías sin validación causal. Para oferta real y comparación antes/después usar solo linea comercial EMT.",
         "inputSchema":lab_madrid.SCHEMA,
     },
     {
