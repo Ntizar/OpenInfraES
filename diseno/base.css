@@ -1,0 +1,22 @@
+
+  :root {
+    --fondo:#05080d; --panel:rgba(8,13,21,.88); --panel-solido:#0a1119;
+    --borde:rgba(125,155,180,.16); --borde-fuerte:rgba(34,211,238,.45);
+    --tinta:#e8f2f9; --suave:#93a9bd; --tenue:#63788c;
+    --cian:#22d3ee; --ambar:#fbbf24;
+    --mono:ui-monospace,"Cascadia Mono","SF Mono",Consolas,monospace;
+  }
+  html[data-tema="claro"] {
+    --fondo:#eef2f6; --panel:rgba(255,255,255,.95); --panel-solido:#fff;
+    --borde:rgba(15,28,46,.14); --borde-fuerte:rgba(8,145,178,.5);
+    --tinta:#0d1a29; --suave:#4a5c70; --tenue:#7b8ea3;
+  }
+
+:root{--activo:#14354b;--ruta:#62def8;--contraste:#071524;--destino:#ffab56;--radio:10px;--control:44px;--fuente:"Segoe UI",Inter,system-ui,Arial,sans-serif}
+html[data-tema=claro]{--activo:#d8f3fa;--ruta:#005a9d;--contraste:#fff;--destino:#aa4400}
+:is(#estudio-movilidad,.viaje){font:15px/1.45 var(--fuente);color:var(--tinta);color-scheme:dark}
+[data-tema=claro] :is(#estudio-movilidad,.viaje){color-scheme:light;--cian:#006384;--ambar:#934400}
+:is(#estudio-movilidad,.viaje) :is(input,select,button,textarea):not([type=checkbox],[type=radio]){
+ min-height:var(--control);border-radius:var(--radio);padding:9px 11px;background:var(--fondo);color:var(--tinta);border:1px solid var(--borde);font:inherit;max-width:100%;min-width:0}
+:is(#estudio-movilidad,.viaje) :focus-visible{outline:2px solid var(--cian);outline-offset:2px}
+:is(#estudio-movilidad,.viaje) button:hover{border-color:var(--cian)}
