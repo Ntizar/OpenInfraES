@@ -361,7 +361,7 @@ El conjunto sin red corre en las solicitudes a `main`, antes del commit del refr
 | Entradas en el catálogo | **504** |
 | Organismos citados | **45** |
 | Capas servidas por WMS (imagen) | 163 |
-| Tamaño de `datos/` | 987 MB |
+| Tamaño de `datos/` | 988 MB |
 
 Las consultas configuradas incluyen capas ya presentes en el visor. Se cuentan por identificador y pueden depender de la disponibilidad del proveedor.
 
