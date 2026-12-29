@@ -65,6 +65,7 @@ window.crearEspacial = function () {
         put("b",fmt(r[key]),row);
       }
       note.textContent="Viajes/h · diferencia espacial frente a EMT "+(r.espacial>=r.real?"+":"")+fmt(r.espacial-r.real)+". Del potencial estimado, "+fmt(r.internos)+" % son internos y "+fmt(r.tren)+" % tienen alternativa ferroviaria cercana.";
+      note.textContent+=" Error absoluto espacial frente a EMT · "+(r.real>0?fmt(100*Math.abs(r.espacial-r.real)/r.real)+" %":"sin denominador")+".";
       panel.hidden=!db.reserva.includes(code);
       if(panel.hidden){status.textContent="Mapa disponible en las cuatro primeras líneas.";return;}
       if(layer)layer.clearLayers();

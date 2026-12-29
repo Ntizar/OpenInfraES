@@ -10,7 +10,7 @@
 <header><div><h2 id="mov-title">Estudios de movilidad</h2><small id="mov-area"></small></div><button id="mov-close" aria-label="Cerrar estudio" autofocus>×</button></header>
 <nav id="mov-estudios" aria-label="Herramientas de movilidad"><a href="historico/evaluacion/observatorio.html" target="_blank" rel="noopener"><b>Observatorio de eficiencia del transporte público ↗</b></a><a href="historico/atlas-ferroviario.html" target="_blank" rel="noopener"><b>Atlas ferroviario · todos los escenarios ↗</b></a><a href="historico/acceso-ferroviario.html" target="_blank" rel="noopener"><b>Mapa peninsular · abrir o cerrar una parada ↗</b></a><a href="historico/puerta-a-puerta.html" target="_blank" rel="noopener"><b>Puerta a puerta · alta velocidad y coche autónomo ↗</b></a></nav><details id="mov-autonomia" style="padding:14px 18px;border-bottom:1px solid var(--borde)">
 <summary style="cursor:pointer;font-weight:700">Movilidad autónoma · comparar flota y costes</summary>
-<p>El Cañaveral – Vicálvaro · supuesto editable de lanzadera regular. Adapta distancia y demanda a otra zona. Sin datos en vivo.</p>
+<p>El Cañaveral – Vicálvaro · supuesto editable de lanzadera regular. Adapta distancia y demanda a otra zona. Sin datos en vivo. Costes y demanda hipotéticos, sin error medido.</p>
 <form style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px"></form>
 <output style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin:12px 0"></output>
 <button type="button">Exportar escenario CSV</button>
@@ -107,7 +107,7 @@ function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTr
   calcularFlota();
   const mix=document.createElement("section");
   panel.append(mix);
-  mix.innerHTML='<h3>Flota mixta por hora · OR-Tools</h3><p>Escenarios hipotéticos. El ejemplo rural aproxima la <a href="https://www.crtm.es/datos_lineas/horarios/8911H1.pdf" target="_blank" rel="noopener">línea 911</a> con 26,2 km, 60 viajes diarios, 40 km/h e intervalo máximo de 60 min. Los ejemplos restablecen los precios.</p><button type="button">La Hiruela – Buitrago</button> <button type="button">El Cañaveral</button> <button type="button">Optimizar valores actuales</button><p>De 06 a 22 h. El 75 % viaja en el sentido dominante en las cuatro horas punta y el 50 % en el resto. A diferencia del cálculo por franjas, aquí varía el reparto cada hora. Capacidad media sin colas, tiempos de recarga ni traslados entre turnos. Reserva del 15 % por tamaño.</p><div aria-live="polite" style="overflow:auto"></div>';
+  mix.innerHTML='<h3>Flota mixta por hora · OR-Tools</h3><p>Escenarios hipotéticos. Se optimiza la flota según los costes y restricciones introducidos. Sin validación externa. El ejemplo rural aproxima la <a href="https://www.crtm.es/datos_lineas/horarios/8911H1.pdf" target="_blank" rel="noopener">línea 911</a> con 26,2 km, 60 viajes diarios, 40 km/h e intervalo máximo de 60 min. Los ejemplos restablecen los precios.</p><button type="button">La Hiruela – Buitrago</button> <button type="button">El Cañaveral</button> <button type="button">Optimizar valores actuales</button><p>De 06 a 22 h. El 75 % viaja en el sentido dominante en las cuatro horas punta y el 50 % en el resto. A diferencia del cálculo por franjas, aquí varía el reparto cada hora. Capacidad media sin colas, tiempos de recarga ni traslados entre turnos. Reserva del 15 % por tamaño.</p><div aria-live="polite" style="overflow:auto"></div>';
   const [rural,urbano,calcular]=mix.querySelectorAll("button"), resultado=mix.querySelector("div");
   let version=0;
   panel.addEventListener("input",()=>{version++;resultado.textContent=""});
@@ -141,7 +141,7 @@ function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTr
   dr.id="mov-rural";
   dr.style.cssText="padding:14px 18px;border-bottom:1px solid var(--borde)";
   panel.after(dr);
-  dr.innerHTML='<summary style="cursor:pointer;font-weight:700">Transporte rural bajo demanda · Sierra Norte y Valles Pasiegos</summary><p>Elige una cabecera o un piloto. Introduce personas con ida y vuelta por municipio, sin nombres ni direcciones. Los pilotos se solapan con sus zonas.</p><label>Área<select></select></label><label>Personas por mil residentes al día<select><option>4</option><option>5</option><option selected>10</option><option>20</option></select></label><p></p><form style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px"></form><button type="button">Agrupar reservas</button> <button type="button" disabled>Descargar CSV</button><div aria-live="polite"></div><small>Padrón INE 2025. Trayectos orientativos entre centroides × 1,35 a 35 km/h. Capacidad de 8 viajeros. Dos turnos de ida y dos de regreso en orden inverso. Máximo 110 min por vuelta. Sin validación viaria ni acceso puerta a puerta. Inversión a 8 años y 4 %, servicio 300 días y tarifa supuesta de 2 € por etapa. La autonomía es un escenario experimental.</small>';
+  dr.innerHTML='<summary style="cursor:pointer;font-weight:700">Transporte rural bajo demanda · Sierra Norte y Valles Pasiegos</summary><p>Demanda introducida por el usuario. Rutas teóricas sin validación de tiempos ni error medido. Elige una cabecera o un piloto. Introduce personas con ida y vuelta por municipio, sin nombres ni direcciones. Los pilotos se solapan con sus zonas.</p><label>Área<select></select></label><label>Personas por mil residentes al día<select><option>4</option><option>5</option><option selected>10</option><option>20</option></select></label><p></p><form style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px"></form><button type="button">Agrupar reservas</button> <button type="button" disabled>Descargar CSV</button><div aria-live="polite"></div><small>Padrón INE 2025. Trayectos orientativos entre centroides × 1,35 a 35 km/h. Capacidad de 8 viajeros. Dos turnos de ida y dos de regreso en orden inverso. Máximo 110 min por vuelta. Sin validación viaria ni acceso puerta a puerta. Inversión a 8 años y 4 %, servicio 300 días y tarifa supuesta de 2 € por etapa. La autonomía es un escenario experimental.</small>';
   const [zona,tasa]=dr.querySelectorAll("select"),[go,desc]=dr.querySelectorAll("button"),form=dr.querySelector("form"),vista=dr.querySelector("div");
   let vR=0, informe="";
   for(const z of Object.keys(zonasRurales))zona.add(new Option((["Rincón","Pisueña"].includes(z)?"Piloto · ":"")+z,z));
@@ -149,7 +149,7 @@ function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTr
   const compraR=document.createElement("details");
   compraR.style.cssText="margin:14px 0;padding:10px;border:1px solid var(--borde)";
   dr.append(compraR);
-  compraR.innerHTML=`<summary>Decisión de compra · bus regular, escolar y a demanda</summary>
+  compraR.innerHTML=`<summary>Decisión de compra · bus regular, escolar y a demanda</summary><p>El ahorro depende de qué costes sean evitables. Sin error medido frente a contratos ejecutados.</p>
   <p>Referencias de Cantabria. El <a target="_blank" rel="noopener" href="https://participacion.cantabria.es/documents/10711/1140151/Anteproyecto_Corredor_VallesPasiegos.pdf/7b28df21-6fa3-b5b1-b56e-2c6cee4b6ac0?t=1764751494040">anteproyecto de Valles Pasiegos</a> estima 272.692,96 €/año para Santander–Selaya (1,76 €/km) y 110.470,55 €/año para toda la red a demanda (1,14 €/km), incluido Villafufre–Vega. No son facturas ni ahorros disponibles.</p>
   <p>Escolar · <a target="_blank" rel="noopener" href="https://contratos.gobierto.es/licitaciones/4863628">Calasanz, Villacarriedo, lote 203, curso 2025/26</a>: 34.011,25 € adjudicados. Verificar duración, IVA, plazas, acompañante y condiciones del lote antes de ofertar. No se asignan plazas escolares al público.</p>
   <p>Compara un mismo periodo, fiscalidad, itinerario, horarios, plazas y accesibilidad. Introduce importes del servicio que puede sustituirse, nunca toda una concesión por un tramo. Si se mantiene el contrato, usa cero como gasto evitable.</p>
@@ -227,6 +227,7 @@ function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTr
   ];
   let map, group, zones, selected, loading=false;
   const zone=el("zone"), metric=el("metric");
+  const openChecks=window.contrasteMadrid?.(metric);
   function paint(){
     const [value,limits]=metrics[metric.selectedIndex];
     const key=el("key");key.replaceChildren();
@@ -500,7 +501,7 @@ function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTr
       for(const x of r.sensibilidad)pairInfo("Sensibilidad "+fmtBeta(x.beta)+" · "+fmt(x.viajeros)+" viajeros/h y "+fmt(x.vehiculos)+" coches/h");
       function fmtBeta(x){return x.toLocaleString("es-ES",{maximumFractionDigits:4});}
       for(const x of r.pares)pairInfo(zones[x.origen].p.nombre+" → "+zones[x.destino].p.nombre+" · conductores "+pct(x.cuota_conductor*100)+" ("+x.base+")");
-      pairInfo("Cuota de conductor ajustada en "+r.pares_ajuste+" pares. Error de validación cruzada "+r.mae_pp+" puntos. La sensibilidad es un supuesto. Tiempos entre paradas repartidos por igual. Espera de medio intervalo. Sin congestión.");
+      pairInfo("Cuota de conductor ajustada en "+r.pares_ajuste+" pares. Error de validación cruzada "+r.mae_pp+" puntos. La sensibilidad es un supuesto. Tiempos entre paradas repartidos por igual. Espera de medio intervalo. Sin congestión. Error de captación de la línea sin medir.");
       add(resultLine,"small",r.red);
       enlace(resultLine," Licencia ODbL","https://www.openstreetmap.org/copyright");
     }catch{if(id===jobLine)resultLine.textContent="No se pudo consultar el modelo. Usa el visor de NaN y vuelve a intentarlo.";}
@@ -919,6 +920,9 @@ function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTr
     if(!top.length)add(root,"small","Muestra insuficiente.");
     add(root,"h3","ESM 2024 · viajes diarios");
     row("Generados / atraídos",fmt(p.generados)+" / "+fmt(p.atraidos));
+    if(p.validas!=null)row("Encuestas válidas",fmt(p.validas));
+    if(p.error_pct!=null)row("Error muestral de zona",p.error_pct.toLocaleString("es-ES")+" %");
+    add(root,"small","El error muestral de la ESM se refiere a la zona. No es el error de predicción del saldo ni de una línea.");
     row("Saldo",fmt(p.saldo));
     add(root,"small","La generación por domicilio no equivale a las salidas de 2018.");
     add(root,"h3","Población · 2018 → 2024");
@@ -1036,6 +1040,8 @@ function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTr
     for(const k of ["viajes","tp","internos"])push(2018,"EDM "+k,d[k]);
     for(const [k,n] of Object.entries(d.destinos))push(2018,"EDM destino",n,"viajes/día",zones[k].p.nombre);
     for(const k of ["generados","atraidos","saldo"])push(2024,"ESM "+k,p[k]);
+    if(p.validas!=null)push(2024,"ESM encuestas válidas",p.validas,"encuestas");
+    if(p.error_pct!=null)push(2024,"ESM error muestral de zona",p.error_pct,"%");
     for(const [code,b] of Object.entries(d.barrios||{}))for(const [year,n] of Object.entries(b.serie))push(year,"Padrón de barrio",n,"habitantes",code+" "+b.nombre);
     if(d.crtm){
       for(const [k,n] of Object.entries(d.crtm.oferta))push(regional.descarga.slice(0,4),"CRTM · fecha de descarga",n,"puntos",regional.capas[k]);
@@ -1111,7 +1117,7 @@ function compararFlotas(viajes,km,intervalo,precio,ratio,plazas,velocidad,obraTr
       if(new URLSearchParams(location.search).get("modo")==="sureste"){metric.value="sureste";el("stage").value=11;}
       if(new URLSearchParams(location.search).get("modo")==="simular"){metric.value="sureste";el("stage").value=12;}
       if(new URLSearchParams(location.search).get("modo")==="od")metric.value="od";
-      if(metric.value==="od"||inRoads()||metric.value==="sureste")await roads();else fit();}
+      if(metric.value==="od"||inRoads()||metric.value==="sureste")await roads();else fit();openChecks?.();}
   };
   if(new URLSearchParams(location.search).get("estudio")==="movilidad")
     document.getElementById("btn-movilidad").click();
