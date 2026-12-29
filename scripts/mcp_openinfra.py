@@ -2155,8 +2155,8 @@ def t_capa_lista(args: dict) -> dict:
                                       ("id", "etiqueta", "titulo", "grupo", "subgrupo", "busqueda", "organismo"))
                                 + " " + " ".join(_esquema_de(c["id"]).get("alias") or []))
               for c in candidatas}
-    if "lidar" in textos:
-        textos["lidar"] += " mds50 mds50cm mds 50 cm modelo digital de superficies cnig tercera cobertura"
+    if "mds50" in textos:
+        textos["mds50"] += " mds50 mds50cm mds 50 cm modelo digital de superficies cnig tercera cobertura"
     # Puntuar todos los términos para que una coincidencia no oculte otros modos.
     palabras = {p for p in filtro.split() if len(p) >= 3 and p not in
                 {"las", "los", "del", "con", "para", "capa", "capas", "por"}}
@@ -2188,11 +2188,11 @@ def t_capa_lista(args: dict) -> dict:
                 "fecha_dato": c.get("fecha_dato"),
                 "descripcion": (dic.get("descripcion") or None),
                 "clave_territorial": dic.get("clave_territorial")}
-        if c["id"] == "lidar":
-            fila["producto_relacionado"] = {
+        if c["id"] == "mds50":
+            fila["producto"] = {
                 "nombre": "MDS50 cm · IGN/CNIG · 3.ª cobertura", "periodo": "2022-2025",
                 "malla_m": 0.5, "formato": "COG", "url": "https://centrodedescargas.cnig.es/CentroDescargas/modelo-digital-superficies-mds50cm-tercera-cobertura",
-                "uso": "Descargar una hoja y abrir MDS50 en el visor. El MCP no lee archivos locales.",
+                "uso": "Activar Relieve → MDS50 y abrir una hoja local. El MCP no lee archivos locales.",
                 "limites": "Cota de superficie con edificios y vegetación. Verificar versión y disponibilidad por hoja. Menor fiabilidad sobre agua. Independiente del WMS."
             }
         fila["acceso_datos"] = ("restringido" if c.get("licencia") == "no" else
