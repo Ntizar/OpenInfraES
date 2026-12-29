@@ -1,5 +1,21 @@
 # Cambios
 
+## 29 de diciembre de 2026 · Catálogo de los mapas temáticos del ANE (2.512 fichas)
+
+- **`ane.html`**: catálogo navegable de los mapas temáticos del Atlas Nacional de España, a
+  partir de la ficha del CNIG (`centrodedescargas.cnig.es/.../mapas-tematicos-ane`). Buscador
+  por título/tema/subtema, filtros de tema, subtema y año, y «solo con datos»; cada ficha
+  enlaza al JPG, a la descarga completa (ZIP), a la versión interactiva y al geoportal del ANE.
+- **`scripts/ane_mapas.py`** → **`datos/ane_mapas.json`** (1,88 MB) + recibo: **2.512 mapas**
+  (24 temas, 1900–2026; 2.115 con datos brutos, 2.219 con JPG y 874 con versión interactiva).
+  Sale de la API Semantic MediaWiki del geoportal (`atlasnacional.ign.es/api.php`,
+  `action=ask` sobre `Category:Mapas`, 2.645 archivos; se descartan 133 sin propiedades, casi
+  todos fotogramas de la COVID-19).
+- **La descarga no se automatiza**: la serie RTANE del CNIG lista 5.556 ficheros (cada mapa
+  suele salir dos veces: paquete SHAPEFILE/PDF/JPG y PDF solo mapa) y su botón pasa por
+  reCAPTCHA. Los enlaces del catálogo abren la ficha del CNIG en el navegador.
+- Enlaces añadidos desde el visor (`index.html`) y el catálogo (`catalogo.html`).
+
 ## 24 de diciembre de 2026 · La IMD de la red del Estado pasa de 2021 a 2024 (HERMES)
 
 - **`trafico-imd`**: de **4.921 a 10.376 tramos** (24.855 km) con la IMD de **2024**, la última

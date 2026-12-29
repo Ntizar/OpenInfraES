@@ -2,7 +2,7 @@
 
 Explora un municipio, compara redes de transporte y energía o consulta los datos desde un agente. El visor, el catálogo y el servidor MCP comparten identificadores para que puedas reproducir una consulta y comprobar su fuente.
 
-[**Abrir el visor**](https://openinfraes-ntizar-ntizar.apps.nan.builders/) · [Movilidad de Madrid](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=9&lat=40.49&lng=-3.68&c=crtm-esm24) · [Catálogo](https://openinfraes-ntizar-ntizar.apps.nan.builders/catalogo.html) · [Estado](https://openinfraes-ntizar-ntizar.apps.nan.builders/estado.html) · [Presentación](docs/PROYECTO.md) · [MCP](https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp)
+[**Abrir el visor**](https://openinfraes-ntizar-ntizar.apps.nan.builders/) · [Movilidad de Madrid](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=9&lat=40.49&lng=-3.68&c=crtm-esm24) · [Catálogo](https://openinfraes-ntizar-ntizar.apps.nan.builders/catalogo.html) · [Mapas del ANE](https://openinfraes-ntizar-ntizar.apps.nan.builders/ane.html) · [Estado](https://openinfraes-ntizar-ntizar.apps.nan.builders/estado.html) · [Presentación](docs/PROYECTO.md) · [MCP](https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp)
 
 ## Estudios de movilidad
 
@@ -300,6 +300,7 @@ flowchart LR
 | `canal_datos.py` | Valida y activa el paquete de datos vivos conservando la última revisión aceptada. |
 | `scripts/chat_web.py` | Selecciona las herramientas del modelo y recoge fuentes y acciones para el mapa. |
 | `catalogo.html` | El catálogo navegable: las capas, el significado de cada campo, organismo y licencia, con buscador. Generado por `scripts/catalogo_html.py`. |
+| `ane.html` | Catálogo navegable de los mapas temáticos del Atlas Nacional de España (2.512 fichas: tema, subtema, año, JPG, ZIP, interactivo). Se alimenta de `datos/ane_mapas.json` (`scripts/ane_mapas.py`). |
 | `scripts/mcp_openinfra.py` | El servidor MCP en stdlib: `--http 8077`, `--test`, `--list-tools`; el mismo que se sirve en producción. |
 | `scripts/` | Un conector por fuente, con `--probar` (cuenta sin escribir) y `--tope N`. |
 | `datos/` | GeoJSON, recibos, índices, agregados y series: la base de datos. |

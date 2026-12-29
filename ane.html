@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="es" data-tema="oscuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapas temáticos del ANE · OpenInfraES</title>
+<meta name="description" content="Catálogo de los mapas temáticos del Atlas Nacional de España (IGN-CNIG): busca por tema, subtema o año y abre el mapa, la descarga con datos o la versión interactiva.">
+<style>
+  :root {
+    --fondo:#05080d; --panel:#0a1119; --borde:rgba(125,155,180,.16);
+    --tinta:#e8f2f9; --suave:#93a9bd; --tenue:#63788c;
+    --cian:#22d3ee; --ambar:#fbbf24; --verde:#34d399;
+    --mono:ui-monospace,"Cascadia Mono","SF Mono",Consolas,monospace;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--fondo); color:var(--tinta);
+    font-family:"Segoe UI",Inter,system-ui,Arial,sans-serif; line-height:1.45; }
+  header { position:sticky; top:0; z-index:5; background:var(--fondo);
+    border-bottom:1px solid var(--borde); padding:14px 18px 10px; }
+  .fila1 { display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; }
+  h1 { font-size:19px; margin:0; font-weight:600; letter-spacing:.2px; }
+  h1 b { color:var(--cian); font-weight:600; }
+  .cifras { color:var(--suave); font-size:13px; font-family:var(--mono); }
+  .cifras b { color:var(--tinta); }
+  a.volver { color:var(--cian); text-decoration:none; font-size:13px; }
+  a.volver:hover { text-decoration:underline; }
+  .fila1 a.volver:first-of-type { margin-left:auto; }
+  .controles { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:10px; }
+  input[type=search], select { padding:8px 11px; border-radius:7px; font-size:14px;
+    border:1px solid var(--borde); background:var(--panel); color:var(--tinta); max-width:100%; }
+  input[type=search] { flex:1 1 240px; min-width:180px; }
+  input[type=search]:focus, select:focus { outline:2px solid rgba(34,211,238,.35); border-color:var(--cian); }
+  select { cursor:pointer; }
+  label.tog { display:flex; gap:6px; align-items:center; color:var(--suave); font-size:12px;
+    cursor:pointer; padding:6px 10px; border:1px solid var(--borde); border-radius:99px; }
+  label.tog input { accent-color:var(--cian); }
+  main { padding:14px 18px 60px; max-width:1180px; margin:0 auto; }
+  .intro { color:var(--suave); font-size:13.5px; max-width:860px; margin:8px 0 14px; }
+  .intro a { color:var(--cian); }
+  .cuenta { color:var(--tenue); font-size:12px; font-family:var(--mono); margin:2px 0 10px; }
+  .cuenta b { color:var(--tinta); }
+  ul#lista { list-style:none; margin:0; padding:0; }
+  li.mapa { border:1px solid var(--borde); border-radius:10px; background:var(--panel);
+    padding:11px 13px; margin-bottom:7px; }
+  li.mapa h2 { font-size:14.5px; margin:0 0 3px; font-weight:600; line-height:1.3; }
+  li.mapa h2 a { color:var(--tinta); text-decoration:none; }
+  li.mapa h2 a:hover { color:var(--cian); text-decoration:underline; }
+  .meta { font-size:12px; color:var(--suave); }
+  .meta .tema { color:var(--cian); }
+  .meta .anio { font-family:var(--mono); }
+  .acc { display:flex; gap:9px; flex-wrap:wrap; align-items:center; margin-top:7px; }
+  .acc a { font-size:12.5px; text-decoration:none; padding:5px 10px; border-radius:7px;
+    border:1px solid var(--borde); color:var(--cian); white-space:nowrap; }
+  .acc a:hover { border-color:var(--cian); background:rgba(34,211,238,.08); }
+  .acc .dato { font-size:11px; padding:2px 7px; border-radius:99px; white-space:nowrap;
+    background:rgba(52,211,153,.14); color:var(--verde); }
+  .acc .cod { margin-left:auto; font-family:var(--mono); font-size:11px; color:var(--tenue); }
+  .mas { display:block; width:100%; margin:14px 0 0; padding:11px; border-radius:9px; cursor:pointer;
+    border:1px solid var(--borde); background:var(--panel); color:var(--cian); font:inherit; font-size:13.5px; }
+  .mas:hover { border-color:var(--cian); }
+  .vacio { color:var(--tenue); padding:30px 0; text-align:center; }
+  footer { max-width:1180px; margin:0 auto; padding:0 18px 40px; color:var(--tenue); font-size:12px; }
+  footer a { color:var(--suave); }
+  @media (max-width:620px) { h1 { font-size:16px; } .acc .cod { margin-left:0; } }
+</style>
+<meta name="oiesource" content="OIE-2026-Q4J7-FET7-DQGK-WQ3U">
+<link rel="author" href="CANARIO.md">
+</head>
+<body>
+<header>
+  <div class="fila1">
+    <h1>Mapas temáticos del ANE · <b>OpenInfraES</b></h1>
+    <span class="cifras" id="cifras"></span>
+    <a class="volver" href="catalogo.html">Catálogo</a>
+    <a class="volver" href="index.html">← volver al visor</a>
+  </div>
+  <div class="controles">
+    <input type="search" id="q" aria-label="Buscar mapa, tema o subtema" placeholder="Buscar mapa, tema o subtema…" autocomplete="off">
+    <select id="tema" aria-label="Tema"><option value="">Todos los temas</option></select>
+    <select id="subtema" aria-label="Subtema"><option value="">Todos los subtemas</option></select>
+    <select id="anio" aria-label="Año"><option value="">Todos los años</option></select>
+    <label class="tog"><input type="checkbox" id="datos"> solo con datos</label>
+  </div>
+</header>
+<main>
+  <p class="intro">Mapas temáticos del <a href="https://atlasnacional.ign.es/wane/ANE:Mapas" target="_blank" rel="noopener">Atlas Nacional de España</a> (IGN-CNIG) a 1:3.000.000: población, energía, transportes, clima, agua, historia… Ficha del geoportal; el enlace al mapa y la descarga abren el Centro de Descargas del CNIG (pide su verificación en el navegador). Licencia CC BY 4.0.</p>
+  <div class="cuenta" id="cuenta" aria-live="polite"></div>
+  <ul id="lista"></ul>
+  <div class="vacio" id="vacio" hidden>Ningún mapa con esos filtros.</div>
+  <button class="mas" id="mas" type="button" hidden>Ver más</button>
+</main>
+<footer>
+  <p>Fuente: <a href="https://atlasnacional.ign.es/wane/ANE:Mapas" target="_blank" rel="noopener">Atlas Nacional de España</a> · IGN-CNIG · CC BY 4.0. Datos de <code>datos/ane_mapas.json</code>, que sale de la API del geoportal (<code>scripts/ane_mapas.py</code>).</p>
+</footer>
+<script>
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var PASO = 60;
+  var TODOS = [], VISTOS = [], mostrados = 0, meta = null;
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+  function sinTilde(s) {
+    return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+  function miles(n) { return Number(n).toLocaleString("es-ES"); }
+
+  function pintaCuenta() {
+    var el = $("#cuenta");
+    el.innerHTML = "<b>" + miles(VISTOS.length) + "</b> de " + miles(TODOS.length) +
+      " mapas · mostrando " + miles(Math.min(mostrados, VISTOS.length));
+  }
+
+  function cargaTrozo() {
+    if (mostrados >= VISTOS.length) { $("#mas").hidden = true; return; }
+    var fin = Math.min(mostrados + PASO, VISTOS.length);
+    var trozo = [];
+    for (var i = mostrados; i < fin; i++) {
+      var m = VISTOS[i];
+      trozo.push('<li class="mapa"><h2><a href="' + esc(m.jpg || m.ficha) +
+        '" target="_blank" rel="noopener">' + esc(m.titulo) + "</a></h2>" +
+        '<div class="meta"><span class="tema">' + esc(m.tema) + "</span>" +
+        (m.subtema ? " · " + esc(m.subtema) : "") +
+        (m.anio ? ' · <span class="anio">' + esc(m.periodo || m.anio) + "</span>" : "") +
+        "</div>" +
+        '<div class="acc">' +
+        (m.zip ? '<a href="' + esc(m.zip) + '" target="_blank" rel="noopener">Descarga (ZIP)</a>' : "") +
+        (m.interactivo ? '<a href="' + esc(m.interactivo) + '" target="_blank" rel="noopener">Interactivo</a>' : "") +
+        (m.ficha ? '<a href="' + esc(m.ficha) + '" target="_blank" rel="noopener">Ficha</a>' : "") +
+        (m.datos ? '<span class="dato">datos</span>' : "") +
+        (m.codigo ? '<span class="cod">#' + esc(m.codigo) + "</span>" : "") +
+        "</div></li>");
+    }
+    $("#lista").insertAdjacentHTML("beforeend", trozo.join(""));
+    mostrados = fin;
+    pintaCuenta();
+    $("#mas").hidden = mostrados >= VISTOS.length;
+  }
+
+  function filtra() {
+    var q = sinTilde($("#q").value.trim());
+    var tema = $("#tema").value, sub = $("#subtema").value, anio = $("#anio").value;
+    var conDatos = $("#datos").checked;
+    VISTOS = TODOS.filter(function (m) {
+      if (tema && m.tema !== tema) return false;
+      if (sub && m.subtema !== sub) return false;
+      if (anio && String(m.anio) !== anio) return false;
+      if (conDatos && !m.datos) return false;
+      if (q && sinTilde(m.titulo + " " + m.tema + " " + m.subtema + " " + (m.codigo || "")).indexOf(q) < 0) return false;
+      return true;
+    });
+    mostrados = 0;
+    $("#lista").innerHTML = "";
+    $("#vacio").hidden = VISTOS.length > 0;
+    $("#mas").hidden = true;
+    pintaCuenta();
+    if (VISTOS.length) cargaTrozo();
+  }
+
+  function pintaSubtemas() {
+    var tema = $("#tema").value;
+    var set = {}, lista = [];
+    TODOS.forEach(function (m) {
+      if (tema && m.tema !== tema) return;
+      if (m.subtema && !set[m.subtema]) { set[m.subtema] = 1; lista.push(m.subtema); }
+    });
+    lista.sort(function (a, b) { return a.localeCompare(b, "es"); });
+    $("#subtema").innerHTML = '<option value="">Todos los subtemas</option>' +
+      lista.map(function (s) { return '<option value="' + esc(s) + '">' + esc(s) + "</option>"; }).join("");
+  }
+
+  var t;
+  $("#q").addEventListener("input", function () {
+    clearTimeout(t); t = setTimeout(filtra, 140);
+  });
+  $("#tema").addEventListener("change", function () { pintaSubtemas(); filtra(); });
+  $("#subtema").addEventListener("change", filtra);
+  $("#anio").addEventListener("change", filtra);
+  $("#datos").addEventListener("change", filtra);
+  $("#mas").addEventListener("click", cargaTrozo);
+
+  fetch("datos/ane_mapas.json").then(function (r) {
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.json();
+  }).then(function (d) {
+    meta = d;
+    TODOS = d.mapas || [];
+    var anios = {};
+    TODOS.forEach(function (m) { if (m.anio) anios[m.anio] = 1; });
+    var orden = Object.keys(anios).map(Number).sort(function (a, b) { return b - a; });
+    $("#anio").innerHTML = '<option value="">Todos los años</option>' +
+      orden.map(function (a) { return '<option value="' + a + '">' + a + "</option>"; }).join("");
+    $("#tema").innerHTML = '<option value="">Todos los temas</option>' +
+      (d.temas || []).map(function (s) { return '<option value="' + esc(s) + '">' + esc(s) + "</option>"; }).join("");
+    $("#cifras").innerHTML = "<b>" + miles(TODOS.length) + "</b> mapas · <b>" +
+      (d.temas || []).length + "</b> temas · <b>" + orden[orden.length - 1] + "–" + orden[0] + "</b>";
+    filtra();
+  }).catch(function (e) {
+    $("#cuenta").textContent = "No se pudo cargar el catálogo: " + e.message;
+  });
+})();
+</script>
+</body>
+</html>
