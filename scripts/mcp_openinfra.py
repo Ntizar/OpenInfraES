@@ -5236,6 +5236,20 @@ def from_despues(desde, hasta):
 def t_movilidad_od(args: dict) -> dict:
     tool = "es.movilidad.od"
     t0 = time.time()
+    if "vista" in args:
+        from scripts.od_analisis import analizar, resumen
+        try:
+            r = analizar(args["vista"], args.get("perfil","laborable"), args.get("hora"))
+        except (ValueError,TypeError):
+            return error(tool,"Comprueba vista, perfil y hora 0–23")
+        offset = args.get("offset",0)
+        if type(offset)!=int or offset<0:
+            return error(tool,"Offset debe ser entero no negativo")
+        r["total"]=len(r["filas"])
+        r["filas"]=r["filas"][offset:offset+25]
+        r["offset"]=offset
+        r["visor"]=VISOR+"?estudio=movilidad&modo=od&vista="+r["vista"]+"&perfil="+r["perfil"]+"&hora="+str(args.get("hora",-1))
+        return responder(tool,resumen(r),r,["sureste-madrid"],t0=t0)
     ids = [str(7901+i) for i in range(21)]
     o, d = args.get("origen","7919"), args.get("destino","7905")
     h = args.get("hora")
@@ -6021,8 +6035,8 @@ HERRAMIENTAS = [
         "name": "es.movilidad.od",
         "ejemplo":{"origen":"7919","destino":"7905","hora":8},
         "fn":t_movilidad_od,
-        "description":"Compara viajes entre distritos de Madrid (7901 a 7921) del 18 al 24 de marzo de 2025, media martes a jueves, oferta EMT posterior y aforos de referencia. Omite hora para día completo.",
-        "inputSchema":{"type":"object","properties":{"origen":{"type":"string"},"destino":{"type":"string"},"hora":{"type":"integer","minimum":0,"maximum":23}},"additionalProperties":False},
+        "description":"Con vista devuelve ranking municipal de distritos o pares, 25 filas por página, sin internos. Perfil laborable es media mar-jue. Sin vista compara viajes entre distritos de Madrid (7901 a 7921) del 18 al 24 de marzo de 2025, media martes a jueves, oferta EMT posterior y aforos de referencia. Omite hora para día completo.",
+        "inputSchema":{"type":"object","properties":{"vista":{"type":"string","enum":["atraccion","generacion","saldo","flujos","sin_directo"]},"perfil":{"type":"string","enum":["laborable","lunes","martes","miercoles","jueves","viernes","sabado","domingo"]},"offset":{"type":"integer","minimum":0},"origen":{"type":"string"},"destino":{"type":"string"},"hora":{"type":"integer","minimum":0,"maximum":23}},"additionalProperties":False},
     },
     {
         "name": "es.movilidad.sureste",
