@@ -13,7 +13,13 @@ class AguaSectorial(unittest.TestCase):
                 self.assertEqual(f['origen'],'api')
                 continue
             r=json.loads((D/(id+'_recibo.json')).read_text())
-            for nombre,sha in r['huellas'].items():
+            # El refresco usa sha256 + huella_de si el recibo cubre un solo fichero.
+            huellas = r['huellas'] if 'huellas' in r else {r['huella_de']: r['sha256']}
+            esperadas = {id + '.geojson'}
+            if f.get('historico'):
+                esperadas.add(Path(f['historico']).name)
+            self.assertEqual(set(huellas), esperadas, id)
+            for nombre,sha in huellas.items():
                 self.assertEqual(hashlib.sha256((D/nombre).read_bytes()).hexdigest(),sha,nombre)
             fs=json.loads((D/(id+'.geojson')).read_text())['features']
             self.assertEqual(len(fs),f['features'])
