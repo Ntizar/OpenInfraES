@@ -56,3 +56,67 @@ test('Inventario distingue las copias de una actualización de atributos',async 
   assert.deepEqual(r.mismaGeometriaOtrosAtributos.map(g=>g.length),[3]);
   assert.equal(r.omitidos.length,1);
 });
+test('Respaldo local exige la huella y descarta rutas externas',async()=>{
+  const {sustituir}=require('../identidad-capas.js');
+  const g=[{hash:await huella(a),archivos:['datos/a.geojson','https://otro','datos/b.geojson','datos/c.geojson']}];
+  const signal=new AbortController().signal;
+  const consultados=[];
+  const r=await sustituir('datos/a.geojson',g,async url=>{
+    consultados.push(url);
+    return JSON.stringify(url==='datos/c.geojson'?b:fc(f(3)));
+  },signal);
+  assert.equal(r.ruta,'datos/c.geojson');
+  assert.deepEqual(consultados,['datos/b.geojson','datos/c.geojson']);
+  assert.equal(await sustituir('datos/a.geojson',g,async()=>JSON.stringify(fc(f(1))),signal),null);
+});
+test('Copia de sesión aislada por URL, límite de memoria y caducidad',async()=>{
+  const {memoria}=require('../identidad-capas.js');
+  const signal=new AbortController().signal;
+  for(const [max,ttl,ok] of [[100,30000,true],[1,30000,false],[100,0,false]]){
+    const pedir=memoria(max,ttl);
+    let aviso=false;
+    const fallo=async()=>{throw Error('caída')};
+    await pedir('zona1',async()=>'dato',signal,()=>{});
+    await assert.rejects(pedir('zona2',fallo,signal,()=>{}));
+    const r=pedir('zona1',fallo,signal,()=>aviso=true);
+    if(ok)assert.equal(await r,'dato');else await assert.rejects(r);
+    assert.equal(aviso,ok);
+  }
+});
+test('SIU usa alternativa equivalente y conserva la última vista ante un cambio',async t=>{
+  const s=require('node:fs').readFileSync('index.html','utf8');
+  const parte=(a,b)=>s.slice(s.indexOf(a),s.indexOf(b,s.indexOf(a)));
+  const mock=async url=>{
+    if(url.startsWith('A'))return caida?new Response('',{status:503}):Response.json(a);
+    return Response.json(alternativa);
+  };
+  let caida=false,alternativa=b;
+  const pedir=new Function('identidadCapas','fetch','avisoZoom',parte('function consultaVectorial','function limpiarIDEE')+
+    parte('const descargarVector =','function pintarIDEE')+';return vectorConRespaldo')(require('../identidad-capas.js'),mock,()=>{});
+  const get=()=>pedir({url:'A',reservas:['B'],arcgis:true,id:'siu-plan'},'1,2,3,4',new AbortController().signal);
+  assert.equal((await get()).estado,'');
+  caida=true;
+  assert.equal((await get()).estado,'alternativa verificada');
+  alternativa=fc(f(7));
+  const copia=await get();
+  assert.match(copia.estado,/copia/);
+  assert.deepEqual(copia.data.features,b.features);
+});
+test('WMS y XYZ solo recuperan la imagen de la misma URL',async t=>{
+  const {teselas}=require('../identidad-capas.js');
+  const doc=global.document;
+  t.after(()=>{if(doc)global.document=doc;else delete global.document});
+  global.document={createElement:()=>({style:{},append(){},replaceChildren(){},getContext:()=>({drawImage(){}})})};
+  let caida=false,avisos=0;
+  const capa={getTileUrl:k=>'https://mapa/'+k,createTile(k,done){
+    const img={style:{cssText:''},naturalWidth:256,naturalHeight:256};
+    queueMicrotask(()=>done(caida?Error('fallo'):null,img));return img;
+  }};
+  teselas(capa,()=>avisos++);
+  const ver=k=>new Promise(resolve=>capa.createTile(k,resolve));
+  assert.equal(await ver('1'),null);
+  caida=true;
+  assert.equal(await ver('1'),null);
+  assert.ok(await ver('2'));
+  assert.equal(avisos,1);
+});
