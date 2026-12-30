@@ -1,0 +1,20 @@
+{
+  "capa": "ine-agua-53451",
+  "titulo": "Destino de las aguas residuales · 2024",
+  "fuente": "INE",
+  "editor": "INE",
+  "url": "https://www.ine.es/jaxi/files/tpx/csv_bdsc/53451.csv",
+  "licencia": "https://www.ine.es/aviso_legal",
+  "actualizado": "2024",
+  "descargado": "2026-12-30",
+  "features": 18,
+  "metodo": "INE · Ceuta y Melilla comparten un único dato. Los valores ausentes no equivalen a cero.",
+  "origen": "fichero",
+  "origen_txt": "Fichero",
+  "historico": "datos/ine-agua-53451.csv",
+  "sha256_origen": "1085d46388e5585ad790ca04aa5f80c16eac48ba1853a7f5f44583a368c426d1",
+  "huellas": {
+    "ine-agua-53451.geojson": "8cdb7d5392ab3eeff1313364bf46bfa7f20b11059306bbae70ee2c78556464cb",
+    "ine-agua-53451.csv": "1085d46388e5585ad790ca04aa5f80c16eac48ba1853a7f5f44583a368c426d1"
+  }
+}

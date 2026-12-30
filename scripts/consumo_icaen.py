@@ -53,7 +53,7 @@ def generar(raw):
         licencia='https://administraciodigital.gencat.cat/ca/dades/dades-obertes/informacio-practica/llicencies/',
         metodo='CSV municipal por sector, kWh anuales. Unión por código INE con límites de OpenInfraES.',
         descargado=datetime.date.today().isoformat(),features=len(features),desde=2013,hasta=year,
-        sha256=hashlib.sha256(raw).hexdigest(),registros=len(serie),sectores=SECTORES,
+        sha256_origen=hashlib.sha256(raw).hexdigest(),registros=len(serie),sectores=SECTORES,
         confidenciales=sum(v is None for v,_ in serie.values()), descarga=URL)
     for ext, data in [('.geojson',dict(type='FeatureCollection',features=features)),
                       ('_recibo.json',recibo)]:
@@ -71,6 +71,8 @@ def generar(raw):
                 if s == sector:
                     w.writerow([i,y,code,v,int(v is None),int('energètic' in nota)])
     tmp.replace(path)
+    recibo['huellas']={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in (path,D/(ID+'.geojson'))}
+    (D/(ID+'_recibo.json')).write_text(json.dumps(recibo,ensure_ascii=False,indent=2)+'\n')
     print(recibo)
 
 

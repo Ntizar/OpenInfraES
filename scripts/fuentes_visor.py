@@ -1131,6 +1131,13 @@ def main():
         fuentes["crtm-esm24"] = dict(encuesta, origen=clave, origen_txt=ORIGEN_TXT[clave],
                                        origen_detalle=detalle)
     fuentes.update(leer("inundacion_wms.json", {}))
+    fuentes.update(leer("agua-sectorial_recibo.json", {}))
+    fuentes["ree-demanda-enlaces"] = dict(capa="ree-demanda-enlaces",titulo="Demanda mensual · consulta en REE (2025)",
+        fuente="REE",editor="Red Eléctrica",url="https://www.ree.es/es/apidatos",features=19,
+        licencia="Consulta en origen",actualizado="2025",descargado="2026-12-30",origen="api",origen_txt="API",
+        metodo="Índice geográfico de enlaces directos. Sin valores de demanda alojados.")
+    if "electricidad-municipal-icaen" in fuentes:
+        fuentes["electricidad-municipal-icaen"].update(fecha_dato=str(leer("electricidad-municipal-icaen_recibo.json", {})["hasta"]), origen="api", origen_txt="API")
     ruta_auto = os.path.join(DATOS, "fichas_auto.json")
     if os.path.exists(ruta_auto):
         auto = json.load(open(ruta_auto, encoding="utf-8"))

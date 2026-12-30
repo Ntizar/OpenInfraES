@@ -1,0 +1,20 @@
+{
+  "capa": "ine-agua-53454",
+  "titulo": "Dotación por habitante y pérdidas · 2024",
+  "fuente": "INE",
+  "editor": "INE",
+  "url": "https://www.ine.es/jaxi/files/tpx/csv_bdsc/53454.csv",
+  "licencia": "https://www.ine.es/aviso_legal",
+  "actualizado": "2024",
+  "descargado": "2026-12-30",
+  "features": 18,
+  "metodo": "INE · Ceuta y Melilla comparten un único dato. Los valores ausentes no equivalen a cero.",
+  "origen": "fichero",
+  "origen_txt": "Fichero",
+  "historico": "datos/ine-agua-53454.csv",
+  "sha256_origen": "e78c8e715dbca98b5fe21377e31197627f7c865ca7bc5e400ce1d6417eafce02",
+  "huellas": {
+    "ine-agua-53454.geojson": "d43a50734e425ea0c22a35d9ab57a786650a888079c808d449534b701b5dede9",
+    "ine-agua-53454.csv": "e78c8e715dbca98b5fe21377e31197627f7c865ca7bc5e400ce1d6417eafce02"
+  }
+}

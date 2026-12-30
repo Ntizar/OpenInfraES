@@ -1,0 +1,20 @@
+{
+  "capa": "ine-agua-53449",
+  "titulo": "Agua de red por actividad · España · 2024",
+  "fuente": "INE",
+  "editor": "INE",
+  "url": "https://www.ine.es/jaxi/files/tpx/csv_bdsc/53449.csv",
+  "licencia": "https://www.ine.es/aviso_legal",
+  "actualizado": "2024",
+  "descargado": "2026-12-30",
+  "features": 1,
+  "metodo": "INE · Total nacional de agua de red. Excluye captaciones industriales propias. No repartir por municipio.",
+  "origen": "fichero",
+  "origen_txt": "Fichero",
+  "historico": "datos/ine-agua-53449.csv",
+  "sha256_origen": "6067299848f210c911f60403c7672e3f9645e29e2d97b1a95a3302e1b27c8f8d",
+  "huellas": {
+    "ine-agua-53449.geojson": "b411891f6f1a70bd0dd121f8234b981ee123a1ff1c2eef255e24640e1d795979",
+    "ine-agua-53449.csv": "6067299848f210c911f60403c7672e3f9645e29e2d97b1a95a3302e1b27c8f8d"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "capa": "agua-canal-municipios",
+  "titulo": "Canal de Isabel II · facturación municipal 2025",
+  "fuente": "Comunidad de Madrid",
+  "editor": "Comunidad de Madrid",
+  "url": "https://datos.comunidad.madrid/dataset/d6e66e7a-7276-4b5a-8937-07cadcc168cb/resource/9903f0c3-731a-4c65-8ec9-c7c090789b11/download/abastecimiento-canal-isabel-ii.-volumen-de-agua-facturado-m3.-municipios.csv",
+  "licencia": "CC BY",
+  "actualizado": "2025",
+  "descargado": "2026-12-30",
+  "features": 179,
+  "metodo": "Volumen facturado por Canal. Un cero publicado puede indicar falta de servicio. Incluye usos no domésticos. Código municipal sin dígito de control.",
+  "origen": "fichero",
+  "origen_txt": "Fichero",
+  "historico": "datos/agua-canal-municipios.csv",
+  "sha256_origen": "72750b19e93dfd99a572d5ca1fd43b89ad8a7b9eb23de675b947f57853ef6e2c",
+  "huellas": {
+    "agua-canal-municipios.csv": "72750b19e93dfd99a572d5ca1fd43b89ad8a7b9eb23de675b947f57853ef6e2c",
+    "agua-canal-municipios.geojson": "9e6cd7a1050f39d9bb3f05943d0e7276c8fceac75af2b1ec3eb28346496e76b2"
+  }
+}
