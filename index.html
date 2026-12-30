@@ -3135,6 +3135,93 @@ function prepararUsoSIU(p){
   if(campo) p["Categoría SIU"]=SIU_USOS[p[campo]]||"Sin clasificar";
 }
 
+// Inventarios de consulta por vista. Identidad estable por servicio y subcapa.
+const IGME_TEMATICAS = [
+  ["AguasMinerales",0,"Aguas minerales","Balnearios y aguas envasadas","",10],
+  ["AguasMinerales",1,"Aguas minerales","Captaciones de aguas minerales","",10],
+  ["ALGECO2",0,"Almacenamiento geológico","Plan ALGECO₂","",11],
+  ["AlmacenesCO2",0,"Almacenamiento geológico","Estructuras de almacenamiento de CO₂","",11],
+  ["AlmacenesCO2",1,"Almacenamiento geológico","Zonas estudiadas para almacenar CO₂","",11],
+  ["Arcillas_1M",0,"Arcillas expansivas","Contactos y límites","1:1.000.000",11],
+  ["Arcillas_1M",1,"Arcillas expansivas","Recubrimientos","1:1.000.000",11],
+  ["Arcillas_1M",2,"Arcillas expansivas","Edad y litología","1:1.000.000",11],
+  ["Cuaternario_1M",0,"Cuaternario","Registros paleontológicos","1:1.000.000",10],
+  ["Cuaternario_1M",1,"Cuaternario","Registros de prehistoria","1:1.000.000",10],
+  ["Cuaternario_1M",4,"Cuaternario","Fallas del Cuaternario","1:1.000.000",11],
+  ["Cuaternario_1M",5,"Cuaternario","Elementos glaciares","1:1.000.000",11],
+  ["Cuaternario_1M",6,"Cuaternario","Suelos cuaternarios","1:1.000.000",10],
+  ["Cuaternario_1M",7,"Cuaternario","Depósitos cuaternarios","1:1.000.000",11],
+  ["EstadisticaMinera",0,"Minería","Explotaciones · estadística minera","",10],
+  ["Hidrogeologico_1M",0,"Hidrogeología","Unidades hidrogeológicas","1:1.000.000",11],
+  ["Hidrogeologico_1M",1,"Hidrogeología","Cuencas del mapa hidrogeológico","1:1.000.000",11],
+  ["Hidrogeologico_1M",2,"Hidrogeología","Formaciones hidrogeológicas","1:1.000.000",11],
+  ["Hidrogeologico_200",0,"Hidrogeología","Hidrogeología regional","1:200.000",13],
+  ["Karst_1M",4,"Geomorfología kárstica","Elementos kársticos puntuales","1:1.000.000",10],
+  ["Karst_1M",5,"Geomorfología kárstica","Direcciones de drenaje kárstico","1:1.000.000",11],
+  ["Karst_1M",6,"Geomorfología kárstica","Cañones y desfiladeros","1:1.000.000",11],
+  ["Karst_1M",7,"Geomorfología kárstica","Límites y contactos kársticos","1:1.000.000",11],
+  ["Karst_1M",8,"Geomorfología kárstica","Lagunas kársticas","1:1.000.000",11],
+  ["Karst_1M",9,"Geomorfología kárstica","Litología kárstica","1:1.000.000",11],
+  ["LineasSismicas",0,"Geofísica","Líneas de prospección sísmica","",11],
+  ["Litoestratigrafico_200",0,"Litoestratigrafía","Estructuras geológicas","1:200.000",13],
+  ["Litoestratigrafico_200",1,"Litoestratigrafía","Contactos y fracturas","1:200.000",13],
+  ["Litoestratigrafico_200",2,"Litoestratigrafía","Unidades litoestratigráficas","1:200.000",13],
+  ["MTerreno_1M",0,"Movimientos del terreno","Movimientos en morrenas","1:1.000.000",10],
+  ["MTerreno_1M",1,"Movimientos del terreno","Procesos erosivos","1:1.000.000",10],
+  ["MTerreno_1M",2,"Movimientos del terreno","Explotaciones del mapa de movimientos","1:1.000.000",10],
+  ["MTerreno_1M",3,"Movimientos del terreno","Diapiros · movimientos verticales","1:1.000.000",10],
+  ["MTerreno_1M",4,"Movimientos del terreno","Dunas · desplazamientos horizontales","1:1.000.000",11],
+  ["MTerreno_1M",5,"Movimientos del terreno","Procesos en zonas litorales","1:1.000.000",11],
+  ["MTerreno_1M",6,"Movimientos del terreno","Procesos halocinéticos","1:1.000.000",11],
+  ["MTerreno_1M",7,"Movimientos del terreno","Expansión vertical de arcillas","1:1.000.000",11],
+  ["MTerreno_1M",8,"Movimientos del terreno","Movimientos en yesos","1:1.000.000",11],
+  ["MTerreno_1M",9,"Movimientos del terreno","Movimientos en carbonatos y conglomerados","1:1.000.000",11],
+  ["MTerreno_1M",10,"Movimientos del terreno","Movimientos horizontales","1:1.000.000",11],
+  ["Neotectonico_1M",10,"Neotectónica","Macroestructuras neotectónicas","1:1.000.000",11],
+  ["Neotectonico_1M",11,"Neotectónica","Estructuras neotectónicas","1:1.000.000",11],
+  ["Neotectonico_1M",12,"Neotectónica","Unidades neotectónicas","1:1.000.000",11],
+  ["PerfilesColumnasEstratigraficas",0,"Litoestratigrafía","Perfiles de columnas estratigráficas","",10],
+  ["Permeabilidad_200",0,"Hidrogeología","Permeabilidad regional","1:200.000",13],
+  ["SIGPAM",0,"Minería","Inventario SIGPAM","",10],
+  ["SondeosHidrocarburos",0,"Geofísica","Sondeos de hidrocarburos","",10],
+  ["Tectonico_1M",1,"Tectónica","Contactos y fallas","1:1.000.000",11],
+  ["Tectonico_1M",2,"Tectónica","Estructuras de plegamiento","1:1.000.000",11],
+  ["Tectonico_1M",4,"Tectónica","Unidades de metamorfismo","1:1.000.000",11],
+  ["Tectonico_1M",5,"Tectónica","Unidades tectónicas","1:1.000.000",11]
+];
+function registrarInventario(c){
+  CAPAS.push({tipo:"ogc",arcgis:true,coleccion:c.id,on:false,ocultaHasta:c.zoomMin,zoomMax:21,...c});
+}
+for(const [serie,num,subgrupo,nombre,escala,zoomMin] of IGME_TEMATICAS){
+  const agua=subgrupo==="Aguas minerales"||subgrupo==="Hidrogeología";
+  const tema=["Arcillas_1M","Karst_1M","MTerreno_1M"].includes(serie)?subgrupo+" · ":"";
+  registrarInventario({id:"igme-tema-"+serie.toLowerCase().replaceAll("_","-")+"-"+num,
+    grupo:subgrupo==="Aguas minerales"?"Agua":"Geología",subgrupo,zoomMin,
+    label:tema+nombre+(escala?" · "+escala:""),color:agua?"#007fba":serie==="MTerreno_1M"?"#d95124":"#9357c6",
+    fuenteVector:"IGME-CSIC",
+    nota:escala?"Cartografía regional a escala "+escala+". El zoom no aumenta la precisión. No permite diagnosticar una parcela ni fechar un episodio activo.":"Inventario del IGME. La ficha recoge los atributos originales. La presencia de un registro no confirma actividad actual ni autorización.",
+    url:"https://mapas.igme.es/gis/rest/services/Cartografia_Tematica/IGME_"+serie+"/MapServer/"+num});
+}
+const BANDAS_AFORO={"0–999":"#1689ac","1.000–4.999":"#179b74","5.000–14.999":"#dda11c","15.000–39.999":"#eb6026","40.000 o más":"#bb2451"};
+function prepararAforoHistorico(p){
+  const raw=p.imd_total??p.IMD_total;
+  if(raw==null||String(raw).trim()===""||!Number.isFinite(Number(raw))||Number(raw)<0)return;
+  p["IMD (veh/día)"]=Object.keys(BANDAS_AFORO)[[1000,5000,15000,40000,Infinity].findIndex(x=>Number(raw)<x)];
+}
+for(let year=2015;year<=2019;year++)for(const n of [1,2]){
+  registrarInventario({id:"dgc-historico-"+year+"-"+n,grupo:"Transporte",subgrupo:"Tráfico y movilidad viaria",
+    label:"IMD "+year+(n===1?" · estaciones de aforo":" · tramos de carretera"),zoomMin:n===1?10:11,
+    fuenteVector:"Transportes · Mapa de Tráfico",aforoHistorico:true,color:"#ce4b02",colorCampo:"IMD (veh/día)",colores:BANDAS_AFORO,
+    nota:"Vehículos por día en "+year+". Bandas comunes a los cinco años. Contrasta carretera y puntos kilométricos antes de comparar. Las estaciones y los tramos pueden representar el mismo flujo.",
+    url:"https://mapas.fomento.gob.es/arcgis/rest/services/MapaTrafico/Mapa"+year+"web/MapServer/"+n});
+}
+for(const [serie,label,zoomMin] of [["Airport","Aeropuertos · código IATA y corredor",7],["Ports","Puertos · tipo y corredor",7],["Railways","Ferrocarril · ancho, vías, electrificación y ETCS",11]]){
+  registrarInventario({id:"tent-param-"+serie.toLowerCase(),grupo:"Transporte",subgrupo:"Red TEN-T y corredores",
+    label:label+" · TEN-T",zoomMin,color:"#226ac1",fuenteVector:"Transportes · TEN-T",
+    nota:"Parámetros de la red europea. Puede coincidir con la representación de Hermes. No sumar registros de ambas fuentes ni inferir frecuencias de servicio.",
+    url:"https://mapas.fomento.gob.es/arcgis/rest/services/ES_"+serie+"_Parameters/MapServer/0"});
+}
+
 // SIGEOF: una entrada por método, sin repetir variantes de formato.
 const SIGEOF = [
   [0,"Diagrafías de sondeos · LAS",8,"#a13e88"],
@@ -3196,6 +3283,7 @@ function pintarIDEE(c, visible) {
       if(c.arcgis||c.sigeof) fc.features=fc.features.slice(0,200);
       c.__error=null;
       datos[c.id]=fc.features;
+      if(c.aforoHistorico) for(const f of fc.features) prepararAforoHistorico(f.properties ||= {});
       if(c.usoSIU) for(const f of fc.features) prepararUsoSIU(f.properties ||= {});
       if(!c.arcgis || !c.colorCampo) lecturaMapa.tratar(c,fc.features);
       actualizarLeyenda();
