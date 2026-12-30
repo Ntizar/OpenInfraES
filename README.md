@@ -373,7 +373,7 @@ Al añadir una capa, sigue [la guía](GUIA.md), ejecuta `python scripts/catalogo
 | Entradas en el catálogo | **513** |
 | Organismos citados | **45** |
 | Capas servidas por WMS (imagen) | 163 |
-| Tamaño de `datos/` | 1015 MB |
+| Tamaño de `datos/` | 1016 MB |
 
 Las consultas configuradas incluyen capas ya presentes en el visor. Se cuentan por identificador y pueden depender de la disponibilidad del proveedor.
 
