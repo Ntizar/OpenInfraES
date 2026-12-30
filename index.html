@@ -204,7 +204,8 @@
 <script src="territorio/visor.js?v=territorio3"></script>
 <script src="visor-render.js?v=1"></script>
 <script src="visor-fichas.js?v=1"></script>
-<script src="visor-capas.js?v=1"></script>
+<script src="identidad-capas.js?v=2"></script>
+<script src="visor-capas.js?v=2"></script>
 <script>
 /* ---------------------------------------------------------------------------------------------
    VISOR DE OPENINFRAES · un solo fichero, sin build, sin framework.
@@ -765,7 +766,7 @@ function abrirInfoCapa(id) {
     document.getElementById("info-der-cuerpo").innerHTML =
       "<h4>"+esc(c.label)+"</h4>"+guia(c)+"<p>"+(c.arcgis?esc(c.fuenteVector)+" · ArcGIS REST":c.sigeof?"IGME · SIGEOF · ArcGIS REST":"IGN · IDEE · OGC API Features")+" · zoom ≥ "+c.zoomMin+
       "</p><p>Hasta 200 objetos por vista. El signo + indica resultados parciales. Pulsa un objeto para consultar sus atributos.</p>"+
-      "<a href='"+c.url+"' target='_blank' rel='noopener'>Fuente y licencia ↗</a>";
+      "<a href='"+c.url+"' target='_blank' rel='noopener'>Fuente y licencia ↗</a>"+(c.reservas||[]).map(u=>"<br><a href='"+esc(u)+"' target='_blank' rel='noopener'>Alternativa sujeta a verificación ↗</a>").join("");
     INFO_DER.classList.add("on");
     return;
   }
@@ -3092,6 +3093,11 @@ for (const [grupo,subgrupo,coleccion,label,z,origen="idee",nota] of IDEE_VECTORE
 }
 
 // SIU · una entrada por conjunto, sin las vistas alternativas de la misma tabla.
+const SIU_RESERVAS={
+  "siu-plan":"Antig%C3%BCedad_Planeamiento",
+  "siu-areas":"Tipolog%C3%ADa_%C3%81reas_Urbanas",
+  "siu-recintos":"Grado_de_Desarrollo"
+};
 const SIU_CAPAS = [
   ["plan","Planeamiento municipal y fecha de la figura",11,"Consulta FiguraVigente y FechaFigura. Comprueba las modificaciones posteriores en el registro autonómico.","Planeamiento_Vigente/MapServer/0"],
   ["regional","Planes territoriales regionales",9,"Ámbitos de instrumentos regionales y fechas de aprobación y publicación.","Regionales/MapServer/0"],
@@ -3127,6 +3133,7 @@ for(const [clave,nombre,z,nota,ruta] of SIU_CAPAS){
     subgrupo:riesgo?"Radón":cobertura?"Cobertura y uso del suelo":"Planeamiento urbanístico",
     label:nombre+" · SIU",tipo:"ogc",color:cobertura?"#b65b15":"#2478be",colorCampo,colores,
     on:false,coleccion:id,arcgis:true,fuenteVector:"Sistema de Información Urbana",usoSIU:uso,
+    reservas:SIU_RESERVAS[id]?["https://mapas.fomento.gob.es/arcgis/rest/services/SIU/"+SIU_RESERVAS[id]+"/MapServer/0"]:[],
     ocultaHasta:z,zoomMin:z,zoomMax:21,nota:nota+" La falta de geometrías puede deberse a cobertura incompleta.",
     url:"https://mapas.fomento.gob.es/arcgis/rest/services/SIU/"+ruta});
 }
@@ -3246,6 +3253,28 @@ function limpiarIDEE(c) {
   capas[c.id].clearLayers();
   conteo[c.id] = 0;
 }
+const descargarVector = identidadCapas.lector(async (url,ctx,signal)=>{
+  const res=await fetch(url,{signal:AbortSignal.any([signal,AbortSignal.timeout(11500)])});
+  if(!res.ok)throw Error(res.status);
+  const fc=await res.json();
+  if(!Array.isArray(fc.features)||fc.error)throw Error("GeoJSON");
+  return fc;
+});
+async function vectorConRespaldo(c,caja,signal){
+  const urls=[c.url,...(c.reservas||[])].map(url=>consultaVectorial({...c,url},caja));
+  const contexto={id:c.id,caja};
+  let alternativa=false,fecha;
+  const texto=await identidadCapas.conCopia(urls[0],async()=>{
+    const fc=await descargarVector(urls,contexto,signal);
+    alternativa=fc.respaldo===true;
+    return JSON.stringify(fc);
+  },signal,t=>{fecha=t});
+  const data=JSON.parse(texto);
+  const copia=fecha?"copia de las "+new Date(fecha).toLocaleTimeString("es-ES"):"";
+  const estado=[copia,alternativa||data.respaldo?"alternativa verificada":""].filter(Boolean).join(" · ");
+  if(estado)avisoZoom(c.label+" · "+estado);
+  return {data,estado};
+}
 function pintarIDEE(c, visible) {
   const n = document.getElementById("n-"+c.id);
   const indicar = t => { if (n) n.textContent = t; };
@@ -3261,9 +3290,7 @@ function pintarIDEE(c, visible) {
     if (signal.aborted) return;
     const fin = setTimeout(() => control.abort(), 30000);
     try {
-      const res = await fetch(consultaVectorial(c,caja),{signal});
-      if (!res.ok) throw Error(res.status);
-      const fc = await res.json();
+      const {data:fc,estado:origenConsulta}=await vectorConRespaldo(c,caja,signal);
       if (signal.aborted) return;
       if (!Array.isArray(fc.features)) throw Error("GeoJSON");
       const truncado=(c.arcgis||c.sigeof) && (fc.features.length>200 || fc.exceededTransferLimit || fc.properties?.exceededTransferLimit);
@@ -3280,15 +3307,15 @@ function pintarIDEE(c, visible) {
         onEachFeature:(f,l)=>l.on('click', e=>{
           const filas = Object.entries(f.properties || {}).filter(([,v])=>v != null && v !== "")
             .map(([k,v])=>"<tr><th>"+esc(k)+"</th><td>"+esc(typeof v==="object"?JSON.stringify(v):String(v))+"</td></tr>").join("");
-          const html = "<strong>"+esc(c.label)+"</strong>"+guia(c)+"<table style='overflow-wrap:anywhere'>"+filas+
-            "</table><a target='_blank' rel='noopener' href='"+c.url+"'>"+(c.arcgis?esc(c.fuenteVector):c.sigeof?"IGME · SIGEOF":"IGN · IDEE")+" ↗</a>";
+          const html = "<strong>"+esc(c.label)+"</strong>"+esc(origenConsulta)+guia(c)+"<table style='overflow-wrap:anywhere'>"+filas+
+            "</table><a target='_blank' rel='noopener' href='"+esc(fc.respaldo?c.reservas?.find(url=>consultaVectorial({...c,url},caja)===fc.source)||c.url:c.url)+"'>"+(c.arcgis?esc(c.fuenteVector):c.sigeof?"IGME · SIGEOF":"IGN · IDEE")+" ↗</a>";
           c.popupIDEE = L.popup({maxHeight:280,maxWidth:Math.min(290,mapa.getSize().x-65)})
             .setLatLng(e.latlng).setContent(html).openOn(mapa);
         })
       }).addTo(capas[c.id]);
       const total = conteo[c.id] = fc.features.length;
       const parcial = truncado || Number(fc.numberMatched)>total || fc.links?.some(l=>l.rel==="next");
-      indicar(total+(parcial?"+":""));
+      indicar(total+(parcial?"+":"")+(origenConsulta?" · "+origenConsulta:""));
       if (parcial) avisoZoom(c.label+" · se muestran "+total+" objetos. Acerca el mapa para ver más.");
       estado();
     } catch (e) {
@@ -6490,7 +6517,6 @@ pintarProyecto();
 <script src="visor-busqueda.js?v=1"></script>
 <script src="transporte/vendor/pmtiles.js?v=2026-11-29a"></script>
 <script src="vendor/protomaps-leaflet.js?v=2026-11-29a"></script>
-<script src="identidad-capas.js?v=1"></script>
 <script src="trafico-dgc.js?v=3"></script>
 <script src="historico/simulador.js?v=3"></script>
 <script src="historico/espacial.js?v=2"></script>
