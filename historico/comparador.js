@@ -13,6 +13,18 @@ const modes={
 const profile={laborable:[18,19,20],martes:[18],miercoles:[19],jueves:[20],viernes:[21],sabado:[22],domingo:[23],lunes:[24]};
 const days=['Media mar–jue','Mar 18','Mié 19','Jue 20','Vie 21','Sáb 22','Dom 23','Lun 24'];
 const params=new URLSearchParams(location.search);
+function applyTheme(theme){
+ document.documentElement.dataset.tema=theme;
+ $('back').hash='t='+theme;
+ $('theme').setAttribute('aria-label',theme==='oscuro'?'Activar tema claro':'Activar tema oscuro');
+}
+applyTheme(document.documentElement.dataset.tema);
+$('theme').onclick=()=>{
+ const t=document.documentElement.dataset.tema==='oscuro'?'claro':'oscuro';
+ applyTheme(t);
+ const url=new URL(location.href);url.searchParams.set('t',t);
+ history.replaceState(null,'',url);
+};
 let mode=Object.hasOwn(modes,params.get('caso'))?params.get('caso'):'linea';
 const stopsDefault=['7911','7902','7903','7904','7915'];
 let stops,fields,rows,headers,p,source,request,bounds,seq=0,ready=false,focus=0;
@@ -57,7 +69,7 @@ function tip(layer,t){
 function districts(i,values,cuts,unit,click){
  for(const id of ids){
   const v=values?.[id],selected=id===p.origen;
-  const layer=L.geoJSON(geo[id],{style:{color:selected?'#0c2947':'#859aaa',weight:selected?3:1,fillColor:values?ramp(v,cuts):'#f8fafc',fillOpacity:.9}}).addTo(layers[i]);
+  const layer=L.geoJSON(geo[id],{style:{className:values?(selected?'selected':'thematic'):'district',color:selected?'#0c2947':'#859aaa',weight:selected?3:1,fillColor:values?ramp(v,cuts):'#f8fafc',fillOpacity:.9}}).addTo(layers[i]);
   tip(layer,names[id]+(values?' · '+fmt(v,unit==='min'?1:0)+' '+unit:''));
   if(click)layer.on('click',()=>click(id));
  }
@@ -169,7 +181,7 @@ function line(){
   legend(i,['<40 %','40–70','70–90','90–100','≥100 %'],palettes[i]);
   (i?r.carga:r.solicitudes).forEach((q,j)=>{
    const a=stops[j],b=stops[j+1];
-   L.polyline([centres[a],centres[b]],{color:'#17334e',weight:11,interactive:false}).addTo(layers[i]);const layer=L.polyline([centres[a],centres[b]],{color:ramp(q/r.capacidad,cuts,i),weight:8}).addTo(layers[i]);
+   L.polyline([centres[a],centres[b]],{className:'borde-tramo',color:'#17334e',weight:11,interactive:false}).addTo(layers[i]);const layer=L.polyline([centres[a],centres[b]],{color:ramp(q/r.capacidad,cuts,i),weight:8}).addTo(layers[i]);
    tip(layer,names[a]+' → '+names[b]+' · '+fmt(q)+' / '+fmt(r.capacidad)+' plazas');
   });
  });
@@ -294,7 +306,7 @@ function roads(){
  describe('La mayor diferencia absoluta está en '+records[0][0]+' ('+fmt(records[0][4])+' veh/día). No sumes secciones sucesivas. El mapa B cambia con el tráfico adicional. Las métricas se calculan siempre con los dos años observados.',
  'Prueba histórica de persistencia: se predice el segundo año con el primero. MAE = media del error absoluto, RMSE = raíz del error cuadrático medio, sesgo = media de predicción menos observación. Solo claves únicas coincidentes. No mide la precisión de una nueva infraestructura. El aumento uniforme es una sensibilidad, no una estimación causal de demanda inducida. '+(urban?'Puntos urbanos en avenida del Manzanares, por sentido. No cubren la M-30 completa.':p.via==='M-50'?'Dos estaciones de cobertura, con cero días de conteo consignados. IMD publicada en 2017–18, sin medición continua ni inferencia actual.':'IMD anual por estación o tramo. No equivale a capacidad.'),[['Estudio por vía','../?estudio=movilidad&modo=vias'],...[year-1,year].map(y=>[String(y),urban?'aforos-urbanos.json':p.via==='M-45'?'../datos/trafico-madrid-anual/'+y+'.geojson':'datos/anual/'+y+'.json'])]);
 }
-function snapshot(){return {caso:mode,...p,...(area.length?{area:JSON.stringify(area)}:{}),...(mode==='linea'?{paradas:stops.join(',')}:{})}}
+function snapshot(){return {caso:mode,t:document.documentElement.dataset.tema,...p,...(area.length?{area:JSON.stringify(area)}:{}),...(mode==='linea'?{paradas:stops.join(',')}:{})}}
 function disable(flag){for(const id of ['save','print','share','download','mcp','svg'])$(id).disabled=flag; $('mcp').hidden=!request}
 async function render(zoom=false){
  $('segments').replaceChildren();$('segments').hidden=true;
@@ -385,8 +397,8 @@ let beforePrint=null;
 function preparePrint(){
  if(beforePrint)return;
  const m=maps.find(m=>m.getContainer().offsetWidth);
- beforePrint={panel:$('panel').open,method:$('method').parentElement.open,center:m.getCenter(),zoom:m.getZoom()};
- $('panel').open=true;$('method').parentElement.open=true;
+ beforePrint={theme:document.documentElement.dataset.tema,panel:$('panel').open,method:$('method').parentElement.open,center:m.getCenter(),zoom:m.getZoom()};
+ applyTheme('claro');$('panel').open=true;$('method').parentElement.open=true;
  document.body.classList.add('paper');
  syncing=true;maps.forEach(m=>m.invalidateSize({pan:false}));syncing=false;
  fit();
@@ -394,7 +406,7 @@ function preparePrint(){
 function restorePrint(){
  if(!beforePrint)return;
  const old=beforePrint;beforePrint=null;
- $('panel').open=old.panel;$('method').parentElement.open=old.method;
+ applyTheme(old.theme);$('panel').open=old.panel;$('method').parentElement.open=old.method;
  document.body.classList.remove('paper');
  syncing=true;maps.forEach(m=>{m.invalidateSize({pan:false});m.setView(old.center,old.zoom,{animate:false})});syncing=false;
 }
