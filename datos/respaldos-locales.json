@@ -1,0 +1,97 @@
+{
+  "version": "2026-12-27mapas",
+  "fecha": "2026-12-30",
+  "revision": "070db2eef01aa0674344b82823ab2a130169ad7b",
+  "respaldos": [
+    {
+      "hash": "408482048e43e629d045528395d0b267e872bd17c11d2cc220daadde15f079a1",
+      "archivos": [
+        "datos/edar.geojson",
+        "datos/simplificado/edar.geojson"
+      ]
+    },
+    {
+      "hash": "ead0a1208915ed1130daf8f4dea77817538188a0430478568ce6344198c3b2fc",
+      "archivos": [
+        "datos/etap.geojson",
+        "datos/simplificado/etap.geojson"
+      ]
+    },
+    {
+      "hash": "b0a67bde60d27d97941859dde546c56c408fdc20232ec37398ca4f7c66e790ce",
+      "archivos": [
+        "datos/hermes/dana-diferencia.geojson",
+        "datos/hermes/dana-variacion.geojson"
+      ]
+    },
+    {
+      "hash": "e10057e88dfd0d195eb45856b7b6cd371cfc88cc79cbd5e34191b1b9fdfc5f85",
+      "archivos": [
+        "datos/hermes/hermes-aerodromo-afis.geojson",
+        "datos/hermes/hermes-aerodromo-app.geojson",
+        "datos/hermes/hermes-aerodromo-atc.geojson",
+        "datos/hermes/hermes-aerodromo-twr.geojson"
+      ]
+    },
+    {
+      "hash": "8fc67aca7ad5bfcab9255cf0dd0b7e4040e70cb7860a3c8e234c0d56e52593d3",
+      "archivos": [
+        "datos/hermes/hermes-calado.geojson",
+        "datos/hermes/hermes-navegabilidad.geojson",
+        "datos/hermes/hermes-ris.geojson"
+      ]
+    },
+    {
+      "hash": "515f7ee228691bf0187066d7971786aba1626d4a261826c672ff8f736efc5c12",
+      "archivos": [
+        "datos/hermes/hermes-prevista-mercancias.geojson",
+        "datos/hermes/hermes-prevista-operaciones.geojson",
+        "datos/hermes/hermes-prevista-pasajeros.geojson"
+      ]
+    },
+    {
+      "hash": "35a1b90fd3d0a0deb328c3532a34ef3ec5dd367fc33434bcf559ec5d5597254f",
+      "archivos": [
+        "datos/miteco-agua-concmedia-no3-aguasup-2023.geojson",
+        "datos/miteco-agua-esttrofico-no3-aguasup-2023.geojson",
+        "datos/miteco-agua-redcontrol-no3-aguasup-2023.geojson"
+      ]
+    },
+    {
+      "hash": "785252c983ca94b5499a4db3357c324886d1794da7d779b9a81c36e859da469d",
+      "archivos": [
+        "datos/miteco-agua-estado-cuant-masas-aguasub-2021.geojson",
+        "datos/miteco-agua-estado-quim-masas-aguasub-2021.geojson"
+      ]
+    },
+    {
+      "hash": "e9e9368e004a70de6e053bf0fbe2885cdf7dcc8ff273c2900970130fe155b544",
+      "archivos": [
+        "datos/miteco-agua-estado-eco-masas-aguaspf-2021-a.geojson",
+        "datos/miteco-agua-estado-quim-masas-aguaspf-2021-a.geojson"
+      ]
+    },
+    {
+      "hash": "b1faf984ae63c76e17b9e07d87a609bb2e526220429eab29f7e39ce8a7aac09e",
+      "archivos": [
+        "datos/miteco-agua-estado-masas-aguaspf-2027-a-global.geojson",
+        "datos/miteco-agua-estado-masas-aguaspf-2027-a-qui.geojson"
+      ]
+    },
+    {
+      "hash": "1c62d077981bec4147e2fda19e5450329f9cbbe3767045dd530cb54ed8f6555a",
+      "archivos": [
+        "datos/miteco-agua-estado-masas-aguasub-2027-global.geojson",
+        "datos/miteco-agua-estado-masas-aguasub-2027-qui.geojson",
+        "datos/miteco-agua-estado-masas-aguasub-2027.geojson"
+      ]
+    },
+    {
+      "hash": "278d466f892156be246aa8feb334c9fb063bfa776c1785d1f532cbb617731932",
+      "archivos": [
+        "datos/trafico-estaciones/comunidad-de-madrid.geojson",
+        "datos/trafico-madrid-estaciones-anual/2024.geojson"
+      ]
+    }
+  ]
+}
