@@ -1,0 +1,73 @@
+/* Los colores, controles, radios y fuentes se heredan del visor. */
+*{box-sizing:border-box}
+body#comparador-movilidad.viaje{margin:0;background:var(--fondo);font-size:14px}
+header,nav,.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+header{padding:10px 18px;justify-content:space-between;background:var(--panel-solido);border-bottom:1px solid var(--borde)}
+a,summary{color:var(--cian)}
+#back{display:grid;gap:5px;text-decoration:none;color:var(--tinta)}
+#back strong{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+#back strong:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cian);box-shadow:0 0 0 3px rgba(34,211,238,.15)}
+#back small{font:11px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+main{width:min(100%,1520px);margin:auto;padding:14px 18px}
+h1{font-size:19px;margin:14px 0 4px}h2{font-size:15px;margin:0 0 9px}p{margin:6px 0 12px}
+#intro,small,label,.fine,summary{font-size:13px;color:var(--suave)}
+button,summary{cursor:pointer}
+#comparador-movilidad.viaje :is(header,main) button:not([type=checkbox],[type=radio]){padding:7px 10px;font-size:13px;border-radius:8px;color:var(--cian);background:var(--panel-solido)}
+#comparador-movilidad.viaje :is(header,main) button:not([type=checkbox],[type=radio]):is(:hover,[aria-pressed=true]){color:var(--ruta);background:var(--activo);border-color:var(--borde-fuerte)}
+#comparador-movilidad.viaje #print{background:var(--cian);color:var(--fondo);border-color:var(--cian);font-weight:600}
+#comparador-movilidad.viaje button:disabled{opacity:.55;cursor:default}
+section,aside,article,details,figure{background:var(--panel-solido);border:1px solid var(--borde);border-radius:var(--radio);padding:12px;min-width:0}
+section,details{margin-top:12px}
+.workspace{display:grid;grid-template-columns:252px minmax(0,1fr);gap:12px;margin-top:12px}
+.maps,#stats,.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#comparador-movilidad.viaje :is(input,select):not([type=checkbox],[type=radio]){width:100%;margin-top:4px;padding:6px 9px;border-radius:8px;font-size:16px}
+label.wide{grid-column:1/-1}
+aside button{margin:4px 2px}
+#stats{grid-template-columns:repeat(4,1fr);margin-bottom:10px}
+#stats b{font:600 20px/1.35 var(--mono);display:block;color:var(--cian)}
+figure{overflow:hidden;padding:0;margin:0}
+figcaption{padding:9px 12px;font-weight:600;font-size:13px;color:var(--ruta);border-left:3px solid currentColor}
+figure+figure figcaption{color:var(--destino)}
+.map{height:clamp(340px,50vh,650px);background:var(--fondo);font-family:var(--fuente)}
+.legend{padding:9px;font-size:12px;color:var(--suave);display:flex;flex-wrap:wrap;gap:10px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;border:1px solid var(--borde)}
+.num{background:var(--contraste);color:var(--ruta);border:2px solid var(--ruta);text-align:center;border-radius:50%;font-weight:700;line-height:21px}
+.place{text-align:center;font-size:12px;font-weight:600;color:var(--tinta);line-height:1.2;pointer-events:none}
+.place span{background:var(--panel);padding:2px 4px;border-radius:4px}
+.map .leaflet-bar a,.map .leaflet-control-scale-line,.map .leaflet-tooltip{background:var(--panel-solido);color:var(--tinta);border-color:var(--borde-fuerte);text-shadow:none}
+.map .leaflet-bar a{color:var(--ruta)}
+.scroll{overflow:auto;max-height:430px}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px}
+td,th{padding:9px;text-align:right;border-bottom:1px solid var(--borde)}
+td{font-family:var(--mono)}td:first-child,th:first-child{text-align:left;font-family:var(--fuente)}
+th{position:sticky;top:0;background:var(--fondo);color:var(--suave)}
+summary{font-weight:600}#status{color:var(--ambar)}
+#reading{border-left:3px solid var(--cian)}#stops{padding-left:23px}
+#explain{margin:8px 0}#mobile{display:none}#method{overflow-wrap:anywhere}
+#panel{margin:0;padding:0;border:none}#panel[open] summary{margin-bottom:12px}
+@media(max-width:940px){
+ .workspace{display:flex;flex-direction:column}aside .controls{grid-template-columns:repeat(4,minmax(0,1fr))}
+ label.wide{grid-column:span 2}#stops{display:flex;list-style:none;padding:0;gap:6px;flex-wrap:wrap}#stops li+li:before{content:'→ '}
+}
+@media(max-width:680px){
+ header,main{padding:10px}header .row{width:100%;gap:4px;display:grid;grid-template-columns:auto auto 1fr 1fr}
+ #comparador-movilidad.viaje header .row button:not([type=checkbox],[type=radio]){font-size:12px;padding:5px}
+ nav{display:grid;grid-template-columns:1fr 1fr}
+ aside .controls,#stats{grid-template-columns:1fr 1fr}#mobile{display:flex;margin-bottom:8px}
+ .maps{display:block}.maps:not(.second) figure+figure,.second figure:first-child{display:none}
+ article{padding:9px}.map{height:52vh}
+}
+@media print{
+ header,nav,button,#mobile,.leaflet-control-zoom{display:none!important}.workspace{display:block}.maps{display:grid}.maps figure{display:block!important}
+ body#comparador-movilidad.viaje{background:white;font-size:11px;print-color-adjust:exact}figure,article,section{break-inside:avoid}
+ aside .controls{grid-template-columns:repeat(5,1fr)}aside label.wide{grid-column:span 2}
+ #comparador-movilidad.viaje :is(input,select):not([type=checkbox],[type=radio]){border:0;padding:0;min-height:20px;font-size:12px}td,th{padding:4px;font-size:10px}
+}
+body.paper .maps{display:grid!important;grid-template-columns:repeat(2,340px);gap:10px;width:690px;max-width:none}body.paper .maps figure{display:block!important}body.paper .map{height:310px!important;width:338px}body.paper #tools select{display:none}body.paper .workspace{display:block}
+@page{size:A4 portrait;margin:10mm}
+@media print{main{padding:0}body.paper .maps{break-inside:avoid}body.paper td,body.paper th{white-space:normal}body.paper .scroll{overflow:visible}body.paper section{break-inside:auto}}
+
+.map .district{fill:var(--panel-solido);stroke:var(--tenue)}
+.map .selected{stroke:var(--destino)}
+.map .thematic{stroke:var(--tenue)}
+[data-tema=oscuro] .map .borde-tramo{stroke:var(--suave)}
