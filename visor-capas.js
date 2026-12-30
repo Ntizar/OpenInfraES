@@ -1,3 +1,29 @@
+function avisarCopia(c,fecha){
+  if(Date.now()-(c.__ultimoAvisoCopia||0)<5000)return;
+  c.__ultimoAvisoCopia=Date.now();
+  avisoZoom(c.label+" · copia de las "+new Date(fecha).toLocaleTimeString("es-ES"));
+}
+let inventarioReservas;
+async function textoConCopia(c,url,t,signal){
+  try{
+    const texto=await identidadCapas.conCopia(url,()=>cargaVisor.texto(url,t,signal),signal,fecha=>avisarCopia(c,fecha));
+    c.__origenAlternativo=null;
+    return texto;
+  }catch(error){
+    if(signal.aborted||!c.fichero?.endsWith(".geojson")||url.split("?")[0]!==c.fichero)throw error;
+    inventarioReservas??=fetch("datos/respaldos-locales.json?v="+VER_DATOS,{cache:"no-cache",signal:AbortSignal.timeout(6000)})
+      .then(r=>r.ok?r.json():Promise.reject(Error("Sin inventario")))
+      .catch(()=>{inventarioReservas=null;return null;});
+    const manifest=await inventarioReservas;
+    if(manifest?.version!==VER_DATOS||!Array.isArray(manifest.respaldos))throw error;
+    const copia=await identidadCapas.sustituir(c.fichero,manifest.respaldos,
+      ruta=>cargaVisor.texto(ruta+"?v="+VER_DATOS,t,signal),signal);
+    if(!copia)throw error;
+    c.__origenAlternativo=copia.ruta;
+    avisoZoom(c.label+" · copia verificada de "+manifest.fecha+" · "+copia.ruta);
+    return copia.texto;
+  }
+}
 /* ------------------------- turnos de descarga -------------------------
    Encender las 99 capas lanzaba 250 peticiones en el mismo tick: el navegador parseaba varios
    megas de GeoJSON a la vez y el mapa dejaba de responder durante la carga (medido: >16 s con el
@@ -57,7 +83,7 @@ function pedirParte(c, p) {
   const liberar=()=>{if(reservado){PESO=Math.max(0,PESO-estimacion);reservado=false;}};
   pedidas[p.slug] = descargarCapaEnTurno(c, c.label + " · " + (p.etiqueta || p.slug), async (t, signal) => {
       const url=c.carpeta + "/" + p.fichero + "?v=" + VER_DATOS;
-      const texto=p.fichero.endsWith(".gz") ? await capasLocales.leerParte(await fetch(url,{signal})) : await cargaVisor.texto(url,t,signal);
+      const texto=await identidadCapas.conCopia(url,async()=>p.fichero.endsWith(".gz") ? await capasLocales.leerParte(await fetch(url,{signal})) : await cargaVisor.texto(url,t,signal),signal,fecha=>avisarCopia(c,fecha));
       if (signal.aborted || pedidas!==c.__pedidas) return [];
       liberar();
       if(PESO+texto.length>PRESUPUESTO){
@@ -152,7 +178,7 @@ async function cargarPartesAlEntrar(c) {
   if (rot) rot.innerHTML = '<i class="spin"></i>';
   try {
     c.__idx = await descargarCapaEnTurno(c, c.label + " · índice", async (t, signal) =>
-      JSON.parse(await cargaVisor.texto(c.carpeta + "/index.json?v=" + VER_DATOS, t, signal)));
+      JSON.parse(await textoConCopia(c,c.carpeta + "/index.json?v=" + VER_DATOS,t,signal)));
   } catch (e) {
     if (e.name === "AbortError") return;
     console.warn("capa partida sin indice:", c.id, e.message);
@@ -268,6 +294,7 @@ function cargar(c) {
         maxZoom: 19, opacity: c.opacidad != null ? c.opacidad : 1,
         attribution: c.atribucion || "", zIndex: c.zIndex != null ? c.zIndex : 350
       }, extra || {}));
+      identidadCapas.teselas(capa,fecha=>avisarCopia(c,fecha));
       cargaVisor.teselas(capa, c.label);
       capas[c.id].addLayer(capa);
       const el = document.getElementById("n-" + c.id);
@@ -345,6 +372,7 @@ function cargar(c) {
       c.__error=!aciertos&&fallos?"La fuente no ha entregado teselas para esta vista. Prueba otro zoom o vuelve a activar la capa.":null;
       actualizarLeyenda();
     });
+    identidadCapas.teselas(capa,fecha=>avisarCopia(c,fecha));
     cargaVisor.teselas(capa, c.label);
     capas[c.id].addLayer(capa);
     const el = document.getElementById("n-" + c.id);
@@ -362,7 +390,7 @@ function cargar(c) {
   descargarCapaEnTurno(c, c.label, async (t, signal) => {
       const texto = cartografia.provincias[c.id] ? await cartografia.leer(c, VER_DATOS)
         : c.proyectar ? await leerPoligonosAtlas(c)
-        : await cargaVisor.texto(c.fichero + (c.fichero.includes("?") ? "&" : "?") + "v=" + VER_DATOS, t, signal);
+        : await textoConCopia(c,c.fichero + (c.fichero.includes("?") ? "&" : "?") + "v=" + VER_DATOS, t, signal);
       const gj = c.proyectar ? {features:texto.features.map(c.proyectar)} : JSON.parse(texto);
       if (!Array.isArray(gj.features)) throw Error("GeoJSON inválido");
       return {gj, bytes: c.proyectar ? JSON.stringify(gj).length : texto.length};
