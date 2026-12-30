@@ -1,0 +1,27 @@
+{
+  "fuente": "ICAEN",
+  "editor": "Institut Català d’Energia",
+  "url": "https://analisi.transparenciacatalunya.cat/d/8idm-becu",
+  "licencia": "https://administraciodigital.gencat.cat/ca/dades/dades-obertes/informacio-practica/llicencies/",
+  "metodo": "CSV municipal por sector, kWh anuales. Unión por código INE con límites de OpenInfraES.",
+  "descargado": "2026-12-30",
+  "features": 947,
+  "desde": 2013,
+  "hasta": 2025,
+  "registros": 59359,
+  "sectores": {
+    "1": "primario",
+    "3": "industria",
+    "4": "construccion",
+    "5": "transporte",
+    "6": "servicios",
+    "7": "hogares"
+  },
+  "confidenciales": 11003,
+  "descarga": "https://analisi.transparenciacatalunya.cat/resource/8idm-becu.csv?$limit=400000",
+  "sha256_origen": "1df7e9288c54660f36184628e831b242d2b24212ed946487a85a7a3648d9a177",
+  "huellas": {
+    "electricidad-municipal-icaen.geojson": "791001500889f9c56bb51ca4a198742f52fb5d734220d88f3fff713bd8c8716d",
+    "electricidad-municipal-icaen.csv": "c6c601019e9333cffea6665f5a1435081dca45e50ba8d03ea8a694602596b3c6"
+  }
+}

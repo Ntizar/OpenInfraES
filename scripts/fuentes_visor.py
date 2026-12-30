@@ -234,6 +234,7 @@ ORIGEN = {
     # todas se leen del FeatureService, del NAP en DATEX 1.0, de los ZIP del PRTR, de los
     # conjuntos geojson de AEMET y de la API de OpenSky.
     "cnmc-capacidad-distribucion": ("api", "FeatureServer de capacidad de acceso a la red de distribución (CNMC)"),
+    "electricidad-municipal-icaen": ("api", "CSV municipal ICAEN 8idm-becu"),
     "cnmc-demanda-distribucion": ("api", "FeatureServer de demanda en la red de distribución (CNMC)"),
     "dgt-zbe": ("fichero", "NAP de Tráfico · DATEX 1.0, ControledZonePublication (46 XML provinciales)"),
     "dgt-radares": ("fichero", "NAP de Tráfico · DATEX 1.0, PredefinedLocationsPublication/radares"),
@@ -1097,6 +1098,7 @@ def main():
     for capa, fich, titulo in (
         ("cnmc-capacidad-distribucion", "cnmc-capacidad-distribucion_recibo.json",
          "Capacidad de acceso a la red de distribución (CNMC)"),
+        ("electricidad-municipal-icaen", "electricidad-municipal-icaen_recibo.json", "Electricidad municipal por sector · Cataluña (ICAEN)"),
         ("cnmc-demanda-distribucion", "cnmc-demanda-distribucion_recibo.json",
          "Demanda en la red de distribución (CNMC)"),
         ("dgt-zbe", "dgt-zbe_recibo.json", "Zonas de bajas emisiones (DGT)"),
@@ -1129,6 +1131,13 @@ def main():
         fuentes["crtm-esm24"] = dict(encuesta, origen=clave, origen_txt=ORIGEN_TXT[clave],
                                        origen_detalle=detalle)
     fuentes.update(leer("inundacion_wms.json", {}))
+    fuentes.update(leer("agua-sectorial_recibo.json", {}))
+    fuentes["ree-demanda-enlaces"] = dict(capa="ree-demanda-enlaces",titulo="Demanda mensual · consulta en REE (2025)",
+        fuente="REE",editor="Red Eléctrica",url="https://www.ree.es/es/apidatos",features=19,
+        licencia="Consulta en origen",actualizado="2025",descargado="2026-12-30",origen="api",origen_txt="API",
+        metodo="Índice geográfico de enlaces directos. Sin valores de demanda alojados.")
+    if "electricidad-municipal-icaen" in fuentes:
+        fuentes["electricidad-municipal-icaen"].update(fecha_dato=str(leer("electricidad-municipal-icaen_recibo.json", {})["hasta"]), origen="api", origen_txt="API")
     ruta_auto = os.path.join(DATOS, "fichas_auto.json")
     if os.path.exists(ruta_auto):
         auto = json.load(open(ruta_auto, encoding="utf-8"))

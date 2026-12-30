@@ -1,0 +1,20 @@
+{
+  "capa": "ine-agua-02001",
+  "titulo": "Origen del agua de riego · 2018",
+  "fuente": "INE",
+  "editor": "INE",
+  "url": "https://www.ine.es/jaxi/files/_px/es/csv_bdsc/t26/p067/p03/serie/l0/02001.csv",
+  "licencia": "https://www.ine.es/aviso_legal",
+  "actualizado": "2018",
+  "descargado": "2026-12-30",
+  "features": 10,
+  "metodo": "INE · Serie histórica de diez comunidades. Los totales por técnica y cultivo describen la misma agua.",
+  "origen": "fichero",
+  "origen_txt": "Fichero",
+  "historico": "datos/ine-agua-02001.csv",
+  "sha256_origen": "fc62558de7792fd5db580a89841ef2700b049cefa95264d036890b25b7ecc747",
+  "huellas": {
+    "ine-agua-02001.geojson": "fdf85d6fd455b55768f9887697ab16943019f56966aa3583cc41e734584fe77d",
+    "ine-agua-02001.csv": "fc62558de7792fd5db580a89841ef2700b049cefa95264d036890b25b7ecc747"
+  }
+}

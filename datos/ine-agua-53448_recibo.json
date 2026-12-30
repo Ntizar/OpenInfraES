@@ -1,0 +1,20 @@
+{
+  "capa": "ine-agua-53448",
+  "titulo": "Hogares, empresas y consumos municipales · 2024",
+  "fuente": "INE",
+  "editor": "INE",
+  "url": "https://www.ine.es/jaxi/files/tpx/csv_bdsc/53448.csv",
+  "licencia": "https://www.ine.es/aviso_legal",
+  "actualizado": "2024",
+  "descargado": "2026-12-30",
+  "features": 18,
+  "metodo": "INE · Ceuta y Melilla comparten un único dato. Los valores ausentes no equivalen a cero.",
+  "origen": "fichero",
+  "origen_txt": "Fichero",
+  "historico": "datos/ine-agua-53448.csv",
+  "sha256_origen": "2d9031c9658b2126544f4c015c4ff970fd1ca365ee412ce54781b8202ba2f4bd",
+  "huellas": {
+    "ine-agua-53448.csv": "2d9031c9658b2126544f4c015c4ff970fd1ca365ee412ce54781b8202ba2f4bd",
+    "ine-agua-53448.geojson": "a7b5b64d5d167c5a80d3fd6ec2fd8c67769cb283c27e8deadd3dc8bd381a10fa"
+  }
+}
