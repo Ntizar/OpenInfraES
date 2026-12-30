@@ -381,8 +381,26 @@ $('svg').onclick=()=>{
  download('svg',new XMLSerializer().serializeToString(root),'image/svg+xml');
 };
 $('share').onclick=()=>copy(location.href);$('mcp').onclick=()=>copy(JSON.stringify(request));
-$('print').onclick=()=>{const panel=$('panel').open;$('panel').open=true;const old=$('method').parentElement.open;$('method').parentElement.open=true;window.print();$('panel').open=panel;$('method').parentElement.open=old};
-$('reset').onclick=()=>open(mode);
+let beforePrint=null;
+function preparePrint(){
+ if(beforePrint)return;
+ const m=maps.find(m=>m.getContainer().offsetWidth);
+ beforePrint={panel:$('panel').open,method:$('method').parentElement.open,center:m.getCenter(),zoom:m.getZoom()};
+ $('panel').open=true;$('method').parentElement.open=true;
+ document.body.classList.add('paper');
+ syncing=true;maps.forEach(m=>m.invalidateSize({pan:false}));syncing=false;
+ fit();
+}
+function restorePrint(){
+ if(!beforePrint)return;
+ const old=beforePrint;beforePrint=null;
+ $('panel').open=old.panel;$('method').parentElement.open=old.method;
+ document.body.classList.remove('paper');
+ syncing=true;maps.forEach(m=>{m.invalidateSize({pan:false});m.setView(old.center,old.zoom,{animate:false})});syncing=false;
+}
+window.addEventListener('beforeprint',preparePrint);
+window.addEventListener('afterprint',restorePrint);
+$('print').onclick=()=>{preparePrint();requestAnimationFrame(()=>requestAnimationFrame(()=>{window.print();restorePrint()}))};
 for(const [k,[label]] of Object.entries(modes)){const b=add($('nav'),'button',label);b.dataset.mode=k;b.onclick=()=>open(k)}
 disable(true);
 async function start(){
