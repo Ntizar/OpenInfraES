@@ -3202,19 +3202,6 @@ for(const [serie,num,subgrupo,nombre,escala,zoomMin] of IGME_TEMATICAS){
     nota:escala?"Cartografía regional a escala "+escala+". El zoom no aumenta la precisión. No permite diagnosticar una parcela ni fechar un episodio activo.":"Inventario del IGME. La ficha recoge los atributos originales. La presencia de un registro no confirma actividad actual ni autorización.",
     url:"https://mapas.igme.es/gis/rest/services/Cartografia_Tematica/IGME_"+serie+"/MapServer/"+num});
 }
-const BANDAS_AFORO={"0–999":"#1689ac","1.000–4.999":"#179b74","5.000–14.999":"#dda11c","15.000–39.999":"#eb6026","40.000 o más":"#bb2451"};
-function prepararAforoHistorico(p){
-  const raw=p.imd_total??p.IMD_total;
-  if(raw==null||String(raw).trim()===""||!Number.isFinite(Number(raw))||Number(raw)<0)return;
-  p["IMD (veh/día)"]=Object.keys(BANDAS_AFORO)[[1000,5000,15000,40000,Infinity].findIndex(x=>Number(raw)<x)];
-}
-for(let year=2015;year<=2019;year++)for(const n of [1,2]){
-  registrarInventario({id:"dgc-historico-"+year+"-"+n,grupo:"Transporte",subgrupo:"Tráfico y movilidad viaria",
-    label:"IMD "+year+(n===1?" · estaciones de aforo":" · tramos de carretera"),zoomMin:n===1?10:11,
-    fuenteVector:"Transportes · Mapa de Tráfico",aforoHistorico:true,color:"#ce4b02",colorCampo:"IMD (veh/día)",colores:BANDAS_AFORO,
-    nota:"Vehículos por día en "+year+". Bandas comunes a los cinco años. Contrasta carretera y puntos kilométricos antes de comparar. Las estaciones y los tramos pueden representar el mismo flujo.",
-    url:"https://mapas.fomento.gob.es/arcgis/rest/services/MapaTrafico/Mapa"+year+"web/MapServer/"+n});
-}
 for(const [serie,label,zoomMin] of [["Airport","Aeropuertos · código IATA y corredor",7],["Ports","Puertos · tipo y corredor",7],["Railways","Ferrocarril · ancho, vías, electrificación y ETCS",11]]){
   registrarInventario({id:"tent-param-"+serie.toLowerCase(),grupo:"Transporte",subgrupo:"Red TEN-T y corredores",
     label:label+" · TEN-T",zoomMin,color:"#226ac1",fuenteVector:"Transportes · TEN-T",
@@ -3283,7 +3270,7 @@ function pintarIDEE(c, visible) {
       if(c.arcgis||c.sigeof) fc.features=fc.features.slice(0,200);
       c.__error=null;
       datos[c.id]=fc.features;
-      if(c.aforoHistorico) for(const f of fc.features) prepararAforoHistorico(f.properties ||= {});
+
       if(c.usoSIU) for(const f of fc.features) prepararUsoSIU(f.properties ||= {});
       if(!c.arcgis || !c.colorCampo) lecturaMapa.tratar(c,fc.features);
       actualizarLeyenda();
@@ -6503,7 +6490,8 @@ pintarProyecto();
 <script src="visor-busqueda.js?v=1"></script>
 <script src="transporte/vendor/pmtiles.js?v=2026-11-29a"></script>
 <script src="vendor/protomaps-leaflet.js?v=2026-11-29a"></script>
-<script src="trafico-dgc.js?v=2"></script>
+<script src="identidad-capas.js?v=1"></script>
+<script src="trafico-dgc.js?v=3"></script>
 <script src="historico/simulador.js?v=3"></script>
 <script src="historico/espacial.js?v=2"></script>
 <script src="historico/laboratorio.js?v=2"></script>
