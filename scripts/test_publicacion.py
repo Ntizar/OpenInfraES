@@ -55,3 +55,19 @@ class Publicacion(unittest.TestCase):
                 self.assertEqual(ine.main(), 0)
                 self.assertEqual(Path(ine.SALIDA).read_text(), anterior)
                 self.assertFalse(Path(ine.RECIBO).exists())
+
+    def test_restaurar_ine(self):
+        import canal_datos as canal
+        with tempfile.TemporaryDirectory() as tmp, patch.object(canal, "BASE", Path(tmp)):
+            base = Path(tmp)
+            (base/"ine").mkdir()
+            (base/"vivo.zip").touch()
+            datos, recibo = "ine/indicadores.json", "ine/_recibo_indicadores.json"
+            (base/recibo).write_text('{"estado":"ok","n_errores":0}')
+            (base/datos).write_bytes(b"completo")
+            paquete = {recibo: b'{"estado":"parcial"}', datos: b"parcial", "otro": b"nuevo"}
+            with patch.object(canal, "leer", return_value=({}, paquete)):
+                canal.restaurar(base/"vivo.zip")
+            self.assertEqual((base/datos).read_bytes(), b"completo")
+            self.assertEqual(json.loads((base/recibo).read_bytes())["estado"], "ok")
+            self.assertEqual((base/"otro").read_bytes(), b"nuevo")

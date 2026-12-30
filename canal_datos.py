@@ -113,6 +113,17 @@ def leer(blob):
 
 def restaurar(origen):
     _, archivos = leer(Path(origen).read_bytes())
+    # Una publicación antigua pudo incorporar un INE parcial. Recuperar juntos
+    # datos y recibo de la última edición completa disponible en el checkout.
+    recibo = "ine/_recibo_indicadores.json"
+    indicadores = "ine/indicadores.json"
+    if (recibo in archivos and json.loads(archivos[recibo]).get("estado") == "parcial"
+            and (BASE / recibo).is_file() and (BASE / indicadores).is_file()):
+        local = json.loads((BASE / recibo).read_bytes())
+        if local.get("estado") == "ok" and not local.get("n_errores"):
+            print("::warning::INE parcial en datos-vivos. Se parte del corte completo", local.get("generado"))
+            archivos.pop(recibo)
+            archivos.pop(indicadores, None)
     for nombre in archivos.keys() - DERIVADOS:
         (BASE / nombre).write_bytes(archivos[nombre])
 

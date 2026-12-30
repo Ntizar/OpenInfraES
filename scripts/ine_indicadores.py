@@ -188,7 +188,8 @@ def validar_tabla(series):
     if not isinstance(series, list) or not series or not all(
         isinstance(s, dict) and s.get("COD") and s.get("Nombre") for s in series
     ):
-        raise ValueError("INE: tabla de series vacía o con formato inesperado")
+        detalle = str(series)[:160] if isinstance(series, dict) else type(series).__name__
+        raise ValueError(f"INE: tabla de series vacía o con formato inesperado ({detalle})")
 
 
 def cobertura(d):
@@ -204,7 +205,7 @@ def pide(parte, timeout=150):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
                 resultado = json.loads(r.read())
-                if parte.startswith("SERIES_TABLA/"):
+                if parte.startswith(("SERIES_TABLA/", "DATOS_TABLA/")):
                     validar_tabla(resultado)
                 return resultado
         except (OSError, http.client.HTTPException, ValueError) as e:
@@ -304,7 +305,14 @@ def baja_serie(codigo, n=PUNTOS):
 
 def resuelve_familia(familia):
     """Elige, dentro de la tabla, la serie de cada territorio. Devuelve {territorio: codigo}."""
-    series = pide(f"SERIES_TABLA/{familia['tabla']}")
+    tabla = familia["tabla"]
+    if familia["id"] == "ipc-ccaa":
+        # La tabla de índices y tasas supera el tamaño de una página.
+        # DATOS_TABLA permite pedir solo la última observación de cada serie.
+        series = pide(f"DATOS_TABLA/{tabla}?nult=1")
+        validar_tabla(series)
+    else:
+        series = pide(f"SERIES_TABLA/{tabla}")
     contiene = [norm(t) for t in familia["contiene"]]
     excluye = [norm(t) for t in familia["excluye"]]
     elegidos = {}
