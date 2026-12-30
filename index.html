@@ -2387,6 +2387,9 @@ const CAPAS = [
     url:"https://servicios.idee.es/wms-inspire/mdt", wmsCapa:"EL.ElevationGridCoverage",
     version:"1.1.1", formato:"image/png", opacidad:.55, zoomMin:0, zoomMax:15,
     atribucion:"© IGN · IDeE (CC BY 4.0)" },
+  { id:"ign-mdp05", grupo:"Relieve", subgrupo:"Altimetría y formas del relieve", label:"Pendiente del terreno · 5 m (grados)", tipo:"wms", on:false,
+    url:"https://wms-pendientes.idee.es/pendientes", wmsCapa:"MDP05", version:"1.3.0", formato:"image/png", opacidad:.75, zoomMin:10, zoomMax:19,
+    atribucion:"© IGN · MDP05", infoWms:"text/html", nota:"Inclinación del terreno en grados sobre una malla de 5 m. La pendiente porcentual es 100 × tan(ángulo). No equivale a la rasante de una carretera." },
   { id:"curvas-nivel", grupo:"Relieve",subgrupo:"Altimetría y formas del relieve", label:"Curvas de nivel (IGN)", tipo:"wms", on:false,
     url:"https://servicios.idee.es/wms-inspire/mdt", wmsCapa:"EL.ContourLine",
     version:"1.1.1", formato:"image/png", opacidad:.9, zoomMin:11,
@@ -3031,6 +3034,19 @@ const grupos = {}, capas = {}, conteo = {}, elementos = {}, datos = {}, INDICE =
 let INFO_CAPA = null;   // la capa cuyo resumen está abierto en el panel derecho (no se suelta)
 // IDEE: catálogo común con scripts/geo_federada.py. Sólo se consulta la ventana visible.
 const IDEE_VECTORES = [
+  ["Agua","Cuencas y demarcaciones","riverbasin","Cuencas fluviales INSPIRE",10,"idee","Territorio que drena al mar por una desembocadura común."],
+  ["Agua","Red y masas de agua superficiales","watercourse","Cursos de agua · geometría física",13,"idee","Forma física de los cauces naturales y artificiales, complementaria a los tramos de red."],
+  ["Agua","Red y masas de agua superficiales","wetland","Humedales INSPIRE",13,"idee","Terrenos con drenaje deficiente o inundación periódica. No delimita el riesgo de inundación."],
+  ["Transporte","Transporte aéreo","aerodromenode","Nodos de aeródromos",9,"idee","Puntos que representan aeródromos en la red aérea."],
+  ["Transporte","Transporte aéreo","runwayarea","Pistas de despegue y aterrizaje",11,"idee","Superficie de pista diferenciada de plataformas y calles de rodaje."],
+  ["Transporte","Transporte por cable","cablewaylink","Trazados de transporte por cable",11,"idee","Enlaces entre nodos de la red por cable."],
+  ["Transporte","Transporte ferroviario","railwaystationnode","Nodos de estación ferroviaria",12,"idee","Posición de la estación en la red ferroviaria. No indica frecuencia de servicio."],
+  ["Transporte","Transporte marítimo","portarea","Recintos portuarios",11,"idee","Superficie del puerto, complementaria al nodo de transporte."],
+  ["Ocupación del suelo","Cobertura y uso del suelo","existinglandusedataset","SIOSE AR 2017 · ámbito cartografiado",10,"idee","Delimita la extensión del conjunto de datos. Para consultar usos activa los usos vectoriales."],
+  ["Territorio","Unidades administrativas","administrativeboundary","Límites administrativos INSPIRE",11,"ign","Líneas de separación entre unidades administrativas."],
+  ["Territorio","Unidades administrativas","administrativeunit","Unidades administrativas INSPIRE",12,"ign","Geometría e identificadores administrativos oficiales a distintos niveles."],
+  ["Demografía","Nomenclátor","namedplace","Topónimos · fichas del IGN",15,"ign","Objetos con nombre geográfico y atributos del nomenclátor."],
+  ["Demografía","Nomenclátor","nuc","Núcleos de población · fichas del IGN",13,"ign","Localización de núcleos identificados por el IGN. No representa población residente por edificio."],
   ["Territorio","Direcciones","address","Portales · puntos consultables (IDEE)",18],
   ["Agua","Red y masas de agua superficiales","watercourselinksequence","Secuencias de cauce sin bifurcaciones",14],
   ["Agua","Red y masas de agua superficiales","standingwater","Masas de agua interiores · polígonos",13],
@@ -3068,9 +3084,9 @@ const IDEE_VECTORES = [
   ["Ocupación del suelo","Cobertura y uso del suelo","existinglanduseobject","SIOSE AR 2017 · usos vectoriales","16"],
   ["Ocupación del suelo","Cobertura y uso del suelo","landcoverunit","SIOSE AR 2017 · coberturas vectoriales","16"]
 ];
-for (const [grupo,subgrupo,coleccion,label,z,origen="idee"] of IDEE_VECTORES) {
+for (const [grupo,subgrupo,coleccion,label,z,origen="idee",nota] of IDEE_VECTORES) {
   const color = ({"Agua":"#007dc3","Costas":"#00786b","Ocupación del suelo":"#7c3aed"})[grupo] || "#ce4b02";
-  CAPAS.push({id:origen+"-"+coleccion, grupo, subgrupo, label, tipo:"ogc", color, on:false,
+  CAPAS.push({id:origen+"-"+coleccion, grupo, subgrupo, label, nota, tipo:"ogc", color, on:false,
     ocultaHasta:Number(z), zoomMin:Number(z), zoomMax:21, coleccion,
     url:"https://api-features."+origen+".es/collections/"+coleccion});
 }
