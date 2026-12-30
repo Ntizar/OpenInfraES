@@ -13,7 +13,7 @@
 <title>Infraestructura de España — OpenInfraES</title>
 <link rel="stylesheet" href="vendor/leaflet-1.9.4/leaflet.css"
       integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="diseno/visor.css?v=6">
+<link rel="stylesheet" href="diseno/visor.css?v=7">
 <meta name="oiesource" content="OIE-2026-Q4J7-FET7-DQGK-WQ3U">
 <link rel="author" href="CANARIO.md">
 </head>
@@ -6354,7 +6354,7 @@ pintarProyecto();
 <script src="visor-busqueda.js?v=1"></script>
 <script src="transporte/vendor/pmtiles.js?v=2026-11-29a"></script>
 <script src="vendor/protomaps-leaflet.js?v=2026-11-29a"></script>
-<script src="trafico-dgc.js"></script>
+<script src="trafico-dgc.js?v=2"></script>
 <script src="historico/simulador.js?v=3"></script>
 <script src="historico/espacial.js?v=2"></script>
 <script src="historico/laboratorio.js?v=2"></script>
@@ -6365,9 +6365,9 @@ pintarProyecto();
 <script src="historico/aforos.js?v=2026-12-23aforos"></script>
 <script src="ia.js?v=20261222"></script>
 <script src="transporte-mapa.js?v=20261222b"></script>
-<dialog id="gal-panel" style="box-sizing:border-box;width:min(420px,94vw);max-height:85dvh;border:0;border-radius:16px;padding:20px;color:#133253;background:white;font:14px/1.5 system-ui;overflow:auto">
-<form method="dialog" style="float:right"><button aria-label="Cerrar" style="color:#0767bb;font-size:23px;width:40px;height:40px">×</button></form>
-<strong style="font-size:20px">Galileo · cielo visible</strong><br>
+<dialog id="gal-panel" class="viaje" aria-labelledby="gal-title">
+<form method="dialog" style="float:right"><button aria-label="Cerrar">×</button></form>
+<h2 id="gal-title">Galileo · cielo visible</h2>
 Centro del mapa · <output></output>
 <p>Estimación a cielo abierto, sin edificios ni relieve. Para estudiar otro punto, centra el mapa y vuelve a abrir Galileo.</p>
 <label>Elevación mínima <select><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option><option>45</option></select> °</label>
@@ -6382,7 +6382,8 @@ Centro del mapa · <output></output>
 const d=document.getElementById("gal-panel"), q=k=>d.querySelector(k), out=q("section");
 const {PI,sin,cos,sqrt,atan2,hypot}=Math, rad=PI/180, week=604800;
 let sats=[], origin="", start, point;
-function read(xml,date){
+function read(xml,date,source){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(date))throw Error();
  const doc=new DOMParser().parseFromString(xml,"application/xml");
  const ref=Date.parse(date+"T12:00Z")/1000-935280000+18;
  if(!Number.isFinite(ref)||doc.querySelector("parsererror")) throw Error();
@@ -6398,7 +6399,7 @@ function read(xml,date){
   rows.push({id,a:(sqrt(29600000)+da)**2,e,i:56*rad+di*PI,o:o*PI,rate:rate*PI,w:w*PI,m:m*PI,t,epoch});
  }
  if(!rows.length)throw Error();
- sats=rows;origin=date;draw();
+ sats=rows;origin=date;out.dataset.source=source;draw();
 }
 function look(s,time,p){
  const dt=time-s.epoch, M=s.m+sqrt(3.986004418e14/s.a**3)*dt;
@@ -6422,10 +6423,10 @@ function draw(){
  const view=j=>sats.map(s=>look(s,time(j)/1000-935280000+18,point)).filter(s=>s.el>=mask);
  const counts=Array.from({length:97},(_,j)=>view(j).length),max=Math.max(...counts);
  const v=view(k).sort((a,b)=>b.el-a.el);
- out.innerHTML='<small>GSC · '+origin+' · '+sats.length+' satélites E1-B con estado 0</small>'+
+ out.innerHTML='<small>'+out.dataset.source+' · '+origin+' · '+sats.length+' satélites E1-B con estado 0</small>'+
  (Math.abs(Date.parse(origin)-start)>7*86400000?'<p>Almanaque antiguo o fuera de fecha. Actualízalo antes de interpretar el resultado.</p>':'')+
  '<h3>'+v.length+' visibles · '+utc(k)+' UTC</h3>'+
- '<div style="display:flex;height:52px;align-items:end;gap:1px">'+counts.map((n,j)=>'<i style="flex:1;background:'+(j===k?'#f97316':'#147aca')+';height:'+Math.max(3,100*n/(max||1))+'%"></i>').join("")+'</div>'+
+ '<div style="display:flex;height:52px;align-items:end;gap:1px">'+counts.map((n,j)=>'<i style="flex:1;background:'+(j===k?'var(--destino)':'var(--ruta)')+';height:'+Math.max(3,100*n/(max||1))+'%"></i>').join("")+'</div>'+
  '<p>Próximas 24 h · mínimo '+Math.min(...counts)+' · máximo '+max+' a las '+utc(counts.indexOf(max))+' UTC</p>'+
  '<table style="width:100%;text-align:right"><thead><tr><th>Galileo</th><th>Acimut</th><th>Elevación</th></tr></thead><tbody>'+v.map(s=>'<tr><td>E'+String(s.id).padStart(2,"0")+'</td><td>'+s.az.toFixed(1)+'°</td><td>'+s.el.toFixed(1)+'°</td></tr>').join("")+'</tbody></table>';
 }
@@ -6434,8 +6435,22 @@ async function load(file){
  const id=++seq;
  sats=[];out.textContent="Leyendo almanaque…";
  try{
-  const a=file?{xml:await file.text(),fecha:file.name.match(/\d{4}-\d\d-\d\d/)?.[0]}:await (await fetch("/api/galileo")).json();
-  if(id===seq)read(a.xml,a.fecha);
+  if(file){
+   const xml=await file.text();
+   const date=xml.match(/<issueDate>(\d{4}-\d\d-\d\d)/)?.[1] || file.name.match(/\d{4}-\d\d-\d\d/)?.[0];
+   if(id===seq)read(xml,date,"XML local");
+   return;
+  }
+  for(const url of ["/api/galileo","galileo/almanaque.json"]){
+   try{
+    const response=await fetch(url,{signal:AbortSignal.timeout(8000)});
+    if(!response.ok)continue;
+    const a=await response.json();
+    if(id===seq)read(a.xml,a.fecha,a.respaldo?"GSC · copia de respaldo":"GSC");
+    return;
+   }catch{if(id!==seq)return}
+  }
+  throw Error();
  }catch{if(id===seq)out.textContent="No se pudo leer el almanaque. Descarga el XML del GSC y ábrelo con su nombre original AAAA-MM-DD.xml."}
 }
 q("input[type=file]").onchange=e=>{if(e.target.files[0])load(e.target.files[0])};

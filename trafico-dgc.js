@@ -50,23 +50,21 @@
   const button = document.getElementById('btn-dgc');
   const box = document.createElement('section');
   box.hidden = true;
-  box.style.cssText='position:fixed;right:10px;top:12%;z-index:3000;width:min(310px,calc(100vw - 20px));box-sizing:border-box;padding:12px;background:#102234;color:white;border-radius:10px;font:14px/1.6 system-ui;box-shadow:0 6px 25px #0005';
-  box.innerHTML = `<button style="float:right" aria-label="Cerrar tráfico">✕</button>
+  box.id="trafico-dgc";
+  box.className="viaje";
+  box.innerHTML = `<button style="float:right" aria-label="Cerrar tráfico">×</button>
     <strong>Mapa de tráfico · DGC</strong><br>
     <select aria-label="Año"></select>
     <select aria-label="Objetos"><option value="estaciones">Estaciones</option><option value="tramos">Tramos</option></select>
     <select aria-label="IMD"><option value="total">Total</option><option value="ligero">Ligeros</option><option value="pesado">Pesados</option></select>
-    <div>IMD · veh/día <span style="color:#5eead4">● &lt;5 mil</span> <span style="color:#fbbf24">● 5–25 mil</span> <span style="color:#fb7185">● ≥25 mil</span></div>
+    <div>IMD · veh/día <span style="color:var(--baja)">● &lt;5 mil</span> <span style="color:var(--ambar)">● 5–25 mil</span> <span style="color:var(--alta)">● ≥25 mil</span></div>
     <div role="status"></div>
-    <button>GeoJSON</button> <a style="color:#93defd" target="_blank" rel="noopener">Fuente</a>
-    · <a style="color:#93defd" href="https://mapadetrafico.transportes.gob.es/" target="_blank" rel="noopener">Visor DGC</a>`;
+    <button>GeoJSON</button> <a target="_blank" rel="noopener">Fuente</a>
+    · <a href="https://mapadetrafico.transportes.gob.es/" target="_blank" rel="noopener">Visor DGC</a>`;
   document.body.append(box);
   const [year,kind,metric] = box.querySelectorAll('select');
   years.forEach(y => year.add(new Option(y,y)));
   const [close,save] = box.querySelectorAll('button');
-  close.style.cssText="float:right;border:1px solid #38bdf8;background:#102234;color:#38bdf8;width:44px;height:44px;border-radius:50%;font-size:20px";
-  box.style.maxHeight="80dvh";box.style.overflow="auto";
-  for(const control of [year,kind,metric])control.style.cssText="font-size:16px;min-height:44px;max-width:100%";
   box.onkeydown=e=>{if(e.key==="Escape")close.click()};
   const status = box.querySelector('[role=status]');
   let request,layer,data,timer;
