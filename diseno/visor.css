@@ -1206,3 +1206,27 @@ html[data-tema="claro"] :is(#panel-dato,#capas,#territorial) :is(summary,.carpet
 #mov-choice-result progress{display:block;width:100%;accent-color:var(--cian);margin:6px 0}
 #mov-choice-result small{display:block;margin:4px 0 12px}
 #mov-choice:not([hidden])~#mov-map{height:clamp(280px,42dvh,470px)}
+
+/* Herramientas del visor */
+:is(#estudio-movilidad,#trafico-dgc,#gal-panel){
+ font:14px/1.45 var(--fuente);color:var(--tinta);background:var(--panel-solido);
+ border:1px solid var(--borde);border-radius:var(--radio);overflow:auto;
+ overscroll-behavior:contain;box-shadow:0 6px 25px #0005}
+#trafico-dgc{position:fixed;right:10px;top:12%;z-index:3000;width:min(340px,calc(100vw - 20px));max-height:80dvh;padding:14px;--baja:#5eead4;--alta:#fb7185}
+[data-tema=claro] #trafico-dgc{--baja:#00695c;--alta:#b41938}
+#trafico-dgc strong{display:block;min-height:44px;line-height:44px;font-size:17px}
+#trafico-dgc select{margin:4px 0}
+#trafico-dgc [role=status]{margin:10px 0;color:var(--suave)}
+#gal-panel{width:min(440px,94vw);max-height:85dvh;padding:16px}
+#gal-panel::backdrop{background:#010810ba}
+#gal-panel h2{font-size:19px;margin:6px 0 14px}
+#gal-panel :is(p,small){color:var(--suave)}
+#gal-panel input{accent-color:var(--ruta);margin:6px 0}
+#gal-panel td{border-top:1px solid var(--borde);padding:4px}
+:is(#trafico-dgc,#gal-panel) :is(a,button){color:var(--ruta)}
+#trafico-dgc button[aria-label],#gal-panel button[aria-label],#estudio-movilidad #mov-close{
+ display:grid;place-items:center;width:44px;height:44px;padding:0;line-height:1;font-size:26px;color:var(--ruta);flex:none}
+#estudio-movilidad #mov-estudios a{color:var(--ruta);font-size:14px}
+#estudio-movilidad #mov-open{background:var(--ruta);color:var(--contraste)}
+html:not([data-tema=claro]) #mov-map .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) saturate(.5) brightness(.85)}
+@media(max-width:720px){:is(#trafico-dgc,#gal-panel) select{font-size:16px}}

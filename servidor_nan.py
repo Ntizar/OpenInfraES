@@ -513,7 +513,8 @@ def almanaque_galileo():
     import time, re, urllib.request
     base = "https://www.gsc-europa.eu"
     def leer(url):
-        with urllib.request.urlopen(url, timeout=7) as r:
+        req = urllib.request.Request(url, headers={"User-Agent":"OpenInfraES/1.0 (+https://ntizar.github.io/OpenInfraES/)"})
+        with urllib.request.urlopen(req, timeout=7) as r:
             return r.read(512000).decode("utf-8-sig")
     with _gal_lock:
         if _gal_cache.get("hasta", 0) <= time.monotonic():
@@ -525,6 +526,15 @@ def almanaque_galileo():
                     raise ValueError()
                 _gal_cache.update(datos={"xml":xml, "fecha":ruta.split("/")[-1][:10]}, hasta=time.monotonic()+21600)
             except Exception:
+                if not _gal_cache.get("datos"):
+                    import json
+                    try:
+                        with open(os.path.join(RAIZ, "galileo", "almanaque.json"), encoding="utf-8") as f:
+                            _gal_cache["datos"] = json.load(f)
+                    except (OSError, ValueError):
+                        pass
+                elif _gal_cache.get("datos"):
+                    _gal_cache["datos"] = dict(_gal_cache["datos"], respaldo=True)
                 _gal_cache["hasta"] = time.monotonic()+300
         return _gal_cache.get("datos")
 
