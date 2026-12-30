@@ -3,19 +3,19 @@
  "editor": "Open-Meteo (modelos ICON del DWD y GFS de la NOAA)",
  "url": "https://open-meteo.com/",
  "licencia": "CC BY 4.0",
- "descargado": "2026-12-30T21:42:41Z",
- "actualizado": "2026-12-30T22:30",
+ "descargado": "2026-12-30T22:42:41Z",
+ "actualizado": "2026-12-30T23:30",
  "features": 52,
  "barbas": 242,
  "provincias": 52,
- "temperatura_media": 7.4,
+ "temperatura_media": 7.3,
  "mas_caliente": {
   "provincia": "Ceuta",
-  "temperatura": 15.0
+  "temperatura": 14.8
  },
  "mas_frio": {
-  "provincia": "Palencia",
-  "temperatura": 2.0
+  "provincia": "Granada",
+  "temperatura": 1.9
  },
  "nota": "Modelo interpolado, no estación oficial. Los avisos oficiales son la capa aemet-zonas.",
  "metodo": "una llamada por lotes a /v1/forecast (current) y rejilla IDW vectorial propia"
