@@ -19,10 +19,14 @@ async function comparar(paths){
       if(fs.statSync(archivo).size>max)throw Error('Supera 64 MiB');
       const buf=fs.readFileSync(archivo);
       const fc=JSON.parse((archivo.endsWith('.gz')?zlib.gunzipSync(buf,{maxOutputLength:max}):buf).toString('utf8'));
-      const hash=await huella(fc,false,true);
-      if(!hash)throw Error('Sin geometrías completas o con paginación pendiente');
-      const geometria=await huella(fc,true,true);
-      inventario.push({archivo,sinGeometria:fc.features.filter(f=>f.geometry===null||f.geometry?.coordinates?.length===0).length,origen:fc.source??null,fecha:fc.fecha??fc.year??null,objetos:fc.features.length,hash,geometria});
+      // Un proveedor WFS puede incluir el total remoto de una respuesta parcial.
+      // Contar la instantánea recibida, sin habilitarla como respaldo.
+      const completa=await huella(fc,false,true);
+      if(!fc?.features?.length||!Array.isArray(fc.features))throw Error('Colección vacía o sin entidades');
+      const hash=completa||require('node:crypto').createHash('sha256').update(buf).digest('hex');
+      const geometria=completa?await huella(fc,true,true):null;
+      inventario.push({archivo,revisarFormato:!completa,metodo:completa?"canonico":"bytes",numeroDeclarado:fc.numberMatched??null,sinGeometria:fc.features.filter(f=>f.geometry==null||f.geometry?.coordinates?.length===0).length,origen:fc.source??null,fecha:fc.fecha??fc.year??null,objetos:fc.features.length,hash,geometria});
+      if(!completa)continue;
       agregar(exactos,hash,archivo);
       agregar(espaciales,geometria,hash);
     }catch(e){omitidos.push({archivo,motivo:e.message});}

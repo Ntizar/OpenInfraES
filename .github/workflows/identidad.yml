@@ -35,6 +35,7 @@ jobs:
           const r=require('./identidad.json'), m=require('./datos/respaldos-locales.json');
           const porRuta=new Map(r.inventario.map(x=>[x.archivo,x.hash]));
           const cambios=m.respaldos.filter(g=>g.archivos.some(p=>porRuta.get(p)!==g.hash));
+          console.log('Revisar:',JSON.stringify(r.inventario.filter(x=>x.revisarFormato).map(x=>[x.archivo,x.objetos,x.numeroDeclarado,x.sinGeometria])));
           console.log(JSON.stringify({leidos:r.inventario.length,omitidos:r.omitidos.length,objetos:r.inventario.reduce((s,x)=>s+x.objetos,0),grupos:r.contenidoIdentico.length,archivosIguales:r.contenidoIdentico.flat().length,geometrias:r.mismaGeometriaOtrosAtributos.length,respaldosDesactualizados:cambios.length}));
           if(cambios.length)console.log('::warning::Revisar las huellas de respaldo tras la actualización');
           if(r.omitidos.length)console.log('::warning::Consultar archivos omitidos en identidad.json');

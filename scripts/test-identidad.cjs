@@ -120,3 +120,13 @@ test('WMS y XYZ solo recuperan la imagen de la misma URL',async t=>{
   assert.ok(await ver('2'));
   assert.equal(avisos,1);
 });
+test('Una descarga parcial se inventaría por bytes y queda fuera de las reservas',async t=>{
+  const fs=require('node:fs'),path=require('node:path');
+  const dir=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'incompleta-'));
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  for(const name of ['a','b'])fs.writeFileSync(path.join(dir,name+'.geojson'),JSON.stringify({...a,numberMatched:70}));
+  const r=await require('./comparar-capas.cjs')([dir]);
+  assert.equal(r.inventario.length,2);
+  assert.equal(r.inventario[0].metodo,'bytes');
+  assert.equal(r.respaldos.length,0);
+});

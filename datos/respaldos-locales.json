@@ -4,6 +4,13 @@
   "revision": "070db2eef01aa0674344b82823ab2a130169ad7b",
   "respaldos": [
     {
+      "hash": "b4c636cbaa104927f5dcafcef211fe6302632adb621db95749e0b043b7ae0902",
+      "archivos": [
+        "datos/cantabria-municipios.geojson",
+        "datos/municipios/39.geojson"
+      ]
+    },
+    {
       "hash": "408482048e43e629d045528395d0b267e872bd17c11d2cc220daadde15f079a1",
       "archivos": [
         "datos/edar.geojson",
@@ -84,6 +91,27 @@
         "datos/miteco-agua-estado-masas-aguasub-2027-global.geojson",
         "datos/miteco-agua-estado-masas-aguasub-2027-qui.geojson",
         "datos/miteco-agua-estado-masas-aguasub-2027.geojson"
+      ]
+    },
+    {
+      "hash": "cc19549aeb53e20cedb10271891fb35a8821b0dd5428f2c18b32bc2fd9aa393d",
+      "archivos": [
+        "datos/oficial/agua-embalsada.geojson",
+        "datos/simplificado/agua-embalsada.geojson"
+      ]
+    },
+    {
+      "hash": "1af0a493b5348026e1ca3f1286f14799b19989b90a1ff7731cea1992d05e1533",
+      "archivos": [
+        "datos/oficial/almacenamiento-petrolifero.geojson",
+        "datos/simplificado/almacenamiento-petrolifero.geojson"
+      ]
+    },
+    {
+      "hash": "6008a7bb895d310ea469f53eb045fc84bcb4bdc1c177b17f8b98d7325ad05ac7",
+      "archivos": [
+        "datos/oficial/residuos-radiactivos.geojson",
+        "datos/simplificado/residuos-radiactivos.geojson"
       ]
     },
     {
