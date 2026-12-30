@@ -234,6 +234,7 @@ ORIGEN = {
     # todas se leen del FeatureService, del NAP en DATEX 1.0, de los ZIP del PRTR, de los
     # conjuntos geojson de AEMET y de la API de OpenSky.
     "cnmc-capacidad-distribucion": ("api", "FeatureServer de capacidad de acceso a la red de distribución (CNMC)"),
+    "electricidad-municipal-icaen": ("api", "CSV municipal ICAEN 8idm-becu"),
     "cnmc-demanda-distribucion": ("api", "FeatureServer de demanda en la red de distribución (CNMC)"),
     "dgt-zbe": ("fichero", "NAP de Tráfico · DATEX 1.0, ControledZonePublication (46 XML provinciales)"),
     "dgt-radares": ("fichero", "NAP de Tráfico · DATEX 1.0, PredefinedLocationsPublication/radares"),
@@ -1097,6 +1098,7 @@ def main():
     for capa, fich, titulo in (
         ("cnmc-capacidad-distribucion", "cnmc-capacidad-distribucion_recibo.json",
          "Capacidad de acceso a la red de distribución (CNMC)"),
+        ("electricidad-municipal-icaen", "electricidad-municipal-icaen_recibo.json", "Electricidad municipal por sector · Cataluña (ICAEN)"),
         ("cnmc-demanda-distribucion", "cnmc-demanda-distribucion_recibo.json",
          "Demanda en la red de distribución (CNMC)"),
         ("dgt-zbe", "dgt-zbe_recibo.json", "Zonas de bajas emisiones (DGT)"),
