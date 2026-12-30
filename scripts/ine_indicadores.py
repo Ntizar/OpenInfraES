@@ -38,6 +38,7 @@ import re
 import sys
 import time
 import unicodedata
+import http.client
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -162,16 +163,13 @@ FAMILIAS = [
     {
         "id": "ipc-ccaa",
         "titulo": "IPC general · variación anual por comunidad",
-        "tabla": 24078,
+        "tabla": 76136,
         "unidad": "porcentaje",
         "periodicidad": "mensual",
         "operacion": "Índice de Precios de Consumo (IPC)",
-        "contiene": ["indice general"],
-        "excluye": [],
-        # La tabla da el ÍNDICE, no la tasa: la variación anual se calcula aquí, contra el mismo
-        # mes del año anterior (no contra el mes previo, que sería una tasa mensual y no es lo que
-        # se lee en el telediario).
-        "modo": "yoy",
+        # IPC base 2025. Leer la tasa anual del INE, nunca el nivel o la mensual.
+        "contiene": ["general", "anual"],
+        "excluye": ["repercusion", "acumulad", "sin alimentos", "sin energia"],
     },
 ]
 
@@ -186,6 +184,18 @@ def norm(s):
     return re.sub(r"\s+", " ", s.lower()).strip()
 
 
+def validar_tabla(series):
+    if not isinstance(series, list) or not series or not all(
+        isinstance(s, dict) and s.get("COD") and s.get("Nombre") for s in series
+    ):
+        raise ValueError("INE: tabla de series vacía o con formato inesperado")
+
+
+def cobertura(d):
+    return ({("nacional", k) for k in d["indicadores"]} |
+            {(k, t) for k, bloque in d["territorial"].items() for t in bloque["territorios"]})
+
+
 def pide(parte, timeout=150):
     """GET a la API del INE con reintentos. Devuelve el JSON ya parseado."""
     url = API + urllib.parse.quote(parte, safe="/?&=:")
@@ -193,8 +203,11 @@ def pide(parte, timeout=150):
     for intento in range(1, REINTENTOS + 1):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
-                return json.loads(r.read())
-        except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, ValueError) as e:
+                resultado = json.loads(r.read())
+                if parte.startswith("SERIES_TABLA/"):
+                    validar_tabla(resultado)
+                return resultado
+        except (OSError, http.client.HTTPException, ValueError) as e:
             ultimo = e
             if intento < REINTENTOS:
                 time.sleep(ESPERA * intento)
@@ -364,6 +377,8 @@ def construye(limite=None):
             continue
         try:
             codigos = resuelve_familia(familia)
+            if not codigos or (familia["id"] == "ipc-ccaa" and len(codigos) != len(TERRITORIOS)):
+                raise ValueError("Sin series coincidentes en la tabla")
             bloque = {
                 "titulo": familia["titulo"],
                 "unidad": familia["unidad"],
@@ -375,19 +390,10 @@ def construye(limite=None):
             }
             for territorio, codigo in codigos.items():
                 try:
-                    bruto = baja_serie(codigo, n=14 if familia.get("modo") == "yoy" else 10)
+                    bruto = baja_serie(codigo, n=10)
                     meta, puntos = normaliza_serie(bruto, unidades, escalas)
                     if not puntos:
-                        continue
-                    if familia.get("modo") == "yoy":
-                        # Índice → tasa anual: hace falta el mismo mes del año anterior.
-                        crudos = puntos
-                        yoy = [{"p": crudos[i]["p"],
-                                "v": round((crudos[i]["v"] / crudos[i - 12]["v"] - 1) * 100, 2)}
-                               for i in range(12, len(crudos)) if crudos[i - 12]["v"]]
-                        if not yoy:
-                            continue
-                        puntos, meta = yoy, dict(meta, unidad="porcentaje")
+                        raise ValueError("Serie territorial sin observaciones")
                     var_pct, var_pp = variacion(puntos, meta.get("unidad") or familia["unidad"])
                     bloque["territorios"][territorio] = {
                         "cod_ine": COD_TERRITORIO.get(territorio),
@@ -442,7 +448,10 @@ def main():
     if args.si_caduca and os.path.exists(SALIDA):
         try:
             with open(SALIDA, encoding="utf-8") as f:
-                hoy_json = json.load(f).get("generado", "")[:10]
+                anterior = json.load(f)
+                hoy_json = anterior.get("generado", "")[:10]
+                if anterior.get("territorial", {}).get("ipc-ccaa", {}).get("tabla") != 76136:
+                    hoy_json = ""
             if hoy_json == dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"):
                 print(f"ine_indicadores: ya está el de hoy ({hoy_json}), nada que hacer")
                 return 0
@@ -452,6 +461,17 @@ def main():
     salida, recibo = construye(limite=3 if args.probar else None)
     os.makedirs(DATOS, exist_ok=True)
     if not args.probar:
+        if os.path.isfile(SALIDA):
+            with open(SALIDA, encoding="utf-8") as f:
+                anterior = json.load(f)
+            faltan = cobertura(anterior) - cobertura(salida)
+            if faltan or recibo["n_errores"]:
+                print(f"::warning::INE parcial. Se conserva la edición previa. Faltan {sorted(faltan)[:5]}. "
+                      f"Errores: {recibo['errores'][:3]}")
+                return 0
+        if recibo["n_errores"]:
+            print("INE sin edición completa:", recibo["errores"][:3])
+            return 1
         with open(SALIDA, "w", encoding="utf-8") as f:
             json.dump(salida, f, ensure_ascii=False, separators=(",", ":"))
         with open(RECIBO, "w", encoding="utf-8") as f:

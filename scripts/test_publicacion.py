@@ -35,3 +35,23 @@ class Publicacion(unittest.TestCase):
             buf.seek(0)
             abrir.side_effect = [io.BytesIO(b"<html>error</html>"), io.BytesIO(buf.getvalue())]
             self.assertEqual(metro.descarga().read_bytes(), buf.getvalue())
+
+    def test_ine(self):
+        from scripts import ine_indicadores as ine
+        from http.client import RemoteDisconnected
+        datos = [{"Nombre": "Canarias. General. Variación anual", "COD": "IPC1"},
+                 {"Nombre": "Canarias. General. Variación mensual", "COD": "IPC2"}]
+        with patch("urllib.request.urlopen", side_effect=[
+                RemoteDisconnected(), io.BytesIO(b'{"error":"temporal"}'),
+                io.BytesIO(json.dumps(datos).encode())]), patch("time.sleep"):
+            self.assertEqual(ine.resuelve_familia(ine.FAMILIAS[-1]), {"Canarias": "IPC1"})
+        with tempfile.TemporaryDirectory() as tmp, patch.object(ine, "DATOS", tmp), \
+                patch.object(ine, "SALIDA", str(Path(tmp)/"series.json")), \
+                patch.object(ine, "RECIBO", str(Path(tmp)/"recibo.json")), patch("sys.argv", ["ine"]):
+            anterior = json.dumps({"indicadores": {}, "territorial": {"ipc-ccaa": {"territorios": {"Canarias": {}}}}})
+            Path(ine.SALIDA).write_text(anterior)
+            with patch.object(ine, "construye", return_value=(
+                    {"indicadores": {}, "territorial": {}}, {"errores": [], "n_errores": 0})):
+                self.assertEqual(ine.main(), 0)
+                self.assertEqual(Path(ine.SALIDA).read_text(), anterior)
+                self.assertFalse(Path(ine.RECIBO).exists())
