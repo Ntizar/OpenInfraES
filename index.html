@@ -763,7 +763,7 @@ function abrirInfoCapa(id) {
   if (c.soloTabla) { verTabla(c); return; }
   if (c.coleccion) {
     document.getElementById("info-der-cuerpo").innerHTML =
-      "<h4>"+esc(c.label)+"</h4>"+guia(c)+"<p>"+(c.sigeof?"IGME · SIGEOF · ArcGIS REST":"IGN · IDEE · OGC API Features")+" · zoom ≥ "+c.zoomMin+
+      "<h4>"+esc(c.label)+"</h4>"+guia(c)+"<p>"+(c.arcgis?esc(c.fuenteVector)+" · ArcGIS REST":c.sigeof?"IGME · SIGEOF · ArcGIS REST":"IGN · IDEE · OGC API Features")+" · zoom ≥ "+c.zoomMin+
       "</p><p>Hasta 200 objetos por vista. El signo + indica resultados parciales. Pulsa un objeto para consultar sus atributos.</p>"+
       "<a href='"+c.url+"' target='_blank' rel='noopener'>Fuente y licencia ↗</a>";
     INFO_DER.classList.add("on");
@@ -3091,6 +3091,50 @@ for (const [grupo,subgrupo,coleccion,label,z,origen="idee",nota] of IDEE_VECTORE
     url:"https://api-features."+origen+".es/collections/"+coleccion});
 }
 
+// SIU · una entrada por conjunto, sin las vistas alternativas de la misma tabla.
+const SIU_CAPAS = [
+  ["plan","Planeamiento municipal y fecha de la figura",11,"Consulta FiguraVigente y FechaFigura. Comprueba las modificaciones posteriores en el registro autonómico.","Planeamiento_Vigente/MapServer/0"],
+  ["regional","Planes territoriales regionales",9,"Ámbitos de instrumentos regionales y fechas de aprobación y publicación.","Regionales/MapServer/0"],
+  ["subregional","Planes territoriales subregionales",10,"Ámbitos supramunicipales y denominación del instrumento.","Subregionales/MapServer/0"],
+  ["litoral","Planes de ordenación del litoral",10,"Ámbitos de planificación costera. La cobertura depende del inventario territorial.","Litorales/MapServer/0"],
+  ["sectores","Sectores urbanísticos",14,"Consulta IdSector y FechaBaja. Puede coincidir con sectores autonómicos. Evita sumar las dos fuentes.","Servicios_OGC/MapServer/13"],
+  ["recintos","Estado de urbanización por recinto",14,"Un sector puede contener varios recintos. La categoría refleja el estado recogido por el SIU en su fecha de referencia.","Servicios_OGC/MapServer/14"],
+  ["clases","Clases de suelo",13,"Clasificación armonizada. Puede solaparse con las capas autonómicas. No acredita edificabilidad.","Servicios_OGC/MapServer/15"],
+  ["areas","Áreas urbanas · población y vivienda",10,"Los indicadores combinan población de 2018 con hogares y viviendas de 2011. Comprueba el año de cada atributo.","Servicios_OGC/MapServer/16"],
+  ["radon","Potencial de radón · P90",11,"Percentil 90 de concentración estimada en Bq/m³. Es una referencia territorial, no una medición del edificio.","Potencial_riesgo_de_rad%C3%B3n/MapServer/0"],
+  ["siose-2005","SIOSE 2005 · categoría urbana",15,"Polígonos consultables del mismo año que el mapa SIOSE. La clasificación SIU agrupa los usos en 20 categorías.","SIOSE_2005_y_Categorizaci%C3%B3n_urbana/MapServer/0"],
+  ["siose-2009","SIOSE 2009 · categoría urbana",15,"Polígonos consultables del mismo año que el mapa SIOSE. La clasificación SIU agrupa los usos en 20 categorías.","SIOSE_2009_y_Categorizaci%C3%B3n_urbana/MapServer/0"],
+  ["siose-2011","SIOSE 2011 · categoría urbana",15,"Polígonos consultables del mismo año que el mapa SIOSE. La clasificación SIU agrupa los usos en 20 categorías.","SIOSE_2011_y_Categorizaci%C3%B3n_urbana/MapServer/0"],
+  ["siose-2014","SIOSE 2014 · categoría urbana",15,"Polígonos consultables del mismo año que el mapa SIOSE. La clasificación SIU agrupa los usos en 20 categorías.","SIOSE_2014_y_Categorizaci%C3%B3n_urbana/MapServer/0"],
+  ["cambio-2012-2018","Cambios CORINE · 2012–2018",12,"Polígonos de cambio entre ediciones. Consulta el uso inicial y final. No representan todos los usos del suelo.","Servicios_OGC/MapServer/4"],
+  ["cambio-2006-2012","Cambios CORINE · 2006–2012",12,"Polígonos de cambio entre ediciones. Consulta el uso inicial y final. No representan todos los usos del suelo.","Servicios_OGC/MapServer/5"],
+  ["cambio-2000-2006","Cambios CORINE · 2000–2006",12,"Polígonos de cambio entre ediciones. Consulta el uso inicial y final. No representan todos los usos del suelo.","Servicios_OGC/MapServer/6"],
+  ["cambio-1990-2000","Cambios CORINE · 1990–2000",12,"Polígonos de cambio entre ediciones. Consulta el uso inicial y final. No representan todos los usos del suelo.","Servicios_OGC/MapServer/7"]
+];
+const SIU_USOS = {"1":"Urbano mixto - Casco","2":"Urbano mixto - Ensanche","3":"Urbano mixto - Discontinuo","4":"Otras construcciones","5":"Artificial no edificado","6":"Asentamiento agrícola residencial","7":"Huerta familiar","8":"Dotacional","9":"Parques y zonas verdes urbanas","10":"Terciario","11":"Industrial","12":"Infraestructuras de transporte","13":"Infraestructuras de energía, agua y otras","14":"Explotaciones agrarias y forestales","15":"Minas y canteras","16":"Cultivos","17":"Forestal y dehesas","18":"Aguas continentales","19":"Zonas húmedas","20":"Terrenos naturales sin vegetación"};
+const SIU_ESTILOS = {
+  clases: ["ClaseSuelo",{"SUELO URBANO":"#bc3853","SUELO URBANO NO CONSOLIDADO":"#eb7940","SUELO URBANIZABLE DELIMITADO O SECTORIZADO":"#9e55c3","SUELO URBANIZABLE NO DELIMITADO O SECTORIZADO":"#f5bd35","SUELO NO URBANIZABLE":"#34985b","SISTEMAS GENERALES":"#6385a6"}],
+  recintos: ["UsoSuelo",{"DESARROLLO CONSOLIDADO":"#a12c50","SUELO EDIFICADO":"#ed6144","SUELO EN PROCESO DE EDIFICACION":"#f39e17","SUELO NO URBANIZADO":"#489c55","SUELO URBANIZADO O EN PROCESO DE URBANIZACION":"#407fc5"}],
+  radon: ["RiesoRadon",{"P90 entre 101 y 200 Bq/m3":"#8abf49","P90 entre 201 y 300 Bq/m3":"#f9c332","P90 entre 301 y 400 Bq/m3":"#ea752d","P90 mayor que 400 Bq/m3":"#ba2451","P90 menor que 100 Bq/m3":"#249897"}]
+};
+const SIU_COLORES = Object.fromEntries(Object.values(SIU_USOS).map((v,i)=>[v,
+  ["#a42f50","#e05163","#ed8972","#c67751","#cd9655","#ad8d40","#a4bf38","#8e5ecd","#55b55c","#c146a2","#73419c","#475470","#128398","#8eaa65","#895444","#efb636","#257847","#1975bc","#1aa9aa","#988971"][i]]));
+for(const [clave,nombre,z,nota,ruta] of SIU_CAPAS){
+  const id="siu-"+clave, uso=clave.startsWith("siose-"), riesgo=clave==="radon";
+  const cobertura=uso||clave.startsWith("cambio-");
+  const [colorCampo,colores]=uso?["Categoría SIU",SIU_COLORES]:SIU_ESTILOS[clave]||[];
+  CAPAS.push({id,grupo:riesgo?"Riesgo":"Ocupación del suelo",
+    subgrupo:riesgo?"Radón":cobertura?"Cobertura y uso del suelo":"Planeamiento urbanístico",
+    label:nombre+" · SIU",tipo:"ogc",color:cobertura?"#b65b15":"#2478be",colorCampo,colores,
+    on:false,coleccion:id,arcgis:true,fuenteVector:"Sistema de Información Urbana",usoSIU:uso,
+    ocultaHasta:z,zoomMin:z,zoomMax:21,nota:nota+" La falta de geometrías puede deberse a cobertura incompleta.",
+    url:"https://mapas.fomento.gob.es/arcgis/rest/services/SIU/"+ruta});
+}
+function prepararUsoSIU(p){
+  const campo=Object.keys(p).find(k=>/(^|\.)cod_?siu$/i.test(k));
+  if(campo) p["Categoría SIU"]=SIU_USOS[p[campo]]||"Sin clasificar";
+}
+
 // SIGEOF: una entrada por método, sin repetir variantes de formato.
 const SIGEOF = [
   [0,"Diagrafías de sondeos · LAS",8,"#a13e88"],
@@ -3113,7 +3157,7 @@ for(const [num,label,z,color] of SIGEOF){
     url:"https://mapas.igme.es/gis/rest/services/Cartografia_Tematica/IGME_SIGEOF/MapServer/"+num});
 }
 function consultaVectorial(c,caja){
-  if(!c.sigeof)return c.url+"/items?"+new URLSearchParams({f:"json",bbox:caja,limit:200});
+  if(!c.arcgis&&!c.sigeof)return c.url+"/items?"+new URLSearchParams({f:"json",bbox:caja,limit:200});
   return c.url+"/query?"+new URLSearchParams({f:"geojson",where:"1=1",geometry:caja,
     geometryType:"esriGeometryEnvelope",inSR:4326,outSR:4326,spatialRel:"esriSpatialRelIntersects",
     outFields:"*",returnGeometry:true,resultRecordCount:201});
@@ -3148,11 +3192,12 @@ function pintarIDEE(c, visible) {
       const fc = await res.json();
       if (signal.aborted) return;
       if (!Array.isArray(fc.features)) throw Error("GeoJSON");
-      const truncado=c.sigeof && (fc.features.length>200 || fc.exceededTransferLimit || fc.properties?.exceededTransferLimit);
-      if(c.sigeof) fc.features=fc.features.slice(0,200);
+      const truncado=(c.arcgis||c.sigeof) && (fc.features.length>200 || fc.exceededTransferLimit || fc.properties?.exceededTransferLimit);
+      if(c.arcgis||c.sigeof) fc.features=fc.features.slice(0,200);
       c.__error=null;
       datos[c.id]=fc.features;
-      lecturaMapa.tratar(c,fc.features);
+      if(c.usoSIU) for(const f of fc.features) prepararUsoSIU(f.properties ||= {});
+      if(!c.arcgis || !c.colorCampo) lecturaMapa.tratar(c,fc.features);
       actualizarLeyenda();
       L.geoJSON(fc,{
         style:f=>({color:colorDe(c,f.properties),weight:3,fillOpacity:.55}),
@@ -3161,7 +3206,7 @@ function pintarIDEE(c, visible) {
           const filas = Object.entries(f.properties || {}).filter(([,v])=>v != null && v !== "")
             .map(([k,v])=>"<tr><th>"+esc(k)+"</th><td>"+esc(typeof v==="object"?JSON.stringify(v):String(v))+"</td></tr>").join("");
           const html = "<strong>"+esc(c.label)+"</strong>"+guia(c)+"<table style='overflow-wrap:anywhere'>"+filas+
-            "</table><a target='_blank' rel='noopener' href='"+c.url+"'>"+(c.sigeof?"IGME · SIGEOF":"IGN · IDEE")+" ↗</a>";
+            "</table><a target='_blank' rel='noopener' href='"+c.url+"'>"+(c.arcgis?esc(c.fuenteVector):c.sigeof?"IGME · SIGEOF":"IGN · IDEE")+" ↗</a>";
           c.popupIDEE = L.popup({maxHeight:280,maxWidth:Math.min(290,mapa.getSize().x-65)})
             .setLatLng(e.latlng).setContent(html).openOn(mapa);
         })
