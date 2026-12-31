@@ -1,5 +1,12 @@
 # Cambios
 
+## 31 de diciembre de 2026 · Catálogo y documentación
+
+- La portada separa los temas y las vistas del visor de los registros del catálogo. Las guías de movilidad, consultas y operación conservan los ejemplos y cálculos.
+- El catálogo para agentes y `es.capa.lista` distinguen WMS de ArcGIS REST y publican el servicio y la subcapa. El renderizador del visor mantiene su configuración.
+- Las pruebas comparan los identificadores, temas, subtemas, rutas y protocolos de la versión generada con los del visor.
+
+
 ## 29 de diciembre de 2026 · Nueve capas territoriales del Atlas Nacional de España en el visor
 
 - **`scripts/ane_capas.py`** → nueve GeoJSON + recibo en `datos/ane-*.geojson`: los FeatureServer

@@ -59,6 +59,7 @@ def leer_array_capas(html):
                     "grupo": (re.search(r'grupo:"([^"]+)"', buf) or [None, ""])[1],
                     "fichero": (re.search(r'fichero:"([^"]+)"', buf) or [None, None])[1],
                     "tipo": (re.search(r'tipo:"([^"]+)"', buf) or [None, ""])[1],
+                    "arcgis": bool(re.search(r"\bservicioArcgis\s*:", buf)),
                     "on": bool(re.search(r"\bon:true", buf)),
                 })
                 buf = ""
@@ -191,6 +192,8 @@ def medidas():
     detalle = objetos_por_grupo(capas, cat)
     return {
         "capas": len(capas),
+        "temas_visor": len({c["grupo"] for c in todas}),
+        "arcgis": sum(c["arcgis"] for c in todas if c["tipo"] == "wms"),
         "grupos": len({c["grupo"] for c in capas} - {"Cantabria"}),
         "entradas": estado["entradas"],
         "fichas": len(cat),
@@ -221,6 +224,12 @@ def tabla_grupos(v):
 # cada patrón tiene que casar con lo que hay escrito; el grupo 2 es la cifra vieja y el 3 lo que
 # viene detrás (para no comerse la frase)
 PATRONES = [
+    (r"\| Definiciones del visor \| \*\*\d+\*\* \|",
+     lambda m,v: f"| Definiciones del visor | **{v['capas'] + v['wms']}** |"),
+    (r"\| Temas del visor \| \*\*\d+\*\* \|",
+     lambda m,v: f"| Temas del visor | **{v['temas_visor']}** |"),
+    (r"\| Imágenes remotas \| \*\*\d+ WMS y \d+ ArcGIS\*\* \|",
+     lambda m,v: f"| Imágenes remotas | **{v['wms'] - v['arcgis']} WMS y {v['arcgis']} ArcGIS** |"),
     # README, cabecera completa: capas, grupos, objetos, campos y organismos
     (r"(\*\*)(\d+)( capas en \d+ grupos temáticos\*\* · )([\d.]+)( objetos · )([\d.]+)( campos distintos · )(\d+)( organismos)",
      lambda m, v: f"**{v['capas']} capas en {v['grupos']} grupos temáticos** · "

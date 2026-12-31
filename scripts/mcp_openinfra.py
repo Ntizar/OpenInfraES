@@ -1896,14 +1896,18 @@ def _capas_visor() -> list[dict]:
         fichero = c.get("fichero") or ""
         if c.get("tipo") == "wms":
             # Imagen servida por otro: se inventaría sin ofrecer recuentos ni consultas vectoriales.
-            murl = re.search(r'url:\s*"([^"]+)"', trozo[:1200])
-            mwms = re.search(r'wmsCapa:\s*"([^"]+)"', trozo[:1200])
-            c["url_wms"] = murl.group(1) if murl else None
-            c["wms_capa"] = mwms.group(1) if mwms else None
-            c["es_wms"] = True
+            from scripts.catalogo_ia import _campo, servicio_imagen
+            c.update(servicio_imagen({k: _campo(trozo, k) for k in
+                                      ("url", "wmsCapa", "servicioArcgis", "arcgisCapa")}))
             c["rel"] = None
             c["objetos"] = None
-            c["licencia"] = None
+            meta = cat.get(cid) or {}
+            licencia = meta.get("licencia") or {}
+            c["licencia"] = licencia.get("estado")
+            c["licencia_nombre"] = licencia.get("nombre")
+            c["licencia_url"] = licencia.get("url_terminos")
+            for key in ("organismo", "caducado", "fecha_dato"):
+                c[key] = meta.get(key)
             capas.append(c)
             continue
         c["rel"] = fichero[len("datos/"):] if fichero.startswith("datos/") else None
@@ -2191,6 +2195,9 @@ def t_capa_lista(args: dict) -> dict:
                 "fecha_dato": c.get("fecha_dato"),
                 "descripcion": (dic.get("descripcion") or None),
                 "clave_territorial": dic.get("clave_territorial")}
+        if c.get("protocolo"):
+            fila.update({k: c[k] for k in ("protocolo", "url_wms", "wms_capa",
+                                          "url_arcgis", "arcgis_capa") if c.get(k) is not None})
         if c["id"] == "mds50":
             fila["producto"] = {
                 "nombre": "MDS50 cm · IGN/CNIG · 3.ª cobertura", "periodo": "2022-2025",

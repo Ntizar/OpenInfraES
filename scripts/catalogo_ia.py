@@ -94,6 +94,8 @@ def _parsea_visor() -> dict[str, dict]:
             "zoom_min": _campo(b, "zoomMin"),
             "url": _campo(b, "url"),
             "wmsCapa": _campo(b, "wmsCapa"),
+            "servicioArcgis": _campo(b, "servicioArcgis"),
+            "arcgisCapa": _campo(b, "arcgisCapa"),
             "on": _campo(b, "on") == "true",
         }
     return out
@@ -127,6 +129,16 @@ def _clave(campos: list[str] | None) -> str | None:
         if c in TERRITORIAL:
             return TERRITORIAL[c]
     return None
+
+
+def servicio_imagen(v):
+    """El visor reutiliza el renderizador de imágenes para dos protocolos."""
+    if v.get("servicioArcgis"):
+        return dict(protocolo="ArcGIS REST", es_wms=False, url_wms=None,
+                    wms_capa=None, url_arcgis=v["servicioArcgis"],
+                    arcgis_capa=int(v["arcgisCapa"]))
+    return dict(protocolo="WMS", es_wms=True, url_wms=v.get("url"),
+                wms_capa=v.get("wmsCapa"))
 
 
 def construir() -> dict:
@@ -177,13 +189,14 @@ def construir() -> dict:
             "id": cid, "etiqueta": v.get("etiqueta") or base.get("titulo") or cid,
             "grupo": v.get("grupo") or "otros", "subgrupo": v.get("subgrupo"),
             "busqueda": v.get("busqueda"), "tipo": "wms", "color": v.get("color"),
-            "fichero": None, "url_wms": v.get("url"), "wms_capa": v.get("wmsCapa"),
+            "fichero": None,
             "campos": [], "clave_territorial": None, "verbos": [],
             "organismo": base.get("organismo"), "oficial": base.get("oficial"),
             "jerarquia": base.get("jerarquia"),
             "licencia": (base.get("licencia") or {}).get("estado"),
             "features": None, "kb": base.get("kb"), "caducado": base.get("caducado"),
-            "en_catalogo": bool(base), "es_wms": True,
+            "en_catalogo": bool(base),
+            **(servicio_imagen(v) if v["tipo"] == "wms" else {}),
             **({"tipo":"raster-local","url_producto":v.get("url"),"url_wms":None,"es_wms":False,"organismo":"IGN/CNIG","oficial":True} if v.get("tipo")=="raster-local" else {}),
         })
 

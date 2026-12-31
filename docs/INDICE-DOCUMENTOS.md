@@ -9,6 +9,9 @@ leer cada cosa.
 | Documento | Para qué |
 |---|---|
 | [`../README.md`](../README.md) | Qué es, cómo se conecta un agente en 30 s, tabla «quiero… → herramienta», cómo se incorpora una capa |
+| [Movilidad](MOVILIDAD.md) | Fuentes, fórmulas, costes y límites de los escenarios |
+| [Consultas MCP](CONSULTAS.md) | Ejemplos HTTP y herramientas disponibles |
+| [Operación del visor](OPERACION-VISOR.md) | Arquitectura, carga, pruebas, despliegue y diagnóstico |
 | [`../llms.txt`](../llms.txt) | El recorrido corto para un modelo (también por MCP: `es.agente.guia(tema="empezar")`) |
 | [`INCORPORAR-DATOS.md`](INCORPORAR-DATOS.md) | Procedimiento único para meter una capa sin cargar el visor (personas y agentes) |
 | [`VISOR-USO.md`](VISOR-USO.md) | Uso del visor y de la operación diaria |
@@ -45,7 +48,7 @@ leer cada cosa.
 
 ## Notas por fuente
 
-[`aemet.md`](aemet.md) · [`apis.md`](apis.md) · [`cicismo.md`](cicismo.md) · [`cnig.md`](cnig.md) ·
+[`aemet.md`](aemet.md) · [`apis.md`](apis.md) · [`ciclismo.md`](ciclismo.md) · [`cnig.md`](cnig.md) ·
 [`cp.md`](cp.md) · [`dgt.md`](dgt.md) · [`emplazamiento.md`](emplazamiento.md) · [`gtfsrt.md`](gtfsrt.md) · [`portus.md`](portus.md) ·
 [`hacienda.md`](hacienda.md) · [`ine.md`](ine.md) · [`irewater.md`](irewater.md) · [`nap.md`](nap.md) ·
 [`precio.md`](precio.md) · [`produccion.md`](produccion.md) · [`sepe.md`](sepe.md) · [`wms.md`](wms.md) ·
