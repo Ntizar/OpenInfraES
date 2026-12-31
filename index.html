@@ -205,7 +205,8 @@
 <script src="visor-render.js?v=1"></script>
 <script src="visor-fichas.js?v=1"></script>
 <script src="identidad-capas.js?v=2"></script>
-<script src="visor-capas.js?v=2"></script>
+<script src="series-territorio.js?v=1"></script>
+<script src="visor-capas.js?v=3"></script>
 <script>
 /* ---------------------------------------------------------------------------------------------
    VISOR DE OPENINFRAES · un solo fichero, sin build, sin framework.
@@ -301,7 +302,7 @@ function encolarPintado() {
     .map(x => x.toFixed(3)).join(",");
   for (const c of CAPAS) {
     if (!capas[c.id] || !mapa.hasLayer(capas[c.id])) continue;
-    if (c.coleccion || c.tipo === "wms" || c.tipo === "xyz") continue;
+    if ((c.tipo === "raster-local" || c.tipo === "vector-local") || c.coleccion || c.tipo === "wms" || c.tipo === "xyz") continue;
     // Sólo se encola lo que de verdad cambia: si el zoom y la vista no movieron el paso, la capa
     // se queda como está y la cola no se llena de trabajo inútil (99 capas → 3 o 4 reales).
     if (c.tipo === "punto") {
@@ -761,6 +762,14 @@ function abrirInfoCapa(id) {
   const c = CAPAS.find(x => x.id === id);
   if (!c) return;
   const f = c.fuenteAtlas || (FUENTES && FUENTES.capas && FUENTES.capas[c.fuenteBase || id]) || {};
+  if(c.tipo==="vector-local"){
+    document.getElementById("info-der-cuerpo").innerHTML="<h4>"+esc(c.label)+"</h4><p>"+esc(c.nota)+"</p><p>Procesamiento local. La componente vertical positiva indica ascenso. En la horizontal, positiva indica movimiento hacia el este.</p><a target='_blank' rel='noopener' href='"+esc(c.url)+"'>Copernicus EGMS ↗</a>";
+    INFO_DER.classList.add("on"); return;
+  }
+  if(c.tipo==="raster-local"){
+    document.getElementById("info-der-cuerpo").innerHTML="<h4>"+esc(c.label)+"</h4><p>"+esc(c.atribucion)+"</p><p>Activa la capa y abre una hoja GeoTIFF del CNIG. La cota incluye edificios y vegetación. La malla de 50 cm indica resolución horizontal. Menor fiabilidad sobre agua.</p><a target=\"_blank\" rel=\"noopener\" href=\""+esc(c.url)+"\">Descargar hoja ↗</a>";
+    INFO_DER.classList.add("on"); return;
+  }
   if (c.soloTabla) { verTabla(c); return; }
   if (c.coleccion) {
     document.getElementById("info-der-cuerpo").innerHTML =
@@ -2302,6 +2311,8 @@ const CAPAS = [
   { id:"puntos-acotados", grupo:"Relieve",subgrupo:"Altimetría y formas del relieve", label:"Puntos acotados", tipo:"wms", on:false,
     url:"https://servicios.idee.es/wms-inspire/mdt", wmsCapa:"EL.SpotElevation", version:"1.1.1", formato:"image/png", opacidad:.82, zoomMin:13, zoomMax:19,
     atribucion:"© IGN · CC BY 4.0", infoWms:"application/json", leyendaWms:"https://servicios.idee.es/wms-inspire/mdt/leyendas/puntos_acotados.png" },
+  { id:"mds50", grupo:"Relieve", subgrupo:"Altimetría y formas del relieve", label:"MDS50 · Superficies 50 cm (hoja local)", tipo:"raster-local", on:false, color:"#176ca1",
+    url:"https://centrodedescargas.cnig.es/CentroDescargas/modelo-digital-superficies-mds50cm-tercera-cobertura", atribucion:"IGN/CNIG · 3.ª cobertura 2022–2025" },
   { id:"lidar", grupo:"Relieve",subgrupo:"Altimetría y formas del relieve", label:"Mapa LiDAR · superficies y vegetación", tipo:"wms", on:false,
     url:"https://wms-mapa-lidar.idee.es/lidar", wmsCapa:"EL.GridCoverage", version:"1.1.1", formato:"image/png", opacidad:.82, zoomMin:10, zoomMax:19,
     atribucion:"© IGN · CC BY 4.0", infoWms:"application/json", leyendaWms:"https://wms-mapa-lidar.idee.es/lidar/leyendas/MapaLidar.png" },
@@ -3034,6 +3045,8 @@ if(document.documentElement.dataset.bloques==="1"){
 const grupos = {}, capas = {}, conteo = {}, elementos = {}, datos = {}, INDICE = [];
 let INFO_CAPA = null;   // la capa cuyo resumen está abierto en el panel derecho (no se suelta)
 // IDEE: catálogo común con scripts/geo_federada.py. Sólo se consulta la ventana visible.
+registrarSeriesTerritoriales(CAPAS);
+registrarOrtho(CAPAS);
 const IDEE_VECTORES = [
   ["Agua","Cuencas y demarcaciones","riverbasin","Cuencas fluviales INSPIRE",10,"idee","Territorio que drena al mar por una desembocadura común."],
   ["Agua","Red y masas de agua superficiales","watercourse","Cursos de agua · geometría física",13,"idee","Forma física de los cauces naturales y artificiales, complementaria a los tramos de red."],
@@ -4545,6 +4558,8 @@ function bloqueLeyenda(c){
   const restriccion=window.CATALOGO?.capas?.[c.fuenteBase||c.id]?.licencia?.estado;
   const licencia=restriccion==="no"?"Solo informativo · no redistribuir":restriccion==="pendiente"?"Reutilización pendiente de verificar":"";
   const titulo="<h5>"+esc(c.label||c.id)+"</h5>"+(licencia?'<strong class="ly-nota">'+licencia+'</strong>':"")+(c.__error?'<button class="chip" data-reintentar-capa="'+esc(c.id)+'">Reintentar</button>':"");
+  if(c.tipo==="vector-local")return titulo+"<p>Naranja por debajo de −2 mm/año, gris entre −2 y +2, azul por encima de +2. Son intervalos gráficos, no umbrales de riesgo.</p>";
+  if(c.tipo==="raster-local")return titulo+"<p>Azul · cotas bajas / naranja · cotas altas de la hoja.</p>";
   if(c.tipo==="wms"||c.tipo==="xyz"||c.tipo==="tm")return titulo+
     (c.__error?`<div class="lectura" role="status">${esc(c.__error)}</div>`:"")+guia(c)+claveImagen(c);
   const b=cajaCapa(c);
@@ -5689,6 +5704,13 @@ function ponerCapa(id, on, silencioso) {
   if (chk.checked !== on) chk.checked = on;
   /* Teselas vectoriales del NAP: las pinta transporte-mapa.js en su propio canvas. No pasan por
      `datos[]` ni por el turno de capas de puntos, así que se delega y se vuelve. */
+  if ((c.tipo === "raster-local" || c.tipo === "vector-local")) {
+    c.__encendida=!!on;
+    c.mostrarHoja?.(on);
+    if(on){ ULTIMA_CON_COLOR=id; window.__leyendaOff=false; }
+    if(!silencioso){ estado(); actualizarLeyenda(); }
+    return true;
+  }
   if (c.tipo === "tm") {
     const t = window.OpenInfraES && window.OpenInfraES.transporte;
     if (!t) return false;
@@ -5897,7 +5919,7 @@ function aplicarBandaZoom() {
   for (const c of CAPAS) {
     if (!c.__encendida || !capas[c.id]) continue;
     const dentro = !fueraDeBanda(c, z);
-    if (c.tipo === "tm") continue;
+    if (c.tipo === "tm" || (c.tipo === "raster-local" || c.tipo === "vector-local")) continue;
     if (c.tipo === "wms") {
       const n = document.getElementById("n-"+c.id);
       if (n) n.textContent = c.id==="dana-redes"?"Sin datos":dentro ? "WMS" : (fueraDeBanda(c,z) === "baja" ? "z ≥ "+(c.ocultaHasta || c.zoomMin) : "z ≤ "+c.zoomMax);
@@ -6623,6 +6645,126 @@ document.getElementById("btn-galileo").onclick=()=>{
  q("output").textContent=point.lat.toFixed(5)+", "+point.lng.toFixed(5);
  d.showModal();if(sats.length)draw();else load();
 };
+})();
+</script>
+<script>
+(() => {
+  const panel = L.control({position:'bottomleft'});
+  const box = L.DomUtil.create('div','leaflet-bar');
+  box.style.cssText='background:white;color:#163457;padding:10px;width:min(245px,65vw);font:13px/1.45 system-ui';
+  box.innerHTML = '<button style="float:right;min-width:36px;min-height:36px" aria-label="Cerrar y quitar hoja">×</button><b>MDS50 · CNIG</b><br>3.ª cobertura · 2022–2025<br><a style="display:inline;background:none;color:#075db3" href="https://centrodedescargas.cnig.es/CentroDescargas/modelo-digital-superficies-mds50cm-tercera-cobertura" target="_blank" rel="noopener">Descargar hoja COG ↗</a><br><label>Abrir hoja local (.tif)<input type="file" accept=".tif,.tiff" style="width:100%"></label><div role="status">La malla de 50 cm incluye árboles y edificios. Comprueba la versión y cobertura. Menor fiabilidad sobre agua.</div><output></output>';
+  panel.onAdd = () => box;
+  L.DomEvent.disableClickPropagation(box);
+  L.DomEvent.disableScrollPropagation(box);
+  const input = box.querySelector('input'), status = box.querySelector('div'), out = box.querySelector('output');
+  let layer, generation = 0, selection = 0;
+  const source = CAPAS.find(c=>c.id==="mds50");
+  const opacity = document.createElement('label');
+  opacity.innerHTML = 'Opacidad <input type="range" min="0" max="100" value="80" aria-label="Opacidad MDS50">';
+  box.append(opacity);
+  const slider=opacity.querySelector('input');
+  slider.oninput=()=>layer?.setOpacity(slider.value/100);
+  box.querySelector('button').onclick = () => ponerCapa("mds50",false);
+  source.mostrarHoja = on => {
+    if(on){
+      if(!box.isConnected)panel.addTo(mapa);
+      return;
+    }
+    generation++; selection++;
+    if(layer) layer.remove();
+    layer = null;
+    panel.remove();
+    input.value = out.textContent = '';
+    input.disabled = false;
+    status.textContent = 'Selecciona una hoja del CNIG.';
+  };
+  if(source.__encendida)source.mostrarHoja(true);
+  function library(name,path){
+    if(window[name]) return Promise.resolve();
+    return new Promise((resolve,reject)=>{
+      const s = document.createElement('script');
+      s.src='https://unpkg.com/'+path;
+      s.onload=()=>window[name]?resolve():reject();
+      s.onerror=reject;
+      document.head.append(s);
+    });
+  }
+  input.onchange = async () => {
+    const file = input.files[0];
+    if(!file) return;
+    const token = ++generation;
+    input.disabled=true;
+    status.textContent='Leyendo la hoja en este dispositivo…';
+    try {
+      await Promise.all([library('GeoTIFF','geotiff@2.1.3/dist-browser/geotiff.js'), library('proj4','proj4@2.11.0/dist/proj4.js')]);
+      const image = await (await GeoTIFF.fromBlob(file)).getImage();
+      const keys = image.getGeoKeys(), code = keys.ProjectedCSTypeGeoKey;
+      const zone = code===4082?27:code===4083?28:code%100;
+      const utm = [4082,4083,25828,25829,25830,25831,32627,32628,32629,32630,32631].includes(code);
+      const w=image.getWidth(), h=image.getHeight(), [x,y]=image.getOrigin(), [dx,dy]=image.getResolution();
+      if((!utm && (code || keys.GeographicTypeGeoKey!==4326)) || image.getSamplesPerPixel()!==1 ||
+         w*h>80000000 || !(dx>0 && dy<0) || image.fileDirectory.ModelTransformation ||
+         (utm && (Math.abs(dx-.5)>.001 || Math.abs(dy+.5)>.001))) throw Error();
+      const crs=utm?'+proj=utm +zone='+zone+' +ellps=GRS80 +units=m +no_defs':'EPSG:4326';
+      const convert=proj4('EPSG:4326',crs);
+      const bounds=L.latLngBounds([[x,y],[x+w*dx,y],[x,y+h*dy],[x+w*dx,y+h*dy]].map(p=>convert.inverse(p).reverse()));
+      const a=mapa.project(bounds.getNorthWest(),18), b=mapa.project(bounds.getSouthEast(),18);
+      const size=600, canvas=document.createElement('canvas');
+      canvas.width=canvas.height=size;
+      const ctx=canvas.getContext('2d'), pixels=ctx.createImageData(size,size);
+      const nodata=image.getGDALNoData(), valid=v=>Number.isFinite(v)&&v!==nodata&&v>-1000&&v<10000;
+      let min=Infinity,max=-Infinity;
+      const buffer=new Float32Array(size*size).fill(NaN);
+      const cell=ll=>{
+        const [u,v]=convert.forward([ll.lng,ll.lat]);
+        return [Math.floor((u-x)/dx),Math.floor((v-y)/dy)];
+      };
+      // Leer por bandas para no descomprimir la hoja entera en memoria.
+      for(let j=0;j<size;j+=20){
+        if(token!==generation)return;
+        const cells=[];
+        let top=h,end=0;
+        for(let k=j*size;k<(j+20)*size;k++){
+          const [col,row]=cell(mapa.unproject([a.x+(b.x-a.x)*(k%size+.5)/size,a.y+(b.y-a.y)*(Math.floor(k/size)+.5)/size],18));
+          if(col<0||row<0||row>=h||col>=w)continue;
+          cells.push([k,col,row]); top=Math.min(top,row);end=Math.max(end,row+1);
+        }
+        if(!cells.length)continue;
+        const [data]=await image.readRasters({window:[0,top,w,end]});
+        for(const [k,col,row] of cells){
+          const v=data[(row-top)*w+col];
+          if(valid(v)){buffer[k]=v;min=Math.min(min,v);max=Math.max(max,v);}
+        }
+      }
+      if(!Number.isFinite(min))throw Error();
+      buffer.forEach((v,k)=>{
+        if(valid(v)){
+          const t=(v-min)/(max-min||1);
+          pixels.data.set([22+230*t,83+91*t,173-139*t,255],4*k);
+        }
+      });
+      ctx.putImageData(pixels,0,0);
+      if(token!==generation)return;
+      const next=L.imageOverlay(canvas.toDataURL(),bounds,{opacity:slider.value/100,interactive:true,bubblingMouseEvents:false,attribution:'MDS · IGN/CNIG'}).addTo(mapa);
+      if(layer)layer.remove();
+      layer=next; selection++;
+      mapa.fitBounds(bounds);
+      status.textContent='Vista reducida · azul '+min.toFixed(1)+' a naranja '+max.toFixed(1)+' m. Pulsa para leer la celda original.';
+      out.textContent='';
+      layer.on('click',async e=>{
+        const id=++selection;
+        const [i,j]=cell(e.latlng);
+        out.textContent='Sin dato';
+        if(i<0||j<0||i>=w||j>=h)return;
+        try{
+          const [band]=await image.readRasters({window:[i,j,i+1,j+1]});
+          if(id===selection && valid(band[0]))out.textContent='Cota de superficie · '+band[0].toFixed(2)+' m';
+        }catch{if(id===selection)out.textContent='Error de lectura';}
+      });
+    } catch {
+      if(token===generation)status.textContent='No se pudo abrir la hoja. Comprueba la conexión y el GeoTIFF monobanda del CNIG (UTM o WGS84).';
+    } finally {if(token===generation){input.disabled=false;input.value='';}}
+  };
 })();
 </script>
 </body>

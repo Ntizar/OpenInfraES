@@ -135,7 +135,7 @@ def construir() -> dict:
 
     capas = []
     for cid, v in visor.items():
-        if v.get("tipo") == "wms":
+        if v.get("tipo") in ("wms","raster-local"):
             continue          # se añade abajo con su ficha; no tiene campos ni responde a consultas
         tec = v.get("tecnologia") if v.get("fichero") == "datos/plantas.geojson" else None
         base = cat.get("plantas" if tec else cid) or {}
@@ -170,7 +170,7 @@ def construir() -> dict:
     # Las WMS también son capas del catálogo y deben encontrarse por tema y lenguaje de usuario.
     # No tienen fichero vectorial ni campos, pero su ficha permite descubrirlas y enlazar la WMS.
     for cid, v in visor.items():
-        if v.get("tipo") != "wms":
+        if v.get("tipo") not in ("wms","raster-local"):
             continue
         base = cat.get(cid) or {}
         capas.append({
@@ -184,6 +184,7 @@ def construir() -> dict:
             "licencia": (base.get("licencia") or {}).get("estado"),
             "features": None, "kb": base.get("kb"), "caducado": base.get("caducado"),
             "en_catalogo": bool(base), "es_wms": True,
+            **({"tipo":"raster-local","url_producto":v.get("url"),"url_wms":None,"es_wms":False,"organismo":"IGN/CNIG","oficial":True} if v.get("tipo")=="raster-local" else {}),
         })
 
     grupos = {}

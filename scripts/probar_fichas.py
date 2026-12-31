@@ -225,4 +225,21 @@ with sync_playwright() as pw:
             assert total and not fallos and copias == (total if caida else 0), resultado
     prueba.close()
     print("Respaldo de teselas WMS y XYZ en Chromium OK")
+    panel = browser.new_page(viewport={"width":390,"height":850})
+    panel.goto(base,wait_until="domcontentloaded")
+    panel.wait_for_function("typeof ponerCapa==='function' && typeof mapa!=='undefined'")
+    panel.evaluate("""()=>{
+      mapa.setView([40.42,-3.69],10,{animate:false});
+      ponerCapa("ceee-energia",true);
+    }""")
+    panel.wait_for_function("datos['ceee-energia']?.some(f=>f.properties.cod_ine==='28079' && f.properties.validos>0)", timeout=30000)
+    panel.evaluate("()=>{ponerCapa('ceee-energia',false);ponerCapa('egms-ortho',true)}")
+    panel.locator('[aria-label="CSV Ortho"]').set_input_files({
+        "name":"demo.csv","mimeType":"text/csv","buffer":b"latitude,longitude,mean_velocity\\n40.41,-3.7,-3.5\\n40.42,-3.71,2.1\\n"})
+    panel.wait_for_function("document.getElementById('n-egms-ortho')?.textContent==='2'")
+    panel.locator('[aria-label="Cerrar EGMS"]').click()
+    panel.evaluate("()=>ponerCapa('mds50',true)")
+    panel.locator('[aria-label="Cerrar y quitar hoja"]').click(timeout=10000)
+    panel.close()
+    print("Madrid, EGMS y MDS50 OK")
     browser.close()
