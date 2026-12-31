@@ -1,11 +1,11 @@
 {
  "paso": 0.05,
- "generado": "2026-12-31T11:42:42Z",
+ "generado": "2026-12-31T12:42:41Z",
  "capas": {
   "gtfsrt": {
-   "total": 392,
-   "celdas": 196,
-   "bytes": 2940
+   "total": 420,
+   "celdas": 204,
+   "bytes": 3070
   },
   "calidad-aire-vivo": {
    "total": 544,
@@ -28,9 +28,9 @@
    "bytes": 2492
   },
   "opensky-vuelos": {
-   "total": 409,
-   "celdas": 380,
-   "bytes": 5689
+   "total": 427,
+   "celdas": 382,
+   "bytes": 5721
   }
  }
 }
