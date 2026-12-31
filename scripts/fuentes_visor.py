@@ -1132,6 +1132,8 @@ def main():
                                        origen_detalle=detalle)
     fuentes.update(leer("inundacion_wms.json", {}))
     fuentes.update(leer("agua-sectorial_recibo.json", {}))
+    fuentes.update(leer("madrid-abiertos_recibo.json", {}))
+    fuentes.update(leer("ines-redes_wms.json", {}))
     fuentes["ree-demanda-enlaces"] = dict(capa="ree-demanda-enlaces",titulo="Demanda mensual · consulta en REE (2025)",
         fuente="REE",editor="Red Eléctrica",url="https://www.ree.es/es/apidatos",features=19,
         licencia="Consulta en origen",actualizado="2025",descargado="2026-12-30",origen="api",origen_txt="API",

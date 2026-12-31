@@ -1,0 +1,19 @@
+{
+ "capa": "mad-carga",
+ "titulo": "Carga y descarga · Madrid",
+ "fuente": "Ayuntamiento de Madrid · Datos abiertos",
+ "editor": "Ayuntamiento de Madrid",
+ "licencia": "Reutilización con atribución al Ayuntamiento de Madrid",
+ "url": "https://datos.madrid.es/dataset/208072-0-carga-descarga/resource/208072-1-carga-descarga-csv/download/carga-y-descarga-30-11-2026.csv",
+ "metodo": "CSV municipal. Coordenadas declaradas en Madrid, redondeadas a seis decimales.",
+ "fecha_dato": "2026-11-30",
+ "actualizado": "2026-11-30",
+ "descargado": "2026-12-31",
+ "features": 2948,
+ "bytes": 550634,
+ "origen": "descarga",
+ "origen_txt": "CSV",
+ "sha256": "f5b4dcd096b4102ac62c6acb7fd1c99871668d81a9f1fa4a102bccf8d07e69ec",
+ "huella_de": "mad-carga.geojson",
+ "sellado": "2026-12-31T14:09:49+00:00"
+}
