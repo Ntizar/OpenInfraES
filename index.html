@@ -205,7 +205,8 @@
 <script src="visor-render.js?v=1"></script>
 <script src="visor-fichas.js?v=1"></script>
 <script src="identidad-capas.js?v=2"></script>
-<script src="visor-capas.js?v=2"></script>
+<script src="series-territorio.js?v=2"></script>
+<script src="visor-capas.js?v=3"></script>
 <script>
 /* ---------------------------------------------------------------------------------------------
    VISOR DE OPENINFRAES · un solo fichero, sin build, sin framework.
@@ -301,7 +302,7 @@ function encolarPintado() {
     .map(x => x.toFixed(3)).join(",");
   for (const c of CAPAS) {
     if (!capas[c.id] || !mapa.hasLayer(capas[c.id])) continue;
-    if (c.tipo === "raster-local" || c.coleccion || c.tipo === "wms" || c.tipo === "xyz") continue;
+    if ((c.tipo === "raster-local" || c.tipo === "vector-local") || c.coleccion || c.tipo === "wms" || c.tipo === "xyz") continue;
     // Sólo se encola lo que de verdad cambia: si el zoom y la vista no movieron el paso, la capa
     // se queda como está y la cola no se llena de trabajo inútil (99 capas → 3 o 4 reales).
     if (c.tipo === "punto") {
@@ -761,6 +762,10 @@ function abrirInfoCapa(id) {
   const c = CAPAS.find(x => x.id === id);
   if (!c) return;
   const f = c.fuenteAtlas || (FUENTES && FUENTES.capas && FUENTES.capas[c.fuenteBase || id]) || {};
+  if(c.tipo==="vector-local"){
+    document.getElementById("info-der-cuerpo").innerHTML="<h4>"+esc(c.label)+"</h4><p>"+esc(c.nota)+"</p><p>Procesamiento local. La componente vertical positiva indica ascenso. En la horizontal, positiva indica movimiento hacia el este.</p><a target='_blank' rel='noopener' href='"+esc(c.url)+"'>Copernicus EGMS ↗</a>";
+    INFO_DER.classList.add("on"); return;
+  }
   if(c.tipo==="raster-local"){
     document.getElementById("info-der-cuerpo").innerHTML="<h4>"+esc(c.label)+"</h4><p>"+esc(c.atribucion)+"</p><p>Activa la capa y abre una hoja GeoTIFF del CNIG. La cota incluye edificios y vegetación. La malla de 50 cm indica resolución horizontal. Menor fiabilidad sobre agua.</p><a target=\"_blank\" rel=\"noopener\" href=\""+esc(c.url)+"\">Descargar hoja ↗</a>";
     INFO_DER.classList.add("on"); return;
@@ -3040,6 +3045,8 @@ if(document.documentElement.dataset.bloques==="1"){
 const grupos = {}, capas = {}, conteo = {}, elementos = {}, datos = {}, INDICE = [];
 let INFO_CAPA = null;   // la capa cuyo resumen está abierto en el panel derecho (no se suelta)
 // IDEE: catálogo común con scripts/geo_federada.py. Sólo se consulta la ventana visible.
+registrarSeriesTerritoriales(CAPAS);
+registrarOrtho(CAPAS);
 const IDEE_VECTORES = [
   ["Agua","Cuencas y demarcaciones","riverbasin","Cuencas fluviales INSPIRE",10,"idee","Territorio que drena al mar por una desembocadura común."],
   ["Agua","Red y masas de agua superficiales","watercourse","Cursos de agua · geometría física",13,"idee","Forma física de los cauces naturales y artificiales, complementaria a los tramos de red."],
@@ -4551,6 +4558,7 @@ function bloqueLeyenda(c){
   const restriccion=window.CATALOGO?.capas?.[c.fuenteBase||c.id]?.licencia?.estado;
   const licencia=restriccion==="no"?"Solo informativo · no redistribuir":restriccion==="pendiente"?"Reutilización pendiente de verificar":"";
   const titulo="<h5>"+esc(c.label||c.id)+"</h5>"+(licencia?'<strong class="ly-nota">'+licencia+'</strong>':"")+(c.__error?'<button class="chip" data-reintentar-capa="'+esc(c.id)+'">Reintentar</button>':"");
+  if(c.tipo==="vector-local")return titulo+"<p>Naranja por debajo de −2 mm/año, gris entre −2 y +2, azul por encima de +2. Son intervalos gráficos, no umbrales de riesgo.</p>";
   if(c.tipo==="raster-local")return titulo+"<p>Azul · cotas bajas / naranja · cotas altas de la hoja.</p>";
   if(c.tipo==="wms"||c.tipo==="xyz"||c.tipo==="tm")return titulo+
     (c.__error?`<div class="lectura" role="status">${esc(c.__error)}</div>`:"")+guia(c)+claveImagen(c);
@@ -5575,7 +5583,7 @@ function refrescarCarga() {
   const pendientes = [];
   let aparcadas = 0;
   for (const c of CAPAS) {
-    if (c.coleccion) continue;
+    if (c.coleccion || c.tipo === "vector-local" || c.tipo === "raster-local") continue;
     if (!c.__encendida || c.__cargada || c.__cargando || c.__error) continue;
     if (c.__fondo) continue;                 // encendida pero sin turno de dibujo: no se pide nada
     const fuera = fueraDeBanda(c, z);
@@ -5696,8 +5704,9 @@ function ponerCapa(id, on, silencioso) {
   if (chk.checked !== on) chk.checked = on;
   /* Teselas vectoriales del NAP: las pinta transporte-mapa.js en su propio canvas. No pasan por
      `datos[]` ni por el turno de capas de puntos, así que se delega y se vuelve. */
-  if (c.tipo === "raster-local") {
+  if ((c.tipo === "raster-local" || c.tipo === "vector-local")) {
     c.__encendida=!!on;
+    if(on && matchMedia("(max-width:820px)").matches)plegarHud(false);
     c.mostrarHoja?.(on);
     if(on){ ULTIMA_CON_COLOR=id; window.__leyendaOff=false; }
     if(!silencioso){ estado(); actualizarLeyenda(); }
@@ -5911,7 +5920,7 @@ function aplicarBandaZoom() {
   for (const c of CAPAS) {
     if (!c.__encendida || !capas[c.id]) continue;
     const dentro = !fueraDeBanda(c, z);
-    if (c.tipo === "tm" || c.tipo === "raster-local") continue;
+    if (c.tipo === "tm" || (c.tipo === "raster-local" || c.tipo === "vector-local")) continue;
     if (c.tipo === "wms") {
       const n = document.getElementById("n-"+c.id);
       if (n) n.textContent = c.id==="dana-redes"?"Sin datos":dentro ? "WMS" : (fueraDeBanda(c,z) === "baja" ? "z ≥ "+(c.ocultaHasta || c.zoomMin) : "z ≤ "+c.zoomMax);

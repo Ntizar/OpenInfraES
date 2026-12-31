@@ -1,0 +1,35 @@
+name: Preparar indicadores territoriales
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/indicadores_territorio.py'
+      - '.github/workflows/indicadores-territorio.yml'
+permissions:
+  contents: read
+jobs:
+  preparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        corte: ['CEEE 2026','POP 2020','POP 2030']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            datos/municipios
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - if: matrix.corte != 'CEEE 2026'
+        run: python -m pip install -q rasterio geopandas exactextract
+      - run: python scripts/indicadores_territorio.py ${{ matrix.corte }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: indicadores-${{ matrix.corte }}
+          path: indicadores/*.json
+          retention-days: 7

@@ -93,6 +93,7 @@ function pedirParte(c, p) {
       }
       const gj = JSON.parse(texto);
       if(!Array.isArray(gj.features)) throw Error("GeoJSON inválido");
+      if(c.unirMunicipio)gj.features=gj.features.map(f=>c.unirMunicipio(f,c.__serie));
       c.__fallos.delete(p.slug);
       sumarReal(c, texto.length);
       if (p.bbox) {   // caja acumulada de lo descargado: decide si la capa sigue en la vista
@@ -147,7 +148,7 @@ function dibujarPartes(c) {
     : c.__feats;
   c.__error=c.__limitadas?.size?"Falta memoria para "+c.__limitadas.size+" bloques. Libera capas y reintenta.":
       c.__fallos?.size?"Faltan "+c.__fallos.size+" bloques de datos. Reintenta la carga.":null;
-  lecturaMapa.tratar(c,sub);
+  if(!c.serieMunicipal)lecturaMapa.tratar(c,sub);
   if(c.tema && c.__marcas){
     c.__marcas.forEach(m=>capas[c.id].removeLayer(m));
     c.__marcas=null;
@@ -177,8 +178,17 @@ async function cargarPartesAlEntrar(c) {
   const rot = document.getElementById("n-" + c.id);
   if (rot) rot.innerHTML = '<i class="spin"></i>';
   try {
-    c.__idx = await descargarCapaEnTurno(c, c.label + " · índice", async (t, signal) =>
-      JSON.parse(await textoConCopia(c,c.carpeta + "/index.json?v=" + VER_DATOS,t,signal)));
+    c.__idx = await descargarCapaEnTurno(c, c.label + " · índice", async (t, signal) =>{
+      const idx=JSON.parse(await textoConCopia(c,c.carpeta + "/index.json?v=" + VER_DATOS,t,signal));
+      if(c.serieMunicipal){
+        const serie=JSON.parse(await textoConCopia(c,"datos/indicadores/"+c.serieMunicipal+".json?v="+VER_DATOS,t,signal));
+        if(!serie.datos||!Object.keys(serie.datos).length)throw Error("Serie sin valores");
+        c.__serie=serie.datos;
+        if(c.soloMadrid)idx.partes=idx.partes.filter(p=>p.slug==="28");
+        idx.total=idx.partes.reduce((n,p)=>n+p.n,0);
+      }
+      return idx;
+    });
   } catch (e) {
     if (e.name === "AbortError") return;
     console.warn("capa partida sin indice:", c.id, e.message);
