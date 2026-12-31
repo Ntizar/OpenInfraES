@@ -1,21 +1,66 @@
 {
  "paso": 0.05,
- "generado": "2026-12-31T13:42:41Z",
+ "generado": "2026-12-31T15:42:41Z",
  "capas": {
+  "mad-carga": {
+   "total": 2948,
+   "celdas": 21,
+   "bytes": 390
+  },
+  "mad-pmr": {
+   "total": 13415,
+   "celdas": 25,
+   "bytes": 471
+  },
+  "mad-acusticos": {
+   "total": 11270,
+   "celdas": 21,
+   "bytes": 412
+  },
+  "mad-demanda": {
+   "total": 4451,
+   "celdas": 18,
+   "bytes": 359
+  },
+  "mad-ornamentales": {
+   "total": 444,
+   "celdas": 17,
+   "bytes": 326
+  },
+  "mad-parques": {
+   "total": 177,
+   "celdas": 8,
+   "bytes": 181
+  },
+  "mad-bici": {
+   "total": 40,
+   "celdas": 7,
+   "bytes": 158
+  },
+  "mad-peatones": {
+   "total": 30,
+   "celdas": 8,
+   "bytes": 177
+  },
+  "mad-tanques": {
+   "total": 38,
+   "celdas": 11,
+   "bytes": 223
+  },
   "gtfsrt": {
-   "total": 429,
-   "celdas": 198,
-   "bytes": 2981
+   "total": 410,
+   "celdas": 203,
+   "bytes": 3057
   },
   "calidad-aire-vivo": {
-   "total": 539,
-   "celdas": 422,
-   "bytes": 6356
+   "total": 484,
+   "celdas": 385,
+   "bytes": 5773
   },
   "incendios-activos": {
-   "total": 14,
-   "celdas": 14,
-   "bytes": 264
+   "total": 15,
+   "celdas": 15,
+   "bytes": 279
   },
   "sismos": {
    "total": 101,
@@ -28,9 +73,9 @@
    "bytes": 2492
   },
   "opensky-vuelos": {
-   "total": 367,
-   "celdas": 332,
-   "bytes": 4944
+   "total": 349,
+   "celdas": 328,
+   "bytes": 4882
   }
  }
 }
