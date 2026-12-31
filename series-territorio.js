@@ -27,7 +27,7 @@ function registrarSeriesTerritoriales(lista){
       zoomMin:7,ocultaHasta:7,carpeta:"datos/municipios",nota,popupTitulo:"nombre",
       campos:["valor","cod_ine",...(escala==="porcentaje"?["validos","efg"]:[])],
       etiquetas:{valor:label+" ("+unidad+")",cod_ine:"Código INE",validos:"Calificaciones válidas",efg:"Registros E–G"},
-      fuenteAtlas:{fuente:nota,url},serieMunicipal:archivo,soloMadrid:madrid,
+      fuenteAtlas:{fuente:nota,url},serieMunicipal:archivo,soloMadrid:madrid,zonaCM:madrid?"comunidad":null,
       unirMunicipio(f,datos){
         const {cod_ine,nombre}=f.properties,r=datos[String(cod_ine).padStart(5,"0")];
         const raw=madrid?r?.[campo]:r;
@@ -85,11 +85,12 @@ function registrarOrtho(lista){
     }
     estado.textContent=visibles.length.toLocaleString("es-ES")+" puntos en vista"+(paso>1?" · muestra de 1 cada "+paso:"");
     const el=document.getElementById("n-"+c.id);
+    conteo[c.id]=filas.length;
     if(el)el.textContent=filas.length.toLocaleString("es-ES");
   }
   c.mostrarHoja=on=>{
     if(!on){
-      version++;mapa.off("moveend",pintar);capa?.remove();panel?.remove();
+      version++;conteo[c.id]=0;mapa.off("moveend",pintar);capa?.remove();panel?.remove();
       filas=[];capa=panel=null;
       const el=document.getElementById("n-"+c.id);if(el)el.textContent="";
       return;
@@ -106,14 +107,14 @@ function registrarOrtho(lista){
     capa=L.layerGroup().addTo(mapa);mapa.on("moveend",pintar);
     div.querySelector("input").onchange=async e=>{
       const f=e.target.files[0];if(!f)return;
-      filas=[];capa.clearLayers();document.getElementById("n-"+c.id).textContent="";
+      filas=[];capa.clearLayers();conteo[c.id]=0;const cuenta=document.getElementById("n-"+c.id);if(cuenta)cuenta.textContent="";
       const turno=++version;
       try{
         if(f.size>64*1024*1024)throw Error("El fichero supera 64 MiB. Recorta la zona en EGMS.");
         const t=await f.text();if(turno!==version)return;
         filas=leerOrtho(t);
         const b=L.latLngBounds([]);for(const [y,x] of filas)b.extend([y,x]);
-        mapa.fitBounds(b,{maxZoom:16});pintar();
+        mapa.fitBounds(b,{maxZoom:16,animate:false});pintar();
       }catch(err){if(turno===version)estado.textContent=err.message;}
     };
   };

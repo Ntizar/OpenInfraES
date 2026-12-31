@@ -235,8 +235,9 @@ with sync_playwright() as pw:
     panel.wait_for_function("datos['ceee-energia']?.some(f=>f.properties.cod_ine==='28079' && f.properties.validos>0)", timeout=30000)
     panel.evaluate("()=>{ponerCapa('ceee-energia',false);ponerCapa('egms-ortho',true)}")
     panel.locator('[aria-label="CSV Ortho"]').set_input_files({
-        "name":"demo.csv","mimeType":"text/csv","buffer":b"latitude,longitude,mean_velocity\\n40.41,-3.7,-3.5\\n40.42,-3.71,2.1\\n"})
-    panel.wait_for_function("document.getElementById('n-egms-ortho')?.textContent==='2'")
+        "name":"demo.csv","mimeType":"text/csv","buffer":bytes([10]).join([b"latitude,longitude,mean_velocity",b"40.41,-3.7,-3.5",b"40.42,-3.71,2.1"])})
+    panel.wait_for_function("""()=>document.querySelector('[aria-label="CSV Ortho"]').parentElement.querySelector('[role=status]').textContent.includes('puntos en vista')""",timeout=10000)
+    assert panel.evaluate("document.getElementById('n-egms-ortho').textContent")=="2"
     panel.locator('[aria-label="Cerrar EGMS"]').click()
     panel.evaluate("()=>ponerCapa('mds50',true)")
     panel.locator('[aria-label="Cerrar y quitar hoja"]').click(timeout=10000)
