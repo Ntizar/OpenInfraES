@@ -58,7 +58,7 @@ else:
     import comovaespana as comova
 from pathlib import Path
 
-VERSION = "1.9.0"
+VERSION = "1.10.0"
 SERVIDOR = "mcp-openinfra"
 PROTOCOLOS = {"2024-11-05", "2025-03-26", "2025-06-18"}
 
@@ -311,6 +311,8 @@ def avisos_de(capas: list[str]) -> list[str]:
             out.append(
                 f"{cid}: dato de {f.get('fecha_dato') or f.get('fecha_descarga')} ({f.get('edad_dias')} días, TTL {f.get('ttl')}) — CADUCADO"
             )
+        if f.get("licencia_estado") == "no":
+            out.append(f"{cid}: SOLO INFORMATIVO · reutilización restringida. No redistribuir.")
         if f.get("licencia_estado") == "pendiente":
             out.append(
                 f"{cid}: licencia sin evaluar — cita la fuente y no reutilices el dato sin comprobar sus términos"
@@ -447,6 +449,7 @@ def responder(tool: str, texto: str, datos: dict, fuentes: list[str],
                 "producto": p.get("producto") or p.get("flujo"),
                 "url": p.get("url") or p.get("endpoint"),
                 "licencia": p.get("licencia"),
+                "licencia_estado": p.get("licencia_estado"),
                 "licencia_url": p.get("licencia_url"),
                 "enlace": p.get("enlace"),
                 "fecha_dato": p.get("fecha_dato") or p.get("actualizado"),
@@ -610,7 +613,7 @@ def t_datos_catalogo(args: dict) -> dict:
         f"Catálogo OpenInfraES: {c['capas'].__len__()} capas, "
         f"{c['resumen'].get('oficiales')} de organismo productor y "
         f"{c['resumen'].get('comunitarias')} comunitarias; "
-        f"{c['resumen'].get('licencia_pendiente')} con licencia sin evaluar (no se exponen en un MCP público) "
+        f"{c['resumen'].get('licencia_pendiente')} con licencia sin evaluar (comprobar condiciones antes de reutilizar) "
         f"y {c['resumen'].get('caducados')} caducadas. "
         f"Coincidencias con el filtro: {len(capas)} (se devuelven {len(filas)})."
     )
@@ -667,15 +670,15 @@ def t_datos_salud(args: dict) -> dict:
         "caducadas": caducadas,
         "sinLicencia": sin_licencia,
         "licenciaVetada": vetadas,
-        "politicaLicencia": ("si → se sirve · pendiente → se sirve con aviso · no → no se sirve: "
-                             "es.capa.* responde con error y es.capa.lista no la lista"),
+        "politicaLicencia": ("si → se sirve · pendiente → se sirve con aviso · no → solo informativo: "
+                             "reutilización restringida. No redistribuir."),
         "vivos": estado,
         "resumen": c.get("resumen"),
         "generado": c.get("generado"),
     }
     texto = (
         f"Salud de la federación: {len(capas)} capas, {len(caducadas)} caducadas, "
-        f"{len(sin_licencia)} sin licencia evaluada, {len(vetadas)} con licencia que prohíbe la reutilización (no se sirven); "
+        f"{len(sin_licencia)} sin licencia evaluada, {len(vetadas)} con reutilización restringida (solo informativo); "
         f"{sum(1 for e in estado if e['estado'] == 'ok')}/{len(estado)} conjuntos vivos legibles."
     )
     return responder("es.datos.salud", texto, datos, [], caducadas[:10], t0)
@@ -5247,6 +5250,35 @@ from scripts import linea_od
 
 from scripts import laboratorio as lab_madrid
 
+from scripts import eleccion as eleccion_madrid
+
+def t_movilidad_eleccion(args):
+    tool="es.movilidad.eleccion"
+    try:
+        r=eleccion_madrid.analizar(args)
+    except ValueError as exc:
+        return error(tool,str(exc))
+    d=r['datos']
+    text=(f"{d['nombre']}. Transporte público con vehículo disponible {d['con']['tp']} %, "
+          f"sin él {d['sin']['tp']} %. Conductor con vehículo disponible {d['con']['conductor']} %. ")
+    if d['escenario']:
+        text+=f"Cambio simulado {d['escenario']['cambio']:+.1f} movimientos de vehículo por mil viajes. "
+    return responder(tool,text+r["aviso"],r,["movilidad-espacial"])
+
+def t_movilidad_contraste(args):
+    from scripts.contraste import horario
+    tool="es.movilidad.contraste"
+    try:
+        r=horario(args)
+    except ValueError as exc:
+        return error(tool,str(exc))
+    if 'puntos' in r:
+        return responder(tool,f"{len(r['puntos'])} puntos, mediana ajustada {r['mediana_pct']:.2f} %, placebo absoluto mediano {r['ruido_pct']:.2f} %. "+r['aviso'],r,["movilidad-espacial"])
+    txt=(f"{r['linea']} · {r['fecha']} · {len(r['salidas'])} salidas en la hora. " if args else
+         f"Cuota conductor {r['modal']['mae_pp']} puntos de error absoluto medio. Aforos WAPE {r['wape']} %. ")
+    return responder(tool,txt+r['aviso'],r,["movilidad-espacial"])
+
+
 def t_movilidad_laboratorio(args):
     tool="es.movilidad.laboratorio"
     try:
@@ -5274,6 +5306,8 @@ def t_movilidad_espacial(args):
         return error(tool,"Indica una línea EMT disponible por nombre, por ejemplo BR1, SE833, 159 o E5.")
     code=codes[0]
     row=db["lineas"][code].copy()
+    from scripts.contraste import error_pct
+    row["error_espacial_pct"]=error_pct(row['real'],row['espacial'])
     if code in db["reserva"]:
         cells=json.loads((folder/(code+".json")).read_bytes())["celdas"]
         row["residentes_por_metro"]={str(m):round(sum(c[5] for c in cells if c[4]<=m)) for m in (400,600,800)}
@@ -5396,8 +5430,11 @@ def t_simular_movilidad(args: dict) -> dict:
     if t["externos_h"] is None:
         text=f'{d["parametros"]["anio"]} · {t["viviendas"]} viviendas adicionales. {t["viajes_dia"]} viajes/día. '
     if d["secciones"]:
-        text+="Secciones con demanda igual o superior a capacidad: "+(", ".join(
+        text+="Con carriles OSM, índice igual o superior a 1: "+(", ".join(
             f'{r["via"]} PK {r["pk"]} ({r["indice"]})' for r in d["secciones"] if r["indice"]>=1) or "ninguna")+". "
+        changes=[f'{r["via"]} PK {r["pk"]}' for r in d["secciones"] if r["cambia_diagnostico"]]
+        if changes:
+            text+="El diagnóstico cambia con los carriles en "+", ".join(changes)+". "
     d["visor"]="https://openinfraes-ntizar-ntizar.apps.nan.builders/?estudio=movilidad&modo=simular"
     return responder(tool,text+d["origen"]+" "+d["aviso"],d,["sureste-madrid","movilidad-tablas"])
 
@@ -6096,9 +6133,21 @@ HERRAMIENTAS = [
         },
     },
     {
+        "name":"es.movilidad.eleccion","fn":t_movilidad_eleccion,
+        "ejemplo":{"zona":"7906","ocupacion":1.5},
+        "description":"Madrid. Uso de TP con y sin vehículo disponible, motivos y coche autónomo. Zona total o distrito 7901–7921. Aparcamiento es % de usuarios de TP que citan aparcamiento y cambian, sustitucion % de conductores que cambian, ocupacion personas por vehículo ocupado, vacio recorridos vacíos por 100 ocupados. Hipótesis sin predicción causal.",
+        "inputSchema":eleccion_madrid.SCHEMA,
+    },
+    {
+        "name":"es.movilidad.contraste","fn":t_movilidad_contraste,
+        "ejemplo":{"fecha":"2023-11-14","linea":"159","hora":8,"sentido":0},
+        "description":"Sin argumentos devuelve validación modal y aforos. Con solo evento SE833, tráfico antes y después de su apertura. Con fecha, horario histórico GTFS de 159 o E5 del 30/03/2023 al 29/03/2024. Fecha YYYY-MM-DD. Primera expedición con paradas, llegada y salida. Traza latitud,longitud.",
+        "inputSchema":{"type":"object","additionalProperties":False,"properties":{"evento":{"type":"string","enum":["SE833"]},"fecha":{"type":"string"},"linea":{"type":"string","enum":["159","E5"]},"hora":{"type":"integer","minimum":0,"maximum":23},"sentido":{"type":"integer","enum":[0,1]}}},
+    },
+    {
         "name":"es.movilidad.laboratorio","fn":t_movilidad_laboratorio,
         "ejemplo":{"perfil":"laborable","hora":8,"max_buses":8},
-        "description":"Madrid. Optimizar corredores bidireccionales hipotéticos por coches, viajeros o eficiencia. Distritos 7901–7921, intervalos en minutos, cobertura en %, sin_directo filtra ausencia EMT en ambos sentidos. Cadenas potenciales, modos y vías sin validación causal. Para oferta real y comparación antes/después usar solo linea comercial EMT.",
+        "description":"Madrid. Optimizar corredores bidireccionales hipotéticos por coches, viajeros o eficiencia. Distritos 7901–7921, calibrar activa tiempos y cuota condicional EDM 2018, intervalos en minutos, cobertura en %, sin_directo filtra ausencia EMT en ambos sentidos. Cadenas potenciales, modos y vías sin validación causal. Para oferta real y comparación antes/después usar solo linea comercial EMT.",
         "inputSchema":lab_madrid.SCHEMA,
     },
     {
@@ -6825,6 +6874,13 @@ ATENDER = None
 
 
 def manejar(peticion: dict) -> dict | None:
+    def invalida(code, message):
+        return {"jsonrpc":"2.0","id":peticion.get("id") if isinstance(peticion,dict) else None,
+                "error":{"code":code,"message":message}}
+    if not isinstance(peticion,dict) or not isinstance(peticion.get("method"),str):
+        return invalida(-32600,"Se requiere un objeto JSON-RPC con método")
+    if not isinstance(peticion.get("params",{}),dict):
+        return invalida(-32602,"params debe ser un objeto JSON")
     metodo = peticion.get("method")
     ident = peticion.get("id")
     if ident is None:  # notificación: nunca se responde
@@ -6853,17 +6909,26 @@ def manejar(peticion: dict) -> dict | None:
     if metodo == "ping":
         return {"jsonrpc": "2.0", "id": ident, "result": {}}
     if metodo == "tools/list":
-        return {"jsonrpc": "2.0", "id": ident, "result": {"tools": lista_herramientas()}}
+        params=peticion.get("params",{})
+        tools=lista_herramientas()
+        # El contrato previo devuelve la lista completa si no se solicita paginación.
+        limit=params.get("limit",len(tools))
+        cursor=params.get("cursor","0")
+        if (type(limit) is not int or not 1<=limit<=1000 or
+                not isinstance(cursor,str) or not re.fullmatch(r"[0-9]{1,6}",cursor)):
+            return invalida(-32602,"limit debe ser un entero de 1 a 1000 y cursor una cadena numérica")
+        inicio=int(cursor)
+        result={"tools":tools[inicio:inicio+limit]}
+        if inicio+limit<len(tools):
+            result["nextCursor"]=str(inicio+limit)
+        return {"jsonrpc":"2.0","id":ident,"result":result}
     if metodo == "tools/call":
         params = peticion.get("params") or {}
         nombre = params.get("name")
         args = params.get("arguments", {})
-        if nombre not in POR_NOMBRE:
-            return {
-                "jsonrpc": "2.0", "id": ident,
-                "result": {"content": [{"type": "text", "text": f"Herramienta desconocida: {nombre}"}],
-                           "isError": True},
-            }
+        if not isinstance(nombre,str) or nombre not in POR_NOMBRE:
+            return {"jsonrpc":"2.0","id":ident,"result":error("tools/call","Herramienta desconocida","Consulta tools/list")}
+        comienzo=time.monotonic()
         try:
             if not isinstance(args, dict) or ("filtros" in args and not isinstance(args["filtros"], dict)):
                 resultado = error(nombre, "Los argumentos y filtros deben ser objetos JSON", 'Ejemplo: {"filtros":{"provincia":"Burgos"}}')
@@ -6879,6 +6944,7 @@ def manejar(peticion: dict) -> dict | None:
         except Exception as exc:  # noqa: BLE001
             _log(f"fallo en {nombre}: {exc!r}")
             resultado = error(nombre, f"Fallo interno: {exc}", "revisa los argumentos y los datos del repo")
+        resultado.setdefault("meta",{}).update(contractVersion=1,latencyMs=round((time.monotonic()-comienzo)*1000,2))
         # MCP 2025-06-18. Conserva structuredData para los clientes del visor.
         if isinstance(resultado.get("structuredData"), dict) and not resultado.get("isError"):
             resultado.setdefault("structuredContent", resultado["structuredData"])

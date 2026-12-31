@@ -2,15 +2,15 @@
  "capa": "vocabulario",
  "titulo": "Vocabulario de códigos de las fuentes",
  "fuente": "datos/vocabulario.json (a mano) medido sobre los GeoJSON publicados",
- "generado": "2026-12-29T06:21:31Z",
+ "generado": "2026-12-31T06:21:33Z",
  "campos_declarados": 148,
  "codigos_comunes": 42,
  "sin_diccionario": 34,
- "campos_enumerados": 413,
+ "campos_enumerados": 416,
  "campos_con_diccionario": 146,
- "campos_con_huecos": 252,
- "valores": 529118,
- "cobertura_pct": 85.49,
+ "campos_con_huecos": 255,
+ "valores": 529266,
+ "cobertura_pct": 85.45,
  "huecos": {
   "accidentes-ferroviarios.metodo_geo": {
    "via_pk": 209,
@@ -63,6 +63,24 @@
   },
   "agua-conducciones.start_date": {
    "C15": 1
+  },
+  "ane-hospitales-30km.ccaa": {
+   "MADRID": 92,
+   "GALICIA": 60,
+   "EXTREMADURA": 31,
+   "CANTABRIA": 7,
+   "CEUTA": 1,
+   "MELILLA": 1
+  },
+  "ane-hospitales-30km.hospital": {
+   "REEIXIR": 1
+  },
+  "ane-paisajes-espana.subtipo": {
+   "SEPTENTRIONALES": 1,
+   "MEDITERRANEOS": 1,
+   "CASTELLANAS": 1,
+   "ALICANTINAS": 1,
+   "ORIENTALES": 1
   },
   "aviacion_ligera_ign.iata": {
    "GIB": 1,
@@ -1407,5 +1425,5 @@
    "SUBSUELO": 1
   }
  },
- "texto": "413 campos enumerados · 85.5% de los valores con etiqueta · 252 campos con códigos sin traducir"
+ "texto": "416 campos enumerados · 85.5% de los valores con etiqueta · 255 campos con códigos sin traducir"
 }

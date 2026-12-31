@@ -113,6 +113,7 @@ PLANTILLA = """<!doctype html>
     <h1>Catálogo de datos · <b>OpenInfraES</b></h1>
     <span class="cifras" id="cifras"></span>
     <a class="volver" href="estado.html">Fuentes y estado</a>
+    <a class="volver" href="ane.html">Mapas del ANE</a>
     <a class="volver" href="index.html">← volver al visor</a>
   </div>
   <div class="controles">
@@ -266,7 +267,7 @@ def main() -> int:
             "id": c["id"], "etiqueta": c["etiqueta"], "grupo": c["grupo"],
             "subgrupo": c.get("subgrupo"), "busqueda": c.get("busqueda"), "licencia": c.get("licencia"),
             "organismo": c.get("organismo") or "", "oficial": bool(c.get("oficial")),
-            "descripcion": (e.get("descripcion") or "")[:220],
+            "descripcion": (e.get("descripcion") or ("Hoja local GeoTIFF del CNIG. La cota de superficie incluye edificios y vegetación." if c.get("tipo")=="raster-local" else ""))[:220],
             "n": c.get("features"), "kb": c.get("kb"), "fichero": c.get("fichero"),
             "campos": campos,
         })

@@ -40,3 +40,35 @@ class TestEscenarios(unittest.TestCase):
                        "params":{"name":"es.movilidad.simular","arguments":{"crecimiento":1}}})
         r = res["result"]["structuredData"]["secciones"][0]
         self.assertEqual(r["imd_fondo"],round(read("sureste.json")["secciones"][0]["imd"][-1]*1.01**6))
+
+    def test_sensibilidad(self):
+        d=simulate({"cerros":0})
+        self.assertEqual(d["mape_persistencia_pct"]["2024"],2.85)
+        self.assertEqual(sum(r["catalogo"] is None for r in d["secciones"]),3)
+        m=next(r for r in d["secciones"] if r["via"]=="M-40" and r["pk"]==15)
+        self.assertTrue(m["cambia_diagnostico"])
+        self.assertEqual((m["indice_min"],m["indice_max"]),(.9392,1.0958))
+
+    def test_oferta_y_traslados(self):
+        t=simulate({"traslados":100,"servicios":100})["totales"]
+        self.assertEqual(t["habitantes_netos_region"],0)
+        self.assertEqual(t["viajes_dia"],72900)
+        self.assertEqual(t["oferta_bus_h"],6500)
+        self.assertEqual(t["expediciones_extra_h"],0)
+
+    def test_ambito_empleo(self):
+        self.assertEqual(len(read("empleo-cam.json")["municipios"]),179)
+        self.assertEqual(simulate({"zona":"7906"})["empleo"]["ine"],"28079")
+        self.assertFalse(simulate({"zona":"99901"})["empleo"])
+
+    def test_perfiles(self):
+        for day in range(18,25):
+            d=simulate({"dia_perfil":day,"berrocales":1,"valdecarros":1})
+            self.assertEqual(len(d["perfil_horario"]),48)
+            for h in d["perfil_horario"]:
+                self.assertLessEqual(h["pares"],20)
+                if h["pares"]:
+                    self.assertLessEqual(h["sin_emt"],h["viajes"])
+        self.assertFalse(simulate({"zona":"28002"})["perfil_horario"])
+        with self.assertRaises(ValueError):
+            simulate({"dia_perfil":19.5})

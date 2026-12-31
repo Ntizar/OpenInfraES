@@ -1,5 +1,43 @@
 # Cambios
 
+## 29 de diciembre de 2026 · Nueve capas territoriales del Atlas Nacional de España en el visor
+
+- **`scripts/ane_capas.py`** → nueve GeoJSON + recibo en `datos/ane-*.geojson`: los FeatureServer
+  públicos de la organización de ArcGIS Online del ANE
+  (`services4.arcgis.com/bFQCiZqoe0LrqfWM`, 123 servicios, CC BY 4.0). Se leen con `f=geojson`,
+  `outSR=4326`, paginado por `objectIds` de 200 en 200 y simplificación `maxAllowableOffset` en
+  el servidor. Cada capa comprueba al bajar que el servicio declara el mismo número de objetos
+  que ids (8.217, 8.205, 8.135, 4.506, 86, 52, 11, 17 y 875) y no escribe si no cuadra.
+- **Demografía** (`subgrupo: Atlas Nacional · Municipios`): densidad de población municipal 2020
+  (rampa logarítmica, `densidad_2020`), grado de juventud 2018 (`porc_jovenes`, 0–27,7 %),
+  crecimiento de población 1996–2022 (`variacion_hab` y `variacion_pct` calculada) y las 4.506
+  **poblaciones deshabitadas** de 2016 (puntos).
+- **Ciudad**: las 86 **áreas urbanas** de 2018 con población y superficie (Madrid, 6,27 M en
+  4.992 km²). **Medio ambiente**: **paisajes de España** (52 unidades, península, Baleares y
+  Norte de África), **paisajes de Canarias** (11) y **formaciones vegetales actuales** (17).
+  **Sanidad**: **zona de influencia de 30 km de hospitales** (875 buffers con camas y municipio).
+- **Fuera a propósito**: los aforos `DGC_TRAFICO` del ANE (3.623 estaciones) duplican
+  `hermes-imd-estacion-*` de 2024, que es más nuevo y trae año; y las capas del ANE de ámbito
+  mundial. Los 2.512 mapas temáticos (`ane.html`) siguen siendo láminas JPG/PDF, no capas GIS.
+- `catalogo_html.py` recibe el enlace a `ane.html` para que el enlace sobreviva a la
+  regeneración del catálogo; `cifras.py` deja el inventario en **492 capas · 1.232.698 objetos**.
+
+## 29 de diciembre de 2026 · Catálogo de los mapas temáticos del ANE (2.512 fichas)
+
+- **`ane.html`**: catálogo navegable de los mapas temáticos del Atlas Nacional de España, a
+  partir de la ficha del CNIG (`centrodedescargas.cnig.es/.../mapas-tematicos-ane`). Buscador
+  por título/tema/subtema, filtros de tema, subtema y año, y «solo con datos»; cada ficha
+  enlaza al JPG, a la descarga completa (ZIP), a la versión interactiva y al geoportal del ANE.
+- **`scripts/ane_mapas.py`** → **`datos/ane_mapas.json`** (1,88 MB) + recibo: **2.512 mapas**
+  (24 temas, 1900–2026; 2.115 con datos brutos, 2.219 con JPG y 874 con versión interactiva).
+  Sale de la API Semantic MediaWiki del geoportal (`atlasnacional.ign.es/api.php`,
+  `action=ask` sobre `Category:Mapas`, 2.645 archivos; se descartan 133 sin propiedades, casi
+  todos fotogramas de la COVID-19).
+- **La descarga no se automatiza**: la serie RTANE del CNIG lista 5.556 ficheros (cada mapa
+  suele salir dos veces: paquete SHAPEFILE/PDF/JPG y PDF solo mapa) y su botón pasa por
+  reCAPTCHA. Los enlaces del catálogo abren la ficha del CNIG en el navegador.
+- Enlaces añadidos desde el visor (`index.html`) y el catálogo (`catalogo.html`).
+
 ## 24 de diciembre de 2026 · La IMD de la red del Estado pasa de 2021 a 2024 (HERMES)
 
 - **`trafico-imd`**: de **4.921 a 10.376 tramos** (24.855 km) con la IMD de **2024**, la última

@@ -527,7 +527,10 @@ def normaliza_organismo(bruto):
     return bruto
 
 
+JERARQUIA.update({"ICAEN": 1, "Confederación Hidrográfica del Segura": 1, "MAPA": 1})
 LICENCIA_POR_CAPA = {
+    "segura-uda": ("si", "CC BY 3.0 ES · CH Segura", "https://creativecommons.org/licenses/by/3.0/es/"),
+    "electricidad-municipal-icaen": ("si", "Generalitat de Catalunya · atribución ICAEN", "https://administraciodigital.gencat.cat/ca/dades/dades-obertes/informacio-practica/llicencies/"),
     **{"madrid-aparcamientos-"+k: ("si", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/") for k in ("pr", "pub", "par")},
     "crtm-esm24": ("pendiente", "LDA CRTM para ZT84 · comprobar reutilización de las tablas ESM24",
                    "https://www.crtm.es/licencia-de-uso/"),
@@ -726,6 +729,11 @@ def main():
     json.dump(salida, open(os.path.join(DATOS, "catalogo.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
 
+    if __package__:
+        from .estado_catalogo import guardar
+    else:
+        from estado_catalogo import guardar
+    guardar(salida, DATOS)
     print("  catálogo: %d capas" % len(catalogo))
     print("   oficiales: %d · comunitarias: %d" % (
         salida["resumen"]["oficiales"], salida["resumen"]["comunitarias"]))

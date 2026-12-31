@@ -122,6 +122,44 @@ class Contratos(unittest.TestCase):
         with patch.object(m, "avisos_de", return_value=["CADUCADO"]):
             self.assertTrue(texto(rpc("es.agua.embalses")).startswith("AVISO: CADUCADO"))
 
+    def test_mcp_v1(self):
+        def lista(params):
+            return m.manejar({"jsonrpc":"2.0","id":1,"method":"tools/list","params":params})
+        primera=lista({"limit":2})["result"]
+        segunda=lista({"cursor":primera["nextCursor"],"limit":2})["result"]
+        self.assertEqual(primera["tools"]+segunda["tools"],lista({})["result"]["tools"][:4])
+        self.assertEqual(lista({"limit":0})["error"]["code"],-32602)
+        self.assertEqual(m.manejar(None)["error"]["code"],-32600)
+        self.assertEqual(rpc("es.movilidad.simular",cerros=0)["meta"]["contractVersion"],1)
+
+    def test_bloques_visor(self):
+        from scripts.preparar_imagen import dividir
+        filas=[{"geometry":{"coordinates":[i%8,i//8]},"id":i} for i in range(65)]
+        cajas=list(dividir(filas,8))
+        self.assertEqual(sorted(f["id"] for _,grupo in cajas for f in grupo),list(range(65)))
+        for (o,s,e,n),grupo in cajas:
+            self.assertLessEqual(len(grupo),8)
+            for f in grupo:
+                x,y=f["geometry"]["coordinates"]
+                self.assertTrue(o<=x<=e and s<=y<=n)
+
+    def test_estado_catalogo(self):
+        from scripts.estado_catalogo import resumen
+        base = Path(__file__).resolve().parents[1] / "datos"
+        cat = json.loads((base/"catalogo.json").read_bytes())
+        status = json.loads((base/"status.json").read_bytes())
+        self.assertEqual(status, resumen(cat))
+        self.assertEqual(status["entradas"], len(cat["capas"]))
+        self.assertEqual(sum(status["licencias"].values()), status["entradas"])
+        for campo, clave in (("si","si"), ("no","vetada"), ("pendiente","pendiente")):
+            self.assertEqual(status["licencias"][campo],cat["resumen"]["licencia_"+clave])
+        with self.assertRaises(ValueError):
+            resumen(dict(cat,total=-1))
+
+    def test_aviso_restringido(self):
+        with patch.object(m,"frescura",return_value={"licencia_estado":"no"}):
+            self.assertIn("SOLO INFORMATIVO",m.avisos_de(["prueba"])[0])
+
     def test_licencias(self):
         salud = self.dato("es.datos.salud")
         cat = self.dato("es.datos.catalogo", licencia_pendiente=True, limit=500)

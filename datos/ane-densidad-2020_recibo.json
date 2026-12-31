@@ -1,0 +1,23 @@
+{
+ "capa": "ane-densidad-2020",
+ "titulo": "Densidad de población municipal · 2020 (ANE)",
+ "fuente": "IGN",
+ "editor": "IGN · Atlas Nacional de España · Densidad de población municipal 2020",
+ "producto": "ArcGIS Feature Service público (f=geojson, outSR=4326, paginado por objectIds de 200 en 200, maxAllowableOffset=0,002°) · 8.217 polígonos",
+ "url": "https://services4.arcgis.com/bFQCiZqoe0LrqfWM/arcgis/rest/services/Densidad_poblacion_municipios_espagna_2020/FeatureServer/0",
+ "licencia": "CC BY 4.0 · IGN · Atlas Nacional de España (scne.es)",
+ "crs": "EPSG:4326 (el servicio está en ETRS89; convertido por outSR)",
+ "features": 8217,
+ "descargado": "2026-12-29",
+ "metodo": "ArcGIS Feature Service público (f=geojson, outSR=4326, paginado por objectIds de 200 en 200, maxAllowableOffset=0,002°) · 8.217 polígonos",
+ "servicio": "https://services4.arcgis.com/bFQCiZqoe0LrqfWM/arcgis/rest/services/Densidad_poblacion_municipios_espagna_2020/FeatureServer/0/query",
+ "lote": 200,
+ "simplificacion_grados": 0.002,
+ "nota": "Densidad de población (hab/km²) por término municipal en 2020, con población y superficie del municipio. Polígono completo: sirve para ver la España vacía y los corredores urbanos de un vistazo.",
+ "aviso": "Cifra de 2020. El visor tiene además la densidad de 2023 del perfil municipal del MITECO (capa de puntos): si el dato tiene que ser el más reciente, esa manda.",
+ "atribucion": "© IGN · Atlas Nacional de España (CC BY 4.0)",
+ "sha256": "f2f278199f8d561f2d74d23cab666eee3e1efef9084b3925afc4b1857281e4ad",
+ "bytes": 6154943,
+ "huella_de": "ane-densidad-2020.geojson",
+ "sellado": "2026-12-29T17:05:17"
+}

@@ -1,0 +1,23 @@
+{
+ "capa": "ane-hospitales-30km",
+ "titulo": "Zona de influencia de 30 km de hospitales (ANE)",
+ "fuente": "IGN",
+ "editor": "IGN · Atlas Nacional de España · Zona de influencia de 30 km de hospitales",
+ "producto": "ArcGIS Feature Service público (f=geojson, outSR=4326, paginado por objectIds de 200 en 200, maxAllowableOffset=0,002°) · 875 polígonos",
+ "url": "https://services4.arcgis.com/bFQCiZqoe0LrqfWM/arcgis/rest/services/Zona_de_influencia_30_km_de_Hospitales_de_Espa%C3%B1a/FeatureServer/0",
+ "licencia": "CC BY 4.0 · IGN · Atlas Nacional de España (scne.es)",
+ "crs": "EPSG:4326 (el servicio está en ETRS89; convertido por outSR)",
+ "features": 875,
+ "descargado": "2026-12-29",
+ "metodo": "ArcGIS Feature Service público (f=geojson, outSR=4326, paginado por objectIds de 200 en 200, maxAllowableOffset=0,002°) · 875 polígonos",
+ "servicio": "https://services4.arcgis.com/bFQCiZqoe0LrqfWM/arcgis/rest/services/Zona_de_influencia_30_km_de_Hospitales_de_Espa%C3%B1a/FeatureServer/0/query",
+ "lote": 200,
+ "simplificacion_grados": 0.002,
+ "nota": "Polígono (buffer de 30 km) alrededor de cada hospital del sistema nacional de salud, con su nombre, municipio, provincia, comunidad y camas.",
+ "aviso": "El polígono es un análisis automático del ANE: un círculo de 30 km en línea recta, no un tiempo de viaje ni un área de cobertura real.",
+ "atribucion": "© IGN · Atlas Nacional de España (CC BY 4.0)",
+ "sha256": "32a73e5da449aaed90e28d7fe640e4039e8358787e2747ce584b25e4c4bda0e7",
+ "bytes": 704811,
+ "huella_de": "ane-hospitales-30km.geojson",
+ "sellado": "2026-12-29T17:09:24"
+}

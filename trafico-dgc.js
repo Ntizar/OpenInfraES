@@ -8,8 +8,17 @@
       ? 'https://mapas.fomento.gob.es/arcgis/rest/services/MapaTrafico/Mapa'+year+'web/MapServer/'+id
       : 'https://services1.arcgis.com/nCKYwcSONQTkPA4K/arcgis/rest/services/Mapa_de_tr%C3%A1fico_de_la_DGC_'+year+'/FeatureServer/'+id;
   }
-  async function read(year,kind,bbox,signal,limit=Infinity) {
-    const url = source(year,kind);
+  function fuentes(year,kind){
+    const urls=[source(year,kind)];
+    if(year===2019)urls.push('https://mapas.fomento.gob.es/arcgis/rest/services/MapaTrafico/Mapa2019web/MapServer/'+(kind==='tramos'?2:1));
+    return urls;
+  }
+  const identidad=typeof document==='undefined'?require('./identidad-capas.js'):globalThis.identidadCapas;
+  const consultar=identidad.lector(descargar);
+  function read(year,kind,bbox,signal,limit=Number.MAX_SAFE_INTEGER){
+    return consultar(fuentes(year,kind),{year,kind,bbox,limit},signal);
+  }
+  async function descargar(url,{year,kind,bbox,limit},signal){
     async function query(params) {
       const r = await fetch(url+'/query?'+new URLSearchParams(params),{
         signal:AbortSignal.any([signal,AbortSignal.timeout(60000)])
@@ -20,14 +29,15 @@
       return data;
     }
     const area = bbox ? {geometry:bbox,geometryType:'esriGeometryEnvelope',inSR:4326,spatialRel:'esriSpatialRelIntersects'} : {};
-    const {objectIds} = await query({where:'1=1',...area,returnIdsOnly:true,f:'json'});
-    if (!Array.isArray(objectIds) || !objectIds.every(Number.isSafeInteger)) throw Error('Identificadores ausentes');
+    const {objectIds,exceededTransferLimit} = await query({where:'1=1',...area,returnIdsOnly:true,f:'json'});
+    if (exceededTransferLimit || !Array.isArray(objectIds) || !objectIds.every(Number.isSafeInteger)) throw Error('Identificadores ausentes');
     const ids = [...new Set(objectIds)];
-    if (ids.length > limit) throw Error('Acerca el mapa para consultar esta zona');
+    if (ids.length > limit) throw Object.assign(Error('Acerca el mapa para consultar esta zona'),{name:'LimiteVista'});
     const features = [];
     for (let i=0;i<ids.length;i+=150) {
       const batch = ids.slice(i,i+150);
       const page = await query({objectIds:batch.join(','),outFields:'*',returnGeometry:true,outSR:4326,f:'geojson'});
+      if(page.exceededTransferLimit||page.properties?.exceededTransferLimit) throw Error('Entrega parcial de la DGC');
       const pending = new Set(batch);
       for (const f of page.features) {
         if (!pending.delete(Number(f.id ?? f.properties.FID ?? f.properties.OBJECTID))) throw Error('Registro inesperado');
@@ -38,7 +48,7 @@
     return {type:'FeatureCollection',year,kind,source:url,features};
   }
   if (typeof document === 'undefined') {
-    module.exports = {read,source};
+    module.exports = {read,source,fuentes};
     if (require.main === module) {
       const [year,kind,bbox] = process.argv.slice(2);
       read(Number(year),kind,bbox,new AbortController().signal)
@@ -50,23 +60,21 @@
   const button = document.getElementById('btn-dgc');
   const box = document.createElement('section');
   box.hidden = true;
-  box.style.cssText='position:fixed;right:10px;top:12%;z-index:3000;width:min(310px,calc(100vw - 20px));box-sizing:border-box;padding:12px;background:#102234;color:white;border-radius:10px;font:14px/1.6 system-ui;box-shadow:0 6px 25px #0005';
-  box.innerHTML = `<button style="float:right" aria-label="Cerrar tráfico">✕</button>
+  box.id="trafico-dgc";
+  box.className="viaje";
+  box.innerHTML = `<button style="float:right" aria-label="Cerrar tráfico">×</button>
     <strong>Mapa de tráfico · DGC</strong><br>
     <select aria-label="Año"></select>
     <select aria-label="Objetos"><option value="estaciones">Estaciones</option><option value="tramos">Tramos</option></select>
     <select aria-label="IMD"><option value="total">Total</option><option value="ligero">Ligeros</option><option value="pesado">Pesados</option></select>
-    <div>IMD · veh/día <span style="color:#5eead4">● &lt;5 mil</span> <span style="color:#fbbf24">● 5–25 mil</span> <span style="color:#fb7185">● ≥25 mil</span></div>
+    <div>IMD · veh/día <span style="color:var(--baja)">● &lt;5 mil</span> <span style="color:var(--ambar)">● 5–25 mil</span> <span style="color:var(--alta)">● ≥25 mil</span></div>
     <div role="status"></div>
-    <button>GeoJSON</button> <a style="color:#93defd" target="_blank" rel="noopener">Fuente</a>
-    · <a style="color:#93defd" href="https://mapadetrafico.transportes.gob.es/" target="_blank" rel="noopener">Visor DGC</a>`;
+    <button>GeoJSON</button> <a target="_blank" rel="noopener">Principal</a> <a data-reserva hidden target="_blank" rel="noopener">Alternativa</a>
+    · <a href="https://mapadetrafico.transportes.gob.es/" target="_blank" rel="noopener">Visor DGC</a>`;
   document.body.append(box);
   const [year,kind,metric] = box.querySelectorAll('select');
   years.forEach(y => year.add(new Option(y,y)));
   const [close,save] = box.querySelectorAll('button');
-  close.style.cssText="float:right;border:1px solid #38bdf8;background:#102234;color:#38bdf8;width:44px;height:44px;border-radius:50%;font-size:20px";
-  box.style.maxHeight="80dvh";box.style.overflow="auto";
-  for(const control of [year,kind,metric])control.style.cssText="font-size:16px;min-height:44px;max-width:100%";
   box.onkeydown=e=>{if(e.key==="Escape")close.click()};
   const status = box.querySelector('[role=status]');
   let request,layer,data,timer;
@@ -95,7 +103,12 @@
     data=null;
     save.disabled=true;
     if (box.hidden) return;
-    box.querySelector('a').href=source(+year.value,kind.value);
+    const [primaria,otra]=fuentes(+year.value,kind.value);
+    box.querySelector('a').href=primaria;
+    const reserva=box.querySelector('[data-reserva]');
+    reserva.hidden=!otra;
+    if(otra)reserva.href=otra;
+    else reserva.removeAttribute('href');
     status.textContent='Consultando zona…';
     timer=setTimeout(async()=>{
       request=new AbortController();
@@ -106,10 +119,10 @@
         if (signal.aborted) return;
         data=result;
         paint();
-        status.textContent=data.features.length+' '+kind.value+' en la zona';
+        status.textContent=data.features.length+' '+kind.value+' en la zona'+(data.respaldo?' · alternativa verificada':' · fuente principal');
         save.disabled=!data.features.length;
       } catch(e) {
-        if (!signal.aborted) status.textContent=e.message.startsWith('Acerca')?e.message:'Consulta incompleta. Mueve el mapa para reintentar.';
+        if (!signal.aborted) status.textContent=/^(Acerca|La fuente alternativa)/.test(e.message)?e.message:'Consulta incompleta. Mueve el mapa para reintentar.';
       }
     },350);
   }

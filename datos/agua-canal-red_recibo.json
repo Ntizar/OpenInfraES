@@ -1,0 +1,20 @@
+{
+  "capa": "agua-canal-red",
+  "titulo": "Canal de Isabel II · distribución 2025",
+  "fuente": "Comunidad de Madrid",
+  "editor": "Comunidad de Madrid",
+  "url": "https://datos.comunidad.madrid/dataset/2d61ed86-380b-485d-a1a4-666c3d3b52e8/resource/8910622e-ce39-4451-b470-a87b1278ae8f/download/indicadores-de-distribucion-y-consumo-de-agua.csv",
+  "licencia": "CC BY",
+  "actualizado": "2025",
+  "descargado": "2026-12-30",
+  "features": 1,
+  "metodo": "Indicadores agregados del operador. El contorno regional sirve de referencia y no delimita su área de servicio.",
+  "origen": "fichero",
+  "origen_txt": "Fichero",
+  "historico": "datos/agua-canal-red.csv",
+  "sha256_origen": "9dd36d9345a9f4786b0c94e1d351e23abc130061855d0fc351cad93759b267d0",
+  "huellas": {
+    "agua-canal-red.geojson": "a8b78165f74541ccb43e53c7b1f9805a4dabffe644498685eb28c9298269ef07",
+    "agua-canal-red.csv": "9dd36d9345a9f4786b0c94e1d351e23abc130061855d0fc351cad93759b267d0"
+  }
+}

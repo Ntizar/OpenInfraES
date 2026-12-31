@@ -35,23 +35,45 @@ DIAS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sun
 
 
 def descarga() -> Path:
-    """El zip del CRTM (1,5 MB). Se guarda un día; si falla la red, se usa el que haya."""
+    """Usar los dos accesos al mismo elemento de ArcGIS y validar antes de reemplazar."""
     import datetime
+    import tempfile
     CACHE.parent.mkdir(parents=True, exist_ok=True)
-    fresco = (CACHE.exists()
-              and datetime.date.fromtimestamp(CACHE.stat().st_mtime) == datetime.date.today())
-    if not fresco:
+    necesarias = {"stops.txt", "routes.txt", "trips.txt", "calendar.txt",
+                  "frequencies.txt", "stop_times.txt"}
+
+    def comprobar(origen):
+        with zipfile.ZipFile(origen) as z:
+            if necesarias.difference(z.namelist()) or z.testzip():
+                raise ValueError("GTFS incompleto o dañado")
+
+    if CACHE.exists() and datetime.date.fromtimestamp(CACHE.stat().st_mtime) == datetime.date.today():
         try:
-            pet = urllib.request.Request(FUENTE, headers={"User-Agent": "Mozilla/5.0 OpenInfraES"})
-            with urllib.request.urlopen(pet, timeout=120) as r:
+            comprobar(CACHE)
+            return CACHE
+        except (OSError, ValueError, zipfile.BadZipFile):
+            pass
+    fallos = []
+    for url in (FUENTE, FUENTE.replace("crtm.maps.", "www.")):
+        try:
+            pet = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 OpenInfraES"})
+            with urllib.request.urlopen(pet, timeout=60) as r:
                 datos = r.read()
-            if len(datos) > 500_000:
-                CACHE.write_bytes(datos)
-        except Exception as e:  # noqa: BLE001
-            if not CACHE.exists():
-                raise SystemExit(f"no hay feed y no se pudo descargar: {e}")
-            print(f"aviso: no se pudo actualizar ({e}); se usa el zip de {CACHE}")
-    return CACHE
+            comprobar(io.BytesIO(datos))
+        except (OSError, ValueError, zipfile.BadZipFile, EOFError) as exc:
+            fallos.append(str(exc))
+            continue
+        with tempfile.TemporaryDirectory(dir=CACHE.parent) as tmp:
+            archivo = Path(tmp) / "metro.zip"
+            archivo.write_bytes(datos)
+            archivo.replace(CACHE)
+        return CACHE
+    motivo = " / ".join(fallos)
+    if CACHE.exists():
+        comprobar(CACHE)
+        print(f"::warning::CRTM inaccesible ({motivo}). Se conserva el GTFS en caché.")
+        return CACHE
+    raise ConnectionError(motivo)
 
 
 def tabla(z: zipfile.ZipFile, nombre: str) -> list[dict]:
@@ -99,7 +121,16 @@ def guardar(salida, nuevo):
 def main() -> int:
     probar = "--probar" in sys.argv
     t0 = time.time()
-    z = zipfile.ZipFile(descarga())
+    try:
+        archivo = descarga()
+    except ConnectionError as exc:
+        if SALIDA.exists() and not probar:
+            previo = json.loads(SALIDA.read_text(encoding="utf-8"))
+            if previo.get("paradas") and previo.get("_meta", {}).get("franjas"):
+                print(f"::warning::CRTM inaccesible ({exc}). Se conserva el horario anterior sin cambiar su fecha.")
+                return 0
+        raise SystemExit(f"CRTM sin horario recuperable: {exc}") from exc
+    z = zipfile.ZipFile(archivo)
     stops = {s["stop_id"]: s for s in tabla(z, "stops.txt")}
     rutas = {r["route_id"]: r for r in tabla(z, "routes.txt")}
     trips = {t["trip_id"]: t for t in tabla(z, "trips.txt")}

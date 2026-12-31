@@ -21,6 +21,23 @@ DATOS = os.path.join(RAIZ, "datos")
 errores = []
 aviso_list = []
 
+def valores_visor(html):
+    """Revisar el módulo de fichas que carga la página, sin ejecutar JavaScript."""
+    if not re.search(r"""<script\b[^>]*\bsrc=["'](?:\./)?visor-fichas\.js(?:\?[^"']*)?["']""", html):
+        error("index.html no carga visor-fichas.js")
+        return set()
+    try:
+        with open(os.path.join(RAIZ, "visor-fichas.js"), encoding="utf-8") as f:
+            bloque = re.search(r"\bconst\s+VALORES\s*=\s*\{(.*?)\}\s*;", f.read(), re.S)
+    except OSError as exc:
+        error("No se pudo leer visor-fichas.js: %s" % exc)
+        return set()
+    claves = set(re.findall(r'([A-Za-z_][A-Za-z0-9_]*)\s*:\s*"', bloque[1])) if bloque else set()
+    if not claves:
+        error("visor-fichas.js: falta VALORES o su formato no es reconocible")
+    return claves
+
+
 def error(m):
     errores.append(m)
 
@@ -258,9 +275,7 @@ def main():
 
     # 4h. capas del visor: codigos sin traducir, capas vacias y ficheros repetidos
     html = open(os.path.join(RAIZ, "index.html"), encoding="utf-8").read()
-    ini_dic = html.index("const VALORES = {")
-    fin_dic = html.index("};", ini_dic)
-    traducidos = set(re.findall(r'([A-Za-z_][A-Za-z0-9_]*)\s*:\s*"', html[ini_dic:fin_dic]))
+    traducidos = valores_visor(html)
     camel = re.compile(r"^[a-z]+(?:[A-Z][a-z]+){1,}$")
     under = re.compile(r"^[a-z]+(?:_[a-z]+){1,}$")
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -463,7 +478,7 @@ def main():
     fuentes = json.load(open(os.path.join(DATOS, "fuentes.json"), encoding="utf-8")).get("capas", {})
     ids = [c["id"] for c in capas]
     # Las `wms` no traen objetos: su contrato es la URL del servicio, no un GeoJSON.
-    imagen = {c["id"] for c in capas if c.get("tipo") in ("wms", "xyz")}   # imagen servida por otro
+    imagen = {c["id"] for c in capas if c.get("tipo") in ("wms", "xyz", "raster-local")}   # imagen servida por otro
     # Teselas vectoriales (NAP): el dato no es un .geojson del repo, es un PMTiles remoto, así que
     # no tiene fichero, ni ámbito medido por ambitos.py, ni diccionario de campos por fichero. Se
     # exime igual que las capas de imagen; el contrato que sí aplica (ficha, fuente) se cumple.

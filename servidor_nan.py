@@ -513,7 +513,8 @@ def almanaque_galileo():
     import time, re, urllib.request
     base = "https://www.gsc-europa.eu"
     def leer(url):
-        with urllib.request.urlopen(url, timeout=7) as r:
+        req = urllib.request.Request(url, headers={"User-Agent":"OpenInfraES/1.0 (+https://ntizar.github.io/OpenInfraES/)"})
+        with urllib.request.urlopen(req, timeout=7) as r:
             return r.read(512000).decode("utf-8-sig")
     with _gal_lock:
         if _gal_cache.get("hasta", 0) <= time.monotonic():
@@ -525,8 +526,47 @@ def almanaque_galileo():
                     raise ValueError()
                 _gal_cache.update(datos={"xml":xml, "fecha":ruta.split("/")[-1][:10]}, hasta=time.monotonic()+21600)
             except Exception:
+                if not _gal_cache.get("datos"):
+                    import json
+                    try:
+                        with open(os.path.join(RAIZ, "galileo", "almanaque.json"), encoding="utf-8") as f:
+                            _gal_cache["datos"] = json.load(f)
+                    except (OSError, ValueError):
+                        pass
+                elif _gal_cache.get("datos"):
+                    _gal_cache["datos"] = dict(_gal_cache["datos"], respaldo=True)
                 _gal_cache["hasta"] = time.monotonic()+300
         return _gal_cache.get("datos")
+
+_metricas_lock = threading.Lock()
+_metricas = {"peticiones":0,"errores":0,"ms_total":0,"max_ms":0}
+
+def ejecutar_rpc(mod, peticion):
+    inicio=time.monotonic()
+    try:
+        respuesta=mod.manejar(peticion)
+    except Exception:
+        respuesta={"jsonrpc":"2.0","id":peticion.get("id") if isinstance(peticion,dict) else None,
+                   "error":{"code":-32603,"message":"Fallo interno al procesar la petición"}}
+    duracion=round((time.monotonic()-inicio)*1000)
+    r=respuesta or {}
+    fallo="error" in r or bool(r.get("result",{}).get("isError"))
+    with _metricas_lock:
+        _metricas["peticiones"]+=1
+        _metricas["errores"]+=int(fallo)
+        _metricas["ms_total"]+=duracion
+        _metricas["max_ms"]=max(_metricas["max_ms"],duracion)
+    # No registrar coordenadas, texto libre ni argumentos de la petición.
+    nombre=r.get("result",{}).get("meta",{}).get("toolName")
+    print(json.dumps(dict(evento="mcp",herramienta=nombre,ms=duracion,error=fallo)),flush=True)
+    return respuesta
+
+def metricas_mcp():
+    with _metricas_lock:
+        d=dict(_metricas)
+    ms=d.pop("ms_total")
+    d["media_ms"]=round(ms/d["peticiones"],1) if d["peticiones"] else None
+    return d
 
 class Handler(BaseHTTPRequestHandler):
     # La pasarela autentica usuarios y sustituye la cabecera entrante.
@@ -615,6 +655,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._json({
                 "servidor": mod.SERVIDOR,
                 "version": mod.VERSION,
+                "contratos": {"v1":"/mcp/v1"},
+                "max_lote":50,
                 "herramientas": len(mod.HERRAMIENTAS),
                 "capas": len(mod.catalogo()["capas"]),
                 "transporte": "Streamable HTTP · POST JSON-RPC 2.0 en /mcp",
@@ -661,10 +703,12 @@ class Handler(BaseHTTPRequestHandler):
             if not peticion:
                 return self._json({"jsonrpc": "2.0", "id": None,
                                    "error": {"code": -32600, "message": "lote vacío"}}, 400)
-            respuestas = [mod.manejar(p) for p in peticion]
+            if len(peticion)>50:
+                return self._json({"jsonrpc":"2.0","id":None,"error":{"code":-32600,"message":"Máximo 50 elementos por lote"}},400)
+            respuestas = [ejecutar_rpc(mod,p) for p in peticion]
             return self._json([r for r in respuestas if r is not None])
         try:
-            respuesta = mod.manejar(peticion)
+            respuesta = ejecutar_rpc(mod,peticion)
         except Exception as e:  # noqa: BLE001
             return self._json({"jsonrpc": "2.0", "id": peticion.get("id") if isinstance(peticion, dict) else None,
                                "error": {"code": -32603, "message": f"fallo interno: {e}"}}, 500)
@@ -689,7 +733,28 @@ class Handler(BaseHTTPRequestHandler):
             alm = almanaque_galileo()
             return self._json(alm or {"error":"GSC no disponible"}, 200 if alm else 503)
         ruta = self.path.split("?")[0]
-        if ruta in ("/mcp", "/mcp/"):
+        if ruta in ("/health", "/status", "/status/fuentes", "/datos/status.json"):
+            from scripts.estado_catalogo import leer
+            try:
+                revision = canal_datos.revision()
+                path = canal_datos.ruta("catalogo.json") or os.path.join(RAIZ, "datos", "catalogo.json")
+                if ruta=="/status/fuentes":
+                    from scripts.estado_catalogo import incidencias
+                    with open(path,encoding="utf-8") as f:
+                        return self._json(dict(incidencias(json.load(f)),revision=revision))
+                resumen = leer(str(path), revision)
+                if ruta == "/datos/status.json":
+                    return self._json(resumen)
+                if ruta == "/health":
+                    for nombre in ("index.html","vendor/leaflet-1.9.4/leaflet.js","vendor/leaflet-1.9.4/leaflet.css","paneles-visor.js","visor-fichas.js","visor-render.js","visor-busqueda.js","visor-capas.js"):
+                        if not os.path.getsize(os.path.join(RAIZ,nombre)):
+                            raise ValueError("Recurso vacío")
+                    return self._json({"estado":"ok", "revision":revision})
+                return self._json(dict(resumen, estado="ok", revision=revision,
+                    mcp=metricas_mcp(),gtfs=dict(indices=_estado_indices,redes_en_cache=_redes_gtfs())))
+            except (OSError, ValueError, KeyError, TypeError, AttributeError):
+                return self._json({"estado":"degradado","error":"Catálogo no disponible o incoherente"},503)
+        if ruta in ("/mcp", "/mcp/", "/mcp/v1"):
             return self.pagina_mcp()
         if ruta == "/api/mcp":
             return self.info_mcp()
@@ -822,7 +887,7 @@ class Handler(BaseHTTPRequestHandler):
             except ImportError:
                 return self._json({"error":"OR-Tools no instalado en este servidor."}, 503)
         ruta = self.path.split("?")[0]
-        if ruta in ("/mcp", "/api/mcp"):
+        if ruta in ("/mcp", "/api/mcp", "/mcp/v1"):
             return self.rpc_mcp()
         if ruta == "/api/transcribir":
             return self._transcribir()
@@ -1110,6 +1175,8 @@ def precalienta_transporte():
         print(f"precalentado del transporte falló: {type(e).__name__}: {e}", flush=True)
 
 
+_estado_indices = "pendiente"
+
 def prepara_indices():
     """Descomprime los índices del GTFS ANTES de aceptar la primera petición.
 
@@ -1120,6 +1187,7 @@ def prepara_indices():
     import time
     t0 = time.time()
     aqui = os.path.dirname(os.path.abspath(__file__))
+    global _estado_indices
     gtfs_dir = os.environ.get("GTFS_DIR", os.path.join(aqui, "tp"))
     if not os.path.isdir(gtfs_dir):
         gtfs_dir = os.path.expanduser("~/Projects/gtfs-espana")
@@ -1127,20 +1195,23 @@ def prepara_indices():
         if gtfs_dir not in sys.path:
             sys.path.insert(0, gtfs_dir)
         import planifica  # noqa: F401  (importar ya resuelve y extrae los índices)
+        _estado_indices="listos" if os.path.isdir(os.path.join(planifica.AQUI,"paradas")) else "incompletos"
         print(f"índices del transporte listos en {time.time() - t0:.1f}s", flush=True)
     except Exception as e:
+        _estado_indices="no disponibles"
         print(f"no he podido preparar los índices: {type(e).__name__}: {e}", flush=True)
 
 
 def main():
     os.makedirs(DATOS, exist_ok=True)
-    prepara_indices()
     canal_datos.iniciar(DATOS)
     if os.getenv("NAP_API_KEY"):
         from scripts.directorio_nap import refrescar
         threading.Thread(target=refrescar, daemon=True).start()
-    import threading
-    threading.Thread(target=precalienta_transporte, daemon=True).start()
+    def transporte():
+        prepara_indices()
+        precalienta_transporte()
+    threading.Thread(target=transporte, daemon=True).start()
     srv = ThreadingHTTPServer(("0.0.0.0", PUERTO), Handler)
     print(f"OpenInfraES en 0.0.0.0:{PUERTO} · datos en {DATOS}", flush=True)
     srv.serve_forever()

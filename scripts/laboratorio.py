@@ -13,7 +13,7 @@ SCHEMA={'type':'object','additionalProperties':False,'properties':{
     'cobertura':{'type':'integer','minimum':0,'maximum':100},
     'intervalo':{'type':'integer','minimum':3,'maximum':60},
     'max_buses':{'type':'integer','minimum':1,'maximum':200},
-    'sin_directo':{'type':'boolean'},
+    'sin_directo':{'type':'boolean'},'calibrar':{'type':'boolean'},
     'linea':{'type':'string','maxLength':48}}}
 NOTE=('Madrid capital · marzo 2025. Cribado hipotético con EDM 2018, geometría y oferta de referencia 2026. '
       'Los modos son supuestos y las cadenas son cotas independientes. Sin inferencia individual, capacidad viaria ni reducción validada de IMD.')
@@ -28,7 +28,9 @@ def history(name):
     if not ids and name in ('831','833','405'):ids=[name]
     if len(ids)!=1:raise ValueError('Usa el nombre comercial de una línea disponible, por ejemplo BR1.')
     c=ids[0]
-    return dict(**db['lineas'][c],pruebas=db['pruebas'],columnas=['viajes','buses','modelo_flota','modelo_mixto'],
+    from scripts.contraste import error_pct
+    errores={k:error_pct(db['lineas'][c][k][0],db['lineas'][c][k][3]) for k in ('marzo','noviembre')}
+    return dict(error_mixto_pct=errores,**db['lineas'][c],pruebas=db['pruebas'],columnas=['viajes','buses','modelo_flota','modelo_mixto'],
         evento=next((e for e in db['eventos'] if e['codigo']==c),None),
         aviso='EMT 08–09 h. Marzo 18–20 y noviembre 11–13 y 18–20 de 2025. Semana y apertura en pares viajes, buses. Dotación real comercial, sin equivalencia con frecuencia. Modelo mixto con geometría posterior. Cambios en vecinas ajustados por control, sin atribución causal.')
 
@@ -56,6 +58,8 @@ def run(args):
     zones=read('movilidad-madrid.json')['zonas']
     fleet=read('od/emt.json')['directos']
     geo=read('espacial/historia.json')
+    contrast=read('espacial/contraste.json')
+    calibrated=args.get('calibrar',False)
     services=['SA'] if perfil=='sabado' else ['FE'] if perfil=='domingo' else ['LA','VV' if perfil=='viernes' else 'LJ']
     def flow(i,j,t):
         vals=[day[i*21+j][t] for day in days]
@@ -71,6 +75,10 @@ def run(args):
         driver=(z['coche'][dest]/z['destinos'][dest] if dest in z['coche'] and z['destinos'].get(dest)
                 else read('od/ajuste.json')['cuotas'][CODES[i]+'-'+dest])
         transit=(1-driver)*z['tp']/(z['viajes']-z['coche']['conductores'])
+        mins_car,mins_tp,conditional=contrast['pares'][str(i*21+j+441*int(h in (7,8,9,17,18,19)))]
+        if calibrated:
+            pool=driver+transit
+            driver,transit=pool*conditional,pool*(1-conditional)
         residual=1-driver-transit
         # Ponderaciones ilustrativas. Siempre existe la alternativa con transbordo.
         weights={'EMT':math.sqrt(bus),'Metro':3*any(m.startswith('M') for m in rail),
@@ -80,7 +88,7 @@ def run(args):
         bike=.12*math.exp(-km/8)
         modes.update({'Conductor':q*driver,'A pie':q*residual*walk,'Bici':q*residual*bike,
                       'Otros':q*residual*(1-walk-bike)})
-        return dict(viajes=q,emt=bus,tren=rail,modos=modes)
+        return dict(viajes=q,emt=bus,tren=rail,modos=modes,minutos_edm=[mins_car,mins_tp],cuota_condicional=conditional)
     def propose(i,j):
         a,b=[geo['centros'][x] for x in (i,j)]
         km=max(.5,1.3*math.hypot((a[0]-b[0])*84.8,(a[1]-b[1])*111.05))
@@ -98,6 +106,8 @@ def run(args):
                 times={'EMT':km*60/16+10+min(30,30/max(1,row['emt'])),
                        'Metro':km*60/32+15,'Cercanías':km*60/40+21,
                        'Otro TP':km*60/17+23,'Conductor':km*60/25+9}
+                if calibrated:
+                    times={k:row['minutos_edm'][0 if k=='Conductor' else 1] for k in times}
                 new=ride+10+interval/2
                 take={k:cover*row['modos'][k]/(1+math.exp(.06*(new-t))) for k,t in times.items()}
                 ratio=min(1,capacity/max(1e-8,sum(take.values())))
@@ -137,7 +147,7 @@ def run(args):
     counts=[{k:r[k] for k in ['via','estacion','sentido','media']} for r in read('aforos-urbanos.json')['datos']
             if r['anio']==2025 and r['via'] in dict(sorted(roads.items(),key=lambda r:-r[1])[:10])]
     fields=['origen','destino','ids','viajeros','coches','eficiencia','intervalo','flota']
-    return dict(max_buses=args.get("max_buses",200),sin_directo=args.get("sin_directo",False),perfil=perfil,hora=h,cobertura=cover*100,objetivo=objective,evaluados=len(candidates),
+    return dict(calibrar=calibrated,validacion=contrast['modal'],error_captacion=None,max_buses=args.get("max_buses",200),sin_directo=args.get("sin_directo",False),perfil=perfil,hora=h,cobertura=cover*100,objetivo=objective,evaluados=len(candidates),
         ranking=[{k:r[k] for k in fields} for r in candidates[:10]],seleccion=best,
         cadenas=sorted(chains,key=lambda r:-r[1])[:5],vias=sorted(roads.items(),key=lambda r:-r[1])[:10],
         aforos=counts[:12],aviso=NOTE)

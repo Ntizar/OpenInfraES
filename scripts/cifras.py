@@ -124,17 +124,12 @@ def medidas():
     fuentes = json.load(open(os.path.join(DATOS, "fuentes.json"), encoding="utf-8"))
     cat = fuentes.get("capas", {})
 
-    organismos = 0
-    ruta_capas = os.path.join(DATOS, "capas.json")
-    if os.path.exists(ruta_capas):
-        capas_json = json.load(open(ruta_capas, encoding="utf-8")).get("capas") or []
-        organismos = len({c["organismo"] for c in capas_json if c.get("organismo")})
+    if __package__:
+        from .estado_catalogo import resumen
     else:
-        ruta_cat = os.path.join(DATOS, "catalogo.json")
-        if os.path.exists(ruta_cat):
-            c = json.load(open(ruta_cat, encoding="utf-8"))
-            organismos = len({v["organismo"] for v in c.get("capas", {}).values() if v.get("organismo")})
-
+        from estado_catalogo import resumen
+    estado = resumen(json.load(open(os.path.join(DATOS, "catalogo.json"), encoding="utf-8")))
+    organismos = estado["organismos"]
     campos = 0
     ruta_esq = os.path.join(DATOS, "esquema.json")
     if os.path.exists(ruta_esq):
@@ -197,7 +192,7 @@ def medidas():
     return {
         "capas": len(capas),
         "grupos": len({c["grupo"] for c in capas} - {"Cantabria"}),
-        "entradas": len(json.load(open(os.path.join(DATOS, "catalogo.json"), encoding="utf-8"))["capas"]),
+        "entradas": estado["entradas"],
         "fichas": len(cat),
         "organismos": organismos,
         "wms": len(todas) - len(capas),

@@ -72,8 +72,15 @@ window.cargaVisor = (() => {
   function teselas(capa, nombre) {
     if (observadas.has(capa)) return;
     observadas.add(capa);
-    let t, errores;
-    capa.on("loading", () => { t ||= empezar(nombre); errores = 0; });
+    let t, errores, limite;
+    function terminar(estado){
+      clearTimeout(limite);
+      t?.fin(estado);
+      t=null;
+    }
+    capa.on("loading", () => { t ||= empezar(nombre); errores = 0;
+      clearTimeout(limite);
+      limite=setTimeout(()=>terminar("error"),60000); });
     capa.on("tileloadstart", () => { if (t) { t.total++; refrescar(); } });
     capa.on("tileerror", () => { if (t) errores++; });
     capa.on("tileload", () => {
@@ -82,8 +89,8 @@ window.cargaVisor = (() => {
       t.texto = t.leidos + " de " + t.total + " teselas";
       refrescar();
     });
-    capa.on("load", () => { t?.fin(errores ? "error" : "ok"); t = null; });
-    capa.on("remove", () => { t?.fin("cancelada"); t = null; });
+    capa.on("load", () => { terminar(errores ? "error" : "ok"); });
+    capa.on("remove", () => { terminar("cancelada"); });
   }
   return {seguir, texto, teselas};
 })();

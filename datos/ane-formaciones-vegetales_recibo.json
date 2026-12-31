@@ -1,0 +1,23 @@
+{
+ "capa": "ane-formaciones-vegetales",
+ "titulo": "Formaciones vegetales actuales (ANE)",
+ "fuente": "IGN",
+ "editor": "IGN · Atlas Nacional de España · Formaciones vegetales actuales",
+ "producto": "ArcGIS Feature Service público (f=geojson, outSR=4326, paginado por objectIds de 200 en 200, maxAllowableOffset=0,02°) · 17 polígonos",
+ "url": "https://services4.arcgis.com/bFQCiZqoe0LrqfWM/arcgis/rest/services/Formaciones_vegetales_actuales/FeatureServer/0",
+ "licencia": "CC BY 4.0 · IGN · Atlas Nacional de España (scne.es)",
+ "crs": "EPSG:4326 (el servicio está en ETRS89; convertido por outSR)",
+ "features": 17,
+ "descargado": "2026-12-29",
+ "metodo": "ArcGIS Feature Service público (f=geojson, outSR=4326, paginado por objectIds de 200 en 200, maxAllowableOffset=0,02°) · 17 polígonos",
+ "servicio": "https://services4.arcgis.com/bFQCiZqoe0LrqfWM/arcgis/rest/services/Formaciones_vegetales_actuales/FeatureServer/0/query",
+ "lote": 200,
+ "simplificacion_grados": 0.02,
+ "nota": "Grandes formaciones vegetales de España (bosques eurosiberianos, Mediterráneo, estepas, arenales, cultivos…), 17 unidades.",
+ "aviso": "Es la lectura de síntesis del ANE a escala de país, no un mapa de usos del suelo ni el Mapa Forestal 1:25.000.",
+ "atribucion": "© IGN · Atlas Nacional de España (CC BY 4.0)",
+ "sha256": "d720636b7266d30f85655daa5c1364772d2cec4a6945ab0831f9f61401d93567",
+ "bytes": 7220060,
+ "huella_de": "ane-formaciones-vegetales.geojson",
+ "sellado": "2026-12-29T17:13:41"
+}

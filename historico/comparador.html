@@ -1,0 +1,17 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Madrid · Estudios de movilidad | OpenInfraES</title>
+<link rel="stylesheet" href="../vendor/leaflet-1.9.4/leaflet.css">
+<link rel="stylesheet" href="../diseno/base.css?v=1">
+<link rel="stylesheet" href="comparador.css?v=1">
+<script>document.documentElement.dataset.tema=new URLSearchParams(location.search).get("t")==="claro"?"claro":"oscuro";</script>
+<body id="comparador-movilidad" class="viaje">
+<header><a id="back" href="../?estudio=movilidad"><strong>Infraestructura España</strong><small>← Estudios de movilidad · Madrid</small></a>
+<div class="row"><button id="theme" title="Cambiar tema">◐ Tema</button><button id="save">CSV</button><button id="share">Copiar enlace</button><button id="print" class="primary">Informe PDF</button></div></header>
+<main><nav id="nav" aria-label="Estudio"></nav><h1 id="title">Madrid · Comparador de movilidad</h1><p id="intro"></p><div id="status" role="status">Cargando series de Madrid…</div>
+<div class="workspace"><aside><details id="panel" open><summary>Editar escenario</summary><div class="controls" id="controls"></div><div id="tools"></div><button id="reset">Restablecer estudio</button></details></aside>
+<div><div id="stats"></div><div class="row" id="mobile"><button>Mapa A</button><button>Mapa B</button></div>
+<div class="maps"><figure><figcaption id="cap0"></figcaption><div class="map" id="m0"></div><div class="legend"></div></figure><figure><figcaption id="cap1"></figcaption><div class="map" id="m1"></div><div class="legend"></div></figure></div>
+<section id="reading"><h2>Cómo leer los mapas</h2><div id="explain" aria-live="polite"></div><div class="row"><button id="svg">Mapas SVG</button><button id="fit">Encuadrar</button><button id="download">Guardar escenario JSON</button><button id="mcp">Copiar consulta MCP</button></div></section>
+</div></div><section id="segments" hidden></section><section><h2 id="tableTitle"></h2><div class="scroll"><table id="table"></table></div></section>
+<details open><summary>Fuentes, método y límites</summary><div id="method"></div></details><p class="fine">OpenInfraES · Madrid · Evaluación preliminar. Los escenarios no sustituyen un estudio de ingeniería.</p></main>
+<script src="../vendor/leaflet-1.9.4/leaflet.js"></script><script src="motor-comparador.js"></script><script src="comparador.js?v=2"></script></body></html>

@@ -1,0 +1,20 @@
+{
+  "capa": "ine-agua-53456",
+  "titulo": "Coste unitario del agua · 2024",
+  "fuente": "INE",
+  "editor": "INE",
+  "url": "https://www.ine.es/jaxi/files/tpx/csv_bdsc/53456.csv",
+  "licencia": "https://www.ine.es/aviso_legal",
+  "actualizado": "2024",
+  "descargado": "2026-12-30",
+  "features": 18,
+  "metodo": "INE · Ceuta y Melilla comparten un único dato. Los valores ausentes no equivalen a cero.",
+  "origen": "fichero",
+  "origen_txt": "Fichero",
+  "historico": "datos/ine-agua-53456.csv",
+  "sha256_origen": "de54d00ef5cc806e7fd73c3572f6eb2f12630cc496ff5d6c64e10998133029df",
+  "huellas": {
+    "ine-agua-53456.csv": "de54d00ef5cc806e7fd73c3572f6eb2f12630cc496ff5d6c64e10998133029df",
+    "ine-agua-53456.geojson": "4dc0e4158357029314a0ceaded197372f8f4c72d56e116c58c0cc4be543fb4ad"
+  }
+}
