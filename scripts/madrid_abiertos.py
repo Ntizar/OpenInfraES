@@ -13,6 +13,7 @@ CSV = {
  'parques':('300151-0-iho',13,'2017','Instalaciones ornamentales en parques · Madrid 2017'),
  'bici':('300321-0-aforos-peatones-bicicletas',24,'2022','Aforos ciclistas · Madrid 2022'),
  'peatones':('300321-0-aforos-peatones-bicicletas',None,'2023','Aforos peatonales · Madrid 2023'),
+ 'tanques':('300641-0-tanques-tormentas',1,'Ficha de julio de 2026','Tanques de tormenta · Madrid'),
 }
 
 def rows(raw):
@@ -36,6 +37,9 @@ def points(k, raw):
             if not r[3].isdigit() or not all(r[-2:]): continue
             key=(coord(r[-1]),coord(r[-2]),r[2])
             counts[key][(r[0].split()[0],r[1])]=int(r[3])
+            continue
+        if k=='tanques':
+            yield coord(r[8]),coord(r[9]),dict(nombre=r[1],volumen_m3=int(r[2]),construccion=r[3],vaciado=r[4],cauce=r[5],distrito=r[11].strip())
             continue
         if k in ('carga','pmr'):
             x,y=r[-2:]

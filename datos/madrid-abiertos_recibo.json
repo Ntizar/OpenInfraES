@@ -126,5 +126,21 @@
     "bytes": 4863,
     "origen": "descarga",
     "origen_txt": "CSV"
+  },
+  "mad-tanques": {
+    "capa": "mad-tanques",
+    "titulo": "Tanques de tormenta · Madrid",
+    "fuente": "Ayuntamiento de Madrid · Datos abiertos",
+    "editor": "Ayuntamiento de Madrid",
+    "licencia": "Reutilización con atribución al Ayuntamiento de Madrid",
+    "url": "https://datos.madrid.es/dataset/300641-0-tanques-tormentas/resource/300641-1-tanques-tormentas-csv/download/300641-1-tanques-tormentas-csv.csv",
+    "metodo": "CSV municipal. Coordenadas declaradas en Madrid, redondeadas a seis decimales.",
+    "fecha_dato": "Ficha de julio de 2026",
+    "actualizado": "Ficha de julio de 2026",
+    "descargado": "2026-12-31",
+    "features": 38,
+    "bytes": 9930,
+    "origen": "descarga",
+    "origen_txt": "CSV"
   }
 }
