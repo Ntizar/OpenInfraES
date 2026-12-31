@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        corte: ['CEEE 2026','POP 2020','POP 2030','BUILT_S 2020','BUILT_S 2030']
+        corte: ['CEEE 2026','POP 2020','POP 2030']
     steps:
       - uses: actions/checkout@v4
         with:

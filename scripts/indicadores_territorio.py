@@ -23,6 +23,8 @@ def certificados(f, municipios):
             k=clave(nombre)
             if k in nombres and nombres[k]!=x["cod_ine"]:continue
             nombres[k]=x["cod_ine"]
+    for variante,oficial in {"argandaderey":"argandadelrey","paracuellosdeljarama":"paracuellosdejarama","sanagustindeguadalix":"sanagustindelguadalix","sanlorenzodelescorial":"sanlorenzodeelescorial"}.items():
+        nombres[variante]=nombres[oficial]
     f.seek(0)
     dialecto = ";" if f.readline().count(";")>5 else ","
     f.seek(0)
@@ -48,12 +50,12 @@ def certificados(f, municipios):
                 c[prefijo+"_validos"]+=1
                 if letra in "EFG":
                     c[prefijo+"_efg"]+=1
-    print("Claves municipales sin asignar", [(k,v) for k,v in faltan.most_common(30) if v>=30])
+    print("Sin municipio",faltan[""])
     for c in conteos.values():
         for k in ["energia","co2"]:
             if c[k+"_validos"]:
                 c[k+"_pct_efg"]=round(100*c[k+"_efg"]/c[k+"_validos"],2)
-    return dict(datos=dict(conteos),sin_asignar=sin_asignar,fuente=CEEE)
+    return dict(datos=dict(conteos),sin_asignar=sin_asignar,sin_municipio=faltan[""],fuente=CEEE)
 
 
 def generar(tipo,year):
@@ -80,33 +82,40 @@ def generar(tipo,year):
             from exactextract import exact_extract
             base=f"GHS_{tipo}_E{year}_GLOBE_R2023A_54009_1000"
             url=f"https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_{tipo}_GLOBE_R2023A/{base}/V1-0/{base}_V1_0.zip"
-            for host in ["jeodpp.jrc.ec.europa.eu","cidportal.jrc.ec.europa.eu"]:
-                link=url.replace("jeodpp.jrc.ec.europa.eu",host)
-                try:
-                    bajar(link,path)
-                    if zipfile.is_zipfile(path):
-                        url=link
-                        break
-                    with path.open("rb") as f:
-                        print("Respuesta ajena al producto",host,path.stat().st_size,repr(f.read(180)))
-                except subprocess.CalledProcessError:
-                    continue
+            if tipo=="POP":
+                # Réplica R2023A a 100 m. Conservar la procedencia y la precisión del derivado.
+                url=f"https://data.source.coop/nlebovits/ghsl/pop-{year}"
+                paths=[]
+                for tile in ["R4_C18","R4_C19","R5_C18","R5_C19","R6_C17","R6_C18","R6_C19"]:
+                    filename=f"GHS_POP_E{year}_GLOBE_R2023A_54009_100_V1_0_{tile}.tif"
+                    raster=Path(d)/filename
+                    bajar(f"{url}/pop-{year}-{tile}/{filename}",raster)
+                    paths.append(raster)
             else:
-                raise ValueError("No se obtuvo una distribución ZIP del JRC")
-            with zipfile.ZipFile(path) as z:
-                tif=next(k for k in z.namelist() if k.lower().endswith(".tif"))
-                with z.open(tif) as src, open(Path(d)/"r.tif","wb") as dst:
-                    import shutil
-                    shutil.copyfileobj(src,dst)
-            with rasterio.open(Path(d)/"r.tif") as r:
-                areas=gp.read_file("datos/municipios.geojson")[["cod_ine","geometry"]].to_crs(r.crs)
-                areas.geometry=areas.geometry.make_valid()
-                if abs(r.res[0]-1000)>1: raise ValueError("Resolución distinta de 1 km")
-                filas=exact_extract(r,areas,["sum","count"],include_cols=["cod_ine"],output="pandas")
-                datos={str(x.cod_ine).zfill(5):round(float(x.sum),2) for x in filas.itertuples() if x.count>0 and x.sum>=0}
-                if len(datos)<8000:raise ValueError("Cobertura incompleta")
-                resultado=dict(datos=datos,fuente=url,unidad="hab" if tipo=="POP" else "m²")
-                print(tipo,year,len(datos),sum(datos.values()))
+                bajar(url,path)
+                if not zipfile.is_zipfile(path): raise ValueError("JRC no ha entregado el ZIP")
+                with zipfile.ZipFile(path) as z:
+                    tif=next(k for k in z.namelist() if k.lower().endswith(".tif"))
+                    with z.open(tif) as src, open(Path(d)/"r.tif","wb") as dst:
+                        import shutil
+                        shutil.copyfileobj(src,dst)
+                paths=[Path(d)/"r.tif"]
+            areas=gp.read_file("datos/municipios.geojson")[["cod_ine","geometry"]].to_crs("ESRI:54009")
+            areas.geometry=areas.geometry.make_valid()
+            totales=Counter()
+            for raster in paths:
+                with rasterio.open(raster) as r:
+                    if abs(r.res[0]-(100 if tipo=="POP" else 1000))>1:raise ValueError("Resolución inválida")
+                    x1,y1,x2,y2=r.bounds
+                    zona=areas.cx[x1:x2,y1:y2]
+                    if zona.empty:continue
+                    filas=exact_extract(r,zona,["sum","count"],include_cols=["cod_ine"],output="pandas")
+                    for cod,total,n in filas[["cod_ine","sum","count"]].itertuples(index=False,name=None):
+                        if n>0 and total>=0:totales[str(cod).zfill(5)]+=total
+            datos={k:round(v,2) for k,v in sorted(totales.items())}
+            print(tipo,year,len(datos),sum(datos.values()))
+            if len(datos)<8000:raise ValueError("Cobertura incompleta")
+            resultado=dict(datos=datos,fuente=url,unidad="hab" if tipo=="POP" else "m²")
         (OUT/f"{tipo}-{year}.json").write_text(json.dumps(resultado,ensure_ascii=False,separators=(",",":"),allow_nan=False))
 
 
