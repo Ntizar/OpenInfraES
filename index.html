@@ -204,7 +204,8 @@
 <script src="territorio/visor.js?v=territorio3"></script>
 <script src="visor-render.js?v=1"></script>
 <script src="visor-fichas.js?v=1"></script>
-<script src="visor-capas.js?v=1"></script>
+<script src="identidad-capas.js?v=2"></script>
+<script src="visor-capas.js?v=2"></script>
 <script>
 /* ---------------------------------------------------------------------------------------------
    VISOR DE OPENINFRAES · un solo fichero, sin build, sin framework.
@@ -763,9 +764,9 @@ function abrirInfoCapa(id) {
   if (c.soloTabla) { verTabla(c); return; }
   if (c.coleccion) {
     document.getElementById("info-der-cuerpo").innerHTML =
-      "<h4>"+esc(c.label)+"</h4>"+guia(c)+"<p>"+(c.sigeof?"IGME · SIGEOF · ArcGIS REST":"IGN · IDEE · OGC API Features")+" · zoom ≥ "+c.zoomMin+
+      "<h4>"+esc(c.label)+"</h4>"+guia(c)+"<p>"+(c.arcgis?esc(c.fuenteVector)+" · ArcGIS REST":c.sigeof?"IGME · SIGEOF · ArcGIS REST":"IGN · IDEE · OGC API Features")+" · zoom ≥ "+c.zoomMin+
       "</p><p>Hasta 200 objetos por vista. El signo + indica resultados parciales. Pulsa un objeto para consultar sus atributos.</p>"+
-      "<a href='"+c.url+"' target='_blank' rel='noopener'>Fuente y licencia ↗</a>";
+      "<a href='"+c.url+"' target='_blank' rel='noopener'>Fuente y licencia ↗</a>"+(c.reservas||[]).map(u=>"<br><a href='"+esc(u)+"' target='_blank' rel='noopener'>Alternativa sujeta a verificación ↗</a>").join("");
     INFO_DER.classList.add("on");
     return;
   }
@@ -2387,6 +2388,9 @@ const CAPAS = [
     url:"https://servicios.idee.es/wms-inspire/mdt", wmsCapa:"EL.ElevationGridCoverage",
     version:"1.1.1", formato:"image/png", opacidad:.55, zoomMin:0, zoomMax:15,
     atribucion:"© IGN · IDeE (CC BY 4.0)" },
+  { id:"ign-mdp05", grupo:"Relieve", subgrupo:"Altimetría y formas del relieve", label:"Pendiente del terreno · 5 m (grados)", tipo:"wms", on:false,
+    url:"https://wms-pendientes.idee.es/pendientes", wmsCapa:"MDP05", version:"1.3.0", formato:"image/png", opacidad:.75, zoomMin:10, zoomMax:19,
+    atribucion:"© IGN · MDP05", infoWms:"text/html", nota:"Inclinación del terreno en grados sobre una malla de 5 m. La pendiente porcentual es 100 × tan(ángulo). No equivale a la rasante de una carretera." },
   { id:"curvas-nivel", grupo:"Relieve",subgrupo:"Altimetría y formas del relieve", label:"Curvas de nivel (IGN)", tipo:"wms", on:false,
     url:"https://servicios.idee.es/wms-inspire/mdt", wmsCapa:"EL.ContourLine",
     version:"1.1.1", formato:"image/png", opacidad:.9, zoomMin:11,
@@ -3031,6 +3035,19 @@ const grupos = {}, capas = {}, conteo = {}, elementos = {}, datos = {}, INDICE =
 let INFO_CAPA = null;   // la capa cuyo resumen está abierto en el panel derecho (no se suelta)
 // IDEE: catálogo común con scripts/geo_federada.py. Sólo se consulta la ventana visible.
 const IDEE_VECTORES = [
+  ["Agua","Cuencas y demarcaciones","riverbasin","Cuencas fluviales INSPIRE",10,"idee","Territorio que drena al mar por una desembocadura común."],
+  ["Agua","Red y masas de agua superficiales","watercourse","Cursos de agua · geometría física",13,"idee","Forma física de los cauces naturales y artificiales, complementaria a los tramos de red."],
+  ["Agua","Red y masas de agua superficiales","wetland","Humedales INSPIRE",13,"idee","Terrenos con drenaje deficiente o inundación periódica. No delimita el riesgo de inundación."],
+  ["Transporte","Transporte aéreo","aerodromenode","Nodos de aeródromos",9,"idee","Puntos que representan aeródromos en la red aérea."],
+  ["Transporte","Transporte aéreo","runwayarea","Pistas de despegue y aterrizaje",11,"idee","Superficie de pista diferenciada de plataformas y calles de rodaje."],
+  ["Transporte","Transporte por cable","cablewaylink","Trazados de transporte por cable",11,"idee","Enlaces entre nodos de la red por cable."],
+  ["Transporte","Transporte ferroviario","railwaystationnode","Nodos de estación ferroviaria",12,"idee","Posición de la estación en la red ferroviaria. No indica frecuencia de servicio."],
+  ["Transporte","Transporte marítimo","portarea","Recintos portuarios",11,"idee","Superficie del puerto, complementaria al nodo de transporte."],
+  ["Ocupación del suelo","Cobertura y uso del suelo","existinglandusedataset","SIOSE AR 2017 · ámbito cartografiado",10,"idee","Delimita la extensión del conjunto de datos. Para consultar usos activa los usos vectoriales."],
+  ["Territorio","Unidades administrativas","administrativeboundary","Límites administrativos INSPIRE",11,"ign","Líneas de separación entre unidades administrativas."],
+  ["Territorio","Unidades administrativas","administrativeunit","Unidades administrativas INSPIRE",12,"ign","Geometría e identificadores administrativos oficiales a distintos niveles."],
+  ["Demografía","Nomenclátor","namedplace","Topónimos · fichas del IGN",15,"ign","Objetos con nombre geográfico y atributos del nomenclátor."],
+  ["Demografía","Nomenclátor","nuc","Núcleos de población · fichas del IGN",13,"ign","Localización de núcleos identificados por el IGN. No representa población residente por edificio."],
   ["Territorio","Direcciones","address","Portales · puntos consultables (IDEE)",18],
   ["Agua","Red y masas de agua superficiales","watercourselinksequence","Secuencias de cauce sin bifurcaciones",14],
   ["Agua","Red y masas de agua superficiales","standingwater","Masas de agua interiores · polígonos",13],
@@ -3068,11 +3085,135 @@ const IDEE_VECTORES = [
   ["Ocupación del suelo","Cobertura y uso del suelo","existinglanduseobject","SIOSE AR 2017 · usos vectoriales","16"],
   ["Ocupación del suelo","Cobertura y uso del suelo","landcoverunit","SIOSE AR 2017 · coberturas vectoriales","16"]
 ];
-for (const [grupo,subgrupo,coleccion,label,z,origen="idee"] of IDEE_VECTORES) {
+for (const [grupo,subgrupo,coleccion,label,z,origen="idee",nota] of IDEE_VECTORES) {
   const color = ({"Agua":"#007dc3","Costas":"#00786b","Ocupación del suelo":"#7c3aed"})[grupo] || "#ce4b02";
-  CAPAS.push({id:origen+"-"+coleccion, grupo, subgrupo, label, tipo:"ogc", color, on:false,
+  CAPAS.push({id:origen+"-"+coleccion, grupo, subgrupo, label, nota, tipo:"ogc", color, on:false,
     ocultaHasta:Number(z), zoomMin:Number(z), zoomMax:21, coleccion,
     url:"https://api-features."+origen+".es/collections/"+coleccion});
+}
+
+// SIU · una entrada por conjunto, sin las vistas alternativas de la misma tabla.
+const SIU_RESERVAS={
+  "siu-plan":"Antig%C3%BCedad_Planeamiento",
+  "siu-areas":"Tipolog%C3%ADa_%C3%81reas_Urbanas",
+  "siu-recintos":"Grado_de_Desarrollo"
+};
+const SIU_CAPAS = [
+  ["plan","Planeamiento municipal y fecha de la figura",11,"Consulta FiguraVigente y FechaFigura. Comprueba las modificaciones posteriores en el registro autonómico.","Planeamiento_Vigente/MapServer/0"],
+  ["regional","Planes territoriales regionales",9,"Ámbitos de instrumentos regionales y fechas de aprobación y publicación.","Regionales/MapServer/0"],
+  ["subregional","Planes territoriales subregionales",10,"Ámbitos supramunicipales y denominación del instrumento.","Subregionales/MapServer/0"],
+  ["litoral","Planes de ordenación del litoral",10,"Ámbitos de planificación costera. La cobertura depende del inventario territorial.","Litorales/MapServer/0"],
+  ["sectores","Sectores urbanísticos",14,"Consulta IdSector y FechaBaja. Puede coincidir con sectores autonómicos. Evita sumar las dos fuentes.","Servicios_OGC/MapServer/13"],
+  ["recintos","Estado de urbanización por recinto",14,"Un sector puede contener varios recintos. La categoría refleja el estado recogido por el SIU en su fecha de referencia.","Servicios_OGC/MapServer/14"],
+  ["clases","Clases de suelo",13,"Clasificación armonizada. Puede solaparse con las capas autonómicas. No acredita edificabilidad.","Servicios_OGC/MapServer/15"],
+  ["areas","Áreas urbanas · población y vivienda",10,"Los indicadores combinan población de 2018 con hogares y viviendas de 2011. Comprueba el año de cada atributo.","Servicios_OGC/MapServer/16"],
+  ["radon","Potencial de radón · P90",11,"Percentil 90 de concentración estimada en Bq/m³. Es una referencia territorial, no una medición del edificio.","Potencial_riesgo_de_rad%C3%B3n/MapServer/0"],
+  ["siose-2005","SIOSE 2005 · categoría urbana",15,"Polígonos consultables del mismo año que el mapa SIOSE. La clasificación SIU agrupa los usos en 20 categorías.","SIOSE_2005_y_Categorizaci%C3%B3n_urbana/MapServer/0"],
+  ["siose-2009","SIOSE 2009 · categoría urbana",15,"Polígonos consultables del mismo año que el mapa SIOSE. La clasificación SIU agrupa los usos en 20 categorías.","SIOSE_2009_y_Categorizaci%C3%B3n_urbana/MapServer/0"],
+  ["siose-2011","SIOSE 2011 · categoría urbana",15,"Polígonos consultables del mismo año que el mapa SIOSE. La clasificación SIU agrupa los usos en 20 categorías.","SIOSE_2011_y_Categorizaci%C3%B3n_urbana/MapServer/0"],
+  ["siose-2014","SIOSE 2014 · categoría urbana",15,"Polígonos consultables del mismo año que el mapa SIOSE. La clasificación SIU agrupa los usos en 20 categorías.","SIOSE_2014_y_Categorizaci%C3%B3n_urbana/MapServer/0"],
+  ["cambio-2012-2018","Cambios CORINE · 2012–2018",12,"Polígonos de cambio entre ediciones. Consulta el uso inicial y final. No representan todos los usos del suelo.","Servicios_OGC/MapServer/4"],
+  ["cambio-2006-2012","Cambios CORINE · 2006–2012",12,"Polígonos de cambio entre ediciones. Consulta el uso inicial y final. No representan todos los usos del suelo.","Servicios_OGC/MapServer/5"],
+  ["cambio-2000-2006","Cambios CORINE · 2000–2006",12,"Polígonos de cambio entre ediciones. Consulta el uso inicial y final. No representan todos los usos del suelo.","Servicios_OGC/MapServer/6"],
+  ["cambio-1990-2000","Cambios CORINE · 1990–2000",12,"Polígonos de cambio entre ediciones. Consulta el uso inicial y final. No representan todos los usos del suelo.","Servicios_OGC/MapServer/7"]
+];
+const SIU_USOS = {"1":"Urbano mixto - Casco","2":"Urbano mixto - Ensanche","3":"Urbano mixto - Discontinuo","4":"Otras construcciones","5":"Artificial no edificado","6":"Asentamiento agrícola residencial","7":"Huerta familiar","8":"Dotacional","9":"Parques y zonas verdes urbanas","10":"Terciario","11":"Industrial","12":"Infraestructuras de transporte","13":"Infraestructuras de energía, agua y otras","14":"Explotaciones agrarias y forestales","15":"Minas y canteras","16":"Cultivos","17":"Forestal y dehesas","18":"Aguas continentales","19":"Zonas húmedas","20":"Terrenos naturales sin vegetación"};
+const SIU_ESTILOS = {
+  clases: ["ClaseSuelo",{"SUELO URBANO":"#bc3853","SUELO URBANO NO CONSOLIDADO":"#eb7940","SUELO URBANIZABLE DELIMITADO O SECTORIZADO":"#9e55c3","SUELO URBANIZABLE NO DELIMITADO O SECTORIZADO":"#f5bd35","SUELO NO URBANIZABLE":"#34985b","SISTEMAS GENERALES":"#6385a6"}],
+  recintos: ["UsoSuelo",{"DESARROLLO CONSOLIDADO":"#a12c50","SUELO EDIFICADO":"#ed6144","SUELO EN PROCESO DE EDIFICACION":"#f39e17","SUELO NO URBANIZADO":"#489c55","SUELO URBANIZADO O EN PROCESO DE URBANIZACION":"#407fc5"}],
+  radon: ["RiesoRadon",{"P90 entre 101 y 200 Bq/m3":"#8abf49","P90 entre 201 y 300 Bq/m3":"#f9c332","P90 entre 301 y 400 Bq/m3":"#ea752d","P90 mayor que 400 Bq/m3":"#ba2451","P90 menor que 100 Bq/m3":"#249897"}]
+};
+const SIU_COLORES = Object.fromEntries(Object.values(SIU_USOS).map((v,i)=>[v,
+  ["#a42f50","#e05163","#ed8972","#c67751","#cd9655","#ad8d40","#a4bf38","#8e5ecd","#55b55c","#c146a2","#73419c","#475470","#128398","#8eaa65","#895444","#efb636","#257847","#1975bc","#1aa9aa","#988971"][i]]));
+for(const [clave,nombre,z,nota,ruta] of SIU_CAPAS){
+  const id="siu-"+clave, uso=clave.startsWith("siose-"), riesgo=clave==="radon";
+  const cobertura=uso||clave.startsWith("cambio-");
+  const [colorCampo,colores]=uso?["Categoría SIU",SIU_COLORES]:SIU_ESTILOS[clave]||[];
+  CAPAS.push({id,grupo:riesgo?"Riesgo":"Ocupación del suelo",
+    subgrupo:riesgo?"Radón":cobertura?"Cobertura y uso del suelo":"Planeamiento urbanístico",
+    label:nombre+" · SIU",tipo:"ogc",color:cobertura?"#b65b15":"#2478be",colorCampo,colores,
+    on:false,coleccion:id,arcgis:true,fuenteVector:"Sistema de Información Urbana",usoSIU:uso,
+    reservas:SIU_RESERVAS[id]?["https://mapas.fomento.gob.es/arcgis/rest/services/SIU/"+SIU_RESERVAS[id]+"/MapServer/0"]:[],
+    ocultaHasta:z,zoomMin:z,zoomMax:21,nota:nota+" La falta de geometrías puede deberse a cobertura incompleta.",
+    url:"https://mapas.fomento.gob.es/arcgis/rest/services/SIU/"+ruta});
+}
+function prepararUsoSIU(p){
+  const campo=Object.keys(p).find(k=>/(^|\.)cod_?siu$/i.test(k));
+  if(campo) p["Categoría SIU"]=SIU_USOS[p[campo]]||"Sin clasificar";
+}
+
+// Inventarios de consulta por vista. Identidad estable por servicio y subcapa.
+const IGME_TEMATICAS = [
+  ["AguasMinerales",0,"Aguas minerales","Balnearios y aguas envasadas","",10],
+  ["AguasMinerales",1,"Aguas minerales","Captaciones de aguas minerales","",10],
+  ["ALGECO2",0,"Almacenamiento geológico","Plan ALGECO₂","",11],
+  ["AlmacenesCO2",0,"Almacenamiento geológico","Estructuras de almacenamiento de CO₂","",11],
+  ["AlmacenesCO2",1,"Almacenamiento geológico","Zonas estudiadas para almacenar CO₂","",11],
+  ["Arcillas_1M",0,"Arcillas expansivas","Contactos y límites","1:1.000.000",11],
+  ["Arcillas_1M",1,"Arcillas expansivas","Recubrimientos","1:1.000.000",11],
+  ["Arcillas_1M",2,"Arcillas expansivas","Edad y litología","1:1.000.000",11],
+  ["Cuaternario_1M",0,"Cuaternario","Registros paleontológicos","1:1.000.000",10],
+  ["Cuaternario_1M",1,"Cuaternario","Registros de prehistoria","1:1.000.000",10],
+  ["Cuaternario_1M",4,"Cuaternario","Fallas del Cuaternario","1:1.000.000",11],
+  ["Cuaternario_1M",5,"Cuaternario","Elementos glaciares","1:1.000.000",11],
+  ["Cuaternario_1M",6,"Cuaternario","Suelos cuaternarios","1:1.000.000",10],
+  ["Cuaternario_1M",7,"Cuaternario","Depósitos cuaternarios","1:1.000.000",11],
+  ["EstadisticaMinera",0,"Minería","Explotaciones · estadística minera","",10],
+  ["Hidrogeologico_1M",0,"Hidrogeología","Unidades hidrogeológicas","1:1.000.000",11],
+  ["Hidrogeologico_1M",1,"Hidrogeología","Cuencas del mapa hidrogeológico","1:1.000.000",11],
+  ["Hidrogeologico_1M",2,"Hidrogeología","Formaciones hidrogeológicas","1:1.000.000",11],
+  ["Hidrogeologico_200",0,"Hidrogeología","Hidrogeología regional","1:200.000",13],
+  ["Karst_1M",4,"Geomorfología kárstica","Elementos kársticos puntuales","1:1.000.000",10],
+  ["Karst_1M",5,"Geomorfología kárstica","Direcciones de drenaje kárstico","1:1.000.000",11],
+  ["Karst_1M",6,"Geomorfología kárstica","Cañones y desfiladeros","1:1.000.000",11],
+  ["Karst_1M",7,"Geomorfología kárstica","Límites y contactos kársticos","1:1.000.000",11],
+  ["Karst_1M",8,"Geomorfología kárstica","Lagunas kársticas","1:1.000.000",11],
+  ["Karst_1M",9,"Geomorfología kárstica","Litología kárstica","1:1.000.000",11],
+  ["LineasSismicas",0,"Geofísica","Líneas de prospección sísmica","",11],
+  ["Litoestratigrafico_200",0,"Litoestratigrafía","Estructuras geológicas","1:200.000",13],
+  ["Litoestratigrafico_200",1,"Litoestratigrafía","Contactos y fracturas","1:200.000",13],
+  ["Litoestratigrafico_200",2,"Litoestratigrafía","Unidades litoestratigráficas","1:200.000",13],
+  ["MTerreno_1M",0,"Movimientos del terreno","Movimientos en morrenas","1:1.000.000",10],
+  ["MTerreno_1M",1,"Movimientos del terreno","Procesos erosivos","1:1.000.000",10],
+  ["MTerreno_1M",2,"Movimientos del terreno","Explotaciones del mapa de movimientos","1:1.000.000",10],
+  ["MTerreno_1M",3,"Movimientos del terreno","Diapiros · movimientos verticales","1:1.000.000",10],
+  ["MTerreno_1M",4,"Movimientos del terreno","Dunas · desplazamientos horizontales","1:1.000.000",11],
+  ["MTerreno_1M",5,"Movimientos del terreno","Procesos en zonas litorales","1:1.000.000",11],
+  ["MTerreno_1M",6,"Movimientos del terreno","Procesos halocinéticos","1:1.000.000",11],
+  ["MTerreno_1M",7,"Movimientos del terreno","Expansión vertical de arcillas","1:1.000.000",11],
+  ["MTerreno_1M",8,"Movimientos del terreno","Movimientos en yesos","1:1.000.000",11],
+  ["MTerreno_1M",9,"Movimientos del terreno","Movimientos en carbonatos y conglomerados","1:1.000.000",11],
+  ["MTerreno_1M",10,"Movimientos del terreno","Movimientos horizontales","1:1.000.000",11],
+  ["Neotectonico_1M",10,"Neotectónica","Macroestructuras neotectónicas","1:1.000.000",11],
+  ["Neotectonico_1M",11,"Neotectónica","Estructuras neotectónicas","1:1.000.000",11],
+  ["Neotectonico_1M",12,"Neotectónica","Unidades neotectónicas","1:1.000.000",11],
+  ["PerfilesColumnasEstratigraficas",0,"Litoestratigrafía","Perfiles de columnas estratigráficas","",10],
+  ["Permeabilidad_200",0,"Hidrogeología","Permeabilidad regional","1:200.000",13],
+  ["SIGPAM",0,"Minería","Inventario SIGPAM","",10],
+  ["SondeosHidrocarburos",0,"Geofísica","Sondeos de hidrocarburos","",10],
+  ["Tectonico_1M",1,"Tectónica","Contactos y fallas","1:1.000.000",11],
+  ["Tectonico_1M",2,"Tectónica","Estructuras de plegamiento","1:1.000.000",11],
+  ["Tectonico_1M",4,"Tectónica","Unidades de metamorfismo","1:1.000.000",11],
+  ["Tectonico_1M",5,"Tectónica","Unidades tectónicas","1:1.000.000",11]
+];
+function registrarInventario(c){
+  CAPAS.push({tipo:"ogc",arcgis:true,coleccion:c.id,on:false,ocultaHasta:c.zoomMin,zoomMax:21,...c});
+}
+for(const [serie,num,subgrupo,nombre,escala,zoomMin] of IGME_TEMATICAS){
+  const agua=subgrupo==="Aguas minerales"||subgrupo==="Hidrogeología";
+  const tema=["Arcillas_1M","Karst_1M","MTerreno_1M"].includes(serie)?subgrupo+" · ":"";
+  registrarInventario({id:"igme-tema-"+serie.toLowerCase().replaceAll("_","-")+"-"+num,
+    grupo:subgrupo==="Aguas minerales"?"Agua":"Geología",subgrupo,zoomMin,
+    label:tema+nombre+(escala?" · "+escala:""),color:agua?"#007fba":serie==="MTerreno_1M"?"#d95124":"#9357c6",
+    fuenteVector:"IGME-CSIC",
+    nota:escala?"Cartografía regional a escala "+escala+". El zoom no aumenta la precisión. No permite diagnosticar una parcela ni fechar un episodio activo.":"Inventario del IGME. La ficha recoge los atributos originales. La presencia de un registro no confirma actividad actual ni autorización.",
+    url:"https://mapas.igme.es/gis/rest/services/Cartografia_Tematica/IGME_"+serie+"/MapServer/"+num});
+}
+for(const [serie,label,zoomMin] of [["Airport","Aeropuertos · código IATA y corredor",7],["Ports","Puertos · tipo y corredor",7],["Railways","Ferrocarril · ancho, vías, electrificación y ETCS",11]]){
+  registrarInventario({id:"tent-param-"+serie.toLowerCase(),grupo:"Transporte",subgrupo:"Red TEN-T y corredores",
+    label:label+" · TEN-T",zoomMin,color:"#226ac1",fuenteVector:"Transportes · TEN-T",
+    nota:"Parámetros de la red europea. Puede coincidir con la representación de Hermes. No sumar registros de ambas fuentes ni inferir frecuencias de servicio.",
+    url:"https://mapas.fomento.gob.es/arcgis/rest/services/ES_"+serie+"_Parameters/MapServer/0"});
 }
 
 // SIGEOF: una entrada por método, sin repetir variantes de formato.
@@ -3097,7 +3238,7 @@ for(const [num,label,z,color] of SIGEOF){
     url:"https://mapas.igme.es/gis/rest/services/Cartografia_Tematica/IGME_SIGEOF/MapServer/"+num});
 }
 function consultaVectorial(c,caja){
-  if(!c.sigeof)return c.url+"/items?"+new URLSearchParams({f:"json",bbox:caja,limit:200});
+  if(!c.arcgis&&!c.sigeof)return c.url+"/items?"+new URLSearchParams({f:"json",bbox:caja,limit:200});
   return c.url+"/query?"+new URLSearchParams({f:"geojson",where:"1=1",geometry:caja,
     geometryType:"esriGeometryEnvelope",inSR:4326,outSR:4326,spatialRel:"esriSpatialRelIntersects",
     outFields:"*",returnGeometry:true,resultRecordCount:201});
@@ -3111,6 +3252,28 @@ function limpiarIDEE(c) {
   datos[c.id]=null; c.tema=null; c.__claveLeyenda=null;
   capas[c.id].clearLayers();
   conteo[c.id] = 0;
+}
+const descargarVector = identidadCapas.lector(async (url,ctx,signal)=>{
+  const res=await fetch(url,{signal:AbortSignal.any([signal,AbortSignal.timeout(11500)])});
+  if(!res.ok)throw Error(res.status);
+  const fc=await res.json();
+  if(!Array.isArray(fc.features)||fc.error)throw Error("GeoJSON");
+  return fc;
+});
+async function vectorConRespaldo(c,caja,signal){
+  const urls=[c.url,...(c.reservas||[])].map(url=>consultaVectorial({...c,url},caja));
+  const contexto={id:c.id,caja};
+  let alternativa=false,fecha;
+  const texto=await identidadCapas.conCopia(urls[0],async()=>{
+    const fc=await descargarVector(urls,contexto,signal);
+    alternativa=fc.respaldo===true;
+    return JSON.stringify(fc);
+  },signal,t=>{fecha=t});
+  const data=JSON.parse(texto);
+  const copia=fecha?"copia de las "+new Date(fecha).toLocaleTimeString("es-ES"):"";
+  const estado=[copia,alternativa||data.respaldo?"alternativa verificada":""].filter(Boolean).join(" · ");
+  if(estado)avisoZoom(c.label+" · "+estado);
+  return {data,estado};
 }
 function pintarIDEE(c, visible) {
   const n = document.getElementById("n-"+c.id);
@@ -3127,16 +3290,16 @@ function pintarIDEE(c, visible) {
     if (signal.aborted) return;
     const fin = setTimeout(() => control.abort(), 30000);
     try {
-      const res = await fetch(consultaVectorial(c,caja),{signal});
-      if (!res.ok) throw Error(res.status);
-      const fc = await res.json();
+      const {data:fc,estado:origenConsulta}=await vectorConRespaldo(c,caja,signal);
       if (signal.aborted) return;
       if (!Array.isArray(fc.features)) throw Error("GeoJSON");
-      const truncado=c.sigeof && (fc.features.length>200 || fc.exceededTransferLimit || fc.properties?.exceededTransferLimit);
-      if(c.sigeof) fc.features=fc.features.slice(0,200);
+      const truncado=(c.arcgis||c.sigeof) && (fc.features.length>200 || fc.exceededTransferLimit || fc.properties?.exceededTransferLimit);
+      if(c.arcgis||c.sigeof) fc.features=fc.features.slice(0,200);
       c.__error=null;
       datos[c.id]=fc.features;
-      lecturaMapa.tratar(c,fc.features);
+
+      if(c.usoSIU) for(const f of fc.features) prepararUsoSIU(f.properties ||= {});
+      if(!c.arcgis || !c.colorCampo) lecturaMapa.tratar(c,fc.features);
       actualizarLeyenda();
       L.geoJSON(fc,{
         style:f=>({color:colorDe(c,f.properties),weight:3,fillOpacity:.55}),
@@ -3144,15 +3307,15 @@ function pintarIDEE(c, visible) {
         onEachFeature:(f,l)=>l.on('click', e=>{
           const filas = Object.entries(f.properties || {}).filter(([,v])=>v != null && v !== "")
             .map(([k,v])=>"<tr><th>"+esc(k)+"</th><td>"+esc(typeof v==="object"?JSON.stringify(v):String(v))+"</td></tr>").join("");
-          const html = "<strong>"+esc(c.label)+"</strong>"+guia(c)+"<table style='overflow-wrap:anywhere'>"+filas+
-            "</table><a target='_blank' rel='noopener' href='"+c.url+"'>"+(c.sigeof?"IGME · SIGEOF":"IGN · IDEE")+" ↗</a>";
+          const html = "<strong>"+esc(c.label)+"</strong>"+esc(origenConsulta)+guia(c)+"<table style='overflow-wrap:anywhere'>"+filas+
+            "</table><a target='_blank' rel='noopener' href='"+esc(fc.respaldo?c.reservas?.find(url=>consultaVectorial({...c,url},caja)===fc.source)||c.url:c.url)+"'>"+(c.arcgis?esc(c.fuenteVector):c.sigeof?"IGME · SIGEOF":"IGN · IDEE")+" ↗</a>";
           c.popupIDEE = L.popup({maxHeight:280,maxWidth:Math.min(290,mapa.getSize().x-65)})
             .setLatLng(e.latlng).setContent(html).openOn(mapa);
         })
       }).addTo(capas[c.id]);
       const total = conteo[c.id] = fc.features.length;
       const parcial = truncado || Number(fc.numberMatched)>total || fc.links?.some(l=>l.rel==="next");
-      indicar(total+(parcial?"+":""));
+      indicar(total+(parcial?"+":"")+(origenConsulta?" · "+origenConsulta:""));
       if (parcial) avisoZoom(c.label+" · se muestran "+total+" objetos. Acerca el mapa para ver más.");
       estado();
     } catch (e) {
@@ -6354,7 +6517,7 @@ pintarProyecto();
 <script src="visor-busqueda.js?v=1"></script>
 <script src="transporte/vendor/pmtiles.js?v=2026-11-29a"></script>
 <script src="vendor/protomaps-leaflet.js?v=2026-11-29a"></script>
-<script src="trafico-dgc.js?v=2"></script>
+<script src="trafico-dgc.js?v=3"></script>
 <script src="historico/simulador.js?v=3"></script>
 <script src="historico/espacial.js?v=2"></script>
 <script src="historico/laboratorio.js?v=2"></script>

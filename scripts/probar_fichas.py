@@ -194,4 +194,35 @@ with sync_playwright() as pw:
         assert not errores, errores
         print(ancho, "OK", n, "petición a fuentes.json")
         pagina.close()
+    # Repetir la misma vista con el servidor de imágenes caído. Sin peticiones externas.
+    prueba = browser.new_page()
+    prueba.set_default_timeout(12000)
+    prueba.goto("about:blank")
+    prueba.set_content('<div id="mapa-prueba" style="width:160px;height:160px"></div>')
+    prueba.add_script_tag(path=str(Path(__file__).resolve().parents[1] / "vendor/leaflet-1.9.4/leaflet.js"))
+    prueba.add_script_tag(path=str(Path(__file__).resolve().parents[1] / "identidad-capas.js"))
+    ruta = "https://teselas.invalid/**"
+    for wms in (True, False):
+        for caida in (False, True):
+            prueba.route(ruta, lambda r: r.abort() if caida else r.fulfill(
+                content_type="image/svg+xml",
+                body='<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" fill="green"/></svg>'))
+            resultado = prueba.evaluate("""async wms=>{
+                window.mapaPrueba??=L.map('mapa-prueba',{zoomAnimation:false,fadeAnimation:false}).setView([40,-3],8);
+                const layer=wms?L.tileLayer.wms('https://teselas.invalid/wms',{layers:'map'}):L.tileLayer('https://teselas.invalid/{z}/{x}/{y}');
+                let total=0,fallos=0,copias=0;
+                identidadCapas.teselas(layer,()=>copias++);
+                layer.on('tileload',()=>total++).on('tileerror',()=>fallos++);
+                await new Promise((ok,fail)=>{
+                    setTimeout(()=>fail(Error("Tiempo de teselas agotado")),8000);
+                    layer.once('load',ok).addTo(mapaPrueba);
+                });
+                layer.remove();
+                return [total,fallos,copias];
+            }""", wms)
+            prueba.unroute(ruta)
+            total, fallos, copias = resultado
+            assert total and not fallos and copias == (total if caida else 0), resultado
+    prueba.close()
+    print("Respaldo de teselas WMS y XYZ en Chromium OK")
     browser.close()
