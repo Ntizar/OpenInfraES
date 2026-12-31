@@ -17,7 +17,12 @@ def clave(nombre):
 
 
 def certificados(f, municipios):
-    nombres = {clave(x["nombre"]):x["cod_ine"] for x in municipios}
+    nombres = {}
+    for x in municipios:
+        for nombre in [x["nombre"],x["nombre"].replace(",",""),x["nombre"].split(",")[0]]:
+            k=clave(nombre)
+            if k in nombres and nombres[k]!=x["cod_ine"]:continue
+            nombres[k]=x["cod_ine"]
     f.seek(0)
     dialecto = ";" if f.readline().count(";")>5 else ","
     f.seek(0)
@@ -27,10 +32,12 @@ def certificados(f, municipios):
         raise ValueError("Cabeceras no reconocidas")
     conteos=defaultdict(Counter)
     sin_asignar=0
+    faltan=Counter()
     for fila in reader:
         cod=nombres.get(clave(fila["edif_muni"] or ""))
         if not cod:
             sin_asignar+=1
+            faltan[clave(fila["edif_muni"] or "")]+=1
             continue
         c=conteos[cod]
         c["registros"]+=1
@@ -41,6 +48,7 @@ def certificados(f, municipios):
                 c[prefijo+"_validos"]+=1
                 if letra in "EFG":
                     c[prefijo+"_efg"]+=1
+    print("Claves municipales sin asignar", [(k,v) for k,v in faltan.most_common(30) if v>=30])
     for c in conteos.values():
         for k in ["energia","co2"]:
             if c[k+"_validos"]:
@@ -72,7 +80,19 @@ def generar(tipo,year):
             from exactextract import exact_extract
             base=f"GHS_{tipo}_E{year}_GLOBE_R2023A_54009_1000"
             url=f"https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_{tipo}_GLOBE_R2023A/{base}/V1-0/{base}_V1_0.zip"
-            bajar(url,path)
+            for host in ["jeodpp.jrc.ec.europa.eu","cidportal.jrc.ec.europa.eu"]:
+                link=url.replace("jeodpp.jrc.ec.europa.eu",host)
+                try:
+                    bajar(link,path)
+                    if zipfile.is_zipfile(path):
+                        url=link
+                        break
+                    with path.open("rb") as f:
+                        print("Respuesta ajena al producto",host,path.stat().st_size,repr(f.read(180)))
+                except subprocess.CalledProcessError:
+                    continue
+            else:
+                raise ValueError("No se obtuvo una distribución ZIP del JRC")
             with zipfile.ZipFile(path) as z:
                 tif=next(k for k in z.namelist() if k.lower().endswith(".tif"))
                 with z.open(tif) as src, open(Path(d)/"r.tif","wb") as dst:
