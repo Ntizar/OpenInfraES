@@ -5706,6 +5706,7 @@ function ponerCapa(id, on, silencioso) {
      `datos[]` ni por el turno de capas de puntos, así que se delega y se vuelve. */
   if ((c.tipo === "raster-local" || c.tipo === "vector-local")) {
     c.__encendida=!!on;
+    if(on && matchMedia("(max-width:820px)").matches)plegarHud(false);
     c.mostrarHoja?.(on);
     if(on){ ULTIMA_CON_COLOR=id; window.__leyendaOff=false; }
     if(!silencioso){ estado(); actualizarLeyenda(); }
