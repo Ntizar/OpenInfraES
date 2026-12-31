@@ -30,6 +30,12 @@ class ContratoCapas(unittest.TestCase):
         for c in indice:
             cid = c["id"]
             # Imagen servida por otro: WMS, o teselas xyz sin fichero de estado (sombreado del MDT).
+            if c["tipo"] == "raster-local":
+                self.assertEqual(c["tipo"], visor[cid]["tipo"])
+                self.assertTrue(c["url_producto"].startswith("https://centrodedescargas.cnig.es/"))
+                self.assertIsNone(c["fichero"])
+                self.assertEqual(c["verbos"], [])
+                continue
             if c["tipo"] == "wms" or (c["tipo"] == "xyz" and not c.get("fichero")):
                 self.assertIsNone(c.get("features"))
                 self.assertTrue(c.get("url_wms") or c["tipo"] == "xyz")

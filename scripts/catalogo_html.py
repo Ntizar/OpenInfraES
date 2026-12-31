@@ -267,7 +267,7 @@ def main() -> int:
             "id": c["id"], "etiqueta": c["etiqueta"], "grupo": c["grupo"],
             "subgrupo": c.get("subgrupo"), "busqueda": c.get("busqueda"), "licencia": c.get("licencia"),
             "organismo": c.get("organismo") or "", "oficial": bool(c.get("oficial")),
-            "descripcion": (e.get("descripcion") or "")[:220],
+            "descripcion": (e.get("descripcion") or ("Hoja local GeoTIFF del CNIG. La cota de superficie incluye edificios y vegetación." if c.get("tipo")=="raster-local" else ""))[:220],
             "n": c.get("features"), "kb": c.get("kb"), "fichero": c.get("fichero"),
             "campos": campos,
         })
