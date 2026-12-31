@@ -233,6 +233,8 @@ PATRONES = [
     (r"\| Consultas geográficas configuradas \| \d+ \|",
      lambda m, v: f"| Consultas geográficas configuradas | {v['consultas_geo']} |"),
     # tablas de estado
+    (r"\| Definiciones de capas del visor \| \*\*\d+\*\* \(\d+ no WMS y \d+ WMS\) \|",
+     lambda m, v: f"| Definiciones de capas del visor | **{v['capas']+v['wms']}** ({v['capas']} no WMS y {v['wms']} WMS) |"),
     (r"\| Capas en el visor \| \*\*\d+\*\* \(\d+ indexadas y \d+ WMS\) \|",
      lambda m, v: f"| Capas en el visor | **{v['capas']+v['wms']}** ({v['capas']} indexadas y {v['wms']} WMS) |"),
     (r"(\| Capas en el visor \| \*\*)(\d+)(\*\* \|)",

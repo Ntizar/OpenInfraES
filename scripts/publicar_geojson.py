@@ -29,12 +29,13 @@ def atomico(ruta, contenido):
         if os.path.exists(tmp):
             os.unlink(tmp)
 
-def publicar(ruta, recibo_ruta, feats, recibo):
+def publicar(ruta, recibo_ruta, feats, recibo, *, compacto=False):
     ruta, recibo_ruta = Path(ruta), Path(recibo_ruta)
     if recibo.get("features") != len(feats):
         raise ValueError("El recuento del recibo no coincide con el GeoJSON")
     contenido = json.dumps({"type": "FeatureCollection", "features": feats},
-                           ensure_ascii=False, allow_nan=False).encode("utf-8")
+                           ensure_ascii=False, allow_nan=False,
+                           separators=(",", ":") if compacto else None).encode("utf-8")
     info = dict(recibo, sha256=hashlib.sha256(contenido).hexdigest(),
                 bytes=len(contenido), huella_de=ruta.name,
                 sellado=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"))

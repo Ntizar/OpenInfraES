@@ -39,17 +39,18 @@ Explora un municipio, compara redes de transporte y energía o consulta los dato
 
 | Indicador | Valor |
 |---|---|
+| Definiciones de capas del visor | **703** (520 no WMS y 183 WMS) |
 | Vistas disponibles | Recuento dinámico en Proyecto, incluida la carga territorial |
-| Consultas geográficas configuradas | 222 |
+| Consultas geográficas configuradas | 239 |
 | Grupos temáticos | **26** |
 | Objetos del catálogo sin alias | [Campo objetos de status.json](datos/status.json) |
-| Campos distintos documentados | **2.477** |
-| Entradas en el catálogo | **534** |
+| Campos distintos documentados | **2.484** |
+| Entradas en el catálogo | **560** |
 | Organismos citados | **47** |
-| Capas servidas por WMS (imagen) | 166 |
-| Tamaño de `datos/` | 1026 MB |
+| Capas servidas por WMS (imagen) | 183 |
+| Tamaño de `datos/` | 1031 MB |
 
-Las consultas configuradas incluyen capas ya presentes en el visor. Se cuentan por identificador y pueden depender de la disponibilidad del proveedor.
+Las definiciones del visor incluyen alternativas y servicios WMS: no equivalen a conjuntos de datos únicos ni incluyen todas las colecciones que se cargan dinámicamente. Las consultas configuradas incluyen capas ya presentes en el visor. Se cuentan por identificador y pueden depender de la disponibilidad del proveedor.
 
 ## Estudios de movilidad
 
@@ -298,7 +299,7 @@ El [modelo rural](scripts/movilidad_rural.py) ofrece ejemplos de Sierra Norte y 
 
 **Madrid.** El [atlas territorial de Madrid](docs/ATLAS-MADRID.md) —179 municipios, 21 distritos, 131 barrios— se consulta con `es.madrid.ficha`, `es.madrid.indicadores` y `es.madrid.comparar`, y se ve en el [comparador](https://openinfraes-ntizar-ntizar.apps.nan.builders/madrid.html). Cada indicador enlaza a su fuente y los barrios conservan los ceros iniciales del código.
 
-**Capas de imagen (WMS).** Hoy 166, como el ruido del MITECO o el relieve del IGN: se pintan pero no cuentan como capa con objetos. **Los tres estados de un dato**, que el visor distingue siempre: **medido** (hay fichero, recibo y número), **servido por otro** (WMS: imagen), **no lo tengo** (se dice; nunca se pone un cero).
+**Capas de imagen (WMS).** Hoy 183, como el ruido del MITECO o el relieve del IGN: se pintan pero no cuentan como capa con objetos. **Los tres estados de un dato**, que el visor distingue siempre: **medido** (hay fichero, recibo y número), **servido por otro** (WMS: imagen), **no lo tengo** (se dice; nunca se pone un cero).
 
 ## Carga bajo demanda
 

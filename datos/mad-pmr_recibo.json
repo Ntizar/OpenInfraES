@@ -1,0 +1,19 @@
+{
+ "capa": "mad-pmr",
+ "titulo": "Reservas PMR · Madrid",
+ "fuente": "Ayuntamiento de Madrid · Datos abiertos",
+ "editor": "Ayuntamiento de Madrid",
+ "licencia": "Reutilización con atribución al Ayuntamiento de Madrid",
+ "url": "https://datos.madrid.es/dataset/208083-0-estacionamiento-pmr/resource/208083-1-estacionamiento-pmr-csv/download/pmr-04-09-2026.csv",
+ "metodo": "CSV municipal. Coordenadas declaradas en Madrid, redondeadas a seis decimales.",
+ "fecha_dato": "2026-09-04",
+ "actualizado": "2026-09-04",
+ "descargado": "2026-12-31",
+ "features": 13415,
+ "bytes": 2519209,
+ "origen": "descarga",
+ "origen_txt": "CSV",
+ "sha256": "3425890097d738600fa29a6c77cef30ffa970c569567d113dc0ebc9723553047",
+ "huella_de": "mad-pmr.geojson",
+ "sellado": "2026-12-31T14:09:49+00:00"
+}

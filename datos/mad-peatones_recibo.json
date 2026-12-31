@@ -1,0 +1,19 @@
+{
+ "capa": "mad-peatones",
+ "titulo": "Aforos peatonales · Madrid 2023",
+ "fuente": "Ayuntamiento de Madrid · Datos abiertos",
+ "editor": "Ayuntamiento de Madrid",
+ "licencia": "Reutilización con atribución al Ayuntamiento de Madrid",
+ "url": "https://datos.madrid.es/dataset/300321-0-aforos-peatones-bicicletas/resource/300321-2-aforos-peatones-bicicletas-csv/download/300321-2-aforos-peatones-bicicletas-csv.csv",
+ "metodo": "Media por detector y coordenada, solo horas con conteo numérico. No equivale a viajeros únicos ni a una media anual.",
+ "fecha_dato": "2023",
+ "actualizado": "2023",
+ "descargado": "2026-12-31",
+ "features": 30,
+ "bytes": 4863,
+ "origen": "descarga",
+ "origen_txt": "CSV",
+ "sha256": "a9bd0111c4b469a9d650e17f58eaf749772752d78b01590ff341fd5c2ee7ded3",
+ "huella_de": "mad-peatones.geojson",
+ "sellado": "2026-12-31T14:09:49+00:00"
+}

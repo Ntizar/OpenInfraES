@@ -2,6 +2,10 @@
 import csv, io, json, urllib.request, datetime
 from pathlib import Path
 from collections import defaultdict
+try:
+    from .publicar_geojson import publicar, atomico
+except ImportError:
+    from publicar_geojson import publicar, atomico
 
 D = Path('datos')
 CSV = {
@@ -78,11 +82,11 @@ def build(fetch,source):
         path=D/(cid+'.geojson')
         content=json.dumps(dict(type='FeatureCollection',features=features),ensure_ascii=False,separators=(',',':'))
         if len(content.encode())>3000000: raise ValueError('Trocear '+cid)
-        path.write_text(content,encoding='utf8')
         method='Media por detector y coordenada, solo horas con conteo numérico. No equivale a viajeros únicos ni a una media anual.' if k in ('bici','peatones') else 'CSV municipal. Coordenadas declaradas en Madrid, redondeadas a seis decimales.'
-        fichas[cid]=dict(capa=cid,titulo=title,fuente='Ayuntamiento de Madrid · Datos abiertos',editor='Ayuntamiento de Madrid',licencia='Reutilización con atribución al Ayuntamiento de Madrid',url=url,metodo=method,fecha_dato=date,actualizado=date,descargado=datetime.date.today().isoformat(),features=len(features),bytes=path.stat().st_size,origen='descarga',origen_txt='CSV')
+        fichas[cid]=dict(capa=cid,titulo=title,fuente='Ayuntamiento de Madrid · Datos abiertos',editor='Ayuntamiento de Madrid',licencia='Reutilización con atribución al Ayuntamiento de Madrid',url=url,metodo=method,fecha_dato=date,actualizado=date,descargado=datetime.date.today().isoformat(),features=len(features),bytes=len(content.encode('utf8')),origen='descarga',origen_txt='CSV')
+        publicar(path, D/(cid+'_recibo.json'), features, fichas[cid], compacto=True)
         print(cid,len(features),path.stat().st_size)
-    (D/'madrid-abiertos_recibo.json').write_text(json.dumps(fichas,ensure_ascii=False,indent=2),encoding='utf8')
+    atomico(receipt, json.dumps(fichas,ensure_ascii=False,indent=2).encode('utf8'))
 
 if __name__=='__main__':
     def download(url):
