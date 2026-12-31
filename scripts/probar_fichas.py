@@ -240,7 +240,7 @@ with sync_playwright() as pw:
     medidas=panel.evaluate("""()=>{let puntos=0;mapa.eachLayer(l=>{if(l instanceof L.CircleMarker && String(l.getPopup()?.getContent()).startsWith('EGMS'))puntos++});
       return [conteo['egms-ortho'],puntos,document.querySelector('[aria-label="CSV Ortho"]').parentElement.querySelector('[role=status]').textContent,document.getElementById('n-egms-ortho').textContent]}""")
     print("EGMS",medidas,flush=True)
-    assert medidas[:3]==[2,2,"2 puntos en vista"],medidas
+    assert medidas==[2,2,"2 puntos en vista","2"],medidas
     panel.locator('[aria-label="Cerrar EGMS"]').click()
     panel.evaluate("()=>ponerCapa('mds50',true)")
     panel.locator('[aria-label="Cerrar y quitar hoja"]').click(timeout=10000)

@@ -5583,7 +5583,7 @@ function refrescarCarga() {
   const pendientes = [];
   let aparcadas = 0;
   for (const c of CAPAS) {
-    if (c.coleccion) continue;
+    if (c.coleccion || c.tipo === "vector-local" || c.tipo === "raster-local") continue;
     if (!c.__encendida || c.__cargada || c.__cargando || c.__error) continue;
     if (c.__fondo) continue;                 // encendida pero sin turno de dibujo: no se pide nada
     const fuera = fueraDeBanda(c, z);
