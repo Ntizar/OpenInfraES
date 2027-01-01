@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es" data-tema="oscuro">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyectos e inversiones · OpenInfraES</title>
+<link rel="stylesheet" href="diseno/base.css">
+<style>
+body.viaje{background:var(--fondo);max-width:980px;margin:auto;padding:20px;overflow-wrap:anywhere}
+nav,section,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav{justify-content:space-between}a,summary{color:var(--cian)}
+h1{font-size:clamp(26px,5vw,42px);margin:32px 0 0;letter-spacing:-.04em}
+p,small{color:var(--suave)}input{flex:2 1 270px}select{flex:1}
+article{border:1px solid var(--borde);border-radius:14px;padding:18px;margin:12px 0;background:var(--panel-solido)}
+h2{font-size:19px;margin:7px 0}strong{color:var(--ambar)}
+button,summary{cursor:pointer}summary{padding:10px 0}
+div{border-left:2px solid var(--borde-fuerte);padding-left:12px;margin:12px 0}
+#estado{margin:22px 0 8px}footer{justify-content:center}
+</style>
+<body class="viaje">
+<nav><a href="./">← OpenInfraES · Visor</a><a href="proyectos.json" download>Descargar datos verificados</a></nav>
+<h1>Proyectos e inversiones</h1>
+<p>Selección histórica del BOE. Cada ficha muestra el último hito recogido. La situación actual puede haber cambiado.</p>
+<section>
+<select id="modo" aria-label="Colección"><option>Verificados</option><option>Por revisar</option></select>
+<input type="search" id="q" placeholder="Buscar obra, territorio, empresa o expediente" aria-label="Buscar">
+<select id="sector" aria-label="Sector"></select>
+<button id="limpiar">Limpiar</button>
+</section>
+<p id="estado" role="status"></p><main></main>
+<footer><button id="anterior">Anterior</button><span id="pagina"></span><button id="siguiente">Siguiente</button></footer>
+<script type="module">
+const el=id=>document.getElementById(id), main=document.querySelector('main');
+const modo=el('modo'), sector=el('sector'), q=el('q');
+const euros=new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'});
+const normal=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+let grupos=[], pagina=0, carga=0;
+function add(parent,tag,value){
+  const node=document.createElement(tag);
+  node.textContent=value;
+  parent.append(node);
+  return node;
+}
+function pintar(){
+  const filtro=normal(q.value.trim());
+  const lista=grupos.filter(g=>(!sector.value||sector.value===g[0].sector)
+    && g.some(h=>normal(Object.values(h).join(' ')).includes(filtro)));
+  const total=Math.ceil(lista.length/12);
+  el('estado').textContent=modo.selectedIndex
+    ? lista.length+' anuncios pendientes de revisión · Clasificación automática por título'
+    : lista.length+' proyectos · '+lista.reduce((n,g)=>n+g.length,0)+' publicaciones';
+  main.replaceChildren();
+  if(!lista.length) add(main,'p',grupos.length?'Sin coincidencias. Prueba otro filtro.':'Sin publicaciones cargadas en esta colección.');
+  for(const grupo of lista.slice(pagina*12,pagina*12+12)){
+    const h=grupo[0], card=add(main,'article','');
+    add(card,'strong',h.sector+' · '+h.hito);
+    add(card,'h2',h.titulo);
+    add(card,'small',[h.zona,h.entidad,h.clave].filter(Boolean).join(' · '));
+    const details=add(card,'details','');
+    add(details,'summary',h.fecha+' · Ver publicaciones ('+grupo.length+')');
+    for(const a of grupo){
+      const linea=add(details,'div','');
+      add(linea,'b',a.fecha+' · '+a.hito);
+      if(a.empresa)add(linea,'p','Adjudicación · '+a.empresa);
+      if(Number.isFinite(a.euros))add(linea,'p',a.concepto+' · '+euros.format(a.euros));
+      const link=add(linea,'a',a.id+' ↗');
+      link.href='https://www.boe.es/diario_boe/txt.php?id='+encodeURIComponent(a.id);
+      link.target='_blank';link.rel='noopener';
+    }
+  }
+  el('pagina').textContent=(pagina+1)+' / '+total;
+  document.querySelector('footer').style.display=total>1?'flex':'none';
+  el('anterior').disabled=!pagina;el('siguiente').disabled=pagina+1>=total;
+}
+async function abrir(){
+  const turno=++carga;
+  grupos=[];main.replaceChildren();pagina=0;
+  document.querySelector('footer').style.display='none';
+  sector.replaceChildren(new Option('Todos los sectores',''));
+  el('estado').textContent='Consultando publicaciones…';
+  try{
+    const res=await fetch(modo.selectedIndex?'proyectos-radar.json':'proyectos.json');
+    if(!res.ok)throw Error();
+    const rows=await res.json();
+    if(turno!==carga)return;
+    const mapa=new Map();
+    for(const h of rows.sort((a,b)=>b.fecha.localeCompare(a.fecha))){
+      const key=h.clave?h.entidad+'|'+h.clave:h.id;
+      if(!mapa.has(key))mapa.set(key,[]);
+      mapa.get(key).push(h);
+    }
+    grupos=[...mapa.values()];
+    for(const s of [...new Set(rows.map(h=>h.sector))].sort())sector.add(new Option(s,s));
+    pintar();
+  }catch{if(turno===carga)el('estado').textContent='Error de lectura. Recarga para reintentar.'}
+}
+modo.onchange=abrir;
+q.oninput=sector.onchange=()=>{pagina=0;pintar()};
+el('limpiar').onclick=()=>{q.value=sector.value='';q.oninput()};
+for(const [id,n] of [['anterior',-1],['siguiente',1]])el(id).onclick=()=>{pagina+=n;pintar();scrollTo(0,0)};
+abrir();
+</script>
+</body></html>
