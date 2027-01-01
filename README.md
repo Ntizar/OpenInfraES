@@ -78,6 +78,8 @@ Consulta [la configuración de NaN](docs/despliegue-nan-cloud.md) para los servi
 
 ## Mapas para empezar
 
+[Informe para Alcaldía](informes/alcaldia.html) · Ejemplo de Medina del Campo. La ficha fija el inventario y el mapa en una revisión concreta. Solo las demandas de 25 y 100 ha se recalculan en el navegador. Al actualizar, revisar juntos datos, mapa y referencias. El generador de consultas puntuales es independiente.
+
 | Mapa | Qué muestra |
 |---|---|
 | [Autobuses en proyecto](https://openinfraes-ntizar-ntizar.apps.nan.builders/#c=corredores-bus) | 537 itinerarios en proyecto y 5 en anteproyecto. Filtra por anexo y ruta para consultar 7.155 referencias a paradas aproximadas. Pueden repetirse entre rutas. [Método y límites](docs/CORREDORES-BUS.md). |
