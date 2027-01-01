@@ -1564,9 +1564,27 @@ const CAPAS = [
      modelo ICON/GFS servido por Open-Meteo (CC BY 4.0) en el centroide de cada provincia y un
      campo de viento interpolado en barbas. Los avisos oficiales son `aemet-zonas`, que es de
      AEMET; aquí no se avisa de nada, se mira el tiempo que hace. --- */
-  /* La temperatura se pinta en el POLÍGONO de la provincia, no en un punto: el shape ya está en
-     nuts3_es.geojson y el dato es de toda la provincia. El centroide solo se usa para preguntar. */
-  { id:"clima-temperatura", grupo:"Clima",subgrupo:"Variables e indicadores climáticos", label:"Temperatura ahora (provincia)", tipo:"poligono", on:false,
+  { id:"gdps-temperatura", grupo:"Clima", subgrupo:"Tiempo por zonas · GDPS", label:"Temperatura del aire a 2 m · malla 15 km", tipo:"wms", on:false,
+    url:"https://geo.weather.gc.ca/geomet", wmsCapa:"GDPS_15km_AirTemp_2m", infoWms:"application/json", color:"#fb923c", opacidad:.66, zoomNativo:7, tiempoWms:true,
+    unidadModelo:"°C", factorModelo:1, atribucion:"Environment and Climate Change Canada · MSC GeoMet · GDPS", busqueda:"meteorología modelo continuo temperatura AirTemp_2m",
+    nota:"Predicción GDPS para la hora indicada. El color cambia entre celdas, incluso dentro de una provincia. Usa Punto para otra estimación local. Acercar el mapa no aumenta el detalle." },
+  { id:"gdps-humedad", grupo:"Clima", subgrupo:"Tiempo por zonas · GDPS", label:"Humedad relativa a 2 m · malla 15 km", tipo:"wms", on:false,
+    url:"https://geo.weather.gc.ca/geomet", wmsCapa:"GDPS_15km_RelativeHumidity_2m", infoWms:"application/json", color:"#2dd4bf", opacidad:.66, zoomNativo:7, tiempoWms:true,
+    unidadModelo:"%", factorModelo:1, atribucion:"Environment and Climate Change Canada · MSC GeoMet · GDPS", busqueda:"meteorología modelo continuo humedad RelativeHumidity_2m",
+    nota:"Predicción GDPS para la hora indicada. Proporción de humedad respecto a la saturación del aire. Acercar el mapa no aumenta el detalle." },
+  { id:"gdps-rocio", grupo:"Clima", subgrupo:"Tiempo por zonas · GDPS", label:"Punto de rocío a 2 m · malla 15 km", tipo:"wms", on:false,
+    url:"https://geo.weather.gc.ca/geomet", wmsCapa:"GDPS_15km_DewPoint_2m", infoWms:"application/json", color:"#60a5fa", opacidad:.66, zoomNativo:7, tiempoWms:true,
+    unidadModelo:"°C", factorModelo:1, atribucion:"Environment and Climate Change Canada · MSC GeoMet · GDPS", busqueda:"meteorología modelo continuo rocio DewPoint_2m",
+    nota:"Predicción GDPS para la hora indicada. Temperatura a la que el aire alcanzaría la saturación al enfriarse. Acercar el mapa no aumenta el detalle." },
+  { id:"gdps-rachas", grupo:"Clima", subgrupo:"Tiempo por zonas · GDPS", label:"Rachas de viento a 10 m · malla 15 km", tipo:"wms", on:false,
+    url:"https://geo.weather.gc.ca/geomet", wmsCapa:"GDPS_15km_WindGust_10m", infoWms:"application/json", color:"#c084fc", opacidad:.66, zoomNativo:7, tiempoWms:true,
+    unidadModelo:"km/h", factorModelo:3.6, atribucion:"Environment and Climate Change Canada · MSC GeoMet · GDPS", busqueda:"meteorología modelo continuo rachas WindGust_10m",
+    nota:"Predicción GDPS para la hora indicada. Racha estimada, convertida de m/s a km/h en la consulta. Acercar el mapa no aumenta el detalle." },
+  { id:"gdps-nieve", grupo:"Clima", subgrupo:"Tiempo por zonas · GDPS", label:"Espesor de nieve en el suelo · malla 15 km", tipo:"wms", on:false,
+    url:"https://geo.weather.gc.ca/geomet", wmsCapa:"GDPS_15km_SnowDepth", infoWms:"application/json", color:"#7dd3fc", opacidad:.66, zoomNativo:7, tiempoWms:true,
+    unidadModelo:"cm", factorModelo:100, atribucion:"Environment and Climate Change Canada · MSC GeoMet · GDPS", busqueda:"meteorología modelo continuo nieve SnowDepth",
+    nota:"Predicción GDPS para la hora indicada. Espesor estimado en cm a partir de metros. Un área sin valor no confirma ausencia de nieve. Acercar el mapa no aumenta el detalle." },
+  { id:"clima-temperatura", grupo:"Clima",subgrupo:"Variables e indicadores climáticos", label:"Temperatura ahora (provincia)", nota:"Valor estimado en el centroide, extendido al polígono. Para ver diferencias dentro de la provincia busca GDPS.", tipo:"poligono", on:false,
     color:"#22d3ee", fichero:"datos/clima_provincias.geojson", opacidad:.55, peso:1.1,
     zoomMin:0, colorCampo:"tramo",
     colores:{"helado":"#818cf8", "muy frío":"#6366f1", "frío":"#3b82f6", "fresco":"#22d3ee",
