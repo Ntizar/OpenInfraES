@@ -2,7 +2,7 @@
  "capa": "portus-sst",
  "fecha_api": "2026123100",
  "fecha": "2026-12-31T00:00:00Z",
- "primera_fecha": "2026-12-22",
+ "primera_fecha": "2026-12-23",
  "horas_paso": 24,
  "dias_serie": 3,
  "plantilla": "https://portus.puertos.es/Portus//pathtiles/satellite/IBI/SST/{fecha}/map//{z}/{x}/{y}.png",
@@ -17,5 +17,5 @@
  ],
  "leyenda": "https://portus.puertos.es/Portus/pathtiles/satellite/IBI/SST/legend.png",
  "dominio": "IBI",
- "descargado": "2027-01-01T12:44:19Z"
+ "descargado": "2027-01-01T13:44:18Z"
 }
