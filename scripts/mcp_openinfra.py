@@ -6865,6 +6865,40 @@ if _spec_reparto("ortools") is not None:
     })
 
 
+def t_proyectos(args):
+    from scripts.consulta_proyectos import consultar
+    nombre = "es.proyectos.buscar"
+    try:
+        datos = consultar(args)
+    except (ValueError, KeyError, TypeError, OSError, AttributeError):
+        return error(nombre, "Revisa los filtros y la disponibilidad de la colección.")
+    filas = datos["resultados"]
+    texto = [f"Muestra parcial · {datos['fuente']} · {datos['desde'] or 'Todo el histórico'} · {datos['total']} resultados. "
+             "Última publicación recogida, sin garantía de vigencia. El radar es tentativo."]
+    fuentes = []
+    for h in filas:
+        texto.append(f"{h['fecha']} · {h['titulo']} · {h['hito']} · {h.get('url') or h['id']}")
+    placsp = datos["fuente"] == "placsp"
+    fuentes.append(dict(capa="proyectos", organismo="PLACSP" if placsp else "AEBOE",
+                        producto="Contratación pública" if placsp else "Sumarios BOE",
+                        url="https://contrataciondelestado.es/" if placsp else "https://www.boe.es/",
+                        licencia=None, licencia_url=None))
+    return responder(nombre,"\n".join(texto),datos,[],vivos=fuentes)
+
+
+HERRAMIENTAS.append({
+    "name":"es.proyectos.buscar","fn":t_proyectos,"ejemplo":{"fuente":"boe","buscar":"14-S-6050","periodo":"todo"},
+    "description":"Busca expedientes PLACSP, fichas BOE o anuncios radar sin revisar. Últimos 24 meses por defecto. Para consultas antiguas usa periodo todo. Muestra parcial, sin sumar importes.",
+    "inputSchema":{"type":"object","properties":{
+        "fuente":{"type":"string","enum":["placsp","boe","radar"]},
+        "periodo":{"type":"string","enum":["12","24","60","todo"],"default":"24","description":"Meses desde la última actividad o todo el histórico."},
+        "buscar":{"type":"string"},"sector":{"type":"string"},"nuts":{"type":"string"},
+        "hito":{"type":"string"},"inicio":{"type":"integer","minimum":0},
+        "limite":{"type":"integer","minimum":1,"maximum":25}
+    }}
+})
+
+
 POR_NOMBRE = {h["name"]: h for h in HERRAMIENTAS}
 
 

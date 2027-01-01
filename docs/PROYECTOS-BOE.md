@@ -1,0 +1,37 @@
+# Proyectos e inversiones
+
+Desde Más → Proyectos se consulta una muestra parcial. La primera carga contiene 507 identificadores de PLACSP y 512 versiones entre el 30/12/2026 y el 01/01/2027. Las fichas verificadas del BOE son cuatro proyectos con cinco publicaciones de 2022–2026. El radar separa 40 candidatos de tres sumarios. No hay equivalencia automática entre un anuncio, un contrato y una obra.
+
+## Almacenamiento y lectura
+
+Git conserva el código, el diccionario NUTS y las muestras iniciales. La importación y el servicio escriben solo en $DATOS/proyectos/v1.sqlite3. El servidor de NaN usa el volumen local DATOS. Comprobar persistencia tras reiniciar antes de ampliar el histórico. Una instancia de escritura y disco local con bloqueo SQLite. Evitar montajes de red. Sin DATOS, MCP utiliza una copia temporal por proceso y el actualizador está desactivado.
+
+La tabla versiones conserva cada publicación por fuente, identificador y hora UTC de actualización o fecha de publicación BOE. actuales apunta a la última versión de cada grupo y cuenta las anteriores. En el BOE verificado se agrupa por entidad y expediente cuando existen. Cada lectura ve una instantánea coherente gracias a la transacción y WAL. La búsqueda usa FTS5 de trigramas cuando está disponible. Con términos cortos, caracteres comodín o sin FTS5 se busca literalmente con instr y el coste puede crecer linealmente.
+
+GET /api/proyectos?fuente=placsp&nuts=ES300&limite=12 devuelve fichas, sectores y recuentos por territorio antes del filtro geográfico. Para una ficha se usa historial con el valor grupo codificado e inicio para paginar de 25 en 25. MCP es.proyectos.buscar comparte consultar y admite fuente (placsp, boe o radar), buscar, sector, nuts, hito, inicio y limite (máximo 25). GitHub Pages utiliza la muestra estática si la API devuelve 404. La caída de la base se indica como error.
+
+## Captura y recuperación
+
+El proceso de NaN comprueba cada 15 minutos desde las 06:35 UTC si falta algún canal. El control de avance se confirma junto con las filas del canal. Las descargas se hacen fuera de la transacción. BOE revisa hasta siete días pendientes por ciclo, omitiendo domingos. PLACSP solapa dos días y sigue la paginación hasta ocho páginas por canal. Si se agota el límite, no avanza el control. Para recuperar un hueco, aumentar temporalmente PROYECTOS_PAGINAS y ejecutar el módulo diario. No se procesan retiradas ATOM. Desactivar la captura con PROYECTOS_ACTUALIZAR=0 y reiniciar para servir en modo consulta.
+
+    export DATOS=/data
+    python -m scripts.actualizar_proyectos
+    python scripts/proyectos_placsp.py archivo.atom historico.zip
+    python scripts/proyectos_boe.py 2025-06-18 2025-06-20 2026-02-26
+    python -m unittest scripts.test_proyectos scripts.test_chat_router
+
+Los ZIP se procesan por miembro ATOM, con una transacción por fichero y reimportación idempotente. El histórico no se reconstruye solo a partir de Git. Antes de migrar o desplegar, copiar con sqlite3.Connection.backup a almacenamiento independiente y verificar PRAGMA integrity_check en la copia. Para restaurar, detener el servidor, conservar la carpeta anterior completa con WAL y SHM fuera de la ruta activa y colocar la copia verificada como v1.sqlite3 en una carpeta nueva. Verificar recuentos y marcas de control antes de reactivar el proceso.
+
+## Procedencia y límites
+
+- [AEBOE](https://www.boe.es/datosabiertos/api/api.php). La fecha corresponde a la publicación. Revisar originales antes de promover candidatos a proyectos.json. Importes en euros según concepto. No sumar versiones ni inferir IVA o avance físico.
+- [PLACSP](https://contrataciondelestado.es/). Canales 643 y 1044 utilizados también en Mayimai. Obras y CPV 45, 712 a 715. Presupuesto en euros sin IVA. No se infieren adjudicaciones.
+- [Eurostat GISCO NUTS 2021](https://gisco-services.ec.europa.eu/distribution/v2/nuts/geojson/NUTS_RG_20M_2021_4326_LEVL_3.geojson) © EuroGeographics. El mapa se carga al desplegar y utiliza RealizedLocation con NUTS 3. La ubicación exacta de la obra queda sin determinar. Revisar condiciones de uso antes de explotación comercial.
+
+## Medición local del PR 85
+
+Medianas de siete consultas en caliente sin red ni arranque. Comparación de consultar con el commit 3890a3f. Se añadieron en una base temporal 50.000 copias cíclicas de las filas PLACSP con identificadores sintéticos únicos. Sin datos simulados en el repositorio. Con 50.507 expedientes, la consulta general pasó de 1382 a 4,46 ms, ES300 de 978 a 1,79 ms y la búsqueda de autopista de 1900 a 10,48 ms. La API con agregaciones tardó respectivamente 20, 24 y 47 ms. La base con índices ocupó 123,4 MB. Medir carga real y crecimiento de disco antes de ampliar cobertura. No extrapolar a millones de registros.
+
+## Histórico bajo demanda
+
+El visor, /api/proyectos y es.proyectos.buscar aceptan periodo con valores de texto 12, 24 (predeterminado), 60 y todo. Se cuentan meses naturales desde hoy en UTC, con fecha de corte inclusiva. En PLACSP cuenta la actualización y en BOE la fecha publicada. Los filtros y recuentos se limitan al periodo y la búsqueda ignora textos de versiones anteriores al corte. Abrir la ficha recupera todas las versiones del expediente. Para localizar proyectos sin actividad reciente seleccionar Todo el histórico o pasar periodo=todo. La muestra estática conserva estos filtros en el navegador. El archivo completo sigue disponible en el volumen sin caducidad automática.
