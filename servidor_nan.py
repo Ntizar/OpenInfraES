@@ -16,6 +16,7 @@ import hmac
 import json
 import canal_datos
 import contextvars
+import estaticos_visor
 import html
 import os
 import re
@@ -395,43 +396,12 @@ def transcribe(audio, tipo):
         return None, "no pude hablar con el transcriptor: %s" % e
     return (datos.get("text") or "").strip(), None
 
-MIME = {
-    ".html": "text/html; charset=utf-8",
-    ".js": "application/javascript; charset=utf-8",
-    ".css": "text/css; charset=utf-8",
-    ".json": "application/json; charset=utf-8",
-    ".geojson": "application/geo+json",
-    ".pmtiles": "application/octet-stream",
-    ".mbtiles": "application/octet-stream",
-    ".png": "image/png",
-    ".jpg": "image/jpeg",
-    ".svg": "image/svg+xml",
-    ".webp": "image/webp",
-    ".csv": "text/csv; charset=utf-8",
-    ".txt": "text/plain; charset=utf-8",
-    ".md": "text/markdown; charset=utf-8",
-    ".woff2": "font/woff2",
-    ".ico": "image/x-icon",
-}
-
 _cache = {}
 _lock = threading.Lock()
 
 
 def ruta_segura(ruta):
-    """Normaliza y evita salir de RAIZ con ../"""
-    ruta = os.path.normpath("/" + ruta).lstrip("/")
-    # La raíz de despliegue contiene también el backend y herramientas internas.
-    partes = ruta.lower().split("/")
-    if any(p.startswith(".") or p in {"scripts", "tests", "__pycache__", "node_modules"} for p in partes):
-        return None
-    if partes[-1] in {"dockerfile", "makefile", "procfile"} or partes[-1].endswith(
-            (".py", ".pyc", ".sh", ".pem", ".key", ".sqlite", ".sqlite3", ".db", ".bak", ".log")):
-        return None
-    destino = os.path.join(RAIZ, ruta)
-    if os.path.realpath(destino) != os.path.join(os.path.realpath(RAIZ), ruta):
-        return None
-    return destino
+    return estaticos_visor.resolver_ruta(ruta, RAIZ)
 
 
 # --- imágenes de PISERVI (esquema de vías y foto aérea) ---------------------------------------
@@ -746,10 +716,8 @@ class Handler(BaseHTTPRequestHandler):
                 if ruta == "/datos/status.json":
                     return self._json(resumen)
                 if ruta == "/health":
-                    for nombre in ("index.html","vendor/leaflet-1.9.4/leaflet.js","vendor/leaflet-1.9.4/leaflet.css","paneles-visor.js","visor-fichas.js","visor-render.js","visor-fondos.js","visor-inventario.js","visor-indicadores.js","visor-memoria.js","visor-busqueda.js","visor-capas.js"):
-                        if not os.path.getsize(os.path.join(RAIZ,nombre)):
-                            raise ValueError("Recurso vacío")
-                    return self._json({"estado":"ok", "revision":revision})
+                    return self._json({"estado": "ok", "revision": revision,
+                                       "visor": estaticos_visor.revision_visor(RAIZ)})
                 return self._json(dict(resumen, estado="ok", revision=revision,
                     mcp=metricas_mcp(),gtfs=dict(indices=_estado_indices,redes_en_cache=_redes_gtfs())))
             except (OSError, ValueError, KeyError, TypeError, AttributeError):
@@ -783,69 +751,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._json({"error": "no encontrado", "ruta": ruta}, 404)
         self.sirve_fichero(str(destino))
 
-    # --- estáticos con soporte de Range ---
     def sirve_fichero(self, destino):
-        stat = os.stat(destino)
-        tam = stat.st_size
-        ext = os.path.splitext(destino)[1].lower()
-        ctype = MIME.get(ext, "application/octet-stream")
-        rango = self.headers.get("Range")
-        # Revalidar sin almacenar copias adicionales ni releer varios MB en cada petición.
-        etiqueta = f'W/"{stat.st_mtime_ns:x}-{stat.st_ctime_ns:x}-{tam:x}"'
-        cache = "no-cache" if ext == ".html" or self.path.startswith("/datos/") else "public, max-age=300"
-        previas = {v.strip().removeprefix("W/") for v in self.headers.get("If-None-Match", "").split(",")}
-        if not rango and ("*" in previas or etiqueta[2:] in previas):
-            self.send_response(304)
-            self.send_header("ETag", etiqueta)
-            self.send_header("Cache-Control", cache)
-            self.send_header("Access-Control-Allow-Origin", "*")
-            self.send_header("X-OpenInfraES-Datos", canal_datos.revision())
-            self.end_headers()
-            return
-
-        inicio, fin = 0, tam - 1
-        parcial = False
-        if rango:
-            m = re.match(r"bytes=(\d*)-(\d*)", rango)
-            if m:
-                a, b = m.group(1), m.group(2)
-                if a:
-                    inicio = int(a)
-                    fin = int(b) if b else tam - 1
-                elif b:
-                    inicio = max(0, tam - int(b))
-                fin = min(fin, tam - 1)
-                if inicio > fin or inicio >= tam:
-                    self.send_response(416)
-                    self.send_header("Content-Range", f"bytes */{tam}")
-                    self.send_header("Content-Length", "0")
-                    self.end_headers()
-                    return
-                parcial = True
-
-        longitud = fin - inicio + 1
-        self.send_response(206 if parcial else 200)
-        self.send_header("Content-Type", ctype)
-        self.send_header("Content-Length", str(longitud))
-        self.send_header("Accept-Ranges", "bytes")
-        self.send_header("X-OpenInfraES-Datos", canal_datos.revision())
-        self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("Cache-Control", cache)
-        self.send_header("ETag", etiqueta)
-        if parcial:
-            self.send_header("Content-Range", f"bytes {inicio}-{fin}/{tam}")
-        self.end_headers()
-        if self.command == "HEAD":
-            return
-        with open(destino, "rb") as f:
-            f.seek(inicio)
-            restante = longitud
-            while restante > 0:
-                trozo = f.read(min(1 << 16, restante))
-                if not trozo:
-                    break
-                self.wfile.write(trozo)
-                restante -= len(trozo)
+        return estaticos_visor.sirve_fichero(self, destino)
 
     def do_HEAD(self):
         self.do_GET()
