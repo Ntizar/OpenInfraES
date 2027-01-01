@@ -44,11 +44,14 @@ function iniciarTerritorio(alCambiarProvincia=()=>{}){
      if(!metrics.has(name))metrics.set(name,{name,unit,note,group,fn})
    }
    if(!local){
-     const [tabla,votos]=await Promise.all([cargar('territorio/'+p.fichero),code==='28'?cargar('territorio/13-28m.json'):null])
+     const [extra,tabla,votos]=await Promise.all([cargarComplemento(f=>cargar('territorio/'+f)),cargar('territorio/'+p.fichero),code==='28'?cargar('territorio/13-28m.json'):null])
      const geo={features:Object.keys(tabla.filas).map(codigo=>({properties:{codigo}}))}
-     const mm=municipales({clave:'codigo',municipios:p.municipios},geo,tabla,votos)
+     const mm=municipales({clave:'codigo',municipios:p.municipios},geo,tabla,votos,extra)
      for(const {properties:r} of geo.features)rows[r.codigo]=r
-     for(const [name,[unit,get,note,group]] of Object.entries(mm))incluir(name,unit,note,group,r=>get(r,r.e))
+     for(const [name,[unit,get,note,group,source]] of Object.entries(mm)){
+       incluir(name,unit,note,group,r=>get(r,r.e))
+       if(source)metrics.get(name).source='territorio/'+source
+     }
    }else{
      const gj=await leerPoligonosAtlas({fichero:file})
      for(const {properties:r} of gj.features)rows[r.codigo]={...r}

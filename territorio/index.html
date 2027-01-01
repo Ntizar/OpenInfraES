@@ -19,7 +19,7 @@
 <p><a href="provincias.json">Provincias</a> · <a href="13-28m.json">28M · Madrid</a> · <a href="13-corte.json">Corte de Madrid</a> · <a href="HERMES.md">Guía de desarrollo</a><br>El mapa mantiene la escala de toda la provincia al buscar. El CSV incluye todas las zonas del ámbito seleccionado. Los resultados electorales corresponden al escrutinio difundido por RTVE con datos de Interior. La candidatura más votada en un distrito no determina la alcaldía.</p>
 <a href="28m.json">Recuentos electorales</a> · <a href="../datos/madrid-distritos.geojson">Distritos</a> · <a href="../datos/madrid-barrios.geojson">Barrios</a>
 <script src="espana.js"></script>
-<script src="municipios.js?v=277faba"></script>
+<script src="municipios.js?v=conprel1"></script>
 <script>
 const $=id=>document.getElementById(id), fmt=n=>n==null?'Sin dato':n.toLocaleString('es-ES',{maximumFractionDigits:2})
 const pct=(x,y)=>y?100*x/y:null
@@ -124,8 +124,8 @@ async function json(url){
 }
 async function datosProvincia(meta){
  if(cache.has(meta.codigo))return cache.get(meta.codigo)
- const [geo,tabla,results]=await Promise.all([json(meta.geometria),json(meta.fichero),meta.codigo==='28'?json('13-28m.json'):null])
- const data={meta,geo,metrics:municipales({clave:'cod_ine',municipios:meta.municipios},geo,tabla,results)}
+ const [extra,geo,tabla,results]=await Promise.all([cargarComplemento(json),json(meta.geometria),json(meta.fichero),meta.codigo==='28'?json('13-28m.json'):null])
+ const data={meta,geo,metrics:municipales({clave:'cod_ine',municipios:meta.municipios},geo,tabla,results,extra)}
  if(cache.size>=4)cache.delete(cache.keys().next().value)
  cache.set(meta.codigo,data)
  return data

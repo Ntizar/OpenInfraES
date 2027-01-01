@@ -8,7 +8,7 @@ assert(!/id="btn-(madrid|territorio)"/.test(html))
 assert(!html.includes('zonas-atlas'))
 assert(!read('territorio/visor.js').includes('zonas-atlas'))
 assert(html.includes('id="controles-mapa"'))
-const mock=()=>({querySelector:()=>({}),after(){},prepend(){},dataset:{}})
+const mock=()=>({querySelector:()=>({}),after(){},before(){},prepend(){},dataset:{}})
 const env={document:{createElement:mock},panel:mock(),$:mock,VER_DATOS:'test',
  fetch:async p=>({ok:true,json:()=>json(p.split('?')[0])}),location:{href:'https://example.org/'},URL,
  sinTildes:x=>x,L:{layerGroup:mock},esc:x=>x,CAPAS:[],capas:{},grupos:{},datos:{},conteo:{},elementos:{},controles:new Map(),TEXTO:new Map()}
@@ -26,6 +26,12 @@ async function test(){
  for(const [code,n,count] of scopes){
   const a=await visor.obtener(code,n)
   assert.equal(Object.keys(a.rows).length,count)
+  if(code==="47"){
+   const gasto=a.metrics.get("Presupuesto inicial 2026 por habitante").fn
+   assert.equal(gasto(a.rows["47085"]),22225728/20215)
+   assert.equal(gasto({codigo:"47085",poblacion:0}),null)
+   assert.equal(gasto({codigo:"01002",poblacion:100}),null)
+  }
   assert.equal(new Set([...a.metrics.values()].map(m=>m.id)).size,a.metrics.size)
   const geo=json(a.file)
   for(const m of a.metrics.values()){
