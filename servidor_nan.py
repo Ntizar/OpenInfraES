@@ -532,6 +532,25 @@ class Handler(TransporteMCP, BaseHTTPRequestHandler):
             return self.rpc_mcp()
         if ruta == "/api/transcribir":
             return self._transcribir()
+        if ruta == "/api/proyectos/zona":
+            from scripts.zona_dibujada import consultar, preguntar
+            try:
+                largo = int(self.headers.get("Content-Length") or 0)
+                if not 0 < largo <= 24576:
+                    self.close_connection = True
+                    return self._json({"error":"Zona demasiado grande"}, 413)
+                args = json.loads(self.rfile.read(largo))
+                if not isinstance(args, dict):
+                    raise ValueError("Se necesita un polígono")
+                if args.get("pregunta"):
+                    return self._json(preguntar(args,cerebro()))
+                return self._json(consultar(args,detalle=True))
+            except (TypeError, AttributeError, RecursionError, OverflowError):
+                return self._json({"error":"Revisa las coordenadas y los filtros."},400)
+            except ValueError as exc:
+                return self._json({"error":str(exc)[:140]},400)
+            except OSError:
+                return self._json({"error":"Inventario geográfico no disponible."},503)
         if ruta != "/api/chat":
             self._drena(self.headers.get("Content-Length") or 0)
             return self._json({"error": "endpoint desconocido", "ruta": ruta}, 404)

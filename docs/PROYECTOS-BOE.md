@@ -39,3 +39,13 @@ El visor, /api/proyectos y es.proyectos.buscar aceptan periodo con valores de te
 ## Zonas y preguntas
 
 En PLACSP se seleccionan varias zonas de ejecución desde el mapa o el desplegable. Para quitar una zona se pulsa su etiqueta. La API y MCP admiten nuts=ES300,ES130 (unión de códigos exactos sin duplicados), sector, hito y palabras en cualquier orden dentro de una misma versión. El mapa muestra el recuento antes de seleccionar zonas. La cobertura del BOE se consulta por texto. En NaN el formulario envía la pregunta y los filtros al chat al pulsar Preguntar. La traza indica qué consulta realizó el modelo. En Pages solo hay filtros sobre la muestra local.
+
+## Mi zona
+
+Desde el visor, Mi zona conserva centro y zoom. En Proyectos se abre con Dibuja tu zona. Permite alternar navegación y dibujo, marcar vértices o arrastrar, deshacer, borrar y analizar. La vista estática dirige al servidor de NaN. El dibujo se mantiene en memoria de la página.
+
+POST /api/proyectos/zona admite poligono como anillo simple WGS84 de 3 a 120 pares [longitud, latitud]. Se comprueban inclusiones, borde y cruces, también en líneas multipartes. Un tramo que atraviesa la zona se cuenta aunque sus extremos queden fuera. Se devuelve la geometría publicada completa. Los importes corresponden a actuaciones completas. La selección no mide beneficiarios ni impacto. La herramienta es.proyectos.buscar con poligono utiliza el mismo cálculo. Los filtros de contratación provincial son incompatibles con el polígono.
+
+Se consultan las capas existentes de Hermes (seguridad vial, tramos de carretera, actuaciones ferroviarias, obras y puntos CEF), restauración fluvial del MITECO, Cercanías de Renfe y sanidad del IGN. Consultar procedencia y licencias en el catálogo por identificador. Los puntos CEF se contabilizan aparte. En seguridad vial se conserva la última versión de cada referencia y posición. El periodo por defecto de 24 meses usa fecha de referencia del registro o fin/inicio declarado en restauración fluvial. Mostrar todo el histórico para incluir fichas antiguas o sin fecha. Los equipamientos no están sujetos a ese corte.
+
+La pregunta se resuelve en servidor con los mismos filtros y polígono recalculados en cada turno. Al modelo se envían los recuentos, hasta 25 fichas priorizadas por términos de la pregunta y contexto conversacional acotado, sin geometrías. Si no responde se muestran recuentos directos. El historial se reinicia al cambiar zona o filtros. Para probar sin red, ejecutar python -m unittest scripts.test_zona_dibujada scripts.test_proyectos scripts.test_chat_router.
