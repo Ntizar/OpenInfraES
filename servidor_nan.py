@@ -746,7 +746,7 @@ class Handler(BaseHTTPRequestHandler):
                 if ruta == "/datos/status.json":
                     return self._json(resumen)
                 if ruta == "/health":
-                    for nombre in ("index.html","vendor/leaflet-1.9.4/leaflet.js","vendor/leaflet-1.9.4/leaflet.css","paneles-visor.js","visor-fichas.js","visor-render.js","visor-busqueda.js","visor-capas.js"):
+                    for nombre in ("index.html","vendor/leaflet-1.9.4/leaflet.js","vendor/leaflet-1.9.4/leaflet.css","paneles-visor.js","visor-fichas.js","visor-render.js","visor-fondos.js","visor-busqueda.js","visor-capas.js"):
                         if not os.path.getsize(os.path.join(RAIZ,nombre)):
                             raise ValueError("Recurso vacío")
                     return self._json({"estado":"ok", "revision":revision})

@@ -1,0 +1,23 @@
+# Fondos y luz solar · 1 de enero de 2027
+
+En escritorio, abre Luz solar debajo de los vuelos. En móvil entra en Más. Mueve la hora UTC para explorar el día actual y pulsa Volver a ahora para seguir el reloj. Cerrar el desplegable quita el sombreado y detiene el temporizador. El enlace del visor conserva el fondo y el vuelo. La simulación de luz es local y temporal.
+
+## Límites
+
+El ángulo es la elevación geométrica aproximada del Sol en el centro del mapa. Se calcula con la declinación y la ecuación del tiempo del [modelo armónico de NOAA](https://gml.noaa.gov/grad/solcalc/solareqns.PDF). El naranja señala una transición de ±3 grados alrededor del horizonte. El azul se intensifica hasta −9 grados. La etiqueta de crepúsculo civil cubre de 0 a −6 grados. No representa irradiancia, producción fotovoltaica, iluminación urbana ni observaciones meteorológicas.
+
+## Revisión de fuentes
+
+Se ha contrastado la [lista de España Viva](https://github.com/ManuFrauca/espana-viva/blob/main/FUENTES.md) con las definiciones del visor. Ya hay focos FIRMS, avisos vía Meteoalarm y usos CORINE. Comparar por producto, fecha, resolución y cobertura antes de añadir otro proveedor.
+
+| Candidato pendiente | Utilidad | Comprobación previa |
+|---|---|---|
+| NASA GIBS VIIRS NOAA-20 | Nieve observada en corredores de montaña | Separar nubes, ausencia de datos y antigüedad de cada imagen. La predicción municipal es otro producto. |
+| EUMETSAT Meteosat | Nubes, lluvia y rayos | Verificar servicio, derechos de cada producto, hora de observación y caducidad antes de integrarlo. |
+| NASA Black Marble 2016 | Contexto de iluminación nocturna | Mostrar año y créditos. No inferir consumo eléctrico actual. |
+
+## Mantenimiento
+
+El HTML guarda el estado del enlace. visor-fondos.js controla IGN, vuelos y corte. visor-luz.js crea una capa Leaflet independiente de las capas de datos, con teselas calculadas en el navegador. El control de salud exige el módulo de fondos. El solar se carga al final y es opcional.
+
+Ejecutar python scripts/probar_fondos.py con Chromium de Playwright y el servidor local de validar.yml en el puerto 8765. La prueba bloquea servicios externos. La disponibilidad de las imágenes IGN se comprueba por separado. Revertir el commit completo para restaurar el comportamiento anterior.

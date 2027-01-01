@@ -13,7 +13,7 @@
 <title>Infraestructura de España — OpenInfraES</title>
 <link rel="stylesheet" href="vendor/leaflet-1.9.4/leaflet.css"
       integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="diseno/visor.css?v=7">
+<link rel="stylesheet" href="diseno/visor.css?v=8">
 <meta name="oiesource" content="OIE-2026-Q4J7-FET7-DQGK-WQ3U">
 <link rel="author" href="CANARIO.md">
 </head>
@@ -202,6 +202,7 @@
 <script src="territorio/municipios.js?v=unico1"></script>
 <script src="territorio/capas-locales.js?v=1"></script>
 <script src="territorio/visor.js?v=territorio3"></script>
+<script src="visor-fondos.js?v=1"></script>
 <script src="visor-render.js?v=1"></script>
 <script src="visor-fichas.js?v=1"></script>
 <script src="identidad-capas.js?v=2"></script>
@@ -212,7 +213,7 @@
    VISOR DE OPENINFRAES · un solo fichero, sin build, sin framework.
    El orden de este script ES el orden de dependencias. Si tocas algo, respétalo:
 
-     1. bases y utilidades      IGN(), BASES, nf(), $()            — no dependen de nada
+     1. bases y utilidades      crearFondos(), nf(), $()            — no dependen de nada
      2. datos por zoom          celda(), pasoPuntos(), simplifica  — geometría
      3. ficha y popups          nombreCampo(), abrirFicha()        — pintan atributos
      4. CAPAS                   el array: 79 capas, 15 grupos      — el inventario, `on:false`
@@ -228,28 +229,6 @@
    --------------------------------------------------------------------------------------------- */
 const $ = s => document.querySelector(s);
 const nf = n => (typeof n === "number" ? n.toLocaleString("es-ES", { maximumFractionDigits: 2 }) : n);
-
-const IGN = (c, f) => "https://www.ign.es/wmts/ign-base?request=GetTile&service=WMTS&version=1.0.0&layer=" +
-  c + "&style=default&tilematrixset=GoogleMapsCompatible&tilematrix={z}&tilerow={y}&tilecol={x}&format=" + f;
-const BASES_PNOA = "https://www.ign.es/wmts/pnoa-ma?layer=OI.OrthoimageCoverage&style=default" +
-  "&tilematrixset=EPSG:3857&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image/jpeg" +
-  "&TileMatrix={z}&TileCol={x}&TileRow={y}";
-/* Dos mapas base, los dos del IGN: líneas (IGNBaseTodo sin fondo: toponimia, relieve y límites,
-   sin el relleno del ráster, que tapa las capas) y la ortofoto PNOA. Sin teselas de
-   OpenStreetMap: el fondo de OSM no era nuestro, tiene política de uso y no aporta nada que el
-   IGN no dé mejor en España. */
-function fondoIGN(servicio, capa) {
-  return "https://www.ign.es/wmts/" + servicio + "?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=" +
-    capa + "&STYLE=default&FORMAT=image/jpeg&TILEMATRIXSET=GoogleMapsCompatible&TILEMATRIX={z}&TILECOL={x}&TILEROW={y}";
-}
-const BASES = {
-  lineas: ["IGN líneas", IGN("IGNBaseTodo-nofondo", "image/png")],
-  orto: ["IGN ortofoto (PNOA)", BASES_PNOA],
-  mtn: ["Mapa Topográfico Nacional", fondoIGN("mapa-raster","MTN")],
-  mtn50: ["MTN50 · primera edición", fondoIGN("primera-edicion-mtn","mtn50-edicion1")],
-  mtn25: ["MTN25 · primera edición", fondoIGN("primera-edicion-mtn","mtn25-edicion1")],
-  catastrones: ["Catastrones históricos", fondoIGN("primera-edicion-mtn","catastrones")]
-};
 
 const trazos = new SvgTrazos({ padding: 0.15, tolerance: 17 });
 
@@ -542,19 +521,6 @@ mapa.on("click", e => {
     }
   }
 });
-
-let capaBase = null;
-function ponerBase(k) {
-  const [nombre, url] = BASES[k] || BASES.lineas;
-  if (capaBase) mapa.removeLayer(capaBase);
-  capaBase = L.tileLayer(url, {
-    attribution: "© IGN · CC BY 4.0 · datos: REE / MITMA / MITECO / CSN / CORES / Enagás",
-    maxNativeZoom: ["mtn50","mtn25","catastrones","mtn"].includes(k) ? 16 : 18, maxZoom: 19,
-    updateWhenZooming: true, keepBuffer: 4
-  }).addTo(mapa);
-  capaBase.bringToBack();
-  document.documentElement.dataset.base = BASES[k] ? k : "lineas";
-}
 
 /* ---------------- ficha ---------------- */
 const OCULTAS = new Set(["imagen", "slug","verif","id","fid","OBJECTID","objectid","claves","fuentes",
@@ -3687,62 +3653,8 @@ const cargaAmbitos=fetch("datos/ambitos.json?v=" + VER_DATOS)
 let tAmbito = 0;
 mapa.on("moveend", () => { clearTimeout(tAmbito); tAmbito = setTimeout(aplicaAmbito, 250); });
 
-const sel = $("#base");
-Object.entries(BASES).forEach(([k, v]) => {
-  const o = document.createElement("option");
-  o.value = k; o.textContent = v[0]; if (k === "lineas") o.selected = true;
-  sel.appendChild(o);
-});
-const vuelos = new Map([
-  ["AMS_1956-1957","Americano · 1956–1957"],
-  ["Interministerial_1973-1986","Interministerial · 1973–1986"],
-  ["Nacional_1981-1986","Nacional · 1981–1986"],
-  ["OLISTAT","OLISTAT · 1997–1998"], ["SIGPAC","SIGPAC · 1997–2003"],
-  ...Array.from({length:21},(_,i)=>["PNOA"+(2004+i),"PNOA · "+(2004+i)])
-]);
-const vuelo = document.getElementById("vuelo"), corte = document.getElementById("corte");
-const comparar = document.getElementById("comparar-vuelo");
-let vueloActivo = null;
-for (const [id,label] of vuelos) vuelo.add(new Option(label,id));
-function recortarVuelo() {
-  if (!vueloActivo) return;
-  const origen = mapa.containerPointToLayerPoint([0,0]);
-  const tam = mapa.getSize(), x = origen.x, y = origen.y;
-  const fin = Math.round(tam.x*Number(corte.value)/100);
-  const pane = mapa.getPane("vueloPane");
-  pane.style.clipPath = `polygon(${x}px ${y}px,${x+fin}px ${y}px,${x+fin}px ${y+tam.y}px,${x}px ${y+tam.y}px)`;
-  comparar.style.left = fin+"px";
-  corte.setAttribute("aria-valuetext",corte.value+"% histórico");
-}
-function ponerVuelo(id) {
-  if (vueloActivo) mapa.removeLayer(vueloActivo);
-  vueloActivo = null;
-  vuelo.value = vuelos.has(id) ? id : "";
-  comparar.hidden = !vuelo.value;
-  if (!vuelo.value) return;
-  sel.value = "orto";
-  ponerBase("orto");
-  const pane = mapa.getPane("vueloPane") || mapa.createPane("vueloPane");
-  pane.style.zIndex = 280;
-  pane.style.pointerEvents = "none";
-  comparar.querySelector("span").textContent = vuelos.get(id);
-  vueloActivo = L.tileLayer.wms("https://www.ign.es/wms/pnoa-historico",{
-    pane:"vueloPane",layers:id,format:"image/png",transparent:false,version:"1.1.1",
-    crs:L.CRS.EPSG4326,uppercase:true,maxZoom:19,updateWhenZooming:false,
-    attribution:"PNOA histórico © IGN · CC BY 4.0"
-  });
-  const actual = vueloActivo;
-  actual.on("tileerror",()=>{if (actual===vueloActivo) comparar.querySelector("span").textContent="Error de carga · "+vuelos.get(id);});
-  recortarVuelo();
-  actual.addTo(mapa);
-}
-mapa.on("move resize zoomend",recortarVuelo);
-corte.oninput = recortarVuelo;
-vuelo.onchange = () => ponerVuelo(vuelo.value);
-comparar.querySelector("button").onclick = () => ponerVuelo("");
-sel.addEventListener("change", e => {ponerVuelo(""); ponerBase(e.target.value);});
+const { BASES, sel, vuelo, corte, ponerBase, ponerVuelo } = crearFondos(mapa, L);
 
-ponerBase("lineas");
 
 /* ---------------- motor ---------------- */
 const POPUP = L.popup({ maxWidth: 348, minWidth: 302, autoPanPadding: [26, 26] });
@@ -6219,12 +6131,12 @@ function aplicarUrl() {
     estado();
   }
   const b = p.get("b"), t = p.get("t");
-  if (b) { sel.value = b; ponerBase(b); }
+  if (b) ponerBase(b);
   if (t) document.documentElement.dataset.tema = t;
   if (p.has("vuelo")) {
     corte.value = p.get("corte") || "50";
     ponerVuelo(p.get("vuelo"));
-  } else if (vueloActivo) ponerVuelo("");
+  } else if (vuelo.value) ponerVuelo("");
   const pu = p.get("p");
   if (pu) {
     const [pla, plo, pr] = pu.split(",").map(Number);
@@ -6794,5 +6706,6 @@ document.getElementById("btn-galileo").onclick=()=>{
   };
 })();
 </script>
+<script src="visor-luz.js?v=1"></script>
 </body>
 </html>
