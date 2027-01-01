@@ -284,6 +284,24 @@ function indexar(c, feats) {
   }
 }
 
+// Una consulta por servicio al encender varias capas juntas. Fijar TIME evita
+// mezclar dos pasadas del satélite al mover el mapa.
+const consultasWms = new Map();
+async function fechaWms(c) {
+  if (!consultasWms.has(c.url)) {
+    const peticion = fetch(c.url+"?service=WMS&request=GetCapabilities", {signal:AbortSignal.timeout(15000)})
+      .then(r=>{if(!r.ok) throw Error(r.status); return r.text()})
+      .then(xml=>new DOMParser().parseFromString(xml,"application/xml"))
+      .finally(()=>consultasWms.delete(c.url));
+    consultasWms.set(c.url,peticion);
+  }
+  const doc = await consultasWms.get(c.url);
+  const nombre = [...doc.querySelectorAll("Layer > Name")].find(n=>n.textContent===c.wmsCapa);
+  const fecha = nombre?.parentElement.querySelector('Dimension[name="time"]')?.getAttribute("default");
+  if (!Number.isFinite(Date.parse(fecha))) throw Error("Fecha WMS desconocida");
+  return new Date(fecha).toISOString();
+}
+
 function cargar(c) {
   if (c.coleccion || c.tipo==="tm") return;
   if (c.__cargada || c.__cargando) return;
@@ -385,6 +403,7 @@ function cargar(c) {
       zIndex: c.zIndex != null ? c.zIndex : 350
     }) : L.tileLayer.wms(c.url, {
       pane:"wmsPane", maxZoom:19, updateWhenZooming:false,
+      maxNativeZoom: c.zoomNativo ?? 19,
       layers: c.wmsCapa,
       format: c.formato || "image/png",
       transparent: true,
@@ -411,9 +430,27 @@ function cargar(c) {
     });
     identidadCapas.teselas(capa,fecha=>avisarCopia(c,fecha));
     cargaVisor.teselas(capa, c.label);
-    capas[c.id].addLayer(capa);
     const el = document.getElementById("n-" + c.id);
-    if (el) el.textContent = c.servicioArcgis ? "teselas" : "WMS";
+    if (c.tiempoWms) {
+      c.fechaWms = null;
+      const consulta = c.consultaWms = fechaWms(c);
+      consulta.then(fecha=>{
+        if (!c.__encendida || !c.__cargada || consulta!==c.consultaWms) return;
+        c.fechaWms = fecha;
+        capa.setParams({time:fecha},true);
+        capas[c.id].addLayer(capa);
+        if (el) el.textContent = fecha.slice(11,16)+" UTC";
+        actualizarLeyenda();
+      }).catch(()=>{
+        if (!c.__encendida || consulta!==c.consultaWms) return;
+        c.__error="No se pudo verificar la hora del satélite.";
+        if (el) el.textContent="Sin hora";
+        actualizarLeyenda();
+      });
+    } else {
+      capas[c.id].addLayer(capa);
+      if (el) el.textContent = c.servicioArcgis ? "teselas" : "WMS";
+    }
     conteo[c.id] = 0;
     return;
   }

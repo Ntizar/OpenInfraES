@@ -85,6 +85,7 @@ def _parsea_visor() -> dict[str, dict]:
             "zoom_min": _campo(b, "zoomMin"),
             "url": _campo(b, "url"),
             "wmsCapa": _campo(b, "wmsCapa"),
+            "nota": _campo(b, "nota"),
             "atribucion": _campo(b, "atribucion"),
             "plantilla": _campo(b, "plantilla"),
             "servicioArcgis": _campo(b, "servicioArcgis"),
@@ -216,6 +217,8 @@ def construir() -> dict:
             "features": None, "kb": base.get("kb"), "caducado": base.get("caducado"),
             "en_catalogo": bool(base),
             **(servicio_imagen(v) if v["tipo"] == "wms" else {}),
+            **({"organismo": "EUMETSAT", "oficial": True, "descripcion": v["nota"]}
+               if v["url"] == "https://view.eumetsat.int/geoserver/wms" else {}),
             **({"tipo":"raster-local","url_producto":v.get("url"),"url_wms":None,"es_wms":False,"organismo":"IGN/CNIG","oficial":True} if v.get("tipo")=="raster-local" else {}),
         })
 
