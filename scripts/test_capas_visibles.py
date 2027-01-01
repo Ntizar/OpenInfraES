@@ -8,6 +8,43 @@ from scripts import mcp_openinfra as m
 ROOT = Path(__file__).resolve().parents[1]
 
 class Visibilidad(unittest.TestCase):
+    def test_inventario_coincide_con_el_visor(self):
+        from scripts.catalogo_ia import _parsea_visor
+        visor = _parsea_visor()
+        doc = json.loads((ROOT / "datos/capas.json").read_text(encoding="utf-8"))
+        filas = doc["capas"]
+        self.assertEqual(len(filas), len(visor))
+        self.assertEqual(doc["_meta"]["capas"], len(filas))
+        self.assertEqual({x["id"] for x in filas}, set(visor))
+        for x in filas:
+            for clave in ("grupo", "subgrupo", "fichero"):
+                self.assertEqual(x[clave], visor[x["id"]][clave], (x["id"], clave))
+
+    def test_servicios_de_imagen_mcp(self):
+        from scripts.catalogo_ia import _parsea_visor
+        visor = _parsea_visor()
+        doc = json.loads((ROOT / "datos/capas.json").read_text(encoding="utf-8"))
+        filas = {x["id"]: x for x in doc["capas"]}
+        respuesta = m.t_capa_lista({"limit": 1000, "campos": False})
+        api = {x["id"]: x for x in respuesta["structuredData"]["capas"]}
+        for cid, v in visor.items():
+            if v["tipo"] != "wms":
+                continue
+            with self.subTest(capa=cid):
+                arc = bool(v["servicioArcgis"])
+                self.assertEqual(filas[cid]["es_wms"], not arc)
+                for x in (filas[cid], api[cid]):
+                    if arc:
+                        self.assertEqual(x["protocolo"], "ArcGIS REST")
+                        self.assertEqual(x["url_arcgis"], v["servicioArcgis"])
+                        self.assertEqual(x["arcgis_capa"], int(v["arcgisCapa"]))
+                        self.assertIsNone(x.get("url_wms"))
+                    else:
+                        self.assertEqual(x["protocolo"], "WMS")
+                        self.assertEqual(x["url_wms"], v["url"])
+                        self.assertTrue(x["wms_capa"])
+                        self.assertEqual(x["wms_capa"], v["wmsCapa"])
+
     def test_todas_las_capas_tienen_tema_y_subtema(self):
         from scripts.catalogo_ia import _parsea_visor
         for cid, c in _parsea_visor().items():

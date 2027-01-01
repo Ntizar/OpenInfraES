@@ -94,6 +94,10 @@ def _parsea_visor() -> dict[str, dict]:
             "zoom_min": _campo(b, "zoomMin"),
             "url": _campo(b, "url"),
             "wmsCapa": _campo(b, "wmsCapa"),
+            "atribucion": _campo(b, "atribucion"),
+            "plantilla": _campo(b, "plantilla"),
+            "servicioArcgis": _campo(b, "servicioArcgis"),
+            "arcgisCapa": _campo(b, "arcgisCapa"),
             "on": _campo(b, "on") == "true",
         }
     return out
@@ -127,6 +131,42 @@ def _clave(campos: list[str] | None) -> str | None:
         if c in TERRITORIAL:
             return TERRITORIAL[c]
     return None
+
+
+def servicio_imagen(v):
+    """El visor reutiliza el renderizador de imágenes para dos protocolos."""
+    if v.get("servicioArcgis"):
+        return dict(protocolo="ArcGIS REST", es_wms=False, url_wms=None,
+                    wms_capa=None, url_arcgis=v["servicioArcgis"],
+                    arcgis_capa=int(v["arcgisCapa"]))
+    return dict(protocolo="WMS", es_wms=True, url_wms=v.get("url"),
+                wms_capa=v.get("wmsCapa"))
+
+
+def procedencia_vista(cid, v):
+    """Referencia del visor, independiente del dictamen de licencia del catálogo."""
+    tipo = v.get("tipo")
+    if tipo == "tm":
+        # Rutas del cliente transporte-mapa.js, incluida la red de baja resolución.
+        archivos = {
+            "tm-paradas": ["stops.pmtiles"], "tm-bus": ["lines.pmtiles"],
+            "tm-ferry": ["lines.pmtiles"], "tm-rail": ["lines.pmtiles", "red-baja.pmtiles"],
+            "tm-aereo": ["aereo.geojson"],
+        }
+        if cid not in archivos:
+            return {}
+        return {"clase": "transporte", "atribucion": "AECFA · arcos generados" if cid == "tm-aereo" else "NAP · MITRAMS",
+                "url": "https://ntizar.github.io/gtfs-espana/", "recursos": archivos[cid]}
+    if tipo == "wms":
+        clase = "ArcGIS REST" if v.get("servicioArcgis") else "WMS"
+    elif tipo == "raster-local":
+        clase = "producto local"
+    elif tipo == "xyz" and v.get("plantilla") and not v.get("fichero"):
+        clase = "teselas"
+    else:
+        return {}
+    return {"clase": clase, "atribucion": v.get("atribucion"),
+            "url": v.get("plantilla") if tipo == "xyz" else v.get("url")}
 
 
 def construir() -> dict:
@@ -177,15 +217,21 @@ def construir() -> dict:
             "id": cid, "etiqueta": v.get("etiqueta") or base.get("titulo") or cid,
             "grupo": v.get("grupo") or "otros", "subgrupo": v.get("subgrupo"),
             "busqueda": v.get("busqueda"), "tipo": "wms", "color": v.get("color"),
-            "fichero": None, "url_wms": v.get("url"), "wms_capa": v.get("wmsCapa"),
+            "fichero": None,
             "campos": [], "clave_territorial": None, "verbos": [],
             "organismo": base.get("organismo"), "oficial": base.get("oficial"),
             "jerarquia": base.get("jerarquia"),
             "licencia": (base.get("licencia") or {}).get("estado"),
             "features": None, "kb": base.get("kb"), "caducado": base.get("caducado"),
-            "en_catalogo": bool(base), "es_wms": True,
+            "en_catalogo": bool(base),
+            **(servicio_imagen(v) if v["tipo"] == "wms" else {}),
             **({"tipo":"raster-local","url_producto":v.get("url"),"url_wms":None,"es_wms":False,"organismo":"IGN/CNIG","oficial":True} if v.get("tipo")=="raster-local" else {}),
         })
+
+    for capa in capas:
+        referencia = procedencia_vista(capa["id"], visor[capa["id"]])
+        if referencia:
+            capa["procedencia"] = referencia
 
     grupos = {}
     for c in capas:

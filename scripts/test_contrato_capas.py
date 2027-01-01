@@ -38,7 +38,15 @@ class ContratoCapas(unittest.TestCase):
                 continue
             if c["tipo"] == "wms" or (c["tipo"] == "xyz" and not c.get("fichero")):
                 self.assertIsNone(c.get("features"))
-                self.assertTrue(c.get("url_wms") or c["tipo"] == "xyz")
+                if visor[cid].get("servicioArcgis"):
+                    self.assertEqual(c["url_arcgis"], visor[cid]["servicioArcgis"])
+                    self.assertEqual(c["arcgis_capa"], int(visor[cid]["arcgisCapa"]))
+                    self.assertFalse(c["es_wms"])
+                elif c["tipo"] == "xyz":
+                    self.assertTrue(c["procedencia"]["url"])
+                else:
+                    self.assertTrue(c["url_wms"])
+                    self.assertTrue(c["wms_capa"])
                 continue
             with self.subTest(capa=cid):
                 for k in ("grupo", "tipo", "etiqueta"):
@@ -66,3 +74,15 @@ class ContratoCapas(unittest.TestCase):
             self.assertTrue(seleccion)
             self.assertEqual(seleccion, [i for i, f in enumerate(plantas)
                                         if f["properties"].get("technology_normalized") == tec])
+
+    def test_procedencia_de_vistas_sin_ficha(self):
+        respuesta = mcp.t_capa_lista({"limit": 1000, "campos": False})
+        filas = {x["id"]: x for x in respuesta["structuredData"]["capas"]}
+        for vista in leer("datos/capas.json")["capas"]:
+            if vista["en_catalogo"]:
+                continue
+            with self.subTest(capa=vista["id"]):
+                ref = vista["procedencia"]
+                self.assertTrue(ref["atribucion"].strip())
+                self.assertTrue(ref["url"].startswith("https://"))
+                self.assertEqual(ref, filas[vista["id"]]["procedencia"])
