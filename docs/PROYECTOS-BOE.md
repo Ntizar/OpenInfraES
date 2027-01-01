@@ -35,3 +35,7 @@ Medianas de siete consultas en caliente sin red ni arranque. Comparación de con
 ## Histórico bajo demanda
 
 El visor, /api/proyectos y es.proyectos.buscar aceptan periodo con valores de texto 12, 24 (predeterminado), 60 y todo. Se cuentan meses naturales desde hoy en UTC, con fecha de corte inclusiva. En PLACSP cuenta la actualización y en BOE la fecha publicada. Los filtros y recuentos se limitan al periodo y la búsqueda ignora textos de versiones anteriores al corte. Abrir la ficha recupera todas las versiones del expediente. Para localizar proyectos sin actividad reciente seleccionar Todo el histórico o pasar periodo=todo. La muestra estática conserva estos filtros en el navegador. El archivo completo sigue disponible en el volumen sin caducidad automática.
+
+## Zonas y preguntas
+
+En PLACSP se seleccionan varias zonas de ejecución desde el mapa o el desplegable. Para quitar una zona se pulsa su etiqueta. La API y MCP admiten nuts=ES300,ES130 (unión de códigos exactos sin duplicados), sector, hito y palabras en cualquier orden dentro de una misma versión. El mapa muestra el recuento antes de seleccionar zonas. La cobertura del BOE se consulta por texto. En NaN el formulario envía la pregunta y los filtros al chat al pulsar Preguntar. La traza indica qué consulta realizó el modelo. En Pages solo hay filtros sobre la muestra local.

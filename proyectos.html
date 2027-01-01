@@ -15,21 +15,35 @@ h2{font-size:19px;margin:7px 0}strong{color:var(--ambar)}
 button,summary{cursor:pointer}summary{padding:10px 0}
 div{border-left:2px solid var(--borde-fuerte);padding-left:12px;margin:12px 0}
 #estado{margin:22px 0 8px}footer{justify-content:center}
+#filtros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#filtros :is(input,select,button){width:100%;box-sizing:border-box;min-height:44px}
+#q{grid-column:1/-1;font-size:16px}
+#activas button{color:var(--ambar);border-color:var(--ambar)}
+#activas:not(:empty){margin-top:12px}
+#asistente{border:1px solid var(--borde);padding:4px 14px;border-radius:12px;margin:12px 0}
+#asistente form{display:flex;flex-wrap:wrap;gap:8px}
+#respuesta{white-space:pre-wrap;color:var(--tinta)}
+@media(max-width:640px){#filtros{grid-template-columns:repeat(2,minmax(0,1fr))}body.viaje{padding:14px}}
 </style>
 <body class="viaje">
 <nav><a href="./">← OpenInfraES · Visor</a><a href="proyectos.json" download>Descargar datos verificados</a></nav>
 <h1>Proyectos e inversiones</h1>
 <p>Muestra del BOE y de la contratación pública española. El periodo se aplica al último hito registrado. Abre una ficha para ver todas sus versiones. La situación actual puede haber cambiado.</p>
-<section>
+<section id="filtros">
 <select id="modo" aria-label="Colección"><option>Verificados</option><option>BOE por revisar</option><option selected>PLACSP</option></select>
 <select id="periodo" aria-label="Última actividad">
 <option value="12">Últimos 12 meses</option><option value="24" selected>Últimos 24 meses</option>
 <option value="60">Últimos 5 años</option><option value="todo">Todo el histórico</option>
 </select>
-<input type="search" id="q" maxlength="150" placeholder="Buscar obra, territorio, empresa o expediente" aria-label="Buscar">
+<input type="search" id="q" maxlength="150" placeholder="Buscar por palabras, CPV o expediente" aria-label="Buscar">
 <select id="sector" aria-label="Sector"></select>
+<select id="hito" aria-label="Estado del expediente"></select>
 <select id="zona" aria-label="Territorio"></select><button id="limpiar">Limpiar</button>
 </section>
+<section id="activas" aria-label="Zonas activas"></section>
+<details id="asistente" hidden><summary>Preguntar sobre estos proyectos</summary>
+<form><input type="text" id="pregunta" required maxlength="250" placeholder="¿Qué obras de carreteras hay?" aria-label="Pregunta sobre proyectos"><button>Preguntar</button></form>
+<p id="respuesta" role="status"></p></details>
 <details id="territorio" hidden><summary>Mapa de expedientes por territorio</summary>
 <p id="cobertura"></p>
 <svg id="mapa" viewBox="0 0 500 390" style="display:block;max-height:350px;width:100%;stroke:var(--suave);stroke-width:.7" aria-label="Expedientes por zona de ejecución"></svg>
@@ -38,10 +52,34 @@ div{border-left:2px solid var(--borde-fuerte);padding-left:12px;margin:12px 0}
 <p id="estado" role="status"></p><main></main>
 <footer><button id="anterior">Anterior</button><span id="pagina"></span><button id="siguiente">Siguiente</button></footer>
 <script type="module">
-import {dibujar} from './proyectos-mapa.js';
+import {dibujar} from './proyectos-mapa.js?v=2';
 const el=id=>document.getElementById(id), main=document.querySelector('main');
 const zona=el('zona'), periodo=el('periodo');
 const modo=el('modo'), sector=el('sector'), q=el('q');
+const activas=new Set(), hito=el('hito'), asistente=el('asistente');
+let consulta, dialogo;
+asistente.querySelector('form').onsubmit=async e=>{
+  e.preventDefault();
+  const pregunta=el('pregunta').value.trim();
+  if(!pregunta||!consulta)return;
+  dialogo?.abort();
+  dialogo=new AbortController();
+  const {signal}=dialogo;
+  const texto=el('respuesta');
+  const contexto=JSON.stringify(consulta);
+  if(contexto.length+pregunta.length>500){texto.textContent='Reduce la pregunta o el número de filtros.';return}
+  texto.textContent='Consultando expedientes…';
+  try{
+    const r=await fetch('api/chat',{method:'POST',headers:{'Content-Type':'application/json'},signal,
+      body:JSON.stringify({q:'Consulta es.proyectos.buscar con los filtros de proyectos '+contexto+'. '+pregunta})});
+    if(!r.ok)throw Error();
+    const datos=await r.json();
+    if(!datos.texto)throw Error();
+    const llamada=datos.traza?.find(t=>t.herramienta==='es.proyectos.buscar'&&!t.error);
+    const aviso=llamada?'Consulta MCP · '+llamada.resumen.split('\n')[0]+'\nFiltros utilizados · '+Object.values(llamada.argumentos||{}).join(' · '):'El chat no ha confirmado una consulta de expedientes.';
+    if(!signal.aborted)texto.textContent=aviso+'\n\n'+datos.texto;
+  }catch{if(!signal.aborted)texto.textContent='No se ha podido consultar el chat. Vuelve a intentarlo.'}
+};
 const euros=new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'});
 const fuente=()=>['boe','radar','placsp'][modo.selectedIndex];
 let pagina=0, peticion, espera, mapa;
@@ -66,7 +104,7 @@ async function datos(args,signal){
   const res=await fetch('api/proyectos?'+new URLSearchParams(args),{signal});
   if(res.status===404){
     // GitHub Pages solo conserva las muestras acotadas del repositorio.
-    const {estatica}=await import('./proyectos-estatica.js');
+    const {estatica}=await import('./proyectos-estatica.js?v=2');
     return estatica(args);
   }
   if(!res.ok)throw Error();
@@ -103,11 +141,19 @@ function opciones(control,titulo,items){
 }
 function verMapa(){
   if(!mapa||!el('territorio').open||el('territorio').hidden)return;
-  dibujar(mapa,k=>{zona.value=zona.value===k?'':k;zona.onchange()});
+  dibujar(mapa,alternar,activas);
 }
 el('territorio').ontoggle=verMapa;
+function alternar(k){
+  if(activas.has(k))activas.delete(k);else activas.add(k);
+  zona.value='';pagina=0;mapa=null;abrir();
+}
+zona.onchange=()=>{if(zona.value)alternar(zona.value)};
+
 async function abrir(){
   clearTimeout(espera);
+  dialogo?.abort();el('respuesta').textContent='';consulta=null;
+  el('activas').replaceChildren();
   peticion?.abort();
   peticion=new AbortController();
   const {signal}=peticion, origen=fuente();
@@ -116,9 +162,20 @@ async function abrir(){
   document.querySelector('footer').style.display='none';
   el('estado').textContent='Consultando publicaciones…';
   try{
-    const r=await datos({fuente:origen,periodo:periodo.value,inicio:pagina*12,limite:12,buscar:q.value.trim(),sector:sector.value,nuts:zona.value},signal);
+    const filtros={fuente:origen,periodo:periodo.value,buscar:q.value.trim(),sector:sector.value,hito:hito.value,nuts:[...activas].join(',')};
+    const r=await datos({...filtros,inicio:pagina*12,limite:12},signal);
     if(signal.aborted)return;
-    opciones(zona,'Todos los territorios',r.zonas.sort((a,b)=>a[1].localeCompare(b[1])));
+    consulta=Object.fromEntries(Object.entries(filtros).filter(([,v])=>v));
+    asistente.hidden=!!r.estatica;
+    const nombres=new Map(r.zonas);
+    opciones(zona,activas.size?'Añadir zona':'Todas las zonas',r.zonas.sort((a,b)=>a[1].localeCompare(b[1])).filter(([k])=>!activas.has(k)).map(([k,v])=>[k,v+' · '+(r.mapa[k]||0)]));
+    for(const k of activas){
+      const quitar=add(el('activas'),'button',(nombres.get(k)||k)+' · '+(r.mapa[k]||0)+' ×');
+      quitar.setAttribute('aria-label','Quitar '+(nombres.get(k)||k));
+      quitar.onclick=()=>alternar(k);
+    }
+    opciones(hito,'Todos los estados',r.hitos.map(s=>[s,s]));
+    hito.hidden=origen==='radar';
     opciones(sector,'Todos los sectores',r.sectores.map(s=>[s,s]));
     if(JSON.stringify(mapa)!==JSON.stringify(r.mapa)){
       mapa=r.mapa;verMapa();
@@ -126,6 +183,7 @@ async function abrir(){
     const total=Math.ceil(r.total/12);
     el('estado').textContent=(r.estatica?'Muestra estática · ':'')+r.total+
       ({placsp:' expedientes · PLACSP · Sectores automáticos',radar:' anuncios por revisar · BOE',boe:' proyectos verificados · BOE'})[origen];
+    if(r.total===1)el('estado').textContent=el('estado').textContent.replace('expedientes','expediente').replace('anuncios','anuncio').replace('proyectos verificados','proyecto verificado');
     if(r.control&&origen!=='boe'){
       const fuentes=origen==='placsp'?['643','1044']:['boe'];
       const cortes=fuentes.map(k=>(k==='boe'?'BOE':k==='643'?'Perfiles':'Agregadas')+' · '+(r.control[k]||'muestra inicial'));
@@ -143,9 +201,9 @@ async function abrir(){
     el('anterior').disabled=!pagina;el('siguiente').disabled=pagina+1>=total;
   }catch{if(!signal.aborted)el('estado').textContent='Error de lectura. Recarga para reintentar.'}
 }
-periodo.onchange=modo.onchange=()=>{sector.value=zona.value='';pagina=0;abrir()};
+periodo.onchange=modo.onchange=()=>{activas.clear();mapa=null;sector.value=hito.value=zona.value='';pagina=0;abrir()};
 q.oninput=()=>{peticion?.abort();clearTimeout(espera);pagina=0;espera=setTimeout(abrir,220)};
-zona.onchange=sector.onchange=()=>{pagina=0;abrir()};
+hito.onchange=sector.onchange=()=>{pagina=0;abrir()};
 el('limpiar').onclick=()=>{q.value='';periodo.value='24';modo.onchange()};
 for(const [id,n] of [['anterior',-1],['siguiente',1]])el(id).onclick=()=>{pagina+=n;abrir();scrollTo(0,0)};
 abrir();

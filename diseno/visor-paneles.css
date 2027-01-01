@@ -539,7 +539,8 @@ html[data-tema="claro"] :is(#panel-dato,#capas,#territorial) :is(summary,.carpet
 html:not([data-tema=claro]) #mov-map .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) saturate(.5) brightness(.85)}
 @media(max-width:720px){:is(#trafico-dgc,#gal-panel) select{font-size:16px}}
 
-#luz-solar { margin-top:5px; font-size:13px; color:var(--tinta); }
+.grupo.cerrado #luz-solar { display:none; }
+#luz-solar { padding:2px 10px 6px; margin-top:5px; font-size:13px; color:var(--tinta); }
 #luz-solar summary { cursor:pointer; padding:7px 4px; }
 #luz-solar summary::marker { color:#f58b36; }
 #luz-solar input { width:100%; margin:0; height:32px; accent-color:#f58b36; }

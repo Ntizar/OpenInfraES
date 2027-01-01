@@ -183,19 +183,24 @@ def consultar(args, visor=False):
     with closing(conectar()) as db:
         db.execute("BEGIN")
         if q:
-            if (
-                len(q) >= 3
-                and not any(c in q for c in "%_")
-                and db.execute(
-                    "SELECT 1 FROM sqlite_master WHERE name='busqueda'"
-                ).fetchone()
-            ):
-                where += """ AND a.clave IN (SELECT v.clave FROM busqueda b CROSS JOIN versiones v
-                    ON v.pk=b.rowid WHERE b.texto LIKE ? AND v.fuente=? AND v.fecha>=?)"""
-                params.extend(["%" + q + "%", fuente, desde])
+            # Todos los términos deben figurar en la misma versión. Usar el más
+            # largo en el índice y verificar literalmente el resto.
+            palabras = sorted(set(q.split()), key=lambda x: (-len(x), x))
+            primera = palabras[0]
+            tabla = "versiones v"
+            if len(primera) >= 3 and not any(c in primera for c in "%_") and db.execute(
+                "SELECT 1 FROM sqlite_master WHERE name='busqueda'"
+            ).fetchone():
+                tabla = "busqueda b CROSS JOIN versiones v ON v.pk=b.rowid"
+                condicion = "b.texto LIKE ?"
+                params.append("%" + primera + "%")
             else:
-                where += " AND a.clave IN (SELECT clave FROM versiones WHERE fuente=? AND instr(texto,?)>0 AND fecha>=?)"
-                params.extend([fuente, q, desde])
+                condicion = "instr(v.texto,?)>0"
+                params.append(primera)
+            condicion += " AND instr(v.texto,?)>0" * (len(palabras)-1)
+            params.extend(palabras[1:])
+            where += f" AND a.clave IN (SELECT v.clave FROM {tabla} WHERE {condicion} AND v.fuente=? AND v.fecha>=?)"
+            params.extend([fuente, desde])
         if visor:
             salida["control"] = dict(db.execute("SELECT origen,dia FROM control"))
             salida["zonas"] = list(
@@ -204,6 +209,9 @@ def consultar(args, visor=False):
                     (fuente, desde),
                 )
             )
+            salida["hitos"] = [r[0] for r in db.execute(
+                "SELECT DISTINCT hito FROM actuales WHERE fuente=? AND fecha>=? ORDER BY hito",
+                (fuente, desde))]
             salida["sectores"] = [
                 r[0]
                 for r in db.execute(
@@ -220,15 +228,14 @@ def consultar(args, visor=False):
                     params,
                 )
             )
-        if args.get("nuts"):
-            where += " AND a.nuts=?"
-            params.append(args["nuts"])
+        zonas = sorted({z.strip().upper() for z in args.get("nuts", "").split(",") if z.strip()})
+        if len(zonas)>100:
+            raise ValueError("Demasiadas zonas")
+        if zonas:
+            where += " AND a.nuts IN (" + ",".join("?" for _ in zonas) + ")"
+            params.extend(zonas)
         if visor:
-            salida["total"] = (
-                salida["mapa"].get(args["nuts"], 0)
-                if args.get("nuts")
-                else sum(salida["mapa"].values())
-            )
+            salida["total"] = sum(salida["mapa"].get(k,0) for k in zonas) if zonas else sum(salida["mapa"].values())
         else:
             salida["total"] = db.execute(
                 "SELECT count(*) FROM actuales a WHERE " + where, params

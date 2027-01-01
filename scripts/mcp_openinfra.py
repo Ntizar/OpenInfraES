@@ -6873,7 +6873,7 @@ def t_proyectos(args):
     except (ValueError, KeyError, TypeError, OSError, AttributeError):
         return error(nombre, "Revisa los filtros y la disponibilidad de la colección.")
     filas = datos["resultados"]
-    texto = [f"Muestra parcial · {datos['fuente']} · {datos['desde'] or 'Todo el histórico'} · {datos['total']} resultados. "
+    texto = [f"Muestra parcial, no equivale al total nacional · {datos['fuente']} · {datos['desde'] or 'Todo el histórico'} · {datos['total']} resultados. "
              "Última publicación recogida, sin garantía de vigencia. El radar es tentativo."]
     fuentes = []
     for h in filas:
@@ -6888,11 +6888,11 @@ def t_proyectos(args):
 
 HERRAMIENTAS.append({
     "name":"es.proyectos.buscar","fn":t_proyectos,"ejemplo":{"fuente":"boe","buscar":"14-S-6050","periodo":"todo"},
-    "description":"Busca expedientes PLACSP, fichas BOE o anuncios radar sin revisar. Últimos 24 meses por defecto. Para consultas antiguas usa periodo todo. Muestra parcial, sin sumar importes.",
+    "description":"Busca expedientes PLACSP, fichas BOE o anuncios radar sin revisar. Últimos 24 meses por defecto. Usa periodo todo solo si se pide histórico. Indica siempre cobertura parcial y periodo. Muestra parcial, sin sumar importes.",
     "inputSchema":{"type":"object","properties":{
         "fuente":{"type":"string","enum":["placsp","boe","radar"]},
         "periodo":{"type":"string","enum":["12","24","60","todo"],"default":"24","description":"Meses desde la última actividad o todo el histórico."},
-        "buscar":{"type":"string"},"sector":{"type":"string"},"nuts":{"type":"string"},
+        "buscar":{"type":"string","description":"Todas las palabras, en cualquier orden."},"sector":{"type":"string"},"nuts":{"type":"string","description":"Zona de ejecución exacta. Para varias, separar códigos con comas, por ejemplo ES300,ES130."},
         "hito":{"type":"string"},"inicio":{"type":"integer","minimum":0},
         "limite":{"type":"integer","minimum":1,"maximum":25}
     }}
