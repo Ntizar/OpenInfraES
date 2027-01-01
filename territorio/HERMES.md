@@ -49,3 +49,9 @@ Los cortes provinciales de `territorio/provincias/` se generan con `provincias.p
 3. Conserva el nivel (distritos/barrios) al cambiar de provincia solo si la nueva provincia lo ofrece; hoy vuelve a municipios. Si se añade otra ciudad con distritos, extiende `opcionesNivel()` y la carga perezosa de `cargarMadridCapital()` sin duplicar código.
 4. Ejecuta la prueba de navegador con Playwright cuando el binario esté disponible y repite la revisión móvil (390 px). Comprueba también el caso de fallo de red: la vista anterior debe permanecer y el selector volver a la provincia vigente.
 5. Mantén este registro con SHA, cobertura, comandos y fallos. Cantabria es 39; 06 es Badajoz. Si una fuente falla, conserva el último corte válido y publica su antigüedad.
+
+## Indicadores municipales · 1 de enero de 2027
+
+Tras #81, el visor y la tabla provincial leen bajo demanda [dos columnas](complemento.json) del [corte de España Viva](https://github.com/ManuFrauca/espana-viva/blob/08aa98402b014e730f9d816425bdbd524e1e4d71/FUENTES.md). Presupuesto inicial no consolidado de Hacienda CONPREL en euros de 2026 y altitud del núcleo capital en metros © IGN. Conservar atribución. El cociente usa el padrón INE 2025 y exige población positiva.
+
+Se cruzan por código los 8.128 municipios del visor. Hay 7.241 presupuestos y 8.106 cotas. Los códigos 46066, 46152, 48916 y 50156 no tienen geometría propia aquí. No se reparten cifras entre términos vecinos. Comprobar límites y ejercicio antes de actualizar la revisión y el SHA de `python territorio/complemento.py`. Verificar con `node territorio/test_visor.cjs`. No se modifica la API ni MCP.

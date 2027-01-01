@@ -1,5 +1,13 @@
 // Adaptador municipal y provincial. Mantiene separadas las cifras de distrito, municipio y provincia.
-function municipales(cfg, geo, table, results) {
+let complementoMunicipal
+function cargarComplemento(leer) {
+  return complementoMunicipal ||= leer('complemento.json').catch(() => {
+    complementoMunicipal = null
+    return null
+  })
+}
+
+function municipales(cfg, geo, table, results, complemento) {
   const metrics = {}
   const add = (grupo, name, unit, fn, note) => { metrics[name] = [unit, fn, note, grupo] }
   const transport = 'Inventario NAP. Puntos dentro del término según cartografía simplificada. Cero indica ausencia de registros asignados, no ausencia de servicio. Una estación y un acceso de San Fernando quedan fuera del contorno.'
@@ -105,6 +113,18 @@ function municipales(cfg, geo, table, results) {
       }, '28M · Votos sobre válidos. Solo siglas idénticas. Gris si falta la candidatura o el recuento no es aditivo. Las coaliciones se mantienen separadas.')
     }
     add('Elecciones 28M', '28M · Concejales', 'Ediles', (_, e) => e.partidos.reduce((s, p) => s + p[1], 0), electionNote)
+  }
+  if (complemento?.filas) {
+    const fuente = 'complemento.json'
+    const presupuesto = p => complemento.filas[p.codigo]?.[0] ?? null
+    const nota = 'Hacienda · CONPREL vía España Viva. Gasto inicial de 2026 del ayuntamiento sin organismos ni empresas dependientes. No es gasto ejecutado. Gris si falta el dato.'
+    const grupo = 'Economía y empleo'
+    metrics['Presupuesto inicial 2026'] = ['€', presupuesto, nota, grupo, fuente]
+    if (cols.has('poblacion')) metrics['Presupuesto inicial 2026 por habitante'] = ['€/hab.', p =>
+      presupuesto(p) == null || !(p.poblacion > 0) ? null : presupuesto(p) / p.poblacion,
+      nota + ' Dividido por la población INE de 2025.', grupo, fuente]
+    metrics['Altitud del núcleo capital'] = ['m', p => complemento.filas[p.codigo]?.[1] ?? null,
+      '© IGN vía España Viva. Cota del núcleo capital, no la media del término municipal.', 'Territorio', fuente]
   }
   return metrics
 }
