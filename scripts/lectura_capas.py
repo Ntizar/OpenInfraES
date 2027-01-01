@@ -55,7 +55,7 @@ def leer_inventario(html):
             elif fase == "dos_puntos" and t == ":":
                 fase = "valor"
             elif fase == "valor":
-                if clave in ("id", "grupo", "tipo", "label", "fichero") and t.startswith('"'):
+                if clave in ("id", "grupo", "tipo", "label", "fichero", "carpeta", "subgrupo", "busqueda") and t.startswith('"'):
                     fila[clave] = json.loads(t)
                 elif clave in ("on", "colorPorEscala"):
                     fila[clave] = t == "true"

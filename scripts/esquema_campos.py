@@ -83,7 +83,7 @@ def _pares(bloque: str) -> dict[str, str]:
 
 
 def parsea_visor() -> dict[str, dict]:
-    html = open(INDEX, encoding="utf-8").read()
+    html = open(os.path.join(RAIZ, "visor-inventario.js"), encoding="utf-8").read()
     out = {}
     for b in _bloque_capas(html):
         cid = _campo(b, "id")

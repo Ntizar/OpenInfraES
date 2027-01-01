@@ -37,9 +37,14 @@ import os
 import re
 import unicodedata
 
+if __package__:
+    from .lectura_capas import leer_inventario
+else:
+    from lectura_capas import leer_inventario
+
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATOS = os.path.join(RAIZ, "datos")
-INDEX = os.path.join(RAIZ, "index.html")
+INDEX = os.path.join(RAIZ, "visor-inventario.js")
 HOY = datetime.date.today().isoformat()
 
 STOP = {"de", "la", "las", "el", "los", "a", "en", "por", "para", "con", "y", "del", "al",
@@ -59,18 +64,8 @@ def sig(s, n=3):
 
 def leer_capas():
     html = open(INDEX, encoding="utf-8").read()
-    ini = html.index("const CAPAS = [")
-    fin = html.index("\n];", ini)
-    bloque = html[ini:fin]
-    salida = []
-    for m in re.finditer(r'id:"([a-z0-9\-_]+)"', bloque):
-        trozo = bloque[m.end():m.end() + 700]
-        lab = re.search(r'label:"([^"]+)"', trozo)
-        gru = re.search(r'grupo:"([^"]+)"', trozo)
-        tip = re.search(r'tipo:"([^"]+)"', trozo)
-        salida.append({"id": m.group(1), "label": lab.group(1) if lab else m.group(1),
-                       "grupo": gru.group(1) if gru else "", "tipo": tip.group(1) if tip else ""})
-    return salida
+    return [dict(id=c["id"], label=c.get("label", c["id"]), grupo=c.get("grupo", ""),
+                 tipo=c.get("tipo", "")) for c in leer_inventario(html).filas]
 
 
 def datos_de(c):

@@ -30,25 +30,46 @@ async function textoConCopia(c,url,t,signal){
    hilo principal a pleno). Seis descargas simultáneas bastan para saturar una conexión normal y
    dejan respirar al hilo entre parseo y parseo. */
 const maxDescargas = () => MOVIL ? 3 : 6;
-let DESCARGAS_ACTIVAS = 0;
-const COLA_DESCARGAS = [];
-
-function conTurno(fn) {
-  return new Promise((resolve, reject) => {
-    const correr = () => {
-      DESCARGAS_ACTIVAS++;
-      Promise.resolve().then(fn)
-        .then(resolve, reject)
-        .finally(() => {
-          DESCARGAS_ACTIVAS--;
-          const siguiente = COLA_DESCARGAS.shift();
-          if (siguiente) siguiente();
-        });
-    };
-    if (DESCARGAS_ACTIVAS < maxDescargas()) correr();
-    else COLA_DESCARGAS.push(correr);
-  });
+// Una petición cancelada sale de la cola sin esperar a los proveedores lentos.
+// El turno activo se libera al terminar la tarea, incluso si falla.
+function crearTurnos(limite) {
+  const pendientes = new Set();
+  let activas = 0;
+  function avanzar() {
+    while (activas < limite() && pendientes.size) {
+      const trabajo = pendientes.values().next().value;
+      pendientes.delete(trabajo);
+      activas++;
+      trabajo();
+    }
+  }
+  return function conTurno(fn, signal) {
+    return new Promise((resolve, reject) => {
+      function cancelar() {
+        pendientes.delete(ejecutar);
+        reject(signal.reason);
+      }
+      async function ejecutar() {
+        signal?.removeEventListener("abort", cancelar);
+        try {
+          await Promise.resolve();
+          signal?.throwIfAborted();
+          resolve(await fn());
+        } catch (e) {
+          reject(e);
+        } finally {
+          activas--;
+          avanzar();
+        }
+      }
+      if (signal?.aborted) return cancelar();
+      pendientes.add(ejecutar);
+      signal?.addEventListener("abort", cancelar, {once:true});
+      avanzar();
+    });
+  };
 }
+const conTurno = crearTurnos(maxDescargas);
 
 function partesEnVista(c, caja) {
   const o = caja.getWest(), s = caja.getSouth(), e = caja.getEast(), n = caja.getNorth();
@@ -66,7 +87,7 @@ function descargarCapaEnTurno(c, nombre, fn) {
     const resultado = await panelesVisor.limitado(s => fn(t,s),90000,signal);
     signal.throwIfAborted();
     return resultado;
-  }));
+  }, signal));
 }
 
 function pedirParte(c, p) {
@@ -177,20 +198,26 @@ function dibujarPartes(c) {
 async function cargarPartesAlEntrar(c) {
   const rot = document.getElementById("n-" + c.id);
   if (rot) rot.innerHTML = '<i class="spin"></i>';
+  const peticion = c.__peticion;
   try {
-    c.__idx = await descargarCapaEnTurno(c, c.label + " · índice", async (t, signal) =>{
+    const resultado = await descargarCapaEnTurno(c, c.label + " · índice", async (t, signal) =>{
+      let valores;
       const idx=JSON.parse(await textoConCopia(c,c.carpeta + "/index.json?v=" + VER_DATOS,t,signal));
       if(c.serieMunicipal){
         const serie=JSON.parse(await textoConCopia(c,"datos/indicadores/"+c.serieMunicipal+".json?v="+VER_DATOS,t,signal));
         if(!serie.datos||!Object.keys(serie.datos).length)throw Error("Serie sin valores");
-        c.__serie=serie.datos;
+        signal.throwIfAborted();
+        valores=serie.datos;
         if(c.soloMadrid)idx.partes=idx.partes.filter(p=>p.slug==="28");
         idx.total=idx.partes.reduce((n,p)=>n+p.n,0);
       }
-      return idx;
+      return {idx, valores};
     });
+    if (peticion.signal.aborted || peticion !== c.__peticion) return;
+    c.__idx = resultado.idx;
+    c.__serie = resultado.valores;
   } catch (e) {
-    if (e.name === "AbortError") return;
+    if (peticion !== c.__peticion || peticion.signal.aborted || e.name === "AbortError") return;
     console.warn("capa partida sin indice:", c.id, e.message);
     if (rot) rot.textContent = "Error";
     c.__cargada = false;
@@ -401,6 +428,7 @@ function cargar(c) {
       const texto = cartografia.provincias[c.id] ? await cartografia.leer(c, VER_DATOS)
         : c.proyectar ? await leerPoligonosAtlas(c)
         : await textoConCopia(c,c.fichero + (c.fichero.includes("?") ? "&" : "?") + "v=" + VER_DATOS, t, signal);
+      signal.throwIfAborted();
       const gj = c.proyectar ? {features:texto.features.map(c.proyectar)} : JSON.parse(texto);
       if (!Array.isArray(gj.features)) throw Error("GeoJSON inválido");
       return {gj, bytes: c.proyectar ? JSON.stringify(gj).length : texto.length};

@@ -10,7 +10,7 @@ const catalogo = read('datos/capas.json').capas;
 assert.equal(catalogo.find(c => c.id === id).color_campo, 'orden_suelo');
 assert.equal(new Set(catalogo.map(c => c.id)).size, catalogo.length);
 assert.ok(!catalogo.some(c => c.grupo === 'Madrid'));
-const paleta = html.match(/colorCampo:"orden_suelo", colores:\{([^}]+)\}/)[1];
+const paleta = fs.readFileSync("visor-inventario.js","utf8").match(/colorCampo:"orden_suelo", colores:\{([^}]+)\}/)[1];
 assert.ok(ordenes.size >= 10);
 const colores = new Set();
 for (const orden of ordenes) {

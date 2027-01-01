@@ -93,8 +93,9 @@ class Visibilidad(unittest.TestCase):
 
     def test_red_electrica_toda_escala(self):
         html = (ROOT / "index.html").read_text()
+        inventario = (ROOT / "visor-inventario.js").read_text()
         for cid in ("l400", "l220"):
-            bloque = re.search(r'\{ id:"'+cid+r'".*?\}', html, re.S).group()
+            bloque = re.search(r'\{ id:"'+cid+r'".*?\}', inventario, re.S).group()
             self.assertIn("zoomMax:18", bloque)
             self.assertNotIn("zoomMin:", bloque)
             self.assertNotIn("ocultaHasta:", bloque)
@@ -107,7 +108,7 @@ class Visibilidad(unittest.TestCase):
         self.assertGreaterEqual(len(capas),18)
         datos = json.loads((ROOT/"datos/perfil_municipal.geojson").read_text())["features"]
         self.assertEqual(len({f["properties"]["cod_ine"] for f in datos}),len(datos))
-        html = (ROOT/"index.html").read_text()
+        html = (ROOT/"visor-inventario.js").read_text()
         vistos = set()
         for c in capas:
             cid = c["id"]

@@ -44,14 +44,14 @@ def _node():
 
 
 def capas_del_visor():
-    """Las capas de index.html. Se evalúan con node: son un literal de JS con funciones dentro."""
+    """Las capas de visor-inventario.js. Se evalúan con node: son un literal de JS con funciones dentro."""
     js = ("const fs=require('fs');const s=fs.readFileSync(process.argv[1],'utf8');"
           "const i=s.indexOf('const CAPAS = [');const j=s.indexOf('\\n];', i);"
           "const CAPAS=eval(s.slice(i+14, j+2));process.stdout.write(JSON.stringify(CAPAS));")
-    r = subprocess.run([_node(), "-e", js, os.path.join(RAIZ, "index.html")],
+    r = subprocess.run([_node(), "-e", js, os.path.join(RAIZ, "visor-inventario.js")],
                        capture_output=True, text=True, timeout=120)
     if r.returncode != 0:
-        raise SystemExit("no se pudo leer CAPAS de index.html: " + r.stderr[:200])
+        raise SystemExit("no se pudo leer CAPAS de visor-inventario.js: " + r.stderr[:200])
     return json.loads(r.stdout)
 
 

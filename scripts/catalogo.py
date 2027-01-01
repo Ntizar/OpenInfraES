@@ -27,6 +27,11 @@ if __package__:
 else:
     from prioridad import enlace_productor, prioridad
 
+if __package__:
+    from .lectura_capas import leer_inventario
+else:
+    from lectura_capas import leer_inventario
+
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATOS = os.path.join(RAIZ, "datos")
 
@@ -467,20 +472,11 @@ ETIQUETA_JERARQUIA = {1: "organismo productor", 2: "organismo agregador", 3: "fu
 
 # capa -> fichero en datos/ (para saber cuanto pesa lo que se descarga)
 def rutas_del_visor():
-    """id -> ruta del fichero, leida de index.html. El nombre no siempre coincide con el id
+    """id -> ruta del fichero, leida de visor-inventario.js. El nombre no siempre coincide con el id
     (`embalses` vive en `embalses.geojson` pero `adif-tramos` en `adif_tramos.geojson`), asi que
     adivinar por el id falla; la ruta real esta declarada en la capa."""
-    html = open(os.path.join(RAIZ, "index.html"), encoding="utf-8").read()
-    ini = html.index("const CAPAS = [")
-    fin = html.index("];", ini)
-    bloque = html[ini:fin]
-    salida = {}
-    for m in re.finditer(r'id:"([a-z0-9\-_]+)"', bloque):
-        resto = bloque[m.end():m.end() + 700]
-        f = re.search(r'fichero:"([^"]+)"', resto)
-        if f:
-            salida[m.group(1)] = f.group(1)
-    return salida
+    html = open(os.path.join(RAIZ, "visor-inventario.js"), encoding="utf-8").read()
+    return {c["id"]: c["fichero"] for c in leer_inventario(html).filas if c.get("fichero")}
 
 
 RUTAS = rutas_del_visor()

@@ -7,7 +7,7 @@ una tarde después: ¿ya existe algo igual?, ¿cuánto pesa y cuántos objetos t
 tal cual o hay que trocearlo, simplificarlo o mandarlo a WMS?, ¿por qué campo se trocea?, ¿qué
 zoom mínimo le toca?, ¿qué campos y qué nombre de popup?, ¿falta su fuente o su licencia?
 
-No escribe nada en `datos/` ni en `index.html`: solo lee, mide y propone. El procedimiento completo
+No escribe nada en `datos/` ni en `visor-inventario.js`: solo lee, mide y propone. El procedimiento completo
 está en docs/INCORPORAR-DATOS.md.
 
 Uso:
@@ -138,7 +138,7 @@ def medir(path: str) -> dict:
 def capas_actuales() -> list[dict]:
     try:
         import cifras
-        html = open(os.path.join(RAIZ, "index.html"), encoding="utf-8").read()
+        html = open(os.path.join(RAIZ, "visor-inventario.js"), encoding="utf-8").read()
         return cifras.leer_array_capas(html)
     except Exception:
         return []
@@ -272,7 +272,7 @@ def encaje(m: dict, capas: list[dict], cid: str | None, grupo: str | None) -> di
 
 
 def fragmento_capas(m: dict, e: dict, cid: str, grupo: str, etiqueta: str, licencia: str) -> str:
-    """Objeto listo para pegar en `const CAPAS = [...]` de index.html."""
+    """Objeto listo para pegar en `const CAPAS = [...]` de visor-inventario.js."""
     campos = ", ".join('"%s"' % c for c in e["campos"][:12])
     partes = ['  { id:"%s", grupo:"%s", label:"%s", tipo:"%s", on:false,' % (cid, grupo, etiqueta, e["tipo"]),
               '    color:"#0ea5e9", fichero:"datos/%s",' % os.path.basename(m["fichero"])]

@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def main(cache):
     servicios = {}
     datos = {}
-    html = (ROOT / 'index.html').read_text()
+    html = (ROOT / 'visor-inventario.js').read_text()
     for cid, servicio, numero in re.findall(
             r'\{ id:"([^"]+)"[^\n]*?servicioArcgis:"(https://mapas\.fomento\.gob\.es/[^"]+)", arcgisCapa:(\d+)', html):
         if servicio not in servicios:

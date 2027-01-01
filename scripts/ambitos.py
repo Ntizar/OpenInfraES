@@ -27,6 +27,11 @@ import math
 import os
 import re
 
+if __package__:
+    from .lectura_capas import leer_inventario
+else:
+    from lectura_capas import leer_inventario
+
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATOS = os.path.join(RAIZ, "datos")
 SALIDA = os.path.join(DATOS, "ambitos.json")
@@ -54,22 +59,11 @@ CCAA = {
 
 
 def capas_del_visor():
-    """Saca id, grupo, fichero y carpeta del array CAPAS de index.html."""
-    h = open(os.path.join(RAIZ, "index.html"), encoding="utf-8").read()
-    trozos = re.split(r"\n\s*\{\s*id:\"", h)
-    salida = []
-    for t in trozos[1:]:
-        cid = t.split('"')[0]
-        fichero = re.search(r'fichero:"([^"]+)"', t[:600])
-        tipo = re.search(r'tipo:"([^"]+)"', t[:600])
-        carpeta = re.search(r'carpeta:"([^"]+)"', t[:600])
-        grupo = re.search(r'grupo:"([^"]+)"', t[:600])
-        salida.append({"id": cid,
-                       "grupo": grupo.group(1) if grupo else "",
-                       "tipo": tipo.group(1) if tipo else "",
-                       "fichero": fichero.group(1) if fichero else None,
-                       "carpeta": carpeta.group(1) if carpeta else None})
-    return [c for c in salida if c["id"] not in ("todos",)]
+    """Saca id, grupo, fichero y carpeta del array CAPAS de visor-inventario.js."""
+    h = open(os.path.join(RAIZ, "visor-inventario.js"), encoding="utf-8").read()
+    return [dict(id=c["id"], grupo=c.get("grupo", ""), tipo=c.get("tipo", ""),
+                 fichero=c.get("fichero"), carpeta=c.get("carpeta"))
+            for c in leer_inventario(h).filas if c["id"] != "todos"]
 
 
 def centroides():

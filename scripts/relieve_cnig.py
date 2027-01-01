@@ -4,7 +4,7 @@ Desde la raíz, en una copia de publicación y fuera del repositorio de datos:
   /usr/bin/python3 scripts/relieve_cnig.py terreno.tif 2024-06-01 Madrid --mds superficie.tif
 Usa la fecha de captura y un nombre de ámbito único. Para varias hojas
 contiguas prepara un VRT por producto. Solo combina vuelos coetáneos.
-Publicar index.html y teselas-cnig/ juntos. No subir teselas a Git.
+Publicar visor-inventario.js y teselas-cnig/ juntos. No subir teselas a Git.
 """
 import argparse
 from datetime import date
@@ -25,7 +25,7 @@ p.add_argument("--zoom", type=int, default=18, choices=range(12, 20))
 a = p.parse_args()
 if not a.zona.isascii() or not a.zona.isalnum():
     p.error("Zona alfanumérica sin espacios")
-html = Path("index.html")
+html = Path("visor-inventario.js")
 s = html.read_text()
 marca = "const CAPAS = ["
 if s.count(marca) != 1:

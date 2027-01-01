@@ -12,7 +12,7 @@ def normalizar(s):
 
 @lru_cache(maxsize=1)
 def mapas():
-    html = (Path(__file__).resolve().parents[1] / "index.html").read_text(encoding="utf-8")
+    html = (Path(__file__).resolve().parents[1] / "visor-inventario.js").read_text(encoding="utf-8")
     try:
         from catalogo_ia import _bloque_capas, _campo
     except ImportError:

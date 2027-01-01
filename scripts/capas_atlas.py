@@ -117,7 +117,7 @@ def main():
     colorCampo:"tramo", colores:{js(colores)}, popupTitulo:"nombre",
     campos:{js(claves)}, etiquetas:{js(etiquetas)} }},''')
         print(cid,len(features),principal,sum(f["properties"][principal] or 0 for f in features))
-    visor=RAIZ/"index.html"
+    visor=RAIZ/"visor-inventario.js"
     html=visor.read_text(encoding="utf-8")
     inicio,fin="  /* ATLAS_MADRID_INICIO */","  /* ATLAS_MADRID_FIN */"
     if inicio not in html:
