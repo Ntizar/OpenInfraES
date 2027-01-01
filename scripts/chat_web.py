@@ -554,6 +554,10 @@ def responder(mensajes_usuario: list, contexto: str = "",
     historial = " ".join(m["content"] for m in mensajes_usuario[-6:] if m["role"] == "user")
     consulta = historial if comparar else ultima
     tools_turno = [] if saludo else herramientas_para(consulta)
+    if any(t["function"]["name"] == "es_proyectos_buscar" for t in tools_turno):
+        mensajes[0]["content"] += ("\nPara preguntas de expedientes usa es.proyectos.buscar. Menciona el periodo "
+            "y que es una muestra parcial. Usa el periodo solicitado o 24 meses por defecto. "
+            "No confundas publicaciones con obras. Para varias zonas usa códigos NUTS separados por comas.")
     resultado_viaje = ""
     pendiente = False
     catalogo_completo = False
@@ -973,3 +977,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+

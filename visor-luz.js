@@ -17,7 +17,9 @@
     module.exports = alturaSolar;
     return;
   }
-  const pie = document.getElementById("pie");
+  const clima = document.querySelector('#capas [data-fila="clima-provincias"]')?.closest('.grupo')
+    || document.querySelector('#capas [data-grupo="Clima"]');
+  if (!clima) return;
   const panel = document.createElement("details");
   panel.id = "luz-solar";
   panel.innerHTML = `<summary>☀ Luz solar</summary>
@@ -25,7 +27,7 @@
     <input type="range" min="0" max="1430" step="10" aria-label="Hora solar simulada en UTC">
     <button type="button">Volver a ahora</button>
     <small>Hora UTC · Ángulo del Sol en el centro del mapa. Naranja al amanecer y al atardecer, azul de noche. Estimación sin nubes ni relieve.</small>`;
-  pie.append(panel);
+  clima.querySelector('.grupo-t').after(panel);
   const hora = panel.querySelector("input");
   const ahora = panel.querySelector("button");
   const dato = panel.querySelector("output");
@@ -92,7 +94,7 @@
       return;
     }
     pintar();
-    if (pie.parentElement.id === "acciones") panel.scrollIntoView({block:"nearest"});
+    panel.scrollIntoView({block:"nearest"});
     mapa.on("moveend",mostrar);
     reloj = setInterval(() => { if (!fijo && !document.hidden) pintar(); },60000);
   };

@@ -47,6 +47,15 @@ class Proyectos(unittest.TestCase):
         historial, _ = indice.api("historial=prueba")
         self.assertEqual(historial["resultados"], [nuevo, anterior])
 
+    def test_zonas_y_palabras(self):
+        filtros = dict(periodo="todo", nuts="ES300, ES130,ES300")
+        r = indice.consultar(filtros, visor=True)
+        self.assertEqual(r["total"], r["mapa"]["ES300"] + r["mapa"]["ES130"])
+        self.assertEqual(r["total"], indice.consultar(filtros)["total"])
+        for buscar in ("Madrid M-500", "M-500 Madrid"):
+            datos = indice.consultar(dict(filtros, buscar=buscar, hito="Resuelta"))
+            self.assertTrue(any("M-500" in x["titulo"] for x in datos["resultados"]))
+
     def test_periodo(self):
         with patch.object(indice, "datetime") as reloj:
             reloj.now.return_value.date.return_value = date(2027, 1, 1)
