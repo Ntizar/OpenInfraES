@@ -429,6 +429,9 @@ class Handler(TransporteMCP, BaseHTTPRequestHandler):
         self.end_headers()
 
     def do_GET(self):
+        if self.path.split("?")[0] == "/api/proyectos":
+            from scripts.consulta_proyectos import api
+            return self._json(*api(self.path.partition("?")[2]))
         if self.path.split("?")[0] == "/api/galileo":
             alm = almanaque_galileo()
             return self._json(alm or {"error":"GSC no disponible"}, 200 if alm else 503)
@@ -843,6 +846,9 @@ def prepara_indices():
 def main():
     os.makedirs(DATOS, exist_ok=True)
     canal_datos.iniciar(DATOS)
+    if os.getenv("DATOS") and os.getenv("PROYECTOS_ACTUALIZAR", "1") == "1":
+        from scripts.actualizar_proyectos import bucle
+        threading.Thread(target=bucle, name="proyectos", daemon=True).start()
     if os.getenv("NAP_API_KEY"):
         from scripts.directorio_nap import refrescar
         threading.Thread(target=refrescar, daemon=True).start()

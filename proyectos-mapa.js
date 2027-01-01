@@ -1,14 +1,14 @@
 // Territorios de ejecución, nunca coordenadas del órgano de contratación.
 const svg=document.querySelector('#mapa');
 const aviso=document.querySelector('#cobertura');
-let regiones;
+let regiones, turno=0;
 export async function dibujar(filas,seleccionar){
-  const n=new Map();
-  for(const [h] of filas)n.set(h.nuts,(n.get(h.nuts)||0)+1);
+  const n=new Map(Object.entries(filas)), actual=++turno;
   try{
     regiones??=fetch('https://gisco-services.ec.europa.eu/distribution/v2/nuts/geojson/NUTS_RG_20M_2021_4326_LEVL_3.geojson')
       .then(r=>r.json()).then(data=>data.features.filter(f=>f.properties.CNTR_CODE==='ES'));
     const pais=await regiones;
+    if(actual!==turno)return;
     svg.replaceChildren();
     const max=Math.max(1,...pais.map(f=>n.get(f.properties.NUTS_ID)||0));
     let incluidos=0;
@@ -33,7 +33,7 @@ export async function dibujar(filas,seleccionar){
       }
       svg.append(path);
     }
-    aviso.textContent=incluidos+' de '+filas.length+' expedientes con territorio NUTS 3. Mayor intensidad, más expedientes. Pulsa una zona para filtrar.';
+    aviso.textContent=incluidos+' de '+Object.values(filas).reduce((a,b)=>a+b,0)+' expedientes con territorio NUTS 3. Mayor intensidad, más expedientes. Pulsa una zona para filtrar.';
   }catch{
     regiones=null;
     aviso.textContent='Cartografía no disponible. Usa el filtro de territorio.';
