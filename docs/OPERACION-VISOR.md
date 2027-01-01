@@ -83,7 +83,9 @@ La construcción de la imagen ejecuta `scripts/preparar_imagen.py`. Divide recar
 
 | Ruta | Función |
 |---|---|
-| `index.html`, `cartografia.js`, `seguridad.js` | Visor Leaflet, catálogo de capas, paneles, proyecciones y protección de enlaces. |
+| `index.html`, `cartografia.js`, `seguridad.js` | Arranque de Leaflet, proyecciones y protección de enlaces. |
+| `visor-inventario.js`, `visor-memoria.js`, `visor-indicadores.js` | Definiciones, presupuesto de carga y paneles de indicadores. |
+| `estaticos_visor.py` | Archivos, rangos HTTP, caché y huella de recursos en /health. |
 | `carga-visor.js`, `transporte-mapa.js` | Progreso de descargas, teselas y transporte del NAP. |
 | `territorio/`, `indice/`, `indicadores/` | Fichas por ámbito, índices auxiliares y series que se abren bajo demanda. |
 | `scripts/geo_federada.py` | Descubrimiento y consultas OGC, ArcGIS y Meteoalerta. |

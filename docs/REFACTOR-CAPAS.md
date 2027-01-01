@@ -1,3 +1,5 @@
+> Nota posterior al PR #77. El inventario se trasladó a [visor-inventario.js](../visor-inventario.js). Este documento conserva las decisiones del PR #75.
+
 # Lectura y repintado de capas · PR 75
 
 Sobre dda4e3c, el inventario literal sigue en index.html para conservar compatibilidad con los publicadores. scripts/lectura_capas.py es el punto común de cifras, validación de duplicados, generación de etiquetas, inserción automática y esquema de campos. Lee las propiedades directas de cada definición, mantiene los límites de los objetos y no ejecuta el JavaScript. No es un analizador general de JavaScript. Usar cadenas JSON para identificadores y títulos. Evitar expresiones regulares literales y plantillas anidadas en las definiciones.
