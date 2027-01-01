@@ -13,8 +13,13 @@ Se ha contrastado la [lista de España Viva](https://github.com/ManuFrauca/espan
 | Candidato pendiente | Utilidad | Comprobación previa |
 |---|---|---|
 | NASA GIBS VIIRS NOAA-20 | Nieve observada en corredores de montaña | Separar nubes, ausencia de datos y antigüedad de cada imagen. La predicción municipal es otro producto. |
-| EUMETSAT Meteosat | Nubes, lluvia y rayos | Verificar servicio, derechos de cada producto, hora de observación y caducidad antes de integrarlo. |
 | NASA Black Marble 2016 | Contexto de iluminación nocturna | Mostrar año y créditos. No inferir consumo eléctrico actual. |
+
+## Meteosat en Clima
+
+Tras #82, buscar «Meteosat» en el visor. El [WMS de EUMETView](https://view.eumetsat.int/geoserver/wms?service=WMS&request=GetCapabilities) suministra directamente las cinco imágenes de MTG. Atribución © EUMETSAT. El servicio declara acceso sin restricciones. No se archivan ni se redistribuyen teselas. Comprobar condiciones específicas antes de reutilizarlas fuera del visor.
+
+La hora UTC identifica el corte por producto. El visor fija TIME al activar la capa, avisa de cortes de más de una hora al pintar la leyenda y permite actualizar apagando y encendiendo. Si falla la fecha ofrece reintentar. No es un sistema de avisos. Prueba móvil con precipitación y rayos en paralelo y comprobación del catálogo con scripts.test_capas_visibles.
 
 ## Mantenimiento
 

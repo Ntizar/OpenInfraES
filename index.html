@@ -210,10 +210,10 @@
 <script src="visor-fichas.js?v=1"></script>
 <script src="identidad-capas.js?v=2"></script>
 <script src="series-territorio.js?v=2"></script>
-<script src="visor-inventario.js?v=1"></script>
+<script src="visor-inventario.js?v=2"></script>
 <script src="visor-memoria.js?v=1"></script>
 <script src="visor-indicadores.js?v=1"></script>
-<script src="visor-capas.js?v=4"></script>
+<script src="visor-capas.js?v=5"></script>
 <script>
 /* ---------------------------------------------------------------------------------------------
    VISOR DE OPENINFRAES · un solo fichero, sin build, sin framework.
@@ -677,7 +677,7 @@ function pintarAvisos() {
 /* ---------------- capas ---------------- */
 // Respetar límites explícitos. El detalle disponible no caduca al acercarse.
 for (const c of CAPAS) {
-  if (c.wmsCapa && !c.leyendaWms) {
+  if (c.wmsCapa && c.leyendaWms == null) {
     const leyenda = new URL(c.url);
     for (const [k,v] of Object.entries({SERVICE:"WMS",VERSION:c.version || "1.1.1",REQUEST:"GetLegendGraphic",
       FORMAT:"image/png",LAYER:c.wmsCapa,SLD_VERSION:"1.1.0"})) leyenda.searchParams.set(k,v);
@@ -1452,6 +1452,7 @@ function bloqueLeyenda(c){
   if(c.tipo==="vector-local")return titulo+"<p>Naranja por debajo de −2 mm/año, gris entre −2 y +2, azul por encima de +2. Son intervalos gráficos, no umbrales de riesgo.</p>";
   if(c.tipo==="raster-local")return titulo+"<p>Azul · cotas bajas / naranja · cotas altas de la hoja.</p>";
   if(c.tipo==="wms"||c.tipo==="xyz"||c.tipo==="tm")return titulo+
+    (c.fechaWms ? '<strong class="ly-nota">'+esc(c.fechaWms.slice(0,16).replace("T"," "))+" UTC"+(Date.now()-Date.parse(c.fechaWms)>3600000?" · Más de una hora":"")+"</strong>" : "")+
     (c.__error?`<div class="lectura" role="status">${esc(c.__error)}</div>`:"")+guia(c)+claveImagen(c);
   const b=cajaCapa(c);
   const ubicar=b?`<button class="chip" data-encuadrar="${esc(c.id)}">Ver extensión</button>`:"";
