@@ -1,11 +1,11 @@
 {
  "paso": 0.05,
- "generado": "2027-01-01T07:42:40Z",
+ "generado": "2027-01-01T08:42:40Z",
  "capas": {
   "gtfsrt": {
-   "total": 106,
-   "celdas": 81,
-   "bytes": 1265
+   "total": 238,
+   "celdas": 121,
+   "bytes": 1870
   },
   "calidad-aire-vivo": {
    "total": 521,
@@ -18,9 +18,9 @@
    "bytes": 227
   },
   "sismos": {
-   "total": 98,
-   "celdas": 87,
-   "bytes": 1364
+   "total": 100,
+   "celdas": 89,
+   "bytes": 1393
   },
   "portus-estaciones": {
    "total": 241,
@@ -28,9 +28,9 @@
    "bytes": 2492
   },
   "opensky-vuelos": {
-   "total": 297,
-   "celdas": 268,
-   "bytes": 4017
+   "total": 347,
+   "celdas": 317,
+   "bytes": 4729
   }
  }
 }
