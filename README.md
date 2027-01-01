@@ -109,6 +109,14 @@ Una vista puede filtrar un fichero compartido, mostrar una imagen externa o abri
 
 [Índice de datos](docs/INDICE-DATOS.md) · [Guía del visor](docs/VISOR-USO.md) · [Métodos, fórmulas y límites de movilidad](docs/MOVILIDAD.md) · [Mapa de la documentación](docs/INDICE-DOCUMENTOS.md)
 
+## Cómo responde el servidor
+
+[servidor_nan.py](servidor_nan.py) dirige cada petición al servicio correspondiente.
+
+- **Mapa y archivos.** [estaticos_visor.py](estaticos_visor.py) sirve archivos y rangos de bytes. En `/health`, `servidor` identifica los módulos principales del backend, `visor` los recursos de la interfaz y `revision` el paquete de datos.
+- **Agentes.** [transporte_mcp.py](transporte_mcp.py) recibe solicitudes JSON-RPC, procesa lotes y registra tiempos. [El motor MCP](scripts/mcp_openinfra.py) ejecuta las consultas. Para comprobar que los agentes ven todas las capas declaradas, la prueba de paridad recorre el listado en páginas de 100 y compara identificadores y grupos.
+- **Horarios.** [indices_transporte.py](indices_transporte.py) reutiliza los índices GTFS locales. Si falta uno, lo descarga a un temporal y valida el JSON antes de sustituirlo. Mantiene hasta 16 índices recientes en memoria por proceso. Este límite cuenta índices y no equivale a un tope de megabytes.
+
 ## Conexión MCP
 
 Prueba la búsqueda de capas desde la raíz del repositorio con Python 3.12.
@@ -167,7 +175,7 @@ En un cliente MCP, usa `es.capa.lista` con `{"filtro":"tanques","campos":false}`
 Desde la raíz, con Python 3.12 y Node.js 22 o superior, ejecuta estas pruebas antes de publicar.
 
 ```bash
-python -m unittest scripts.test_capas_visibles scripts.test_lectura_capas scripts.test_estaticos_visor
+python -m unittest scripts.test_capas_visibles scripts.test_lectura_capas scripts.test_estaticos_visor scripts.test_servicios_visor
 node --test scripts/test-identidad.cjs scripts/test_cola_render.cjs scripts/test_turnos.cjs
 python scripts/insertar_capas.py --probar
 python scripts/cifras.py --check

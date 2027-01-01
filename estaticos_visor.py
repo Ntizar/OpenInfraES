@@ -116,7 +116,7 @@ RECURSOS = (
 )
 
 
-@lru_cache(maxsize=1)
+@lru_cache(maxsize=2)
 def _huella(raiz, firmas):
     digest = hashlib.sha256()
     for nombre, _, _ in firmas:
@@ -127,9 +127,19 @@ def _huella(raiz, firmas):
 
 def revision_visor(raiz):
     """Identifica los recursos servidos independientemente del paquete de datos."""
+    return _revision(raiz, RECURSOS)
+
+
+def revision_servidor(raiz):
+    """Huella de los módulos HTTP y sus motores principales."""
+    return _revision(raiz, ("servidor_nan.py", "estaticos_visor.py", "transporte_mcp.py",
+                            "indices_transporte.py", "canal_datos.py", "scripts/mcp_openinfra.py"))
+
+
+def _revision(raiz, recursos):
     raiz = Path(raiz)
     firmas = []
-    for nombre in RECURSOS:
+    for nombre in recursos:
         stat = (raiz / nombre).stat()
         if not stat.st_size:
             raise ValueError(f"Recurso vacío: {nombre}")
