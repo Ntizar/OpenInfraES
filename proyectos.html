@@ -19,17 +19,24 @@ div{border-left:2px solid var(--borde-fuerte);padding-left:12px;margin:12px 0}
 <body class="viaje">
 <nav><a href="./">← OpenInfraES · Visor</a><a href="proyectos.json" download>Descargar datos verificados</a></nav>
 <h1>Proyectos e inversiones</h1>
-<p>Selección histórica del BOE. Cada ficha muestra el último hito recogido. La situación actual puede haber cambiado.</p>
+<p>Muestra del BOE y de la contratación pública española. Cada ficha muestra el último hito recogido. La situación actual puede haber cambiado.</p>
 <section>
-<select id="modo" aria-label="Colección"><option>Verificados</option><option>Por revisar</option></select>
+<select id="modo" aria-label="Colección"><option>Verificados</option><option>BOE por revisar</option><option selected>PLACSP</option></select>
 <input type="search" id="q" placeholder="Buscar obra, territorio, empresa o expediente" aria-label="Buscar">
 <select id="sector" aria-label="Sector"></select>
-<button id="limpiar">Limpiar</button>
+<select id="zona" aria-label="Territorio"></select><button id="limpiar">Limpiar</button>
 </section>
+<aside id="territorio" hidden>
+<p id="cobertura"></p>
+<svg id="mapa" viewBox="0 0 500 390" style="display:block;max-height:350px;width:100%;stroke:var(--suave);stroke-width:.7" aria-label="Expedientes por zona de ejecución"></svg>
+<small>© EuroGeographics · Eurostat GISCO, NUTS 2021 · Canarias en recuadro. La zona no indica la posición exacta de la obra.</small>
+</aside>
 <p id="estado" role="status"></p><main></main>
 <footer><button id="anterior">Anterior</button><span id="pagina"></span><button id="siguiente">Siguiente</button></footer>
 <script type="module">
+import {dibujar} from './proyectos-mapa.js';
 const el=id=>document.getElementById(id), main=document.querySelector('main');
+const zona=el('zona');
 const modo=el('modo'), sector=el('sector'), q=el('q');
 const euros=new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'});
 const normal=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -42,10 +49,12 @@ function add(parent,tag,value){
 }
 function pintar(){
   const filtro=normal(q.value.trim());
-  const lista=grupos.filter(g=>(!sector.value||sector.value===g[0].sector)
+  const base=grupos.filter(g=>(!sector.value||sector.value===g[0].sector)
     && g.some(h=>normal(Object.values(h).join(' ')).includes(filtro)));
+  const lista=base.filter(([h])=>!zona.value||h.nuts===zona.value);
+  if(modo.selectedIndex===2)dibujar(base,k=>{zona.value=zona.value===k?'':k;zona.onchange()});
   const total=Math.ceil(lista.length/12);
-  el('estado').textContent=modo.selectedIndex
+  el('estado').textContent=modo.selectedIndex===2 ? lista.length+' expedientes · Muestra PLACSP · Sectores automáticos' : modo.selectedIndex
     ? lista.length+' anuncios pendientes de revisión · Clasificación automática por título'
     : lista.length+' proyectos · '+lista.reduce((n,g)=>n+g.length,0)+' publicaciones';
   main.replaceChildren();
@@ -56,14 +65,16 @@ function pintar(){
     add(card,'h2',h.titulo);
     add(card,'small',[h.zona,h.entidad,h.clave].filter(Boolean).join(' · '));
     const details=add(card,'details','');
-    add(details,'summary',h.fecha+' · Ver publicaciones ('+grupo.length+')');
+    add(details,'summary',h.fecha+' · Ver historial ('+grupo.length+')');
     for(const a of grupo){
       const linea=add(details,'div','');
       add(linea,'b',a.fecha+' · '+a.hito);
       if(a.empresa)add(linea,'p','Adjudicación · '+a.empresa);
       if(Number.isFinite(a.euros))add(linea,'p',a.concepto+' · '+euros.format(a.euros));
-      const link=add(linea,'a',a.id+' ↗');
-      link.href='https://www.boe.es/diario_boe/txt.php?id='+encodeURIComponent(a.id);
+      if(a.cpv)add(linea,'p','CPV · '+a.cpv.join(', '));
+      if(a.actualizado&&!a.url)continue;
+      const link=add(linea,'a',(a.actualizado?'Abrir expediente':a.id)+' ↗');
+      link.href=a.url||'https://www.boe.es/diario_boe/txt.php?id='+encodeURIComponent(a.id);
       link.target='_blank';link.rel='noopener';
     }
   }
@@ -73,29 +84,33 @@ function pintar(){
 }
 async function abrir(){
   const turno=++carga;
+  zona.replaceChildren(new Option('Todos los territorios',''));
+  zona.hidden=modo.selectedIndex!==2;
+  el('territorio').hidden=zona.hidden;el('mapa').replaceChildren();el('cobertura').textContent='';
   grupos=[];main.replaceChildren();pagina=0;
   document.querySelector('footer').style.display='none';
   sector.replaceChildren(new Option('Todos los sectores',''));
   el('estado').textContent='Consultando publicaciones…';
   try{
-    const res=await fetch(modo.selectedIndex?'proyectos-radar.json':'proyectos.json');
+    const res=await fetch(['proyectos.json','proyectos-radar.json','proyectos-placsp.json'][modo.selectedIndex]);
     if(!res.ok)throw Error();
     const rows=await res.json();
     if(turno!==carga)return;
     const mapa=new Map();
     for(const h of rows.sort((a,b)=>b.fecha.localeCompare(a.fecha))){
-      const key=h.clave?h.entidad+'|'+h.clave:h.id;
+      const key=h.actualizado?h.id:h.clave?h.entidad+'|'+h.clave:h.id;
       if(!mapa.has(key))mapa.set(key,[]);
       mapa.get(key).push(h);
     }
     grupos=[...mapa.values()];
+    for(const [codigo,nombre] of [...new Map(grupos.filter(([h])=>h.nuts).map(([h])=>[h.nuts,h.zona])).entries()].sort((a,b)=>a[1].localeCompare(b[1])))zona.add(new Option(nombre,codigo));
     for(const s of [...new Set(rows.map(h=>h.sector))].sort())sector.add(new Option(s,s));
     pintar();
   }catch{if(turno===carga)el('estado').textContent='Error de lectura. Recarga para reintentar.'}
 }
 modo.onchange=abrir;
-q.oninput=sector.onchange=()=>{pagina=0;pintar()};
-el('limpiar').onclick=()=>{q.value=sector.value='';q.oninput()};
+q.oninput=zona.onchange=sector.onchange=()=>{pagina=0;pintar()};
+el('limpiar').onclick=()=>{q.value=zona.value=sector.value='';q.oninput()};
 for(const [id,n] of [['anterior',-1],['siguiente',1]])el(id).onclick=()=>{pagina+=n;pintar();scrollTo(0,0)};
 abrir();
 </script>

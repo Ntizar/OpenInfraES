@@ -1,0 +1,35 @@
+name: Proyectos BOE y PLACSP
+on:
+  schedule:
+    - cron: '35 6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: proyectos-publicos
+jobs:
+  actualizar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recoger publicaciones
+        run: |
+          python scripts/proyectos_placsp.py --paginas 8 --hasta "$(date -u -d '2 days ago' +%F)"
+          ayer=$(date -u -d yesterday +%F)
+          if [ "$(date -u -d yesterday +%u)" != 7 ]; then
+            python scripts/proyectos_boe.py "$ayer"
+          fi
+          git add proyectos-placsp.json proyectos-radar.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Datos · Actualizar proyectos BOE y PLACSP"
+          git pull --rebase origin main
+          git push origin HEAD:main
