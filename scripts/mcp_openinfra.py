@@ -1894,11 +1894,14 @@ def _capas_visor() -> list[dict]:
         if mf:
             c["igual"] = {mf.group(1): mf.group(3) if mf.group(3) is not None else json.loads(mf.group(2))}
         fichero = c.get("fichero") or ""
+        from scripts.catalogo_ia import _campo, servicio_imagen, procedencia_vista
+        if c.get("tipo") in ("wms", "tm", "raster-local", "xyz"):
+            ficha = {k: _campo(trozo, k) for k in ("url", "wmsCapa", "servicioArcgis",
+                                                   "arcgisCapa", "atribucion", "plantilla")}
+            c["procedencia"] = procedencia_vista(cid, {**c, **ficha})
         if c.get("tipo") == "wms":
             # Imagen servida por otro: se inventaría sin ofrecer recuentos ni consultas vectoriales.
-            from scripts.catalogo_ia import _campo, servicio_imagen
-            c.update(servicio_imagen({k: _campo(trozo, k) for k in
-                                      ("url", "wmsCapa", "servicioArcgis", "arcgisCapa")}))
+            c.update(servicio_imagen(ficha))
             c["rel"] = None
             c["objetos"] = None
             meta = cat.get(cid) or {}
@@ -2195,6 +2198,8 @@ def t_capa_lista(args: dict) -> dict:
                 "fecha_dato": c.get("fecha_dato"),
                 "descripcion": (dic.get("descripcion") or None),
                 "clave_territorial": dic.get("clave_territorial")}
+        if c.get("procedencia"):
+            fila["procedencia"] = c["procedencia"]
         if c.get("protocolo"):
             fila.update({k: c[k] for k in ("protocolo", "url_wms", "wms_capa",
                                           "url_arcgis", "arcgis_capa") if c.get(k) is not None})

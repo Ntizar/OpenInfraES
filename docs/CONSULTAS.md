@@ -100,3 +100,9 @@ Usa `{"buscar":"SIGPAC"}` para localizar identificadores y `{"capas":["sigpac-re
 - Una **app de movilidad**: paradas, horarios GTFS, rutas por carretera y viaje más barato con precios reales.
 - Un **panel energético**: mix en vivo, precio por cuarto de hora, potencia instalada por provincia.
 - Y lo que falte: **añadir una capa** nueva es un script y una ficha (`docs/INCORPORAR-DATOS.md`).
+
+## Procedencia de las vistas sin ficha propia
+
+El campo `procedencia` identifica el origen de una vista que depende de un servicio o de un producto local. Contiene la clase de acceso, la atribución publicada y la URL. En transporte también incluye los recursos usados por el visor. Por ejemplo, el ferrocarril emplea dos archivos de teselas según la escala y los arcos aéreos son geometrías generadas.
+
+Una vista puede tener esta referencia y mantener `en_catalogo: false` en el índice. Antes de redistribuir datos, revisa la licencia del productor. La referencia por sí sola no acredita permiso de reutilización, vigencia o disponibilidad.

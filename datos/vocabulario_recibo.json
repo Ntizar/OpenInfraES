@@ -2,15 +2,15 @@
  "capa": "vocabulario",
  "titulo": "Vocabulario de códigos de las fuentes",
  "fuente": "datos/vocabulario.json (a mano) medido sobre los GeoJSON publicados",
- "generado": "2026-12-31T06:21:33Z",
+ "generado": "2027-01-01T06:21:30Z",
  "campos_declarados": 148,
  "codigos_comunes": 42,
  "sin_diccionario": 34,
- "campos_enumerados": 416,
+ "campos_enumerados": 417,
  "campos_con_diccionario": 146,
- "campos_con_huecos": 255,
- "valores": 529266,
- "cobertura_pct": 85.45,
+ "campos_con_huecos": 256,
+ "valores": 529446,
+ "cobertura_pct": 85.43,
  "huecos": {
   "accidentes-ferroviarios.metodo_geo": {
    "via_pk": 209,
@@ -321,6 +321,16 @@
    "CALIZAS": 10,
    "PIZARRAS": 1,
    "CUATERNARIO": 1
+  },
+  "mad-parques.distrito": {
+   "RETIRO": 54,
+   "BARAJAS": 36,
+   "ARGANZUELA": 22,
+   "HORTALEZA": 13,
+   "CENTRO": 12,
+   "SALAMANCA": 8,
+   "USERA": 4,
+   "LATINA": 1
   },
   "madrid-aparcamientos-pr.barrio": {
    "ROSAS": 1,
@@ -1425,5 +1435,5 @@
    "SUBSUELO": 1
   }
  },
- "texto": "416 campos enumerados · 85.5% de los valores con etiqueta · 255 campos con códigos sin traducir"
+ "texto": "417 campos enumerados · 85.4% de los valores con etiqueta · 256 campos con códigos sin traducir"
 }
