@@ -92,12 +92,12 @@ Consulta [la configuración de NaN](docs/despliegue-nan-cloud.md) para los servi
 
 | Qué se cuenta | Cantidad |
 |---|---:|
-| Definiciones del visor | **703** |
+| Definiciones del visor | **713** |
 | Temas del visor | **30** |
-| Imágenes remotas | **116 WMS y 67 ArcGIS** |
+| Imágenes remotas | **126 WMS y 67 ArcGIS** |
 | Entradas en el catálogo | **560** |
 | Organismos citados | **47** |
-| Consultas geográficas configuradas | 239 |
+| Consultas geográficas configuradas | 249 |
 
 Una vista puede filtrar un fichero compartido, mostrar una imagen externa o abrir una colección territorial. El catálogo también registra fuentes que alimentan estudios. Por eso las filas de la tabla no se suman. Para contar objetos sin repetir alias, consulta `objetos` en [el resumen](datos/status.json). La versión desplegada puede diferir de esta rama.
 
