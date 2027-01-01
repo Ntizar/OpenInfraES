@@ -910,3 +910,51 @@ async function consultarCaudal(p) {
   }
 }
 
+
+// Solo enviar coordenadas redondeadas al proveedor si se solicita el tiempo.
+// El mismo punto conserva la consulta al cambiar el radio o redibujar el panel.
+function tiempoPunto(punto, caja) {
+  const boton = document.createElement("button");
+  boton.type = "button";
+  boton.textContent = "Consultar temperatura local · Open-Meteo";
+  caja.replaceChildren(boton);
+  function mostrar(d) {
+    const n = (v, unidad) => Number.isFinite(v) ? v.toLocaleString("es-ES",{maximumFractionDigits:1})+" "+unidad : "sin dato";
+    const resumen = document.createElement("div");
+    resumen.className = "pd-res";
+    const titulo = document.createElement("strong");
+    titulo.textContent = n(d.temperature_2m,"°C")+" · Sensación "+n(d.apparent_temperature,"°C");
+    const fuente = document.createElement("a");
+    fuente.href = "https://open-meteo.com/";
+    fuente.target = "_blank";
+    fuente.rel = "noopener";
+    fuente.textContent = "Open-Meteo · CC BY 4.0";
+    resumen.append(titulo, document.createElement("br"),
+      "Humedad "+n(d.relative_humidity_2m,"%")+" · Viento "+n(d.wind_speed_10m,"km/h"),
+      document.createElement("br"), "Rachas "+n(d.wind_gusts_10m,"km/h")+" · Nubes "+n(d.cloud_cover,"%"),
+      document.createElement("br"), "Temperatura modelada a 2 m · "+d.time.replace("T"," ")+" UTC · ", fuente);
+    caja.replaceChildren(resumen);
+  }
+  function consultar() {
+    boton.disabled = true;
+    boton.textContent = "Consultando el tiempo…";
+    const params = new URLSearchParams({
+      latitude:punto.lat.toFixed(3), longitude:punto.lon.toFixed(3),
+      current:"temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,wind_gusts_10m,cloud_cover",
+      timezone:"GMT"
+    });
+    punto.tiempo ??= fetch("https://api.open-meteo.com/v1/forecast?"+params,{signal:AbortSignal.timeout(12000)})
+      .then(r=>{if(!r.ok) throw Error(); return r.json()})
+      .then(({current:d})=>{
+        if (!Number.isFinite(d?.temperature_2m) || !Number.isFinite(Date.parse(d.time+"Z"))) throw Error();
+        return d;
+      });
+    punto.tiempo.then(mostrar).catch(()=>{
+      punto.tiempo = null;
+      boton.disabled = false;
+      boton.textContent = "Tiempo no disponible · Reintentar";
+    });
+  }
+  boton.onclick = consultar;
+  if (punto.tiempo) consultar();
+}

@@ -217,6 +217,8 @@ def construir() -> dict:
             "features": None, "kb": base.get("kb"), "caducado": base.get("caducado"),
             "en_catalogo": bool(base),
             **(servicio_imagen(v) if v["tipo"] == "wms" else {}),
+            **({"organismo": "ECCC · MSC GeoMet", "oficial": True, "descripcion": v["nota"]}
+               if v["url"] == "https://geo.weather.gc.ca/geomet" else {}),
             **({"organismo": "EUMETSAT", "oficial": True, "descripcion": v["nota"]}
                if v["url"] == "https://view.eumetsat.int/geoserver/wms" else {}),
             **({"tipo":"raster-local","url_producto":v.get("url"),"url_wms":None,"es_wms":False,"organismo":"IGN/CNIG","oficial":True} if v.get("tipo")=="raster-local" else {}),

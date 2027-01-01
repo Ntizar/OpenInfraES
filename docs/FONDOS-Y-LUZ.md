@@ -26,3 +26,11 @@ La hora UTC identifica el corte por producto. El visor fija TIME al activar la c
 El HTML guarda el estado del enlace. visor-fondos.js controla IGN, vuelos y corte. visor-luz.js crea una capa Leaflet independiente de las capas de datos, con teselas calculadas en el navegador. El control de salud exige el módulo de fondos. El solar se carga al final y es opcional.
 
 Ejecutar python scripts/probar_fondos.py con Chromium de Playwright y el servidor local de validar.yml en el puerto 8765. La prueba bloquea servicios externos. La disponibilidad de las imágenes IGN se comprueba por separado. Revertir el commit completo para restaurar el comportamiento anterior.
+
+## Temperatura y otras variables · tras #83
+
+En Clima, buscar GDPS. La temperatura a 2 m, humedad, punto de rocío, rachas y espesor de nieve proceden de [Environment and Climate Change Canada](https://eccc-msc.github.io/open-data/en/msc-data/nwp_gdps/readme_gdps-geomet/). Se pide al WMS la ficha de cada producto al activarlo y se fijan hora de validez y salida del modelo en imagen y consulta. La malla de unos 15 km no resuelve microclimas. Una respuesta vacía no equivale a cero. La capa provincial sigue disponible como resumen independiente.
+
+En Punto, el botón de Open-Meteo envía latitud y longitud redondeadas a tres decimales solo al solicitarlo. Las condiciones son estimaciones, con su propia hora UTC. Los cambios de radio conservan la respuesta. [Datos CC BY 4.0 y condiciones de la API](https://open-meteo.com/en/terms). Revisar el plan de acceso antes de un uso comercial. Para observaciones consultar las estaciones AEMET.
+
+Comprobación en Chromium móvil con temperatura y ficha por punto en Madrid. Sin descargas masivas ni nuevos procesos periódicos. Si falla el proveedor, reintentar desde la leyenda o el botón de consulta.

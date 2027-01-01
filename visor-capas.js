@@ -288,18 +288,23 @@ function indexar(c, feats) {
 // mezclar dos pasadas del satélite al mover el mapa.
 const consultasWms = new Map();
 async function fechaWms(c) {
-  if (!consultasWms.has(c.url)) {
-    const peticion = fetch(c.url+"?service=WMS&request=GetCapabilities", {signal:AbortSignal.timeout(15000)})
+  // GeoMet completo ocupa decenas de MB. Pedir solo la ficha de esta variable.
+  const url = c.url+"?service=WMS&request=GetCapabilities"+(c.unidadModelo?"&layer="+encodeURIComponent(c.wmsCapa):"");
+  if (!consultasWms.has(url)) {
+    const peticion = fetch(url, {signal:AbortSignal.timeout(15000)})
       .then(r=>{if(!r.ok) throw Error(r.status); return r.text()})
       .then(xml=>new DOMParser().parseFromString(xml,"application/xml"))
-      .finally(()=>consultasWms.delete(c.url));
-    consultasWms.set(c.url,peticion);
+      .finally(()=>consultasWms.delete(url));
+    consultasWms.set(url,peticion);
   }
-  const doc = await consultasWms.get(c.url);
+  const doc = await consultasWms.get(url);
   const nombre = [...doc.querySelectorAll("Layer > Name")].find(n=>n.textContent===c.wmsCapa);
   const fecha = nombre?.parentElement.querySelector('Dimension[name="time"]')?.getAttribute("default");
   if (!Number.isFinite(Date.parse(fecha))) throw Error("Fecha WMS desconocida");
-  return new Date(fecha).toISOString();
+  const salida = nombre.parentElement.querySelector('Dimension[name="reference_time"]')?.getAttribute("default");
+  const params = {time:fecha};
+  if (c.unidadModelo && Number.isFinite(Date.parse(salida))) params.dim_reference_time=salida;
+  return params;
 }
 
 function cargar(c) {
@@ -434,16 +439,17 @@ function cargar(c) {
     if (c.tiempoWms) {
       c.fechaWms = null;
       const consulta = c.consultaWms = fechaWms(c);
-      consulta.then(fecha=>{
+      consulta.then(params=>{
         if (!c.__encendida || !c.__cargada || consulta!==c.consultaWms) return;
-        c.fechaWms = fecha;
-        capa.setParams({time:fecha},true);
+        c.fechaWms = params.time;
+        c.salidaModelo = params.dim_reference_time;
+        capa.setParams(params,true);
         capas[c.id].addLayer(capa);
-        if (el) el.textContent = fecha.slice(11,16)+" UTC";
+        if (el) el.textContent = params.time.slice(11,16)+" UTC";
         actualizarLeyenda();
       }).catch(()=>{
         if (!c.__encendida || consulta!==c.consultaWms) return;
-        c.__error="No se pudo verificar la hora del satélite.";
+        c.__error="No se pudo verificar la hora de la fuente.";
         if (el) el.textContent="Sin hora";
         actualizarLeyenda();
       });
