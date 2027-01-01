@@ -68,6 +68,7 @@
 
     <button id="btn-volver" title="Volver a la vista anterior del mapa"><b>⟲</b>Volver</button>
     <button id="btn-fuentes" title="Fuentes y fecha de los datos"><b>ⓘ</b>Fuentes</button>
+    <button id="btn-mi-zona" title="Dibuja un área para consultar proyectos y servicios"><b>⬡</b>Mi zona</button>
     <button id="btn-proyectos" title="Proyectos e inversiones · PLACSP y BOE"><b>▤</b>Proyectos</button>
     <button id="btn-catalogo" title="Catálogo: todas las capas, sus campos y su fuente, sin cargar el mapa"><b>▦</b>Catálogo</button>
     <button id="btn-informes" title="Informes municipales y ejemplos de análisis territorial"><b>▤</b>Informes</button>
@@ -2664,6 +2665,11 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") { $("#velo")
    del catalogo (todo lo descargado, haya capa o no) y objetos de esos ficheros. Antes el panel decia
    "74 capas" junto a un visor de 53 y parecia que el proyecto se contradecia. */
 document.getElementById("btn-informes").addEventListener("click", () => window.open("informes/index.html", "_blank", "noopener"));
+document.getElementById("btn-mi-zona").addEventListener("click", () => {
+  const {lat,lng}=mapa.getCenter();
+  const base=location.hostname.endsWith(".github.io")?"https://openinfraes-ntizar-ntizar.apps.nan.builders/":"";
+  location.assign(base+"proyectos.html#zona=1&lat="+lat.toFixed(6)+"&lng="+lng.toFixed(6)+"&z="+mapa.getZoom());
+});
 document.getElementById("btn-proyectos").addEventListener("click", () => location.assign("proyectos.html"));
 document.getElementById("btn-catalogo").addEventListener("click", () => {
   location.href = "catalogo.html";          // el catálogo completo, sin cargar geometría

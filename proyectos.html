@@ -4,16 +4,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Proyectos e inversiones · OpenInfraES</title>
 <link rel="stylesheet" href="diseno/base.css">
+<link rel="stylesheet" href="proyectos-zona.css">
 <style>
 body.viaje{background:var(--fondo);max-width:980px;margin:auto;padding:20px;overflow-wrap:anywhere}
-nav,section,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav,body>section,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 nav{justify-content:space-between}a,summary{color:var(--cian)}
 h1{font-size:clamp(26px,5vw,42px);margin:32px 0 0;letter-spacing:-.04em}
 p,small{color:var(--suave)}input{flex:2 1 270px}select{flex:1}
 article{border:1px solid var(--borde);border-radius:14px;padding:18px;margin:12px 0;background:var(--panel-solido)}
 h2{font-size:19px;margin:7px 0}strong{color:var(--ambar)}
 button,summary{cursor:pointer}summary{padding:10px 0}
-div{border-left:2px solid var(--borde-fuerte);padding-left:12px;margin:12px 0}
+article div{border-left:2px solid var(--borde-fuerte);padding-left:12px;margin:12px 0}
 #estado{margin:22px 0 8px}footer{justify-content:center}
 #filtros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 #filtros :is(input,select,button){width:100%;box-sizing:border-box;min-height:44px}
@@ -28,6 +29,8 @@ div{border-left:2px solid var(--borde-fuerte);padding-left:12px;margin:12px 0}
 <body class="viaje">
 <nav><a href="./">← OpenInfraES · Visor</a><a href="proyectos.json" download>Descargar datos verificados</a></nav>
 <h1>Proyectos e inversiones</h1>
+<button id="mi-zona" aria-haspopup="dialog">Dibuja tu zona</button>
+<span id="zona-aviso" role="status"></span>
 <p>Muestra del BOE y de la contratación pública española. El periodo se aplica al último hito registrado. Abre una ficha para ver todas sus versiones. La situación actual puede haber cambiado.</p>
 <section id="filtros">
 <select id="modo" aria-label="Colección"><option>Verificados</option><option>BOE por revisar</option><option selected>PLACSP</option></select>
@@ -81,6 +84,29 @@ asistente.querySelector('form').onsubmit=async e=>{
   }catch{if(!signal.aborted)texto.textContent='No se ha podido consultar el chat. Vuelve a intentarlo.'}
 };
 const euros=new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'});
+async function abrirZona(){
+  if(location.hostname.endsWith('.github.io')){
+    location.assign('https://openinfraes-ntizar-ntizar.apps.nan.builders/proyectos.html#zona=1');
+    return;
+  }
+  el('mi-zona').disabled=true;
+  el('zona-aviso').textContent='Abriendo mapa…';
+  try{
+    if(!window.L){
+      const estilo=document.createElement('link');
+      estilo.rel='stylesheet';estilo.href='vendor/leaflet-1.9.4/leaflet.css';document.head.append(estilo);
+      await new Promise((ok,fallo)=>{
+        const js=document.createElement('script');
+        js.src='vendor/leaflet-1.9.4/leaflet.js';js.onload=ok;js.onerror=fallo;document.head.append(js);
+      });
+    }
+    (await import('./proyectos-zona.js')).abrir();
+    el('zona-aviso').textContent='';
+  }catch{el('zona-aviso').textContent='No se pudo abrir el mapa. Vuelve a intentarlo.'}
+  finally{el('mi-zona').disabled=false}
+}
+el('mi-zona').onclick=abrirZona;
+if(new URLSearchParams(location.hash.slice(1)).has('zona'))abrirZona();
 const fuente=()=>['boe','radar','placsp'][modo.selectedIndex];
 let pagina=0, peticion, espera, mapa;
 function add(parent,tag,value){
