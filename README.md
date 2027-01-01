@@ -19,6 +19,61 @@ Explora un municipio, compara redes de transporte y energía o consulta los dato
 | Consultar desde un agente | [Conexión MCP](#conexión-mcp) · [Herramientas](docs/CONSULTAS.md#cómo-lo-usa-un-agente) |
 | Incorporar fuentes y diagnosticar errores | [Contrato del dato](#el-contrato-del-dato) · [Publicación](docs/OPERACION-VISOR.md#publicar-y-desplegar) |
 
+## Arquitectura en cinco minutos
+
+Para entender el proyecto, sigue una capa. En [Karst de España](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=8&lat=40&lng=-3&c=karst-1m), el identificador es `karst-1m`. Permite localizar la definición del mapa, el fichero de geometrías y la descripción que recibe un agente.
+
+```mermaid
+flowchart TD
+    A["Organismos y fuentes abiertas"] --> B["Scripts de adquisición y validación"]
+    B --> C["Datos y recibos"]
+    C --> D["Catálogo y metadatos"]
+    E["Inventario del visor"] --> D
+    E --> F["Mapa Leaflet"]
+    C --> F
+    G["Servicios WMS y ArcGIS"] --> F
+    E --> H["Servidor MCP"]
+    D --> H
+    C --> H
+    H --> I["Agentes y consultas"]
+```
+
+### Del fichero al mapa
+
+1. **Definición.** Busca `karst-1m` en [visor-inventario.js](visor-inventario.js). Ahí se declaran el grupo, el estilo, el nivel de zoom y la ruta de [los polígonos](datos/karst-1m.geojson). [index.html](index.html) conecta los módulos y registra vistas adicionales en el arranque.
+2. **Carga.** Al activar la capa, [visor-memoria.js](visor-memoria.js) comprueba el zoom y el espacio disponible. [visor-capas.js](visor-capas.js) administra los turnos de descarga. Si se apaga la capa mientras espera, se cancela la petición pendiente.
+3. **Dibujo.** [cartografia.js](cartografia.js) interpreta las clases de karstificación. [visor-render.js](visor-render.js) decide qué geometrías repintar al mover el mapa. [visor-fichas.js](visor-fichas.js) presenta los atributos al pulsar un objeto.
+4. **Consulta por un agente.** [lectura_capas.py](scripts/lectura_capas.py) lee el inventario sin ejecutar JavaScript. [mcp_openinfra.py](scripts/mcp_openinfra.py) cruza esas definiciones con el catálogo. Busca el mismo identificador desde MCP para contrastar la fuente y el tipo de dato.
+
+Una capa WMS sigue otro recorrido. El navegador solicita imágenes al proveedor. Para calcular superficies o contar elementos hace falta comprobar si existe una fuente vectorial equivalente.
+
+### Qué se actualiza al publicar
+
+| Cambio | Cómo llega al usuario | Cómo comprobarlo |
+|---|---|---|
+| Código del visor | La rama `main` activa la reconstrucción en NaN Cloud | El campo `visor` de [health](https://openinfraes-ntizar-ntizar.apps.nan.builders/health) identifica los recursos principales servidos |
+| Datos en vivo | El flujo de refresco publica un paquete en `datos-vivos`. [canal_datos.py](canal_datos.py) valida el paquete antes de activarlo | Contrasta `revision` en health con `publicacion` en [salud](https://openinfraes-ntizar-ntizar.apps.nan.builders/api/salud) |
+| Servicio externo | La imagen o la respuesta depende del organismo | Comprueba fecha de observación, cobertura y disponibilidad en la ficha |
+
+La huella del visor depende de los bytes de los archivos enumerados en [estaticos_visor.py](estaticos_visor.py). Puede cambiar al preparar la imagen de producción. Para identificar el commit exacto consulta también el historial de despliegues. Un servidor operativo puede mostrar una serie antigua.
+
+## Cómo ejecutar el proyecto
+
+Para explorar el mapa con los datos del repositorio, ejecuta desde la raíz con Python 3.12 y abre [el visor local](http://127.0.0.1:8765/).
+
+```bash
+python -m http.server 8765 --bind 127.0.0.1
+```
+
+Ese servidor sirve archivos locales. Para probar rutas como `/health` y `/mcp`, utiliza el [Dockerfile](Dockerfile) con una copia completa de los datos.
+
+```bash
+docker build -t openinfraes .
+docker run --rm -p 127.0.0.1:3000:3000 openinfraes
+```
+
+Consulta [la configuración de NaN](docs/despliegue-nan-cloud.md) para los servicios que necesitan credenciales o almacenamiento persistente.
+
 ## Mapas para empezar
 
 | Mapa | Qué muestra |
@@ -67,11 +122,15 @@ En un cliente MCP, usa `es.capa.lista` con `{"filtro":"tanques","campos":false}`
 
 [Ejemplos de peticiones HTTP y herramientas](docs/CONSULTAS.md) · [Guía de conexión en producción](https://openinfraes-ntizar-ntizar.apps.nan.builders/mcp)
 
-## Estructura del repositorio
+## Dónde hacer cada cambio
 
 | Si quieres cambiar… | Empieza aquí |
 |---|---|
-| Temas, subtemas y estilos | `CAPAS` en [index.html](index.html), [visor-capas.js](visor-capas.js) y [visor-render.js](visor-render.js) |
+| Temas, subtemas y estilos | `CAPAS` en [visor-inventario.js](visor-inventario.js), [visor-capas.js](visor-capas.js) y [visor-render.js](visor-render.js) |
+| Indicadores y preferencias | [visor-indicadores.js](visor-indicadores.js) |
+| Fondos IGN y luz solar | [visor-fondos.js](visor-fondos.js) y [visor-luz.js](visor-luz.js) |
+| Colores, mapa y paneles | [base.css](diseno/base.css), [visor.css](diseno/visor.css) y [visor-paneles.css](diseno/visor-paneles.css), en ese orden |
+| Archivos, caché y descargas parciales | [estaticos_visor.py](estaticos_visor.py) |
 | Búsqueda y fichas | [visor-busqueda.js](visor-busqueda.js) y [visor-fichas.js](visor-fichas.js) |
 | Origen, fecha y licencia | Recibos en [datos/](datos/) y generadores en [scripts/](scripts/) |
 | Transporte y estudios | [tp/](tp/), [transporte/](transporte/) e [historico/](historico/) |
@@ -94,10 +153,23 @@ En un cliente MCP, usa `es.capa.lista` con `{"filtro":"tanques","campos":false}`
 | [Catálogo web](catalogo.html) | `scripts/catalogo_html.py` |
 | Cifras de esta portada | `scripts/cifras.py` |
 
+## Diagnóstico rápido
+
+| Síntoma | Primera comprobación |
+|---|---|
+| Una capa aparece en el listado pero no se dibuja | Revisa la escala y el ámbito. Comprueba después el presupuesto de memoria y la respuesta de red. |
+| Un agente devuelve un resultado distinto al mapa | Compara identificador, filtros, fecha y unidad. Varias vistas pueden compartir fichero. |
+| El mapa funciona pero una cifra está desactualizada | Comprueba el recibo de la fuente y la revisión activa del paquete. |
+| Un cambio en JavaScript no aparece | Comprueba que se ha reconstruido la aplicación y que el navegador recibe el módulo actualizado. |
+
 ## Comprobaciones automáticas
 
+Desde la raíz, con Python 3.12 y Node.js 22 o superior, ejecuta estas pruebas antes de publicar.
+
 ```bash
-python -m unittest scripts.test_capas_visibles
+python -m unittest scripts.test_capas_visibles scripts.test_lectura_capas scripts.test_estaticos_visor
+node --test scripts/test-identidad.cjs scripts/test_cola_render.cjs scripts/test_turnos.cjs
+python scripts/insertar_capas.py --probar
 python scripts/cifras.py --check
 python scripts/validar.py
 ```
