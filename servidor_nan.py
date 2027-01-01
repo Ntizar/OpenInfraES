@@ -17,7 +17,8 @@ import json
 import canal_datos
 import contextvars
 import estaticos_visor
-import html
+from indices_transporte import IndicesTransporte
+from transporte_mcp import TransporteMCP, admitir_consulta, metricas_mcp
 import os
 import re
 import sys
@@ -118,12 +119,6 @@ def _salidas_motivo():
 # ChatGPT, Gemini, Claude Code, Cursor, VS Code). Stateless: cada POST es una petición completa,
 # así que no hay sesión que mantener ni estado que se quede en el contenedor.
 _MCP = {"mod": None, "fallo": None}
-_MCP_SEGUNDOS = 60            # ventana del límite de peticiones
-_MCP_MAX_PETICIONES = 120     # por minuto y por dirección: de sobra para un asistente
-_mcp_peticiones: dict = {}
-_mcp_cerradura = threading.Lock()
-
-
 from concurrent.futures import ThreadPoolExecutor, TimeoutError as TiempoAgotado
 
 # Dos trabajos como máximo por motor, incluida la cola. Las peticiones repetidas
@@ -180,21 +175,6 @@ def mcp_mod():
         _MCP["fallo"] = f"{type(e).__name__}: {e}"
         return None
     return _MCP["mod"]
-
-
-def _mcp_limite(ip: str) -> bool:
-    """True si puede entrar. Ventana deslizante por minuto; sin estado que persista en disco."""
-    ahora = time.time()
-    with _mcp_cerradura:
-        if len(_mcp_peticiones) > 5000:      # no dejar crecer el registro de IPs para siempre
-            for k in [k for k, v in _mcp_peticiones.items() if not v or ahora - v[-1] > _MCP_SEGUNDOS]:
-                _mcp_peticiones.pop(k, None)
-        marca = _mcp_peticiones.setdefault(ip, [])
-        marca[:] = [t for t in marca if ahora - t < _MCP_SEGUNDOS]
-        if len(marca) >= _MCP_MAX_PETICIONES:
-            return False
-        marca.append(ahora)
-        return True
 
 
 def cerebro():
@@ -396,8 +376,11 @@ def transcribe(audio, tipo):
         return None, "no pude hablar con el transcriptor: %s" % e
     return (datos.get("text") or "").strip(), None
 
-_cache = {}
-_lock = threading.Lock()
+_indices_transporte = IndicesTransporte()
+
+
+def carga_json(relativo):
+    return _indices_transporte.leer(DATOS, GTFS, relativo)
 
 
 def ruta_segura(ruta):
@@ -445,36 +428,6 @@ def imagen_piservi(foto):
     return img
 
 
-def carga_json(relativo):
-    """Índice de transporte en /data, descargado de la web si falta."""
-    with _lock:
-        if relativo in _cache:
-            return _cache[relativo]
-    destino = os.path.join(DATOS, relativo)
-    if not os.path.exists(destino):
-        os.makedirs(os.path.dirname(destino), exist_ok=True)
-        try:
-            req = urllib.request.Request(GTFS + relativo, headers={"User-Agent": "OpenInfraES"})
-            with urllib.request.urlopen(req, timeout=120) as r, open(destino + ".tmp", "wb") as f:
-                while True:
-                    trozo = r.read(1 << 20)
-                    if not trozo:
-                        break
-                    f.write(trozo)
-            os.replace(destino + ".tmp", destino)
-        except Exception as e:
-            print(f"no pude descargar {relativo}: {e}", flush=True)
-            return None
-    try:
-        with open(destino, encoding="utf-8") as f:
-            datos = json.load(f)
-    except Exception:
-        return None
-    with _lock:
-        _cache[relativo] = datos
-    return datos
-
-
 from threading import Lock as _GalLock
 _gal_lock = _GalLock()
 _gal_cache = {}
@@ -508,37 +461,10 @@ def almanaque_galileo():
                 _gal_cache["hasta"] = time.monotonic()+300
         return _gal_cache.get("datos")
 
-_metricas_lock = threading.Lock()
-_metricas = {"peticiones":0,"errores":0,"ms_total":0,"max_ms":0}
+class Handler(TransporteMCP, BaseHTTPRequestHandler):
+    def motor_mcp(self):
+        return mcp_mod()
 
-def ejecutar_rpc(mod, peticion):
-    inicio=time.monotonic()
-    try:
-        respuesta=mod.manejar(peticion)
-    except Exception:
-        respuesta={"jsonrpc":"2.0","id":peticion.get("id") if isinstance(peticion,dict) else None,
-                   "error":{"code":-32603,"message":"Fallo interno al procesar la petición"}}
-    duracion=round((time.monotonic()-inicio)*1000)
-    r=respuesta or {}
-    fallo="error" in r or bool(r.get("result",{}).get("isError"))
-    with _metricas_lock:
-        _metricas["peticiones"]+=1
-        _metricas["errores"]+=int(fallo)
-        _metricas["ms_total"]+=duracion
-        _metricas["max_ms"]=max(_metricas["max_ms"],duracion)
-    # No registrar coordenadas, texto libre ni argumentos de la petición.
-    nombre=r.get("result",{}).get("meta",{}).get("toolName")
-    print(json.dumps(dict(evento="mcp",herramienta=nombre,ms=duracion,error=fallo)),flush=True)
-    return respuesta
-
-def metricas_mcp():
-    with _metricas_lock:
-        d=dict(_metricas)
-    ms=d.pop("ms_total")
-    d["media_ms"]=round(ms/d["peticiones"],1) if d["peticiones"] else None
-    return d
-
-class Handler(BaseHTTPRequestHandler):
     # La pasarela autentica usuarios y sustituye la cabecera entrante.
     # Nunca enviar la clave al navegador. Si falta la clave, cerrar el acceso.
     def parse_request(self):
@@ -598,98 +524,6 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
-    def _mcp_ip(self) -> str:
-        """Detrás de Cloudflare la dirección real viene en la cabecera, no en client_address."""
-        ip = (self.headers.get("CF-Connecting-IP") or self.headers.get("X-Forwarded-For")
-              or self.client_address[0] or "?")
-        return ip.split(",")[0].strip()
-
-    def pagina_mcp(self):
-        """GET /mcp: la página para las personas que están leyendo la dirección del conector."""
-        mod = mcp_mod()
-        if mod is None:
-            return self._html("<!doctype html><html lang=\"es\"><body><p>El servidor MCP no está "
-                              "disponible ahora mismo.</p></body></html>", 503)
-        try:
-            return self._html(mod.pagina_html())
-        except Exception as e:  # noqa: BLE001
-            return self._html("<pre>%s</pre>" % html.escape(str(e)), 500)
-
-    def info_mcp(self):
-        """GET /api/mcp: qué hay detrás, para quien comprueba antes de conectar."""
-        mod = mcp_mod()
-        if mod is None:
-            return self._json({"error": "el servidor MCP no está disponible",
-                               "detalle": _MCP["fallo"]}, 503)
-        try:
-            return self._json({
-                "servidor": mod.SERVIDOR,
-                "version": mod.VERSION,
-                "contratos": {"v1":"/mcp/v1"},
-                "max_lote":50,
-                "herramientas": len(mod.HERRAMIENTAS),
-                "capas": len(mod.catalogo()["capas"]),
-                "transporte": "Streamable HTTP · POST JSON-RPC 2.0 en /mcp",
-                "autenticacion": None,
-                "limite_peticiones": f"{_MCP_MAX_PETICIONES} por minuto y por dirección",
-                "pagina": "/mcp",
-                "visor": mod.VISOR,
-                "ejemplo": {"method": "tools/list", "params": {}},
-            })
-        except Exception as e:  # noqa: BLE001
-            return self._json({"error": f"{type(e).__name__}: {e}"}, 500)
-
-    def rpc_mcp(self):
-        """POST /mcp: JSON-RPC 2.0 del servidor MCP. Sin sesión, sin estado, sin clave."""
-        mod = mcp_mod()
-        if mod is None:
-            return self._json({"jsonrpc": "2.0", "id": None,
-                               "error": {"code": -32000,
-                                         "message": "el servidor MCP no está disponible: %s" % _MCP["fallo"]}}, 503)
-        if not _mcp_limite(self._mcp_ip()):
-            self.send_response(429)
-            self.send_header("Content-Type", "application/json; charset=utf-8")
-            self.send_header("Retry-After", "60")
-            self.send_header("Access-Control-Allow-Origin", "*")
-            cuerpo = json.dumps({"jsonrpc": "2.0", "id": None,
-                                 "error": {"code": -32029, "message": "demasiadas peticiones; "
-                                          "espera un minuto"}}).encode()
-            self.send_header("Content-Length", str(len(cuerpo)))
-            self.end_headers()
-            self.wfile.write(cuerpo)
-            return
-        largo = int(self.headers.get("Content-Length") or 0)
-        if largo <= 0 or largo > 262144:
-            self._drena(largo)
-            return self._json({"jsonrpc": "2.0", "id": None,
-                               "error": {"code": -32600, "message": "cuerpo vacío o demasiado grande"}}, 400)
-        try:
-            peticion = json.loads(self.rfile.read(largo) or b"{}")
-        except Exception as e:  # noqa: BLE001
-            return self._json({"jsonrpc": "2.0", "id": None,
-                               "error": {"code": -32700, "message": f"json inválido: {e}"}}, 400)
-        if isinstance(peticion, list):
-            # Lotes: se resuelven una a una y se contestan en orden. Un lote vacío es error.
-            if not peticion:
-                return self._json({"jsonrpc": "2.0", "id": None,
-                                   "error": {"code": -32600, "message": "lote vacío"}}, 400)
-            if len(peticion)>50:
-                return self._json({"jsonrpc":"2.0","id":None,"error":{"code":-32600,"message":"Máximo 50 elementos por lote"}},400)
-            respuestas = [ejecutar_rpc(mod,p) for p in peticion]
-            return self._json([r for r in respuestas if r is not None])
-        try:
-            respuesta = ejecutar_rpc(mod,peticion)
-        except Exception as e:  # noqa: BLE001
-            return self._json({"jsonrpc": "2.0", "id": peticion.get("id") if isinstance(peticion, dict) else None,
-                               "error": {"code": -32603, "message": f"fallo interno: {e}"}}, 500)
-        if respuesta is None:      # notificación: se acepta y no se contesta
-            self.send_response(202)
-            self.send_header("Access-Control-Allow-Origin", "*")
-            self.send_header("Content-Length", "0")
-            self.end_headers()
-            return
-        self._json(respuesta)
-
     def do_OPTIONS(self):
         self.send_response(204)
         self.send_header("Access-Control-Allow-Origin", "*")
@@ -717,7 +551,8 @@ class Handler(BaseHTTPRequestHandler):
                     return self._json(resumen)
                 if ruta == "/health":
                     return self._json({"estado": "ok", "revision": revision,
-                                       "visor": estaticos_visor.revision_visor(RAIZ)})
+                                       "visor": estaticos_visor.revision_visor(RAIZ),
+                                       "servidor": estaticos_visor.revision_servidor(RAIZ)})
                 return self._json(dict(resumen, estado="ok", revision=revision,
                     mcp=metricas_mcp(),gtfs=dict(indices=_estado_indices,redes_en_cache=_redes_gtfs())))
             except (OSError, ValueError, KeyError, TypeError, AttributeError):
@@ -906,7 +741,7 @@ class Handler(BaseHTTPRequestHandler):
             foto = ruta[len("/api/piservi/esquema/"):]
             if not re.fullmatch(r"[0-9]{1,9}", foto):
                 return self._json({"error": "Indica el número de imagen de PISERVI"}, 400)
-            if not _mcp_limite(self._mcp_ip()):
+            if not admitir_consulta(self._mcp_ip()):
                 return self._json({"error": "Demasiadas consultas"}, 429)
             try:
                 img = imagen_piservi(foto)
@@ -926,7 +761,7 @@ class Handler(BaseHTTPRequestHandler):
         if ruta == "/api/inundacion":
             from scripts.inundacion import consultar
             from urllib.parse import parse_qs, urlsplit
-            if not _mcp_limite(self._mcp_ip()):
+            if not admitir_consulta(self._mcp_ip()):
                 return self._json({"error": "Demasiadas consultas"}, 429)
             try:
                 q = parse_qs(urlsplit(self.path).query, max_num_fields=5, keep_blank_values=True)
