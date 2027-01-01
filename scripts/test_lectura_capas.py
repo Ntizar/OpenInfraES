@@ -37,7 +37,7 @@ class PruebaInventario(unittest.TestCase):
             self.assertEqual(leer_inventario(nuevo).filas[-1]["id"], "b")
 
     def test_inventario_del_repositorio(self):
-        html = (Path(__file__).resolve().parents[1] / "index.html").read_text(encoding="utf-8")
+        html = (Path(__file__).resolve().parents[1] / "visor-inventario.js").read_text(encoding="utf-8")
         filas = leer_inventario(html).filas
         self.assertTrue(filas)
         self.assertEqual(len(filas), len({c["id"] for c in filas}))

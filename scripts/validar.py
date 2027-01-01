@@ -280,6 +280,7 @@ def main():
     under = re.compile(r"^[a-z]+(?:_[a-z]+){1,}$")
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from cifras import leer_array_capas          # el mismo parser del array que las cifras
+    html = open(os.path.join(RAIZ, "visor-inventario.js"), encoding="utf-8").read()
     capas = leer_array_capas(html)
 
     # (a) un valor con pinta de codigo que no esta en el diccionario saldria crudo en la ficha
@@ -439,7 +440,7 @@ def main():
         print("  codigos postales ........... falta (ejecuta scripts/callejero.py)")
 
     # 5. visor
-    for f in ("index.html", "README.md"):
+    for f in ("index.html", "visor-inventario.js", "visor-memoria.js", "visor-indicadores.js", "README.md"):
         if not os.path.exists(os.path.join(RAIZ, f)):
             error("falta %s" % f)
 
@@ -467,7 +468,7 @@ def main():
     #    (recibo junto al fichero, recibo de carpeta o entrada en datos/fuentes.json).
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import cifras as _cifras
-    capas = _cifras.leer_array_capas(open(os.path.join(RAIZ, "index.html"), encoding="utf-8").read())
+    capas = _cifras.leer_array_capas(open(os.path.join(RAIZ, "visor-inventario.js"), encoding="utf-8").read())
     fuentes = json.load(open(os.path.join(DATOS, "fuentes.json"), encoding="utf-8")).get("capas", {})
     ids = [c["id"] for c in capas]
     # Las `wms` no traen objetos: su contrato es la URL del servicio, no un GeoJSON.

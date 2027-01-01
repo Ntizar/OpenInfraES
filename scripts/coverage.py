@@ -17,35 +17,25 @@ import os
 from collections import Counter
 from datetime import datetime, timezone
 
+if __package__:
+    from .lectura_capas import leer_inventario
+else:
+    from lectura_capas import leer_inventario
+
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CATALOGO = os.path.join(RAIZ, "datos", "catalogo.json")
 SALIDA = os.path.join(RAIZ, "docs", "COBERTURA.md")
-VISOR = os.path.join(RAIZ, "index.html")
+VISOR = os.path.join(RAIZ, "visor-inventario.js")
 
 
 def grupos_del_visor() -> dict:
-    """id → grupo, leído del `const CAPAS` de index.html.
+    """id → grupo, leído del `const CAPAS` de visor-inventario.js.
 
     El catálogo no guarda grupo: lo pone el visor (CAPAS es la lista de lo que se
     pinta). Sin este cruce, la matriz sale entera en «sin grupo».
     """
-    import re
-    mapa: dict = {}
-    try:
-        html = open(VISOR, encoding="utf-8").read()
-        m = re.search(r"const CAPAS\s*=\s*\[", html)
-        if not m:
-            return mapa
-        bloque = html[m.end(): html.find("\n];", m.end())]
-        marcas = [(x.start(), x.group(1)) for x in re.finditer(r'\{\s*id:\s*"([a-z0-9\-_.]+)"', bloque)]
-        for i, (pos, cid) in enumerate(marcas):
-            trozo = bloque[pos: marcas[i + 1][0] if i + 1 < len(marcas) else len(bloque)]
-            g = re.search(r'grupo:\s*"([^"]+)"', trozo[:900])
-            if g:
-                mapa[cid] = g.group(1)
-    except OSError:
-        pass
-    return mapa
+    with open(VISOR, encoding="utf-8") as fuente:
+        return {c["id"]: c["grupo"] for c in leer_inventario(fuente.read()).filas if c.get("grupo")}
 
 
 def ttl_corto(c: dict) -> str:

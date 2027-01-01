@@ -395,10 +395,11 @@ const RESUMEN = {};                    // id -> {total, feats} ya convertido a f
 function pedirResumen(c) {
   if (c.__resumenPedido || !c.__encendida) return;
   c.__resumenPedido = true;
-  fetch(`datos/resumen/${c.id}.json?v=${VER_DATOS}`, {signal:c.__peticion.signal})
+  const {signal} = c.__peticion;
+  fetch(`datos/resumen/${c.id}.json?v=${VER_DATOS}`, {signal})
     .then(r => r.ok ? r.json() : null)
     .then(d => {
-      if (!d || !d.celdas || !d.celdas.length) return;
+      if (signal.aborted || datos[c.id] || !d || !d.celdas || !d.celdas.length) return;
       RESUMEN[c.id] = {
         total: d.total,
         feats: d.celdas.map(([lat, lng, n]) => ({

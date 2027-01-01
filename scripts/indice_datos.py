@@ -24,6 +24,11 @@ from datetime import date
 import cifras
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
+if __package__:
+    from .lectura_capas import leer_inventario
+else:
+    from lectura_capas import leer_inventario
+
 RAIZ = os.path.dirname(AQUI)
 DATOS = os.path.join(RAIZ, "datos")
 SALIDA = os.path.join(RAIZ, "docs", "INDICE-DATOS.md")
@@ -66,20 +71,7 @@ def enlace(url: str) -> str:
 
 def _bloque_capas(html: str) -> list[str]:
     """Objetos de primer nivel del array `const CAPAS`; no confunde campos con capas."""
-    ini = html.index("const CAPAS = [")
-    fin = html.index("\n];", ini)
-    arr = html[ini + len("const CAPAS = ["):fin]
-    objs, prof, comienzo = [], 0, None
-    for i, ch in enumerate(arr):
-        if ch == "{":
-            if prof == 0:
-                comienzo = i
-            prof += 1
-        elif ch == "}":
-            prof -= 1
-            if prof == 0 and comienzo is not None:
-                objs.append(arr[comienzo:i + 1])
-    return objs
+    return [html[a:b] for a, b in leer_inventario(html).intervalos]
 
 
 def _campo(bloque: str, nombre: str):
@@ -91,7 +83,7 @@ def _campo(bloque: str, nombre: str):
 
 
 def _visor() -> list[dict]:
-    html = open(os.path.join(RAIZ, "index.html"), encoding="utf-8").read()
+    html = open(os.path.join(RAIZ, "visor-inventario.js"), encoding="utf-8").read()
     out = []
     for b in _bloque_capas(html):
         cid = _campo(b, "id")

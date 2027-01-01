@@ -20,6 +20,11 @@ import re
 import sys
 import time
 
+if __package__:
+    from .lectura_capas import leer_inventario
+else:
+    from lectura_capas import leer_inventario
+
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATOS = os.path.join(RAIZ, "datos")
 DEST = os.path.join(DATOS, "resumen")
@@ -28,33 +33,9 @@ PASO = 0.05          # grados: 0,05° ~ 5,5 km en el paralelo 40
 
 def capas_de_puntos():
     """[(id, fichero|carpeta)] de las capas `tipo:"punto"` del array CAPAS del visor."""
-    html = open(os.path.join(RAIZ, "index.html"), encoding="utf-8").read()
-    i = html.index("const CAPAS = [")
-    j = html.index("[", i)
-    bloques, buf, ll = [], "", 0
-    for k in range(j + 1, len(html)):
-        ch = html[k]
-        if ch == "{":
-            ll += 1
-            if ll == 1:
-                buf = "{"
-                continue
-        elif ch == "}":
-            ll -= 1
-            if ll == 0:
-                bloques.append(buf)
-        if ll:
-            buf += ch
-    salida = []
-    for b in bloques:
-        if not re.search(r'tipo:"punto"', b):
-            continue
-        cid = (re.search(r'id:"([^"]+)"', b) or [None, ""])[1]
-        fich = (re.search(r'fichero:"([^"]+)"', b) or [None, None])[1]
-        carp = (re.search(r'carpeta:"([^"]+)"', b) or [None, None])[1]
-        if cid and (fich or carp):
-            salida.append((cid, fich, carp))
-    return salida
+    html = open(os.path.join(RAIZ, "visor-inventario.js"), encoding="utf-8").read()
+    return [(c["id"], c.get("fichero"), c.get("carpeta")) for c in leer_inventario(html).filas
+            if c.get("tipo") == "punto" and (c.get("fichero") or c.get("carpeta"))]
 
 
 def puntos_de_feature(g):

@@ -160,7 +160,7 @@ for clave,datos in fuentes.items():
     registro['huellas']={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in stage.glob(clave+'.*')}
     (stage/(clave+'_recibo.json')).write_text(json.dumps(registro,ensure_ascii=False,indent=2)+'\n')
 (stage/'agua-sectorial_recibo.json').write_text(json.dumps(fuentes,ensure_ascii=False,indent=2)+'\n')
-html=Path('index.html').read_text()
+html=Path('visor-inventario.js').read_text()
 a,b='  // INICIO AGUA SECTORIAL','  // FIN AGUA SECTORIAL'
 if a in html:
     html=html[:html.index(a)]+html[html.index(b)+len(b)+1:]
@@ -171,4 +171,4 @@ import re
 bloque=re.sub(r'([,{] )"([a-zA-Z_0-9]+)":',r'\1\2:',bloque)
 for p in stage.iterdir():
     (D/p.name).write_bytes(p.read_bytes())
-Path('index.html').write_text(html.replace(key,bloque+key))
+Path('visor-inventario.js').write_text(html.replace(key,bloque+key))

@@ -6,7 +6,7 @@ jerarquía, TTL). Este responde «¿con qué capa hablo y qué puedo hacer con e
 etiqueta, geometría, campos de la primera feature y **clave territorial** (el campo por el
 que se puede cruzar con otra capa).
 
-Se parte de `datos/catalogo.json` —no de index.html— para no duplicar la política de
+Se parte de `datos/catalogo.json` —no de visor-inventario.js— para no duplicar la política de
 licencias: todas las fichas son descubribles; el permiso de servir datos es independiente.
 
     python3 scripts/catalogo_ia.py            # escribe datos/capas.json
@@ -19,8 +19,13 @@ import os
 import re
 import sys
 
+if __package__:
+    from .lectura_capas import leer_inventario
+else:
+    from lectura_capas import leer_inventario
+
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-INDEX = os.path.join(RAIZ, "index.html")
+INDEX = os.path.join(RAIZ, "visor-inventario.js")
 CATALOGO = os.path.join(RAIZ, "datos", "catalogo.json")
 SALIDA = os.path.join(RAIZ, "datos", "capas.json")
 
@@ -44,21 +49,7 @@ VERBOS = {
 
 
 def _bloque_capas(html: str) -> list[str]:
-    ini = html.index("const CAPAS = [")
-    # el cierre es «];» al principio de una línea, no el primer «]» (hay arrays anidados)
-    fin = html.index("\n];", ini)
-    arr = html[ini + len("const CAPAS = ["):fin]
-    objs, prof, comienzo = [], 0, None
-    for i, c in enumerate(arr):
-        if c == "{":
-            if prof == 0:
-                comienzo = i
-            prof += 1
-        elif c == "}":
-            prof -= 1
-            if prof == 0 and comienzo is not None:
-                objs.append(arr[comienzo:i + 1])
-    return objs
+    return [html[a:b] for a, b in leer_inventario(html).intervalos]
 
 
 def _campo(bloque: str, nombre: str):
@@ -245,7 +236,7 @@ def construir() -> dict:
     return {
         "_meta": {
             "generado_por": "scripts/catalogo_ia.py",
-            "base": "datos/catalogo.json + index.html (const CAPAS)",
+            "base": "datos/catalogo.json + visor-inventario.js (const CAPAS)",
             "capas": len(capas),
             "grupos": grupos,
             "con_clave_territorial": sum(1 for c in capas if c["clave_territorial"]),

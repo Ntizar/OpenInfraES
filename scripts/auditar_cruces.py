@@ -37,7 +37,7 @@ def main():
     print("  total: %d" % hallados)
 
     print("\n== capas del visor: ¿tienen código? ==")
-    html = open(os.path.join(RAIZ, "index.html"), encoding="utf-8").read()
+    html = open(os.path.join(RAIZ, "visor-inventario.js"), encoding="utf-8").read()
     import sys as _s
     _s.path.insert(0, os.path.join(RAIZ, "scripts"))
     from cifras import leer_array_capas

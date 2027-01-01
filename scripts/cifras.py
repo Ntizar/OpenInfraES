@@ -12,7 +12,7 @@ Aquí no hay una cuarta cifra: se cuentan las cosas donde están y se reescriben
 
 Universos que se miden, y no se mezclan (la auditoría los separa a propósito):
 
-  capas del visor    objetos del array CAPAS de index.html
+  capas del visor    objetos del array CAPAS de visor-inventario.js
   grupos             valores distintos de `grupo` en ese array
   objetos por grupo  features de los ficheros que usa el grupo, sin contar dos veces el mismo
                      fichero (hay capas que son dos filtros del mismo GeoJSON: 400 y 220 kV)
@@ -90,7 +90,7 @@ def objetos_por_grupo(capas, fuentes):
 
 
 def medidas():
-    html = open(os.path.join(RAIZ, "index.html"), encoding="utf-8").read()
+    html = open(os.path.join(RAIZ, "visor-inventario.js"), encoding="utf-8").read()
     # Las capas `wms` son imagen servida por otro: se pintan, pero no tienen objetos ni entran
     # en el recuento de capas con datos (si no, «104 capas» pasaría a 107 y el desglose por
     # grupo tendría filas con 0 objetos).

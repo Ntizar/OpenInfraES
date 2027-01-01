@@ -20,9 +20,9 @@ DATOS = os.path.join(RAIZ, "datos")
 
 
 def etiquetas_del_visor():
-    """id -> label de CAPAS en index.html. El título de la ficha sale del mismo sitio que la
+    """id -> label de CAPAS en visor-inventario.js. El título de la ficha sale del mismo sitio que la
     leyenda: si la capa no declara su título en el recibo, no se inventa otro."""
-    html = open(os.path.join(RAIZ, "index.html"), encoding="utf-8").read()
+    html = open(os.path.join(RAIZ, "visor-inventario.js"), encoding="utf-8").read()
     return {c["id"]: c["label"] for c in leer_inventario(html).filas if c.get("label")}
 
 
@@ -1071,7 +1071,7 @@ def main():
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     try:
         import cifras as _cifras
-        capas_visor = _cifras.leer_array_capas(open(os.path.join(RAIZ, "index.html"),
+        capas_visor = _cifras.leer_array_capas(open(os.path.join(RAIZ, "visor-inventario.js"),
                                                     encoding="utf-8").read())
     except Exception:
         capas_visor = []

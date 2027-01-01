@@ -1860,7 +1860,7 @@ def _etiqueta_campo(capa_id: str, campo: str) -> str | None:
 def _capas_visor() -> list[dict]:
     """Las capas que existen de verdad, leídas del propio visor.
 
-    `CAPAS` en index.html es la lista de lo que se pinta y de dónde sale cada
+    `CAPAS` en visor-inventario.js es la lista de lo que se pinta y de dónde sale cada
     fichero; el catálogo pone el recuento de objetos y la procedencia. Se cruzan
     por id y así no hay dos listas que se puedan desincronizar.
     """
@@ -1869,24 +1869,23 @@ def _capas_visor() -> list[dict]:
     # tardaba en llegar hasta que se reiniciase el servidor. La clave lleva también la fecha de
     # modificación del visor y del catálogo: dos os.stat por consulta, nada.
     clave_visor = ("__capas__", canal_datos.revision(),
-                   os.path.getmtime(RAIZ / "index.html"), os.path.getmtime(RAIZ / "datos" / "catalogo.json"))
+                   os.path.getmtime(RAIZ / "visor-inventario.js"), os.path.getmtime(RAIZ / "datos" / "catalogo.json"))
     guardado = _cache.get(clave_visor)
     if guardado is not None:
         return guardado
-    html = (RAIZ / "index.html").read_text(encoding="utf-8")
-    ini = html.index("const CAPAS = [")
-    bloque = html[ini:html.index("\n];", ini)]
-    marcas = [(m.start(), m.group(1))
-              for m in re.finditer(r'\{\s*id:\s*"([a-z0-9\-_.]+)"(?=\s*,\s*grupo:)', bloque)]
+    html = (RAIZ / "visor-inventario.js").read_text(encoding="utf-8")
+    from scripts.lectura_capas import leer_inventario
+    inventario = leer_inventario(html)
     cat = catalogo()["capas"]
     capas = []
-    for i, (pos, cid) in enumerate(marcas):
-        trozo = bloque[pos: marcas[i + 1][0] if i + 1 < len(marcas) else len(bloque)]
-        c = {"id": cid, "grupo": None, "etiqueta": None, "fichero": None, "tipo": None}
-        for campo in ("grupo", "subgrupo", "label", "busqueda", "fichero", "tipo"):
-            m = re.search(campo + r':\s*"([^"]+)"', trozo[:900])
-            if m:
-                c["etiqueta" if campo == "label" else campo] = m.group(1)
+    for fila, (inicio, fin) in zip(inventario.filas, inventario.intervalos):
+        trozo = html[inicio:fin]
+        cid = fila["id"]
+        c = dict(id=cid, grupo=fila.get("grupo"), etiqueta=fila.get("label"),
+                 fichero=fila.get("fichero"), tipo=fila.get("tipo"))
+        for campo in ("subgrupo", "busqueda"):
+            if campo in fila:
+                c[campo] = fila[campo]
         # filtro de igualdad simple del visor (`filtro:f => f.properties.X === valor`): dos capas
         # que comparten geojson (l400/l220 sobre lineas_hv) tienen que traer solo sus objetos
         mf = re.search(r'filtro:\s*f\s*=>\s*f\.properties\.(\w+)\s*===\s*("([^"]*)"|-?\d+(?:\.\d+)?)',

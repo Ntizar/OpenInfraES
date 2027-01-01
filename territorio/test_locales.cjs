@@ -4,7 +4,7 @@ const read=name=>fs.readFileSync(__dirname+"/"+name);
 const html=read("../index.html").toString();
 for(const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g))new vm.Script(m[1]);
 const local=vm.runInThisContext(read("capas-locales.js")+"\ncapasLocales");
-const layers=Array.from(html.matchAll(/\{ id:"([^"]+)",\s*grupo:"([^"]+)",\s*(?:subgrupo:"[^"]+",\s*)?label:"([^"]+)"/g),
+const layers=Array.from(read("../visor-inventario.js").toString().matchAll(/\{ id:"([^"]+)",\s*grupo:"([^"]+)",\s*(?:subgrupo:"[^"]+",\s*)?label:"([^"]+)"/g),
   ([,id,grupo,label])=>({id,grupo,label}));
 local.registrar(layers);
 const moved=layers.filter(c=>c.provinciaLocal==="28");

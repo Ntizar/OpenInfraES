@@ -2,7 +2,7 @@
 """insertar_capas.py — mete las capas de `datos/capas_auto.json` en `const CAPAS`.
 
 El visor y los validadores (`esquema_campos.py`, `validar.py`, `fuentes_visor.py`) leen el array
-literal de `index.html`. Por eso las capas nuevas se insertan ahi, con claves sin comillas como
+literal de `visor-inventario.js`. Por eso las capas nuevas se insertan ahi, con claves sin comillas como
 el resto, y no en un JSON cargado por fetch.
 
     python3 scripts/insertar_capas.py            # inserta las que falten
@@ -20,7 +20,7 @@ else:
     from lectura_capas import leer_inventario, insertar
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-INDEX = os.path.join(RAIZ, "index.html")
+INDEX = os.path.join(RAIZ, "visor-inventario.js")
 AUTO = os.path.join(RAIZ, "datos", "capas_auto.json")
 
 

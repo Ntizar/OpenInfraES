@@ -2,7 +2,8 @@
 const fs = require('node:fs'), vm = require('node:vm'), assert = require('node:assert/strict');
 const html = fs.readFileSync(__dirname + '/../index.html', 'utf8');
 for (const [,script] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) new vm.Script(script);
-const parte = (a,b) => html.slice(html.indexOf(a),html.indexOf(b,html.indexOf(a)));
+const motor = ['visor-render.js','visor-indicadores.js'].map(f=>fs.readFileSync(__dirname+'/../'+f,'utf8')).join('\n');
+const parte = (a,b) => motor.slice(motor.indexOf(a),motor.indexOf(b,motor.indexOf(a)));
 const cola = [];
 const ctx = {performance, window:{requestIdleCallback: fn=>cola.push(fn)}};
 vm.runInNewContext(parte('const indicesPuntos', 'function pasoPuntos') +
