@@ -342,19 +342,12 @@ def main():
              "".join(" · %s %s" % (i, m) for i, m in declaradas) if declaradas else ""))
 
     # (c) el mismo fichero en dos capas solo vale si cada una lo filtra de otra forma
-    bloque = html[html.index("const CAPAS = ["):]
-    # Un `*/` seguido de coma deja una elisión: `CAPAS` tiene un elemento menos de los que
-    # parece y `for...of` entrega undefined. El visor arranca en negro sin error visible.
-    if re.search(r"\*/\s*,", bloque):
-        error("coma tras comentario en CAPAS: crea un hueco y deja el visor en negro")
-    trozos = re.split(r"\n\s*\{\s*id:\"", bloque)[1:]
+    from lectura_capas import leer_inventario
     usa = {}
-    for t in trozos:
-        cid = t.split('"')[0]
-        mf = re.search(r'fichero:"([^"]+)"', t[:500])
-        if mf:
-            cab = t[:900]
-            usa.setdefault(mf.group(1), []).append((cid, "filtro:" in cab, "colorCampo:" in cab or "colorPorEscala:true" in cab))
+    for c in leer_inventario(html).filas:
+        if c.get("fichero"):
+            usa.setdefault(c["fichero"], []).append((
+                c["id"], "filtro" in c, "colorCampo" in c or c.get("colorPorEscala", False)))
     # dos capas del mismo fichero se aceptan si cada una lo RECORTA (filtro) o lo PINTA por un
     # campo distinto (colorCampo); lo que no vale es la misma capa dos veces con otro nombre
     repetidos = {f: l for f, l in usa.items()

@@ -13,7 +13,7 @@
 <title>Infraestructura de España — OpenInfraES</title>
 <link rel="stylesheet" href="vendor/leaflet-1.9.4/leaflet.css"
       integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="diseno/visor.css?v=7">
+<link rel="stylesheet" href="diseno/visor.css?v=8">
 <meta name="oiesource" content="OIE-2026-Q4J7-FET7-DQGK-WQ3U">
 <link rel="author" href="CANARIO.md">
 </head>
@@ -202,7 +202,8 @@
 <script src="territorio/municipios.js?v=unico1"></script>
 <script src="territorio/capas-locales.js?v=1"></script>
 <script src="territorio/visor.js?v=territorio3"></script>
-<script src="visor-render.js?v=1"></script>
+<script src="visor-fondos.js?v=1"></script>
+<script src="visor-render.js?v=2"></script>
 <script src="visor-fichas.js?v=1"></script>
 <script src="identidad-capas.js?v=2"></script>
 <script src="series-territorio.js?v=2"></script>
@@ -212,7 +213,7 @@
    VISOR DE OPENINFRAES · un solo fichero, sin build, sin framework.
    El orden de este script ES el orden de dependencias. Si tocas algo, respétalo:
 
-     1. bases y utilidades      IGN(), BASES, nf(), $()            — no dependen de nada
+     1. bases y utilidades      crearFondos(), nf(), $()            — no dependen de nada
      2. datos por zoom          celda(), pasoPuntos(), simplifica  — geometría
      3. ficha y popups          nombreCampo(), abrirFicha()        — pintan atributos
      4. CAPAS                   el array: 79 capas, 15 grupos      — el inventario, `on:false`
@@ -229,28 +230,6 @@
 const $ = s => document.querySelector(s);
 const nf = n => (typeof n === "number" ? n.toLocaleString("es-ES", { maximumFractionDigits: 2 }) : n);
 
-const IGN = (c, f) => "https://www.ign.es/wmts/ign-base?request=GetTile&service=WMTS&version=1.0.0&layer=" +
-  c + "&style=default&tilematrixset=GoogleMapsCompatible&tilematrix={z}&tilerow={y}&tilecol={x}&format=" + f;
-const BASES_PNOA = "https://www.ign.es/wmts/pnoa-ma?layer=OI.OrthoimageCoverage&style=default" +
-  "&tilematrixset=EPSG:3857&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image/jpeg" +
-  "&TileMatrix={z}&TileCol={x}&TileRow={y}";
-/* Dos mapas base, los dos del IGN: líneas (IGNBaseTodo sin fondo: toponimia, relieve y límites,
-   sin el relleno del ráster, que tapa las capas) y la ortofoto PNOA. Sin teselas de
-   OpenStreetMap: el fondo de OSM no era nuestro, tiene política de uso y no aporta nada que el
-   IGN no dé mejor en España. */
-function fondoIGN(servicio, capa) {
-  return "https://www.ign.es/wmts/" + servicio + "?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=" +
-    capa + "&STYLE=default&FORMAT=image/jpeg&TILEMATRIXSET=GoogleMapsCompatible&TILEMATRIX={z}&TILECOL={x}&TILEROW={y}";
-}
-const BASES = {
-  lineas: ["IGN líneas", IGN("IGNBaseTodo-nofondo", "image/png")],
-  orto: ["IGN ortofoto (PNOA)", BASES_PNOA],
-  mtn: ["Mapa Topográfico Nacional", fondoIGN("mapa-raster","MTN")],
-  mtn50: ["MTN50 · primera edición", fondoIGN("primera-edicion-mtn","mtn50-edicion1")],
-  mtn25: ["MTN25 · primera edición", fondoIGN("primera-edicion-mtn","mtn25-edicion1")],
-  catastrones: ["Catastrones históricos", fondoIGN("primera-edicion-mtn","catastrones")]
-};
-
 const trazos = new SvgTrazos({ padding: 0.15, tolerance: 17 });
 
 const mapa = L.map("mapa", {
@@ -262,93 +241,6 @@ const mapa = L.map("mapa", {
   zoomAnimation: true, fadeAnimation: false, inertia: true, inertiaDeceleration: 2500,
   renderer: trazos
 }).setView([40.1, -3.7], innerWidth < 480 ? 5 : innerWidth <= 820 ? 5.5 : 6.5);
-
-// Al soltar el mapa se recalcula qué se ve en las capas grandes (ver recortar()).
-/* El repintado va en COLA, no en un bucle cerrado: con las 99 capas encendidas, un cambio de
-   nivel de zoom reconstruía todas en el mismo tick y el mapa se quedaba congelado entre uno y
-   cuatro segundos. La cola pinta lo que quepa en ~8 ms por fotograma —el mapa sigue respondiendo
-   mientras termina— y ordena por tamaño, que es lo que el usuario nota primero. */
-const COLA_PINTADO = [];
-let COLA_ACTIVA = false;
-/* Solape entre capas: cada capa se agrupa por su cuenta y aun así dos capas distintas ponen
-   burbuja en el mismo pueblo (plantas y carburantes, patrimonio y cimas). Medido con cuatro
-   capas a zoom 8: 136 parejas de burbujas pisadas. Este índice guarda cada burbuja ya dibujada
-   con su radio y la siguiente sólo ocupa sitio si no se pisa; al acercarse, las celdas se separan
-   y vuelven a aparecer todas. */
-const OCUPADO = new Map(), HUECO_PX = 48;
-function sitioLibre(x, y, r) {
-  const bx = (x / HUECO_PX) | 0, by = (y / HUECO_PX) | 0;
-  for (let i = bx - 1; i <= bx + 1; i++) for (let j = by - 1; j <= by + 1; j++) {
-    const lista = OCUPADO.get(i + ":" + j);
-    if (!lista) continue;
-    for (const o of lista) {
-      if (Math.hypot(o.x - x, o.y - y) < (o.r + r) * 0.85) return false;
-    }
-  }
-  return true;
-}
-function ocuparSitio(x, y, r) {
-  const k = ((x / HUECO_PX) | 0) + ":" + ((y / HUECO_PX) | 0);
-  let lista = OCUPADO.get(k);
-  if (!lista) OCUPADO.set(k, lista = []);
-  lista.push({ x, y, r });
-}
-
-function encolarPintado() {
-  COLA_PINTADO.length = 0;
-  const z = mapa.getZoom(), vista = mapa.getBounds();
-  const vp = vista.pad(0.3);
-  const clave = [vp.getWest(), vp.getSouth(), vp.getEast(), vp.getNorth()]
-    .map(x => x.toFixed(3)).join(",");
-  for (const c of CAPAS) {
-    if (!capas[c.id] || !mapa.hasLayer(capas[c.id])) continue;
-    if ((c.tipo === "raster-local" || c.tipo === "vector-local") || c.coleccion || c.tipo === "wms" || c.tipo === "xyz") continue;
-    // Sólo se encola lo que de verdad cambia: si el zoom y la vista no movieron el paso, la capa
-    // se queda como está y la cola no se llena de trabajo inútil (99 capas → 3 o 4 reales).
-    if (c.tipo === "punto") {
-      if (c.__paso === pasoPuntos(c, z) && c.__nivel === Math.floor(z) &&
-          c.__vista && c.__vista.contains(vista)) continue;
-    } else if (c.__factor === factorTrazo(z) && c.__pintadoEn && c.__pintadoEn.contains(vista)) continue;
-    COLA_PINTADO.push(c);
-  }
-  COLA_PINTADO.sort((a, b) => (datos[b.id]?.length || 0) - (datos[a.id]?.length || 0));
-  /* Las burbujas de las capas que NO se repintan en esta ronda siguen en pantalla: se anotan para
-     que las nuevas de otra capa no se les suban encima. */
-  OCUPADO.clear();
-  for (const c of CAPAS) {
-    if (c.tipo !== "punto" || !c.__marcas || COLA_PINTADO.includes(c)) continue;
-    if (!mapa.hasLayer(capas[c.id])) continue;
-    for (const m of c.__marcas.values()) {
-      const tam = m.options && m.options.icon && m.options.icon.options.iconSize;
-      if (!tam) continue;                          // punto suelto: no ocupa hueco
-      const ll = m.getLatLng(), p = mapa.latLngToContainerPoint(ll);
-      ocuparSitio(p.x, p.y, tam[0] / 2);
-    }
-  }
-  if (!COLA_ACTIVA) { COLA_ACTIVA = true; setTimeout(procesarCola, 0); }
-}
-
-function procesarCola() {
-  const t0 = performance.now();
-  while (COLA_PINTADO.length && performance.now() - t0 < 8) {
-    const c = COLA_PINTADO.shift();
-    if (!mapa.hasLayer(capas[c.id])) continue;
-    const t1 = performance.now();
-    try {
-      if (c.tipo === "punto") pintarPuntos(c);
-      else if (c.__dibujo) recortar(c);
-      else pintarVector(c, datos[c.id] || []);   // primera pintura: aún no hay dibujo que recortar
-      atenuarCapa(c);
-      c.__panel?.classList.remove("cambiando");
-    } catch (e) { console.warn("repintado:", c.id, e.message); }
-    c.__ms = performance.now() - t1;    // cuánto costó pintar esta capa: lo lee `memoria()`
-  }
-  /* `setTimeout` y no `requestAnimationFrame`: rAF se pausa cuando la pestaña no está visible
-     (o en headless) y la cola se quedaba congelada con 99 capas dentro — medido: 87 s sin
-     avanzar. Con temporizador la cola termina siempre, esté o no la pestaña en primer plano. */
-  if (COLA_PINTADO.length) setTimeout(procesarCola, 0);
-  else COLA_ACTIVA = false;
-}
 
 mapa.on("moveend", () => {
   const z = mapa.getZoom();
@@ -367,111 +259,8 @@ mapa.on("moveend", () => {
   encolarPintado();
 });
 
-// Leaflet 1.9.4 usa _moveStart/_move/_moveEnd para el pellizco nativo.
-// La rueda comparte ese ciclo: un gesto puede cambiar de destino en cada fotograma.
-function activarZoomRueda(map) {
-  const nodo = map.getContainer();
-  let gesto = null, frame = 0, ultimoPaso = 0;
-
-  function terminar() {
-    if (!gesto) return;
-    const destino = gesto.destino;
-    cancelAnimationFrame(frame);
-    // Si la animación se quedó a medias (pestaña oculta), se salta al destino sin animar.
-    if (Math.abs(map.getZoom() - destino) > 0.001) {
-      const desdeCentro = gesto.cursor.subtract(map.getSize().divideBy(2));
-      const centro = map.unproject(map.project(gesto.ancla, destino).subtract(desdeCentro), destino);
-      map._move(centro, destino, { flyTo: true });
-    }
-    gesto = null;
-    // Actualizar y liberar las teselas intermedias al cerrar el gesto.
-    map.fire("zoom");
-    map._moveEnd(true);
-  }
-
-  function avanzar(t) {
-    const g = gesto;
-    const actual = map.getZoom();
-    const dt = Math.max(1, t - g.frameAnterior);
-    g.frameAnterior = t;
-    const resto = g.destino - actual;
-    const z = movimientoReducido.matches || Math.abs(resto) < 0.001 ? g.destino
-      : actual + resto * (1 - Math.exp(-dt / 48));
-    if (actual !== z) {
-      const desdeCentro = g.cursor.subtract(map.getSize().divideBy(2));
-      const centro = map.unproject(map.project(g.ancla, z).subtract(desdeCentro), z);
-      map._move(centro, z, { flyTo: true });
-    }
-    const pausa = t - g.entrada;
-    if (z === g.destino && pausa > (movimientoReducido.matches ? 65 : 245)) terminar();
-    else frame = requestAnimationFrame(avanzar);
-  }
-
-  /* La rueda se mide en PÍXELES acumulados, no en eventos. Un ratón clásico manda ~120 px
-     por muesca en UN evento, pero Chrome en Windows con desplazamiento suave, las ruedas de
-     alta resolución y los trackpads reparten una muesca en muchos eventos pequeños. Contar
-     cada evento como una muesca entera (0,5 fijo por evento) multiplicaba el zoom: una vuelta
-     lenta de 200 px se llevaba el mapa de 6,5 a 16,5 — medido en producción con eventos CDP
-     reales el 08/12/2026. Ahora 120 px acumulados = un paso de la rejilla, lleguen en 1 evento
-     o en 30. El resto se descarta SOLO al invertir el sentido; el tope de ±120 px por evento y
-     de resto impide que la inercia del trackpad guarde niveles por delante. NO hay reset por
-     inactividad: con él, una rueda de alta resolución girada despacio (huecos >250 ms entre
-     eventos) descartaba la acumulación y el zoom quedaba muerto — medido. El tope de resto ya
-     garantiza que nunca hay más de un paso pendiente, así que el reset por tiempo sobraba. */
-  let pixeles = 0;
-  const PX_PASO = 120;
-  nodo.addEventListener("wheel", e => {
-    e.preventDefault();
-    if (map._animatingZoom || map.touchZoom?._zooming) return;
-    let d = e.deltaY;
-    if (e.deltaMode === 1) d *= 40;        // líneas (Firefox): ~3 por muesca
-    else if (e.deltaMode === 2) d *= 800;  // páginas
-    if (!d) return;
-    const ahora = performance.now();
-    if (pixeles && (d > 0) !== (pixeles > 0)) pixeles = 0;  // invertir el sentido responde ya
-    d = Math.max(-PX_PASO, Math.min(PX_PASO, d));
-    pixeles = Math.max(-PX_PASO, Math.min(PX_PASO, pixeles + d));
-    if (Math.abs(pixeles) < PX_PASO) return;
-    if (ahora - ultimoPaso < 80) return;   // como mucho un paso cada 80 ms (rueda libre)
-    ultimoPaso = ahora;
-    /* deltaY negativo = rueda hacia arriba = acercar. Se cuenta SIEMPRE desde el zoom que se
-       VE (no desde el destino pendiente) y se pega a la rejilla del paso: 14 → 14,5 → 15,
-       sin saltarse ninguno. Ctrl = paso fino de 0,25. */
-    const haciaDentro = pixeles < 0;
-    pixeles = 0;
-    const actual = map.getZoom();
-    const cursor = gesto && e.clientX === gesto.x && e.clientY === gesto.y
-      ? gesto.cursor : map.mouseEventToContainerPoint(e);
-    const paso = e.ctrlKey ? 0.25 : 0.5;
-    const crudo = actual + (haciaDentro ? 1 : -1) * paso;
-    const destino = Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(),
-      Math.round(crudo / paso) * paso));
-    if (!gesto) {
-      if (destino === actual) return;
-      map._stop();
-      map._moveStart(true);
-      gesto = { frameAnterior: performance.now() - 16, inicio: performance.now() };
-      frame = requestAnimationFrame(avanzar);
-      /* Red de seguridad: con la pestaña oculta el navegador para `requestAnimationFrame` y el
-         gesto se quedaba a medias, con el mapa sin llegar al destino y la rueda muerta hasta
-         recargar. Si en 1,2 s no ha terminado sola, se cierra a mano. */
-      setTimeout(() => { if (gesto && performance.now() - gesto.inicio > 1200) { terminar(); } }, 1300);
-    }
-    if (!gesto.cursor || !gesto.cursor.equals(cursor)) {
-      gesto.cursor = cursor;
-      gesto.ancla = map.containerPointToLatLng(cursor);
-    }
-    gesto.x = e.clientX;
-    gesto.y = e.clientY;
-    gesto.destino = destino;
-    gesto.entrada = performance.now();
-  }, { passive: false });
-  nodo.addEventListener("pointerdown", terminar, true);
-  map.on("movestart", terminar);
-  window.addEventListener("blur", terminar);
-}
 const movimientoReducido = matchMedia("(prefers-reduced-motion: reduce)");
-activarZoomRueda(mapa);
+activarZoomRueda(mapa, movimientoReducido);
 
 /* ---------- Volver atrás ----------
    Tocar el mapa con el dedo hacía zoom (el doble toque de Leaflet se dispara con dos toques
@@ -542,19 +331,6 @@ mapa.on("click", e => {
     }
   }
 });
-
-let capaBase = null;
-function ponerBase(k) {
-  const [nombre, url] = BASES[k] || BASES.lineas;
-  if (capaBase) mapa.removeLayer(capaBase);
-  capaBase = L.tileLayer(url, {
-    attribution: "© IGN · CC BY 4.0 · datos: REE / MITMA / MITECO / CSN / CORES / Enagás",
-    maxNativeZoom: ["mtn50","mtn25","catastrones","mtn"].includes(k) ? 16 : 18, maxZoom: 19,
-    updateWhenZooming: true, keepBuffer: 4
-  }).addTo(mapa);
-  capaBase.bringToBack();
-  document.documentElement.dataset.base = BASES[k] ? k : "lineas";
-}
 
 /* ---------------- ficha ---------------- */
 const OCULTAS = new Set(["imagen", "slug","verif","id","fid","OBJECTID","objectid","claves","fuentes",
@@ -3069,6 +2845,10 @@ if(document.documentElement.dataset.bloques==="1"){
   }
 }
 const grupos = {}, capas = {}, conteo = {}, elementos = {}, datos = {}, INDICE = [];
+const encolarPintado = crearColaPintado({
+  mapa, inventario: CAPAS, capas, datos, pasoPuntos, factorTrazo,
+  pintarPuntos, pintarVector, recortar, atenuarCapa
+});
 let INFO_CAPA = null;   // la capa cuyo resumen está abierto en el panel derecho (no se suelta)
 // IDEE: catálogo común con scripts/geo_federada.py. Sólo se consulta la ventana visible.
 registrarSeriesTerritoriales(CAPAS);
@@ -3687,62 +3467,8 @@ const cargaAmbitos=fetch("datos/ambitos.json?v=" + VER_DATOS)
 let tAmbito = 0;
 mapa.on("moveend", () => { clearTimeout(tAmbito); tAmbito = setTimeout(aplicaAmbito, 250); });
 
-const sel = $("#base");
-Object.entries(BASES).forEach(([k, v]) => {
-  const o = document.createElement("option");
-  o.value = k; o.textContent = v[0]; if (k === "lineas") o.selected = true;
-  sel.appendChild(o);
-});
-const vuelos = new Map([
-  ["AMS_1956-1957","Americano · 1956–1957"],
-  ["Interministerial_1973-1986","Interministerial · 1973–1986"],
-  ["Nacional_1981-1986","Nacional · 1981–1986"],
-  ["OLISTAT","OLISTAT · 1997–1998"], ["SIGPAC","SIGPAC · 1997–2003"],
-  ...Array.from({length:21},(_,i)=>["PNOA"+(2004+i),"PNOA · "+(2004+i)])
-]);
-const vuelo = document.getElementById("vuelo"), corte = document.getElementById("corte");
-const comparar = document.getElementById("comparar-vuelo");
-let vueloActivo = null;
-for (const [id,label] of vuelos) vuelo.add(new Option(label,id));
-function recortarVuelo() {
-  if (!vueloActivo) return;
-  const origen = mapa.containerPointToLayerPoint([0,0]);
-  const tam = mapa.getSize(), x = origen.x, y = origen.y;
-  const fin = Math.round(tam.x*Number(corte.value)/100);
-  const pane = mapa.getPane("vueloPane");
-  pane.style.clipPath = `polygon(${x}px ${y}px,${x+fin}px ${y}px,${x+fin}px ${y+tam.y}px,${x}px ${y+tam.y}px)`;
-  comparar.style.left = fin+"px";
-  corte.setAttribute("aria-valuetext",corte.value+"% histórico");
-}
-function ponerVuelo(id) {
-  if (vueloActivo) mapa.removeLayer(vueloActivo);
-  vueloActivo = null;
-  vuelo.value = vuelos.has(id) ? id : "";
-  comparar.hidden = !vuelo.value;
-  if (!vuelo.value) return;
-  sel.value = "orto";
-  ponerBase("orto");
-  const pane = mapa.getPane("vueloPane") || mapa.createPane("vueloPane");
-  pane.style.zIndex = 280;
-  pane.style.pointerEvents = "none";
-  comparar.querySelector("span").textContent = vuelos.get(id);
-  vueloActivo = L.tileLayer.wms("https://www.ign.es/wms/pnoa-historico",{
-    pane:"vueloPane",layers:id,format:"image/png",transparent:false,version:"1.1.1",
-    crs:L.CRS.EPSG4326,uppercase:true,maxZoom:19,updateWhenZooming:false,
-    attribution:"PNOA histórico © IGN · CC BY 4.0"
-  });
-  const actual = vueloActivo;
-  actual.on("tileerror",()=>{if (actual===vueloActivo) comparar.querySelector("span").textContent="Error de carga · "+vuelos.get(id);});
-  recortarVuelo();
-  actual.addTo(mapa);
-}
-mapa.on("move resize zoomend",recortarVuelo);
-corte.oninput = recortarVuelo;
-vuelo.onchange = () => ponerVuelo(vuelo.value);
-comparar.querySelector("button").onclick = () => ponerVuelo("");
-sel.addEventListener("change", e => {ponerVuelo(""); ponerBase(e.target.value);});
+const { BASES, sel, vuelo, corte, ponerBase, ponerVuelo } = crearFondos(mapa, L);
 
-ponerBase("lineas");
 
 /* ---------------- motor ---------------- */
 const POPUP = L.popup({ maxWidth: 348, minWidth: 302, autoPanPadding: [26, 26] });
@@ -6219,12 +5945,12 @@ function aplicarUrl() {
     estado();
   }
   const b = p.get("b"), t = p.get("t");
-  if (b) { sel.value = b; ponerBase(b); }
+  if (b) ponerBase(b);
   if (t) document.documentElement.dataset.tema = t;
   if (p.has("vuelo")) {
     corte.value = p.get("corte") || "50";
     ponerVuelo(p.get("vuelo"));
-  } else if (vueloActivo) ponerVuelo("");
+  } else if (vuelo.value) ponerVuelo("");
   const pu = p.get("p");
   if (pu) {
     const [pla, plo, pr] = pu.split(",").map(Number);
@@ -6794,5 +6520,6 @@ document.getElementById("btn-galileo").onclick=()=>{
   };
 })();
 </script>
+<script src="visor-luz.js?v=1"></script>
 </body>
 </html>

@@ -12,8 +12,12 @@ from __future__ import annotations
 
 import json
 import os
-import re
 import sys
+
+if __package__:
+    from .lectura_capas import leer_inventario, insertar
+else:
+    from lectura_capas import leer_inventario, insertar
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INDEX = os.path.join(RAIZ, "index.html")
@@ -39,10 +43,8 @@ def main():
     probar = "--probar" in sys.argv
     auto = json.load(open(AUTO, encoding="utf-8"))
     html = open(INDEX, encoding="utf-8").read()
-    ini = html.index("const CAPAS = [")
-    fin = html.index("\n];", ini)
-    bloque = html[ini:fin]
-    existentes = set(re.findall(r'id:"([a-z0-9\-_]+)"', bloque))
+    inventario = leer_inventario(html)
+    existentes = {c["id"] for c in inventario.filas}
     # Fuentes conservadas como archivo, pero redundantes con las capas publicadas.
     retiradas = {
         "miteco-agua-canales", "miteco-agua-estado-masas-aguasub-2027-global",
@@ -56,11 +58,7 @@ def main():
             print("  +", c["id"], "|", c["grupo"], "|", c["label"])
         return
     trozos = [objeto(c) for c in nuevas]
-    html = html[:fin] + ",\n" + ",\n".join(trozos) + html[fin:]
-    # Una coma tras un comentario de bloque (`*/,`) no separa objetos: crea un hueco en el
-    # array. `CAPAS.length` sube, pero `for (const c of CAPAS)` recibe `undefined` y el visor
-    # se queda en negro antes de pintar la base. Ocurrió con el bloque de ráster.
-    html = re.sub(r"(\*/\s*),", r"\1", html)
+    html = insertar(html, inventario, trozos)
     with open(INDEX, "w", encoding="utf-8") as fh:
         fh.write(html)
     print("insertadas %d; CAPAS ahora %d" % (len(nuevas), len(existentes) + len(nuevas)))

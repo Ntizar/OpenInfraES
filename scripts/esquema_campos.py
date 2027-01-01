@@ -27,6 +27,11 @@ import sys
 import time
 from collections import Counter
 
+if __package__:
+    from .lectura_capas import leer_inventario
+else:
+    from lectura_capas import leer_inventario
+
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INDEX = os.path.join(RAIZ, "index.html")
 CATALOGO = os.path.join(RAIZ, "datos", "catalogo.json")
@@ -58,20 +63,7 @@ TERRITORIAL = {
 NIVEL = {"codigo": 3, "nombre": 2}
 
 def _bloque_capas(html: str) -> list[str]:
-    ini = html.index("const CAPAS = [")
-    fin = html.index("\n];", ini)
-    arr = html[ini + len("const CAPAS = ["):fin]
-    objs, prof, comienzo = [], 0, None
-    for i, c in enumerate(arr):
-        if c == "{":
-            if prof == 0:
-                comienzo = i
-            prof += 1
-        elif c == "}":
-            prof -= 1
-            if prof == 0 and comienzo is not None:
-                objs.append(arr[comienzo:i + 1])
-    return objs
+    return [html[a:b] for a, b in leer_inventario(html).intervalos]
 
 
 def _campo(bloque: str, nombre: str):

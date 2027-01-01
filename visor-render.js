@@ -498,13 +498,6 @@ function pintarPuntos(c) {
     /* Burbuja con el número dentro: sin cifra, 416 círculos naranjas parecen una trama y el mapa
        deja de leerse. Y el tamaño dice cuánto hay: 11 y 435 no pueden pesar igual. */
     const radio = n > 1 ? Math.min(18, 9 + 1.25 * Math.log2(n + 1)) : 0;
-    /* Dos capas distintas ponen burbuja en el mismo pueblo (plantas y carburantes, patrimonio y
-       cimas): la que llega después cede el sitio en vez de apilarse encima. */
-    if (n > 1) {
-      const pto = mapa.latLngToContainerPoint([lat, lng]);
-      // Mantener la marca incluso cuando hay otra capa en la misma celda.
-      ocuparSitio(pto.x, pto.y, radio);
-    }
     if (anteriores.has(clave)) {
       marcas.set(clave, anteriores.get(clave));
       return;
@@ -855,3 +848,159 @@ function objetoVector(c, grande, destino) {
   };
 }
 
+// Leaflet 1.9.4 usa _moveStart/_move/_moveEnd para el pellizco nativo.
+// La rueda comparte ese ciclo: un gesto puede cambiar de destino en cada fotograma.
+function activarZoomRueda(map, movimientoReducido) {
+  const nodo = map.getContainer();
+  let gesto = null, frame = 0, ultimoPaso = 0;
+
+  function terminar() {
+    if (!gesto) return;
+    const destino = gesto.destino;
+    cancelAnimationFrame(frame);
+    // Si la animación se quedó a medias (pestaña oculta), se salta al destino sin animar.
+    if (Math.abs(map.getZoom() - destino) > 0.001) {
+      const desdeCentro = gesto.cursor.subtract(map.getSize().divideBy(2));
+      const centro = map.unproject(map.project(gesto.ancla, destino).subtract(desdeCentro), destino);
+      map._move(centro, destino, { flyTo: true });
+    }
+    gesto = null;
+    // Actualizar y liberar las teselas intermedias al cerrar el gesto.
+    map.fire("zoom");
+    map._moveEnd(true);
+  }
+
+  function avanzar(t) {
+    const g = gesto;
+    const actual = map.getZoom();
+    const dt = Math.max(1, t - g.frameAnterior);
+    g.frameAnterior = t;
+    const resto = g.destino - actual;
+    const z = movimientoReducido.matches || Math.abs(resto) < 0.001 ? g.destino
+      : actual + resto * (1 - Math.exp(-dt / 48));
+    if (actual !== z) {
+      const desdeCentro = g.cursor.subtract(map.getSize().divideBy(2));
+      const centro = map.unproject(map.project(g.ancla, z).subtract(desdeCentro), z);
+      map._move(centro, z, { flyTo: true });
+    }
+    const pausa = t - g.entrada;
+    if (z === g.destino && pausa > (movimientoReducido.matches ? 65 : 245)) terminar();
+    else frame = requestAnimationFrame(avanzar);
+  }
+
+  /* La rueda se mide en PÍXELES acumulados, no en eventos. Un ratón clásico manda ~120 px
+     por muesca en UN evento, pero Chrome en Windows con desplazamiento suave, las ruedas de
+     alta resolución y los trackpads reparten una muesca en muchos eventos pequeños. Contar
+     cada evento como una muesca entera (0,5 fijo por evento) multiplicaba el zoom: una vuelta
+     lenta de 200 px se llevaba el mapa de 6,5 a 16,5 — medido en producción con eventos CDP
+     reales el 08/12/2026. Ahora 120 px acumulados = un paso de la rejilla, lleguen en 1 evento
+     o en 30. El resto se descarta SOLO al invertir el sentido; el tope de ±120 px por evento y
+     de resto impide que la inercia del trackpad guarde niveles por delante. NO hay reset por
+     inactividad: con él, una rueda de alta resolución girada despacio (huecos >250 ms entre
+     eventos) descartaba la acumulación y el zoom quedaba muerto — medido. El tope de resto ya
+     garantiza que nunca hay más de un paso pendiente, así que el reset por tiempo sobraba. */
+  let pixeles = 0;
+  const PX_PASO = 120;
+  nodo.addEventListener("wheel", e => {
+    e.preventDefault();
+    if (map._animatingZoom || map.touchZoom?._zooming) return;
+    let d = e.deltaY;
+    if (e.deltaMode === 1) d *= 40;        // líneas (Firefox): ~3 por muesca
+    else if (e.deltaMode === 2) d *= 800;  // páginas
+    if (!d) return;
+    const ahora = performance.now();
+    if (pixeles && (d > 0) !== (pixeles > 0)) pixeles = 0;  // invertir el sentido responde ya
+    d = Math.max(-PX_PASO, Math.min(PX_PASO, d));
+    pixeles = Math.max(-PX_PASO, Math.min(PX_PASO, pixeles + d));
+    if (Math.abs(pixeles) < PX_PASO) return;
+    if (ahora - ultimoPaso < 80) return;   // como mucho un paso cada 80 ms (rueda libre)
+    ultimoPaso = ahora;
+    /* deltaY negativo = rueda hacia arriba = acercar. Se cuenta SIEMPRE desde el zoom que se
+       VE (no desde el destino pendiente) y se pega a la rejilla del paso: 14 → 14,5 → 15,
+       sin saltarse ninguno. Ctrl = paso fino de 0,25. */
+    const haciaDentro = pixeles < 0;
+    pixeles = 0;
+    const actual = map.getZoom();
+    const cursor = gesto && e.clientX === gesto.x && e.clientY === gesto.y
+      ? gesto.cursor : map.mouseEventToContainerPoint(e);
+    const paso = e.ctrlKey ? 0.25 : 0.5;
+    const crudo = actual + (haciaDentro ? 1 : -1) * paso;
+    const destino = Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(),
+      Math.round(crudo / paso) * paso));
+    if (!gesto) {
+      if (destino === actual) return;
+      map._stop();
+      map._moveStart(true);
+      gesto = { frameAnterior: performance.now() - 16, inicio: performance.now() };
+      frame = requestAnimationFrame(avanzar);
+      /* Red de seguridad: con la pestaña oculta el navegador para `requestAnimationFrame` y el
+         gesto se quedaba a medias, con el mapa sin llegar al destino y la rueda muerta hasta
+         recargar. Si en 1,2 s no ha terminado sola, se cierra a mano. */
+      setTimeout(() => { if (gesto && performance.now() - gesto.inicio > 1200) { terminar(); } }, 1300);
+    }
+    if (!gesto.cursor || !gesto.cursor.equals(cursor)) {
+      gesto.cursor = cursor;
+      gesto.ancla = map.containerPointToLatLng(cursor);
+    }
+    gesto.x = e.clientX;
+    gesto.y = e.clientY;
+    gesto.destino = destino;
+    gesto.entrada = performance.now();
+  }, { passive: false });
+  nodo.addEventListener("pointerdown", terminar, true);
+  map.on("movestart", terminar);
+  window.addEventListener("blur", terminar);
+}
+
+// Cada movimiento sustituye el trabajo pendiente. Un único temporizador por mapa
+// mantiene el avance incluso cuando el navegador pausa requestAnimationFrame.
+function crearColaPintado({
+  mapa, inventario, capas, datos, pasoPuntos, factorTrazo,
+  pintarPuntos, pintarVector, recortar, atenuarCapa
+}) {
+  const externos = new Set(["raster-local", "vector-local", "wms", "xyz"]);
+  let cola = [], siguiente = 0, activa = false;
+
+  function procesar() {
+    const inicio = performance.now();
+    while (siguiente < cola.length) {
+      const c = cola[siguiente++];
+      const t = performance.now();
+      try {
+        if (!capas[c.id] || !mapa.hasLayer(capas[c.id])) continue;
+        if (c.tipo === "punto") pintarPuntos(c);
+        else if (c.__dibujo) recortar(c);
+        else pintarVector(c, datos[c.id] || []);
+        atenuarCapa(c);
+        c.__panel?.classList.remove("cambiando");
+      } catch (e) {
+        console.warn("repintado:", c.id, e);
+      }
+      c.__ms = performance.now() - t;
+      if (performance.now() - inicio >= 8) break;
+    }
+    if (siguiente < cola.length) setTimeout(procesar, 0);
+    else {
+      cola = [];
+      activa = false;
+    }
+  }
+
+  return function encolarPintado() {
+    const z = mapa.getZoom(), vista = mapa.getBounds();
+    cola = inventario.filter(c => {
+      if (!capas[c.id] || !mapa.hasLayer(capas[c.id]) || c.coleccion || externos.has(c.tipo)) return false;
+      if (c.tipo === "punto") {
+        return c.__paso !== pasoPuntos(c, z, vista) || c.__nivel !== Math.floor(z) ||
+          !c.__vista?.contains(vista);
+      }
+      return c.__factor !== factorTrazo(z) || !c.__pintadoEn?.contains(vista);
+    });
+    cola.sort((a, b) => (datos[b.id]?.length || 0) - (datos[a.id]?.length || 0));
+    siguiente = 0;
+    if (!activa && cola.length) {
+      activa = true;
+      setTimeout(procesar, 0);
+    }
+  };
+}

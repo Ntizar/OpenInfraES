@@ -25,6 +25,11 @@ import re
 import subprocess
 import sys
 
+if __package__:
+    from .lectura_capas import leer_inventario
+else:
+    from lectura_capas import leer_inventario
+
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if RAIZ not in sys.path:
     sys.path.insert(0, RAIZ)
@@ -35,40 +40,10 @@ FIN_TABLA = "<!-- CIFRAS-GRUPOS:FIN -->"
 
 
 def leer_array_capas(html):
-    """Capas del array `CAPAS`, aislando cada objeto de primer nivel por conteo de llaves.
-
-    El cierre del array NO se busca con `html.index("];")`: ese es el cierre de la primera
-    llamada multilínea que aparezca, el error que ya enterró un bloque de código dentro de
-    otra función.
-    """
-    i = html.index("const CAPAS = [")
-    j = html.index("[", i)
-    capas, buf, ll = [], "", 0
-    for k in range(j + 1, len(html)):
-        ch = html[k]
-        if ch == "{":
-            ll += 1
-            if ll == 1:
-                buf = "{"
-                continue
-        elif ch == "}":
-            ll -= 1
-            if ll == 0:
-                capas.append({
-                    "id": (re.search(r'id:"([^"]+)"', buf) or [None, ""])[1],
-                    "grupo": (re.search(r'grupo:"([^"]+)"', buf) or [None, ""])[1],
-                    "fichero": (re.search(r'fichero:"([^"]+)"', buf) or [None, None])[1],
-                    "tipo": (re.search(r'tipo:"([^"]+)"', buf) or [None, ""])[1],
-                    "arcgis": bool(re.search(r"\bservicioArcgis\s*:", buf)),
-                    "on": bool(re.search(r"\bon:true", buf)),
-                })
-                buf = ""
-                continue
-        elif ch == "]" and ll == 0:
-            break                      # cierre del array CAPAS, ya fuera de todo objeto
-        if ll >= 1:
-            buf += ch
-    return [c for c in capas if c["id"]]
+    """Conserva el contrato utilizado por las cifras y los scripts de publicación."""
+    return [dict(id=c["id"], grupo=c.get("grupo", ""), fichero=c.get("fichero"),
+                 tipo=c.get("tipo", ""), arcgis="servicioArcgis" in c, on=c.get("on", False))
+            for c in leer_inventario(html).filas]
 
 
 def _features_fichero(ruta_rel):

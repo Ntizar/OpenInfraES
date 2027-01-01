@@ -10,6 +10,11 @@ import os
 import re
 import sys
 
+if __package__:
+    from .lectura_capas import leer_inventario
+else:
+    from lectura_capas import leer_inventario
+
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATOS = os.path.join(RAIZ, "datos")
 
@@ -18,15 +23,7 @@ def etiquetas_del_visor():
     """id -> label de CAPAS en index.html. El título de la ficha sale del mismo sitio que la
     leyenda: si la capa no declara su título en el recibo, no se inventa otro."""
     html = open(os.path.join(RAIZ, "index.html"), encoding="utf-8").read()
-    ini = html.index("const CAPAS = [")
-    fin = html.index("];", ini)
-    bloque = html[ini:fin]
-    salida = {}
-    for m in re.finditer(r'id:"([a-z0-9\-_]+)"', bloque):
-        et = re.search(r'label:"([^"]+)"', bloque[m.end():m.end() + 400])
-        if et:
-            salida[m.group(1)] = et.group(1)
-    return salida
+    return {c["id"]: c["label"] for c in leer_inventario(html).filas if c.get("label")}
 
 
 ETIQUETAS = etiquetas_del_visor()
