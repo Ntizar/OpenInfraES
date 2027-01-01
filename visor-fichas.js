@@ -919,7 +919,7 @@ function tiempoPunto(punto, caja) {
   boton.textContent = "Consultar temperatura local · Open-Meteo";
   caja.replaceChildren(boton);
   function mostrar(d) {
-    const n = (v, unidad) => Number.isFinite(v) ? v.toLocaleString("es-ES",{maximumFractionDigits:1})+" "+unidad : "sin dato";
+    const n = (v, unidad, decimales=1) => Number.isFinite(v) ? v.toLocaleString("es-ES",{maximumFractionDigits:decimales})+" "+unidad : "sin dato";
     const resumen = document.createElement("div");
     resumen.className = "pd-res";
     const titulo = document.createElement("strong");
@@ -932,6 +932,10 @@ function tiempoPunto(punto, caja) {
     resumen.append(titulo, document.createElement("br"),
       "Humedad "+n(d.relative_humidity_2m,"%")+" · Viento "+n(d.wind_speed_10m,"km/h"),
       document.createElement("br"), "Rachas "+n(d.wind_gusts_10m,"km/h")+" · Nubes "+n(d.cloud_cover,"%"),
+      document.createElement("br"), "Visibilidad "+n(Number.isFinite(d.visibility)?d.visibility/1000:null,"km")+
+        " · Irradiancia "+n(d.shortwave_radiation_instant,"W/m²"),
+      document.createElement("br"), "Evapotranspiración de referencia "+n(d.et0_fao_evapotranspiration,"mm",2)+
+        (Number.isFinite(d.interval)?" en "+d.interval/60+" min":""),
       document.createElement("br"), "Temperatura modelada a 2 m · "+d.time.replace("T"," ")+" UTC · ", fuente);
     caja.replaceChildren(resumen);
   }
@@ -940,7 +944,7 @@ function tiempoPunto(punto, caja) {
     boton.textContent = "Consultando el tiempo…";
     const params = new URLSearchParams({
       latitude:punto.lat.toFixed(3), longitude:punto.lon.toFixed(3),
-      current:"temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,wind_gusts_10m,cloud_cover",
+      current:"temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,wind_gusts_10m,cloud_cover,visibility,shortwave_radiation_instant,et0_fao_evapotranspiration",
       timezone:"GMT"
     });
     punto.tiempo ??= fetch("https://api.open-meteo.com/v1/forecast?"+params,{signal:AbortSignal.timeout(12000)})

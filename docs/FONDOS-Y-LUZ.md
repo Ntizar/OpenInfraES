@@ -34,3 +34,11 @@ En Clima, buscar GDPS. La temperatura a 2 m, humedad, punto de rocío, rachas y 
 En Punto, el botón de Open-Meteo envía latitud y longitud redondeadas a tres decimales solo al solicitarlo. Las condiciones son estimaciones, con su propia hora UTC. Los cambios de radio conservan la respuesta. [Datos CC BY 4.0 y condiciones de la API](https://open-meteo.com/en/terms). Revisar el plan de acceso antes de un uso comercial. Para observaciones consultar las estaciones AEMET.
 
 Comprobación en Chromium móvil con temperatura y ficha por punto en Madrid. Sin descargas masivas ni nuevos procesos periódicos. Si falla el proveedor, reintentar desde la leyenda o el botón de consulta.
+
+### Suelo, energía y atmósfera · tras #84
+
+Las nueve variables adicionales reutilizan el WMS de GDPS y su malla de unos 15 km. Las leyendas oficiales conservan la escala del proveedor. Al pulsar, la temperatura del suelo pasa de K a °C restando 273,15. Agua y hielo se expresan como porcentaje del volumen, el viento en km/h y la presión en hPa. La precipitación corresponde a seis horas. La nubosidad y la temperatura radiativa de superficie son estimaciones del modelo.
+
+Para la energía solar se divide entre 3.600.000 el acumulado en J/m² y se muestran inicio y fin UTC. Comparar solo periodos equivalentes. En Punto, Open-Meteo ofrece irradiancia instantánea, visibilidad y evapotranspiración de referencia para el intervalo de la respuesta en la misma consulta.
+
+Verificación en móvil con suelo y energía solar para Madrid, atributo de hielo en Pirineos y scripts.test_capas_visibles. La ficha de un punto sin valor conserva el estado de dato ausente.
