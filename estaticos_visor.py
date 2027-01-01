@@ -133,7 +133,7 @@ def revision_visor(raiz):
 def revision_servidor(raiz):
     """Huella de los módulos HTTP y sus motores principales."""
     return _revision(raiz, ("servidor_nan.py", "estaticos_visor.py", "transporte_mcp.py",
-                            "indices_transporte.py", "canal_datos.py", "scripts/mcp_openinfra.py"))
+                            "indices_transporte.py", "servicio_chat.py", "canal_datos.py", "scripts/mcp_openinfra.py"))
 
 
 def _revision(raiz, recursos):

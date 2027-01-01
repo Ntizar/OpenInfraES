@@ -94,7 +94,7 @@
   <div id="filtro-capa" hidden></div>
 </div>
 <div id="controles-mapa">
-  <div id="opacidad"><label>Datos</label><input id="op" type="range" min="30" max="100" value="100"><b id="opv">100%</b></div>
+  <div id="opacidad"><label for="op">Datos</label><input aria-label="Opacidad de los datos" id="op" type="range" min="30" max="100" value="100"><b id="opv">100%</b></div>
   <div id="pie"><select id="base" aria-label="Mapa base"></select>
     <select id="vuelo" aria-label="Comparar vuelos históricos"><option value="">Comparar vuelos históricos…</option></select></div>
 </div>
@@ -2387,6 +2387,11 @@ function ponerCapa(id, on, silencioso) {
 /* cajón de capas en móvil: se abre con ☰ y se cierra al elegir o al tocar el mapa */
 const BTN_HUD = document.getElementById("btn-hud");
 const CAJON_HUD = document.getElementById("hud");
+let botonHoja = null;
+for (const boton of document.querySelectorAll('#movil-nav [data-hoja]:not([data-hoja="energia"])')) {
+  boton.setAttribute("aria-controls", "hud");
+  boton.setAttribute("aria-expanded", "false");
+}
 /* Móvil: el ☰ abre y CIERRA el cajón de capas, y de paso cambia a ✕ para que se vea que
    el botón ya no abre nada más. */
 function plegarHud(abierto) {
@@ -2399,6 +2404,14 @@ function plegarHud(abierto) {
     BTN_HUD.textContent = abierto ? "✕" : "☰";
     BTN_HUD.setAttribute("aria-expanded", abierto ? "true" : "false");
     BTN_HUD.setAttribute("aria-label", abierto ? "Cerrar capas y controles" : "Capas y controles");
+  }
+  if (botonHoja) {
+    botonHoja.setAttribute("aria-expanded", String(abierto));
+    if (!abierto) {
+      if (CAJON_HUD.contains(document.activeElement) || document.activeElement === document.body)
+        botonHoja.focus({preventScroll:true});
+      botonHoja = null;
+    }
   }
   if (!abierto) { CAJON_HUD.classList.remove("alto"); $("#asa-hud").textContent="Ampliar";$("#asa-hud").setAttribute("aria-expanded","false"); }   // al cerrar vuelve a media hoja
 }
@@ -2424,11 +2437,13 @@ $("#movil-nav").onclick = e => {
   const opcion = e.target.closest("button")?.dataset.hoja;
   if (!opcion) return;
   if (opcion === "energia") return $("#btn-estado").click();
+  botonHoja = e.target.closest("button");
   CAJON_HUD.classList.toggle("opciones", opcion === "opciones");
   CAJON_HUD.classList.toggle("lugares", opcion === "lugares");
   CAJON_HUD.classList.remove("alto");
   plegarHud(true);
   if (opcion === "lugares") cajaQ.focus();
+  else $("#cerrar-hoja").focus({preventScroll:true});
   if (opcion === "capas" && $("#territorial").hidden) abrirMesa(!mesa.hidden);
   CAJON_HUD.scrollTop=0;
 };
