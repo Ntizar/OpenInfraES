@@ -249,6 +249,9 @@ NUCLEO = (
 )
 
 CATEGORIAS = (
+    ("proyectos",
+     r"\b(proyectos?|placsp|boe|licitaci[oó]n(?:es)?|expedientes?|adjudicaci[oó]n(?:es)?|obras? p[uú]blicas?|contrataci[oó]n p[uú]blica)\b",
+     ("es.proyectos.buscar",)),
     ("geografia",
      r"\b(sigpac|parcelas?|catastro|catastrales?|recintos?|cultivos?|terreno|fincas?|pendientes?|"
      r"altitud|elevaci[oó]n|perfil topogr[aá]fico|desnivel|mdt|lidar|geolog\w*|geode|magna|igme|corine|siose|bosque|hermes|"
