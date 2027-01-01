@@ -19,6 +19,8 @@ Explora un municipio, compara redes de transporte y energía o consulta los dato
 | Consultar desde un agente | [Conexión MCP](#conexión-mcp) · [Herramientas](docs/CONSULTAS.md#cómo-lo-usa-un-agente) |
 | Incorporar fuentes y diagnosticar errores | [Contrato del dato](#el-contrato-del-dato) · [Publicación](docs/OPERACION-VISOR.md#publicar-y-desplegar) |
 
+[Plan de deuda técnica y pruebas de cierre](docs/DEUDA-TECNICA.md)
+
 ## Arquitectura en cinco minutos
 
 Para entender el proyecto, sigue una capa. En [Karst de España](https://openinfraes-ntizar-ntizar.apps.nan.builders/#z=8&lat=40&lng=-3&c=karst-1m), el identificador es `karst-1m`. Permite localizar la definición del mapa, el fichero de geometrías y la descripción que recibe un agente.
@@ -112,6 +114,8 @@ Una vista puede filtrar un fichero compartido, mostrar una imagen externa o abri
 ## Cómo responde el servidor
 
 [servidor_nan.py](servidor_nan.py) dirige cada petición al servicio correspondiente.
+
+El [chat](servicio_chat.py) aplica reglas locales antes de recurrir al modelo. La caché de respuestas fiables distingue la conversación, el modelo, la posición y la revisión de los datos.
 
 - **Mapa y archivos.** [estaticos_visor.py](estaticos_visor.py) sirve archivos y rangos de bytes. En `/health`, `servidor` identifica los módulos principales del backend, `visor` los recursos de la interfaz y `revision` el paquete de datos.
 - **Agentes.** [transporte_mcp.py](transporte_mcp.py) recibe solicitudes JSON-RPC, procesa lotes y registra tiempos. [El motor MCP](scripts/mcp_openinfra.py) ejecuta las consultas. Para comprobar que los agentes ven todas las capas declaradas, la prueba de paridad recorre el listado en páginas de 100 y compara identificadores y grupos.
