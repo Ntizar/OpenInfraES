@@ -19,9 +19,13 @@ div{border-left:2px solid var(--borde-fuerte);padding-left:12px;margin:12px 0}
 <body class="viaje">
 <nav><a href="./">← OpenInfraES · Visor</a><a href="proyectos.json" download>Descargar datos verificados</a></nav>
 <h1>Proyectos e inversiones</h1>
-<p>Muestra del BOE y de la contratación pública española. Cada ficha muestra el último hito recogido. La situación actual puede haber cambiado.</p>
+<p>Muestra del BOE y de la contratación pública española. El periodo se aplica al último hito registrado. Abre una ficha para ver todas sus versiones. La situación actual puede haber cambiado.</p>
 <section>
 <select id="modo" aria-label="Colección"><option>Verificados</option><option>BOE por revisar</option><option selected>PLACSP</option></select>
+<select id="periodo" aria-label="Última actividad">
+<option value="12">Últimos 12 meses</option><option value="24" selected>Últimos 24 meses</option>
+<option value="60">Últimos 5 años</option><option value="todo">Todo el histórico</option>
+</select>
 <input type="search" id="q" maxlength="150" placeholder="Buscar obra, territorio, empresa o expediente" aria-label="Buscar">
 <select id="sector" aria-label="Sector"></select>
 <select id="zona" aria-label="Territorio"></select><button id="limpiar">Limpiar</button>
@@ -36,7 +40,7 @@ div{border-left:2px solid var(--borde-fuerte);padding-left:12px;margin:12px 0}
 <script type="module">
 import {dibujar} from './proyectos-mapa.js';
 const el=id=>document.getElementById(id), main=document.querySelector('main');
-const zona=el('zona');
+const zona=el('zona'), periodo=el('periodo');
 const modo=el('modo'), sector=el('sector'), q=el('q');
 const euros=new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'});
 const fuente=()=>['boe','radar','placsp'][modo.selectedIndex];
@@ -112,7 +116,7 @@ async function abrir(){
   document.querySelector('footer').style.display='none';
   el('estado').textContent='Consultando publicaciones…';
   try{
-    const r=await datos({fuente:origen,inicio:pagina*12,limite:12,buscar:q.value.trim(),sector:sector.value,nuts:zona.value},signal);
+    const r=await datos({fuente:origen,periodo:periodo.value,inicio:pagina*12,limite:12,buscar:q.value.trim(),sector:sector.value,nuts:zona.value},signal);
     if(signal.aborted)return;
     opciones(zona,'Todos los territorios',r.zonas.sort((a,b)=>a[1].localeCompare(b[1])));
     opciones(sector,'Todos los sectores',r.sectores.map(s=>[s,s]));
@@ -127,17 +131,22 @@ async function abrir(){
       const cortes=fuentes.map(k=>(k==='boe'?'BOE':k==='643'?'Perfiles':'Agregadas')+' · '+(r.control[k]||'muestra inicial'));
       add(main,'small','Última revisión UTC · '+cortes.join('  /  '));
     }
-    if(!r.total)add(main,'p','Sin coincidencias. Prueba otro filtro.');
+    if(!r.total){
+      add(main,'p','Sin coincidencias con estos filtros.');
+      if(periodo.value!=='todo')add(main,'button','Buscar en todo el histórico').onclick=()=>{
+        periodo.value='todo';pagina=0;abrir();
+      };
+    }
     for(const h of r.resultados)tarjeta(h,origen,signal);
     el('pagina').textContent=(pagina+1)+' / '+total;
     document.querySelector('footer').style.display=total>1?'flex':'none';
     el('anterior').disabled=!pagina;el('siguiente').disabled=pagina+1>=total;
   }catch{if(!signal.aborted)el('estado').textContent='Error de lectura. Recarga para reintentar.'}
 }
-modo.onchange=()=>{sector.value=zona.value='';pagina=0;abrir()};
+periodo.onchange=modo.onchange=()=>{sector.value=zona.value='';pagina=0;abrir()};
 q.oninput=()=>{peticion?.abort();clearTimeout(espera);pagina=0;espera=setTimeout(abrir,220)};
 zona.onchange=sector.onchange=()=>{pagina=0;abrir()};
-el('limpiar').onclick=()=>{q.value='';modo.onchange()};
+el('limpiar').onclick=()=>{q.value='';periodo.value='24';modo.onchange()};
 for(const [id,n] of [['anterior',-1],['siguiente',1]])el(id).onclick=()=>{pagina+=n;abrir();scrollTo(0,0)};
 abrir();
 </script>

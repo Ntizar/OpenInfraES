@@ -19,13 +19,13 @@ class Proyectos(unittest.TestCase):
         self.addCleanup(env.stop)
 
     def test_pagina_e_historial(self):
-        datos, estado = indice.api("fuente=boe&buscar=14-S-6050")
+        datos, estado = indice.api("fuente=boe&periodo=todo&buscar=14-S-6050")
         self.assertEqual(estado, 200)
         self.assertEqual(datos["total"], 1)
         self.assertEqual(datos["resultados"][0]["versiones"], 2)
         self.assertEqual(indice.api("inicio=-1")[1], 400)
-        pagina, _ = indice.api("nuts=ES300&limite=2")
-        self.assertEqual(pagina["total"], indice.consultar({"nuts": "ES300"})["total"])
+        pagina, _ = indice.api("periodo=todo&nuts=ES300&limite=2")
+        self.assertEqual(pagina["total"], indice.consultar({"nuts": "ES300","periodo":"todo"})["total"])
         self.assertEqual(len(pagina["resultados"]), 2)
 
     def test_repeticion_orden_y_rollback(self):
@@ -42,10 +42,18 @@ class Proyectos(unittest.TestCase):
                 indice.guardar(db, "placsp", [nuevo, anterior, nuevo])
             with self.assertRaises(KeyError), db:
                 indice.guardar(db, "placsp", [dict(nuevo, fecha="2026-01-03"), {}])
-        datos = indice.consultar({"buscar": "depuracion de ejemplo", "clave": "prueba"})
+        datos = indice.consultar({"periodo":"todo","buscar": "depuracion de ejemplo", "clave": "prueba"})
         self.assertEqual(datos["resultados"][0]["titulo"], "Nueva")
         historial, _ = indice.api("historial=prueba")
         self.assertEqual(historial["resultados"], [nuevo, anterior])
+
+    def test_periodo(self):
+        with patch.object(indice, "datetime") as reloj:
+            reloj.now.return_value.date.return_value = date(2027, 1, 1)
+            self.assertEqual(indice.corte("24"), "2025-01-01")
+            self.assertEqual(indice.consultar({"fuente":"boe","buscar":"14-S-6050"})["total"], 0)
+            self.assertEqual(indice.consultar({"fuente":"boe","periodo":"60","buscar":"14-S-6050"})["total"], 1)
+            self.assertEqual(indice.api("periodo=0")[1], 400)
 
     def test_reintento_por_canal(self):
         hoy = date(2027, 1, 1)

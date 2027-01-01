@@ -31,3 +31,7 @@ Los ZIP se procesan por miembro ATOM, con una transacción por fichero y reimpor
 ## Medición local del PR 85
 
 Medianas de siete consultas en caliente sin red ni arranque. Comparación de consultar con el commit 3890a3f. Se añadieron en una base temporal 50.000 copias cíclicas de las filas PLACSP con identificadores sintéticos únicos. Sin datos simulados en el repositorio. Con 50.507 expedientes, la consulta general pasó de 1382 a 4,46 ms, ES300 de 978 a 1,79 ms y la búsqueda de autopista de 1900 a 10,48 ms. La API con agregaciones tardó respectivamente 20, 24 y 47 ms. La base con índices ocupó 123,4 MB. Medir carga real y crecimiento de disco antes de ampliar cobertura. No extrapolar a millones de registros.
+
+## Histórico bajo demanda
+
+El visor, /api/proyectos y es.proyectos.buscar aceptan periodo con valores de texto 12, 24 (predeterminado), 60 y todo. Se cuentan meses naturales desde hoy en UTC, con fecha de corte inclusiva. En PLACSP cuenta la actualización y en BOE la fecha publicada. Los filtros y recuentos se limitan al periodo y la búsqueda ignora textos de versiones anteriores al corte. Abrir la ficha recupera todas las versiones del expediente. Para localizar proyectos sin actividad reciente seleccionar Todo el histórico o pasar periodo=todo. La muestra estática conserva estos filtros en el navegador. El archivo completo sigue disponible en el volumen sin caducidad automática.

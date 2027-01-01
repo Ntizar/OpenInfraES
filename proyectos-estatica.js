@@ -1,7 +1,7 @@
 // Adaptador de lectura para el alojamiento estático sin servidor Python.
 const colecciones=new Map();
 const normal=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-export async function estatica({fuente,inicio,limite,sector,nuts,buscar,historial}){
+export async function estatica({fuente,inicio,limite,sector,nuts,buscar,historial,periodo}){
   if(!colecciones.has(fuente)){
     const res=await fetch({placsp:'proyectos-placsp.json',boe:'proyectos.json',radar:'proyectos-radar.json'}[fuente]);
     if(!res.ok)throw Error();
@@ -15,13 +15,19 @@ export async function estatica({fuente,inicio,limite,sector,nuts,buscar,historia
   }
   const grupos=colecciones.get(fuente);
   if(historial)return {resultados:grupos.get(historial).slice(inicio,inicio+25)};
+  const fecha=new Date(), mes=fecha.getUTCMonth();
+  fecha.setUTCFullYear(fecha.getUTCFullYear()-Number(periodo==='todo'?0:periodo)/12);
+  if(fecha.getUTCMonth()!==mes)fecha.setUTCDate(0);
+  const desde=periodo==='todo'?'':fecha.toISOString().slice(0,10);
+  const reciente=a=>(a.actualizado||a.fecha)>=desde;
   const zonas=new Map(), sectores=new Set(), mapa={}, filas=[];
   for(const [grupo,publicaciones] of grupos){
     const h=publicaciones[0],z=h.nuts||'';
     sectores.add(h.sector);
+    if(!reciente(h))continue;
     if(z)zonas.set(z,h.zona);
     if(sector&&sector!==h.sector)continue;
-    if(buscar&&!publicaciones.some(a=>normal(Object.values(a).join(' ')).includes(normal(buscar))))continue;
+    if(buscar&&!publicaciones.some(a=>reciente(a)&&normal(Object.values(a).join(' ')).includes(normal(buscar))))continue;
     mapa[z]=(mapa[z]||0)+1;
     if(!nuts||nuts===z)filas.push({...h,grupo,versiones:publicaciones.length});
   }
