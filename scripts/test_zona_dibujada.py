@@ -83,3 +83,16 @@ class Zona(unittest.TestCase):
             solo = zona.consultar(dict(poligono=self.vertices, capa="edar"))
             self.assertEqual(solo["total"], 1)
             self.assertNotIn("geometria", solo["resultados"][0])
+
+    def test_pregunta_cobertura_no_delega_la_suma(self):
+        def datos(capa):
+            if capa in {"edar", "puentes-rce"}:
+                return [((-3, 40.5, -3, 40.5), None, (("nombre", "uno"),))]
+            return []
+
+        with patch.object(zona, "cargar", datos):
+            args = dict(poligono=self.vertices, pregunta="¿Qué capas tienen datos aquí?")
+            r = zona.preguntar(args, object())
+            self.assertEqual(r["modo"], "cobertura")
+            self.assertIn(f"2 de {len(zona.CAPAS)} capas", r["texto"])
+            self.assertIn("Depuradoras EDAR · 1", r["texto"])
