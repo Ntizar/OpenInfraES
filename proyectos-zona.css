@@ -4,12 +4,12 @@
 #zona-dialogo[open]{display:grid;grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(0,1fr) min(410px,37%);text-align:left}
 #zona-dialogo header{grid-column:1/-1;display:flex;align-items:center;padding:8px 14px;gap:12px;border-bottom:1px solid var(--borde)}
 #zona-dialogo header b{flex:1}
-#zona-dialogo button{cursor:pointer;min-height:42px}
+#zona-dialogo :is(header,aside) button{cursor:pointer;min-height:42px}
 #zona-dialogo [data-accion=cerrar]{color:var(--cian);font-size:26px;line-height:1;padding:4px;width:44px}
-#zona-dialogo button:disabled{opacity:.45}
-#zona-dialogo button[aria-pressed=true],#zona-dialogo .principal{background:#ff922b;color:#101927;border-color:#ff922b;font-weight:bold}
+#zona-dialogo :is(header,aside) button:disabled{opacity:.45}
+#zona-dialogo :is(header,aside) button[aria-pressed=true],#zona-dialogo .principal{background:#ff922b;color:#101927;border-color:#ff922b;font-weight:bold}
 #zona-dialogo .lienzo{position:relative;min-height:0;min-width:0}
-#zona-dialogo #visor-zona{position:absolute;inset:0;background:#d2dde1;isolation:isolate;z-index:0}
+#zona-dialogo #mapa{position:absolute;inset:0;isolation:isolate;z-index:0}
 #zona-dialogo .trazo{position:absolute;inset:0;z-index:2;touch-action:none;cursor:crosshair}
 #zona-dialogo aside{min-height:0;overflow:auto;overscroll-behavior:contain;padding:14px;box-sizing:border-box}
 #zona-dialogo .botonera{display:flex;gap:6px;flex-wrap:wrap}
@@ -29,9 +29,22 @@
 #zona-dialogo [hidden]{display:none!important}
 #zona-dialogo .leaflet-control-attribution{font-size:10px}
 @media(max-width:780px){
- #zona-dialogo[open]{width:100%;height:100dvh;border-radius:0;grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr) min(240px,36dvh)}
+ #zona-dialogo[open]{width:100%;height:100dvh;border-radius:0;grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr) min(335px,46dvh)}
  #zona-dialogo[open].resultados{grid-template-rows:auto 34dvh minmax(0,1fr)}
  #zona-dialogo header{padding:4px 10px}
  #zona-dialogo aside{padding:10px 12px max(16px,env(safe-area-inset-bottom))}
  #zona-dialogo .botonera button{font-size:13px;padding:4px 7px}
 }
+#zona-dialogo :is(header,aside) :is(button,input,select){border:1px solid var(--borde);border-radius:9px;background:var(--panel-solido);color:var(--tinta);font-family:inherit;padding:7px;min-height:42px}
+#zona-dialogo aside button:is([aria-pressed=true],.principal),#zona-dialogo form button{background:#ff922b;color:#071521;font-weight:700}
+#zona-dialogo header button[data-accion]{color:var(--cian)}
+#zona-dialogo .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:9px 0}
+#zona-dialogo .tabs button[aria-pressed=true]{background:var(--cian);color:#071521}
+#zona-dialogo .ejemplos{display:flex;gap:6px;overflow:auto;margin-top:8px}
+#zona-dialogo .ejemplos button{white-space:nowrap;color:var(--cian)}
+#zona-dialogo .fila-activa{display:grid;gap:4px;padding:10px 0;border-bottom:1px solid var(--borde);overflow-wrap:anywhere}
+#zona-dialogo .fila-activa span,#zona-dialogo .ayuda{color:var(--suave);font-size:13px}
+#zona-dialogo form{position:sticky;bottom:0;background:var(--fondo)}
+#zona-dialogo aside .botonera button{padding:4px;font-size:clamp(11px,3.2vw,14px)}
+#zona-dialogo .leaflet-bottom{bottom:0}
+#zona-dialogo .ejemplos button{flex:none}

@@ -202,7 +202,7 @@
   #sis .barra[data-mapa]:hover {background:#22d3ee19}
   #sis .spark i:hover,#sis .spark i.elegida {background:var(--ambar)}
   @media(max-width:820px), (max-width:1024px) and (max-height:500px) {
-    #btn-hud,#estado,#cabeza,#controles-mapa,#hud:not(.opciones) #acciones,
+    body #btn-hud.abierto.abierto,#btn-hud,#estado,#cabeza,#controles-mapa,#hud:not(.opciones) #acciones,
     #hud:not(.lugares) #buscar,#hud:not(.lugares) #resultados,
     #hud:is(.opciones,.lugares) :is(#explorar,#buscar-capa,#capas,#mesa,#filtro-capa) {display:none!important}
     #movil-nav {position:fixed;display:flex;z-index:1100;bottom:calc(10px + env(safe-area-inset-bottom));left:10px;right:10px;background:var(--panel-solido);box-shadow:0 4px 18px #0006;border:1px solid var(--borde);border-radius:16px;padding:4px}
@@ -304,13 +304,19 @@
 #visor-sismos iframe{width:100%;border:0;flex:1;min-height:0}
 #hud #explorar button{padding-inline:3px;font-size:13px;white-space:nowrap}
 #territorial{overflow:auto;min-height:0;padding:4px 14px 18px;overscroll-behavior:contain}
-#territorial .fila{min-height:44px;margin-top:8px;font-size:13px}
+#territorial .fila{min-height:48px;gap:7px;padding:5px 0;font-size:14px}
+#territorial .fila .txt{min-width:0;overflow-wrap:anywhere;line-height:1.35;font-size:14px}
+#territorial .fila input[type=checkbox]{width:19px;height:19px;min-height:19px;margin:0;padding:0;flex:none}
+#territorial .fila .inf{margin-left:0}
+#territorial details{min-width:0}
+#territorial #selector-atlas{margin-bottom:12px}
+#territorial :is(input,select){max-width:100%;box-sizing:border-box}
 #territorial .fila .inf{min-width:36px;min-height:36px}
 #territorial h3{margin:6px 0 14px;font:650 16px system-ui;color:var(--tinta)}
-#territorial #selector-atlas{display:grid;grid-template-columns:1fr 1fr;gap:12px 8px;padding:0}
-#territorial #selector-atlas>*{grid-column:1/-1;background:none;border:none;padding:0;min-height:0;font:500 13px system-ui;color:var(--suave)}
+#territorial #selector-atlas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px;padding:0}
+#territorial #selector-atlas>*{min-width:0;grid-column:1/-1;background:none;border:none;padding:0;min-height:0;font:500 13px system-ui;color:var(--suave)}
 #territorial #selector-atlas .mitad{grid-column:auto}
-#territorial :is(input,select){display:block;width:100%;margin-top:5px;border:1px solid var(--borde);background:var(--panel-solido);color:var(--tinta);border-radius:7px;padding:8px;font:14px system-ui;min-height:40px;text-overflow:ellipsis}
+#territorial :is(input:not([type=checkbox]),select){display:block;width:100%;margin-top:5px;border:1px solid var(--borde);background:var(--panel-solido);color:var(--tinta);border-radius:7px;padding:8px;font:14px system-ui;min-height:40px;text-overflow:ellipsis}
 #territorial #selector-atlas button{border:1px solid var(--borde);border-radius:7px;min-height:42px;cursor:pointer}
 #territorial #selector-atlas #anadir-atlas{background:var(--cian);color:var(--fondo);font-weight:650}
 #territorial button:disabled{opacity:.5;cursor:default}
@@ -324,7 +330,7 @@
 @media(max-width:820px), (max-width:1024px) and (max-height:500px){
  #visor-sismos{width:100vw;height:100dvh;border:none;border-radius:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
  #hud:is(.opciones,.lugares) #territorial{display:none}
- #hud :is(input[type=search],select),#territorial input{font-size:16px!important;min-height:44px}
+ #hud :is(input[type=search],select),#territorial input:not([type=checkbox]){font-size:16px!important;min-height:44px}
  #hud.opciones #acciones{overflow:auto;min-height:0;overscroll-behavior:contain}
  #hud #acciones button{min-height:54px;justify-content:center;text-transform:none;letter-spacing:0}
  #hud #volver-mapa{flex:none}

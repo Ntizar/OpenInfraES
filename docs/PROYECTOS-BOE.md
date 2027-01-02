@@ -42,7 +42,7 @@ En PLACSP se seleccionan varias zonas de ejecución desde el mapa o el desplegab
 
 ## Mi zona
 
-Desde el visor, Mi zona conserva centro y zoom. En Proyectos se abre con Dibuja tu zona. Permite alternar navegación y dibujo, marcar vértices o arrastrar, deshacer, borrar y analizar. La vista estática dirige al servidor de NaN. El dibujo se mantiene en memoria de la página.
+Mi zona usa el mapa del visor. Desde Proyectos se vuelve al visor para dibujar. El contorno queda en memoria y se puede recuperar el trazo original si se han corregido cruces. En Activas aparecen las capas seleccionadas. Al analizar se cuentan en el navegador las geometrías cargadas que cortan el polígono. Repite el análisis tras cargar más datos. No hay recuento para imágenes sin geometría local. Al preguntar se envían nombre, estado y recuento de las primeras 24 capas activas. Estos datos del visor no se suman a las ocho fuentes de referencia del servidor.
 
 POST /api/proyectos/zona admite poligono como anillo simple WGS84 de 3 a 120 pares [longitud, latitud]. Se comprueban inclusiones, borde y cruces, también en líneas multipartes. Un tramo que atraviesa la zona se cuenta aunque sus extremos queden fuera. Se devuelve la geometría publicada completa. Los importes corresponden a actuaciones completas. La selección no mide beneficiarios ni impacto. La herramienta es.proyectos.buscar con poligono utiliza el mismo cálculo. Los filtros de contratación provincial son incompatibles con el polígono.
 
