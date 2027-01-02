@@ -1,11 +1,13 @@
 """Intersección WGS84 sobre las geometrías publicadas, sin asignar centroides."""
 
 import json
+import canal_datos
 import re
 from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
 
+from scripts.indice_zona import Indice
 from scripts.consulta_proyectos import corte, normal
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -50,6 +52,22 @@ CAPAS = {
     "guardia-civil-dependencias": ("Dependencias Guardia Civil", "guardia_civil_dependencias"),
     "residencias-ign": ("Residencias IGN", "residencias_ign"),
     "puertos": ("Puertos de interés general", "hermes/puertos-interes-general"),
+    "crtm-metro": ("Metro de Madrid · estaciones", "crtm-metro"),
+    "crtm-ligero": ("Metro ligero · estaciones", "crtm-ligero"),
+    "crtm-emt": ("EMT · paradas", "crtm-emt"),
+    "crtm-urbanos": ("Autobuses urbanos CRTM · paradas", "crtm-urbanos"),
+    "crtm-interurbanos": ("Interurbanos CRTM · paradas", "crtm-interurbanos"),
+    "crtm-disuasion": ("Aparcamientos disuasorios CRTM", "crtm-disuasion"),
+    "crtm-accesos": ("Accesos CRTM", "crtm-accesos"),
+    "crtm-vestibulos": ("Vestíbulos CRTM", "crtm-vestibulos"),
+    "crtm-andenes": ("Andenes CRTM", "crtm-andenes"),
+    "crtm-oficinas": ("Oficinas CRTM", "crtm-oficinas"),
+    "crtm-venta": ("Puntos de venta CRTM", "crtm-venta"),
+    "depositos-ign": ("Depósitos de agua IGN", "depositos_ign"),
+    "alojamiento-ign": ("Alojamientos IGN", "alojamiento_ign"),
+    "ocio-ign": ("Ocio y nieve IGN", "ocio_ign"),
+    "lugares-interes-geologico": ("Lugares de interés geológico IELIG", "lugares-interes-geologico"),
+    "movimientos-terreno": ("Movimientos registrados BDMOVES", "movimientos-terreno"),
     "desaladoras": ("Desaladoras", "oficial/desaladoras"),
 }
 NOTA = (
@@ -142,9 +160,14 @@ def fecha(ms):
     )
 
 
-@lru_cache(maxsize=len(CAPAS))
 def cargar(capa):
-    ruta = ROOT / ("datos/" + CAPAS[capa][1] + ".geojson")
+    archivo = CAPAS[capa][1] + ".geojson"
+    ruta = Path(canal_datos.ruta(archivo) or ROOT / "datos" / archivo)
+    return _indice(capa, ruta, ruta.stat().st_mtime_ns)
+
+
+@lru_cache(maxsize=len(CAPAS) + 4)
+def _indice(capa, ruta, modificacion):
     filas = []
     for f in json.loads(ruta.read_text(encoding="utf-8"))["features"]:
         g = f.get("geometry")
@@ -194,6 +217,7 @@ def cargar(capa):
             or p.get("clave")
             or p.get("Carretera")
             or p.get("carretera")
+            or p.get("codigo_ielig")
             or p.get("codigo")
             or p.get("osm_id"),
             fecha=(p.get("dt_fin_act") or p.get("dt_ini_act") or "")[:10]
@@ -205,7 +229,9 @@ def cargar(capa):
             presupuesto_actuacion_eur=p.get("presup_act"),
             tipo=p.get("tipologia") or p.get("tipo") or p.get("Modo")
             or p.get("technology_normalized")
-            or p.get("tipo_sitio"),
+            or p.get("tipo_sitio") or p.get("tipo_movimiento") or p.get("tipo"),
+            plazas=p.get("plazas") if capa == "crtm-disuasion" else None,
+            certeza_coordenadas=p.get("certeza_coordenadas"),
             municipio=p.get("municipio") or p.get("Municipio")
             or p.get("municipality")
             or p.get("municipio_ine")
@@ -225,8 +251,8 @@ def cargar(capa):
             unicos[
                 registro[2].get("referencia") or registro[2]["nombre"], registro[0]
             ] = registro
-        return list(unicos.values())
-    return filas
+        return Indice(list(unicos.values()))
+    return Indice(filas)
 
 
 def consultar(args, detalle=False):
@@ -248,6 +274,8 @@ def consultar(args, detalle=False):
         except (OSError, ValueError, KeyError):
             omitidas.append(capa)
             continue
+        if isinstance(registros, Indice):
+            registros = registros.candidatos(limites)
         recuento[capa] = 0
         for bbox, partes, ficha in registros:
             if not solapan(limites, bbox):
@@ -348,7 +376,7 @@ def preguntar(args, modelo):
     activas = []
     entrada = args.get("activas")
     if isinstance(entrada, list):
-        for fila in entrada[:24]:
+        for fila in entrada[:128]:
             if not isinstance(fila, dict) or not isinstance(fila.get("nombre"), str):
                 continue
             nombre = fila["nombre"][:80]
@@ -361,6 +389,9 @@ def preguntar(args, modelo):
             if len(activas) == 1:
                 base += "\n\nCapas activas del visor (recuento independiente)"
             base += f"\n• {nombre}: {cantidad} ({estado})"
+    total_activas = args.get("total_activas")
+    if type(total_activas) is int and total_activas > len(activas):
+        base += f"\nMuestra parcial de capas activas: {len(activas)} de {total_activas}."
     consulta = " ".join(re.findall(r"\w+", normal(pregunta)))
     if consulta in {
         "que capas tienen datos aqui",
@@ -403,6 +434,9 @@ def preguntar(args, modelo):
     contexto["capas_con_datos"] = len(positivas)
     if isinstance(entrada, list):
         contexto["capas_activas_del_visor"] = activas
+        if type(total_activas) is int:
+            contexto["total_activas"] = total_activas
+            contexto["activas_parciales"] = total_activas > len(activas)
     mensajes = [
         {"role": "system", "content": sistema},
         {
@@ -418,10 +452,10 @@ def preguntar(args, modelo):
         },
     ]
     try:
-        r = modelo.llamar_modelo(mensajes, con_herramientas=False, max_tokens=1600)
-        texto = r["choices"][0]["message"]["content"].strip()
+        from scripts.consulta_zona_ia import completar
+        texto, traza = completar(modelo, mensajes, args, CAPAS)
         if texto:
-            return {"texto": texto, "modo": "chat"}
+            return {"texto": texto, "modo": "chat", "traza": traza}
     except (
         OSError,
         ValueError,

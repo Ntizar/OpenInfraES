@@ -78,6 +78,7 @@ class TransporteMCP:
 
     def info_mcp(self):
         """GET /api/mcp: qué hay detrás, para quien comprueba antes de conectar."""
+        from scripts.zona_dibujada import CAPAS as CAPAS_ZONA
         mod = self.motor_mcp()
         if mod is None:
             return self._json({"error": "el servidor MCP no está disponible"}, 503)
@@ -88,7 +89,10 @@ class TransporteMCP:
                 "contratos": {"v1":"/mcp/v1"},
                 "max_lote":50,
                 "herramientas": len(mod.HERRAMIENTAS),
-                "capas": len(mod.catalogo()["capas"]),
+                "capas": len(mod.catalogo()["capas"]),  # compatibilidad v1
+                "vistas_visor": len(mod._capas_visor()),
+                "capas_poligono": len(CAPAS_ZONA),
+                "registros_catalogo": len(mod.catalogo()["capas"]),
                 "transporte": "Streamable HTTP · POST JSON-RPC 2.0 en /mcp",
                 "autenticacion": None,
                 "limite_peticiones": f"{_MCP_MAX_PETICIONES} por minuto y por dirección",

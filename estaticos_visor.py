@@ -108,7 +108,7 @@ def sirve_fichero(self, destino):
 
 
 RECURSOS = (
-    "index.html", "vendor/leaflet-1.9.4/leaflet.js", "vendor/leaflet-1.9.4/leaflet.css",
+    "index.html", "ia.js", "proyectos-zona.js", "series-territorio.js", "territorio/capas-locales.js", "vendor/leaflet-1.9.4/leaflet.js", "vendor/leaflet-1.9.4/leaflet.css",
     "diseno/base.css", "diseno/visor.css", "diseno/visor-paneles.css",
     "paneles-visor.js", "visor-fichas.js", "visor-render.js", "visor-fondos.js",
     "visor-inventario.js", "visor-indicadores.js", "visor-memoria.js",
@@ -133,7 +133,10 @@ def revision_visor(raiz):
 def revision_servidor(raiz):
     """Huella de los módulos HTTP y sus motores principales."""
     return _revision(raiz, ("servidor_nan.py", "estaticos_visor.py", "transporte_mcp.py",
-                            "indices_transporte.py", "servicio_chat.py", "canal_datos.py", "scripts/mcp_openinfra.py"))
+                            "indices_transporte.py", "servicio_chat.py", "chat_openinfra.py",
+                            "scripts/chat_web.py", "scripts/contexto_visor.py", "scripts/vistas_dinamicas.json",
+                            "scripts/mcp_reparto.py", "scripts/mcp_proyectos.py",
+                            "scripts/consulta_zona_ia.py", "scripts/indice_zona.py", "scripts/zona_dibujada.py", "canal_datos.py", "scripts/mcp_openinfra.py"))
 
 
 def _revision(raiz, recursos):

@@ -575,8 +575,10 @@
     const esperando = burbuja("calculando…", "el");
     const env = $("#ia-env");
     if (env) env.disabled = true;
-    const cuerpo = { q: texto };
-    if (hilo.length) cuerpo.historial = hilo.slice(-6);
+    const cuerpo = { q: texto, mapa: V()?.contexto?.() };
+    if (hilo.length) cuerpo.historial = hilo.slice(-6).map(m => ({
+      role: m.role, content: m.content.slice(0, 1200)
+    }));
     // «cerca», «aquí», «dónde» no se pueden contestar sin posición: se pide AQUÍ, en el gesto del
     // envío, que es cuando el móvil deja enseñar el diálogo de permiso.
     if (!posicion && /\b(cerca|cercan|aqu[ií]|al lado|alrededor|mi ubicaci[oó]n|d[oó]nde estoy|d[oó]nde hay)\b/i.test(texto)) {
@@ -585,6 +587,11 @@
       esperando.textContent = "calculando…";
     }
     if (posicion) { cuerpo.lat = posicion.lat; cuerpo.lon = posicion.lon; }
+    const bytes = () => new TextEncoder().encode(JSON.stringify(cuerpo)).length;
+    while (cuerpo.historial?.length && bytes() > 32768) cuerpo.historial.splice(0, 2);
+    if (bytes() > 32768 && cuerpo.mapa) {
+      cuerpo.mapa = { bbox: cuerpo.mapa.bbox, zoom: cuerpo.mapa.zoom };
+    }
     try {
       // Un despliegue, un reinicio o un proxy que corta a los 60 s dejaban al usuario en «no hay
       // conexión» con la pregunta perdida. Ahora se reintenta dos veces, diciendo qué pasa.
@@ -596,6 +603,12 @@
             body: JSON.stringify(cuerpo),
           });
           if (r.ok) { d = await r.json(); break; }
+          if (r.status < 500 && r.status !== 408) {
+            d = {error: r.status === 413 ? "La consulta es demasiado larga. Acorta la pregunta." :
+              r.status === 429 ? "Demasiadas consultas. Espera un momento." :
+              "Revisa la consulta (HTTP " + r.status + ")."};
+            break;
+          }
           d = null;
         } catch (e) { d = null; }
         if (intento < 2) {

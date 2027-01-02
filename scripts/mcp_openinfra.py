@@ -603,6 +603,7 @@ def t_datos_catalogo(args: dict) -> dict:
     ]
     datos = {
         "indice_externo": "es.fuentes.buscar", "totalCapas": len(c["capas"]),
+        "registros_catalogo": len(c["capas"]), "vistas_visor": len(_capas_visor()),
         "coincidencias": len(capas),
         "offset": inicio, "siguiente": inicio+limite if inicio+limite < len(capas) else None,
              "devueltas": len(filas),
@@ -610,7 +611,7 @@ def t_datos_catalogo(args: dict) -> dict:
         "capas": filas,
     }
     texto = (
-        f"Catálogo OpenInfraES: {c['capas'].__len__()} capas, "
+        f"Catálogo OpenInfraES: {len(c['capas'])} registros de procedencia para {len(_capas_visor())} vistas del visor. Registros: "
         f"{c['resumen'].get('oficiales')} de organismo productor y "
         f"{c['resumen'].get('comunitarias')} comunitarias; "
         f"{c['resumen'].get('licencia_pendiente')} con licencia sin evaluar (comprobar condiciones antes de reutilizar) "
@@ -1927,6 +1928,14 @@ def _capas_visor() -> list[dict]:
             c["objetos"] = None  # el total del fichero no es el del filtro
             c["capa_base"] = base
         capas.append(c)
+    from scripts.contexto_visor import dinamicas
+    existentes = {c["id"] for c in capas}
+    for vista in dinamicas():
+        if vista["id"] not in existentes:
+            meta = cat.get(vista["id"]) or {}
+            capas.append(dict(vista, rel=None, objetos=None, dinamica=True,
+                              organismo=meta.get("organismo"),
+                              licencia=(meta.get("licencia") or {}).get("estado")))
     for anterior in list(_cache):
         if isinstance(anterior, tuple) and anterior[0] == "__capas__":
             _cache.pop(anterior, None)
@@ -2141,6 +2150,7 @@ def t_exportar(args: dict) -> dict:
 
 def t_capa_lista(args: dict) -> dict:
     t0 = time.time()
+    from scripts.zona_dibujada import CAPAS as capas_zona
     todas = _capas_visor()
     vetadas = [c for c in todas if (c.get("licencia") or "") == "no"]
     # Descubrir una ficha no es redistribuir sus datos: catálogo completo por defecto.
@@ -2211,6 +2221,10 @@ def t_capa_lista(args: dict) -> dict:
             }
         fila["acceso_datos"] = ("restringido" if c.get("licencia") == "no" else
                                 "con_aviso" if c.get("licencia") != "si" else "permitido")
+        fila["consulta_poligono"] = c["id"] in capas_zona
+        if c.get("dinamica"):
+            fila.update(tipo=c["tipo"], zoom_min=c.get("zoomMin"), consulta_local=False,
+                        aviso="Vista dinámica. No hay un fichero local para consultas genéricas.")
         fila["licencia_url"] = c.get("licencia_url")
         if fila["acceso_datos"] == "restringido":
             fila["aviso"] = "Datos servidos con atribución; el organismo restringe su redistribución fuera del visor."
@@ -2248,7 +2262,7 @@ def t_capa_lista(args: dict) -> dict:
         lineas.append(
             f"{f['id']} · {f.get('grupo')} · {f.get('etiqueta')} · "
             f"{f.get('objetos') if f.get('objetos') is not None else '?'} objetos"
-            + (f" · {desc}" if desc else "") + f" · datos/{f.get('fichero')}"
+            + (f" · {desc}" if desc else "") + (f" · datos/{f['fichero']}" if f.get("fichero") else " · sin fichero local")
             + (f" · campos: {campos}" if campos else "")
             + (" · CADUCADA" if f.get("caducado") else "")
             + f" · acceso: {f['acceso_datos']}"
@@ -6826,94 +6840,10 @@ HERRAMIENTAS = [
                                        "description": "Caracteres máximos a devolver (por defecto 9000)"}}}},
 ]
 
-def t_reparto(args):
-    t0 = time.time()
-    nombre = "es.movilidad.reparto"
-    try:
-        datos = reparto_ortools.resolver(args)
-    except ValueError as exc:
-        return error(nombre, str(exc))
-    texto = (f"{datos['entregas']} entregas, {datos['vehiculos_usados']} vehículos utilizados, "
-             f"{datos['metros_totales']} m. {datos['base']}. Solución factible sin garantía de óptimo.")
-    for r in datos["rutas"]:
-        texto += (f"\nVehículo {r['vehiculo']} · carga {r['carga']}/{r['capacidad']} · "
-                  f"{r['metros']} m · " + " → ".join(map(str, r['orden'])))
-    return responder(nombre, texto, datos, [], t0=t0, vivos=[{
-        "id": "ortools", "organismo": "Google OR-Tools", "producto": "Cálculo sobre datos del usuario",
-        "url": "https://github.com/google/or-tools", "licencia": "Apache-2.0"}])
+from scripts import mcp_proyectos, mcp_reparto
 
-
-from importlib.util import find_spec as _spec_reparto
-if _spec_reparto("ortools") is not None:
-    from scripts import reparto_ortools
-    HERRAMIENTAS.append({
-        "name": "es.movilidad.reparto", "fn": t_reparto, "ejemplo": reparto_ortools.EJEMPLO,
-        "description": "Reparte hasta 100 entregas entre 20 vehículos con Google OR-Tools. "
-                       "Minimiza metros totales con salida y regreso al depósito 0. Entregas numeradas desde 1. "
-                       "Usa metros si existe matriz viaria, o puntos para aproximar en línea recta. "
-                       "Sin horarios ni tráfico. Recalcula cambiando capacidades.",
-        "inputSchema": {"type": "object", "required": ["cargas", "capacidades"], "properties": {
-            "cargas": {"type":"array", "items":{"type":"integer","minimum":1}, "maxItems":100,
-                       "description":"Una cantidad por entrega, sin depósito."},
-            "capacidades": {"type":"array","items":{"type":"integer","minimum":1},"maxItems":20,
-                            "description":"Una por vehículo, en la misma unidad que las cargas."},
-            "puntos": {"type":"array","items":{"type":"array","items":{"type":"number"}},
-                       "description":"Pares [latitud,longitud], depósito primero."},
-            "metros": {"type":"array","items":{"type":"array","items":{"type":"integer"}},
-                       "description":"Matriz dirigida de metros enteros, depósito primero. Prevalece sobre puntos."}
-        }}
-    })
-
-
-def t_proyectos(args):
-    from scripts.consulta_proyectos import consultar
-    nombre = "es.proyectos.buscar"
-    if "poligono" in args:
-        from scripts.zona_dibujada import consultar as zona
-        if any(args.get(k) for k in ("nuts","fuente","sector","hito")):
-            return error(nombre,"Para polígonos usa capa, buscar y periodo sin filtros de contratación.")
-        try:
-            r=zona(args)
-        except (ValueError,TypeError,OSError,AttributeError,OverflowError):
-            return error(nombre,"Revisa el polígono WGS84 y las capas disponibles.")
-        texto=[r["nota"],"Desde "+(r["desde"] or "todo el histórico")]
-        texto.extend(f"{r['capas'][k]}: {v}" for k,v in r["recuento"].items())
-        texto.extend(f"{f['nombre']} · {f['fecha'] or 'sin fecha'}" if f.get("fecha") else f["nombre"] for f in r["resultados"])
-        if r["omitidas"]:
-            texto.append("Sin datos: "+", ".join(r["omitidas"]))
-        return responder(nombre,"\n".join(texto),r,list(r["recuento"]))
-    try:
-        datos = consultar(args)
-    except (ValueError, KeyError, TypeError, OSError, AttributeError):
-        return error(nombre, "Revisa los filtros y la disponibilidad de la colección.")
-    filas = datos["resultados"]
-    texto = [f"Muestra parcial, no equivale al total nacional · {datos['fuente']} · {datos['desde'] or 'Todo el histórico'} · {datos['total']} resultados. "
-             "Última publicación recogida, sin garantía de vigencia. El radar es tentativo."]
-    fuentes = []
-    for h in filas:
-        texto.append(f"{h['fecha']} · {h['titulo']} · {h['hito']} · {h.get('url') or h['id']}")
-    placsp = datos["fuente"] == "placsp"
-    fuentes.append(dict(capa="proyectos", organismo="PLACSP" if placsp else "AEBOE",
-                        producto="Contratación pública" if placsp else "Sumarios BOE",
-                        url="https://contrataciondelestado.es/" if placsp else "https://www.boe.es/",
-                        licencia=None, licencia_url=None))
-    return responder(nombre,"\n".join(texto),datos,[],vivos=fuentes)
-
-
-HERRAMIENTAS.append({
-    "name":"es.proyectos.buscar","fn":t_proyectos,"ejemplo":{"fuente":"boe","buscar":"14-S-6050","periodo":"todo"},
-    "description":"Busca expedientes PLACSP, BOE o radar. Con poligono consulta únicamente actuaciones Hermes, restauración fluvial MITECO y equipamientos georreferenciados. Últimos 24 meses por defecto. Usa periodo todo solo si se pide histórico. Indica siempre cobertura parcial y periodo. Muestra parcial, sin sumar importes.",
-    "inputSchema":{"type":"object","properties":{
-        "poligono":{"type":"array","description":"Anillo simple WGS84 de 3 a 120 pares [longitud, latitud]. No mezclar con fuente, nuts, sector o hito.","minItems":3,"maxItems":121,"items":{"type":"array","minItems":2,"maxItems":2,"items":{"type":"number"}}},
-        "capa":{"type":"string","description":"ID opcional de capa para el polígono."},
-        "fuente":{"type":"string","enum":["placsp","boe","radar"]},
-        "periodo":{"type":"string","enum":["12","24","60","todo"],"default":"24","description":"Meses desde la última actividad o todo el histórico."},
-        "buscar":{"type":"string","description":"Todas las palabras, en cualquier orden."},"sector":{"type":"string"},"nuts":{"type":"string","description":"Zona de ejecución exacta. Para varias, separar códigos con comas, por ejemplo ES300,ES130."},
-        "hito":{"type":"string"},"inicio":{"type":"integer","minimum":0},
-        "limite":{"type":"integer","minimum":1,"maximum":25}
-    }}
-})
-
+t_reparto = mcp_reparto.registrar(HERRAMIENTAS, responder, error)
+t_proyectos = mcp_proyectos.registrar(HERRAMIENTAS, responder, error)
 
 POR_NOMBRE = {h["name"]: h for h in HERRAMIENTAS}
 
@@ -7089,7 +7019,7 @@ def pagina_html() -> str:
 <body><main>
 <h1>OpenInfraES · servidor MCP</h1>
 <p class="sub">Los datos de infraestructura de España, dentro de tu asistente de IA.
-{len(HERRAMIENTAS)} herramientas · {len(catalogo()["capas"])} capas · {h(VERSION)}</p>
+{len(HERRAMIENTAS)} herramientas · {len(_capas_visor())} vistas · {len(catalogo()["capas"])} registros de procedencia · {h(VERSION)}</p>
 
 <div class="caja"><div class="dir">
 <code id="dir">{h(SERVIDOR_URL)}</code>

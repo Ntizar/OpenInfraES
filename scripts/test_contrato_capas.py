@@ -19,9 +19,13 @@ class ContratoCapas(unittest.TestCase):
         indice = leer("datos/capas.json")["capas"]
         servidor = mcp._capas_visor()
         ids = set(visor)
-        for filas in (indice, servidor):
-            self.assertEqual(len(filas), len(ids))
-            self.assertEqual({c["id"] for c in filas}, ids)
+        from scripts.contexto_visor import dinamicas
+        extras = {c["id"] for c in dinamicas()}
+        self.assertTrue(extras.isdisjoint(ids))
+        self.assertEqual(len(extras), len(dinamicas()))
+        for filas, esperadas in ((indice, ids), (servidor, ids | extras)):
+            self.assertEqual(len(filas), len(esperadas))
+            self.assertEqual({c["id"] for c in filas}, esperadas)
             for c in filas:
                 self.assertTrue(c.get("grupo"))
                 self.assertTrue(c.get("subgrupo"))

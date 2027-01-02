@@ -62,8 +62,10 @@ Reglas, sin excepciones:
 2. Si la herramienta devuelve un AVISO de caducidad, dilo en la respuesta con su fecha.
 3. Cita las entidades concretas (estación, planta, embalse, municipio, tramo) y sus unidades.
 4. Distingue potencia INSTALADA de energía generada, y precio mayorista de precio final.
-5. Si no hay herramienta temática, prueba es.capa.lista: casi todo lo que se ve en el visor está en el
-   catálogo como capa, y se puede contar, filtrar y buscar por cercanía con las herramientas es.capa.*.
+5. Para conocer las vistas del mapa usa es.capa.lista y su totalCapas. es.datos.catalogo cuenta
+   registros de procedencia, no vistas. Evita sumar ambas cifras. Una vista dinámica sin fichero
+   se puede mostrar, pero no promete recuentos locales. Para las capas activas usa el estado del visor.
+   Si falta, dilo. La extensión visible no prueba que una entidad esté en la zona.
 6. Responde en castellano, en 3-6 frases, con las cifras delante. Sin relleno y sin disculpas.
 7. Si el dato está caducado o falta, un hueco declarado vale más que un número plausible.
 8. No mezcles magnitudes: MW instantáneos no son porcentaje del día ni MWh. Si das un porcentaje,
@@ -353,6 +355,10 @@ CATEGORIAS = (
      r"qu[eé] hay|cerca de|radio|influencia)",
      ("es.punto.resumen",)),
 )
+
+if "es.movilidad.reparto" in mcp.POR_NOMBRE:
+    CATEGORIAS += (("reparto", r"\b(repartos?|entregas?|flotas?|log[ií]stica|rutas de distribuci[oó]n)\b",
+                    ("es.movilidad.reparto",)),)
 
 _RX_CATEGORIAS = tuple((rx, herrs) for _, rx, herrs in CATEGORIAS)
 

@@ -136,6 +136,10 @@ def capas() -> dict[str, dict]:
         if extra:
             c = {**c, "alias": list(dict.fromkeys(list(c.get("alias") or []) + extra))}
         out[c["id"]] = c
+    from scripts.contexto_visor import dinamicas
+    for vista in dinamicas():
+        out.setdefault(vista["id"], dict(vista, fichero=None, verbos=["capa"],
+                                         campos=[], alias=[], zoom_min=vista.get("zoomMin")))
     _CACHE["capas"] = out
     return out
 

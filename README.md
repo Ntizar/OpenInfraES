@@ -92,12 +92,14 @@ Consulta [la configuración de NaN](docs/despliegue-nan-cloud.md) para los servi
 
 | Qué se cuenta | Cantidad |
 |---|---:|
-| Definiciones del visor | **722** |
+| Definiciones del visor | **859** |
 | Temas del visor | **30** |
 | Imágenes remotas | **135 WMS y 67 ArcGIS** |
 | Entradas en el catálogo | **560** |
 | Organismos citados | **47** |
 | Consultas geográficas configuradas | 258 |
+
+El [contrato del visor, el chat y MCP](docs/CONTEXTO-VISOR.md) separa las vistas disponibles, los registros de procedencia y las capas que admiten consultas por polígono. Para conocer las cifras de una instalación consulta los campos `vistas_visor`, `registros_catalogo` y `capas_poligono` de `GET /api/mcp`.
 
 Una vista puede filtrar un fichero compartido, mostrar una imagen externa o abrir una colección territorial. El catálogo también registra fuentes que alimentan estudios. Por eso las filas de la tabla no se suman. Para contar objetos sin repetir alias, consulta `objetos` en [el resumen](datos/status.json). La versión desplegada puede diferir de esta rama.
 

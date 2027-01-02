@@ -24,6 +24,8 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+      - name: Paridad de vistas dinámicas
+        run: node scripts/vistas_dinamicas.cjs --check
       - name: Contratos MCP sin conexión
         run: python -m unittest discover -s scripts -p 'test_*.py'
       - name: Validar cuadres de datos
@@ -62,6 +64,7 @@ jobs:
           python -m playwright install --with-deps chromium
           python -m http.server 8765 --bind 127.0.0.1 &
           trap 'kill $!' EXIT
+          python scripts/prueba_contexto_visor.py
           python scripts/probar_fichas.py
           python - <<'PY'
           from scripts.preparar_imagen import ROOT, PUNTOS, generar

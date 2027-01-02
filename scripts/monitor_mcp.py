@@ -50,6 +50,11 @@ def comprobar(base, version=None):
         if r.get("isError") or r["meta"]["toolName"] != nombre:
             raise ValueError(f"{nombre}: error de herramienta")
         return r["structuredContent"], r["content"][0]["text"], r["meta"]
+    vistas, _, _ = llamar("es.capa.lista", limit=1, campos=False)
+    with urllib.request.urlopen(base.rstrip("/") + "/api/mcp", timeout=15) as respuesta:
+        api = json.load(respuesta)
+    if vistas["totalCapas"] != api.get("vistas_visor") or api.get("herramientas") != len(herramientas):
+        raise ValueError("El inventario HTTP y las herramientas MCP no coinciden")
     for escala, valor in [("municipio",5418.4),("ccaa",4089.6),("pais",2355.0)]:
         ficha, _, _ = llamar("es.gis.ficha", escala=escala, zona="España" if escala=="pais" else "Madrid", periodo="2026T2")
         if ficha["escala"] != escala or ficha["tasacion"]["eur_m2"] != valor:
