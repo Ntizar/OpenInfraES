@@ -2,14 +2,14 @@
  "capa": "vocabulario",
  "titulo": "Vocabulario de códigos de las fuentes",
  "fuente": "datos/vocabulario.json (a mano) medido sobre los GeoJSON publicados",
- "generado": "2027-01-01T06:21:30Z",
+ "generado": "2027-01-02T06:21:34Z",
  "campos_declarados": 148,
  "codigos_comunes": 42,
  "sin_diccionario": 34,
  "campos_enumerados": 417,
  "campos_con_diccionario": 146,
- "campos_con_huecos": 256,
- "valores": 529446,
+ "campos_con_huecos": 257,
+ "valores": 529443,
  "cobertura_pct": 85.43,
  "huecos": {
   "accidentes-ferroviarios.metodo_geo": {
@@ -1415,6 +1415,9 @@
    "A_LEZL": 5,
    "A_LEBB": 5
   },
+  "sismos.region": {
+   "FRANCE": 1
+  },
   "subastas_judiciales.procedimiento": {
    "ORGA": 536
   },
@@ -1435,5 +1438,5 @@
    "SUBSUELO": 1
   }
  },
- "texto": "417 campos enumerados · 85.4% de los valores con etiqueta · 256 campos con códigos sin traducir"
+ "texto": "417 campos enumerados · 85.4% de los valores con etiqueta · 257 campos con códigos sin traducir"
 }

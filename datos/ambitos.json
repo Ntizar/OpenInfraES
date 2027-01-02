@@ -1,5 +1,5 @@
 {
-"generado": "2027-01-01T06:22:22Z",
+"generado": "2027-01-02T06:22:25Z",
 "regla": "nacional si >= 20 provincias o bbox > 45% de España; ccaa si una sola comunidad; provincia si una sola; el resto, parcial",
 "capas": {
 "gen-bombeo": {
@@ -12323,7 +12323,10 @@
 "etiqueta": "España",
 "motivo": "capa dinámica: su cobertura de hoy no es su ámbito",
 "provincias": [
+"01",
+"03",
 "08",
+"11",
 "12",
 "17",
 "19",
@@ -12331,15 +12334,20 @@
 "24",
 "25",
 "28",
+"29",
 "30",
 "33",
 "39",
+"41",
 "43",
 "45",
 "46",
-"48"
+"48",
+"50"
 ],
 "ccaa": [
+"Andalucía",
+"Aragón",
 "Cantabria",
 "Castilla y León",
 "Castilla-La Mancha",
@@ -12350,12 +12358,12 @@
 "Principado de Asturias",
 "Región de Murcia"
 ],
-"features": 138,
+"features": 269,
 "bbox": [
--5.8574,
-37.4099,
-2.969,
-43.4581
+-6.2881,
+36.4087,
+3.1579,
+43.5846
 ]
 },
 "calidad-aire-vivo": {
@@ -12393,7 +12401,6 @@
 "28",
 "29",
 "30",
-"31",
 "32",
 "33",
 "34",
@@ -12403,6 +12410,7 @@
 "38",
 "39",
 "40",
+"41",
 "45"
 ],
 "ccaa": [
@@ -12419,12 +12427,11 @@
 "Galicia",
 "Illes Balears",
 "La Rioja",
-"Navarra",
 "País Vasco",
 "Principado de Asturias",
 "Región de Murcia"
 ],
-"features": 521,
+"features": 508,
 "bbox": [
 -17.9217,
 27.7726,
@@ -12437,26 +12444,34 @@
 "etiqueta": "España",
 "motivo": "capa dinámica: su cobertura de hoy no es su ámbito",
 "provincias": [
+"02",
+"04",
+"05",
 "06",
 "07",
+"10",
+"18",
+"28",
 "30",
 "33",
-"45",
-"46"
+"40",
+"47"
 ],
 "ccaa": [
+"Andalucía",
+"Castilla y León",
 "Castilla-La Mancha",
-"Comunidad Valenciana",
+"Comunidad de Madrid",
 "Extremadura",
 "Illes Balears",
 "Principado de Asturias",
 "Región de Murcia"
 ],
-"features": 12,
+"features": 22,
 "bbox": [
--9.0787,
-35.8081,
-3.1196,
+-6.6679,
+35.8008,
+3.0821,
 43.518
 ]
 },
@@ -12513,7 +12528,6 @@
 "21",
 "22",
 "23",
-"24",
 "25",
 "29",
 "31",
@@ -12522,7 +12536,6 @@
 "35",
 "36",
 "38",
-"41",
 "43",
 "44",
 "46",
@@ -12533,7 +12546,6 @@
 "Andalucía",
 "Aragón",
 "Canarias",
-"Castilla y León",
 "Castilla-La Mancha",
 "Cataluña",
 "Ceuta",
@@ -12545,12 +12557,12 @@
 "Navarra",
 "Principado de Asturias"
 ],
-"features": 98,
+"features": 90,
 "bbox": [
 -18.2645,
 27.5729,
 4.56,
-43.1381
+43.5966
 ]
 },
 "estaciones-gas": {
@@ -15896,10 +15908,10 @@
 ],
 "features": 242,
 "bbox": [
--18.35,
-27.35,
-3.88,
-43.76
+-18.42,
+27.37,
+3.98,
+43.69
 ]
 },
 "miteco-aemet-estaciones-auto": {
@@ -27447,6 +27459,7 @@
 "etiqueta": "España",
 "motivo": "capa dinámica: su cobertura de hoy no es su ámbito",
 "provincias": [
+"01",
 "02",
 "03",
 "04",
@@ -27458,7 +27471,6 @@
 "11",
 "12",
 "13",
-"14",
 "15",
 "16",
 "18",
@@ -27467,16 +27479,19 @@
 "22",
 "23",
 "25",
+"26",
 "27",
 "28",
 "29",
+"30",
 "31",
+"32",
+"33",
 "36",
 "39",
 "41",
 "42",
 "43",
-"44",
 "45",
 "46",
 "49",
@@ -27496,14 +27511,18 @@
 "Extremadura",
 "Galicia",
 "Illes Balears",
-"Navarra"
+"La Rioja",
+"Navarra",
+"País Vasco",
+"Principado de Asturias",
+"Región de Murcia"
 ],
-"features": 112,
+"features": 134,
 "bbox": [
--9.6957,
-35.619,
-2.9999,
-43.7936
+-9.8695,
+35.2581,
+2.9418,
+43.9283
 ]
 },
 "ane-densidad-2020": {
