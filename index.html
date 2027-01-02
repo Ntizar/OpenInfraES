@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="diseno/base.css?v=1">
 <link rel="stylesheet" href="diseno/visor.css?v=9">
 <link rel="stylesheet" href="diseno/visor-paneles.css?v=3">
-<link rel="stylesheet" href="proyectos-zona.css?v=3">
+<link rel="stylesheet" href="proyectos-zona.css?v=4">
 <meta name="oiesource" content="OIE-2026-Q4J7-FET7-DQGK-WQ3U">
 <link rel="author" href="CANARIO.md">
 </head>
@@ -2671,7 +2671,7 @@ async function abrirZonaVisor(){
   if(boton.disabled)return;
   boton.disabled=true;
   try {
-    const zona=await import("./proyectos-zona.js?v=3");
+    const zona=await import("./proyectos-zona.js?v=4");
     plegarHud(false);
     zona.abrir(mapa,()=>seleccionadas().map(c=>({
       id:c.id, nombre:c.label, tipo:c.tipo, error:!!c.__error,
@@ -2680,7 +2680,10 @@ async function abrirZonaVisor(){
     })),()=>{
       if(matchMedia('(max-width:820px)').matches)document.querySelector('[data-hoja="capas"]').click();
       abrirMesa(false);
-    });
+    },()=>CAPAS.filter(c=>controles.has(c.id)).map(c=>({
+      id:c.id,nombre:c.label,grupo:c.grupo,on:controles.get(c.id).checked,
+      activar:()=>{ponerCapa(c.id,!controles.get(c.id).checked,true);aplicarBandaZoom();actualizarLeyenda();estado()}
+    })));
   } catch(e) {
     console.error(e);
     boton.textContent="Reintentar Mi zona";

@@ -27,6 +27,9 @@ dialog.innerHTML=`
   <section class="ejemplos"><button>¿Qué capas tienen datos aquí?</button><button>¿Qué obras hay?</button><button>¿Qué servicios hay?</button></section>
  </section>
  <section class="vista" data-panel="capas" hidden>
+  <input type="search" class="buscar-zona" aria-label="Buscar en el catálogo" placeholder="Buscar en todo el catálogo">
+  <p class="aviso-catalogo"></p>
+  <section class="opciones-zona"></section>
   <section class="activas-zona"></section>
   <p>Recuento de elementos cargados del visor que tocan el dibujo. Las imágenes y servicios sin geometría local no se pueden contar.</p>
   <button data-accion="capas">Cambiar capas en el visor</button>
@@ -40,7 +43,7 @@ dialog.innerHTML=`
   <p class="fuentes"></p>
   <details><summary>Cómo se cuenta y fuentes</summary>
    <p>Los trazados que tocan o cruzan el límite se cuentan una vez por registro. Los puntos representan una ubicación de referencia. Los expedientes con solo provincia quedan fuera. El periodo usa la fecha de referencia de Hermes o la fecha de fin o inicio declarada por MITECO. El estado actual y el impacto real requieren verificación.</p>
-   <p>Fuentes · Ministerio de Transportes (Hermes), MITECO, IGN y Renfe. El chat recibe recuentos y hasta 25 fichas relevantes de la zona. Se reinicia al cambiar los filtros.</p>
+   <p>Consulta la fuente de cada capa en los enlaces inferiores. El chat recibe recuentos y hasta 25 fichas relevantes de la zona. Se reinicia al cambiar los filtros.</p>
    <section class="enlaces"></section>
   </details>
   <section class="barra"><button data-accion="anterior">Anterior</button><small class="pagina"></small><button data-accion="siguiente">Siguiente</button></section>
@@ -52,7 +55,7 @@ document.body.append(dialog);
 const $=s=>dialog.querySelector(s), btn=k=>$('[data-accion="'+k+'"]');
 const trazo=$('.trazo'), guia=$('.guia'), salida=$('.salida'), capa=$('#z-capa'), periodo=$('#z-periodo');
 let mapa,forma,objetos,dibujo=false,vertices=[],pincel=null,inicio=0,peticion,chat,hilo=[];
-let obtener,origen,centro,zoom,previo,activas=[],listo=false,tab='chat',abrirCapas;
+let catalogo,obtener,origen,centro,zoom,previo,activas=[],listo=false,tab='chat',abrirCapas;
 const tamanio=25;
 function vista(nombre){
   tab=nombre;
@@ -61,11 +64,28 @@ function vista(nombre){
   $('aside').scrollTop=0;
 }
 for(const b of dialog.querySelectorAll('[data-vista]'))b.onclick=()=>vista(b.dataset.vista);
+const buscarZona=$('.buscar-zona');
+const normalizar=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function explorar(limite=8){
+  const lista=$('.opciones-zona'),todas=catalogo();
+  lista.replaceChildren();
+  const q=normalizar(buscarZona.value.trim());
+  const opciones=todas.filter(c=>q?normalizar([c.nombre,c.grupo,c.id].join(' ')).includes(q):c.on);
+  $('.aviso-catalogo').textContent=(q?opciones.length+(opciones.length===1?' coincidencia':' coincidencias'):opciones.length+' activas')+' · '+todas.length+' capas del visor. La cobertura depende de la zona y el zoom. Tras cargar, pulsa Analizar zona.';
+  for(const c of opciones.slice(0,limite)){
+    const b=nodo(lista,'button',(c.on?'Quitar · ':'Añadir · ')+c.nombre);
+    b.setAttribute('aria-pressed',String(c.on));
+    b.onclick=()=>{c.activar();limpiarResultados();explorar(limite);guia.textContent='Selección actualizada. Analiza cuando se carguen las capas.'};
+  }
+  if(opciones.length>limite)nodo(lista,'button','Ver más').onclick=()=>explorar(limite+12);
+}
+buscarZona.oninput=()=>explorar();
 function mostrarActivas(){
+  explorar();
   const listado=$('.activas-zona');
   listado.replaceChildren();
-  $('[data-vista=capas]').textContent='Activas · '+activas.length;
-  if(!activas.length)nodo(listado,'p','No has activado capas en el visor. Puedes consultar las ocho capas de referencia.');
+  $('[data-vista=capas]').textContent='Capas · '+activas.length;
+  if(!activas.length)nodo(listado,'p','No has activado capas en el visor. Puedes consultar las capas de referencia.');
   for(const c of activas){
     const fila=nodo(listado,'section','','fila-activa');
     nodo(fila,'b',c.nombre);
@@ -95,7 +115,7 @@ function editar(valor){
   if(valor)limpiarResultados();
 }
 function limpiarResultados(){
-  peticion?.abort();cancelarChat();objetos.clearLayers();listo=false;estadoInicial();$('.pendiente').hidden=false;
+  peticion?.abort();cancelarChat();objetos.clearLayers();listo=false;$('[data-vista=fichas]').textContent='Datos';estadoInicial();$('.pendiente').hidden=false;
   salida.hidden=true;dialog.classList.remove('resultados');
   capa.value='';inicio=0;refrescar();
 }
@@ -171,12 +191,12 @@ async function consultar(datos,signal){
 }
 function ficha(f,capas){
   const referencia=f.capa==='hermes-proyectos-cef';
-  const color=referencia?'#8557df':(f.capa.startsWith('hermes-')||f.capa.startsWith('miteco-'))?'#b34010':'#007990';
+  const color=referencia?'#8557df':(f.capa.startsWith('hermes-')||f.capa.startsWith('miteco-'))?'#b34010':['#007990','#035ed2','#b82167','#267b34','#7241c9'][Object.keys(capas).indexOf(f.capa)%5];
   const item=nodo($('.fichas'),'button',f.nombre,'ficha');
-  nodo(item,'small',[capas[f.capa],f.tipo,f.municipio,f.referencia,f.fecha,f.estado].filter(Boolean).join(' · '));
+  nodo(item,'small',[capas[f.capa],f.tipo==='yes'?'':f.tipo,f.municipio,f.referencia,f.fecha,f.estado].filter(Boolean).join(' · '));
   if(Number.isFinite(f.presupuesto_actuacion_eur))nodo(item,'small',f.presupuesto_actuacion_eur.toLocaleString('es-ES',{style:'currency',currency:'EUR'})+' · actuación completa');
   const marca=L.geoJSON(f.geometria,{style:{color,weight:4},pointToLayer:(_,p)=>L.circleMarker(p,{radius:6,color:'#fff',weight:1.5,fillColor:color,fillOpacity:1})}).addTo(objetos);
-  const etiqueta=document.createElement('span');etiqueta.textContent=f.nombre;
+  const etiqueta=document.createElement('span');etiqueta.textContent=capas[f.capa]+' · '+f.nombre;
   marca.bindPopup(etiqueta);
   item.onclick=()=>{mapa.fitBounds(marca.getBounds(),{maxZoom:15,padding:[36,36]});marca.getLayers()[0].openPopup()};
 }
@@ -198,15 +218,22 @@ async function analizar(reset=true, destino=tab){
     if(reset)setTimeout(()=>{if(!signal.aborted)mapa.fitBounds(forma.getBounds(),{padding:[16,16],animate:false})},50);
     if(capa.options.length===1)for(const [k,v] of Object.entries(r.capas))capa.add(new Option(v,k));
     const cef=r.recuento['hermes-proyectos-cef']||0;
+    const presentes=Object.entries(r.recuento).filter(([,n])=>n);
+    $('[data-vista=fichas]').textContent='Datos · '+presentes.length;
     const conDatos=activas.filter(c=>c.total>0);
-    guia.textContent=(previo?'Cruces corregidos. Revisa el contorno. ':'')+r.total+' registros de referencia · '+conDatos.length+' de '+activas.length+' capas activas con coincidencias.'+(activas.length>24?' El chat recibe las primeras 24.':'');
-    $('.ayuda').textContent=(conDatos.length?'En tu mapa: '+conDatos.slice(0,3).map(c=>c.nombre+' ('+c.total+')').join(', ')+'. ':'')+'Pregunta por las capas activas y las fichas de '+(capa.selectedOptions[0]?.textContent||'la zona')+'.';
+    guia.textContent=(previo?'Cruces corregidos. Revisa el contorno. ':'')+r.total+' registros · '+presentes.length+' de '+Object.keys(r.recuento).length+' capas consultadas con datos. Mapa: '+r.resultados.length+' fichas de esta página.'+(activas.length>24?' El chat recibe las primeras 24.':'');
+    $('.ayuda').textContent=(conDatos.length?'En tu mapa: '+conDatos.slice(0,3).map(c=>c.nombre+' ('+c.total+')').join(', ')+'. ':'')+(presentes.length?'En Datos puedes ver '+presentes.slice(0,3).map(([k])=>r.capas[k]).join(', ')+(presentes.length>3?' y más.':'.'):'Sin coincidencias en las fuentes consultadas.')+' En Capas puedes buscar más fuentes.';
     const resumen=$('.resumen');resumen.replaceChildren();
-    nodo(resumen,'b','Actuaciones · '+r.actuaciones+'   /   Referencias CEF · '+cef+'   /   Servicios · '+(r.total-r.actuaciones-cef));
-    nodo(resumen,'p',Object.entries(r.recuento).filter(([,n])=>n).map(([k,n])=>r.capas[k]+' '+n).join(' · ')||'Sin coincidencias en las capas consultadas.');
+    nodo(resumen,'b','Actuaciones · '+r.actuaciones+'   /   Referencias CEF · '+cef+'   /   Otros registros · '+(r.total-r.actuaciones-cef));
+    const accesos=nodo(resumen,'section','','opciones-zona');
+    if(capa.value)nodo(accesos,'button','Volver a todas las capas').onclick=()=>{capa.value='';analizar()};
+    else for(const [k,n] of presentes){
+      nodo(accesos,'button',r.capas[k]+' · '+n+'  ›').onclick=()=>{capa.value=k;analizar()};
+    }
+    if(!presentes.length)nodo(resumen,'p','Sin coincidencias en las capas consultadas.');
     if(r.omitidas.length)nodo(resumen,'p','Sin datos: '+r.omitidas.map(k=>r.capas[k]).join(', '),'fallo');
     if(!r.actuaciones&&periodo.value!=='todo')nodo(resumen,'button','Incluir histórico').onclick=()=>{periodo.value='todo';analizar()};
-    $('.fuentes').textContent='Equipamientos sin filtro de fecha. Datos parciales.';
+    $('.fuentes').textContent='Solo se aplica el periodo a las actuaciones y referencias CEF. El catálogo completo se explora en Capas.';
     $('.enlaces').replaceChildren();
     for(const k of Object.keys(r.recuento)){
       const a=nodo($('.enlaces'),'a',r.capas[k]+' ↗ ');
@@ -254,7 +281,8 @@ btn('siguiente').onclick=()=>{inicio+=tamanio;analizar(false)};
 periodo.onchange=capa.onchange=()=>analizar();
 const observer=new ResizeObserver(refrescar);
 observer.observe($('.lienzo'));
-export function abrir(original,seleccion,capas){
+export function abrir(original,seleccion,capas,inventario){
+  catalogo=inventario;
   if(dialog.open)return;
   mapa=original;obtener=seleccion;abrirCapas=capas;
   centro=mapa.getCenter();zoom=mapa.getZoom();

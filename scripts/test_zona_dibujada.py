@@ -65,3 +65,21 @@ class Zona(unittest.TestCase):
                 modelo.contexto["inventario"]["capas_activas_del_visor"], activas
             )
             self.assertIn("sin recuento", zona.preguntar(args, None)["texto"])
+
+    def test_descubrimiento_y_reparto_sin_seleccion(self):
+        def datos(capa):
+            cantidad = {"puentes-rce": 30, "edar": 1}.get(capa, 0)
+            return [
+                ((-3, 40.5, -3, 40.5), None, (("nombre", str(i)),))
+                for i in range(cantidad)
+            ] + [((-5, 40, -5, 40), None, (("nombre", "fuera"),))]
+
+        with patch.object(zona, "cargar", datos):
+            resultado = zona.consultar(dict(poligono=self.vertices), detalle=True)
+            self.assertEqual(resultado["total"], 31)
+            self.assertEqual(resultado["recuento"]["edar"], 1)
+            self.assertEqual(resultado["resultados"][1]["capa"], "edar")
+            self.assertEqual(len(resultado["resultados"]), 25)
+            solo = zona.consultar(dict(poligono=self.vertices, capa="edar"))
+            self.assertEqual(solo["total"], 1)
+            self.assertNotIn("geometria", solo["resultados"][0])
