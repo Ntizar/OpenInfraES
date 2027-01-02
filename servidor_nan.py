@@ -402,6 +402,10 @@ class Handler(TransporteMCP, BaseHTTPRequestHandler):
         sys.stderr.write("%s - %s\n" % (self.address_string(), fmt % args))
 
     def _json(self, obj, codigo=200):
+        ruta = self.path.partition("?")[0]
+        if (self.command == "POST" and ruta in ("/api/chat","/api/proyectos/zona")
+                and isinstance(obj, dict) and hasattr(self, "_inicio_post")):
+            servicio_chat.registrar(ruta, codigo, obj, self._inicio_post)
         cuerpo = json.dumps(obj, ensure_ascii=False).encode()
         self.send_response(codigo)
         self.send_header("Content-Type", "application/json; charset=utf-8")
@@ -453,7 +457,7 @@ class Handler(TransporteMCP, BaseHTTPRequestHandler):
                                        "visor": estaticos_visor.revision_visor(RAIZ),
                                        "servidor": estaticos_visor.revision_servidor(RAIZ)})
                 return self._json(dict(resumen, estado="ok", revision=revision,
-                    mcp=metricas_mcp(),gtfs=dict(indices=_estado_indices,redes_en_cache=_redes_gtfs())))
+                    mcp=metricas_mcp(),chat=servicio_chat.metricas(),gtfs=dict(indices=_estado_indices,redes_en_cache=_redes_gtfs())))
             except (OSError, ValueError, KeyError, TypeError, AttributeError):
                 return self._json({"estado":"degradado","error":"Catálogo no disponible o incoherente"},503)
         if ruta in ("/mcp", "/mcp/", "/mcp/v1"):
@@ -503,6 +507,7 @@ class Handler(TransporteMCP, BaseHTTPRequestHandler):
             resto -= len(trozo)
 
     def do_POST(self):
+        self._inicio_post = time.monotonic()
         if self.path.split("?")[0] == "/api/movilidad-rural":
             try:
                 n = int(self.headers.get("Content-Length") or 0)
@@ -536,7 +541,7 @@ class Handler(TransporteMCP, BaseHTTPRequestHandler):
             from scripts.zona_dibujada import consultar, preguntar
             try:
                 largo = int(self.headers.get("Content-Length") or 0)
-                if not 0 < largo <= 24576:
+                if not 0 < largo <= 98304:
                     self.close_connection = True
                     return self._json({"error":"Zona demasiado grande"}, 413)
                 args = json.loads(self.rfile.read(largo))
@@ -556,14 +561,16 @@ class Handler(TransporteMCP, BaseHTTPRequestHandler):
             return self._json({"error": "endpoint desconocido", "ruta": ruta}, 404)
         try:
             largo = int(self.headers.get("Content-Length") or 0)
-            if largo > 8192:
-                self._drena(largo)
+            if not 0 <= largo <= 32768:
+                self.close_connection = True
                 return self._json({"error": "petición demasiado grande"}, 413)
             cuerpo = json.loads(self.rfile.read(largo) or b"{}")
         except Exception as e:
             return self._json({"error": "json inválido: %s" % e}, 400)
 
-        pregunta = (cuerpo.get("q") or "").strip()[:600]
+        if not isinstance(cuerpo, dict) or not isinstance(cuerpo.get("q"), str):
+            return self._json({"error":"Se necesita una pregunta de texto."}, 400)
+        pregunta = cuerpo["q"].strip()[:600]
         if not pregunta:
             return self._json({"error": "falta la pregunta"}, 400)
 
@@ -571,10 +578,11 @@ class Handler(TransporteMCP, BaseHTTPRequestHandler):
         if viaje_nap is not None:
             return self._json(viaje_nap)
 
-        lat = cuerpo.get("lat")
-        lon = cuerpo.get("lon")
-        lat = float(lat) if lat is not None else None
-        lon = float(lon) if lon is not None else None
+        from scripts.contexto_visor import contexto, respuesta, coordenadas
+        try:
+            lat, lon = coordenadas(cuerpo)
+        except (ValueError, TypeError, OverflowError):
+            return self._json({"error":"Coordenadas no válidas."}, 400)
 
         # El hilo de la conversación: sin esto, «y en Asturias?» no significa nada.
         historial = normaliza_historial(cuerpo.get("historial"))
@@ -592,13 +600,21 @@ class Handler(TransporteMCP, BaseHTTPRequestHandler):
             CI = None
         if CI is not None:
             try:
+                vistas = CI.capas()
+                mapa = contexto(cuerpo.get("mapa"), vistas)
+                texto = respuesta(pregunta, mapa, vistas, lambda: len(mcp_mod().catalogo()["capas"]))
+                if texto:
+                    return self._json(dict(verbo="responder", accion="responder", texto=texto,
+                                           acciones=[], modo="visor"))
                 intencion = CI.resolver(pregunta, lat, lon, usar_modelo=False)
             except Exception as e:
                 return self._json({"error": "el asistente falló: %s" % e}, 500)
             intencion["pregunta"] = pregunta
             # Si la regla contesta de relleno (inventario, «no tengo acceso», un recuento donde
             # se pedía una magnitud), la releva el cerebro con herramientas antes de salir.
-            intencion = relevar(pregunta, intencion, historial, lat, lon)
+            def con_mapa(q, h, lat, lon):
+                return servicio_chat.pensar(cerebro(), q, h, lat, lon, mapa=mapa)
+            intencion = servicio_chat.relevar(con_mapa, pregunta, intencion, historial, lat, lon)
             # Compatibilidad: transporte/chat.js sigue leyendo {accion, lugar, lugares}. El visor
             # nuevo lee {verbo, texto, acciones}. Se mandan los dos, no se rompe ninguno.
             mapa_accion = {"volar": "ir", "cerca": "cerca", "capa": "capas", "filtrar": "capas",

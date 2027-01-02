@@ -144,14 +144,11 @@ def medidas():
                 except OSError:
                     pass
 
-    # Las herramientas del MCP se cuentan en su propio fichero: el README las cita y no puede
-    # quedarse con un número viejo cuando se añade una.
-    herramientas = 0
-    ruta_mcp = os.path.join(RAIZ, "scripts", "mcp_openinfra.py")
-    if os.path.exists(ruta_mcp):
-        fuente = open(ruta_mcp, encoding="utf-8").read()
-        trozo = fuente.split("HERRAMIENTAS = [", 1)[-1]
-        herramientas = len(re.findall(r'^\s{8}"name":\s*"[a-z0-9._]+",', trozo, re.M))
+    # Cuenta los módulos registrados, incluidas las herramientas opcionales instaladas.
+    from scripts.contexto_visor import dinamicas
+    from scripts import mcp_openinfra
+    herramientas = len(mcp_openinfra.HERRAMIENTAS)
+    vistas = {c["id"]: c["grupo"] for c in [*todas, *dinamicas()]}
 
     # El barrido del INE: cuántas series se recogieron y cuántas son buscables de verdad.
     ine = {"series": 0, "buscables": 0, "operaciones": 0}
@@ -167,7 +164,7 @@ def medidas():
     detalle = objetos_por_grupo(capas, cat)
     return {
         "capas": len(capas),
-        "temas_visor": len({c["grupo"] for c in todas}),
+        "temas_visor": len(set(vistas.values())), "vistas": len(vistas),
         "arcgis": sum(c["arcgis"] for c in todas if c["tipo"] == "wms"),
         "grupos": len({c["grupo"] for c in capas} - {"Cantabria"}),
         "entradas": estado["entradas"],
@@ -200,7 +197,7 @@ def tabla_grupos(v):
 # viene detrás (para no comerse la frase)
 PATRONES = [
     (r"\| Definiciones del visor \| \*\*\d+\*\* \|",
-     lambda m,v: f"| Definiciones del visor | **{v['capas'] + v['wms']}** |"),
+     lambda m,v: f"| Definiciones del visor | **{v['vistas']}** |"),
     (r"\| Temas del visor \| \*\*\d+\*\* \|",
      lambda m,v: f"| Temas del visor | **{v['temas_visor']}** |"),
     (r"\| Imágenes remotas \| \*\*\d+ WMS y \d+ ArcGIS\*\* \|",

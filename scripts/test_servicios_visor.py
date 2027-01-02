@@ -85,6 +85,8 @@ class ParidadInventario(unittest.TestCase):
         from scripts.lectura_capas import leer_inventario
         ruta = Path(__file__).resolve().parents[1] / "visor-inventario.js"
         filas = leer_inventario(ruta.read_text(encoding="utf-8")).filas
+        from scripts.contexto_visor import dinamicas
+        filas = [*filas, *dinamicas()]
         esperadas = {c["id"]: c.get("grupo") for c in filas}
         recibidas = {}
         for inicio in range(0, len(filas), 100):

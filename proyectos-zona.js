@@ -255,7 +255,7 @@ $('form').onsubmit=async e=>{
   const respuesta=nodo($('.mensajes'),'p','Consultando la zona…');
   $('form button').disabled=true;respuesta.scrollIntoView({block:'nearest'});
   try{
-    const r=await consultar({...parametros(),pregunta:q,historial:hilo.slice(-3),activas:activas.slice(0,24).map(c=>({nombre:c.nombre.slice(0,80),total:c.total,estado:c.estado}))},signal);
+    const r=await consultar({...parametros(),pregunta:q,historial:hilo.slice(-3),total_activas:activas.length,activas:activas.slice(0,128).map(c=>({nombre:c.nombre.slice(0,80),total:c.total,estado:c.estado}))},signal);
     if(signal.aborted)return;
     respuesta.textContent=(r.modo==='recuento'?'IA no disponible. Recuento directo · ':'')+r.texto.replace(/^#+ */gm,'').replace(/\*\*/g,'');
     hilo.push([q,r.texto.slice(0,550)]);

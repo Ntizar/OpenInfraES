@@ -18,7 +18,7 @@ def leer(path):
 def informe():
     cat = leer("datos/catalogo.json")
     capas = cat["capas"]
-    visor = leer("datos/capas.json")["capas"]
+    visor = leer("datos/capas.json")["capas"] + leer("scripts/vistas_dinamicas.json")
     ids = {c["id"] for c in visor}
     if len(ids) != len(visor) or len(capas) != cat["total"]:
         raise ValueError("Identificadores repetidos o total incoherente")

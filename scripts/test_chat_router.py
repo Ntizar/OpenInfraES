@@ -25,6 +25,11 @@ TODAS = {h["name"] for h in cw.mcp.HERRAMIENTAS}
 
 
 class TestCobertura(unittest.TestCase):
+    def test_reparto_si_esta_disponible(self):
+        herramienta = "es.movilidad.reparto"
+        self.assertEqual(herramienta in cw.nombres_para("Optimiza el reparto de mi flota"),
+                         herramienta in TODAS)
+
     def test_toda_herramienta_esta_en_el_router(self):
         declaradas = set(cw.NUCLEO)
         for _, _, herrs in cw.CATEGORIAS:

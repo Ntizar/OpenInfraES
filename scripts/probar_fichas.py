@@ -53,7 +53,9 @@ with sync_playwright() as pw:
             await pausa();
             check(!datos["aemet-zonas"] && indicador.hidden, "Cancelar descarga");
             ponerCapa("aemet-zonas", true);
-            await pausa();
+            // Tras un 503 se consulta el manifiesto de copias antes de declarar el fallo.
+            const hasta = performance.now() + 7500;
+            while (indicador.dataset.estado !== "error" && performance.now() < hasta) await pausa();
             check(indicador.dataset.estado === "error", "Mostrar error");
             ponerCapa("aemet-zonas", false);
             ponerCapa("aemet-zonas", true);
