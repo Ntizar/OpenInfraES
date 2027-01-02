@@ -1,9 +1,11 @@
+import {corregir,contar} from './zona-geometria.js';
 const dialog=document.createElement('dialog');
+dialog.className='viaje';
 dialog.id='zona-dialogo';
 dialog.setAttribute('aria-label','Dibuja tu zona');
 dialog.innerHTML=`
 <header><b>Dibuja tu zona</b><span class="dato"></span><button data-accion="cerrar" aria-label="Cerrar mapa">×</button></header>
-<section class="lienzo"><section id="visor-zona"></section><section class="trazo" hidden></section></section>
+<section class="lienzo"><section class="trazo" hidden></section></section>
 <aside>
  <section class="botonera">
   <button data-accion="trazar" aria-pressed="false">Dibujar</button>
@@ -12,13 +14,29 @@ dialog.innerHTML=`
   <button data-accion="analizar" class="principal">Analizar zona</button>
  </section>
  <p class="guia" role="status"></p>
+ <button data-accion="restaurar" hidden>Recuperar dibujo original</button>
+ <nav class="tabs" aria-label="Mi zona">
+  <button data-vista="chat">Chat IA</button>
+  <button data-vista="capas">Capas activas</button>
+  <button data-vista="fichas">Resultados</button>
+ </nav>
+ <section class="vista" data-panel="chat">
+  <p class="ayuda">Introduce una pregunta y dibuja tu zona. Con tres puntos ya puedes enviar.</p>
+  <section class="mensajes" aria-live="polite"></section>
+  <form><input maxlength="400" required aria-label="Pregunta" placeholder="¿Qué hay en esta zona?"><button>Enviar</button></form>
+  <section class="ejemplos"><button>¿Qué capas tienen datos aquí?</button><button>¿Qué obras hay?</button><button>¿Qué servicios hay?</button></section>
+ </section>
+ <section class="vista" data-panel="capas" hidden>
+  <section class="activas-zona"></section>
+  <p>Recuento de elementos cargados del visor que tocan el dibujo. Las imágenes y servicios sin geometría local no se pueden contar.</p>
+  <button data-accion="capas">Cambiar capas en el visor</button>
+ </section>
+ <section class="vista" data-panel="fichas" hidden>
+ <p class="pendiente">Analiza el dibujo para ver las fichas.</p>
  <section class="salida" hidden>
   <section class="barra"><select aria-label="Periodo de actuaciones" id="z-periodo"><option value="24">24 meses</option><option value="60">5 años</option><option value="todo">Histórico</option></select>
-  <select id="z-capa" aria-label="Datos de la zona"><option value="">Todas las capas</option></select></section>
+  <select id="z-capa" aria-label="Datos de la zona"><option value="">Todas las capas de referencia</option></select></section>
   <section role="status" class="resumen"></section>
-  <h3>Pregunta a tu zona</h3>
-  <section class="mensajes" aria-live="polite"></section>
-  <form><input maxlength="400" required aria-label="Pregunta" placeholder="¿Qué actuaciones hay aquí?"><button>Enviar</button></form>
   <p class="fuentes"></p>
   <details><summary>Cómo se cuenta y fuentes</summary>
    <p>Los trazados que tocan o cruzan el límite se cuentan una vez por registro. Los puntos representan una ubicación de referencia. Los expedientes con solo provincia quedan fuera. El periodo usa la fecha de referencia de Hermes o la fecha de fin o inicio declarada por MITECO. El estado actual y el impacto real requieren verificación.</p>
@@ -28,16 +46,46 @@ dialog.innerHTML=`
   <section class="barra"><button data-accion="anterior">Anterior</button><small class="pagina"></small><button data-accion="siguiente">Siguiente</button></section>
   <section class="fichas"></section>
  </section>
+ </section>
 </aside>`;
 document.body.append(dialog);
 const $=s=>dialog.querySelector(s), btn=k=>$('[data-accion="'+k+'"]');
 const trazo=$('.trazo'), guia=$('.guia'), salida=$('.salida'), capa=$('#z-capa'), periodo=$('#z-periodo');
 let mapa,forma,objetos,dibujo=false,vertices=[],pincel=null,inicio=0,peticion,chat,hilo=[];
+let obtener,origen,centro,zoom,previo,activas=[],listo=false,tab='chat',abrirCapas;
 const tamanio=25;
+function vista(nombre){
+  tab=nombre;
+  for(const p of dialog.querySelectorAll('[data-panel]'))p.hidden=p.dataset.panel!==nombre;
+  for(const b of dialog.querySelectorAll('[data-vista]'))b.setAttribute('aria-pressed',String(b.dataset.vista===nombre));
+  $('aside').scrollTop=0;
+}
+for(const b of dialog.querySelectorAll('[data-vista]'))b.onclick=()=>vista(b.dataset.vista);
+function mostrarActivas(){
+  const listado=$('.activas-zona');
+  listado.replaceChildren();
+  $('[data-vista=capas]').textContent='Activas · '+activas.length;
+  if(!activas.length)nodo(listado,'p','No has activado capas en el visor. Puedes consultar las ocho capas de referencia.');
+  for(const c of activas){
+    const fila=nodo(listado,'section','','fila-activa');
+    nodo(fila,'b',c.nombre);
+    nodo(fila,'span',[c.total==null?'':c.total+' en la zona',c.estado].filter(Boolean).join(' · ')||'Pendiente de analizar');
+  }
+}
+function estadoInicial(){
+  activas=obtener().map(({nombre,id})=>({nombre,id}));
+  mostrarActivas();
+  $('.ayuda').textContent='Dibuja o marca tres vértices. Puedes escribir la pregunta antes de analizar.';
+}
+function cancelarChat(){
+  chat?.abort();hilo=[];$('.mensajes').replaceChildren();$('form button').disabled=false;
+}
+function anularAjuste(){previo=null;btn('restaurar').hidden=true}
+
 function nodo(p,t,texto,clase=''){
   const n=document.createElement(t);n.textContent=texto;n.className=clase;p.append(n);return n;
 }
-function refrescar(){requestAnimationFrame(()=>mapa.invalidateSize({pan:false}))}
+function refrescar(){requestAnimationFrame(()=>{if(dialog.open)mapa.invalidateSize({pan:true,animate:false})})}
 function editar(valor){
   dibujo=valor;
   trazo.hidden=!valor;
@@ -47,7 +95,7 @@ function editar(valor){
   if(valor)limpiarResultados();
 }
 function limpiarResultados(){
-  peticion?.abort();chat?.abort();objetos.clearLayers();
+  peticion?.abort();cancelarChat();objetos.clearLayers();listo=false;estadoInicial();$('.pendiente').hidden=false;
   salida.hidden=true;dialog.classList.remove('resultados');
   capa.value='';inicio=0;refrescar();
 }
@@ -65,24 +113,37 @@ function pintar(){
   },0))*6371**2/2;
   $('.dato').textContent=vertices.length<3?'':area.toLocaleString('es-ES',{maximumFractionDigits:2})+' km²';
 }
+function reparar(){
+  const puntos=vertices.map(p=>[p.lng,p.lat]);
+  const {pts,cambios}=corregir(puntos);
+  if(!cambios)return;
+  previo=vertices.slice();btn('restaurar').hidden=false;
+  vertices=pts.map(([lng,lat])=>L.latLng(lat,lng));pintar();
+}
+btn('restaurar').onclick=()=>{vertices=previo;anularAjuste();editar(true);pintar()};
 function punto(e){const r=trazo.getBoundingClientRect();return L.point(e.clientX-r.left,e.clientY-r.top)}
 trazo.onpointerdown=e=>{
   if(!e.isPrimary||e.button!==0)return;
   trazo.setPointerCapture(e.pointerId);
-  pincel={id:e.pointerId,previos:vertices.slice(),puntos:[punto(e)]};
+  const pos=punto(e);
+  const cerca=vertices.findIndex(v=>mapa.latLngToContainerPoint(v).distanceTo(pos)<10);
+  pincel={id:e.pointerId,previos:vertices.slice(),puntos:[pos],cerca};
 };
 trazo.onpointermove=e=>{
   if(!pincel||pincel.id!==e.pointerId)return;
   const p=punto(e),lista=pincel.puntos;
   if(lista.at(-1).distanceTo(p)<5)return;
   lista.push(p);
+  if(pincel.cerca>=0){vertices[pincel.cerca]=mapa.containerPointToLatLng(p);pintar();return}
   vertices=pincel.previos.concat(L.LineUtil.simplify(lista,2).map(pt=>mapa.containerPointToLatLng(pt)));
   pintar();
 };
 trazo.onpointercancel=()=>{if(pincel){vertices=pincel.previos;pincel=null;pintar()}};
 trazo.onpointerup=e=>{
   if(!pincel||pincel.id!==e.pointerId)return;
-  const {previos,puntos}=pincel;pincel=null;
+  const {previos,puntos,cerca}=pincel;pincel=null;
+  anularAjuste();
+  if(cerca>=0&&(puntos.length>1||cerca!==0)){pintar();return}
   const ultimo=punto(e);
   if(puntos.length===1){
     if(vertices.length>=3&&mapa.latLngToContainerPoint(vertices[0]).distanceTo(ultimo)<10)return analizar();
@@ -101,7 +162,8 @@ function parametros(){
   return {poligono:vertices.map(p=>[+p.lng.toFixed(7),+p.lat.toFixed(7)]),periodo:periodo.value,capa:capa.value,inicio,limite:tamanio};
 }
 async function consultar(datos,signal){
-  const res=await fetch('api/proyectos/zona',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(datos),signal});
+  const pages=location.hostname.endsWith('.github.io');
+  const res=await fetch((pages?'https://openinfraes-ntizar-ntizar.apps.nan.builders/':'')+'api/proyectos/zona',{method:'POST',headers:{'Content-Type':pages?'text/plain':'application/json'},body:JSON.stringify(datos),signal});
   if(res.status===404)throw Error('Esta función necesita el servidor de OpenInfraES.');
   const r=await res.json();
   if(!res.ok)throw Error(r.error||'No se pudo consultar la zona.');
@@ -118,22 +180,27 @@ function ficha(f,capas){
   marca.bindPopup(etiqueta);
   item.onclick=()=>{mapa.fitBounds(marca.getBounds(),{maxZoom:15,padding:[36,36]});marca.getLayers()[0].openPopup()};
 }
-async function analizar(reset=true){
+async function analizar(reset=true, destino=tab){
   if(vertices.length<3)return;
-  editar(false);
-  if(reset){inicio=0;hilo=[];chat?.abort();$('.mensajes').replaceChildren();$('form button').disabled=false}
+  reparar();editar(false);
+  if(reset){inicio=0;cancelarChat();listo=false}
   peticion?.abort();peticion=new AbortController();
   const {signal}=peticion;
   guia.textContent='Cruzando el polígono con las capas…';
   salida.hidden=true;objetos.clearLayers();
   try{
-    const r=await consultar(parametros(),signal);
+    const params=parametros();
+    const [r,cuentas]=await Promise.all([consultar(params,signal),reset?contar(obtener(),params.poligono,signal):activas]);
     if(signal.aborted)return;
+    listo=true;activas=cuentas;mostrarActivas();
+    $('.pendiente').hidden=true;
     salida.hidden=false;dialog.classList.add('resultados');refrescar();
     if(reset)setTimeout(()=>{if(!signal.aborted)mapa.fitBounds(forma.getBounds(),{padding:[16,16],animate:false})},50);
     if(capa.options.length===1)for(const [k,v] of Object.entries(r.capas))capa.add(new Option(v,k));
     const cef=r.recuento['hermes-proyectos-cef']||0;
-    guia.textContent='El mapa muestra las fichas de esta página. Las referencias CEF pueden corresponder a actuaciones fuera de la zona.';
+    const conDatos=activas.filter(c=>c.total>0);
+    guia.textContent=(previo?'Cruces corregidos. Revisa el contorno. ':'')+r.total+' registros de referencia · '+conDatos.length+' de '+activas.length+' capas activas con coincidencias.'+(activas.length>24?' El chat recibe las primeras 24.':'');
+    $('.ayuda').textContent=(conDatos.length?'En tu mapa: '+conDatos.slice(0,3).map(c=>c.nombre+' ('+c.total+')').join(', ')+'. ':'')+'Pregunta por las capas activas y las fichas de '+(capa.selectedOptions[0]?.textContent||'la zona')+'.';
     const resumen=$('.resumen');resumen.replaceChildren();
     nodo(resumen,'b','Actuaciones · '+r.actuaciones+'   /   Referencias CEF · '+cef+'   /   Servicios · '+(r.total-r.actuaciones-cef));
     nodo(resumen,'p',Object.entries(r.recuento).filter(([,n])=>n).map(([k,n])=>r.capas[k]+' '+n).join(' · ')||'Sin coincidencias en las capas consultadas.');
@@ -148,42 +215,55 @@ async function analizar(reset=true){
     $('.pagina').textContent=r.total?(inicio+1)+'–'+Math.min(inicio+tamanio,r.total)+' de '+r.total:'0';
     btn('anterior').disabled=!inicio;btn('siguiente').disabled=inicio+tamanio>=r.total;
     $('.fichas').replaceChildren();for(const f of r.resultados)ficha(f,r.capas);
-    $('aside').scrollTop=0;
-  }catch(e){if(!signal.aborted){guia.textContent=e.message;dialog.classList.remove('resultados');refrescar()}}
+    vista(destino);return true;
+  }catch(e){if(!signal.aborted){guia.textContent=e.message+' Pulsa Dibujar y arrastra un vértice para corregirlo.';listo=false;dialog.classList.remove('resultados');refrescar()}}
 }
 $('form').onsubmit=async e=>{
   e.preventDefault();
   const campo=$('form input'),q=campo.value.trim();if(!q)return;
+  if(vertices.length<3){guia.textContent='Faltan puntos. Pulsa Dibujar y marca al menos tres.';return}
+  if(!listo&&!await analizar(true,'chat'))return;
   campo.value='';chat?.abort();chat=new AbortController();const {signal}=chat;
   nodo($('.mensajes'),'p',q,'yo');
   const respuesta=nodo($('.mensajes'),'p','Consultando la zona…');
   $('form button').disabled=true;respuesta.scrollIntoView({block:'nearest'});
   try{
-    const r=await consultar({...parametros(),pregunta:q,historial:hilo.slice(-3)},signal);
+    const r=await consultar({...parametros(),pregunta:q,historial:hilo.slice(-3),activas:activas.slice(0,24).map(c=>({nombre:c.nombre.slice(0,80),total:c.total,estado:c.estado}))},signal);
     if(signal.aborted)return;
-    respuesta.textContent=(r.modo==='recuento'?'Recuento directo de las capas · ':'')+r.texto;
+    respuesta.textContent=(r.modo==='recuento'?'IA no disponible. Recuento directo · ':'')+r.texto.replace(/^#+ */gm,'').replace(/\*\*/g,'');
     hilo.push([q,r.texto.slice(0,550)]);
   }catch(e){if(!signal.aborted)respuesta.textContent='No se pudo responder. Inténtalo otra vez.'}
   finally{if(!signal.aborted){$('form button').disabled=false;respuesta.scrollIntoView({block:'nearest'})}}
 };
+for(const b of dialog.querySelectorAll('.ejemplos button'))b.onclick=()=>{$('form input').value=b.textContent;$('form').requestSubmit()};
 btn('cerrar').onclick=()=>dialog.close();
-dialog.onclose=()=>{peticion?.abort();chat?.abort();$('form button').disabled=false};
+btn('capas').onclick=()=>dialog.close('capas');
+dialog.onclose=()=>{
+  peticion?.abort();cancelarChat();pincel=null;
+  mapa.removeLayer(forma);mapa.removeLayer(objetos);
+  origen.replaceWith(mapa.getContainer());
+  mapa.invalidateSize({pan:false});mapa.setView(centro,zoom,{animate:false});
+  if(dialog.returnValue==='capas')abrirCapas();
+};
 btn('trazar').onclick=()=>editar(!dibujo);
-btn('deshacer').onclick=()=>{limpiarResultados();vertices.pop();pintar();editar(true)};
-btn('borrar').onclick=()=>{limpiarResultados();vertices=[];pintar();editar(false)};
-btn('analizar').onclick=()=>analizar();
+btn('deshacer').onclick=()=>{anularAjuste();vertices.pop();pintar();editar(true)};
+btn('borrar').onclick=()=>{anularAjuste();limpiarResultados();vertices=[];pintar();editar(false)};
+btn('analizar').onclick=()=>analizar(true,'chat');
 btn('anterior').onclick=()=>{inicio-=tamanio;analizar(false)};
 btn('siguiente').onclick=()=>{inicio+=tamanio;analizar(false)};
 periodo.onchange=capa.onchange=()=>analizar();
-export function abrir(){
-  dialog.showModal();
-  if(mapa){refrescar();return}
-  const hash=new URLSearchParams(location.hash.slice(1));
-  const lat=+hash.get('lat'),lng=+hash.get('lng'),z=+hash.get('z');
-  const situado=lat>=26&&lat<=45&&lng>=-19&&lng<=5;
-  mapa=L.map('visor-zona',{maxZoom:19,minZoom:4}).setView(situado?[lat,lng]:[40,-3.6],situado?Math.min(18,Math.max(5,z)):6);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(mapa);
+const observer=new ResizeObserver(refrescar);
+observer.observe($('.lienzo'));
+export function abrir(original,seleccion,capas){
+  if(dialog.open)return;
+  mapa=original;obtener=seleccion;abrirCapas=capas;
+  centro=mapa.getCenter();zoom=mapa.getZoom();
+  origen=document.createComment('posición del visor');
+  mapa.getContainer().before(origen);
+  $('.lienzo').prepend(mapa.getContainer());
+  dialog.returnValue='';dialog.showModal();
+  mapa.invalidateSize({pan:false});mapa.setView(centro,zoom,{animate:false});
   forma=L.featureGroup().addTo(mapa);objetos=L.layerGroup().addTo(mapa);
-  new ResizeObserver(refrescar).observe($('.lienzo'));
-  pintar();editar(false);
+  limpiarResultados();pintar();editar(false);vista('chat');
+  if(vertices.length>=3)analizar(true,'chat');
 }

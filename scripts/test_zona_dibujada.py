@@ -57,3 +57,11 @@ class Zona(unittest.TestCase):
             modelo.contexto["inventario"]["resultados"],
             [dict(nombre="dentro", capa="sanidad-ign")],
         )
+        activas = [dict(nombre="Ortofoto", estado="Imagen", total=None)]
+        with patch.object(zona, "cargar", lambda capa: []):
+            args = dict(poligono=self.vertices, capa="sanidad-ign", activas=activas)
+            self.assertEqual(zona.preguntar(args, modelo)["modo"], "chat")
+            self.assertEqual(
+                modelo.contexto["inventario"]["capas_activas_del_visor"], activas
+            )
+            self.assertIn("sin recuento", zona.preguntar(args, None)["texto"])

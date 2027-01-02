@@ -84,26 +84,10 @@ asistente.querySelector('form').onsubmit=async e=>{
   }catch{if(!signal.aborted)texto.textContent='No se ha podido consultar el chat. Vuelve a intentarlo.'}
 };
 const euros=new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'});
-async function abrirZona(){
-  if(location.hostname.endsWith('.github.io')){
-    location.assign('https://openinfraes-ntizar-ntizar.apps.nan.builders/proyectos.html#zona=1');
-    return;
-  }
-  el('mi-zona').disabled=true;
-  el('zona-aviso').textContent='Abriendo mapa…';
-  try{
-    if(!window.L){
-      const estilo=document.createElement('link');
-      estilo.rel='stylesheet';estilo.href='vendor/leaflet-1.9.4/leaflet.css';document.head.append(estilo);
-      await new Promise((ok,fallo)=>{
-        const js=document.createElement('script');
-        js.src='vendor/leaflet-1.9.4/leaflet.js';js.onload=ok;js.onerror=fallo;document.head.append(js);
-      });
-    }
-    (await import('./proyectos-zona.js')).abrir();
-    el('zona-aviso').textContent='';
-  }catch{el('zona-aviso').textContent='No se pudo abrir el mapa. Vuelve a intentarlo.'}
-  finally{el('mi-zona').disabled=false}
+function abrirZona(){
+  const hash=new URLSearchParams(location.hash.slice(1));
+  hash.delete('zona');
+  location.assign('./?zona=1#'+hash);
 }
 el('mi-zona').onclick=abrirZona;
 if(new URLSearchParams(location.hash.slice(1)).has('zona'))abrirZona();
